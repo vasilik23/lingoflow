@@ -1,3 +1,4 @@
+from datetime import date
 from unittest.mock import patch
 from django.test import TestCase
 from polskiflow.auth import ACCESS_COOKIE, SupabaseUser
@@ -96,3 +97,23 @@ class TodayStartTaskTests(TestCase):
         self.assertContains(result, 'class="compact-button daily-action"', count=1)
         load.return_value.pop(0)
         self.assertEqual(self.page(catalog, catalog=catalog).context["recommended_focus"]["id"], "nie-ma-genitive")
+
+    @patch("polskiflow.auth_views.load_b1_mock_attempts")
+    def test_weekly_attempt_status_uses_current_iso_week_for_b1(self, load):
+        for attempted_at, shown in (
+            ("2026-12-01T10:00:00Z", True),
+            ("2026-11-29T10:00:00Z", False),
+            ("2026-12-06T10:00:00Z", False),
+            ("2026-11-31T10:00:00Z", False),
+            (None, False),
+        ):
+            with self.subTest(attempted_at=attempted_at):
+                load.return_value = [{"attempted_at": attempted_at}] if attempted_at else None
+                with patch("polskiflow.auth_views.timezone.localdate", side_effect=lambda timestamp=None: timestamp.date() if timestamp else date(2026, 12, 1)):
+                    page = self.page([self.task("next")], level="B1")
+                self.assertEqual(page.context["weekly_mock_attempted"], shown)
+                self.assertContains(page, "Есть попытка за эту неделю", count=int(shown))
+        load.assert_called_with("fixture", "learner", limit=1)
+        load.reset_mock()
+        self.page([self.task("next")], level="A2")
+        load.assert_not_called()

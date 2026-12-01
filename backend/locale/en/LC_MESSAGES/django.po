@@ -17925,3 +17925,6 @@ msgstr "Reported statements"
 
 msgid "Общие вопросы в косвенной речи"
 msgstr "Reported yes–no questions"
+
+msgid "Есть попытка за эту неделю"
+msgstr "Attempt recorded this week"

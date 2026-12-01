@@ -75,6 +75,7 @@
     </p>
     <p class="muted today-exam-link">
       <a href="{% url 'b1-weekly-mock' %}">{% translate "Пробный мини‑модуль" %}</a> · 15 {% translate "мин" %}
+      {% if weekly_mock_attempted %}· {% translate "Есть попытка за эту неделю" %}{% endif %}
     </p>
   {% endif %}
 
