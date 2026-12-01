@@ -25,6 +25,9 @@
         </div>
         {% endfor %}
       </div>
+      {% if next_practice %}
+      <p>{% translate "Следующий шаг" %} · <a href="{{ next_practice.href }}">{{ next_practice.action|ui_text }} →</a></p>
+      {% endif %}
     </section>
     {% if saved %}<p class="form-message success" role="status">{% translate "Агрегированный результат сохранён. Ответы, письмо и запись речи не сохранялись." %}</p>{% else %}<p class="form-message warning" role="status">{% translate "Результат показан, но история сейчас недоступна. Ответы не потеряны для текущего разбора." %}</p>{% endif %}
   {% endif %}
