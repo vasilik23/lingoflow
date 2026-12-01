@@ -163,6 +163,7 @@ class B1WeeklyMockViewTests(TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertContains(response, "7 из 7")
         self.assertNotContains(response, 'href="#exam-question-')
+        self.assertIsNone(response.context["next_practice"])
         self.assertContains(response, "100%", count=3)
         self.assertContains(response, questions[0].explanation)
         self.assertContains(response, "не равны результату государственного экзамена")
@@ -188,6 +189,12 @@ class B1WeeklyMockViewTests(TestCase):
         self.assertNotContains(answer, f'href="#exam-question-{listening[0].id}"')
         self.assertContains(answer, 'href="#exam-question-r1"')
         self.assertContains(answer, 'href="#exam-question-g1"')
+        self.assertContains(answer, 'href="/listening/#b1-listening"')
+        self.assertEqual(answer.context["next_practice"]["id"], "listening")
+        without_answers = self.client.post("/exam/b1/mock/", {
+            "attempt_token": self.client.get("/exam/b1/mock/").context["attempt_token"],
+        })
+        self.assertIsNone(without_answers.context["next_practice"])
         self.assertContains(answer, f'id="exam-question-{listening[1].id}"')
 
     @patch("polskiflow.b1_mock_views.load_b1_mock_attempts", return_value=[])

@@ -14,6 +14,7 @@ from polskiflow.auth_views import require_browser_user
 from polskiflow.b1_mock_store import load_b1_mock_attempts, save_b1_mock_attempt
 from polskiflow.b1_section_store import load_b1_section_attempts, save_b1_section_attempt
 from polskiflow.domain.b1_exam_instructions import B1_INSTRUCTIONS
+from polskiflow.domain.b1_exam_prep import B1_EXAM_MODULES
 from polskiflow.domain.b1_exam_simulation import (
     B1_SIMULATION_PARTS,
     get_simulation_part,
@@ -90,6 +91,7 @@ def b1_weekly_mock(request: HttpRequest) -> HttpResponse:
         request.supabase_access_token, request.supabase_user.id
     )
     review_modules = []
+    next_practice = None
     if result:
         review_questions = {}
         for detail in sorted(result["details"], key=lambda item: item["unanswered"]):
@@ -100,11 +102,15 @@ def b1_weekly_mock(request: HttpRequest) -> HttpResponse:
             {**module, "review_question": review_questions.get(module["id"])}
             for module in result["modules"]
         ]
+        most_errors = max(result["modules"], key=lambda module: module["incorrect"])
+        if most_errors["incorrect"]:
+            next_practice = next(module for module in B1_EXAM_MODULES if module["id"] == most_errors["id"])
     return render(request, "b1_weekly_mock.html", {
         "synthetic_audio_url": audio_url(f'b1-{variant.id}', variant.listening_transcript) if variant else None,
         "variant": variant,
         "instructions": B1_INSTRUCTIONS,
         "review_modules": review_modules,
+        "next_practice": next_practice,
         "questions": variant.questions,
         "listening_transcript": variant.listening_transcript,
         "reading_text": variant.reading_text,
