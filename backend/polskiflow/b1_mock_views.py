@@ -89,10 +89,22 @@ def b1_weekly_mock(request: HttpRequest) -> HttpResponse:
     history = load_b1_mock_attempts(
         request.supabase_access_token, request.supabase_user.id
     )
+    review_modules = []
+    if result:
+        review_questions = {}
+        for detail in sorted(result["details"], key=lambda item: item["unanswered"]):
+            if not detail["is_correct"]:
+                question = detail["question"]
+                review_questions.setdefault(question.module, question.id)
+        review_modules = [
+            {**module, "review_question": review_questions.get(module["id"])}
+            for module in result["modules"]
+        ]
     return render(request, "b1_weekly_mock.html", {
         "synthetic_audio_url": audio_url(f'b1-{variant.id}', variant.listening_transcript) if variant else None,
         "variant": variant,
         "instructions": B1_INSTRUCTIONS,
+        "review_modules": review_modules,
         "questions": variant.questions,
         "listening_transcript": variant.listening_transcript,
         "reading_text": variant.reading_text,

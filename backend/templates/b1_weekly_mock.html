@@ -15,7 +15,15 @@
     <section class="card mock-summary" aria-labelledby="mock-result-title">
       <div><p class="eyebrow">{% translate "Проверяемая часть" %}</p><h2 id="mock-result-title">{{ result.correct|ui_text }} {% translate "из" %} {{ result.total|ui_text }}</h2><p>{% translate "Правильных:" %} {{ result.correct|ui_text }} · {% translate "Неправильных:" %} {{ result.incorrect|ui_text }} · {% translate "Без ответа:" %} {{ result.unanswered|ui_text }}{% if result.timed_out %} · {% translate "Время истекло" %}{% endif %}</p><p class="muted">{% translate "Баллы относятся только к заданиям ниже и не равны результату государственного экзамена. Выборка мала: 2–3 вопроса на навык. Уверенность в выводах низкая; один ответ меняет результат блока на 33–50 процентных пунктов." %}</p></div>
       <div class="mock-module-results">
-        {% for module in result.modules %}<div><strong>{{ module.percent|ui_text }}%</strong><span>{{ module.label|ui_text }} · {{ module.correct|ui_text }}/{{ module.total|ui_text }}</span></div>{% endfor %}
+        {% for module in review_modules %}
+        <div>
+          <strong>{{ module.percent|ui_text }}%</strong>
+          <span>{{ module.label|ui_text }} · {{ module.correct|ui_text }}/{{ module.total|ui_text }}</span>
+          {% if module.review_question %}
+          <a href="#exam-question-{{ module.review_question }}" aria-label="{% translate 'Разбор' %} · {{ module.label|ui_text }}">{% translate "Разбор" %} →</a>
+          {% endif %}
+        </div>
+        {% endfor %}
       </div>
     </section>
     {% if saved %}<p class="form-message success" role="status">{% translate "Агрегированный результат сохранён. Ответы, письмо и запись речи не сохранялись." %}</p>{% else %}<p class="form-message warning" role="status">{% translate "Результат показан, но история сейчас недоступна. Ответы не потеряны для текущего разбора." %}</p>{% endif %}
