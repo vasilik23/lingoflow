@@ -162,6 +162,7 @@ class B1WeeklyMockViewTests(TestCase):
 
         self.assertEqual(response.status_code, 200)
         self.assertContains(response, "7 из 7")
+        self.assertNotContains(response, 'href="#exam-question-')
         self.assertContains(response, "100%", count=3)
         self.assertContains(response, questions[0].explanation)
         self.assertContains(response, "не равны результату государственного экзамена")
@@ -173,6 +174,21 @@ class B1WeeklyMockViewTests(TestCase):
         saved_result = save_attempt.call_args.args[3]
         self.assertNotIn("answers", saved_result)
         self.assertEqual(saved_result["attempt_version"], get_response.context["variant"].id)
+
+    @patch("polskiflow.b1_mock_views.load_b1_mock_attempts", return_value=[])
+    @patch("polskiflow.b1_mock_views.save_b1_mock_attempt", return_value=True)
+    def test_result_links_to_an_incorrect_answer_before_a_skipped_question(self, _save, _history):
+        opened = self.client.get("/exam/b1/mock/")
+        listening = [q for q in opened.context["questions"] if q.module == "listening"]
+        answer = self.client.post("/exam/b1/mock/", {
+            "attempt_token": opened.context["attempt_token"],
+            f"answer_{listening[1].id}": (listening[1].correct + 1) % len(listening[1].options),
+        })
+        self.assertContains(answer, f'href="#exam-question-{listening[1].id}"')
+        self.assertNotContains(answer, f'href="#exam-question-{listening[0].id}"')
+        self.assertContains(answer, 'href="#exam-question-r1"')
+        self.assertContains(answer, 'href="#exam-question-g1"')
+        self.assertContains(answer, f'id="exam-question-{listening[1].id}"')
 
     @patch("polskiflow.b1_mock_views.load_b1_mock_attempts", return_value=[])
     @patch("polskiflow.b1_mock_views.save_b1_mock_attempt", return_value=True)
