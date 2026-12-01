@@ -11,6 +11,7 @@ from django.shortcuts import redirect, render
 from django.urls import reverse
 from django.utils import timezone
 from django.utils.cache import patch_vary_headers
+from django.utils.dateparse import parse_datetime
 from django.utils.translation import gettext, get_language
 from django.utils.http import url_has_allowed_host_and_scheme
 from django.views.decorators.http import require_http_methods, require_POST
@@ -531,10 +532,27 @@ def home(request: HttpRequest) -> HttpResponse:
         dashboard.recent_completion_results, catalog
     ) if dashboard.level == "B1" and dashboard.available else ()
     b2_followup = None
-    if dashboard.level == 'B2':
+    weekly_mock_attempted = False
+    account = (request.supabase_access_token, request.supabase_user.id)
+    read_draft = partial(load_latest_lesson_draft, *account)
+    read_mistakes = partial(load_mistakes, *account)
+    if dashboard.level == "B1":
+        draft, mistake_rows, mock_attempts = parallel_reads(
+            read_draft, read_mistakes, partial(load_b1_mock_attempts, *account, limit=1),
+        )
+        if mock_attempts:
+            value = mock_attempts[0].get("attempted_at")
+            try:
+                timestamp = parse_datetime(value) if isinstance(value, str) else None
+            except ValueError:
+                timestamp = None
+            if timestamp and timezone.is_aware(timestamp):
+                attempted_on = timezone.localdate(timestamp)
+                today = timezone.localdate()
+                weekly_mock_attempted = attempted_on <= today and attempted_on.isocalendar()[:2] == today.isocalendar()[:2]
+    elif dashboard.level == 'B2':
         draft, mistake_rows, listening_results, excluded = parallel_reads(
-            partial(load_latest_lesson_draft, request.supabase_access_token, request.supabase_user.id),
-            partial(load_mistakes, request.supabase_access_token, request.supabase_user.id),
+            read_draft, read_mistakes,
             partial(load_listening_results, request.supabase_access_token, request.supabase_user.id),
             partial(excluded_practice_topics, request),
         )
@@ -544,8 +562,7 @@ def home(request: HttpRequest) -> HttpResponse:
                 b2_followup = None
     else:
         draft, mistake_rows = parallel_reads(
-            partial(load_latest_lesson_draft, request.supabase_access_token, request.supabase_user.id),
-            partial(load_mistakes, request.supabase_access_token, request.supabase_user.id),
+            read_draft, read_mistakes,
         )
     lesson_map = {item["id"]: item for item in catalog}
     mistake_keys = {
@@ -597,6 +614,7 @@ def home(request: HttpRequest) -> HttpResponse:
             "resume_lesson": resume_lesson,
             "mistake_count": mistake_count,
             "recommended_focus": recommended_focus,
+            "weekly_mock_attempted": weekly_mock_attempted,
             "b2_followup": b2_followup,
             "b1_exam_prep": build_b1_exam_prep(
                 timezone.localdate(), b1_module_results

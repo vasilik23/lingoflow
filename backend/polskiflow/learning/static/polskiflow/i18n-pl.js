@@ -1289,6 +1289,7 @@ window.PolskiFlowPolishMessages = {
   "Есть более подходящий ответ": "Istnieje bardziej odpowiednia odpowiedź",
   "Есть незавершённая попытка": "Masz niedokończoną próbę",
   "Есть позиция и причина.": "Jest stanowisko i przyczyna.",
+  "Есть попытка за эту неделю": "Zapisano próbę w tym tygodniu",
   "Ещё не начато": "Jeszcze nierozpoczęte",
   "Ещё нет сохранённых результатов B1 за 30 дней.": "Brak zapisanych wyników B1 z ostatnich 30 dni.",
   "Её задела интерпретация короткого сообщения.": "Dotknęła ją interpretacja krótkiej wiadomości.",

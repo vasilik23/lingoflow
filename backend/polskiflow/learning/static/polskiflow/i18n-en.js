@@ -1276,6 +1276,7 @@ window.PolskiFlowEnglishMessages = {
   "Есть более подходящий ответ": "There's a better answer",
   "Есть незавершённая попытка": "There's an unfinished attempt",
   "Есть позиция и причина.": "There is a position and a reason.",
+  "Есть попытка за эту неделю": "Attempt recorded this week",
   "Ещё не начато": "It hasn't started yet",
   "Ещё нет сохранённых результатов B1 за 30 дней.": "There are no saved results yet. B1 in 30 days.",
   "Её мама работает учительницей.": "Her mother works as a teacher.",

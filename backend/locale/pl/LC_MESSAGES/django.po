@@ -18782,3 +18782,6 @@ msgstr "Zdania oznajmujące w mowie zależnej"
 
 msgid "Общие вопросы в косвенной речи"
 msgstr "Pytania rozstrzygnięcia w mowie zależnej"
+
+msgid "Есть попытка за эту неделю"
+msgstr "Zapisano próbę w tym tygodniu"
