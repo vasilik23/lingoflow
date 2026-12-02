@@ -3040,6 +3040,7 @@ window.PolskiFlowEnglishMessages = {
   "Прочитать текст и сохранить слово": "Read the text and save the word",
   "Прошедшее время": "Past time",
   "Прошедшие выходные": "Last weekend",
+  "Прошлая неделя": "Last week",
   "Психология и отношения": "Psychology and relationships",
   "Публикация и источник": "Publication and source",
   "Публичная дискуссия": "Public debate",

@@ -1,6 +1,8 @@
+from datetime import datetime, timezone
 import json
 from pathlib import Path
 from unittest.mock import MagicMock, patch
+from urllib.parse import parse_qs, urlsplit
 
 from django.test import SimpleTestCase, override_settings
 
@@ -76,6 +78,13 @@ class B1MockStoreTests(SimpleTestCase):
         self.assertIn("user_id=eq.user-123", url)
         self.assertIn("limit=12", url)
         self.assertIn("order=attempted_at.desc", url)
+
+        window = (datetime(2026, 11, 23, tzinfo=timezone.utc), datetime(2026, 11, 30, tzinfo=timezone.utc))
+        load_b1_mock_attempts("access", "user-123", 1, window=window)
+        filters = parse_qs(urlsplit(mocked_urlopen.call_args.args[0].full_url).query)
+        self.assertEqual(filters["attempted_at"], ["gte.2026-11-23T00:00:00+00:00", "lt.2026-11-30T00:00:00+00:00"])
+        self.assertEqual(filters["user_id"], ["eq.user-123"])
+        self.assertEqual(filters["limit"], ["1"])
 
     @patch("polskiflow.b1_mock_store.urlopen", side_effect=TimeoutError)
     def test_data_api_failure_is_distinct_from_empty_history(self, _mocked_urlopen):
