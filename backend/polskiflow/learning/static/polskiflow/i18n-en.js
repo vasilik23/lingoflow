@@ -3080,6 +3080,7 @@ window.PolskiFlowEnglishMessages = {
   "Различай фон, повторение и завершённый результат": "Distinguish background, repetition and completed result",
   "Различие": "Difference",
   "Различить уступку и основной вывод": "Distinguish concession from the main conclusion",
+  "Разница в баллах": "Point difference",
   "Разобрать подтверждённый текст": "Review confirmed text",
   "Разрешаю отправить этот текст и задание в Groq для проверки.": "I consent to sending this text and task to Groq for review.",
   "Разрешаю отправить эту запись в Groq для расшифровки.": "I agree to send this recording to Groq for transcription.",

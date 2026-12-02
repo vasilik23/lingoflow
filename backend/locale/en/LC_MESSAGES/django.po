@@ -17931,3 +17931,6 @@ msgstr "Attempt recorded this week"
 
 msgid "Прошлая неделя"
 msgstr "Last week"
+
+msgid "Разница в баллах"
+msgstr "Point difference"

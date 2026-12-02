@@ -18788,3 +18788,6 @@ msgstr "Zapisano próbę w tym tygodniu"
 
 msgid "Прошлая неделя"
 msgstr "Poprzedni tydzień"
+
+msgid "Разница в баллах"
+msgstr "Różnica punktów"
