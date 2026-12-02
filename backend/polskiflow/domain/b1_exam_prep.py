@@ -249,6 +249,20 @@ def build_b1_module_results(recent_results: tuple[dict, ...], lesson_tasks: list
     return tuple(rows)
 
 
+MOCK_SCORE_FIELDS = {
+    "listening": ("listening_correct", 2),
+    "reading": ("reading_correct", 2),
+    "grammar": ("grammar_correct", 3),
+}
+
+
+def b1_mock_total(attempt: dict) -> dict | None:
+    scores = [(attempt.get(field), total) for field, total in MOCK_SCORE_FIELDS.values()]
+    if any(type(correct) is not int or not 0 <= correct <= total for correct, total in scores):
+        return None
+    return {"correct": sum(correct for correct, _ in scores), "total": sum(total for _, total in scores)}
+
+
 def overlay_latest_b1_mock(
     module_results: tuple[dict, ...], attempt: dict | None
 ) -> tuple[dict, ...]:
@@ -256,13 +270,8 @@ def overlay_latest_b1_mock(
 
     if not isinstance(attempt, dict):
         return module_results
-    specs = {
-        "listening": ("listening_correct", 2),
-        "reading": ("reading_correct", 2),
-        "grammar": ("grammar_correct", 3),
-    }
     measured = {}
-    for module_id, (field, total) in specs.items():
+    for module_id, (field, total) in MOCK_SCORE_FIELDS.items():
         correct = attempt.get(field)
         if isinstance(correct, bool) or not isinstance(correct, int) or not 0 <= correct <= total:
             return module_results

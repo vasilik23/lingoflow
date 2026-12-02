@@ -108,10 +108,15 @@ class TodayStartTaskTests(TestCase):
             (None, False),
         ):
             with self.subTest(attempted_at=attempted_at):
-                load.return_value = [{"attempted_at": attempted_at}] if attempted_at else None
+                load.return_value = [{
+                    "attempted_at": attempted_at, "listening_correct": 0,
+                    "reading_correct": 1, "grammar_correct": 2,
+                }] if attempted_at else None
                 with patch("polskiflow.auth_views.timezone.localdate", side_effect=lambda timestamp=None: timestamp.date() if timestamp else date(2026, 12, 1)):
                     page = self.page([self.task("next")], level="B1")
                 self.assertEqual(page.context["weekly_mock_attempted"], shown)
+                self.assertEqual(page.context["weekly_mock_score"], {"correct": 3, "total": 7} if shown else None)
+                self.assertContains(page, "Есть попытка за эту неделю · 3 из 7", count=int(shown))
                 self.assertContains(page, "Есть попытка за эту неделю", count=int(shown))
                 self.assertContains(page, 'href="/exam/b1/#exam-results-title"', count=int(shown))
         load.assert_called_with("fixture", "learner", limit=1)

@@ -46,7 +46,7 @@ from polskiflow.dictionary_store import load_personal_words
 from polskiflow.lesson_draft_store import load_latest_lesson_draft
 from polskiflow.lesson_bookmark_store import load_lesson_bookmarks
 from polskiflow.domain.auth_rate_limit import consume_auth_attempt
-from polskiflow.domain.b1_exam_prep import attach_b1_mock_trends, build_b1_exam_prep, build_b1_module_results, overlay_latest_b1_mock
+from polskiflow.domain.b1_exam_prep import attach_b1_mock_trends, b1_mock_total, build_b1_exam_prep, build_b1_module_results, overlay_latest_b1_mock
 from polskiflow.domain.daily_plan import DAILY_TIME_MODES, build_daily_plan, daily_plan_progress
 from polskiflow.domain.password_policy import password_error
 from polskiflow.domain.writing_reinforcement import enrich_writing_prompts
@@ -533,6 +533,7 @@ def home(request: HttpRequest) -> HttpResponse:
     ) if dashboard.level == "B1" and dashboard.available else ()
     b2_followup = None
     weekly_mock_attempted = False
+    weekly_mock_score = None
     account = (request.supabase_access_token, request.supabase_user.id)
     read_draft = partial(load_latest_lesson_draft, *account)
     read_mistakes = partial(load_mistakes, *account)
@@ -550,6 +551,8 @@ def home(request: HttpRequest) -> HttpResponse:
                 attempted_on = timezone.localdate(timestamp)
                 today = timezone.localdate()
                 weekly_mock_attempted = attempted_on <= today and attempted_on.isocalendar()[:2] == today.isocalendar()[:2]
+        if weekly_mock_attempted:
+            weekly_mock_score = b1_mock_total(mock_attempts[0])
     elif dashboard.level == 'B2':
         draft, mistake_rows, listening_results, excluded = parallel_reads(
             read_draft, read_mistakes,
@@ -615,6 +618,7 @@ def home(request: HttpRequest) -> HttpResponse:
             "mistake_count": mistake_count,
             "recommended_focus": recommended_focus,
             "weekly_mock_attempted": weekly_mock_attempted,
+            "weekly_mock_score": weekly_mock_score,
             "b2_followup": b2_followup,
             "b1_exam_prep": build_b1_exam_prep(
                 timezone.localdate(), b1_module_results
