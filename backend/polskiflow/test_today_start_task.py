@@ -113,6 +113,7 @@ class TodayStartTaskTests(TestCase):
                     page = self.page([self.task("next")], level="B1")
                 self.assertEqual(page.context["weekly_mock_attempted"], shown)
                 self.assertContains(page, "Есть попытка за эту неделю", count=int(shown))
+                self.assertContains(page, 'href="/exam/b1/#exam-results-title"', count=int(shown))
         load.assert_called_with("fixture", "learner", limit=1)
         load.reset_mock()
         self.page([self.task("next")], level="A2")
