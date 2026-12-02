@@ -78,6 +78,9 @@
       {% if weekly_mock_attempted %}
       · <a href="{% url 'b1-exam-prep' %}#exam-results-title">{% translate "Есть попытка за эту неделю" %}{% if weekly_mock_score %} · {{ weekly_mock_score.correct|ui_text }} {% translate "из" %} {{ weekly_mock_score.total|ui_text }}{% endif %}</a>
       {% endif %}
+      {% if previous_week_mock_score %}
+      · {% translate "Прошлая неделя" %} · {{ previous_week_mock_score.correct|ui_text }} {% translate "из" %} {{ previous_week_mock_score.total|ui_text }}
+      {% endif %}
     </p>
   {% endif %}
 

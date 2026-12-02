@@ -108,10 +108,11 @@ class TodayStartTaskTests(TestCase):
             (None, False),
         ):
             with self.subTest(attempted_at=attempted_at):
-                load.return_value = [{
+                score = {
                     "attempted_at": attempted_at, "listening_correct": 0,
                     "reading_correct": 1, "grammar_correct": 2,
-                }] if attempted_at else None
+                }
+                load.side_effect = lambda *_args, window=None, **_kwargs: [score] if attempted_at and window is None else None
                 with patch("polskiflow.auth_views.timezone.localdate", side_effect=lambda timestamp=None: timestamp.date() if timestamp else date(2026, 12, 1)):
                     page = self.page([self.task("next")], level="B1")
                 self.assertEqual(page.context["weekly_mock_attempted"], shown)
@@ -119,7 +120,23 @@ class TodayStartTaskTests(TestCase):
                 self.assertContains(page, "Есть попытка за эту неделю · 3 из 7", count=int(shown))
                 self.assertContains(page, "Есть попытка за эту неделю", count=int(shown))
                 self.assertContains(page, 'href="/exam/b1/#exam-results-title"', count=int(shown))
-        load.assert_called_with("fixture", "learner", limit=1)
+        load.assert_any_call("fixture", "learner", limit=1)
         load.reset_mock()
         self.page([self.task("next")], level="A2")
         load.assert_not_called()
+
+    @patch("polskiflow.auth_views.load_b1_mock_attempts")
+    def test_today_shows_previous_week_score_from_a_separate_bounded_read(self, load):
+        def attempts(_token, _owner, *, limit, window=None):
+            self.assertEqual(limit, 1)
+            if window:
+                self.assertEqual(tuple(day.date() for day in window), (date(2026, 11, 23), date(2026, 11, 30)))
+                return [{"listening_correct": 1, "reading_correct": 1, "grammar_correct": 3}]
+            return [{"attempted_at": "2026-12-01T10:00:00Z",
+                     "listening_correct": 0, "reading_correct": 1, "grammar_correct": 2}]
+
+        load.side_effect = attempts
+        with patch("polskiflow.auth_views.timezone.localdate", side_effect=lambda timestamp=None: timestamp.date() if timestamp else date(2026, 12, 1)):
+            page = self.page([self.task("next")], level="B1")
+        self.assertContains(page, "Есть попытка за эту неделю · 3 из 7")
+        self.assertContains(page, "Прошлая неделя · 5 из 7")

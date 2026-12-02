@@ -2,7 +2,7 @@
 
 from collections import Counter
 from dataclasses import replace
-from datetime import datetime
+from datetime import datetime, time, timedelta
 from functools import partial, wraps
 from urllib.parse import urlencode
 
@@ -534,13 +534,23 @@ def home(request: HttpRequest) -> HttpResponse:
     b2_followup = None
     weekly_mock_attempted = False
     weekly_mock_score = None
+    previous_week_mock_score = None
     account = (request.supabase_access_token, request.supabase_user.id)
     read_draft = partial(load_latest_lesson_draft, *account)
     read_mistakes = partial(load_mistakes, *account)
     if dashboard.level == "B1":
-        draft, mistake_rows, mock_attempts = parallel_reads(
-            read_draft, read_mistakes, partial(load_b1_mock_attempts, *account, limit=1),
+        today = timezone.localdate()
+        week_start = today - timedelta(days=today.weekday())
+        previous_week = (
+            timezone.make_aware(datetime.combine(week_start - timedelta(days=7), time.min)),
+            timezone.make_aware(datetime.combine(week_start, time.min)),
         )
+        draft, mistake_rows, mock_attempts, previous_attempts = parallel_reads(
+            read_draft, read_mistakes, partial(load_b1_mock_attempts, *account, limit=1),
+            partial(load_b1_mock_attempts, *account, limit=1, window=previous_week),
+        )
+        if previous_attempts:
+            previous_week_mock_score = b1_mock_total(previous_attempts[0])
         if mock_attempts:
             value = mock_attempts[0].get("attempted_at")
             try:
@@ -549,7 +559,6 @@ def home(request: HttpRequest) -> HttpResponse:
                 timestamp = None
             if timestamp and timezone.is_aware(timestamp):
                 attempted_on = timezone.localdate(timestamp)
-                today = timezone.localdate()
                 weekly_mock_attempted = attempted_on <= today and attempted_on.isocalendar()[:2] == today.isocalendar()[:2]
         if weekly_mock_attempted:
             weekly_mock_score = b1_mock_total(mock_attempts[0])
@@ -619,6 +628,7 @@ def home(request: HttpRequest) -> HttpResponse:
             "recommended_focus": recommended_focus,
             "weekly_mock_attempted": weekly_mock_attempted,
             "weekly_mock_score": weekly_mock_score,
+            "previous_week_mock_score": previous_week_mock_score,
             "b2_followup": b2_followup,
             "b1_exam_prep": build_b1_exam_prep(
                 timezone.localdate(), b1_module_results

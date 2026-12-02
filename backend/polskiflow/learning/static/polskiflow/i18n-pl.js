@@ -3151,6 +3151,7 @@ window.PolskiFlowPolishMessages = {
   "Прочитать текст и сохранить слово": "Przeczytaj tekst i zapisz słowo",
   "Прошедшее время": "Czas przeszły",
   "Прошедшие выходные": "Miniony weekend",
+  "Прошлая неделя": "Poprzedni tydzień",
   "Прямое объединение было бы некорректным.": "Bezpośrednie połączenie byłoby niepoprawne.",
   "Психология и отношения": "Psychologia i relacje",
   "Публикация и источник": "Publikacja i źródło",

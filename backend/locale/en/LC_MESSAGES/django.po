@@ -17928,3 +17928,6 @@ msgstr "Reported yes–no questions"
 
 msgid "Есть попытка за эту неделю"
 msgstr "Attempt recorded this week"
+
+msgid "Прошлая неделя"
+msgstr "Last week"
