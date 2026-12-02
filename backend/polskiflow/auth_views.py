@@ -576,6 +576,10 @@ def home(request: HttpRequest) -> HttpResponse:
         draft, mistake_rows = parallel_reads(
             read_draft, read_mistakes,
         )
+    weekly_mock_delta = None
+    if weekly_mock_score and previous_week_mock_score:
+        delta = weekly_mock_score["correct"] - previous_week_mock_score["correct"]
+        weekly_mock_delta = f"{delta:+d}" if delta else "0"
     lesson_map = {item["id"]: item for item in catalog}
     mistake_keys = {
         (row["lesson_id"], row["question_position"])
@@ -629,6 +633,7 @@ def home(request: HttpRequest) -> HttpResponse:
             "weekly_mock_attempted": weekly_mock_attempted,
             "weekly_mock_score": weekly_mock_score,
             "previous_week_mock_score": previous_week_mock_score,
+            "weekly_mock_delta": weekly_mock_delta,
             "b2_followup": b2_followup,
             "b1_exam_prep": build_b1_exam_prep(
                 timezone.localdate(), b1_module_results

@@ -116,6 +116,7 @@ class TodayStartTaskTests(TestCase):
                 with patch("polskiflow.auth_views.timezone.localdate", side_effect=lambda timestamp=None: timestamp.date() if timestamp else date(2026, 12, 1)):
                     page = self.page([self.task("next")], level="B1")
                 self.assertEqual(page.context["weekly_mock_attempted"], shown)
+                self.assertNotContains(page, 'class="weekly-mock-delta"')
                 self.assertEqual(page.context["weekly_mock_score"], {"correct": 3, "total": 7} if shown else None)
                 self.assertContains(page, "Есть попытка за эту неделю · 3 из 7", count=int(shown))
                 self.assertContains(page, "Есть попытка за эту неделю", count=int(shown))
@@ -133,10 +134,13 @@ class TodayStartTaskTests(TestCase):
                 self.assertEqual(tuple(day.date() for day in window), (date(2026, 11, 23), date(2026, 11, 30)))
                 return [{"listening_correct": 1, "reading_correct": 1, "grammar_correct": 3}]
             return [{"attempted_at": "2026-12-01T10:00:00Z",
-                     "listening_correct": 0, "reading_correct": 1, "grammar_correct": 2}]
+                     "listening_correct": 1, "reading_correct": 2, "grammar_correct": grammar_correct}]
 
         load.side_effect = attempts
         with patch("polskiflow.auth_views.timezone.localdate", side_effect=lambda timestamp=None: timestamp.date() if timestamp else date(2026, 12, 1)):
-            page = self.page([self.task("next")], level="B1")
-        self.assertContains(page, "Есть попытка за эту неделю · 3 из 7")
-        self.assertContains(page, "Прошлая неделя · 5 из 7")
+            for grammar_correct, label in ((0, "-2"), (2, "0"), (3, "+1")):
+                with self.subTest(label=label):
+                    page = self.page([self.task("next")], level="B1")
+                    self.assertContains(page, f"Есть попытка за эту неделю · {3 + grammar_correct} из 7")
+                    self.assertContains(page, "Прошлая неделя · 5 из 7")
+                    self.assertContains(page, f"Разница в баллах {label}")

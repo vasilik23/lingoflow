@@ -3194,6 +3194,7 @@ window.PolskiFlowPolishMessages = {
   "Различие": "Różnica",
   "Различить уступку и основной вывод": "Rozróżnij ustępstwo i główny wniosek",
   "Разница 12 от исходных 120 составляет 10%.": "Różnica 12 w stosunku do początkowych 120 wynosi 10%.",
+  "Разница в баллах": "Różnica punktów",
   "Разница долей равна 10 процентным пунктам.": "Różnica udziałów wynosi 10 punktów procentowych.",
   "Разобрать подтверждённый текст": "Przeanalizuj potwierdzony tekst",
   "Разрешаю отправить этот текст и задание в Groq для проверки.": "Zgadzam się na przesłanie tego tekstu i zadania do Groq w celu oceny.",

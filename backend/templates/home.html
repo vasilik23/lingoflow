@@ -81,6 +81,9 @@
       {% if previous_week_mock_score %}
       · {% translate "Прошлая неделя" %} · {{ previous_week_mock_score.correct|ui_text }} {% translate "из" %} {{ previous_week_mock_score.total|ui_text }}
       {% endif %}
+      {% if weekly_mock_delta != None %}
+      · <span class="weekly-mock-delta">{% translate "Разница в баллах" %} {{ weekly_mock_delta }}</span>
+      {% endif %}
     </p>
   {% endif %}
 
