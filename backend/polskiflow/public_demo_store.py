@@ -4,9 +4,9 @@ from polskiflow.learning.models import Lesson, Question
 DEMO_LESSONS = {'A1': 'grammar', 'A2': 'past-grammar', 'B1': 'b1edu-grammar'}
 
 
-def load_demo_lesson(level):
+def load_demo_lesson(level, *, lesson_id=None):
     lesson = Lesson.objects.filter(
-        id=DEMO_LESSONS[level], is_active=True, topic__is_active=True,
+        id=lesson_id or DEMO_LESSONS[level], is_active=True, topic__is_active=True,
         topic__course__is_active=True, topic__course__level=level,
     ).values('id', 'title', 'theory_title', 'theory_sections', 'minutes').first()
     if not lesson or not lesson['theory_sections']:

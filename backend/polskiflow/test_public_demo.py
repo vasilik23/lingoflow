@@ -182,7 +182,9 @@ class PublicMeetingMissionTests(TestCase):
         result = self.client.post(self.url, {"step": "2", "answer": "0"})
         self.assertContains(result, 'id="mission-draft"')
         self.assertContains(result, "przełożyć spotkanie na środę")
-        self.assertContains(result, 'href="/register/?next=%2Flesson%2Fb1edu-grammar%2F"')
+        self.assertContains(result, 'href="/register/?next=%2Flesson%2Fb1work-grammar%2F"')
+        self.assertContains(result, 'href="/login/?next=%2Flesson%2Fb1work-grammar%2F"')
+        self.assertContains(result, "Условное наклонение и формальный регистр")
         self.assertEqual(result["Cache-Control"], "private, no-store")
 
     def test_correct_first_choice_goes_directly_to_transfer(self):
