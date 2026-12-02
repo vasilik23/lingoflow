@@ -49,7 +49,10 @@ def lesson(request: HttpRequest, lesson_id: str) -> HttpResponse:
     draft = load_lesson_draft(request.supabase_access_token, request.supabase_user.id, lesson_id)
     index, score = _valid_draft_state(draft, lesson_id, lesson_kind)
     context = _lesson_page_context(
-        request, lesson_task, lesson_id, lesson_kind, {"resume_notice": index > 0}
+        request, lesson_task, lesson_id, lesson_kind, {
+            "resume_notice": index > 0,
+            "meeting_request_example": lesson_id == "b1work-grammar" and request.GET.get("from") == "meeting-mission",
+        }
     )
     if lesson_kind in {"words", "review"}:
         context.update(_flashcard_context(lesson_id, lesson_kind, index, score, False))

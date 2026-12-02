@@ -9,6 +9,7 @@ from django.test import Client, TestCase
 from django.utils.translation import override
 from polskiflow.learning.templatetags.ui import ui_text
 
+from polskiflow.auth import ACCESS_COOKIE, SupabaseUser
 from polskiflow.domain.public_demo import DEMO_SALT, demo_version
 from polskiflow.public_demo_store import load_demo_lesson
 from polskiflow.learning.models import Lesson, Question
@@ -182,8 +183,8 @@ class PublicMeetingMissionTests(TestCase):
         result = self.client.post(self.url, {"step": "2", "answer": "0"})
         self.assertContains(result, 'id="mission-draft"')
         self.assertContains(result, "przełożyć spotkanie na środę")
-        self.assertContains(result, 'href="/register/?next=%2Flesson%2Fb1work-grammar%2F"')
-        self.assertContains(result, 'href="/login/?next=%2Flesson%2Fb1work-grammar%2F"')
+        self.assertContains(result, 'href="/register/?next=%2Flesson%2Fb1work-grammar%2F%3Ffrom%3Dmeeting-mission%23meeting-request-example"')
+        self.assertContains(result, 'href="/login/?next=%2Flesson%2Fb1work-grammar%2F%3Ffrom%3Dmeeting-mission%23meeting-request-example"')
         self.assertContains(result, "Условное наклонение и формальный регистр")
         self.assertEqual(result["Cache-Control"], "private, no-store")
 
@@ -224,3 +225,20 @@ class PublicMeetingMissionTests(TestCase):
         self.assertLess(html.index('id="mission-draft"'), html.index('id="mission-revision"'))
         self.assertLess(html.index('id="mission-revision"'), html.index("Compare with the example"))
         self.assertNotContains(result, 'name="revision"')
+
+    @patch("polskiflow.lesson_views.load_lesson_draft")
+    @patch("polskiflow.auth.authenticate_access_token", return_value=SupabaseUser("learner", "qa@example.test"))
+    def test_meeting_mission_example_preserves_theory_and_resume(self, _auth, load):
+        self.client.cookies[ACCESS_COOKIE] = "access"
+        path = "/lesson/b1work-grammar/"
+        anchor = 'id="meeting-request-example"'
+        load.return_value = None
+        self.assertNotContains(self.client.get(path), anchor)
+        fresh = self.client.get(path, {"from": "meeting-mission"})
+        self.assertContains(fresh, anchor)
+        self.assertContains(fresh, "Czy moglibyśmy przełożyć spotkanie na czwartek?")
+        self.assertContains(fresh, 'name="action" value="start"')
+        load.return_value = {"lesson_kind": "grammar", "step_index": 2, "score": 1}
+        resumed = self.client.get(path, {"from": "meeting-mission"})
+        self.assertContains(resumed, anchor)
+        self.assertTrue(resumed.context["resume_practice"])
