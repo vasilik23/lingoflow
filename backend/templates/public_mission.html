@@ -60,7 +60,7 @@
         <a class="complete-next" href="{% if request.supabase_user %}{{ lesson_url }}{% else %}{% url 'register' %}?next={{ lesson_url|urlencode:"" }}{% endif %}">
           <span class="complete-next-copy">
             <small>{% if request.supabase_user %}{% translate "Следующий материал" %}{% else %}{% translate "Создать аккаунт" %}{% endif %}</small>
-            <strong lang="{{ next_lesson.title|learning_language }}">{{ next_lesson.title|ui_text }}</strong>
+            <strong lang="{{ next_lesson.theory_title|learning_language }}">{{ next_lesson.theory_title|ui_text }}</strong>
             <small>~{{ next_lesson.minutes }} {% translate "мин" %}</small>
           </span>
         </a>

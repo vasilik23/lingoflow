@@ -117,7 +117,7 @@ def meeting_mission(request):
             status = 400
     return render(request, "public_mission.html", {
         "mission": copy, "step": step, "feedback": feedback,
-        "next_lesson": load_demo_lesson("B1") if step == 3 else None,
+        "next_lesson": load_demo_lesson("B1", lesson_id="b1work-grammar") if step == 3 else None,
         "listening_transcript": LISTENING_TRANSCRIPT if step == 3 else None,
         "options": QUESTIONS[step] if step < len(QUESTIONS) else (),
     }, status=status)
