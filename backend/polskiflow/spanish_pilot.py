@@ -154,6 +154,7 @@ def spanish_study_state(request):
     remote = account_rows or {}
     today = timezone.localdate()
     lessons = []
+    by_level = {}
     for lesson in LESSONS:
         labels = lesson.localized()
         browser = local.get(lesson.id, LocalStudy())
@@ -161,8 +162,9 @@ def spanish_study_state(request):
         due = (account.due_on if account else None) or browser.due_on
         completed = bool((account.completed_on if account else None) or browser.completed_on or due)
         resume = browser.phase if browser.phase in RESUME_STEPS and not completed else "start"
-        lessons.append({
+        item = {
             "id": lesson.id,
+            "level": lesson.level,
             "title": labels["title"],
             "summary": labels["summary"],
             "url": _url(lesson),
@@ -173,11 +175,22 @@ def spanish_study_state(request):
             "progress_started": bool(resume != "start" or completed),
             "due": due,
             "review_ready": due is not None and due <= today,
-        })
+        }
+        lessons.append(item)
+        by_level.setdefault(lesson.level, []).append(item)
+    unfinished = [lesson for lesson in lessons if not lesson["completed"]]
+    # Once learners choose A2, recommend another A2 lesson without requiring A1.
+    started_a2 = any(item["progress_started"] for item in by_level.get("A2", ()))
+    pending_a2 = [item for item in unfinished if item["level"] == "A2"]
+    candidates = pending_a2 if started_a2 and pending_a2 else unfinished
+    next_lesson = next((item for item in candidates if item["progress_started"]), None)
+    if next_lesson is None and candidates:
+        next_lesson = candidates[0]
     return {
         "lessons": lessons,
+        "lesson_groups": by_level,
         "unavailable": bool(key and account_rows is None),
-        "next_lesson": next((lesson for lesson in lessons if not lesson["completed"]), None),
+        "next_lesson": next_lesson,
         "due_lessons": sorted((lesson for lesson in lessons if lesson["review_ready"]), key=lambda item: item["due"]),
         "upcoming_lessons": sorted((lesson for lesson in lessons if lesson["due"] and not lesson["review_ready"]), key=lambda item: item["due"]),
     }
@@ -289,7 +302,7 @@ def _render(request, lesson, phase, due, owner_key, *, account=False, sync_error
         "open_to_learners": settings.SPANISH_CAFE_PILOT_OPEN_TO_LEARNERS,
         "lesson": lesson,
         "labels": labels,
-        "ui": ui_copy(),
+        "ui": ui_copy(lesson),
         "question_key": question_key,
         "question": labels[f"{question_key}_question"] if question_index is not None else "",
         "choices": lesson.choice_groups[question_index] if question_index is not None else (),

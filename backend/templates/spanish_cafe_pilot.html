@@ -5,7 +5,7 @@
 {% block content %}
 <div class="lesson-shell spanish-lesson">
   <header class="lesson-header">
-    <a class="back-button" href="{% if study_mode.selected.code == 'es' %}{% url 'learn-hub' %}{% else %}{% url 'home' %}{% endif %}" aria-label="{% if study_mode.selected.code == 'es' %}{{ ui.back }}{% else %}{% translate 'Вернуться к польскому' %}{% endif %}">←</a>
+    <a class="back-button" href="{% if study_mode.selected.code == 'es' %}{% url 'learn-hub' %}{% if lesson.level == 'A2' %}#study-level-A2{% endif %}{% else %}{% url 'home' %}{% endif %}" aria-label="{% if study_mode.selected.code == 'es' %}{{ ui.back }}{% else %}{% translate 'Вернуться к польскому' %}{% endif %}">←</a>
     <span class="lesson-session-meta">{{ ui.lesson_title }}{% if not open_to_learners %} · {% translate "Закрытый пилот" %}{% elif study_mode.selected.code != "es" %} · {% translate "Пробный урок" %}{% endif %}</span>
   </header>
   <section class="card lesson-workspace" aria-labelledby="cafe-title">
@@ -25,6 +25,7 @@
     {% elif question %}
       <p class="progress-label">{{ ui.step_choice }} · {{ ui.retry }}</p>
       <p role="status" tabindex="-1" autofocus>{% if phase == "retry-again" %}{{ labels.retry_again }}{% else %}{{ labels.retry_hint }}{% endif %}</p>
+      {% if lesson.level == "A2" %}{% include "partials/spanish_dialogue.html" %}{% endif %}
     {% endif %}
 
     {% if phase == "review" %}
@@ -46,7 +47,13 @@
       <details class="study-answer">
         <summary>{{ ui.compare }}</summary>
         <p lang="es">{{ lesson.answer }}</p>
+        {% if labels.write_checklist %}
+        <ul class="study-write-checklist">
+          {% for item in labels.write_checklist %}<li>{{ item }}</li>{% endfor %}
+        </ul>
+        {% else %}
         <p>{{ labels.write_check }}</p>
+        {% endif %}
       </details>
       <form method="post" class="public-demo-form">
         {% csrf_token %}
@@ -80,7 +87,7 @@
     {% endif %}
     <div class="study-actions lesson-footer-actions">
       {% if study_mode.selected.code == "es" %}
-        {% if phase == "done" or phase == "review" %}<a class="compact-button secondary" href="{% url 'learn-hub' %}">{{ ui.back }}</a>{% endif %}
+        {% if phase == "done" or phase == "review" %}<a class="compact-button secondary" href="{% url 'learn-hub' %}{% if lesson.level == 'A2' %}#study-level-A2{% endif %}">{{ ui.back }}</a>{% endif %}
       {% else %}
         <a class="compact-button secondary" href="{% url 'home' %}">{% translate "Вернуться к польскому" %}</a>
       {% endif %}
