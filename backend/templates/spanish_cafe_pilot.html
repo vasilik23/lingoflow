@@ -1,0 +1,67 @@
+{% extends "server_translated_base.html" %}
+{% block title %}Заказать в кафе · LingoFlow{% endblock %}
+{% block body_class %}public-page{% endblock %}
+{% block content %}
+<div class="public-shell">
+  <section class="card onboarding-form" lang="ru" aria-labelledby="cafe-title">
+    <p class="eyebrow">Испанский A1 · {% if open_to_learners %}Пробный урок{% else %}Закрытый пилот{% endif %}</p>
+    <h1 id="cafe-title">Заказать в кафе</h1>
+    {% if phase == "start" %}
+      <p class="muted">Шаг 1 из 3 · Сделай заказ</p>
+      <p>Ты в кафе. Бариста спрашивает:</p>
+      <p lang="es"><strong>Hola, ¿qué te pongo?</strong></p>
+      <p>Привет! Что тебе подать?</p>
+    {% elif question %}
+      <p class="muted">Шаг 1 из 3 · Попробуй ещё раз</p>
+      <p role="status">{% if phase == "retry-again" %}Подсказка: лимон нужно добавить, а не убрать.{% else %}<span lang="es">Café solo</span> здесь означает чёрный кофе, без молока.{% endif %}</p>
+      <p><span lang="es">Con</span> значит «с»: <span lang="es">con leche</span> — с молоком, <span lang="es">con limón</span> — с лимоном.</p>
+    {% endif %}
+
+    {% if question %}
+      <form method="post" class="public-demo-form">
+        {% csrf_token %}
+        <input type="hidden" name="action" value="{{ question_key }}">
+        <fieldset>
+          <legend>{{ question }}</legend>
+          {% for choice in choices %}
+            <label lang="es"><input type="radio" name="answer" value="{{ forloop.counter0 }}" required> {{ choice }}</label>
+          {% endfor %}
+        </fieldset>
+        <button type="submit">Проверить ответ</button>
+      </form>
+    {% elif phase == "write" %}
+      <p class="muted">Шаг 2 из 3 · Составь свой заказ</p>
+      <p role="status">Верно. Теперь составь фразу без вариантов.</p>
+      <label for="cafe-draft">Попроси чай и стакан воды.</label>
+      <textarea id="cafe-draft" rows="3" lang="es" autocomplete="off" placeholder="Напиши по-испански"></textarea>
+      <details>
+        <summary>Сравнить с примером</summary>
+        <p lang="es">Un té y un vaso de agua, por favor.</p>
+        <p>Проверь, что попросил и чай, и воду. Текст никуда не отправляется и автоматически не оценивается.</p>
+      </details>
+      <form method="post" class="public-demo-form">
+        {% csrf_token %}
+        <button type="submit" name="action" value="save">{% if due %}Открыть испанское повторение{% else %}Сохранить фразу на завтра{% endif %}</button>
+      </form>
+    {% else %}
+      <p class="muted">Шаг 3 из 3 · Повторение</p>
+      {% if review_ready %}
+        <h2>Пора повторить фразу</h2>
+        <p>Как попросить кофе с молоком?</p>
+        <details><summary>Показать ответ</summary><p lang="es">{{ phrase }}</p></details>
+        <form method="post">
+          {% csrf_token %}
+          <button type="submit" name="action" value="reviewed">Повторил</button>
+        </form>
+      {% else %}
+        <h2>Теперь ты можешь сделать простой заказ</h2>
+        <p role="status">Фраза сохранена в испанском повторении на {{ due|date:"d.m.Y" }}.</p>
+        <p lang="es">{{ phrase }}</p>
+      {% endif %}
+      <p class="muted">Пилот сохраняет одну фразу в этом браузере для этого аккаунта. Польский словарь и прогресс не меняются.</p>
+    {% endif %}
+    <p><a href="{% url 'home' %}">Вернуться к польскому</a></p>
+    {% if due and phase != "done" %}<p><a href="?phase=done">Испанское повторение</a></p>{% endif %}
+  </section>
+</div>
+{% endblock %}

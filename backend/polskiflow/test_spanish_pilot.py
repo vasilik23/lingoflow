@@ -1,0 +1,130 @@
+from datetime import date
+from unittest.mock import patch
+
+from django.test import Client, TestCase, override_settings
+from django.urls import reverse
+
+from polskiflow.auth import SupabaseUser
+from polskiflow.spanish_pilot import COOKIE_NAME, COOKIE_PATH
+
+OWNER = "eb3a9699-6dee-4820-9071-1417c2d5a659"
+SECOND = "25eff205-50af-46cf-a20d-8701c9a0b6d2"
+OUTSIDER = "b62c7fea-64fc-4eee-b39d-9b62750405d7"
+
+
+@override_settings(
+    SPANISH_CAFE_PILOT_ENABLED=True,
+    SPANISH_CAFE_PILOT_OPEN_TO_LEARNERS=False,
+    SPANISH_CAFE_PILOT_USERS=frozenset({OWNER, SECOND}),
+    AUTH_COOKIE_SECURE=True,
+)
+class SpanishCafePilotTests(TestCase):
+    def setUp(self):
+        self.url = reverse("spanish-cafe-pilot")
+        auth = patch(
+            "polskiflow.auth.authenticate_access_token",
+            side_effect=lambda token: SupabaseUser(token, "learner@example.test"),
+        )
+        self.addCleanup(auth.stop)
+        auth.start()
+
+    def get(self, phase="", user=OWNER, client=None):
+        target = self.url + (f"?phase={phase}" if phase else "")
+        return (client or self.client).get(target, HTTP_AUTHORIZATION=f"Bearer {user}")
+
+    def post(self, action, answer="", phase="", user=OWNER):
+        target = self.url + (f"?phase={phase}" if phase else "")
+        return self.client.post(target, {"action": action, "answer": answer},
+                                HTTP_AUTHORIZATION=f"Bearer {user}")
+
+    def assert_phase(self, response, phase):
+        self.assertRedirects(response, self.url + f"?phase={phase}", fetch_redirect_response=False)
+
+    @override_settings(SPANISH_CAFE_PILOT_ENABLED=False)
+    def test_flag_disabled_for_everyone(self):
+        self.assertEqual(self.get().status_code, 404)
+        self.assertEqual(self.client.get(self.url).status_code, 404)
+
+    @override_settings(
+        SPANISH_CAFE_PILOT_OPEN_TO_LEARNERS=True,
+        SPANISH_CAFE_PILOT_ENABLED=False,
+        SPANISH_CAFE_PILOT_USERS=frozenset(),
+    )
+    def test_open_release_accepts_any_signed_in_learner_but_not_guests(self):
+        self.assertEqual(self.client.get(self.url).status_code, 302)
+        self.assertContains(self.get(user=OUTSIDER), "Пробный урок")
+        self.assert_phase(self.post("save", phase="write", user=OUTSIDER), "done")
+        self.assert_phase(self.get("done"), "write")
+        self.assertContains(self.get("done", user=OUTSIDER), "Фраза сохранена")
+
+    def test_requires_an_allowlisted_signed_in_user(self):
+        self.assertRedirects(self.client.get(self.url),
+                             f"{reverse('login')}?next=%2Fpilot%2Fes%2Fa1%2Fcafe%2F",
+                             fetch_redirect_response=False)
+        self.assertEqual(self.get(user=OUTSIDER).status_code, 404)
+        response = self.get()
+        self.assertContains(response, "Hola, ¿qué te pongo?")
+        self.assertIn("no-store", response.headers["Cache-Control"])
+        self.assertIn("noindex", response.headers["X-Robots-Tag"])
+
+    def test_mission_wrong_retry_write_save_refresh_and_review_tomorrow(self):
+        self.assert_phase(self.post("start", "1"), "retry")
+        self.assertContains(self.get("retry"), "Как заказать чай с лимоном?")
+        self.assert_phase(self.post("retry", "0"), "retry-again")
+        self.assertContains(self.get("retry-again"), "Подсказка:")
+        self.assert_phase(self.post("retry", "1"), "write")
+        self.assertContains(self.get("write"), "Un té y un vaso de agua, por favor.")
+        with patch("polskiflow.spanish_pilot.timezone.localdate", return_value=date(2026, 12, 2)):
+            saved = self.post("save", phase="write")
+            self.assert_phase(saved, "done")
+            cookie = next(c for k, c in saved.cookies.items() if k.startswith(COOKIE_NAME))
+            self.assertEqual(cookie["path"], COOKIE_PATH)
+            self.assertTrue(cookie["secure"])
+            self.assertTrue(cookie["httponly"])
+            self.assertContains(self.get("done"), "03.12.2026")
+            self.assertFalse(self.post("save", phase="write").cookies)
+            self.assertEqual(self.post("reviewed", phase="done").status_code, 400)
+        with patch("polskiflow.spanish_pilot.timezone.localdate", return_value=date(2026, 12, 3)):
+            self.assertContains(self.get("done"), "Пора повторить фразу")
+            self.assert_phase(self.post("reviewed", phase="done"), "done")
+            self.assertContains(self.get("done"), "04.12.2026")
+            self.assertEqual(self.post("reviewed", phase="done").status_code, 400)
+
+    def test_two_accounts_and_polish_route_do_not_share_a_saved_review(self):
+        with patch("polskiflow.spanish_pilot.timezone.localdate", return_value=date(2026, 12, 2)):
+            polish_before = self.get_polish_home()
+            self.assert_phase(self.post("save", phase="write"), "done")
+            self.assert_phase(self.get("done", user=SECOND), "write")
+            with patch("polskiflow.spanish_pilot.timezone.localdate", return_value=date(2026, 12, 4)):
+                self.assert_phase(self.post("save", phase="write", user=SECOND), "done")
+                self.assertContains(self.get("done", user=SECOND), "05.12.2026")
+            self.assertContains(self.get("done"), "03.12.2026")
+            self.assertContains(self.get("done"), f'href="{reverse("home")}"')
+            # The existing Polish entry point still reads the same learner stores.
+            polish_after = self.get_polish_home()
+            for field in ("tasks", "completed_count", "progress_percent"):
+                self.assertEqual(polish_before.context[field], polish_after.context[field])
+            self.assertNotContains(polish_after, "Un café con leche, por favor.")
+            self.assertNotContains(polish_after, "Испанский A1")
+
+    def get_polish_home(self):
+        response = self.client.get(reverse("home"), HTTP_AUTHORIZATION=f"Bearer {OWNER}")
+        self.assertEqual(response.status_code, 200)
+        return response
+
+    def test_tampered_review_is_not_accepted(self):
+        self.assert_phase(self.post("save", phase="write"), "done")
+        cookie = next(k for k in self.client.cookies if k.startswith(COOKIE_NAME))
+        self.client.cookies[cookie] = self.client.cookies[cookie].value + "tampered"
+        self.assert_phase(self.get("done"), "write")
+
+    def test_invalid_submission_and_missing_csrf_do_not_write(self):
+        self.assertEqual(self.post("start", "9").status_code, 400)
+        self.assert_phase(self.post("start", "0"), "write")
+        self.assertEqual(self.post("save").status_code, 400)
+        client = Client(enforce_csrf_checks=True)
+        self.assertEqual(
+            client.post(self.url + "?phase=write", {"action": "save"},
+                        HTTP_AUTHORIZATION=f"Bearer {OWNER}").status_code,
+            403,
+        )
