@@ -17934,3 +17934,102 @@ msgstr "Last week"
 
 msgid "Разница в баллах"
 msgstr "Point difference"
+
+msgid "Заказать в кафе"
+msgstr "Ordering at a café"
+
+msgid "Испанский A1"
+msgstr "Spanish A1"
+
+msgid "Пробный урок"
+msgstr "Sample lesson"
+
+msgid "Закрытый пилот"
+msgstr "Private pilot"
+
+msgid "Шаг 1 из 3 · Сделай заказ"
+msgstr "Step 1 of 3 · Place an order"
+
+msgid "Ты в кафе. Бариста спрашивает:"
+msgstr "You’re at a café. The barista asks:"
+
+msgid "Привет! Что тебе подать?"
+msgstr "Hi! What can I get you?"
+
+msgid "Шаг 1 из 3 · Попробуй ещё раз"
+msgstr "Step 1 of 3 · Try again"
+
+msgid "Подсказка: лимон нужно добавить, а не убрать."
+msgstr "Hint: Ask for tea with lemon."
+
+msgid "<span lang=\"es\">Café solo</span> здесь означает чёрный кофе, без молока."
+msgstr "Here, <span lang=\"es\">café solo</span> means black coffee without milk."
+
+msgid "<span lang=\"es\">Con</span> значит «с»: <span lang=\"es\">con leche</span> — с молоком, <span lang=\"es\">con limón</span> — с лимоном."
+msgstr "<span lang=\"es\">Con</span> means “with”: <span lang=\"es\">con leche</span> means “with milk” and <span lang=\"es\">con limón</span> means “with lemon”."
+
+msgid "Шаг 2 из 3 · Составь свой заказ"
+msgstr "Step 2 of 3 · Write your own order"
+
+msgid "Верно. Теперь составь фразу без вариантов."
+msgstr "Correct. Now write your own phrase without answer choices."
+
+msgid "Попроси чай и стакан воды."
+msgstr "Ask for tea and a glass of water."
+
+msgid "Напиши по-испански"
+msgstr "Write in Spanish"
+
+msgid "Сравнить с примером"
+msgstr "Compare with the example"
+
+msgid "Проверь, что попросил и чай, и воду. Текст никуда не отправляется и автоматически не оценивается."
+msgstr "Check that you asked for both tea and water. Your text stays in the browser and isn’t graded automatically."
+
+msgid "Открыть испанское повторение"
+msgstr "Open Spanish review"
+
+msgid "Сохранить фразу на завтра"
+msgstr "Save phrase for tomorrow"
+
+msgid "Шаг 3 из 3 · Повторение"
+msgstr "Step 3 of 3 · Review"
+
+msgid "Пора повторить фразу"
+msgstr "Time to review the phrase"
+
+msgid "Как попросить кофе с молоком?"
+msgstr "How do you ask for coffee with milk?"
+
+msgid "Показать ответ"
+msgstr "Show answer"
+
+msgid "Повторил"
+msgstr "Mark as reviewed"
+
+msgid "Теперь ты можешь сделать простой заказ"
+msgstr "You can now place a simple order"
+
+msgid "Фраза сохранена в испанском повторении на %(review_date)s."
+msgstr "The phrase is saved for Spanish review on %(review_date)s."
+
+msgid "Пилот сохраняет одну фразу в этом браузере для этого аккаунта. Польский словарь и прогресс не меняются."
+msgstr "The pilot saves one phrase for this account in this browser. Your Polish vocabulary and progress stay the same."
+
+msgid "Вернуться к польскому"
+msgstr "Return to Polish"
+
+msgid "Испанское повторение"
+msgstr "Spanish review"
+
+msgid "Как заказать кофе с молоком?"
+msgstr "How do you order coffee with milk?"
+
+msgid "Как заказать чай с лимоном?"
+msgstr "How do you order tea with lemon?"
+
+msgid "Выбери один из вариантов."
+msgstr "Choose one of the answers."
+
+msgid "Этот шаг сейчас недоступен."
+msgstr "This step is unavailable right now."

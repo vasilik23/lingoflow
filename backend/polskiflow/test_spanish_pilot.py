@@ -111,6 +111,36 @@ class SpanishCafePilotTests(TestCase):
             self.assertNotContains(polish_after, "Un café con leche, por favor.")
             self.assertNotContains(polish_after, "Испанский A1")
 
+    def test_instruction_and_review_follow_interface_language(self):
+        for language, title, instruction, retry_hint, write_prompt, saved, review, reviewed in (
+            ("pl", "Zamówienie w kawiarni", "Jak zamówić kawę z mlekiem?",
+             "oznacza tu czarną kawę bez mleka", "Poproś o herbatę i szklankę wody.",
+             "Zwrot jest zapisany", "Czas powtórzyć zwrot", "Oznacz jako powtórzone"),
+            ("en", "Ordering at a café", "How do you order coffee with milk?",
+             "means black coffee without milk", "Ask for tea and a glass of water.",
+             "The phrase is saved for Spanish review", "Time to review the phrase", "Mark as reviewed"),
+        ):
+            with self.subTest(language=language):
+                self.client.cookies.clear()
+                self.client.cookies["django_language"] = language
+                start = self.get()
+                self.assertContains(start, f'<h1 id="cafe-title">{title}</h1>', html=True)
+                self.assertContains(start, f"<legend>{instruction}</legend>", html=True)
+                self.assertContains(start, 'lang="es"><strong>Hola, ¿qué te pongo?</strong>')
+                self.assertContains(start, "Un café solo, por favor.")
+                retry = self.get("retry")
+                self.assertContains(retry, retry_hint)
+                self.assertContains(retry, '<span lang="es">con limón</span>')
+                self.assertContains(self.get("write"), write_prompt)
+                with patch("polskiflow.spanish_pilot.timezone.localdate", return_value=date(2026, 12, 2)):
+                    self.assert_phase(self.post("save", phase="write"), "done")
+                    self.assertContains(self.get("done"), saved)
+                with patch("polskiflow.spanish_pilot.timezone.localdate", return_value=date(2026, 12, 3)):
+                    due = self.get("done")
+                    self.assertContains(due, review)
+                    self.assertContains(due, reviewed)
+                    self.assertContains(due, '<p lang="es">Un café con leche, por favor.</p>', html=True)
+
     def get_polish_home(self):
         response = self.client.get(reverse("home"), HTTP_AUTHORIZATION=f"Bearer {OWNER}")
         self.assertEqual(response.status_code, 200)
