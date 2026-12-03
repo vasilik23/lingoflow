@@ -44,6 +44,18 @@ MIDDLEWARE = [
     "polskiflow.auth.SupabaseAuthMiddleware",
 ]
 ROOT_URLCONF = "polskiflow.urls"
+SPANISH_CAFE_PILOT_OPEN_TO_LEARNERS = (
+    os.environ.get("SPANISH_CAFE_PILOT_OPEN_TO_LEARNERS", "false").lower() == "true"
+)
+SPANISH_CAFE_PILOT_ENABLED = (
+    os.environ.get("SPANISH_CAFE_PILOT_ENABLED", "false").lower() == "true"
+    and os.environ.get("VERCEL_ENV") != "production"
+)
+SPANISH_CAFE_PILOT_USERS = frozenset(
+    value.strip()
+    for value in os.environ.get("SPANISH_CAFE_PILOT_USERS", "").split(",")
+    if value.strip()
+)
 BETA_METRICS_ENABLED = os.environ.get("BETA_METRICS_ENABLED", "false").lower() == "true"
 BETA_METRICS_SERVICE_KEY = os.environ.get("BETA_METRICS_SERVICE_KEY", "")
 BETA_METRICS_RELEASE = os.environ.get("VERCEL_GIT_COMMIT_SHA", "")
