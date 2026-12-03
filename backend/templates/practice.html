@@ -6,6 +6,16 @@
   <div class="practice-intro-row"><p class="muted">{% translate "Тренируй отдельные навыки" %}</p><a href="{% url 'course' %}">{% translate "Вернуться к темам →" %}</a></div>
 
 
+  <section id="daily-review" aria-labelledby="daily-review-title">
+    <div class="section-heading">
+      <h2 id="daily-review-title">{% translate "Повторить" %}{% if polish_repeat_count %} · {{ polish_repeat_count }}{% endif %}</h2>
+    </div>
+    <div class="practice-quick-links">
+      <a href="{% url 'mistake-notebook' %}"><span aria-hidden="true">↻</span>{% translate "Работа над ошибками" %}</a>
+      <a href="{% url 'dictionary-practice' %}"><span aria-hidden="true">{% include 'components/icon.html' with name='words' %}</span>{% translate "Повторение слов" %}</a>
+    </div>
+  </section>
+
   {% if recommendation %}
     <a class="practice-hub-card practice-card--violet practice-recommendation" href="{{ recommendation.href }}" aria-labelledby="practice-recommendation-title">
       <span class="practice-card-icon" aria-hidden="true">↗</span>
@@ -15,8 +25,6 @@
     </a>
   {% endif %}
   <nav class="practice-quick-links" aria-label="{% translate 'Тренажёры' %}">
-    <a href="{% url 'mistake-notebook' %}"><span aria-hidden="true">↻</span>{% translate "Работа над ошибками" %}</a>
-    <a href="{% url 'dictionary-practice' %}"><span aria-hidden="true">{% include 'components/icon.html' with name='words' %}</span>{% translate "Повторение слов" %}</a>
     <a href="{% url 'listening-practice' %}"><span aria-hidden="true">{% include 'components/icon.html' with name='audio' %}</span>{% translate "Аудирование" %}</a>
     <a href="{% url 'writing-practice' %}"><span aria-hidden="true">{% include 'components/icon.html' with name='write' %}</span>{% translate "Письменная практика" %}</a>
     <a href="{% url 'interaction-practice' %}"><span aria-hidden="true">{% include 'components/icon.html' with name='speak' %}</span>{% translate "Говорение" %}</a>
@@ -36,5 +44,17 @@
       <span class="practice-card-action">{% translate "Оценить навыки" %} <b aria-hidden="true">→</b></span>
     </a>
   </section>
+  {% if polish_exam_goal_error %}<p role="alert" class="error">{% translate "Не удалось сохранить настройки. Попробуй ещё раз." %}</p>{% endif %}
+  <form method="post" action="{% url 'practice-hub' %}">
+    {% csrf_token %}
+    <input type="hidden" name="form_action" value="polish_exam_goal">
+    <button class="compact-button secondary" type="submit" name="polish_exam_goal" value="{% if polish_exam_goal %}off{% else %}on{% endif %}">
+      {% if polish_exam_goal %}
+        {% if LANGUAGE_CODE == "en" %}Hide B1 exam recommendations{% elif LANGUAGE_CODE == "pl" %}Ukryj polecane ćwiczenia do egzaminu B1{% else %}Скрыть рекомендации к экзамену B1{% endif %}
+      {% else %}
+        {% if LANGUAGE_CODE == "en" %}Show B1 exam recommendations{% elif LANGUAGE_CODE == "pl" %}Pokazuj polecane ćwiczenia do egzaminu B1{% else %}Показывать рекомендации к экзамену B1{% endif %}
+      {% endif %}
+    </button>
+  </form>
   </section>
 {% endblock %}

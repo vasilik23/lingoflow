@@ -16,9 +16,19 @@ register = template.Library()
 def navigation_section(route):
     if route == "home":
         return "today"
-    if route in {"learn-hub", "study-languages", "spanish-cafe-pilot", "course", "topic-journey", "lesson", "reading-library", "reader", "news-library", "dictionary", "global-search"}:
+    if route in {
+        "learn-hub", "study-languages", "spanish-cafe-pilot", "spanish-introductions-pilot",
+        "spanish-directions-pilot", "course", "topic-journey",
+        "lesson", "reading-library", "reader", "news-library", "dictionary", "global-search",
+        "learning-space", "saved-learning", "lesson-notes", "collections", "collection-action",
+    }:
         return "learn"
-    if isinstance(route, str) and (route.startswith("b1-") or route.startswith("dictionary-practice") or route in {"practice-hub", "listening-practice", "writing-practice", "interaction-practice", "diagnostic"}):
+    if isinstance(route, str) and (
+        route.startswith("b1-") or route.startswith("dictionary-practice") or route in {
+            "practice-hub", "listening-practice", "writing-practice", "interaction-practice",
+            "diagnostic", "mistake-notebook", "mistake-practice",
+        }
+    ):
         return "practice"
     return ""
 _PATTERNS = []

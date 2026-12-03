@@ -46,7 +46,16 @@ def load_privacy_export(access_token: str | None, user_id: str) -> PrivacyExport
     if not _configured(access_token):
         return PrivacyExport(False, {})
     exported = {}
-    for name, (table, fields, order) in DATASETS.items():
+    sources = DATASETS
+    if settings.STUDY_ACCOUNT_SYNC_ENABLED:
+        sources = {
+            **DATASETS,
+            "study_lesson_state": (
+                "study_lesson_state", "study_language,lesson_id,completed_on,due_on,last_reviewed_on",
+                "study_language.asc,lesson_id.asc",
+            ),
+        }
+    for name, (table, fields, order) in sources.items():
         rows = _load_all(table, fields, order, access_token, user_id)
         if rows is None:
             return PrivacyExport(False, {})

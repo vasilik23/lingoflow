@@ -784,13 +784,53 @@ class ReadingViewsTests(TestCase):
         self.assertEqual(save_review.call_args.args[3].repetitions, 1)
 
     @patch("polskiflow.reading_views.load_personal_words")
-    def test_practice_requires_four_distinct_translations(self, load_words):
+    def test_small_dictionary_starts_an_unrevealed_recall_card(self, load_words):
         load_words.return_value = self._practice_words()[:3]
 
         response = self.client.get("/dictionary/practice/")
 
-        self.assertContains(response, "Нужно минимум 4 слова")
-        self.assertContains(response, "Сейчас в словаре: 3")
+        self.assertContains(response, "Показать ответ")
+        self.assertNotContains(response, 'name="choice"')
+        self.assertNotContains(response, "To jest dom.")
+        self.assertNotContains(response, ">дом<")
+
+    @patch("polskiflow.reading_views.compare_and_save_personal_word_review", return_value="saved")
+    @patch("polskiflow.reading_views.save_lesson_completion", return_value=True)
+    @patch("polskiflow.reading_views.load_personal_words")
+    def test_single_card_reveal_requires_token_then_self_rating_saves_sm2(
+        self, load_words, save_completion, save_review
+    ):
+        word = {**self._practice_words()[0], "id": "00000000-0000-0000-0000-000000000001"}
+        load_words.return_value = [word]
+        self.assertContains(self.client.get("/dictionary/"), "▶ Тренировать")
+        start = self.client.get("/dictionary/practice/")
+        step = "/dictionary/practice/step/"
+        initial = start.context["review_state"]
+
+        early = self.client.post(step, {"action": "next", "quality": "good", "review_state": initial})
+        self.assertContains(early, "Эта форма устарела")
+        save_review.assert_not_called()
+
+        revealed = self.client.post(step, {"action": "reveal", "review_state": initial})
+        self.assertContains(revealed, "Правильный ответ:")
+        self.assertContains(revealed, "дом")
+        self.assertContains(revealed, 'name="quality" value="good"')
+        save_review.assert_not_called()
+
+        result = self.client.post(step, {
+            "action": "next", "quality": "good", "review_state": revealed.context["review_state"],
+        })
+        self.assertContains(result, "Тренировка завершена")
+        self.assertEqual(save_review.call_args.args[2], word["id"])
+        self.assertEqual(save_review.call_args.args[3].repetitions, 1)
+        self.assertEqual(save_completion.call_args.args[-2:], (1, 1))
+
+    @patch("polskiflow.reading_views.load_personal_words")
+    def test_dictionary_practice_shows_finished_when_only_card_is_not_due(self, load_words):
+        load_words.return_value = [{**self._practice_words()[0], "next_review_date": "2999-01-01"}]
+        response = self.client.get("/dictionary/practice/")
+        self.assertContains(response, "На сегодня всё")
+        self.assertNotContains(response, "Показать ответ")
 
     @patch("polskiflow.reading_views.load_personal_words")
     def test_practice_answer_shows_feedback(self, load_words):

@@ -200,7 +200,7 @@ class B1ExamPrepViewTests(TestCase):
         self.client.cookies[ACCESS_COOKIE] = "access"
         auth = patch(
             "polskiflow.auth.authenticate_access_token",
-            return_value=SupabaseUser("user-123", "learner@example.com"),
+            return_value=SupabaseUser("user-123", "learner@example.com", polish_exam_goal=True),
         )
         auth.start()
         self.addCleanup(auth.stop)

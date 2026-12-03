@@ -47,5 +47,4 @@
       <div class="card empty-state"><span>✨</span><h2>{% if filters_active %}{% translate "Ничего не найдено" %}{% else %}{% translate "Словарь пока пуст" %}{% endif %}</h2><p class="muted">{% if filters_active %}{% translate "Измени запрос или сбрось фильтры." %}{% else %}{% translate "Открой текст, нажми на незнакомое слово и сохрани перевод." %}{% endif %}</p>{% if filters_active %}<a class="button" href="{% url 'dictionary' %}">{% translate "Сбросить фильтры" %}</a>{% else %}<a class="button" href="{% url 'reading-library' %}">{% translate "Выбрать текст" %}</a>{% endif %}</div>
     {% endfor %}
   </section>
-  {% if word_count and not can_practice %}<p class="practice-hint">{% translate "Сохрани ещё" %} {{ needed_words|ui_text }} {% translate "слова, чтобы открыть тренировку." %}</p>{% endif %}
 {% endblock %}

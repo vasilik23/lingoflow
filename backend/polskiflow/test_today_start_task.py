@@ -8,12 +8,12 @@ from polskiflow.progress_store import DashboardProgress
 class TodayStartTaskTests(TestCase):
     def setUp(self):
         self.client.cookies[ACCESS_COOKIE] = 'fixture'
-        auth = patch('polskiflow.auth.authenticate_access_token',return_value=SupabaseUser('learner','learner@example.test'))
+        auth = patch('polskiflow.auth.authenticate_access_token',return_value=SupabaseUser('learner','learner@example.test', polish_exam_goal=True))
         auth.start(); self.addCleanup(auth.stop)
 
-    def page(self, tasks, available=True, level='A1', catalog=None, draft=None):
+    def page(self, tasks, available=True, level='A1', catalog=None, draft=None, due_words=0):
         dashboard = DashboardProgress('Learner',level,0,frozenset(),available)
-        with patch('polskiflow.auth_views._daily_plan',return_value=(dashboard,tasks,sum(task['completed'] for task in tasks),0,15)), patch('polskiflow.auth_views.tasks',return_value=catalog or []), patch('polskiflow.auth_views.load_latest_lesson_draft',return_value=draft):
+        with patch('polskiflow.auth_views._daily_plan',return_value=(dashboard,tasks,sum(task['completed'] for task in tasks),0,15,due_words)), patch('polskiflow.auth_views.tasks',return_value=catalog or []), patch('polskiflow.auth_views.load_latest_lesson_draft',return_value=draft):
             return self.client.get('/')
 
     def task(self, id, completed=False, kind='words'):
@@ -32,12 +32,20 @@ class TodayStartTaskTests(TestCase):
         page = self.page([self.task('dictionary-practice',kind='dictionary-review')])
         self.assertContains(page,'class="compact-button daily-action" href="/dictionary/practice/"')
         self.assertContains(page,'Начать занятия')
+        due = self.page([self.task('dictionary-practice', kind='dictionary-review')], due_words=1)
+        self.assertContains(due, 'Повторить · 1', count=1)
+        self.assertNotContains(due, 'class="compact-button secondary" href="/dictionary/practice/"')
 
-    def test_completed_plan_offers_explicit_repeat_and_empty_plan_course(self):
-        completed = self.page([self.task('done',True)])
-        self.assertContains(completed,'Повторить задание')
-        self.assertContains(completed, '<p class="eyebrow">На сегодня всё</p>', html=True)
-        self.assertContains(completed,'class="compact-button daily-action" href="/lesson/done/"')
+    def test_completed_plan_has_no_arbitrary_primary_repeat_and_empty_plan_offers_course(self):
+        completed = self.page([self.task('done', True)])
+        self.assertNotContains(completed, 'Повторить задание')
+        self.assertContains(completed, '<h2 id="daily-start-title">На сегодня всё</h2>', html=True)
+        self.assertNotContains(completed, 'class="compact-button daily-action" href="/lesson/done/"')
+        self.assertNotContains(completed, "Повторить ·")
+        review = self.page([self.task('done', True)], due_words=1)
+        self.assertContains(review, 'class="compact-button secondary" href="/dictionary/practice/"')
+        self.assertContains(review, "Повторить · 1")
+        self.assertContains(completed, 'href="/lesson/done/"')  # Still reachable in the plan.
         empty = self.page([])
         self.assertIsNone(empty.context['daily_start_task'])
         self.assertContains(empty,'class="compact-button daily-action" href="/course/"')
