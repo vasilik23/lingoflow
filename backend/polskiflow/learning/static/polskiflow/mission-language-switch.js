@@ -2,6 +2,8 @@
   const languageForm = document.querySelector('.public-languages');
   const draft = document.getElementById('mission-draft');
   const revision = document.getElementById('mission-revision');
+  const revisionDetails = revision.closest('details');
+  const sample = document.getElementById('mission-sample');
   const error = document.getElementById('mission-draft-switch-error');
   const storageKey = 'lingoflow.meeting-mission.language-switch';
   const address = new URL(window.location.href);
@@ -14,7 +16,8 @@
       if (saved?.token === resumedToken) {
         draft.value = saved.draft;
         revision.value = saved.revision;
-        revision.closest('details').open = saved.revisionOpen;
+        revisionDetails.open = saved.revisionOpen;
+        sample.open = saved.sampleOpen;
         sessionStorage.removeItem(storageKey);
       }
     } catch {
@@ -23,17 +26,21 @@
   }
 
   languageForm.addEventListener('submit', event => {
-    if (!draft.value && !revision.value) return;
+    const hasWriting = Boolean(draft.value || revision.value);
+    if (!hasWriting && !revisionDetails.open && !sample.open) return;
     try {
       sessionStorage.setItem(storageKey, JSON.stringify({
         token: next.searchParams.get('resume'),
         draft: draft.value,
         revision: revision.value,
-        revisionOpen: revision.closest('details').open,
+        revisionOpen: revisionDetails.open,
+        sampleOpen: sample.open,
       }));
     } catch {
-      event.preventDefault();
-      error.hidden = false;
+      if (hasWriting) {
+        event.preventDefault();
+        error.hidden = false;
+      }
     }
   });
   languageForm.querySelectorAll('button[name="language"]').forEach(button => { button.disabled = false; });
