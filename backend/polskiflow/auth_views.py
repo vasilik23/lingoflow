@@ -6,7 +6,7 @@ from datetime import datetime, time, timedelta
 from functools import partial, wraps
 from urllib.parse import urlencode
 
-from django.http import HttpRequest, HttpResponse, HttpResponseNotAllowed, JsonResponse
+from django.http import Http404, HttpRequest, HttpResponse, HttpResponseNotAllowed, JsonResponse
 from django.shortcuts import redirect, render
 from django.urls import reverse
 from django.utils import timezone
@@ -33,6 +33,7 @@ from polskiflow.auth import (
     request_password_reset,
     resend_signup_confirmation,
     update_password,
+    update_study_language,
 )
 from polskiflow.b1_mock_store import load_b1_mock_attempts
 from polskiflow.canonical_host import email_callback_url
@@ -43,6 +44,7 @@ from polskiflow.domain.topic_journeys import journey
 from polskiflow.domain.daily_goal import DAILY_GOAL_MINUTES, minutes_from_legacy_lessons, legacy_lessons_from_minutes
 from polskiflow.content import course_topics, tasks
 from polskiflow.study_languages import study_languages_context
+from polskiflow import study_mode
 from polskiflow.dictionary_store import load_personal_words
 from polskiflow.lesson_draft_store import load_latest_lesson_draft
 from polskiflow.lesson_bookmark_store import load_lesson_bookmarks
@@ -405,6 +407,17 @@ def register_view(request: HttpRequest) -> HttpResponse:
     next_url = _safe_next(request)
     destination = next_url if next_url != "/" else reverse("onboarding")
     context = {"mode": "register", "next": next_url}
+    language = "pl"
+    if study_mode.enabled():
+        suggested = "es" if next_url.split("?", 1)[0] == reverse("spanish-cafe-pilot") else "pl"
+        language = request.POST.get("study_language", suggested) if request.method == "POST" else suggested
+        if request.method != "POST" and language not in study_mode.available_codes():
+            language = "pl"
+        context["study_choice"] = study_mode.preference_context(request, selected=language)
+        if language != "pl" and language in study_mode.available_codes():
+            destination = reverse("home")
+        elif suggested == "es":
+            destination = reverse("onboarding")
     if request.method == "POST":
         email = request.POST.get("email", "").strip()
         password = request.POST.get("password", "")
@@ -415,6 +428,8 @@ def register_view(request: HttpRequest) -> HttpResponse:
             context["error"] = error
         elif request.POST.getlist("adult_confirmation") != ["on"]:
             context["error"] = "Beta LingoFlow доступна только с 18 лет. Подтверди возраст, чтобы создать аккаунт."
+        elif study_mode.enabled() and language not in study_mode.available_codes():
+            context["error"] = context["study_choice"]["copy"]["invalid"]
         elif not (rate := consume_auth_attempt(request, "register", email))[0]:
             return _auth_rate_limit_response(request, context, "auth/form.html", rate[1])
         else:
@@ -422,8 +437,9 @@ def register_view(request: HttpRequest) -> HttpResponse:
                 welcome_login = email_callback_url(request,
                     f"{reverse('login')}?{urlencode({'next': destination})}"
                 )
+                options = {"study_language": language} if study_mode.enabled() else {}
                 session = sign_up(
-                    email, password, email_redirect_to=welcome_login
+                    email, password, email_redirect_to=welcome_login, **options
                 )
             except SupabaseAuthError as error:
                 context["error"] = str(error)
@@ -692,10 +708,39 @@ def learn_hub(request: HttpRequest) -> HttpResponse:
 
 @require_browser_user
 def study_languages(request: HttpRequest) -> HttpResponse:
-    """List available languages without changing the learner's profile."""
+    """List available languages, or open the active course selector."""
+    if study_mode.enabled():
+        return _no_store(redirect("study-language-preferences"))
     return _no_store(render(request, "study_languages.html", {
         "language_picker": study_languages_context(),
     }))
+
+
+@require_browser_user
+@require_http_methods(["GET", "POST"])
+def study_language_preferences(request: HttpRequest) -> HttpResponse:
+    if not study_mode.enabled():
+        raise Http404
+    context = study_mode.preference_context(request)
+    status = 200
+    if request.method == "POST":
+        language = request.POST.get("study_language")
+        if language not in study_mode.available_codes():
+            context["error"] = context["copy"]["invalid"]
+            status = 400
+        else:
+            if language == study_mode.active_code(request.supabase_user):
+                return _no_store(redirect("home"))
+            try:
+                update_study_language(request.supabase_access_token, language)
+            except SupabaseAuthError:
+                context["error"] = context["copy"]["error"]
+                status = 503
+            else:
+                return _no_store(redirect("home"))
+    return _no_store(render(request, "study_language_preferences.html", {
+        "study_choice": context,
+    }, status=status))
 
 
 @require_browser_user

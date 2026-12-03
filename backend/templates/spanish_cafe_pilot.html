@@ -61,7 +61,11 @@
       {% endif %}
       <p class="muted">{% translate "Пилот сохраняет одну фразу в этом браузере для этого аккаунта. Польский словарь и прогресс не меняются." %}</p>
     {% endif %}
-    <p><a href="{% url 'home' %}">{% translate "Вернуться к польскому" %}</a></p>
+    {% if study_mode.selected.code == "es" %}
+      <p><a href="{% url 'learn-hub' %}">{{ study_mode.copy.learn }}</a></p>
+    {% else %}
+      <p><a href="{% url 'home' %}">{% translate "Вернуться к польскому" %}</a></p>
+    {% endif %}
     {% if due and phase != "done" %}<p><a href="?phase=done">{% translate "Испанское повторение" %}</a></p>{% endif %}
   </section>
 </div>

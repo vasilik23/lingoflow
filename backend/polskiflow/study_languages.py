@@ -12,6 +12,8 @@ class StudyLanguage:
     route: str
     labels: dict[str, tuple[str, str]]
     availability_flag: str | None = None
+    intro_level: str | None = None
+    review_query: str | None = None
 
 
 # Add only languages that have a working learner-facing destination.
@@ -25,7 +27,8 @@ STUDY_LANGUAGES = (
         "ru": ("Испанский", "A1 · Пробный урок: заказать в кафе"),
         "pl": ("Hiszpański", "A1 · Lekcja próbna: zamawianie w kawiarni"),
         "en": ("Spanish", "A1 · Sample lesson: ordering at a café"),
-    }, availability_flag="SPANISH_CAFE_PILOT_OPEN_TO_LEARNERS"),
+    }, availability_flag="SPANISH_CAFE_PILOT_OPEN_TO_LEARNERS",
+       intro_level="A1", review_query="phase=review"),
 )
 
 PAGE_COPY = {
@@ -43,5 +46,8 @@ def study_languages_context():
         if entry.availability_flag and not getattr(settings, entry.availability_flag, False):
             continue
         name, summary = entry.labels.get(language, entry.labels["ru"])
-        courses.append({"code": entry.code, "route": entry.route, "name": name, "summary": summary})
+        courses.append({
+            "code": entry.code, "route": entry.route, "name": name, "summary": summary,
+            "intro_level": entry.intro_level, "review_query": entry.review_query,
+        })
     return {"title": title, "description": description, "courses": courses}

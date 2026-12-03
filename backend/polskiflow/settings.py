@@ -42,8 +42,12 @@ MIDDLEWARE = [
     "django.contrib.messages.middleware.MessageMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
     "polskiflow.auth.SupabaseAuthMiddleware",
+    "polskiflow.study_mode.StudyModeMiddleware",
 ]
 ROOT_URLCONF = "polskiflow.urls"
+STUDY_LANGUAGE_SWITCH_ENABLED = (
+    os.environ.get("STUDY_LANGUAGE_SWITCH_ENABLED", "false").lower() == "true"
+)
 SPANISH_CAFE_PILOT_OPEN_TO_LEARNERS = (
     os.environ.get("SPANISH_CAFE_PILOT_OPEN_TO_LEARNERS", "false").lower() == "true"
 )
@@ -67,6 +71,7 @@ TEMPLATES = [
         "OPTIONS": {
             "context_processors": [
                 "django.template.context_processors.request",
+                "polskiflow.study_mode.study_mode_context",
                 "django.template.context_processors.i18n",
                 "polskiflow.pwa_version.pwa_shell_context",
                 "polskiflow.browser_reminders.reminder_context",
