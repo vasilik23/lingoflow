@@ -83,7 +83,7 @@
         {% if study_state.next_lesson %}
           <a class="compact-button{% if study_state.due_lessons %} secondary{% endif %}" href="{{ study_state.next_lesson.continue_url|default:study_state.next_lesson.url }}" aria-describedby="study-next-title">{% if study_state.next_lesson.progress_started %}{{ study_mode.copy.continue }}{% else %}{{ study_mode.copy.start }}{% endif %}</a>
         {% elif not study_state.due_lessons %}
-          <a class="compact-button secondary" href="{% url 'learn-hub' %}">{% translate "К урокам" %}</a>
+          <a class="compact-button secondary" href="{% url 'learn-hub' %}">{{ study_mode.copy.back_to_lessons }}</a>
         {% endif %}
       </div>
     </section>
