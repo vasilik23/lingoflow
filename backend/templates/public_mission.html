@@ -57,6 +57,7 @@
       </section>
       {% if next_lesson %}
         {% url 'lesson' next_lesson.id as lesson_url %}
+        {% with lesson_url=lesson_url|add:'?from=meeting-mission#meeting-request-example' %}
         <a class="complete-next" href="{% if request.supabase_user %}{{ lesson_url }}{% else %}{% url 'register' %}?next={{ lesson_url|urlencode:"" }}{% endif %}">
           <span class="complete-next-copy">
             <small>{% if request.supabase_user %}{% translate "Следующий материал" %}{% else %}{% translate "Создать аккаунт" %}{% endif %}</small>
@@ -65,6 +66,7 @@
           </span>
         </a>
         {% if not request.supabase_user %}<p><a href="{% url 'login' %}?next={{ lesson_url|urlencode:"" }}">{% translate "Войти" %}</a></p>{% endif %}
+        {% endwith %}
       {% endif %}
     {% endif %}
     <p><a href="{% url 'public-demo' %}">{% translate "Пробное задание" %}</a></p>
