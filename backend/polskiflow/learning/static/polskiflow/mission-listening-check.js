@@ -2,7 +2,17 @@ const listeningCheck = document.querySelector('[data-listening-check]');
 if (listeningCheck) {
   const result = listeningCheck.querySelector('[data-listening-result]');
   const replay = listeningCheck.querySelector('[data-listening-replay]');
-  const audio = listeningCheck.closest('.listening-card').querySelector('audio');
+  const card = listeningCheck.closest('.listening-card');
+  const audio = card.querySelector('audio');
+  const errorMessage = card.querySelector('[data-listening-error]');
+  const showPlaybackError = () => {
+    errorMessage.textContent = errorMessage.dataset.listeningError;
+  };
+  // Source failures reach the audio element in the capture phase.
+  audio.addEventListener('error', showPlaybackError, true);
+  audio.addEventListener('playing', () => {
+    errorMessage.textContent = '';
+  });
   listeningCheck.addEventListener('click', event => {
     const choice = event.target.closest('[data-listening-choice]');
     if (choice) {
@@ -14,8 +24,8 @@ if (listeningCheck) {
     try {
       audio.currentTime = 0;
       await audio.play();
-    } catch {
-      if (document.activeElement === replay) audio.focus();
+    } catch (error) {
+      if (error.name !== 'AbortError') showPlaybackError();
     }
   });
   listeningCheck.hidden = false;

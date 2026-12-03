@@ -51,6 +51,7 @@
           <p role="status" data-listening-result></p>
           <button type="button" class="secondary" data-listening-replay hidden>{{ mission.listen_replay }}</button>
         </fieldset>
+        <p role="status" data-listening-error="{{ mission.listen_unavailable }}"></p>
         <details>
           <summary>{{ mission.listen_check }}</summary>
           <p>{{ mission.listen_answer }}</p>

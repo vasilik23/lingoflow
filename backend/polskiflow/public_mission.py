@@ -34,6 +34,7 @@ COPY = {
         "listen_correct": "Верно. Они встретятся перед кассой номер три.",
         "listen_retry": "Послушайте ещё раз и обратите внимание на место встречи.",
         "listen_replay": "Послушать ещё раз",
+        "listen_unavailable": "Не удалось воспроизвести запись. Откройте расшифровку ниже, чтобы продолжить.",
     },
     "pl": {
         "title": "Przełóż spotkanie",
@@ -60,6 +61,7 @@ COPY = {
         "listen_correct": "Dobrze. Spotkają się przed kasą numer trzy.",
         "listen_retry": "Posłuchaj jeszcze raz i zwróć uwagę na miejsce spotkania.",
         "listen_replay": "Posłuchaj jeszcze raz",
+        "listen_unavailable": "Nie udało się odtworzyć nagrania. Otwórz transkrypcję poniżej, aby kontynuować.",
     },
     "en": {
         "title": "Reschedule a meeting",
@@ -86,6 +88,7 @@ COPY = {
         "listen_correct": "Correct. They are meeting in front of ticket counter number three.",
         "listen_retry": "Listen again and focus on the meeting place.",
         "listen_replay": "Listen again",
+        "listen_unavailable": "The recording couldn’t play. Open the transcript below to continue.",
     },
 }
 
