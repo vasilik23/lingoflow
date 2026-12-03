@@ -247,11 +247,13 @@ class PublicMeetingMissionTests(TestCase):
         for attempted, answer, expected_step in (("0", "1", 1), ("1", "1", 2), ("2", "0", 3)):
             with self.subTest(step=expected_step):
                 result = self.client.post(self.url, {"step": attempted, "answer": answer})
+                self.assertContains(result, '<p role="status" tabindex="-1" autofocus>')
                 destination = result.context["language_next"]
                 self.assertIn("resume=", destination)
                 switched = self.client.post("/language/", {"language": "en", "next": destination}, follow=True)
                 self.assertEqual(switched.context["step"], expected_step)
                 self.assertContains(switched, "Reschedule a meeting")
+                self.assertNotContains(switched, '<p role="status" tabindex="-1" autofocus>')
                 self.assertContains(switched, 'id="mission-draft"', count=int(expected_step == 3))
 
         invalid = self.client.get(self.url + "&resume=invalid")
