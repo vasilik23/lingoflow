@@ -68,12 +68,16 @@ class SpanishCafePilotTests(TestCase):
         self.assertIn("noindex", response.headers["X-Robots-Tag"])
 
     def test_mission_wrong_retry_write_save_refresh_and_review_tomorrow(self):
+        feedback_focus = '<p role="status" tabindex="-1" autofocus>'
+        self.assertNotContains(self.get(), feedback_focus)
         self.assert_phase(self.post("start", "1"), "retry")
         self.assertContains(self.get("retry"), "Как заказать чай с лимоном?")
+        self.assertContains(self.get("retry"), feedback_focus)
         self.assert_phase(self.post("retry", "0"), "retry-again")
-        self.assertContains(self.get("retry-again"), "Подсказка:")
+        self.assertContains(self.get("retry-again"), feedback_focus + "Подсказка:")
         self.assert_phase(self.post("retry", "1"), "write")
         self.assertContains(self.get("write"), "Un té y un vaso de agua, por favor.")
+        self.assertContains(self.get("write"), feedback_focus)
         with patch("polskiflow.spanish_pilot.timezone.localdate", return_value=date(2026, 12, 2)):
             saved = self.post("save", phase="write")
             self.assert_phase(saved, "done")

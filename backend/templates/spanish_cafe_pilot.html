@@ -13,7 +13,7 @@
       <p>Привет! Что тебе подать?</p>
     {% elif question %}
       <p class="muted">Шаг 1 из 3 · Попробуй ещё раз</p>
-      <p role="status">{% if phase == "retry-again" %}Подсказка: лимон нужно добавить, а не убрать.{% else %}<span lang="es">Café solo</span> здесь означает чёрный кофе, без молока.{% endif %}</p>
+      <p role="status" tabindex="-1" autofocus>{% if phase == "retry-again" %}Подсказка: лимон нужно добавить, а не убрать.{% else %}<span lang="es">Café solo</span> здесь означает чёрный кофе, без молока.{% endif %}</p>
       <p><span lang="es">Con</span> значит «с»: <span lang="es">con leche</span> — с молоком, <span lang="es">con limón</span> — с лимоном.</p>
     {% endif %}
 
@@ -31,7 +31,7 @@
       </form>
     {% elif phase == "write" %}
       <p class="muted">Шаг 2 из 3 · Составь свой заказ</p>
-      <p role="status">Верно. Теперь составь фразу без вариантов.</p>
+      <p role="status" tabindex="-1" autofocus>Верно. Теперь составь фразу без вариантов.</p>
       <label for="cafe-draft">Попроси чай и стакан воды.</label>
       <textarea id="cafe-draft" rows="3" lang="es" autocomplete="off" placeholder="Напиши по-испански"></textarea>
       <details>
