@@ -8,6 +8,7 @@ from django.http import Http404, HttpResponseBadRequest
 from django.shortcuts import redirect, render
 from django.utils import timezone
 from django.utils.crypto import constant_time_compare, salted_hmac
+from django.utils.translation import gettext, gettext_lazy as _
 from django.views.decorators.cache import never_cache
 from django.views.decorators.http import require_http_methods
 
@@ -20,11 +21,11 @@ COOKIE_MAX_AGE = 60 * 60 * 24 * 30
 PHRASE = "Un café con leche, por favor."
 QUESTIONS = {
     "start": (
-        "Как заказать кофе с молоком?",
+        _("Как заказать кофе с молоком?"),
         ("Un café con leche, por favor.", "Un café solo, por favor."),
     ),
     "retry": (
-        "Как заказать чай с лимоном?",
+        _("Как заказать чай с лимоном?"),
         ("Un té solo, por favor.", "Un té con limón, por favor."),
     ),
 }
@@ -107,7 +108,7 @@ def _spanish_cafe(request):
         if action in QUESTIONS:
             answer = request.POST.get("answer")
             if answer not in {"0", "1"}:
-                return HttpResponseBadRequest("Выбери один из вариантов.")
+                return HttpResponseBadRequest(gettext("Выбери один из вариантов."))
             if answer == CORRECT[action]:
                 return _go("write")
             return _go("retry" if action == "start" else "retry-again")
@@ -118,7 +119,7 @@ def _spanish_cafe(request):
             )
         if action == "reviewed" and phase == "done" and due is not None and due <= today:
             return _schedule(_go("done"), owner_key, today + timedelta(days=1))
-        return HttpResponseBadRequest("Этот шаг сейчас недоступен.")
+        return HttpResponseBadRequest(gettext("Этот шаг сейчас недоступен."))
 
     if phase == "done" and due is None:
         return _go("write")

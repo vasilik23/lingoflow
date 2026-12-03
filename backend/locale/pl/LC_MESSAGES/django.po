@@ -18791,3 +18791,102 @@ msgstr "Poprzedni tydzień"
 
 msgid "Разница в баллах"
 msgstr "Różnica punktów"
+
+msgid "Заказать в кафе"
+msgstr "Zamówienie w kawiarni"
+
+msgid "Испанский A1"
+msgstr "Hiszpański A1"
+
+msgid "Пробный урок"
+msgstr "Lekcja próbna"
+
+msgid "Закрытый пилот"
+msgstr "Zamknięty pilotaż"
+
+msgid "Шаг 1 из 3 · Сделай заказ"
+msgstr "Krok 1 z 3 · Złóż zamówienie"
+
+msgid "Ты в кафе. Бариста спрашивает:"
+msgstr "Jesteś w kawiarni. Barista pyta:"
+
+msgid "Привет! Что тебе подать?"
+msgstr "Cześć! Co ci podać?"
+
+msgid "Шаг 1 из 3 · Попробуй ещё раз"
+msgstr "Krok 1 z 3 · Spróbuj jeszcze raz"
+
+msgid "Подсказка: лимон нужно добавить, а не убрать."
+msgstr "Wskazówka: zamów herbatę z cytryną."
+
+msgid "<span lang=\"es\">Café solo</span> здесь означает чёрный кофе, без молока."
+msgstr "<span lang=\"es\">Café solo</span> oznacza tu czarną kawę bez mleka."
+
+msgid "<span lang=\"es\">Con</span> значит «с»: <span lang=\"es\">con leche</span> — с молоком, <span lang=\"es\">con limón</span> — с лимоном."
+msgstr "<span lang=\"es\">Con</span> znaczy „z”: <span lang=\"es\">con leche</span> to „z mlekiem”, a <span lang=\"es\">con limón</span> to „z cytryną”."
+
+msgid "Шаг 2 из 3 · Составь свой заказ"
+msgstr "Krok 2 z 3 · Ułóż własne zamówienie"
+
+msgid "Верно. Теперь составь фразу без вариантов."
+msgstr "Dobrze. Teraz ułóż własną wypowiedź bez podanych opcji."
+
+msgid "Попроси чай и стакан воды."
+msgstr "Poproś o herbatę i szklankę wody."
+
+msgid "Напиши по-испански"
+msgstr "Napisz po hiszpańsku"
+
+msgid "Сравнить с примером"
+msgstr "Porównaj z przykładem"
+
+msgid "Проверь, что попросил и чай, и воду. Текст никуда не отправляется и автоматически не оценивается."
+msgstr "Sprawdź, czy prosisz i o herbatę, i o wodę. Tekst pozostaje w przeglądarce i nie jest oceniany automatycznie."
+
+msgid "Открыть испанское повторение"
+msgstr "Otwórz powtórkę z hiszpańskiego"
+
+msgid "Сохранить фразу на завтра"
+msgstr "Zapisz zwrot na jutro"
+
+msgid "Шаг 3 из 3 · Повторение"
+msgstr "Krok 3 z 3 · Powtórka"
+
+msgid "Пора повторить фразу"
+msgstr "Czas powtórzyć zwrot"
+
+msgid "Как попросить кофе с молоком?"
+msgstr "Jak poprosić o kawę z mlekiem?"
+
+msgid "Показать ответ"
+msgstr "Pokaż odpowiedź"
+
+msgid "Повторил"
+msgstr "Oznacz jako powtórzone"
+
+msgid "Теперь ты можешь сделать простой заказ"
+msgstr "Potrafisz już złożyć proste zamówienie"
+
+msgid "Фраза сохранена в испанском повторении на %(review_date)s."
+msgstr "Zwrot jest zapisany do powtórki z hiszpańskiego na %(review_date)s."
+
+msgid "Пилот сохраняет одну фразу в этом браузере для этого аккаунта. Польский словарь и прогресс не меняются."
+msgstr "Pilotaż zapisuje jeden zwrot dla tego konta w tej przeglądarce. Nie zmienia słownika ani postępów w nauce polskiego."
+
+msgid "Вернуться к польскому"
+msgstr "Wróć do nauki polskiego"
+
+msgid "Испанское повторение"
+msgstr "Powtórka z hiszpańskiego"
+
+msgid "Как заказать кофе с молоком?"
+msgstr "Jak zamówić kawę z mlekiem?"
+
+msgid "Как заказать чай с лимоном?"
+msgstr "Jak zamówić herbatę z cytryną?"
+
+msgid "Выбери один из вариантов."
+msgstr "Wybierz jedną z odpowiedzi."
+
+msgid "Этот шаг сейчас недоступен."
+msgstr "Ten krok jest teraz niedostępny."
