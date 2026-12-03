@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}{{ study_mode.selected.name }} · LingoFlow{% endblock %}
+{% block toolbar_title %}<h1>{% if surface == 'practice' %}{{ study_mode.copy.practice }}{% elif surface == 'learn' %}{{ study_mode.copy.learn }}{% else %}{{ study_mode.copy.today }}{% endif %}</h1>{% endblock %}
+{% block content %}
+<section class="card onboarding-form">
+  <h2>{{ study_mode.selected.name }} · A1</h2>
+  {% if surface == "practice" %}
+    <p>{{ study_mode.copy.review }}</p>
+    <a class="compact-button" href="{{ review_url }}">{{ study_mode.copy.open_review }}</a>
+  {% else %}
+    <p>{{ study_mode.copy.pilot }}</p>
+    <a class="compact-button" href="{{ lesson_url }}">{{ study_mode.copy.open_lesson }}</a>
+  {% endif %}
+  <p><a href="{% url 'study-language-preferences' %}">{{ study_mode.copy.heading }}</a></p>
+</section>
+{% endblock %}

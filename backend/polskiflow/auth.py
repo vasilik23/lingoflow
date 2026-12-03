@@ -27,6 +27,7 @@ logger = logging.getLogger(__name__)
 class SupabaseUser:
     id: str
     email: str | None
+    study_language: str = "pl"
 
 
 @dataclass(frozen=True)
@@ -118,7 +119,30 @@ def authenticate_access_token(token: str) -> SupabaseUser | None:
     if not isinstance(user_id, str):
         return None
     email = payload.get("email")
-    return SupabaseUser(id=user_id, email=email if isinstance(email, str) else None)
+    return SupabaseUser(
+        id=user_id,
+        email=email if isinstance(email, str) else None,
+        study_language=_study_language_metadata(payload),
+    )
+
+
+def _study_language_metadata(payload: dict) -> str:
+    metadata = payload.get("user_metadata")
+    value = metadata.get("lingoflow_study_language") if isinstance(metadata, dict) else None
+    return value if isinstance(value, str) else "pl"
+
+
+def update_study_language(access_token: str, language: str) -> None:
+    """Persist a display preference, never an authorization claim."""
+    payload = _auth_request(
+        "/auth/v1/user",
+        {"data": {"lingoflow_study_language": language}},
+        access_token=access_token,
+        method="PUT",
+    )
+    metadata = payload.get("user_metadata")
+    if not isinstance(metadata, dict) or metadata.get("lingoflow_study_language") != language:
+        raise SupabaseAuthError("Study language was not saved")
 
 
 def sign_in(email: str, password: str) -> SupabaseSession:
@@ -130,9 +154,12 @@ def sign_in(email: str, password: str) -> SupabaseSession:
 
 
 def sign_up(
-    email: str, password: str, *, email_redirect_to: str | None = None
+    email: str, password: str, *, email_redirect_to: str | None = None,
+    study_language: str | None = None,
 ) -> SupabaseSession | None:
-    signup_payload = {"email": email, "password": password}
+    signup_payload: dict[str, object] = {"email": email, "password": password}
+    if study_language is not None:
+        signup_payload["data"] = {"lingoflow_study_language": study_language}
     if email_redirect_to:
         signup_payload["options"] = {"email_redirect_to": email_redirect_to}
     payload = _auth_request("/auth/v1/signup", signup_payload)
@@ -316,6 +343,7 @@ def _parse_session(payload: dict) -> SupabaseSession:
         user=SupabaseUser(
             id=user_payload["id"],
             email=email if isinstance(email, str) else None,
+            study_language=_study_language_metadata(user_payload),
         ),
     )
 

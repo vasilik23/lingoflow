@@ -10,7 +10,7 @@ from polskiflow.account_views import account_delete, account_security
 from polskiflow.auth import require_supabase_user
 from polskiflow.auth_views import b1_exam_prep, course, daily_tasks, forgot_password, help_center, home, listening_practice, login_view, logout_view, onboarding, practice_hub, privacy, profile, profile_data_export, register_view, resend_confirmation, reset_password, sources, writing_practice
 from polskiflow.diagnostic_views import diagnostic
-from polskiflow.auth_views import learn_hub, study_languages
+from polskiflow.auth_views import learn_hub, study_language_preferences, study_languages
 from polskiflow.placement_views import placement_check
 from polskiflow.public_views import public_intro, public_demo
 from polskiflow.spanish_pilot import spanish_cafe_pilot
@@ -88,6 +88,7 @@ urlpatterns = [
     path("collections/add/<str:content_type>/<slug:content_id>/", add_material_to_collection, name="add-material-to-collection"),
     path("diagnostic/", diagnostic, name="diagnostic"),
     path("profile/", profile, name="profile"),
+    path("profile/study-language/", study_language_preferences, name="study-language-preferences"),
     path("settings/", profile, {"section": "settings"}, name="system-settings"),
     path("help/", help_center, name="help-center"),
     path("account/security/", account_security, name="account-security"),
