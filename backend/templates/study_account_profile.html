@@ -3,11 +3,14 @@
 {% block title %}{% translate "Профиль" %} · LingoFlow{% endblock %}
 {% block toolbar_title %}<h1>{% translate "Профиль" %}</h1>{% endblock %}
 {% block content %}
-<section class="card onboarding-form">
-  {% if request.supabase_user.email %}<p>{{ request.supabase_user.email }}</p>{% endif %}
-  <p>{{ study_choice.copy.heading }} · <strong>{{ study_choice.selected.name }}</strong></p>
-  <a class="compact-button" href="{% url 'study-language-preferences' %}">{{ study_choice.copy.heading }}</a>
-  <p><a href="{% url 'system-settings' %}">{% translate "Системные настройки" %}</a></p>
-  <p><a href="{% url 'account-security' %}">{% translate "Безопасность" %}</a></p>
-</section>
+  {% include "partials/account_navigation.html" with active="profile" %}
+  <header class="profile-header profile-header-simple">
+    <div class="profile-avatar" aria-hidden="true">{{ request.supabase_user.email|first|upper|default:"U" }}</div>
+    <div>
+      <h2>{% translate "Твой профиль" %}</h2>
+      {% if request.supabase_user.email %}<p class="muted">{{ request.supabase_user.email }}</p>{% endif %}
+    </div>
+    {% if study_mode.selected.intro_level %}<span class="profile-level">{{ study_mode.selected.intro_level }}</span>{% endif %}
+  </header>
+  {% include "partials/study_course_setting.html" %}
 {% endblock %}

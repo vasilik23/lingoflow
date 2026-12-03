@@ -1,0 +1,9 @@
+<fieldset>
+  <legend>{{ question }}</legend>
+  {% for choice in choices %}
+    <label class="placement-option">
+      <input type="radio" name="answer" value="{{ forloop.counter0 }}" required>
+      <span lang="es">{{ choice }}</span>
+    </label>
+  {% endfor %}
+</fieldset>
