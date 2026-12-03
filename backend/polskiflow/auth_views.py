@@ -6,6 +6,7 @@ from datetime import datetime, time, timedelta
 from functools import partial, wraps
 from urllib.parse import urlencode
 
+from django.conf import settings
 from django.http import HttpRequest, HttpResponse, HttpResponseNotAllowed, JsonResponse
 from django.shortcuts import redirect, render
 from django.urls import reverse
@@ -684,7 +685,17 @@ def practice_hub(request: HttpRequest) -> HttpResponse:
 @require_browser_user
 def learn_hub(request: HttpRequest) -> HttpResponse:
     """One entry for learning materials, with no additional account/store reads."""
-    return _no_store(render(request, "learn.html"))
+    spanish_pilot = None
+    if settings.SPANISH_CAFE_PILOT_OPEN_TO_LEARNERS:
+        labels = {
+            "ru": ("Испанский A1", "Пробный урок: заказать в кафе"),
+            "pl": ("Hiszpański A1", "Lekcja próbna: zamawianie w kawiarni"),
+            "en": ("Spanish A1", "Sample lesson: ordering at a café"),
+        }
+        language = (get_language() or "ru").split("-", 1)[0]
+        title, description = labels.get(language, labels["ru"])
+        spanish_pilot = {"title": title, "description": description}
+    return _no_store(render(request, "learn.html", {"spanish_pilot": spanish_pilot}))
 
 
 @require_browser_user
