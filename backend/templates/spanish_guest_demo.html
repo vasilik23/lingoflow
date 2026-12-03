@@ -5,31 +5,28 @@
 {% block content %}
 <div class="public-shell">
   {% include "partials/public_heading.html" %}
-  <section class="card onboarding-form" aria-labelledby="spanish-demo-title">
+  <section class="card onboarding-form spanish-demo" aria-labelledby="spanish-demo-title">
     <p class="eyebrow">{{ ui.lesson_title }}</p>
     <h1 id="spanish-demo-title">{{ labels.title }}</h1>
     <p>{{ ui.guest }}</p>
     {% include "partials/spanish_dialogue.html" %}
-    {% if result == "correct" %}<p role="status" tabindex="-1" autofocus>{{ ui.guest_done }}</p>{% endif %}
-    {% if result == "wrong" %}<p role="status" tabindex="-1" autofocus>{{ ui.guest_wrong }}</p>{% endif %}
+    {% if result == "correct" %}<p class="study-feedback study-feedback-correct" role="status" tabindex="-1" autofocus>{% if request.supabase_user %}{{ ui.correct }}{% else %}{{ ui.guest_done }}{% endif %}</p>{% endif %}
+    {% if result == "wrong" %}<p class="study-feedback study-feedback-retry" role="status" tabindex="-1" autofocus>{{ ui.guest_wrong }}</p>{% endif %}
     {% if result != "correct" %}
       <form method="post" class="public-demo-form">
         {% csrf_token %}
-        <fieldset>
-          <legend>{{ labels.start_question }}</legend>
-          {% for choice in choices %}
-            <label lang="es"><input type="radio" name="answer" value="{{ forloop.counter0 }}" required> {{ choice }}</label>
-          {% endfor %}
-        </fieldset>
+        {% include "partials/spanish_choices.html" with question=labels.start_question %}
         <button type="submit">{{ ui.check }}</button>
       </form>
     {% endif %}
-    {% if request.supabase_user %}
-      <a class="compact-button" href="{{ continue_url }}">{{ ui.back }}</a>
-    {% else %}
-      <a class="compact-button" href="{% url 'register' %}?next={{ continue_url|urlencode:'' }}">{{ ui.register }}</a>
-      <p><a href="{% url 'login' %}?next={{ continue_url|urlencode:'' }}">{{ ui.login }}</a></p>
-    {% endif %}
+    <div class="study-actions lesson-footer-actions">
+      {% if request.supabase_user %}
+        <a class="compact-button{% if result != 'correct' %} secondary{% endif %}" href="{{ continue_url }}">{{ ui.continue_lesson }}</a>
+      {% else %}
+        <a class="compact-button{% if result != 'correct' %} secondary{% endif %}" href="{% url 'register' %}?next={{ continue_url|urlencode:'' }}">{{ ui.register }}</a>
+        <a class="compact-button secondary" href="{% url 'login' %}?next={{ continue_url|urlencode:'' }}">{{ ui.login }}</a>
+      {% endif %}
+    </div>
   </section>
 </div>
 {% endblock %}

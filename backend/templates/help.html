@@ -6,6 +6,6 @@
   <nav class="settings-links" aria-label="{% translate "Помощь" %}">
     <a class="card" href="{% url 'feedback' %}?from={{ request.GET.from|default:request.path|urlencode }}">{% translate "Обратная связь" %}</a>
     <a class="card" href="{% url 'sources' %}">{% translate "Источники" %}</a>
-    <a class="card" href="{% url 'beta-center' %}">{% translate "Закрытая beta" %}</a>
+    {% if not study_mode or study_mode.selected.code == "pl" %}<a class="card" href="{% url 'beta-center' %}">{% translate "Закрытая beta" %}</a>{% endif %}
   </nav>
 {% endblock %}

@@ -115,7 +115,7 @@ BY_ID = {lesson.id: lesson for lesson in LESSONS}
 
 UI = {
     "ru": {
-        "back": "К урокам", "step_choice": "Шаг 1 из 3 · Выбери ответ", "step_write": "Шаг 2 из 3 · Напиши свой ответ",
+        "back": "К урокам", "continue_lesson": "Продолжить урок", "step_choice": "Шаг 1 из 3 · Выбери ответ", "step_write": "Шаг 2 из 3 · Напиши свой ответ",
         "step_done": "Шаг 3 из 3 · Итог", "finish": "Закончить урок", "save_phrase": "Сохранить эту фразу",
         "save_intro": "Это отдельная фраза из урока. Она не заменяет твой ответ.",
         "privacy": "Самопроверка: ответ не отправляется и не оценивается автоматически. Черновик хранится только до закрытия вкладки.",
@@ -131,7 +131,7 @@ UI = {
         "local_only": "Пока хранится в этом браузере.", "retry": "Попробуй ещё раз",
     },
     "pl": {
-        "back": "Do lekcji", "step_choice": "Krok 1 z 3 · Wybierz odpowiedź", "step_write": "Krok 2 z 3 · Napisz własną odpowiedź",
+        "back": "Do lekcji", "continue_lesson": "Kontynuuj lekcję", "step_choice": "Krok 1 z 3 · Wybierz odpowiedź", "step_write": "Krok 2 z 3 · Napisz własną odpowiedź",
         "step_done": "Krok 3 z 3 · Podsumowanie", "finish": "Zakończ lekcję", "save_phrase": "Zapisz ten zwrot",
         "save_intro": "To osobny zwrot z lekcji. Nie zastępuje twojej odpowiedzi.",
         "privacy": "Samodzielna ocena: tekst nie jest wysyłany ani oceniany automatycznie. Szkic znika po zamknięciu karty.",
@@ -147,7 +147,7 @@ UI = {
         "local_only": "Na razie zapisano tylko w tej przeglądarce.", "retry": "Spróbuj ponownie",
     },
     "en": {
-        "back": "Back to lessons", "step_choice": "Step 1 of 3 · Choose an answer", "step_write": "Step 2 of 3 · Write your own answer",
+        "back": "Back to lessons", "continue_lesson": "Continue lesson", "step_choice": "Step 1 of 3 · Choose an answer", "step_write": "Step 2 of 3 · Write your own answer",
         "step_done": "Step 3 of 3 · Summary", "finish": "Finish lesson", "save_phrase": "Save this phrase",
         "save_intro": "This is a separate phrase from the lesson. It does not replace your answer.",
         "privacy": "Self-check: your answer is not sent or graded automatically. The draft stays until you close this tab.",

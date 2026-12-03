@@ -1,5 +1,7 @@
 {% extends "base.html" %}
 {% load static i18n ui %}
+{% block title %}{% translate "Сегодня" %} · LingoFlow{% endblock %}
+{% block toolbar_title %}<h1>{% translate "Сегодня" %}</h1>{% endblock %}
 {% block content %}
   {% if request.GET.welcome %}<p class="save-success welcome-success" role="status">{% translate "План готов. Начни с первого задания — его результат сразу появится здесь." %}</p>{% endif %}
 
@@ -9,12 +11,12 @@
       <button type="button" class="compact-button secondary" data-reminder-dismiss>{% translate "Понятно" %}</button>
     </section>
   </div>
-  <section class="hero">
-    <h1>{% translate "Сегодня" %}</h1>
+  <header class="study-overview-meta">
     <div class="hero-meta">
+      {% include "partials/study_course_badge.html" %}
       <span class="pill">{% translate "Уровень" %} {{ dashboard.level|ui_text }}</span>
     </div>
-  </section>
+  </header>
 
   <div class="dashboard-grid home-plan-grid">
     <section class="card daily-card" id="daily-plan">
@@ -24,8 +26,8 @@
         <h2 id="daily-start-title">{% if dashboard.available and tasks and completed_count == tasks|length %}{% translate "На сегодня всё" %}{% elif resume_lesson %}{{ resume_lesson.title|ui_text }}{% elif daily_start_task %}{{ daily_start_task.title|ui_text }}{% else %}{% translate "Курс" %}{% endif %}</h2>
         {% if resume_lesson and not dashboard.available or resume_lesson and not tasks or resume_lesson and completed_count != tasks|length %}<p class="muted">{% translate "Незавершённый урок" %} {% translate "· продолжим с шага" %} {{ resume_lesson.step|ui_text }}</p>{% endif %}
         <p class="daily-time">~{{ completed_estimated_minutes|ui_text }} {% translate "из" %} {{ plan_estimated_minutes|ui_text }} {% translate "мин" %}</p>
-        <p class="muted">{% translate "Оценочная длительность выполненных заданий, не время по таймеру." %}</p>
       </div>
+      <p class="muted daily-time-explanation">{% translate "Оценочная длительность выполненных заданий, не время по таймеру." %}</p>
       {% if not dashboard.available %}<p class="data-notice">{% translate "Прогресс временно недоступен. Уроки по-прежнему можно проходить." %}</p>{% endif %}
       <div class="daily-actions">
       {% if dashboard.available and tasks and completed_count == tasks|length %}

@@ -2,14 +2,16 @@
 {% block title %}{{ study_mode.copy.polish_route_title }} · LingoFlow{% endblock %}
 {% block toolbar_title %}<h1>{{ study_mode.copy.polish_route_title }}</h1>{% endblock %}
 {% block content %}
-<section class="card onboarding-form">
+<section class="lesson-shell card study-today-card">
   <p>{{ study_mode.copy.polish_route_body }}</p>
-  <form method="post" action="{% url 'study-language-preferences' %}">
-    {% csrf_token %}
-    <input type="hidden" name="study_language" value="pl">
-    {% if polish_return_to %}<input type="hidden" name="return_to" value="{{ polish_return_to }}">{% endif %}
-    <button type="submit">{{ study_mode.copy.open_polish }}</button>
-  </form>
-  <p><a href="{% url 'learn-hub' %}">{{ study_mode.copy.stay }}</a></p>
+  <div class="study-actions">
+    <form method="post" action="{% url 'study-language-preferences' %}">
+      {% csrf_token %}
+      <input type="hidden" name="study_language" value="pl">
+      {% if polish_return_to %}<input type="hidden" name="return_to" value="{{ polish_return_to }}">{% endif %}
+      <button class="compact-button" type="submit">{{ study_mode.copy.open_polish }}</button>
+    </form>
+    <a class="compact-button secondary" href="{% url 'learn-hub' %}">{{ study_mode.copy.stay }}</a>
+  </div>
 </section>
 {% endblock %}

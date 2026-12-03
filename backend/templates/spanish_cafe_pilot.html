@@ -1,13 +1,15 @@
 {% extends "server_translated_base.html" %}
 {% load static i18n %}
 {% block title %}{% if phase == "review" %}{{ ui.review_title }}{% else %}{{ labels.title }}{% endif %} · LingoFlow{% endblock %}
-{% block body_class %}public-page{% endblock %}
+{% block toolbar_title %}<h1 id="cafe-title">{% if phase == "review" %}{{ ui.review_title }}{% else %}{{ labels.title }}{% endif %}</h1>{% endblock %}
 {% block content %}
-<div class="public-shell">
-  <section class="card onboarding-form" aria-labelledby="cafe-title">
-    <p class="eyebrow">{{ ui.lesson_title }} · {% if open_to_learners %}{% translate "Пробный урок" %}{% else %}{% translate "Закрытый пилот" %}{% endif %}</p>
-    <h1 id="cafe-title">{% if phase == "review" %}{{ ui.review_title }}{% else %}{{ labels.title }}{% endif %}</h1>
-    {% if sync_error %}<p role="alert" class="error">{{ ui.sync_error }}</p>{% endif %}
+<div class="lesson-shell spanish-lesson">
+  <header class="lesson-header">
+    <a class="back-button" href="{% if study_mode.selected.code == 'es' %}{% url 'learn-hub' %}{% else %}{% url 'home' %}{% endif %}" aria-label="{% if study_mode.selected.code == 'es' %}{{ ui.back }}{% else %}{% translate 'Вернуться к польскому' %}{% endif %}">←</a>
+    <span class="lesson-session-meta">{{ ui.lesson_title }}{% if not open_to_learners %} · {% translate "Закрытый пилот" %}{% elif study_mode.selected.code != "es" %} · {% translate "Пробный урок" %}{% endif %}</span>
+  </header>
+  <section class="card lesson-workspace" aria-labelledby="cafe-title">
+    {% if sync_error %}<p role="alert" class="form-error">{{ ui.sync_error }}</p>{% endif %}
 
     {% if phase == "start" %}
       {% if due %}
@@ -18,10 +20,10 @@
           </span>
         </a>
       {% endif %}
-      <p class="muted">{{ ui.step_choice }}</p>
+      <p class="progress-label">{{ ui.step_choice }}</p>
       {% include "partials/spanish_dialogue.html" %}
     {% elif question %}
-      <p class="muted">{{ ui.step_choice }} · {{ ui.retry }}</p>
+      <p class="progress-label">{{ ui.step_choice }} · {{ ui.retry }}</p>
       <p role="status" tabindex="-1" autofocus>{% if phase == "retry-again" %}{{ labels.retry_again }}{% else %}{{ labels.retry_hint }}{% endif %}</p>
     {% endif %}
 
@@ -32,21 +34,16 @@
       <form method="post" class="public-demo-form">
         {% csrf_token %}
         <input type="hidden" name="action" value="{{ question_key }}">
-        <fieldset>
-          <legend>{{ question }}</legend>
-          {% for choice in choices %}
-            <label lang="es"><input type="radio" name="answer" value="{{ forloop.counter0 }}" required> {{ choice }}</label>
-          {% endfor %}
-        </fieldset>
+        {% include "partials/spanish_choices.html" %}
         <button type="submit">{{ ui.check }}</button>
       </form>
     {% elif phase == "write" %}
-      <p class="muted">{{ ui.step_write }}</p>
+      <p class="progress-label">{{ ui.step_write }}</p>
       <p role="status" tabindex="-1" autofocus>{{ ui.correct }}</p>
       <label for="cafe-draft">{{ labels.write_prompt }}</label>
-      <p id="cafe-draft-privacy">{{ ui.privacy }}</p>
+      <p class="muted" id="cafe-draft-privacy">{{ ui.privacy }}</p>
       <textarea id="cafe-draft" rows="3" lang="es" autocomplete="off" maxlength="400" data-spanish-draft="{{ draft_key }}" aria-describedby="cafe-draft-privacy" placeholder="{{ ui.placeholder }}"></textarea>
-      <details>
+      <details class="study-answer">
         <summary>{{ ui.compare }}</summary>
         <p lang="es">{{ lesson.answer }}</p>
         <p>{{ labels.write_check }}</p>
@@ -56,12 +53,12 @@
         <button type="submit" name="action" value="finish">{{ ui.finish }}</button>
       </form>
     {% else %}
-      <p class="muted">{{ ui.step_done }}</p>
+      <p class="progress-label">{{ ui.step_done }}</p>
       <span data-clear-spanish-draft="{{ draft_key }}" hidden></span>
       {% if review_ready %}
         <h2 tabindex="-1" autofocus>{{ ui.review_due }}</h2>
         <p>{{ labels.recall }}</p>
-        <details><summary>{{ ui.show_answer }}</summary><p lang="es">{{ lesson.phrase }}</p></details>
+        <details class="study-answer"><summary>{{ ui.show_answer }}</summary><p lang="es">{{ lesson.phrase }}</p></details>
         <form method="post">
           {% csrf_token %}
           <button type="submit" name="action" value="reviewed">{{ ui.reviewed }}</button>
@@ -81,12 +78,14 @@
       {% endif %}
       {% if due and not review_in_account %}<p class="muted">{{ ui.local_only }}</p>{% endif %}
     {% endif %}
-    {% if study_mode.selected.code == "es" %}
-      <p><a href="{% url 'learn-hub' %}">{{ ui.back }}</a></p>
-    {% else %}
-      <p><a href="{% url 'home' %}">{% translate "Вернуться к польскому" %}</a></p>
-    {% endif %}
-    {% if due and phase != "start" and phase != "done" %}<p><a href="?phase=done">{{ ui.review_title }}</a></p>{% endif %}
+    <div class="study-actions lesson-footer-actions">
+      {% if study_mode.selected.code == "es" %}
+        {% if phase == "done" or phase == "review" %}<a class="compact-button secondary" href="{% url 'learn-hub' %}">{{ ui.back }}</a>{% endif %}
+      {% else %}
+        <a class="compact-button secondary" href="{% url 'home' %}">{% translate "Вернуться к польскому" %}</a>
+      {% endif %}
+      {% if due and phase != "start" and phase != "done" %}<a class="compact-button secondary" href="?phase=done">{{ ui.review_title }}</a>{% endif %}
+    </div>
   </section>
 </div>
 {% endblock %}

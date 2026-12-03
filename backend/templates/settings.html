@@ -19,6 +19,7 @@
       </select>
     </label>
   </section>
+  {% if not study_mode or study_mode.selected.code == "pl" %}
   <section class="profile-settings" aria-labelledby="reminders-title">
     <div class="section-heading"><div><p class="eyebrow">{% translate "Ритм занятий" %}</p><h2 id="reminders-title">{% translate "Напоминания" %}</h2></div></div>
     <form class="card profile-form" method="post">
@@ -40,6 +41,7 @@
     </form>
     {% include "partials/browser_reminder_settings.html" %}
   </section>
+  {% endif %}
   </div>
 {% endblock %}
 

@@ -66,7 +66,7 @@ POLISH_BROWSER_ROUTES = frozenset({
     "reader", "toggle-reading-bookmark", "add-dictionary-word", "news-library", "dictionary",
     "dictionary-practice", "dictionary-practice-step", "remove-dictionary-word", "global-search",
     "saved-learning", "mistake-notebook", "mistake-practice", "lesson-notes", "delete-lesson-note",
-    "collections", "create-collection", "collection-action", "remove-collection-item",
+    "collections", "beta-center", "create-collection", "collection-action", "remove-collection-item",
     "add-material-to-collection", "b1-exam-prep", "b1-training-run", "b1-weekly-mock",
     "b1-exam-simulation", "diagnostic", "placement-check", "b1-writing-history-save",
     "b1-exam-writing", "writing-practice", "interaction-practice", "listening-practice",
@@ -77,7 +77,7 @@ POLISH_RETURN_ROUTES = frozenset({
     "course", "topic-journey", "daily-tasks", "learning-history", "learning-space",
     "lesson", "reading-library", "reader", "news-library", "dictionary", "dictionary-practice",
     "global-search", "saved-learning", "mistake-notebook", "mistake-practice", "lesson-notes",
-    "collections", "collection-action", "b1-exam-prep", "b1-training-run", "b1-weekly-mock",
+    "collections", "beta-center", "collection-action", "b1-exam-prep", "b1-training-run", "b1-weekly-mock",
     "b1-exam-simulation", "diagnostic", "placement-check", "b1-exam-writing",
     "writing-practice", "interaction-practice", "listening-practice", "onboarding",
 })

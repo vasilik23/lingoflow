@@ -3,9 +3,6 @@
 {% block title %}{% translate "Профиль · LingoFlow" %}{% endblock %}
 {% block toolbar_title %}<h1>{% translate "Профиль" %}</h1>{% endblock %}
 {% block content %}
-{% if study_mode %}
-  <p><a href="{% url 'study-language-preferences' %}">{{ study_mode.copy.heading }} · {{ study_mode.selected.name }}</a></p>
-{% endif %}
   {% include "partials/account_navigation.html" with active="profile" %}
   <header class="profile-header">
     <div class="profile-avatar" aria-hidden="true">{{ dashboard.display_name|first|upper|default:"U" }}</div>
@@ -16,6 +13,7 @@
     </div>
     <span class="profile-level" aria-label="{% translate "Текущий уровень" %} {{ dashboard.level|ui_text }}">{{ dashboard.level|ui_text }}</span>
   </header>
+  {% include "partials/study_course_setting.html" %}
 
   <section class="profile-settings" aria-labelledby="settings-title">
     <div class="section-heading"><div><p class="eyebrow">{% translate "Персонализация" %}</p><h2 id="settings-title">{% translate "Настройки обучения" %}</h2></div></div>
