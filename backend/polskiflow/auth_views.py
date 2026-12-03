@@ -701,9 +701,7 @@ def practice_hub(request: HttpRequest) -> HttpResponse:
 @require_browser_user
 def learn_hub(request: HttpRequest) -> HttpResponse:
     """One entry for learning materials, with no additional account/store reads."""
-    return _no_store(render(request, "learn.html", {
-        "language_picker": study_languages_context(),
-    }))
+    return _no_store(render(request, "learn.html"))
 
 
 @require_browser_user

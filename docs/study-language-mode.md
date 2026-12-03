@@ -2,7 +2,7 @@
 
 The feature is off by default. With `STUDY_LANGUAGE_SWITCH_ENABLED=true`
 learners choose a study language on registration and can change it from the
-profile menu. The existing Languages entry points to the same selector.
+profile menu. The old direct Languages URL redirects to that selector.
 Interface locale remains separate. Current accounts without a preference
 continue in Polish, including when a previously chosen pilot is disabled.
 

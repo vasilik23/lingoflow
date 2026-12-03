@@ -29,7 +29,7 @@ class LearningNavigationTests(TestCase):
                 self.assertContains(response, 'class="nav-link ', count=3)
                 self.assertContains(response, 'href="/learn/" class="nav-link active"')
                 self.assertContains(response, 'aria-current="true"', count=1)
-                for href in ['/course/', '/reading/', '/dictionary/', '/search/', '/learn/languages/']:
+                for href in ['/course/', '/reading/', '/dictionary/', '/search/']:
                     self.assertContains(response, f'href="{href}"', count=1)
                 self.assertIn('no-store', response['Cache-Control'])
 
@@ -48,7 +48,7 @@ class LearningNavigationTests(TestCase):
             with self.subTest(language=lang):
                 self.client.cookies['django_language'] = lang
                 hub = self.client.get(reverse('learn-hub'))
-                self.assertContains(hub, f'href="{picker}"', count=1)
+                self.assertNotContains(hub, f'href="{picker}"')
                 self.assertNotContains(hub, f'href="{lesson}"')
                 response = self.client.get(picker)
                 self.assertContains(response, f'<h1>{title}</h1>', html=True)
@@ -69,6 +69,22 @@ class LearningNavigationTests(TestCase):
         response = self.client.get(reverse('study-languages'))
         self.assertContains(response, f'href="{reverse("course")}"', count=1)
         self.assertNotContains(response, f'href="{reverse("spanish-cafe-pilot")}"')
+
+    @override_settings(STUDY_LANGUAGE_SWITCH_ENABLED=True, SPANISH_CAFE_PILOT_OPEN_TO_LEARNERS=True)
+    @patch('polskiflow.auth.authenticate_access_token')
+    def test_learn_only_shows_switcher_in_profile_menu_for_both_courses(self, auth):
+        self.client.cookies[ACCESS_COOKIE] = 'fixture'
+        picker = reverse('study-languages')
+        switcher = reverse('study-language-preferences')
+        for code, destination in [('pl', 'course'), ('es', 'spanish-cafe-pilot')]:
+            with self.subTest(study_language=code):
+                auth.return_value = SupabaseUser('fixture', 'fixture@example.test', code)
+                response = self.client.get(reverse('learn-hub'))
+                self.assertNotContains(response, f'href="{picker}"')
+                self.assertContains(response, f'href="{switcher}"', count=1)
+                self.assertContains(response, f'class="user-menu-link" href="{switcher}"')
+                self.assertContains(response, f'href="{reverse(destination)}"', count=1)
+        self.assertRedirects(self.client.get(picker), switcher)
 
     def test_materials_and_training_keep_correct_section(self):
         for route in ['course', 'lesson', 'reader', 'dictionary', 'news-library', 'global-search', 'study-languages', 'spanish-cafe-pilot']:

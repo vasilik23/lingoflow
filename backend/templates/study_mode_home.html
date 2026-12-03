@@ -11,6 +11,6 @@
     <p>{{ study_mode.selected.summary }}</p>
     <a class="compact-button" href="{{ lesson_url }}">{{ study_mode.copy.open_lesson }}</a>
   {% endif %}
-  <p><a href="{% url 'study-language-preferences' %}">{{ study_mode.copy.heading }}</a></p>
+  {% if surface != "learn" %}<p><a href="{% url 'study-language-preferences' %}">{{ study_mode.copy.heading }}</a></p>{% endif %}
 </section>
 {% endblock %}
