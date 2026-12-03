@@ -1,16 +1,17 @@
 ---
 name: polskiflow-git
-description: Run the LingoFlow Git and GitHub delivery workflow. Use for branches, commits, pull requests, CI checks, merges, repository cleanup, release coordination, and synchronizing Supabase migrations with Vercel deployments.
+description: Deliver LingoFlow changes through isolated branches, GitHub CI/PRs, ordered database releases and exact-commit Vercel verification.
 ---
 
-# LingoFlow Git workflow
+# LingoFlow delivery
 
-1. Start from a clean, current `main`; preserve unrelated user changes.
-2. Create one `agent/<purpose>` branch per coherent change.
-3. Inspect `git status`, `git diff`, `git diff --check`, and staged files. Never commit secrets, local databases, environments, or generated caches.
-4. Run `$polskiflow-testing` before publication.
-5. Use an imperative commit subject and a PR body covering outcome, tests, database impact, and deployment ordering.
-6. Wait for GitHub CI and Vercel Preview. For database-dependent code, use the safe two-phase order: compatible migration, verification, then merge/deploy.
-7. Merge only when authorized, sync local `main`, wait for production, run smoke tests, and scan error logs.
+- Inspect status and fetch current main. Preserve the user's branch and dirty files; use a clean isolated worktree for a coherent change. Do not stage the whole root checkout. Temporary worktrees can expire: verify .git/registration before reuse, create a fresh checkout from refs when needed, and do not prune other worktrees.
+- Review staged paths/diff for secrets, browser state, local DBs and unrelated work. Use $polskiflow-testing for the required release baseline; record actual commands/results, not remembered test totals.
+- Create a focused PR with final behavior, evidence and DB impact. Use structured body arguments or --body-file. Wait for relevant GitHub CI and Vercel Preview; if checks are missing, inspect workflow path filters/events rather than claiming success. After repeated GraphQL timeouts, a GitHub REST call is a valid fallback; verify state before repeating a mutation.
+- Honor existing session publication authorization. Keep experimental AI candidates in draft and out of main until evaluated; general publish permission does not convert an unaccepted candidate into a release.
+- For database-dependent changes follow compatible migration → assertions → application release. Content preview/receipt generation alone does not authorize or prove production application.
+- After merge verify Vercel team/project/environment, exact full commit SHA, READY and canonical alias. If Git integration did not create a deployment, inspect first; deploy the intended exact SHA only within authorized scope. A previous green deployment is insufficient.
+- Smoke the affected flow and scan deployment-scoped error/fatal logs. Prefer connected Vercel/Supabase tools and return selected fields. Use Vercel's protected-deployment skill for protected URLs; preserve protection and keep temporary tokens out of logs.
+- Sync an isolated main checkout. Never reset the user's working branch; mirror files only if they still match the known pre-change base, otherwise leave them intact and report the difference.
 
-Never rewrite shared history or use destructive Git commands unless the user explicitly requests and approves the exact target.
+README is the single future-work plan. Record durable results in linked reports; do not put changing dates, quota counters or commit IDs into skills.

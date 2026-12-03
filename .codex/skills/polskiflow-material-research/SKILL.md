@@ -1,16 +1,12 @@
 ---
 name: polskiflow-material-research
-description: Research Polish-learning materials and authoritative linguistic references for LingoFlow. Use when finding texts, lexical facts, grammar guidance, audio, images, CEFR descriptors, cultural sources, or licenses for course content from A1 through C1.
+description: Verify Polish linguistic facts, CEFR foundations and reuse rights for LingoFlow learning content or AI-feedback evaluation.
 ---
 
 # LingoFlow material research
 
-1. Read `docs/content-sources.md` and the target topic in `docs/content-roadmap.md`.
-2. Browse primary sources. Do not treat search snippets, LLM output, or free access as evidence of reuse rights.
-3. Prefer original LingoFlow content. For external material, verify the exact item, author, license, URL, retrieval date, attribution, and permitted adaptations.
-4. Reject unclear licenses and `NC`/`ND` material unless the maintainer explicitly approves it.
-5. Cross-check language facts with authoritative dictionaries or official linguistic sources; distinguish inference from sourced fact.
-6. Return a concise research packet: learning objective, verified facts, candidate material, license decision, attribution, and risks.
-7. Add approved sources to the registry before content publication.
-
-Never copy commercial textbooks, app exercises, contemporary articles, or audio without explicit compatible rights.
+- Read relevant source-registry entries and target content, not the whole curriculum. Browse primary sources and actually open the exact dictionary sense or official reference.
+- For grammar verify the full construction and context, not just a preposition or an inflection table. Distinguish source facts, observed official usage and the agent's application of them. A usage example is not an independent editorial verdict.
+- Prefer original LingoFlow material. For external reuse record item, author, exact URL, retrieval date, license and permitted adaptations. Search snippets, free access and model output do not establish reuse rights. Do not import copyrighted definitions/corpus quotations when only the underlying fact is needed.
+- Reject unclear licenses and NC/ND material unless the maintainer explicitly approves it. Link references for linguistic verification; add materials to docs/content-sources.md before their approved publication.
+- Return a compact packet: learning/evaluation goal, verified facts, provenance, reuse decision and unresolved questions. Do not infer independent quality acceptance from agent research.

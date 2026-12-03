@@ -1,0 +1,4 @@
+interface:
+  display_name: "LingoFlow AI Evaluation"
+  short_description: "Проверка ИИ-отзывов, промптов и ложных исправлений"
+  default_prompt: "Use $lingoflow-ai-evaluation to compare the next prompt candidate with the current synthetic baseline."
