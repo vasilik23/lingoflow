@@ -14,24 +14,21 @@ PREFERENCE_COPY = {
         "heading": "Язык обучения", "save": "Сохранить выбор",
         "hint": "Смена курса не меняет язык меню и не удаляет прогресс.",
         "invalid": "Выбери доступный язык.", "error": "Не удалось сохранить выбор. Попробуй ещё раз.",
-        "open_lesson": "Открыть урок", "open_review": "Открыть повторение",
-        "review": "Повтори фразу, которую сохранил в уроке.",
+        "open_lesson": "Открыть урок",
         "today": "Сегодня", "learn": "Учиться", "practice": "Практика",
     },
     "pl": {
         "heading": "Język nauki", "save": "Zapisz wybór",
         "hint": "Zmiana kursu nie zmienia języka menu ani nie usuwa postępów.",
         "invalid": "Wybierz dostępny język.", "error": "Nie udało się zapisać wyboru. Spróbuj ponownie.",
-        "open_lesson": "Otwórz lekcję", "open_review": "Otwórz powtórkę",
-        "review": "Powtórz zwrot zapisany podczas lekcji.",
+        "open_lesson": "Otwórz lekcję",
         "today": "Dzisiaj", "learn": "Nauka", "practice": "Ćwiczenia",
     },
     "en": {
         "heading": "Study language", "save": "Save choice",
         "hint": "Switching courses does not change the menu language or remove progress.",
         "invalid": "Choose an available language.", "error": "Could not save your choice. Try again.",
-        "open_lesson": "Open lesson", "open_review": "Open review",
-        "review": "Review the phrase you saved in the lesson.",
+        "open_lesson": "Open lesson",
         "today": "Today", "learn": "Learn", "practice": "Practice",
     },
 }
@@ -103,11 +100,11 @@ class StudyModeMiddleware:
         if route in SURFACES and safe_read:
             course = preference_context(request)["selected"]
             lesson_url = reverse(course["route"])
-            review_url = f'{lesson_url}?{course["review_query"]}' if course["review_query"] else lesson_url
+            if route == "practice-hub" and course["review_query"]:
+                return private(redirect(f'{lesson_url}?{course["review_query"]}'))
             return private(render(request, "study_mode_home.html", {
                 "surface": SURFACES[route],
                 "lesson_url": lesson_url,
-                "review_url": review_url,
             }))
         if route == "profile":
             return private(redirect("study-language-preferences")) if safe_read else private(HttpResponse(status=409))

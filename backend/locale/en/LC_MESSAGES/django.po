@@ -18033,3 +18033,9 @@ msgstr "Choose one of the answers."
 
 msgid "Этот шаг сейчас недоступен."
 msgstr "This step is unavailable right now."
+
+msgid "В этом браузере пока нет сохранённой фразы."
+msgstr "There’s no saved phrase in this browser yet."
+
+msgid "Начать урок"
+msgstr "Start lesson"

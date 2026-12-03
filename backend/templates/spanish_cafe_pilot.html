@@ -1,12 +1,12 @@
 {% extends "server_translated_base.html" %}
 {% load i18n %}
-{% block title %}{% translate "Заказать в кафе" %} · LingoFlow{% endblock %}
+{% block title %}{% if phase == "review" %}{% translate "Испанское повторение" %}{% else %}{% translate "Заказать в кафе" %}{% endif %} · LingoFlow{% endblock %}
 {% block body_class %}public-page{% endblock %}
 {% block content %}
 <div class="public-shell">
   <section class="card onboarding-form" aria-labelledby="cafe-title">
     <p class="eyebrow">{% translate "Испанский A1" %} · {% if open_to_learners %}{% translate "Пробный урок" %}{% else %}{% translate "Закрытый пилот" %}{% endif %}</p>
-    <h1 id="cafe-title">{% translate "Заказать в кафе" %}</h1>
+    <h1 id="cafe-title">{% if phase == "review" %}{% translate "Испанское повторение" %}{% else %}{% translate "Заказать в кафе" %}{% endif %}</h1>
     {% if phase == "start" %}
       {% if due %}
         <a class="complete-next" href="?phase=done">
@@ -26,7 +26,10 @@
       <p>{% blocktranslate %}<span lang="es">Con</span> значит «с»: <span lang="es">con leche</span> — с молоком, <span lang="es">con limón</span> — с лимоном.{% endblocktranslate %}</p>
     {% endif %}
 
-    {% if question %}
+    {% if phase == "review" %}
+      <p>{% translate "В этом браузере пока нет сохранённой фразы." %}</p>
+      <a class="compact-button" href="{% url 'spanish-cafe-pilot' %}">{% translate "Начать урок" %}</a>
+    {% elif question %}
       <form method="post" class="public-demo-form">
         {% csrf_token %}
         <input type="hidden" name="action" value="{{ question_key }}">

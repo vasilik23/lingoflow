@@ -18890,3 +18890,9 @@ msgstr "Wybierz jedną z odpowiedzi."
 
 msgid "Этот шаг сейчас недоступен."
 msgstr "Ten krok jest teraz niedostępny."
+
+msgid "В этом браузере пока нет сохранённой фразы."
+msgstr "W tej przeglądarce nie ma jeszcze zapisanego zwrotu."
+
+msgid "Начать урок"
+msgstr "Rozpocznij lekcję"
