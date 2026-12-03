@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}{{ study_choice.copy.heading }} · LingoFlow{% endblock %}
+{% block toolbar_title %}<h1>{{ study_choice.copy.heading }}</h1>{% endblock %}
+{% block content %}
+<section class="card onboarding-form">
+  <p>{{ study_choice.copy.hint }}</p>
+  {% if study_choice.error %}<p role="alert" class="error">{{ study_choice.error }}</p>{% endif %}
+  <form method="post">
+    {% csrf_token %}
+    {% include "partials/study_language_select.html" %}
+    <button type="submit">{{ study_choice.copy.save }}</button>
+  </form>
+</section>
+{% endblock %}

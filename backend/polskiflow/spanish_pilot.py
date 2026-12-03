@@ -100,7 +100,7 @@ def _spanish_cafe(request):
     today = timezone.localdate()
     due = _read_due(request, owner_key)
     phase = request.GET.get("phase", "start")
-    if phase not in {"start", "retry", "retry-again", "write", "done"}:
+    if phase not in {"start", "retry", "retry-again", "write", "done", "review"}:
         raise Http404
 
     if request.method == "POST":
@@ -121,6 +121,8 @@ def _spanish_cafe(request):
             return _schedule(_go("done"), owner_key, today + timedelta(days=1))
         return HttpResponseBadRequest(gettext("Этот шаг сейчас недоступен."))
 
+    if phase == "review":
+        return _go("done" if due is not None else "start")
     if phase == "done" and due is None:
         return _go("write")
 
