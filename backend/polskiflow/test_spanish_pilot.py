@@ -69,7 +69,9 @@ class SpanishCafePilotTests(TestCase):
 
     def test_mission_wrong_retry_write_save_refresh_and_review_tomorrow(self):
         feedback_focus = '<p role="status" tabindex="-1" autofocus>'
+        review_link = '<a class="complete-next" href="?phase=done">'
         self.assertNotContains(self.get(), feedback_focus)
+        self.assertNotContains(self.get(), review_link)
         self.assert_phase(self.post("start", "1"), "retry")
         self.assertContains(self.get("retry"), "Как заказать чай с лимоном?")
         self.assertContains(self.get("retry"), feedback_focus)
@@ -86,12 +88,21 @@ class SpanishCafePilotTests(TestCase):
             self.assertTrue(cookie["secure"])
             self.assertTrue(cookie["httponly"])
             self.assertContains(self.get("done"), "03.12.2026")
+            scheduled = self.get()
+            self.assertContains(scheduled, review_link, count=1)
+            self.assertContains(scheduled, "03.12.2026")
+            self.assertNotContains(scheduled, "Пора повторить фразу")
             self.assertFalse(self.post("save", phase="write").cookies)
             self.assertEqual(self.post("reviewed", phase="done").status_code, 400)
         with patch("polskiflow.spanish_pilot.timezone.localdate", return_value=date(2026, 12, 3)):
+            entry = self.get()
+            self.assertContains(entry, "Пора повторить фразу")
+            self.assertContains(entry, 'href="?phase=done"', count=1)
+            self.assertLess(entry.content.index(review_link.encode()), entry.content.index(b'class="public-demo-form"'))
             self.assertContains(self.get("done"), "Пора повторить фразу")
             self.assert_phase(self.post("reviewed", phase="done"), "done")
             self.assertContains(self.get("done"), "04.12.2026")
+            self.assertNotContains(self.get(), "Пора повторить фразу")
             self.assertEqual(self.post("reviewed", phase="done").status_code, 400)
 
     def test_two_accounts_and_polish_route_do_not_share_a_saved_review(self):

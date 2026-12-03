@@ -8,6 +8,14 @@
     <p class="eyebrow">{% translate "Испанский A1" %} · {% if open_to_learners %}{% translate "Пробный урок" %}{% else %}{% translate "Закрытый пилот" %}{% endif %}</p>
     <h1 id="cafe-title">{% translate "Заказать в кафе" %}</h1>
     {% if phase == "start" %}
+      {% if due %}
+        <a class="complete-next" href="?phase=done">
+          <span class="complete-next-copy">
+            <strong>{% translate "Испанское повторение" %}</strong>
+            <small>{% if review_ready %}{% translate "Пора повторить фразу" %}{% else %}{% blocktranslate with review_date=due|date:"SHORT_DATE_FORMAT" %}Фраза сохранена в испанском повторении на {{ review_date }}.{% endblocktranslate %}{% endif %}</small>
+          </span>
+        </a>
+      {% endif %}
       <p class="muted">{% translate "Шаг 1 из 3 · Сделай заказ" %}</p>
       <p>{% translate "Ты в кафе. Бариста спрашивает:" %}</p>
       <p lang="es"><strong>Hola, ¿qué te pongo?</strong></p>
@@ -62,7 +70,7 @@
       <p class="muted">{% translate "Пилот сохраняет одну фразу в этом браузере для этого аккаунта. Польский словарь и прогресс не меняются." %}</p>
     {% endif %}
     <p><a href="{% url 'home' %}">{% translate "Вернуться к польскому" %}</a></p>
-    {% if due and phase != "done" %}<p><a href="?phase=done">{% translate "Испанское повторение" %}</a></p>{% endif %}
+    {% if due and phase != "start" and phase != "done" %}<p><a href="?phase=done">{% translate "Испанское повторение" %}</a></p>{% endif %}
   </section>
 </div>
 {% endblock %}
