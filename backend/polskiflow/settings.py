@@ -45,6 +45,9 @@ MIDDLEWARE = [
     "polskiflow.study_mode.StudyModeMiddleware",
 ]
 ROOT_URLCONF = "polskiflow.urls"
+STUDY_ACCOUNT_SYNC_ENABLED = (
+    os.environ.get("STUDY_ACCOUNT_SYNC_ENABLED", "false").lower() == "true"
+)
 STUDY_LANGUAGE_SWITCH_ENABLED = (
     os.environ.get("STUDY_LANGUAGE_SWITCH_ENABLED", "false").lower() == "true"
 )

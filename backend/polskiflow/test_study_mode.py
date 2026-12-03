@@ -51,15 +51,13 @@ class StudyModeTests(TestCase):
             self.assertContains(result, "Испанский · A1")
             self.assertNotContains(result, 'href="/history/"')
             self.assertContains(self.client.get(reverse("learn-hub")), reverse("spanish-cafe-pilot"))
-            self.assertRedirects(
-                self.client.get(reverse("practice-hub")),
-                reverse("spanish-cafe-pilot") + "?phase=review",
-                fetch_redirect_response=False,
-            )
-            self.assertRedirects(
-                self.client.get(reverse("course")), reverse("learn-hub"), fetch_redirect_response=False,
-            )
-            self.assertRedirects(self.client.get(reverse("profile")), self.selector, fetch_redirect_response=False)
+            self.assertContains(self.client.get(reverse("practice-hub")), "Пока нечего повторять")
+            protected_link = self.client.get(reverse("course"))
+            self.assertContains(protected_link, "Это материал польского курса")
+            self.assertContains(protected_link, 'name="return_to" value="/course/"')
+            profile = self.client.get(reverse("profile"))
+            self.assertContains(profile, "learner@example.test")
+            self.assertContains(profile, 'href="/account/security/"')
             self.assertEqual(self.client.post(reverse("profile"), {"level": "A1"}).status_code, 409)
 
             other_browser = Client()
@@ -67,10 +65,11 @@ class StudyModeTests(TestCase):
             self.assertContains(other_browser.get(reverse("home")), "Испанский · A1")
             self.assertEqual(other_browser.get(reverse("home")).headers["Content-Language"], "ru")
 
-            result = self.client.post(self.selector, {"study_language": "pl"}, follow=True)
+            result = self.client.post(self.selector, {"study_language": "pl", "return_to": "/course/?level=B1"}, follow=True)
             update.assert_called_with("fixture", "pl")
             self.assertEqual(result.status_code, 200)
             self.assertNotContains(result, "Испанский · A1")
+            self.assertEqual(result.redirect_chain, [("/course/?level=B1", 302)])
             self.assertEqual(self.client.get(reverse("course")).status_code, 200)
 
     def test_switch_fails_closed_for_invalid_value_and_failed_write(self):
@@ -81,32 +80,51 @@ class StudyModeTests(TestCase):
             self.assertEqual(self.client.post(self.selector, {"study_language": "es"}).status_code, 503)
         self.assertNotContains(self.client.get(reverse("home")), "Испанский · A1")
 
-    def test_spanish_practice_shows_empty_review_with_lesson_link(self):
+    def test_spanish_practice_shows_empty_state_with_next_lesson_in_all_locales(self):
         self.signed_in()
         self.user_from_token.return_value = ES_USER
-        url = reverse("spanish-cafe-pilot")
-        for language, message, action in (
-            ("ru", "В этом браузере пока нет сохранённой фразы.", "Начать урок"),
-            ("pl", "W tej przeglądarce nie ma jeszcze zapisanego zwrotu.", "Rozpocznij lekcję"),
-            ("en", "There’s no saved phrase in this browser yet.", "Start lesson"),
+        for language, message in (
+            ("ru", "Пока нечего повторять."),
+            ("pl", "Nie ma jeszcze powtórek."),
+            ("en", "No reviews yet."),
         ):
             with self.subTest(language=language):
                 self.client.cookies["django_language"] = language
-                response = self.client.get(reverse("practice-hub"), follow=True)
-                self.assertRedirects(response, url + "?phase=review")
+                response = self.client.get(reverse("practice-hub"))
                 self.assertContains(response, message)
-                self.assertContains(response, f'<a class="compact-button" href="{url}">{action}</a>', html=True)
+                self.assertContains(response, reverse("spanish-cafe-pilot"))
                 self.assertNotContains(response, 'name="answer"')
 
-    def test_spanish_practice_opens_saved_review(self):
+    def test_spanish_practice_and_today_show_stored_review_as_due(self):
+        from datetime import date
         self.signed_in()
         self.user_from_token.return_value = ES_USER
-        url = reverse("spanish-cafe-pilot")
-        self.assertRedirects(self.client.post(url + "?phase=write", {"action": "save"}), url + "?phase=done")
-        response = self.client.get(reverse("practice-hub"), follow=True)
-        self.assertEqual(response.redirect_chain, [(url + "?phase=review", 302), (url + "?phase=done", 302)])
-        self.assertContains(response, "Фраза сохранена")
-        self.assertContains(response, '<p lang="es">Un café con leche, por favor.</p>', html=True)
+        mock_lesson = {
+            "id": "cafe", "title": "Заказать в кафе", "url": reverse("spanish-cafe-pilot"),
+            "review_url": reverse("spanish-cafe-pilot") + "?phase=review", "completed": True,
+            "due": date(2026, 12, 3), "review_ready": True,
+        }
+        with patch("polskiflow.spanish_pilot.spanish_study_state", return_value={
+            "lessons": [mock_lesson], "due_lessons": [mock_lesson], "upcoming_lessons": [], "next_lesson": None,
+        }):
+            self.assertContains(self.client.get(reverse("home")), "Повторить · 1")
+            self.assertContains(self.client.get(reverse("practice-hub")), "?phase=review")
+
+    def test_old_polish_link_rejects_an_external_return_target(self):
+        self.signed_in()
+        self.user_from_token.return_value = ES_USER
+        for target in ("https://example.test/course/", "//example.test/course/", "/profile/export/"):
+            with self.subTest(target=target), patch("polskiflow.auth_views.update_study_language"):
+                response = self.client.post(self.selector, {"study_language": "pl", "return_to": target})
+                self.assertRedirects(response, reverse("home"), fetch_redirect_response=False)
+
+    def test_signup_has_separate_guest_demo_for_each_available_language(self):
+        response = self.client.get(reverse("register"))
+        self.assertContains(response, 'data-study-demo-polish="/demo/"')
+        self.assertContains(response, 'data-study-demo-spanish="/demo/es/"')
+        self.assertContains(self.client.get(reverse("spanish-guest-demo")), "Hola")
+        with self.settings(SPANISH_CAFE_PILOT_OPEN_TO_LEARNERS=False):
+            self.assertNotContains(self.client.get(reverse("register")), "data-study-demo-spanish")
 
     @override_settings(SPANISH_CAFE_PILOT_OPEN_TO_LEARNERS=False)
     def test_disabled_target_falls_back_to_polish_and_is_not_selectable(self):

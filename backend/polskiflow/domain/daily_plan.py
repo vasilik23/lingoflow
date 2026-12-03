@@ -2,12 +2,14 @@
 
 from datetime import date
 
+from polskiflow.domain.dictionary_review import is_review_due, is_reviewable_word
 from polskiflow.domain.lesson_skills import lesson_skill
 from polskiflow.domain.lesson_followup import latest_completions, recheck_date, RECHECK_THRESHOLD_PERCENT
 
 
 DAILY_TASK_LIMIT = 4
 DAILY_TIME_MODES = (10, 15, 30)
+DICTIONARY_REVIEW_ID = "dictionary-practice"
 
 
 def build_daily_plan(
@@ -46,9 +48,9 @@ def build_daily_plan(
     # appears not to update even though the completion was saved correctly.
     ordered = completed_in_plan + unfinished + previously_completed
 
-    due_count = _due_word_count(personal_words, today)
-    can_review = personal_words is not None and len(personal_words) >= 4 and due_count > 0
-    lesson_limit = len(candidates) if time_budget_minutes in DAILY_TIME_MODES else max(1, min(10, daily_task_limit)) - int(can_review)
+    due_count = count_due_words(personal_words, today)
+    show_review = due_count > 0 or DICTIONARY_REVIEW_ID in completed_today
+    lesson_limit = len(candidates) if time_budget_minutes in DAILY_TIME_MODES else max(1, min(10, daily_task_limit)) - int(show_review)
     plan = [_with_skill(lesson) for lesson in ordered[:lesson_limit]]
 
     reinforcement = _reinforcement_task(
@@ -66,14 +68,15 @@ def build_daily_plan(
             item for item in plan if item["id"] not in completed_today
         ]
 
-    if can_review:
+    if show_review:
         plan.append(
             {
-                "id": "dictionary-practice",
+                "id": DICTIONARY_REVIEW_ID,
                 "kind": "dictionary-review",
                 "title": "Повторение словаря",
                 "description": (
                     f"{due_count} {_russian_word_label(due_count)} к повторению"
+                    if due_count else "Повторение слов"
                 ),
                 "minutes": min(10, max(3, due_count)),
                 "emoji": "🧠",
@@ -180,19 +183,12 @@ def _reinforcement_task(
     return task
 
 
-def _due_word_count(words: list[dict] | None, today: date) -> int:
-    count = 0
-    for word in words or []:
-        value = word.get("next_review_date")
-        if value in (None, ""):
-            count += 1
-            continue
-        try:
-            if not isinstance(value, str) or date.fromisoformat(value) <= today:
-                count += 1
-        except ValueError:
-            count += 1
-    return count
+def count_due_words(words: list[dict] | None, today: date) -> int:
+    """Count cards the learner can actually open in dictionary practice."""
+    return sum(
+        1 for word in (words or [])
+        if is_reviewable_word(word) and is_review_due(word.get("next_review_date"), today)
+    )
 
 
 def _russian_word_label(count: int) -> str:

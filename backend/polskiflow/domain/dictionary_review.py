@@ -1,9 +1,27 @@
 """Signed browser review snapshots; scheduling writes remain in the store."""
 import hashlib
 import json
+from datetime import date
 from django.core import signing
 
 SALT = 'lingoflow-dictionary-review-v1'
+
+
+def is_reviewable_word(word: dict) -> bool:
+    """A stored word needs stable identity and both sides of the card."""
+    return bool(word.get("id")) and all(
+        isinstance(word.get(key), str) and word[key].strip()
+        for key in ("word", "translation")
+    )
+
+
+def is_review_due(value: object, today: date) -> bool:
+    if not isinstance(value, str) or not value:
+        return True
+    try:
+        return date.fromisoformat(value) <= today
+    except ValueError:
+        return True
 
 
 def question_version(question):
@@ -14,7 +32,10 @@ def question_version(question):
 def sign_review(owner, context, mode, source):
     question = context['question']
     selected = context.get('selected')
-    correct = context.get('answer_correct') if question['typed'] else selected == question['correct']
+    if question.get('recall'):
+        correct = False
+    else:
+        correct = context.get('answer_correct') if question['typed'] else selected == question['correct']
     return signing.dumps({
         'owner': owner, 'word_id': question['id'], 'version': question_version(question),
         'reviewed_at': question.get('last_reviewed_at'), 'index': context['index'], 'score': context['score'],

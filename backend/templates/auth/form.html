@@ -1,5 +1,5 @@
 {% extends "server_translated_base.html" %}
-{% load i18n ui %}
+{% load i18n static ui %}
 {% block title %}{% if mode == "login" %}{% translate "Вход" %}{% else %}{% translate "Регистрация" %}{% endif %} — LingoFlow{% endblock %}
 {% block body_class %}auth-page{% endblock %}
 {% block content %}
@@ -40,7 +40,13 @@
       {% endif %}
       {% if mode == "login" %}{% include "partials/migration_notice.html" %}{% endif %}
       {% include "partials/language_settings.html" %}
-      <p class="auth-switch"><a href="{% url 'public-intro' %}">{% translate "О приложении" %}</a> · <a href="{% url 'public-demo' %}">{% translate "Попробовать без регистрации" %}</a></p>
+      <p class="auth-switch"><a href="{% url 'public-intro' %}">{% translate "О приложении" %}</a> · <a href="{% url 'public-demo' %}"{% if spanish_guest_available %} data-study-demo-polish="{% url 'public-demo' %}" data-study-demo-spanish="{% url 'spanish-guest-demo' %}"{% endif %}>{% translate "Попробовать без регистрации" %}</a></p>
+      {% if spanish_guest_available %}<noscript><p class="auth-switch"><a href="{% url 'spanish-guest-demo' %}" lang="es">Español A1</a></p></noscript>{% endif %}
     </section>
   </div>
+{% endblock %}
+
+{% block scripts %}
+  {{ block.super }}
+  {% if spanish_guest_available %}<script defer src="{% static 'polskiflow/study-demo-link.js' %}?shell={{ pwa_shell_version }}"></script>{% endif %}
 {% endblock %}

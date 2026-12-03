@@ -28,6 +28,7 @@ class SupabaseUser:
     id: str
     email: str | None
     study_language: str = "pl"
+    polish_exam_goal: bool = False
 
 
 @dataclass(frozen=True)
@@ -123,6 +124,7 @@ def authenticate_access_token(token: str) -> SupabaseUser | None:
         id=user_id,
         email=email if isinstance(email, str) else None,
         study_language=_study_language_metadata(payload),
+        polish_exam_goal=_polish_exam_goal_metadata(payload),
     )
 
 
@@ -130,6 +132,23 @@ def _study_language_metadata(payload: dict) -> str:
     metadata = payload.get("user_metadata")
     value = metadata.get("lingoflow_study_language") if isinstance(metadata, dict) else None
     return value if isinstance(value, str) else "pl"
+
+
+def _polish_exam_goal_metadata(payload: dict) -> bool:
+    metadata = payload.get("user_metadata")
+    return isinstance(metadata, dict) and metadata.get("lingoflow_polish_exam_goal") is True
+
+
+def update_polish_exam_goal(access_token: str, enabled: bool) -> None:
+    payload = _auth_request(
+        "/auth/v1/user",
+        {"data": {"lingoflow_polish_exam_goal": enabled}},
+        access_token=access_token,
+        method="PUT",
+    )
+    metadata = payload.get("user_metadata")
+    if not isinstance(metadata, dict) or metadata.get("lingoflow_polish_exam_goal") is not enabled:
+        raise SupabaseAuthError("Polish exam goal was not saved")
 
 
 def update_study_language(access_token: str, language: str) -> None:
@@ -344,6 +363,7 @@ def _parse_session(payload: dict) -> SupabaseSession:
             id=user_payload["id"],
             email=email if isinstance(email, str) else None,
             study_language=_study_language_metadata(user_payload),
+            polish_exam_goal=_polish_exam_goal_metadata(user_payload),
         ),
     )
 

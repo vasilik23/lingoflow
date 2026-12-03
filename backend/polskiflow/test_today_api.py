@@ -69,7 +69,7 @@ class TodayApiTests(TestCase):
         self.assertNotIn("owner-1", str(data))
 
     def test_due_dictionary_review_links_browser_and_native_sm2_flows(self):
-        words = [{"next_review_date": "2026-09-01"} for _ in range(4)]
+        words = [{"id": "one", "word": "dom", "translation": "дом", "next_review_date": "2026-09-01"}]
         with self._auth(), patch("polskiflow.api_views.load_dashboard_progress", return_value=self._progress()), patch(
             "polskiflow.api_views.load_personal_words", return_value=words
         ), patch("polskiflow.api_views.load_latest_lesson_draft_result", return_value=LessonDraftLoadResult(True)), patch(

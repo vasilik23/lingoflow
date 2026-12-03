@@ -70,6 +70,8 @@ class DailyPlanTests(SimpleTestCase):
         words = [
             {
                 "id": str(index),
+                "word": f"word-{index}",
+                "translation": f"translation-{index}",
                 "next_review_date": "2026-08-28" if index < 2 else "2026-09-10",
             }
             for index in range(4)
@@ -89,17 +91,35 @@ class DailyPlanTests(SimpleTestCase):
         self.assertEqual(plan[-1]["description"], "2 слова к повторению")
         self.assertTrue(plan[-1]["completed"])
 
-    def test_review_is_not_offered_until_four_words_exist(self):
+    def test_review_is_offered_with_one_usable_due_card(self):
         plan = build_daily_plan(
             self.lessons,
             level="A2",
             completed_all_time=frozenset(),
             completed_today=frozenset(),
-            personal_words=[{"next_review_date": None}] * 3,
+            personal_words=[
+                {"id": "due", "word": "dom", "translation": "дом", "next_review_date": None},
+                {"id": "later", "word": "okno", "translation": "окно", "next_review_date": "2026-08-30"},
+                {"id": "broken", "word": "kot", "translation": ""},
+            ],
             today=date(2026, 8, 28),
         )
 
-        self.assertNotIn("dictionary-practice", {task["id"] for task in plan})
+        review = next(task for task in plan if task["id"] == "dictionary-practice")
+        self.assertEqual(review["description"], "1 слово к повторению")
+
+    def test_completed_dictionary_review_stays_visible_when_last_card_is_done(self):
+        plan = build_daily_plan(
+            self.lessons, level="A2", completed_all_time=frozenset(),
+            completed_today=frozenset({"dictionary-practice"}),
+            personal_words=[{"id": "one", "word": "dom", "translation": "дом",
+                             "next_review_date": "2026-08-29"}],
+            today=date(2026, 8, 28), daily_task_limit=2,
+        )
+        self.assertEqual(len(plan), 2)
+        self.assertEqual(plan[-1]["id"], "dictionary-practice")
+        self.assertTrue(plan[-1]["completed"])
+        self.assertEqual(plan[-1]["description"], "Повторение слов")
 
     def test_profile_goal_controls_plan_size(self):
         plan = build_daily_plan(
@@ -194,7 +214,11 @@ class DailyPlanTests(SimpleTestCase):
         plan = build_daily_plan(
             self.lessons, level="A2",
             completed_all_time=frozenset({"a2-one"}), completed_today=frozenset(),
-            personal_words=[{"next_review_date": "2026-08-27"}] * 4,
+            personal_words=[
+                {"id": str(index), "word": f"word-{index}", "translation": f"translation-{index}",
+                 "next_review_date": "2026-08-27"}
+                for index in range(4)
+            ],
             today=date(2026, 8, 28), daily_task_limit=3,
             recent_completion_results=(
                 {"lesson_id": "a2-one", "plan_date": "2026-08-27", "cards_total": 10, "cards_known": 2},

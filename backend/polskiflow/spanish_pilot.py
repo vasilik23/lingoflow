@@ -1,35 +1,38 @@
-"""A small opt-in Spanish lesson. The pilot never writes to the Polish stores."""
+"""Authenticated Spanish missions, plus an account-free first-step café demo."""
 
+import json
+from dataclasses import dataclass
 from datetime import date, timedelta
+from urllib.parse import urlencode
 
 from django.conf import settings
-from django.core import signing
 from django.http import Http404, HttpResponseBadRequest
 from django.shortcuts import redirect, render
+from django.urls import reverse
 from django.utils import timezone
 from django.utils.crypto import constant_time_compare, salted_hmac
-from django.utils.translation import gettext, gettext_lazy as _
+from django.utils.formats import date_format
 from django.views.decorators.cache import never_cache
 from django.views.decorators.http import require_http_methods
 
 from polskiflow.auth_views import require_browser_user
+from polskiflow.spanish_lessons import BY_ID, CAFE, LESSONS, ui_copy
 
 COOKIE_NAME = "lingoflow_es_cafe_review"
 COOKIE_PATH = "/pilot/es/a1/cafe/"
 COOKIE_SALT = "lingoflow.es.cafe.review.v1"
 COOKIE_MAX_AGE = 60 * 60 * 24 * 30
-PHRASE = "Un café con leche, por favor."
-QUESTIONS = {
-    "start": (
-        _("Как заказать кофе с молоком?"),
-        ("Un café con leche, por favor.", "Un café solo, por favor."),
-    ),
-    "retry": (
-        _("Как заказать чай с лимоном?"),
-        ("Un té solo, por favor.", "Un té con limón, por favor."),
-    ),
-}
-CORRECT = {"start": "0", "retry": "1"}
+PROGRESS_COOKIE = "lingoflow_es_study"
+PROGRESS_SALT = "lingoflow.es.study.v1"
+STEPS = frozenset({"start", "retry", "retry-again", "write", "done", "review"})
+RESUME_STEPS = frozenset({"retry", "retry-again", "write"})
+
+
+@dataclass(frozen=True)
+class LocalStudy:
+    phase: str = "start"
+    completed_on: date | None = None
+    due_on: date | None = None
 
 
 def _owner_key(request):
@@ -44,26 +47,69 @@ def _cookie_name(owner_key):
     return f"{COOKIE_NAME}_{owner_key[:24]}"
 
 
-def _read_due(request, owner_key):
+def _progress_cookie(owner_key):
+    return f"{PROGRESS_COOKIE}_{owner_key[:24]}"
+
+
+def _parse_day(value):
     try:
-        data = request.get_signed_cookie(
-            _cookie_name(owner_key), default="", salt=COOKIE_SALT, max_age=COOKIE_MAX_AGE
+        return date.fromisoformat(value)
+    except (ValueError, TypeError):
+        return None
+
+
+def _read_legacy(request, owner_key):
+    raw = request.get_signed_cookie(
+        _cookie_name(owner_key), default="", salt=COOKIE_SALT, max_age=COOKIE_MAX_AGE
+    )
+    key, _, value = raw.partition(":")
+    return _parse_day(value) if constant_time_compare(key, owner_key) else None
+
+
+def _read_local(request, owner_key):
+    raw = request.get_signed_cookie(
+        _progress_cookie(owner_key), default="", salt=PROGRESS_SALT, max_age=COOKIE_MAX_AGE
+    )
+    try:
+        payload = json.loads(raw)
+    except (ValueError, TypeError):
+        payload = {}
+    if not isinstance(payload, dict) or payload.get("owner") != owner_key:
+        payload = {}
+
+    known = {}
+    for lesson in LESSONS:
+        values = payload.get(lesson.id)
+        if not isinstance(values, dict):
+            continue
+        phase = values.get("phase")
+        known[lesson.id] = LocalStudy(
+            phase if isinstance(phase, str) and phase in STEPS else "start",
+            _parse_day(values.get("completed")),
+            _parse_day(values.get("due")),
         )
-        key, day = data.split(":", 1)
-        if constant_time_compare(key, owner_key):
-            return date.fromisoformat(day)
-    except ValueError:
-        pass
-    return None
+
+    legacy = _read_legacy(request, owner_key)
+    if legacy and not known.get("cafe", LocalStudy()).due_on:
+        older = known.get("cafe", LocalStudy())
+        known["cafe"] = LocalStudy(older.phase, older.completed_on, legacy)
+    return known
 
 
-def _schedule(response, owner_key, day):
+def _write_local(response, owner_key, rows):
+    payload = {"owner": owner_key}
+    for lesson_id, row in rows.items():
+        payload[lesson_id] = {
+            "phase": row.phase,
+            "completed": row.completed_on.isoformat() if row.completed_on else None,
+            "due": row.due_on.isoformat() if row.due_on else None,
+        }
     response.set_signed_cookie(
-        _cookie_name(owner_key),
-        f"{owner_key}:{day.isoformat()}",
-        salt=COOKIE_SALT,
+        _progress_cookie(owner_key),
+        json.dumps(payload, separators=(",", ":")),
+        salt=PROGRESS_SALT,
         max_age=COOKIE_MAX_AGE,
-        path=COOKIE_PATH,
+        path="/",
         secure=settings.AUTH_COOKIE_SECURE,
         httponly=True,
         samesite="Lax",
@@ -71,25 +117,95 @@ def _schedule(response, owner_key, day):
     return response
 
 
-def _go(phase="start"):
-    response = redirect("spanish-cafe-pilot", preserve_request=False)
-    if phase != "start":
-        response["Location"] += f"?phase={phase}"
-    return response
+def _store_key(request):
+    if not (
+        settings.STUDY_ACCOUNT_SYNC_ENABLED and request.supabase_access_token
+        and settings.SUPABASE_URL and settings.SUPABASE_ANON_KEY
+    ):
+        return None
+    return (request.supabase_access_token, request.supabase_user.id, "es")
+
+
+def _remote_rows(request, key):
+    from polskiflow.study_review_store import load_study_rows
+
+    if not key:
+        return None
+    if not hasattr(request, "_es_study_rows"):
+        request._es_study_rows = load_study_rows(*key)
+    return request._es_study_rows
+
+
+def _url(lesson, phase="start"):
+    url = reverse(lesson.route)
+    return url if phase == "start" else f"{url}?{urlencode({'phase': phase})}"
+
+
+def _go(lesson, phase="start"):
+    return redirect(_url(lesson, phase))
+
+
+def spanish_study_state(request):
+    """One view-model for Today, Learn and Practice without writing to storage."""
+    owner_key = _owner_key(request)
+    local = _read_local(request, owner_key)
+    key = _store_key(request)
+    account_rows = _remote_rows(request, key)
+    remote = account_rows or {}
+    today = timezone.localdate()
+    lessons = []
+    for lesson in LESSONS:
+        labels = lesson.localized()
+        browser = local.get(lesson.id, LocalStudy())
+        account = remote.get(lesson.id)
+        due = (account.due_on if account else None) or browser.due_on
+        completed = bool((account.completed_on if account else None) or browser.completed_on or due)
+        resume = browser.phase if browser.phase in RESUME_STEPS and not completed else "start"
+        lessons.append({
+            "id": lesson.id,
+            "title": labels["title"],
+            "summary": labels["summary"],
+            "url": _url(lesson),
+            "continue_url": _url(lesson, resume),
+            "review_url": _url(lesson, "review"),
+            "phrase": lesson.phrase,
+            "completed": completed,
+            "progress_started": bool(resume != "start" or completed),
+            "due": due,
+            "review_ready": due is not None and due <= today,
+        })
+    return {
+        "lessons": lessons,
+        "unavailable": bool(key and account_rows is None),
+        "next_lesson": next((lesson for lesson in lessons if not lesson["completed"]), None),
+        "due_lessons": sorted((lesson for lesson in lessons if lesson["review_ready"]), key=lambda item: item["due"]),
+        "upcoming_lessons": sorted((lesson for lesson in lessons if lesson["due"] and not lesson["review_ready"]), key=lambda item: item["due"]),
+    }
+
+
+def _enabled():
+    return settings.SPANISH_CAFE_PILOT_ENABLED or settings.SPANISH_CAFE_PILOT_OPEN_TO_LEARNERS
 
 
 @never_cache
 @require_http_methods(["GET", "POST"])
-def spanish_cafe_pilot(request):
-    if not (settings.SPANISH_CAFE_PILOT_ENABLED or settings.SPANISH_CAFE_PILOT_OPEN_TO_LEARNERS):
+def spanish_cafe_pilot(request, lesson_id="cafe"):
+    if not _enabled() or lesson_id not in BY_ID:
         raise Http404
-    response = _spanish_cafe(request)
+    response = _spanish_mission(request, BY_ID[lesson_id])
     response["X-Robots-Tag"] = "noindex, nofollow"
     return response
 
 
 @require_browser_user
-def _spanish_cafe(request):
+def _spanish_mission(request, lesson):
+    from polskiflow.study_review_store import (
+        complete_study_review,
+        finish_study_lesson,
+        import_study_review_due,
+        save_study_phrase,
+    )
+
     if (
         not settings.SPANISH_CAFE_PILOT_OPEN_TO_LEARNERS
         and str(request.supabase_user.id) not in settings.SPANISH_CAFE_PILOT_USERS
@@ -97,44 +213,112 @@ def _spanish_cafe(request):
         raise Http404
 
     owner_key = _owner_key(request)
+    local = _read_local(request, owner_key)
+    browser = local.get(lesson.id, LocalStudy())
+    key = _store_key(request)
+    remote = _remote_rows(request, key)
+    account = remote.get(lesson.id) if remote is not None else None
     today = timezone.localdate()
-    due = _read_due(request, owner_key)
     phase = request.GET.get("phase", "start")
-    if phase not in {"start", "retry", "retry-again", "write", "done", "review"}:
+    if phase not in STEPS:
         raise Http404
 
+    # Adopt existing signed café dates and local fallback writes without
+    # overwriting an existing account review. Do it on a genuine action, not GET.
+    action = request.POST.get("action") if request.method == "POST" else None
+    if remote is not None and (phase, action) in {
+        ("write", "finish"), ("done", "save"), ("done", "reviewed"),
+    }:
+        if browser.completed_on and not (account and account.completed_on):
+            account = finish_study_lesson(*key, lesson.id, today) or account
+        if browser.due_on and not (account and account.due_on):
+            if lesson.id == "cafe":
+                account = import_study_review_due(*key, lesson.id, browser.due_on, today) or account
+            else:
+                account = save_study_phrase(*key, lesson.id, today) or account
+
+    due = (account.due_on if account else None) or browser.due_on
+    completed_on = (account.completed_on if account else None) or browser.completed_on
+
     if request.method == "POST":
-        action = request.POST.get("action")
-        if action in QUESTIONS:
+        if action in {"start", "retry"} and action == ("retry" if phase == "retry-again" else phase):
             answer = request.POST.get("answer")
             if answer not in {"0", "1"}:
-                return HttpResponseBadRequest(gettext("Выбери один из вариантов."))
-            if answer == CORRECT[action]:
-                return _go("write")
-            return _go("retry" if action == "start" else "retry-again")
-        if action == "save" and phase == "write":
-            response = _go("done")
-            return response if due is not None else _schedule(
-                response, owner_key, today + timedelta(days=1)
-            )
+                return HttpResponseBadRequest(ui_copy()["check"])
+            target = "write" if answer == ("0" if action == "start" else "1") else "retry" if action == "start" else "retry-again"
+            local[lesson.id] = LocalStudy(target, completed_on, due)
+            return _write_local(_go(lesson, target), owner_key, local)
+        if action == "finish" and phase == "write":
+            saved = finish_study_lesson(*key, lesson.id, today) if remote is not None else None
+            if key and (not saved or not saved.completed_on):
+                return _render(request, lesson, phase, due, owner_key, sync_error=True, status=503)
+            completed_on = (saved.completed_on if saved else None) or completed_on or today
+            local[lesson.id] = LocalStudy("done", completed_on, due)
+            return _write_local(_go(lesson, "done"), owner_key, local)
+        if action == "save" and phase == "done" and (completed_on or due):
+            if due is not None:
+                return _go(lesson, "done")
+            saved = save_study_phrase(*key, lesson.id, today) if remote is not None else None
+            if key and (not saved or not saved.due_on):
+                return _render(request, lesson, phase, due, owner_key, sync_error=True, status=503)
+            due = (saved.due_on if saved else None) or today + timedelta(days=1)
+            local[lesson.id] = LocalStudy("done", completed_on or today, due)
+            return _write_local(_go(lesson, "done"), owner_key, local)
         if action == "reviewed" and phase == "done" and due is not None and due <= today:
-            return _schedule(_go("done"), owner_key, today + timedelta(days=1))
-        return HttpResponseBadRequest(gettext("Этот шаг сейчас недоступен."))
+            saved = complete_study_review(*key, lesson.id, today) if remote is not None else None
+            if key and (not saved or not saved.due_on):
+                return _render(request, lesson, phase, due, owner_key, account=True, sync_error=True, status=503)
+            due = (saved.due_on if saved else None) or today + timedelta(days=1)
+            local[lesson.id] = LocalStudy("done", completed_on or today, due)
+            return _write_local(_go(lesson, "done"), owner_key, local)
+        return HttpResponseBadRequest(ui_copy()["sync_error"])
 
     if phase == "review" and due is not None:
-        return _go("done")
-    if phase == "done" and due is None:
-        return _go("write")
+        return _go(lesson, "done")
+    if phase == "done" and not (due or completed_on):
+        return _go(lesson, "write")
+    return _render(request, lesson, phase, due, owner_key, account=bool(account and account.due_on))
 
+
+def _render(request, lesson, phase, due, owner_key, *, account=False, sync_error=False, status=200):
+    labels = lesson.localized()
     question_key = "retry" if phase == "retry-again" else phase
-    question, choices = QUESTIONS.get(question_key, ("", ()))
+    question_index = {"start": 0, "retry": 1}.get(question_key)
     return render(request, "spanish_cafe_pilot.html", {
         "phase": phase,
         "open_to_learners": settings.SPANISH_CAFE_PILOT_OPEN_TO_LEARNERS,
+        "lesson": lesson,
+        "labels": labels,
+        "ui": ui_copy(),
         "question_key": question_key,
-        "question": question,
-        "choices": choices,
-        "phrase": PHRASE,
+        "question": labels[f"{question_key}_question"] if question_index is not None else "",
+        "choices": lesson.choice_groups[question_index] if question_index is not None else (),
         "due": due,
-        "review_ready": due is not None and due <= today,
+        "due_label": date_format(due, "SHORT_DATE_FORMAT") if due else "",
+        "review_ready": due is not None and due <= timezone.localdate(),
+        "start_url": _url(lesson),
+        "draft_key": f"lingoflow.es.{owner_key[:24]}.{lesson.id}",
+        "review_in_account": account,
+        "sync_error": sync_error,
+    }, status=status)
+
+
+@never_cache
+@require_http_methods(["GET", "POST"])
+def spanish_guest_demo(request):
+    """Try the café's first question without touching an account or a cookie."""
+    if not settings.SPANISH_CAFE_PILOT_OPEN_TO_LEARNERS:
+        raise Http404
+    answer = request.POST.get("answer") if request.method == "POST" else None
+    if request.method == "POST" and answer not in {"0", "1"}:
+        return HttpResponseBadRequest(ui_copy()["check"])
+    response = render(request, "spanish_guest_demo.html", {
+        "lesson": CAFE,
+        "labels": CAFE.localized(),
+        "choices": CAFE.choice_groups[0],
+        "ui": ui_copy(),
+        "result": "correct" if answer == "0" else "wrong" if answer == "1" else "",
+        "continue_url": _url(CAFE, "write") if answer == "0" else _url(CAFE),
     })
+    response["X-Robots-Tag"] = "noindex, nofollow"
+    return response

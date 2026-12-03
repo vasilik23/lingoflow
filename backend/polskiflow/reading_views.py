@@ -2,7 +2,7 @@
 
 import re
 import unicodedata
-from datetime import date, timedelta
+from datetime import timedelta
 from django.core import signing
 from urllib.parse import urlencode
 
@@ -21,7 +21,8 @@ from polskiflow.dictionary_store import (
     compare_and_save_personal_word_review,
 )
 from polskiflow.domain.sm2 import DEFAULT_SM2_STATE, Sm2State, sm2_next, parse_reviewed_at
-from polskiflow.domain.dictionary_review import sign_review, read_review
+from polskiflow.domain.daily_plan import count_due_words
+from polskiflow.domain.dictionary_review import is_review_due, is_reviewable_word, read_review, sign_review
 from polskiflow.domain.reading_catalog import (
     READING_DURATION_FILTERS,
     filter_reading_texts,
@@ -217,8 +218,7 @@ def dictionary(request: HttpRequest) -> HttpResponse:
         {
             "words": filtered_words,
             "available": words is not None,
-            "can_practice": len(all_words) >= 4,
-            "needed_words": max(0, 4 - len(all_words)),
+            "can_practice": count_due_words(all_words, timezone.now().date()) > 0,
             "word_count": len(all_words),
             "result_count": len(filtered_words),
             "dictionary_query": query,
@@ -248,10 +248,9 @@ def dictionary_practice(request: HttpRequest) -> HttpResponse:
     request.session[PRACTICE_MODE_SESSION_KEY] = mode
     request.session[PRACTICE_SOURCE_SESSION_KEY] = source_text_id
     request.session.pop(PRACTICE_ANSWER_SESSION_KEY, None)
-    source_word_count = (
-        sum(word.get("source_text_id") == source_text_id for word in (words or []))
-        if source_text_id
-        else len(words or [])
+    source_word_count = sum(
+        1 for word in (words or [])
+        if is_reviewable_word(word) and (not source_text_id or word.get("source_text_id") == source_text_id)
     )
     initial = {"question": questions[0], "index": 0, "score": 0} if questions else None
     review_state = sign_review(request.supabase_user.id, initial, mode, source_text_id) if initial else ""
@@ -320,7 +319,9 @@ def dictionary_practice_step(request: HttpRequest) -> HttpResponse:
     # Keep the snapshot from the displayed form, even if a concurrent review finished.
     question = {**question, 'last_reviewed_at': snapshot['reviewed_at']}
     questions[index] = question
-    if action == "answer":
+    if action == "reveal" and question["recall"]:
+        context = _practice_context(questions, index, score, None, answered=True)
+    elif action == "answer" and not question["recall"]:
         if mode == "context":
             submitted_answer = request.POST.get("answer", "")
             if not submitted_answer.strip():
@@ -358,7 +359,11 @@ def dictionary_practice_step(request: HttpRequest) -> HttpResponse:
         quality = request.POST.get("quality", "")
         if quality not in REVIEW_QUALITIES:
             return HttpResponseBadRequest(gettext("Оцените, насколько легко вспомнилось слово"))
-        if not answer_correct:
+        if question["recall"]:
+            # No automatically graded answer exists. A signed reveal is
+            # required before the learner can submit their own assessment.
+            answer_correct = quality != "again"
+        elif not answer_correct:
             quality = "again"
         now = timezone.now()
         state = Sm2State(
@@ -560,26 +565,19 @@ def _practice_questions(
     source_text_id: str | None = None,
     mode: str = "translation",
 ) -> list[dict]:
-    usable = [
-        word
-        for word in words
-        if isinstance(word.get("word"), str)
-        and isinstance(word.get("translation"), str)
-        and word["word"].strip()
-        and word["translation"].strip()
-    ]
+    usable = [word for word in words if is_reviewable_word(word)]
     answer_key = "word" if mode in {"lemma", "context"} else "translation"
     answers = list(dict.fromkeys(word[answer_key] for word in usable))
-    if mode != "context" and len(answers) < 4:
-        return []
+    recall = mode != "context" and len(answers) < 4
     if word_ids is None:
+        today = timezone.now().date()
         chosen_words = [
             word
             for word in usable
             if (not source_text_id or word.get("source_text_id") == source_text_id)
-            and _is_due(word.get("next_review_date"))
+            and is_review_due(word.get("next_review_date"), today)
         ]
-        chosen_words.sort(key=lambda word: word.get("next_review_date") or "")
+        chosen_words.sort(key=lambda word: str(word.get("next_review_date") or ""))
     else:
         words_by_id = {str(word.get("id", "")): word for word in usable}
         chosen_words = [words_by_id[word_id] for word_id in word_ids if word_id in words_by_id]
@@ -590,7 +588,7 @@ def _practice_questions(
         correct = None
         context_text = word.get("context") or ""
         context_gap = _context_with_gap(context_text, word["word"])
-        if mode != "context":
+        if mode != "context" and not recall:
             distractors = [item for item in answers if item != correct_answer][:3]
             if len(distractors) < 3:
                 continue
@@ -612,6 +610,10 @@ def _practice_questions(
                     if mode == "context" and context_gap
                     else "Впиши слово по-польски"
                     if mode == "context"
+                    else "Слово по-польски"
+                    if recall and mode == "lemma"
+                    else "Перевод"
+                    if recall
                     else "Выбери слово по-польски"
                     if mode == "lemma"
                     else "Выбери перевод"
@@ -619,6 +621,7 @@ def _practice_questions(
                 "context": "" if context_gap and mode == "context" else context_text,
                 "context_missing": mode == "context" and not context_gap,
                 "typed": mode == "context",
+                "recall": recall,
                 "options": options,
                 "correct": correct,
                 "correct_answer": correct_answer,
@@ -641,23 +644,13 @@ def _practice_url(source_text_id: str, mode: str) -> str:
     return f"/dictionary/practice/{'?' + query if query else ''}"
 
 
-def _is_due(value: object, today: date | None = None) -> bool:
-    if value in (None, ""):
-        return True
-    if not isinstance(value, str):
-        return True
-    try:
-        return date.fromisoformat(value) <= (today or timezone.now().date())
-    except ValueError:
-        return True
-
-
 def _filter_dictionary_words(
     words: list[dict], *, query: str = "", review_filter: str = ""
 ) -> list[dict]:
     """Filter only the already owner-scoped dictionary rows loaded by the store."""
 
     normalized_query = _normalize_typed_answer(query)
+    today = timezone.now().date()
     filtered = []
     for word in words:
         if normalized_query:
@@ -667,7 +660,7 @@ def _filter_dictionary_words(
             )
             if normalized_query not in _normalize_typed_answer(searchable):
                 continue
-        due = _is_due(word.get("next_review_date"))
+        due = is_review_due(word.get("next_review_date"), today)
         if review_filter == "due" and not due:
             continue
         if review_filter == "upcoming" and due:

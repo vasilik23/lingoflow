@@ -1,34 +1,33 @@
 {% extends "server_translated_base.html" %}
-{% load i18n %}
-{% block title %}{% if phase == "review" %}{% translate "Испанское повторение" %}{% else %}{% translate "Заказать в кафе" %}{% endif %} · LingoFlow{% endblock %}
+{% load static i18n %}
+{% block title %}{% if phase == "review" %}{{ ui.review_title }}{% else %}{{ labels.title }}{% endif %} · LingoFlow{% endblock %}
 {% block body_class %}public-page{% endblock %}
 {% block content %}
 <div class="public-shell">
   <section class="card onboarding-form" aria-labelledby="cafe-title">
-    <p class="eyebrow">{% translate "Испанский A1" %} · {% if open_to_learners %}{% translate "Пробный урок" %}{% else %}{% translate "Закрытый пилот" %}{% endif %}</p>
-    <h1 id="cafe-title">{% if phase == "review" %}{% translate "Испанское повторение" %}{% else %}{% translate "Заказать в кафе" %}{% endif %}</h1>
+    <p class="eyebrow">{{ ui.lesson_title }} · {% if open_to_learners %}{% translate "Пробный урок" %}{% else %}{% translate "Закрытый пилот" %}{% endif %}</p>
+    <h1 id="cafe-title">{% if phase == "review" %}{{ ui.review_title }}{% else %}{{ labels.title }}{% endif %}</h1>
+    {% if sync_error %}<p role="alert" class="error">{{ ui.sync_error }}</p>{% endif %}
+
     {% if phase == "start" %}
       {% if due %}
         <a class="complete-next" href="?phase=done">
           <span class="complete-next-copy">
-            <strong>{% translate "Испанское повторение" %}</strong>
-            <small>{% if review_ready %}{% translate "Пора повторить фразу" %}{% else %}{% blocktranslate with review_date=due|date:"SHORT_DATE_FORMAT" %}Фраза сохранена в испанском повторении на {{ review_date }}.{% endblocktranslate %}{% endif %}</small>
+            <strong>{{ ui.review_title }}</strong>
+            <small>{% if review_ready %}{{ ui.review_due }}{% else %}{{ ui.saved_date }} {{ due_label }}{% endif %}</small>
           </span>
         </a>
       {% endif %}
-      <p class="muted">{% translate "Шаг 1 из 3 · Сделай заказ" %}</p>
-      <p>{% translate "Ты в кафе. Бариста спрашивает:" %}</p>
-      <p lang="es"><strong>Hola, ¿qué te pongo?</strong></p>
-      <p>{% translate "Привет! Что тебе подать?" %}</p>
+      <p class="muted">{{ ui.step_choice }}</p>
+      {% include "partials/spanish_dialogue.html" %}
     {% elif question %}
-      <p class="muted">{% translate "Шаг 1 из 3 · Попробуй ещё раз" %}</p>
-      <p role="status" tabindex="-1" autofocus>{% if phase == "retry-again" %}{% translate "Подсказка: лимон нужно добавить, а не убрать." %}{% else %}{% blocktranslate %}<span lang="es">Café solo</span> здесь означает чёрный кофе, без молока.{% endblocktranslate %}{% endif %}</p>
-      <p>{% blocktranslate %}<span lang="es">Con</span> значит «с»: <span lang="es">con leche</span> — с молоком, <span lang="es">con limón</span> — с лимоном.{% endblocktranslate %}</p>
+      <p class="muted">{{ ui.step_choice }} · {{ ui.retry }}</p>
+      <p role="status" tabindex="-1" autofocus>{% if phase == "retry-again" %}{{ labels.retry_again }}{% else %}{{ labels.retry_hint }}{% endif %}</p>
     {% endif %}
 
     {% if phase == "review" %}
-      <p>{% translate "В этом браузере пока нет сохранённой фразы." %}</p>
-      <a class="compact-button" href="{% url 'spanish-cafe-pilot' %}">{% translate "Начать урок" %}</a>
+      <p>{{ ui.empty }}</p>
+      <a class="compact-button" href="{{ start_url }}">{{ ui.again }}</a>
     {% elif question %}
       <form method="post" class="public-demo-form">
         {% csrf_token %}
@@ -39,45 +38,59 @@
             <label lang="es"><input type="radio" name="answer" value="{{ forloop.counter0 }}" required> {{ choice }}</label>
           {% endfor %}
         </fieldset>
-        <button type="submit">{% translate "Проверить ответ" %}</button>
+        <button type="submit">{{ ui.check }}</button>
       </form>
     {% elif phase == "write" %}
-      <p class="muted">{% translate "Шаг 2 из 3 · Составь свой заказ" %}</p>
-      <p role="status" tabindex="-1" autofocus>{% translate "Верно. Теперь составь фразу без вариантов." %}</p>
-      <label for="cafe-draft">{% translate "Попроси чай и стакан воды." %}</label>
-      <textarea id="cafe-draft" rows="3" lang="es" autocomplete="off" placeholder="{% translate 'Напиши по-испански' %}"></textarea>
+      <p class="muted">{{ ui.step_write }}</p>
+      <p role="status" tabindex="-1" autofocus>{{ ui.correct }}</p>
+      <label for="cafe-draft">{{ labels.write_prompt }}</label>
+      <p id="cafe-draft-privacy">{{ ui.privacy }}</p>
+      <textarea id="cafe-draft" rows="3" lang="es" autocomplete="off" maxlength="400" data-spanish-draft="{{ draft_key }}" aria-describedby="cafe-draft-privacy" placeholder="{{ ui.placeholder }}"></textarea>
       <details>
-        <summary>{% translate "Сравнить с примером" %}</summary>
-        <p lang="es">Un té y un vaso de agua, por favor.</p>
-        <p>{% translate "Проверь, что попросил и чай, и воду. Текст никуда не отправляется и автоматически не оценивается." %}</p>
+        <summary>{{ ui.compare }}</summary>
+        <p lang="es">{{ lesson.answer }}</p>
+        <p>{{ labels.write_check }}</p>
       </details>
       <form method="post" class="public-demo-form">
         {% csrf_token %}
-        <button type="submit" name="action" value="save">{% if due %}{% translate "Открыть испанское повторение" %}{% else %}{% translate "Сохранить фразу на завтра" %}{% endif %}</button>
+        <button type="submit" name="action" value="finish">{{ ui.finish }}</button>
       </form>
     {% else %}
-      <p class="muted">{% translate "Шаг 3 из 3 · Повторение" %}</p>
+      <p class="muted">{{ ui.step_done }}</p>
+      <span data-clear-spanish-draft="{{ draft_key }}" hidden></span>
       {% if review_ready %}
-        <h2>{% translate "Пора повторить фразу" %}</h2>
-        <p>{% translate "Как попросить кофе с молоком?" %}</p>
-        <details><summary>{% translate "Показать ответ" %}</summary><p lang="es">{{ phrase }}</p></details>
+        <h2 tabindex="-1" autofocus>{{ ui.review_due }}</h2>
+        <p>{{ labels.recall }}</p>
+        <details><summary>{{ ui.show_answer }}</summary><p lang="es">{{ lesson.phrase }}</p></details>
         <form method="post">
           {% csrf_token %}
-          <button type="submit" name="action" value="reviewed">{% translate "Повторил" %}</button>
+          <button type="submit" name="action" value="reviewed">{{ ui.reviewed }}</button>
         </form>
+      {% elif due %}
+        <h2>{{ labels.result }}</h2>
+        <p role="status">{{ ui.saved_date }} {{ due_label }}</p>
+        <p lang="es">{{ lesson.phrase }}</p>
       {% else %}
-        <h2>{% translate "Теперь ты можешь сделать простой заказ" %}</h2>
-        <p role="status">{% blocktranslate with review_date=due|date:"SHORT_DATE_FORMAT" %}Фраза сохранена в испанском повторении на {{ review_date }}.{% endblocktranslate %}</p>
-        <p lang="es">{{ phrase }}</p>
+        <h2 tabindex="-1" autofocus>{{ labels.result }}</h2>
+        <p>{{ ui.save_intro }}</p>
+        <p id="spanish-phrase-to-save" lang="es"><strong>{{ lesson.phrase }}</strong></p>
+        <form method="post">
+          {% csrf_token %}
+          <button type="submit" name="action" value="save" aria-describedby="spanish-phrase-to-save">{{ ui.save_phrase }}</button>
+        </form>
       {% endif %}
-      <p class="muted">{% translate "Пилот сохраняет одну фразу в этом браузере для этого аккаунта. Польский словарь и прогресс не меняются." %}</p>
+      {% if due and not review_in_account %}<p class="muted">{{ ui.local_only }}</p>{% endif %}
     {% endif %}
     {% if study_mode.selected.code == "es" %}
-      <p><a href="{% url 'learn-hub' %}">{{ study_mode.copy.learn }}</a></p>
+      <p><a href="{% url 'learn-hub' %}">{{ ui.back }}</a></p>
     {% else %}
       <p><a href="{% url 'home' %}">{% translate "Вернуться к польскому" %}</a></p>
     {% endif %}
-    {% if due and phase != "start" and phase != "done" %}<p><a href="?phase=done">{% translate "Испанское повторение" %}</a></p>{% endif %}
+    {% if due and phase != "start" and phase != "done" %}<p><a href="?phase=done">{{ ui.review_title }}</a></p>{% endif %}
   </section>
 </div>
+{% endblock %}
+{% block scripts %}
+{{ block.super }}
+<script src="{% static 'polskiflow/spanish-mission.js' %}?shell={{ pwa_shell_version }}" defer></script>
 {% endblock %}

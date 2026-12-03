@@ -72,3 +72,16 @@ class PrivacyExportStoreTests(SimpleTestCase):
         self.assertIn('closed_at', queries['user_feedback']['select'][0])
         self.assertEqual(queries['profiles']['id'], ['eq.user-123'])
         self.assertEqual(queries['user_feedback']['user_id'], ['eq.user-123'])
+
+    @override_settings(STUDY_ACCOUNT_SYNC_ENABLED=True)
+    @patch("polskiflow.privacy_export_store.urlopen")
+    def test_account_study_state_export_is_owner_scoped(self, urlopen):
+        urlopen.side_effect = [_response([]) for _ in DATASETS] + [
+            _response([{"study_language": "es", "lesson_id": "cafe", "due_on": "2026-12-04"}])
+        ]
+        result = load_privacy_export("access", "user-123")
+        self.assertTrue(result.available)
+        self.assertEqual(result.datasets["study_lesson_state"][0]["lesson_id"], "cafe")
+        last = urlopen.call_args.args[0].full_url
+        self.assertIn("/study_lesson_state?", last)
+        self.assertIn("user_id=eq.user-123", last)

@@ -1,0 +1,11 @@
+<p>{{ labels.dialogue_guide }}</p>
+<div data-spanish-audio data-unavailable="{{ ui.audio_unavailable }}">
+  <p lang="es" data-es-line><strong>{{ lesson.dialogue_es.0 }}</strong></p>
+  <p lang="es" data-es-line>{{ lesson.dialogue_es.1 }}</p>
+  <div data-spanish-audio-controls hidden>
+    <button class="compact-button" type="button" data-spanish-rate="1">{{ ui.audio }}</button>
+    <button class="compact-button secondary" type="button" data-spanish-rate="0.72">{{ ui.audio_slow }}</button>
+    <p class="muted">{{ ui.audio_label }}</p>
+  </div>
+  <p role="status" data-spanish-audio-status></p>
+</div>

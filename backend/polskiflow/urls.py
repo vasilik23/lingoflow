@@ -13,7 +13,7 @@ from polskiflow.diagnostic_views import diagnostic
 from polskiflow.auth_views import learn_hub, study_language_preferences, study_languages
 from polskiflow.placement_views import placement_check
 from polskiflow.public_views import public_intro, public_demo
-from polskiflow.spanish_pilot import spanish_cafe_pilot
+from polskiflow.spanish_pilot import spanish_cafe_pilot, spanish_guest_demo
 from polskiflow.feedback_views import feedback
 from polskiflow.ai_speaking_views import ai_speech_transcribe, ai_speech_review
 from polskiflow.ai_writing_views import ai_writing_review
@@ -75,6 +75,9 @@ urlpatterns = [
     path("start/", public_intro, name="public-intro"),
     path("demo/", public_demo, name="public-demo"),
     path("pilot/es/a1/cafe/", spanish_cafe_pilot, name="spanish-cafe-pilot"),
+    path("pilot/es/a1/introductions/", spanish_cafe_pilot, {"lesson_id": "introductions"}, name="spanish-introductions-pilot"),
+    path("pilot/es/a1/directions/", spanish_cafe_pilot, {"lesson_id": "directions"}, name="spanish-directions-pilot"),
+    path("demo/es/", spanish_guest_demo, name="spanish-guest-demo"),
     path("search/", global_search, name="global-search"),
     path("saved/", saved_learning, name="saved-learning"),
     path("mistakes/", mistake_notebook, name="mistake-notebook"),

@@ -1,7 +1,6 @@
 """Authenticated web study mode. Preference is independent of interface locale."""
 
 from django.conf import settings
-from django.http import HttpResponse
 from django.shortcuts import redirect, render
 from django.urls import reverse
 from django.utils.cache import add_never_cache_headers
@@ -16,6 +15,15 @@ PREFERENCE_COPY = {
         "invalid": "Выбери доступный язык.", "error": "Не удалось сохранить выбор. Попробуй ещё раз.",
         "open_lesson": "Открыть урок",
         "today": "Сегодня", "learn": "Учиться", "practice": "Практика",
+        "start": "Начать урок", "continue": "Продолжить урок", "review": "Повторить",
+        "not_started": "Не начат", "in_progress": "В процессе", "completed": "Завершён",
+        "review_empty": "Пока нечего повторять. Пройди урок и сохрани фразу.",
+        "review_waiting": "На сегодня повторений нет. Следующие уже запланированы.",
+        "review_on": "Дата повторения", "all_done": "Все доступные уроки пройдены.",
+        "review_unavailable": "Сохранённые повторения пока не загрузились. Попробуй обновить страницу.",
+        "polish_route_title": "Это материал польского курса",
+        "polish_route_body": "Сейчас активен другой язык. Чтобы открыть материал, переключись на польский.",
+        "open_polish": "Переключиться на польский", "stay": "Остаться в текущем курсе",
     },
     "pl": {
         "heading": "Język nauki", "save": "Zapisz wybór",
@@ -23,6 +31,15 @@ PREFERENCE_COPY = {
         "invalid": "Wybierz dostępny język.", "error": "Nie udało się zapisać wyboru. Spróbuj ponownie.",
         "open_lesson": "Otwórz lekcję",
         "today": "Dzisiaj", "learn": "Nauka", "practice": "Ćwiczenia",
+        "start": "Zacznij lekcję", "continue": "Kontynuuj lekcję", "review": "Powtórz",
+        "not_started": "Nie rozpoczęto", "in_progress": "W trakcie", "completed": "Ukończono",
+        "review_empty": "Nie ma jeszcze powtórek. Ukończ lekcję i zapisz zwrot.",
+        "review_waiting": "Dziś nie ma powtórek. Kolejne są już zaplanowane.",
+        "review_on": "Termin powtórki", "all_done": "Wszystkie dostępne lekcje są ukończone.",
+        "review_unavailable": "Nie udało się wczytać powtórek. Spróbuj odświeżyć stronę.",
+        "polish_route_title": "To materiał z kursu polskiego",
+        "polish_route_body": "Uczysz się teraz innego języka. Przełącz się na polski, aby otworzyć ten materiał.",
+        "open_polish": "Przełącz na polski", "stay": "Zostań w bieżącym kursie",
     },
     "en": {
         "heading": "Study language", "save": "Save choice",
@@ -30,6 +47,15 @@ PREFERENCE_COPY = {
         "invalid": "Choose an available language.", "error": "Could not save your choice. Try again.",
         "open_lesson": "Open lesson",
         "today": "Today", "learn": "Learn", "practice": "Practice",
+        "start": "Start lesson", "continue": "Continue lesson", "review": "Review",
+        "not_started": "Not started", "in_progress": "In progress", "completed": "Completed",
+        "review_empty": "No reviews yet. Finish a lesson and save a phrase.",
+        "review_waiting": "No reviews today. Your next reviews are already scheduled.",
+        "review_on": "Review date", "all_done": "You've finished all available lessons.",
+        "review_unavailable": "Could not load your saved reviews. Try refreshing the page.",
+        "polish_route_title": "This material belongs to the Polish course",
+        "polish_route_body": "Another study language is active. Switch to Polish to open this material.",
+        "open_polish": "Switch to Polish", "stay": "Stay in your current course",
     },
 }
 
@@ -45,6 +71,15 @@ POLISH_BROWSER_ROUTES = frozenset({
     "b1-exam-simulation", "diagnostic", "placement-check", "b1-writing-history-save",
     "b1-exam-writing", "writing-practice", "interaction-practice", "listening-practice",
     "ai-writing-review", "ai-speech-transcribe", "ai-speech-review", "onboarding",
+})
+
+POLISH_RETURN_ROUTES = frozenset({
+    "course", "topic-journey", "daily-tasks", "learning-history", "learning-space",
+    "lesson", "reading-library", "reader", "news-library", "dictionary", "dictionary-practice",
+    "global-search", "saved-learning", "mistake-notebook", "mistake-practice", "lesson-notes",
+    "collections", "collection-action", "b1-exam-prep", "b1-training-run", "b1-weekly-mock",
+    "b1-exam-simulation", "diagnostic", "placement-check", "b1-exam-writing",
+    "writing-practice", "interaction-practice", "listening-practice", "onboarding",
 })
 
 
@@ -98,16 +133,22 @@ class StudyModeMiddleware:
         route = request.resolver_match.url_name
         safe_read = request.method in {"GET", "HEAD"}
         if route in SURFACES and safe_read:
-            course = preference_context(request)["selected"]
-            lesson_url = reverse(course["route"])
-            if route == "practice-hub" and course["review_query"]:
-                return private(redirect(f'{lesson_url}?{course["review_query"]}'))
+            if active_code(user) == "es":
+                from polskiflow.spanish_pilot import spanish_study_state
+                state = spanish_study_state(request)
+            else:
+                course = preference_context(request)["selected"]
+                url = reverse(course["route"])
+                lesson = {"title": course["name"], "summary": course["summary"], "url": url}
+                state = {"lessons": [lesson], "next_lesson": lesson,
+                         "due_lessons": [], "upcoming_lessons": []}
             return private(render(request, "study_mode_home.html", {
                 "surface": SURFACES[route],
-                "lesson_url": lesson_url,
+                "study_state": state,
             }))
-        if route == "profile":
-            return private(redirect("study-language-preferences")) if safe_read else private(HttpResponse(status=409))
         if route in POLISH_BROWSER_ROUTES:
-            return private(redirect("learn-hub")) if safe_read else private(HttpResponse(status=409))
+            return_to = request.get_full_path() if safe_read and route in POLISH_RETURN_ROUTES else ""
+            return private(render(request, "study_mode_polish_link.html", {
+                "polish_return_to": return_to,
+            }, status=200 if safe_read else 409))
         return None

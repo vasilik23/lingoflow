@@ -5,7 +5,10 @@ from django.test import Client, TestCase, override_settings
 from django.urls import reverse
 
 from polskiflow.auth import SupabaseUser
-from polskiflow.spanish_pilot import COOKIE_NAME, COOKIE_PATH
+from polskiflow.spanish_pilot import COOKIE_NAME, COOKIE_SALT, PROGRESS_COOKIE
+from polskiflow.study_review_store import StudyRow
+from django.core import signing
+from django.utils.crypto import salted_hmac
 
 OWNER = "eb3a9699-6dee-4820-9071-1417c2d5a659"
 SECOND = "25eff205-50af-46cf-a20d-8701c9a0b6d2"
@@ -17,6 +20,8 @@ OUTSIDER = "b62c7fea-64fc-4eee-b39d-9b62750405d7"
     SPANISH_CAFE_PILOT_OPEN_TO_LEARNERS=False,
     SPANISH_CAFE_PILOT_USERS=frozenset({OWNER, SECOND}),
     AUTH_COOKIE_SECURE=True,
+    SUPABASE_URL="",
+    SUPABASE_ANON_KEY="",
 )
 class SpanishCafePilotTests(TestCase):
     def setUp(self):
@@ -37,6 +42,10 @@ class SpanishCafePilotTests(TestCase):
         return self.client.post(target, {"action": action, "answer": answer},
                                 HTTP_AUTHORIZATION=f"Bearer {user}")
 
+    def finish_and_save(self, user=OWNER):
+        self.assert_phase(self.post("finish", phase="write", user=user), "done")
+        return self.post("save", phase="done", user=user)
+
     def assert_phase(self, response, phase):
         self.assertRedirects(response, self.url + f"?phase={phase}", fetch_redirect_response=False)
 
@@ -53,7 +62,7 @@ class SpanishCafePilotTests(TestCase):
     def test_open_release_accepts_any_signed_in_learner_but_not_guests(self):
         self.assertEqual(self.client.get(self.url).status_code, 302)
         self.assertContains(self.get(user=OUTSIDER), "Пробный урок")
-        self.assert_phase(self.post("save", phase="write", user=OUTSIDER), "done")
+        self.assert_phase(self.finish_and_save(user=OUTSIDER), "done")
         self.assert_phase(self.get("done"), "write")
         self.assertContains(self.get("done", user=OUTSIDER), "Фраза сохранена")
 
@@ -64,6 +73,7 @@ class SpanishCafePilotTests(TestCase):
         self.assertEqual(self.get(user=OUTSIDER).status_code, 404)
         response = self.get()
         self.assertContains(response, "Hola, ¿qué te pongo?")
+        self.assertContains(response, 'data-spanish-rate="0.72"')
         self.assertIn("no-store", response.headers["Cache-Control"])
         self.assertIn("noindex", response.headers["X-Robots-Tag"])
 
@@ -75,16 +85,16 @@ class SpanishCafePilotTests(TestCase):
         self.assert_phase(self.post("start", "1"), "retry")
         self.assertContains(self.get("retry"), "Как заказать чай с лимоном?")
         self.assertContains(self.get("retry"), feedback_focus)
-        self.assert_phase(self.post("retry", "0"), "retry-again")
+        self.assert_phase(self.post("retry", "0", "retry"), "retry-again")
         self.assertContains(self.get("retry-again"), feedback_focus + "Подсказка:")
-        self.assert_phase(self.post("retry", "1"), "write")
+        self.assert_phase(self.post("retry", "1", "retry-again"), "write")
         self.assertContains(self.get("write"), "Un té y un vaso de agua, por favor.")
         self.assertContains(self.get("write"), feedback_focus)
         with patch("polskiflow.spanish_pilot.timezone.localdate", return_value=date(2026, 12, 2)):
-            saved = self.post("save", phase="write")
+            saved = self.finish_and_save()
             self.assert_phase(saved, "done")
-            cookie = next(c for k, c in saved.cookies.items() if k.startswith(COOKIE_NAME))
-            self.assertEqual(cookie["path"], COOKIE_PATH)
+            cookie = next(c for k, c in saved.cookies.items() if k.startswith(PROGRESS_COOKIE))
+            self.assertEqual(cookie["path"], "/")
             self.assertTrue(cookie["secure"])
             self.assertTrue(cookie["httponly"])
             self.assertContains(self.get("done"), "03.12.2026")
@@ -92,7 +102,7 @@ class SpanishCafePilotTests(TestCase):
             self.assertContains(scheduled, review_link, count=1)
             self.assertContains(scheduled, "03.12.2026")
             self.assertNotContains(scheduled, "Пора повторить фразу")
-            self.assertFalse(self.post("save", phase="write").cookies)
+            self.assertFalse(self.post("save", phase="done").cookies)
             self.assertEqual(self.post("reviewed", phase="done").status_code, 400)
         with patch("polskiflow.spanish_pilot.timezone.localdate", return_value=date(2026, 12, 3)):
             entry = self.get()
@@ -108,10 +118,10 @@ class SpanishCafePilotTests(TestCase):
     def test_two_accounts_and_polish_route_do_not_share_a_saved_review(self):
         with patch("polskiflow.spanish_pilot.timezone.localdate", return_value=date(2026, 12, 2)):
             polish_before = self.get_polish_home()
-            self.assert_phase(self.post("save", phase="write"), "done")
+            self.assert_phase(self.finish_and_save(), "done")
             self.assert_phase(self.get("done", user=SECOND), "write")
             with patch("polskiflow.spanish_pilot.timezone.localdate", return_value=date(2026, 12, 4)):
-                self.assert_phase(self.post("save", phase="write", user=SECOND), "done")
+                self.assert_phase(self.finish_and_save(user=SECOND), "done")
                 self.assertContains(self.get("done", user=SECOND), "05.12.2026")
             self.assertContains(self.get("done"), "03.12.2026")
             self.assertContains(self.get("done"), f'href="{reverse("home")}"')
@@ -137,14 +147,14 @@ class SpanishCafePilotTests(TestCase):
                 start = self.get()
                 self.assertContains(start, f'<h1 id="cafe-title">{title}</h1>', html=True)
                 self.assertContains(start, f"<legend>{instruction}</legend>", html=True)
-                self.assertContains(start, 'lang="es"><strong>Hola, ¿qué te pongo?</strong>')
+                self.assertContains(start, 'lang="es" data-es-line><strong>Hola, ¿qué te pongo?</strong>')
                 self.assertContains(start, "Un café solo, por favor.")
                 retry = self.get("retry")
                 self.assertContains(retry, retry_hint)
-                self.assertContains(retry, '<span lang="es">con limón</span>')
+                self.assertContains(retry, "con limón")
                 self.assertContains(self.get("write"), write_prompt)
                 with patch("polskiflow.spanish_pilot.timezone.localdate", return_value=date(2026, 12, 2)):
-                    self.assert_phase(self.post("save", phase="write"), "done")
+                    self.assert_phase(self.finish_and_save(), "done")
                     self.assertContains(self.get("done"), saved)
                 with patch("polskiflow.spanish_pilot.timezone.localdate", return_value=date(2026, 12, 3)):
                     due = self.get("done")
@@ -152,14 +162,115 @@ class SpanishCafePilotTests(TestCase):
                     self.assertContains(due, reviewed)
                     self.assertContains(due, '<p lang="es">Un café con leche, por favor.</p>', html=True)
 
+    def test_finish_leaves_separate_explicit_phrase_save(self):
+        self.assert_phase(self.post("start", "0"), "write")
+        self.assertContains(self.get("write"), 'value="finish"')
+        self.assertNotContains(self.get("write"), 'value="save"')
+        self.assertContains(self.get("write"), "Самопроверка")
+        self.assert_phase(self.post("finish", phase="write"), "done")
+        summary = self.get("done")
+        self.assertContains(summary, 'value="save"')
+        self.assertContains(summary, "Un café con leche, por favor.")
+        self.assertNotContains(summary, "Фраза сохранена")
+
+    @override_settings(SPANISH_CAFE_PILOT_OPEN_TO_LEARNERS=True)
+    def test_guest_can_try_a_cafe_question_but_cannot_save(self):
+        url = reverse("spanish-guest-demo")
+        self.assertContains(self.client.get(url), "Как заказать кофе с молоком?")
+        self.assertContains(self.client.post(url, {"answer": "1"}), "попробуй ещё раз", status_code=200)
+        result = self.client.post(url, {"answer": "0"})
+        self.assertContains(result, "Верно!")
+        self.assertContains(result, "%3Fphase%3Dwrite")
+        self.assertNotContains(result, 'name="action"')
+        self.assertEqual(self.client.post(url, {"action": "save"}).status_code, 400)
+        self.assertFalse(any(key.startswith(PROGRESS_COOKIE) for key in self.client.cookies))
+
+    @override_settings(SPANISH_CAFE_PILOT_OPEN_TO_LEARNERS=True)
+    def test_other_lessons_run_through_missions_without_reusing_cafe_progress(self):
+        ids = ("spanish-introductions-pilot", "spanish-directions-pilot")
+        examples = ("Hola, me llamo Marta. Mucho gusto.", "Perdona, ¿dónde está el museo?")
+        phrases = ("Hola, me llamo Ana.", "Perdona, ¿dónde está la estación?")
+        hdr = {"HTTP_AUTHORIZATION": f"Bearer {OWNER}"}
+        for route, example, phrase in zip(ids, examples, phrases, strict=True):
+            with self.subTest(route=route):
+                url = reverse(route)
+                self.assertRedirects(self.client.post(url, {"action": "start", "answer": "0"}, **hdr),
+                                     url + "?phase=write", fetch_redirect_response=False)
+                self.assertContains(self.client.get(url + "?phase=write", **hdr), example)
+                self.assertRedirects(self.client.post(url + "?phase=write", {"action": "finish"}, **hdr),
+                                     url + "?phase=done", fetch_redirect_response=False)
+                self.assertContains(self.client.get(url + "?phase=done", **hdr), phrase)
+                self.assertNotContains(self.client.get(url + "?phase=done", **hdr), "Фраза сохранена")
+        self.assert_phase(self.get("done"), "write")
+
+    @override_settings(STUDY_ACCOUNT_SYNC_ENABLED=True, SUPABASE_URL="https://project.invalid", SUPABASE_ANON_KEY="independent-test-key")
+    def test_cafe_imports_verified_legacy_review_and_review_advances_account_date(self):
+        day = date(2026, 12, 3)
+        owner_key = salted_hmac("lingoflow.es.cafe.owner.v1", OWNER, algorithm="sha256").hexdigest()
+        cookie_name = f"{COOKIE_NAME}_{owner_key[:24]}"
+        # Django's signed-cookie API mixes the cookie name into the salt.
+        self.client.cookies[cookie_name] = signing.get_cookie_signer(
+            salt=cookie_name + COOKIE_SALT
+        ).sign(f"{owner_key}:{day.isoformat()}")
+        with (
+            patch("polskiflow.spanish_pilot.timezone.localdate", return_value=day),
+            patch("polskiflow.study_review_store.load_study_rows", return_value={}),
+            patch("polskiflow.study_review_store.import_study_review_due",
+                  return_value=StudyRow("cafe", due_on=day)) as import_due,
+            patch("polskiflow.study_review_store.complete_study_review",
+                  return_value=StudyRow("cafe", due_on=date(2026, 12, 4), last_reviewed_on=day)) as reviewed,
+        ):
+            self.assert_phase(self.post("reviewed", phase="done"), "done")
+        import_due.assert_called_once_with(OWNER, OWNER, "es", "cafe", day, day)
+        reviewed.assert_called_once_with(OWNER, OWNER, "es", "cafe", day)
+
+    @override_settings(STUDY_ACCOUNT_SYNC_ENABLED=True, SUPABASE_URL="https://project.invalid", SUPABASE_ANON_KEY="independent-test-key")
+    def test_account_finish_and_save_are_separate_and_follow_new_browser(self):
+        day = date(2026, 12, 3)
+        rows = {}
+
+        def finish(_token, _owner, _language, lesson_id, today):
+            rows[lesson_id] = StudyRow(lesson_id, completed_on=today)
+            return rows[lesson_id]
+
+        def save(_token, _owner, _language, lesson_id, _today):
+            rows[lesson_id] = StudyRow(lesson_id, completed_on=day, due_on=date(2026, 12, 4))
+            return rows[lesson_id]
+
+        with (
+            patch("polskiflow.spanish_pilot.timezone.localdate", return_value=day),
+            patch("polskiflow.study_review_store.load_study_rows", side_effect=lambda *args: dict(rows)),
+            patch("polskiflow.study_review_store.finish_study_lesson", side_effect=finish) as finish_mock,
+            patch("polskiflow.study_review_store.save_study_phrase", side_effect=save) as save_mock,
+        ):
+            self.assert_phase(self.post("finish", phase="write"), "done")
+            self.assertIsNone(rows["cafe"].due_on)
+            save_mock.assert_not_called()
+            self.assertContains(self.get("done", client=Client()), 'value="save"')
+            self.assert_phase(self.post("save", phase="done"), "done")
+            self.assertContains(self.get("done", client=Client()), "04.12.2026")
+        finish_mock.assert_called_once_with(OWNER, OWNER, "es", "cafe", day)
+        save_mock.assert_called_once_with(OWNER, OWNER, "es", "cafe", day)
+
+    @override_settings(STUDY_ACCOUNT_SYNC_ENABLED=True, SUPABASE_URL="https://project.invalid", SUPABASE_ANON_KEY="independent-test-key")
+    def test_account_state_is_read_without_a_browser_cookie(self):
+        with patch("polskiflow.study_review_store.load_study_rows", return_value={
+            "cafe": StudyRow("cafe", completed_on=date(2026, 12, 1), due_on=date(2026, 12, 2))
+        }):
+            self.assertContains(self.get("done", client=Client()), "Пора повторить фразу")
+        with patch("polskiflow.study_review_store.load_study_rows", return_value=None):
+            failed = self.post("finish", phase="write")
+        self.assertContains(failed, "Не удалось сохранить", status_code=503)
+        self.assertFalse(any(key.startswith(PROGRESS_COOKIE) for key in failed.cookies))
+
     def get_polish_home(self):
         response = self.client.get(reverse("home"), HTTP_AUTHORIZATION=f"Bearer {OWNER}")
         self.assertEqual(response.status_code, 200)
         return response
 
     def test_tampered_review_is_not_accepted(self):
-        self.assert_phase(self.post("save", phase="write"), "done")
-        cookie = next(k for k in self.client.cookies if k.startswith(COOKIE_NAME))
+        self.assert_phase(self.finish_and_save(), "done")
+        cookie = next(k for k in self.client.cookies if k.startswith(PROGRESS_COOKIE))
         self.client.cookies[cookie] = self.client.cookies[cookie].value + "tampered"
         self.assert_phase(self.get("done"), "write")
 

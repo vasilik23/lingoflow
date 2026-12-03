@@ -4,11 +4,11 @@ from collections import Counter
 from dataclasses import replace
 from datetime import datetime, time, timedelta
 from functools import partial, wraps
-from urllib.parse import urlencode
+from urllib.parse import urlencode, urlsplit
 
 from django.http import Http404, HttpRequest, HttpResponse, HttpResponseNotAllowed, JsonResponse
 from django.shortcuts import redirect, render
-from django.urls import reverse
+from django.urls import Resolver404, resolve, reverse
 from django.utils import timezone
 from django.utils.cache import patch_vary_headers
 from django.utils.dateparse import parse_datetime
@@ -34,6 +34,7 @@ from polskiflow.auth import (
     resend_signup_confirmation,
     update_password,
     update_study_language,
+    update_polish_exam_goal,
 )
 from polskiflow.b1_mock_store import load_b1_mock_attempts
 from polskiflow.canonical_host import email_callback_url
@@ -50,7 +51,7 @@ from polskiflow.lesson_draft_store import load_latest_lesson_draft
 from polskiflow.lesson_bookmark_store import load_lesson_bookmarks
 from polskiflow.domain.auth_rate_limit import consume_auth_attempt
 from polskiflow.domain.b1_exam_prep import attach_b1_mock_trends, b1_mock_total, build_b1_exam_prep, build_b1_module_results, overlay_latest_b1_mock
-from polskiflow.domain.daily_plan import DAILY_TIME_MODES, build_daily_plan, daily_plan_progress
+from polskiflow.domain.daily_plan import DAILY_TIME_MODES, build_daily_plan, count_due_words, daily_plan_progress
 from polskiflow.domain.password_policy import password_error
 from polskiflow.domain.writing_reinforcement import enrich_writing_prompts
 from polskiflow.domain.course_catalog import (
@@ -414,8 +415,9 @@ def register_view(request: HttpRequest) -> HttpResponse:
         if request.method != "POST" and language not in study_mode.available_codes():
             language = "pl"
         context["study_choice"] = study_mode.preference_context(request, selected=language)
+        context["spanish_guest_available"] = "es" in study_mode.available_codes()
         if language != "pl" and language in study_mode.available_codes():
-            destination = reverse("home")
+            destination = next_url if suggested == "es" else reverse("home")
         elif suggested == "es":
             destination = reverse("onboarding")
     if request.method == "POST":
@@ -544,10 +546,11 @@ def home(request: HttpRequest) -> HttpResponse:
 
         return public_intro(request)
     catalog = tasks()
-    dashboard, lesson_tasks, completed_count, progress_percent, plan_minutes = _daily_plan(request, catalog)
+    dashboard, lesson_tasks, completed_count, progress_percent, plan_minutes, due_words = _daily_plan(request, catalog)
+    polish_exam_goal = request.supabase_user.polish_exam_goal
     b1_module_results = build_b1_module_results(
         dashboard.recent_completion_results, catalog
-    ) if dashboard.level == "B1" and dashboard.available else ()
+    ) if polish_exam_goal and dashboard.level == "B1" and dashboard.available else ()
     b2_followup = None
     weekly_mock_attempted = False
     weekly_mock_score = None
@@ -555,7 +558,7 @@ def home(request: HttpRequest) -> HttpResponse:
     account = (request.supabase_access_token, request.supabase_user.id)
     read_draft = partial(load_latest_lesson_draft, *account)
     read_mistakes = partial(load_mistakes, *account)
-    if dashboard.level == "B1":
+    if polish_exam_goal and dashboard.level == "B1":
         today = timezone.localdate()
         week_start = today - timedelta(days=today.weekday())
         previous_week = (
@@ -646,6 +649,9 @@ def home(request: HttpRequest) -> HttpResponse:
             "plan_time_modes": DAILY_TIME_MODES,
             "resume_lesson": resume_lesson,
             "mistake_count": mistake_count,
+            "polish_repeat_count": _combined_repeat_count(due_words, mistake_count, mistake_rows),
+            "polish_due_words": due_words or 0,
+            "polish_exam_goal": polish_exam_goal,
             "recommended_focus": recommended_focus,
             "weekly_mock_attempted": weekly_mock_attempted,
             "weekly_mock_score": weekly_mock_score,
@@ -655,7 +661,7 @@ def home(request: HttpRequest) -> HttpResponse:
             "b1_exam_prep": build_b1_exam_prep(
                 timezone.localdate(), b1_module_results
             )
-            if dashboard.level == "B1"
+            if polish_exam_goal and dashboard.level == "B1"
             else None,
         },
     ))
@@ -675,17 +681,34 @@ def daily_tasks(request: HttpRequest) -> HttpResponse:
 def practice_hub(request: HttpRequest) -> HttpResponse:
     """Keep optional training modes discoverable without bloating the course catalog."""
     if request.method == "POST":
+        if request.POST.get("form_action") == "polish_exam_goal":
+            value = request.POST.get("polish_exam_goal")
+            if value not in {"on", "off"}:
+                return _no_store(HttpResponse(status=400))
+            try:
+                update_polish_exam_goal(request.supabase_access_token, value == "on")
+            except SupabaseAuthError:
+                return _no_store(redirect(f"{reverse('practice-hub')}?exam_goal_error=1"))
+            return _no_store(redirect("practice-hub"))
         response = redirect("practice-hub")
         response["Cache-Control"] = "private, no-store"
         if not persist_practice_topics(response, request, exclude_remote_work=request.POST.get("exclude_remote_work") == "on"):
             return _no_store(redirect('/profile/?practice_sync_error=1'))
         return response
     excluded_topics = excluded_practice_topics(request)
-    dashboard = load_dashboard_progress(
-        request.supabase_access_token, request.supabase_user.id,
-        (request.supabase_user.email or "ученик").split("@", 1)[0],
+    account = (request.supabase_access_token, request.supabase_user.id)
+    dashboard, words, mistakes = parallel_reads(
+        partial(load_dashboard_progress, *account, (request.supabase_user.email or "ученик").split("@", 1)[0]),
+        partial(load_personal_words, *account),
+        partial(load_mistakes, *account),
     )
-    recommendation = practice_recommendation(dashboard.level, timezone.localdate(), excluded_topics)
+    now = timezone.localdate()
+    due_words = count_due_words(words, now) if words is not None else None
+    mistake_count = _active_mistake_count(mistakes)
+    polish_exam_goal = request.supabase_user.polish_exam_goal
+    recommendation = practice_recommendation(dashboard.level, now, excluded_topics)
+    if recommendation and not polish_exam_goal and recommendation["href"].startswith("/exam/b1/"):
+        recommendation = None
     if dashboard.level == 'B2' and 'remote-work' not in excluded_topics:
         results = load_listening_results(request.supabase_access_token, request.supabase_user.id)
         followup = b2_listening_followup(results[0]) if results else None
@@ -695,7 +718,34 @@ def practice_hub(request: HttpRequest) -> HttpResponse:
     return _no_store(render(request, "practice.html", {
         "exclude_remote_work": "remote-work" in excluded_topics,
         "recommendation": recommendation,
+        "polish_repeat_count": _combined_repeat_count(due_words, mistake_count, mistakes),
+        "polish_due_words": due_words or 0,
+        "polish_exam_goal": polish_exam_goal,
+        "polish_exam_goal_error": request.GET.get("exam_goal_error") == "1",
     }))
+
+
+def _combined_repeat_count(due_words, mistake_count, mistakes):
+    if due_words is None or mistakes is None:
+        return None
+    return due_words + mistake_count
+
+
+def _active_mistake_count(mistakes):
+    keys = {
+        (row["lesson_id"], row["question_position"])
+        for row in mistakes or ()
+        if isinstance(row, dict) and isinstance(row.get("lesson_id"), str)
+        and type(row.get("question_position")) is int
+    }
+    if not keys:
+        return 0
+    questions = Question.objects.filter(
+        lesson_id__in={item[0] for item in keys},
+        lesson__is_active=True,
+        is_active=True,
+    ).values_list("lesson_id", "position")
+    return sum(pair in keys for pair in questions)
 
 
 @require_browser_user
@@ -723,22 +773,36 @@ def study_language_preferences(request: HttpRequest) -> HttpResponse:
     status = 200
     if request.method == "POST":
         language = request.POST.get("study_language")
+        destination = _polish_mode_return_to(request) if language == "pl" else reverse("home")
         if language not in study_mode.available_codes():
             context["error"] = context["copy"]["invalid"]
             status = 400
         else:
             if language == study_mode.active_code(request.supabase_user):
-                return _no_store(redirect("home"))
+                return _no_store(redirect(destination))
             try:
                 update_study_language(request.supabase_access_token, language)
             except SupabaseAuthError:
                 context["error"] = context["copy"]["error"]
                 status = 503
             else:
-                return _no_store(redirect("home"))
+                return _no_store(redirect(destination))
     return _no_store(render(request, "study_language_preferences.html", {
         "study_choice": context,
     }, status=status))
+
+
+def _polish_mode_return_to(request):
+    target = request.POST.get("return_to", "")
+    if not target.startswith("/") or target.startswith("//") or "\\" in target:
+        return reverse("home")
+    try:
+        parts = urlsplit(target)
+        if parts.scheme or parts.netloc or resolve(parts.path).url_name not in study_mode.POLISH_RETURN_ROUTES:
+            return reverse("home")
+    except (Resolver404, ValueError):
+        return reverse("home")
+    return target
 
 
 @require_browser_user
@@ -832,6 +896,10 @@ def onboarding(request: HttpRequest) -> HttpResponse:
 @require_browser_user
 @require_http_methods(["GET", "POST"])
 def profile(request: HttpRequest, section: str = "profile") -> HttpResponse:
+    if section == "profile" and study_mode.active_code(request.supabase_user) != "pl":
+        return _no_store(render(request, "study_account_profile.html", {
+            "study_choice": study_mode.preference_context(request),
+        }, status=409 if request.method == "POST" else 200))
     if section == "settings" and request.method == "POST" and request.POST.get("form_action") != "reminders":
         return HttpResponseNotAllowed(["GET", "POST"])
     fallback_name = (request.supabase_user.email or "ученик").split("@", 1)[0]
@@ -1178,7 +1246,8 @@ def _daily_plan(request: HttpRequest, catalog):
     )
     completed_count = sum(task["completed"] for task in lesson_tasks)
     progress_percent = daily_plan_progress(lesson_tasks)["progress_percent"]
-    return dashboard, lesson_tasks, completed_count, progress_percent, plan_minutes if "minutes" in request.GET else dashboard.daily_goal_minutes
+    due_words = count_due_words(personal_words, timezone.localdate()) if personal_words is not None else None
+    return dashboard, lesson_tasks, completed_count, progress_percent, plan_minutes if "minutes" in request.GET else dashboard.daily_goal_minutes, due_words
 
 
 def _no_store(response: HttpResponse) -> HttpResponse:

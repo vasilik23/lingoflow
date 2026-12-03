@@ -20,20 +20,29 @@
     <section class="card daily-card" id="daily-plan">
       <div class="progress-ring" style="--value: {{ progress_percent }}" role="progressbar" aria-label="{% translate "Выполнение плана по оценочной длительности" %}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ progress_percent }}"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><circle cx="50" cy="50" r="45"/><circle class="progress-ring-value" cx="50" cy="50" r="45" pathLength="100"/></svg><strong>{{ progress_percent|ui_text }}%</strong></div>
       <div class="daily-copy">
-        <p class="eyebrow">{% if dashboard.available and tasks and completed_count == tasks|length %}{% translate "На сегодня всё" %}{% else %}{% translate "План на сегодня" %}{% endif %}</p>
-        <h2 id="daily-start-title">{% if resume_lesson %}{{ resume_lesson.title|ui_text }}{% elif daily_start_task %}{{ daily_start_task.title|ui_text }}{% else %}{% translate "Курс" %}{% endif %}</h2>
-        {% if resume_lesson %}<p class="muted">{% translate "Незавершённый урок" %} {% translate "· продолжим с шага" %} {{ resume_lesson.step|ui_text }}</p>{% endif %}
+        <p class="eyebrow">{% translate "План на сегодня" %}</p>
+        <h2 id="daily-start-title">{% if dashboard.available and tasks and completed_count == tasks|length %}{% translate "На сегодня всё" %}{% elif resume_lesson %}{{ resume_lesson.title|ui_text }}{% elif daily_start_task %}{{ daily_start_task.title|ui_text }}{% else %}{% translate "Курс" %}{% endif %}</h2>
+        {% if resume_lesson and not dashboard.available or resume_lesson and not tasks or resume_lesson and completed_count != tasks|length %}<p class="muted">{% translate "Незавершённый урок" %} {% translate "· продолжим с шага" %} {{ resume_lesson.step|ui_text }}</p>{% endif %}
         <p class="daily-time">~{{ completed_estimated_minutes|ui_text }} {% translate "из" %} {{ plan_estimated_minutes|ui_text }} {% translate "мин" %}</p>
         <p class="muted">{% translate "Оценочная длительность выполненных заданий, не время по таймеру." %}</p>
       </div>
       {% if not dashboard.available %}<p class="data-notice">{% translate "Прогресс временно недоступен. Уроки по-прежнему можно проходить." %}</p>{% endif %}
       <div class="daily-actions">
-      {% if resume_lesson %}
+      {% if dashboard.available and tasks and completed_count == tasks|length %}
+        {% if resume_lesson %}
+          <a class="compact-button secondary" href="{% url 'lesson' resume_lesson.id %}">{% translate "Продолжить →" %}</a>
+        {% endif %}
+      {% elif resume_lesson %}
         <a class="compact-button daily-action" href="{% url 'lesson' resume_lesson.id %}" aria-describedby="daily-start-title">{% translate "Продолжить →" %}{% if resume_lesson.minutes %} <span class="daily-action-duration">(~{{ resume_lesson.minutes|ui_text }} {% translate "мин" %})</span>{% endif %}</a>
       {% elif daily_start_task %}
-        <a class="compact-button daily-action" href="{% if daily_start_task.kind == 'dictionary-review' %}{% url 'dictionary-practice' %}{% else %}{% url 'lesson' daily_start_task.id %}{% endif %}" aria-describedby="daily-start-title">{% if daily_start_task.completed %}{% translate "Повторить задание" %}{% elif completed_count %}{% translate "Продолжить занятия" %}{% else %}{% translate "Начать занятия" %}{% endif %} →{% if daily_start_task.minutes %} <span class="daily-action-duration">(~{{ daily_start_task.minutes|ui_text }} {% translate "мин" %})</span>{% endif %}</a>
+        <a class="compact-button daily-action" href="{% if daily_start_task.kind == 'dictionary-review' %}{% url 'dictionary-practice' %}{% else %}{% url 'lesson' daily_start_task.id %}{% endif %}" aria-describedby="daily-start-title">{% if daily_start_task.kind == "dictionary-review" and polish_repeat_count and polish_repeat_count == polish_due_words %}{% translate "Повторить" %} · {{ polish_repeat_count }}{% elif daily_start_task.completed %}{% translate "Повторить задание" %}{% elif completed_count %}{% translate "Продолжить занятия" %}{% else %}{% translate "Начать занятия" %}{% endif %} →{% if daily_start_task.minutes %} <span class="daily-action-duration">(~{{ daily_start_task.minutes|ui_text }} {% translate "мин" %})</span>{% endif %}</a>
       {% else %}
         <a class="compact-button daily-action" href="{% url 'course' %}">{% translate "К курсу →" %}</a>
+      {% endif %}
+      {% if polish_repeat_count %}
+        {% if dashboard.available and tasks and completed_count == tasks|length or resume_lesson or daily_start_task.kind != "dictionary-review" or polish_repeat_count != polish_due_words %}
+          <a class="compact-button secondary" href="{% if polish_repeat_count == polish_due_words %}{% url 'dictionary-practice' %}{% elif not polish_due_words %}{% url 'mistake-practice' %}?from=today{% else %}{% url 'practice-hub' %}#daily-review{% endif %}">{% translate "Повторить" %} · {{ polish_repeat_count }}</a>
+        {% endif %}
       {% endif %}
       </div>
       {% if recommended_focus %}
@@ -69,7 +78,7 @@
     </section>
   </div>
   {% include 'partials/b2_listening_followup.html' %}
-  {% if b1_exam_prep %}
+  {% if b1_exam_prep and polish_exam_goal %}
     <p class="muted today-exam-link">
       <a href="{% url 'b1-exam-prep' %}">{% translate "Подготовка к B1" %}</a> · {{ b1_exam_prep.countdown.label|ui_text }}
     </p>
