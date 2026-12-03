@@ -27,7 +27,7 @@
   <section class="card danger-zone" aria-labelledby="account-delete-title">
     <h2 id="account-delete-title">{% translate "Удалить аккаунт" %}</h2>
     <p class="muted">{% translate "Это необратимое действие." %}</p>
-    <a class="compact-button secondary-link" href="{% url 'account-delete' %}">{% translate "Удалить аккаунт" %}</a>
+    <a class="compact-button secondary danger-soft" href="{% url 'account-delete' %}">{% translate "Удалить аккаунт" %}</a>
   </section>
   <a class="card account-privacy-link" href="{% url 'privacy' %}"><span>{% translate "Приватность" %}</span><span aria-hidden="true">→</span></a>
 {% endblock %}
