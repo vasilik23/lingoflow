@@ -206,6 +206,7 @@ class PublicMeetingMissionTests(TestCase):
         self.assertContains(result, "Where are they meeting?")
         self.assertContains(result, "At the station café.")
         self.assertContains(result, "Listen again and focus on the meeting place.")
+        self.assertContains(result, "data-listening-replay hidden>Listen again</button>")
         self.assertContains(result, "mission-listening-check.js")
         self.assertContains(result, "In front of ticket counter number three.")
         self.assertContains(result, "dialogue-fragment-1.m4a")

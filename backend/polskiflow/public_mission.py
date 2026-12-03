@@ -33,6 +33,7 @@ COPY = {
         "listen_distractor": "В кафе на вокзале.",
         "listen_correct": "Верно. Они встретятся перед кассой номер три.",
         "listen_retry": "Послушайте ещё раз и обратите внимание на место встречи.",
+        "listen_replay": "Послушать ещё раз",
     },
     "pl": {
         "title": "Przełóż spotkanie",
@@ -58,6 +59,7 @@ COPY = {
         "listen_distractor": "W kawiarni na dworcu.",
         "listen_correct": "Dobrze. Spotkają się przed kasą numer trzy.",
         "listen_retry": "Posłuchaj jeszcze raz i zwróć uwagę na miejsce spotkania.",
+        "listen_replay": "Posłuchaj jeszcze raz",
     },
     "en": {
         "title": "Reschedule a meeting",
@@ -83,6 +85,7 @@ COPY = {
         "listen_distractor": "At the station café.",
         "listen_correct": "Correct. They are meeting in front of ticket counter number three.",
         "listen_retry": "Listen again and focus on the meeting place.",
+        "listen_replay": "Listen again",
     },
 }
 
