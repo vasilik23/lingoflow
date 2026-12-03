@@ -102,3 +102,12 @@ class LearnerFeedbackTests(TestCase):
         self.assertNotContains(response,'ошибка убрана из очереди')
         self.assertEqual(response.context['remaining'],1)
         self.assertContains(response,'Обновить тренировку')
+
+    @patch('polskiflow.mistake_views.load_mistakes', return_value=[])
+    def test_scoped_practice_from_lesson_result_returns_to_today(self, load):
+        response = self.client.get('/mistakes/practice/?lesson=grammar&from=lesson-result')
+        self.assertEqual(response.status_code, 200)
+        self.assertTrue(response.context["return_to_today"])
+        self.assertFalse(response.context["return_to_lesson"])
+        self.assertEqual(response.context["repeat_url"], "/mistakes/practice/?lesson=grammar&from=lesson-result")
+        self.assertContains(response, "К плану на сегодня")

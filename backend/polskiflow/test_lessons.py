@@ -1011,7 +1011,8 @@ class LessonViewsTests(TestCase):
             {"action": "next", "state": self.lesson_state("quiz", 4, 4, "answered"), "selected": 1},
         )
 
-        self.assertContains(response, "Тема завершена")
+        self.assertContains(response, "Вернуться к темам уровня")
+        self.assertNotContains(response, "Тема завершена")
         self.assertContains(response, "Основы")
         self.assertContains(
             response,

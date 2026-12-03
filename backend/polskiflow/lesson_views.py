@@ -10,6 +10,7 @@ from datetime import datetime, timezone
 from django.http import Http404, HttpRequest, HttpResponse, HttpResponseBadRequest
 from django.utils.translation import gettext
 from django.shortcuts import redirect, render
+from django.urls import reverse
 from django.utils.crypto import salted_hmac
 from django.views.decorators.http import require_POST
 
@@ -395,7 +396,9 @@ def _complete(request: HttpRequest, lesson_id: str, score: int, total: int) -> H
         positions = sorted({index for index in positions if type(index) is int and 0 <= index < len(questions)})
         if positions:
             followup["mistake"] = questions[positions[0]]
-            followup["mistake_practice_url"] = "/mistakes/practice/?" + urlencode({"lesson": lesson_id})
+            followup["mistake_practice_url"] = reverse("mistake-practice") + "?" + urlencode({
+                "lesson": lesson_id, "from": "lesson-result",
+            })
             followup["mistake_count"] = len(positions)
     context = {
         "followup": followup,
@@ -403,6 +406,7 @@ def _complete(request: HttpRequest, lesson_id: str, score: int, total: int) -> H
         "total": total,
         "saved": save_result.saved,
         "lesson_kind": lesson_task["kind"],
+        "completed_lesson_title": lesson_task["plan_title"],
         "lesson_navigation": navigation,
     }
     # Start with one narrowly scoped flow. The browser receives an opaque,
