@@ -1,6 +1,10 @@
 """Guest B1 mini-mission. The learner's free response stays in the browser."""
 
+from urllib.parse import urlencode
+
+from django.core import signing
 from django.shortcuts import render
+from django.urls import reverse
 
 from polskiflow.public_demo_store import load_demo_lesson
 
@@ -21,6 +25,7 @@ COPY = {
         "revise": "Улучшить свой ответ",
         "checklist": "Проверьте, ясно ли указаны прежний и новый дни. Сформулируйте перенос как вежливую просьбу.",
         "revision_label": "Вторая версия сообщения",
+        "draft_switch_error": "Браузер не смог сохранить черновики для смены языка. Скопируйте текст и очистите поля, чтобы сменить язык.",
         "listen_title": "Послушайте сообщение перед поездкой",
         "listen_question": "Где договорились встретиться?",
         "listen_check": "Показать ответ и расшифровку",
@@ -45,6 +50,7 @@ COPY = {
         "revise": "Popraw swoją odpowiedź",
         "checklist": "Sprawdź, czy jasno podajesz poprzedni i nowy dzień. Sformułuj zmianę terminu jako uprzejmą prośbę.",
         "revision_label": "Druga wersja wiadomości",
+        "draft_switch_error": "Przeglądarka nie mogła zachować szkiców przy zmianie języka. Skopiuj tekst i wyczyść pola, aby zmienić język.",
         "listen_title": "Posłuchaj wiadomości przed podróżą",
         "listen_question": "Gdzie mają się spotkać?",
         "listen_check": "Pokaż odpowiedź i transkrypcję",
@@ -69,6 +75,7 @@ COPY = {
         "revise": "Revise your answer",
         "checklist": "Check that the original and new days are clear. Phrase the change as a polite request.",
         "revision_label": "Second version of your message",
+        "draft_switch_error": "The browser could not keep your drafts for the language change. Copy your text and clear both fields to switch languages.",
         "listen_title": "Listen to a message about a meeting before a trip",
         "listen_question": "Where are they meeting?",
         "listen_check": "Show the answer and transcript",
@@ -88,6 +95,8 @@ QUESTIONS = (
      "Czy możemy przełożyć oglądanie mieszkania z poniedziałku na sobotę?"),
 )
 CORRECT_OPTIONS = (0, 1, 0)
+RESUME_SALT = "polskiflow.meeting-mission.resume"
+RESUME_FEEDBACK = {1: "incorrect", 2: "correct", 3: "correct"}
 LISTENING_TRANSCRIPT = (
     "Pociąg odjeżdża o ósmej piętnaście. Spotkajmy się o ósmej przed kasą numer trzy."
 )
@@ -100,23 +109,36 @@ def meeting_mission_copy(request):
 def meeting_mission(request):
     copy = meeting_mission_copy(request)
     step = 0
-    feedback = None
-    passed = False
     status = 200
     if request.method == "POST":
         steps, answers = request.POST.getlist("step"), request.POST.getlist("answer")
         if steps in (["0"], ["1"], ["2"]) and answers in (["0"], ["1"]):
             attempted = int(steps[0])
             passed = int(answers[0]) == CORRECT_OPTIONS[attempted]
-            feedback = copy["correct" if passed else "incorrect"]
             if passed:
                 step = 3 if attempted == 2 else 2
             else:
                 step = 1
         else:
             status = 400
+    elif (token := request.GET.get("resume")):
+        try:
+            resumed = signing.loads(token, salt=RESUME_SALT)
+        except signing.BadSignature:
+            resumed = None
+        if type(resumed) is int and resumed in RESUME_FEEDBACK:
+            step = resumed
+
+    language_next = None
+    if step:
+        query = urlencode({
+            "level": "B1", "mission": "meeting",
+            "resume": signing.dumps(step, salt=RESUME_SALT),
+        })
+        language_next = reverse("public-demo") + "?" + query
     return render(request, "public_mission.html", {
-        "mission": copy, "step": step, "feedback": feedback,
+        "mission": copy, "step": step, "feedback": copy.get(RESUME_FEEDBACK.get(step)),
+        "language_next": language_next, "hold_language_controls": step == 3,
         "next_lesson": load_demo_lesson("B1", lesson_id="b1work-grammar") if step == 3 else None,
         "listening_transcript": LISTENING_TRANSCRIPT if step == 3 else None,
         "options": QUESTIONS[step] if step < len(QUESTIONS) else (),

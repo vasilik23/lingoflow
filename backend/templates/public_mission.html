@@ -25,6 +25,7 @@
         <button type="submit">{{ mission.check }}</button>
       </form>
     {% else %}
+      <p role="alert" id="mission-draft-switch-error" hidden>{{ mission.draft_switch_error }}</p>
       <label for="mission-draft">{{ mission.write }}</label>
       <textarea id="mission-draft" rows="4" lang="pl" autocomplete="off"></textarea>
       <details>
@@ -76,5 +77,8 @@
 
 {% block scripts %}
   {{ block.super }}
-  {% if step == 3 %}<script src="{% static 'polskiflow/mission-listening-check.js' %}" defer></script>{% endif %}
+  {% if step == 3 %}
+    <script src="{% static 'polskiflow/mission-listening-check.js' %}" defer></script>
+    <script src="{% static 'polskiflow/mission-language-switch.js' %}" defer></script>
+  {% endif %}
 {% endblock %}
