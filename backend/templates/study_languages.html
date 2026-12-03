@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{{ language_picker.title }} · LingoFlow{% endblock %}
+{% block toolbar_title %}<h1>{{ language_picker.title }}</h1>{% endblock %}
+{% block content %}
+<p id="study-languages-intro">{{ language_picker.description }}</p>
+<section class="learning-space-grid" aria-label="{{ language_picker.title }}" aria-describedby="study-languages-intro">
+  {% for language in language_picker.courses %}
+    <a class="card learning-space-card" href="{% url language.route %}">
+      <span aria-hidden="true">{{ language.code|upper }}</span>
+      <div><h2>{{ language.name }}</h2><p>{{ language.summary }}</p></div>
+      <strong>{% translate "Открыть →" %}</strong>
+    </a>
+  {% endfor %}
+</section>
+{% endblock %}

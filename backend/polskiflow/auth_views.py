@@ -6,7 +6,6 @@ from datetime import datetime, time, timedelta
 from functools import partial, wraps
 from urllib.parse import urlencode
 
-from django.conf import settings
 from django.http import HttpRequest, HttpResponse, HttpResponseNotAllowed, JsonResponse
 from django.shortcuts import redirect, render
 from django.urls import reverse
@@ -43,6 +42,7 @@ from polskiflow.domain.practice_recommendations import practice_recommendation
 from polskiflow.domain.topic_journeys import journey
 from polskiflow.domain.daily_goal import DAILY_GOAL_MINUTES, minutes_from_legacy_lessons, legacy_lessons_from_minutes
 from polskiflow.content import course_topics, tasks
+from polskiflow.study_languages import study_languages_context
 from polskiflow.dictionary_store import load_personal_words
 from polskiflow.lesson_draft_store import load_latest_lesson_draft
 from polskiflow.lesson_bookmark_store import load_lesson_bookmarks
@@ -685,17 +685,17 @@ def practice_hub(request: HttpRequest) -> HttpResponse:
 @require_browser_user
 def learn_hub(request: HttpRequest) -> HttpResponse:
     """One entry for learning materials, with no additional account/store reads."""
-    spanish_pilot = None
-    if settings.SPANISH_CAFE_PILOT_OPEN_TO_LEARNERS:
-        labels = {
-            "ru": ("Испанский A1", "Пробный урок: заказать в кафе"),
-            "pl": ("Hiszpański A1", "Lekcja próbna: zamawianie w kawiarni"),
-            "en": ("Spanish A1", "Sample lesson: ordering at a café"),
-        }
-        language = (get_language() or "ru").split("-", 1)[0]
-        title, description = labels.get(language, labels["ru"])
-        spanish_pilot = {"title": title, "description": description}
-    return _no_store(render(request, "learn.html", {"spanish_pilot": spanish_pilot}))
+    return _no_store(render(request, "learn.html", {
+        "language_picker": study_languages_context(),
+    }))
+
+
+@require_browser_user
+def study_languages(request: HttpRequest) -> HttpResponse:
+    """List available languages without changing the learner's profile."""
+    return _no_store(render(request, "study_languages.html", {
+        "language_picker": study_languages_context(),
+    }))
 
 
 @require_browser_user

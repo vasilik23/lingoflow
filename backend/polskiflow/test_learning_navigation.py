@@ -13,6 +13,9 @@ class LearningNavigationTests(TestCase):
         response = self.client.get('/learn/')
         self.assertEqual(response.status_code, 302)
         self.assertIn('/login/', response.url)
+        response = self.client.get(reverse('study-languages'))
+        self.assertEqual(response.status_code, 302)
+        self.assertIn('next=%2Flearn%2Flanguages%2F', response.url)
 
     @patch('polskiflow.auth.authenticate_access_token', return_value=SupabaseUser('fixture', 'fixture@example.test'))
     def test_hub_keeps_old_routes_and_three_primary_destinations(self, auth):
@@ -26,37 +29,49 @@ class LearningNavigationTests(TestCase):
                 self.assertContains(response, 'class="nav-link ', count=3)
                 self.assertContains(response, 'href="/learn/" class="nav-link active"')
                 self.assertContains(response, 'aria-current="true"', count=1)
-                for href in ['/course/', '/reading/', '/dictionary/', '/search/']:
+                for href in ['/course/', '/reading/', '/dictionary/', '/search/', '/learn/languages/']:
                     self.assertContains(response, f'href="{href}"', count=1)
                 self.assertIn('no-store', response['Cache-Control'])
 
     @override_settings(SPANISH_CAFE_PILOT_OPEN_TO_LEARNERS=True)
     @patch('polskiflow.auth.authenticate_access_token', return_value=SupabaseUser('fixture', 'fixture@example.test'))
-    def test_open_spanish_pilot_card_leads_from_learn_to_lesson(self, auth):
+    def test_language_picker_links_to_polish_and_spanish_without_switching_interface(self, auth):
         self.client.cookies[ACCESS_COOKIE] = 'fixture'
+        picker = reverse('study-languages')
         lesson = reverse('spanish-cafe-pilot')
-        for lang, title in [('ru', 'Испанский A1'), ('pl', 'Hiszpański A1'), ('en', 'Spanish A1')]:
+        course = reverse('course')
+        for lang, title, first, second in [
+            ('ru', 'Языки', 'Польский', 'Испанский'),
+            ('pl', 'Języki', 'Polski', 'Hiszpański'),
+            ('en', 'Languages', 'Polish', 'Spanish'),
+        ]:
             with self.subTest(language=lang):
                 self.client.cookies['django_language'] = lang
-                response = self.client.get(reverse('learn-hub'))
+                hub = self.client.get(reverse('learn-hub'))
+                self.assertContains(hub, f'href="{picker}"', count=1)
+                self.assertNotContains(hub, f'href="{lesson}"')
+                response = self.client.get(picker)
+                self.assertContains(response, f'<h1>{title}</h1>', html=True)
+                self.assertContains(response, f'<h2>{first}</h2>', html=True)
+                self.assertContains(response, f'<h2>{second}</h2>', html=True)
+                self.assertContains(response, f'href="{course}"', count=1)
                 self.assertContains(response, f'href="{lesson}"', count=1)
-                self.assertContains(response, title)
-                self.assertContains(response, f'href="{reverse("course")}"', count=1)
-        response = self.client.get(lesson)
-        self.assertContains(response, 'Hola, ¿qué te pongo?')
-        self.assertContains(response, 'href="/learn/" class="nav-link active"')
+                self.assertContains(response, 'href="/learn/" class="nav-link active"')
+                self.assertEqual(response.headers['Content-Language'], lang)
+                self.assertNotIn('django_language', response.cookies)
+        self.assertContains(self.client.get(lesson), 'Hola, ¿qué te pongo?')
+        self.assertEqual(self.client.get(course).status_code, 200)
 
     @override_settings(SPANISH_CAFE_PILOT_OPEN_TO_LEARNERS=False, SPANISH_CAFE_PILOT_ENABLED=True)
     @patch('polskiflow.auth.authenticate_access_token', return_value=SupabaseUser('fixture', 'fixture@example.test'))
-    def test_closed_preview_does_not_add_a_learn_card(self, auth):
+    def test_closed_preview_leaves_only_polish_in_language_picker(self, auth):
         self.client.cookies[ACCESS_COOKIE] = 'fixture'
-        self.assertNotContains(
-            self.client.get(reverse('learn-hub')),
-            f'href="{reverse("spanish-cafe-pilot")}"',
-        )
+        response = self.client.get(reverse('study-languages'))
+        self.assertContains(response, f'href="{reverse("course")}"', count=1)
+        self.assertNotContains(response, f'href="{reverse("spanish-cafe-pilot")}"')
 
     def test_materials_and_training_keep_correct_section(self):
-        for route in ['course', 'lesson', 'reader', 'dictionary', 'news-library', 'global-search', 'spanish-cafe-pilot']:
+        for route in ['course', 'lesson', 'reader', 'dictionary', 'news-library', 'global-search', 'study-languages', 'spanish-cafe-pilot']:
             self.assertEqual(navigation_section(route), 'learn')
         for route in ['b1-exam-prep', 'b1-training-run', 'b1-exam-writing', 'dictionary-practice', 'writing-practice']:
             self.assertEqual(navigation_section(route), 'practice')
