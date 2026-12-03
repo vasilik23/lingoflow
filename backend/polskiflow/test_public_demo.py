@@ -242,3 +242,17 @@ class PublicMeetingMissionTests(TestCase):
         resumed = self.client.get(path, {"from": "meeting-mission"})
         self.assertContains(resumed, anchor)
         self.assertTrue(resumed.context["resume_practice"])
+
+    def test_language_switch_resumes_the_current_mission_step(self):
+        for attempted, answer, expected_step in (("0", "1", 1), ("1", "1", 2), ("2", "0", 3)):
+            with self.subTest(step=expected_step):
+                result = self.client.post(self.url, {"step": attempted, "answer": answer})
+                destination = result.context["language_next"]
+                self.assertIn("resume=", destination)
+                switched = self.client.post("/language/", {"language": "en", "next": destination}, follow=True)
+                self.assertEqual(switched.context["step"], expected_step)
+                self.assertContains(switched, "Reschedule a meeting")
+                self.assertContains(switched, 'id="mission-draft"', count=int(expected_step == 3))
+
+        invalid = self.client.get(self.url + "&resume=invalid")
+        self.assertEqual(invalid.context["step"], 0)
