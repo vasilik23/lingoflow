@@ -4,13 +4,8 @@
 {% block content %}
 <section class="card onboarding-form">
   <h2>{{ study_mode.selected.name }}{% if study_mode.selected.intro_level %} · {{ study_mode.selected.intro_level }}{% endif %}</h2>
-  {% if surface == "practice" %}
-    <p>{{ study_mode.copy.review }}</p>
-    <a class="compact-button" href="{{ review_url }}">{{ study_mode.copy.open_review }}</a>
-  {% else %}
-    <p>{{ study_mode.selected.summary }}</p>
-    <a class="compact-button" href="{{ lesson_url }}">{{ study_mode.copy.open_lesson }}</a>
-  {% endif %}
+  <p>{{ study_mode.selected.summary }}</p>
+  <a class="compact-button" href="{{ lesson_url }}">{{ study_mode.copy.open_lesson }}</a>
   {% if surface != "learn" %}<p><a href="{% url 'study-language-preferences' %}">{{ study_mode.copy.heading }}</a></p>{% endif %}
 </section>
 {% endblock %}

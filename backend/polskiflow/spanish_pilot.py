@@ -121,8 +121,8 @@ def _spanish_cafe(request):
             return _schedule(_go("done"), owner_key, today + timedelta(days=1))
         return HttpResponseBadRequest(gettext("Этот шаг сейчас недоступен."))
 
-    if phase == "review":
-        return _go("done" if due is not None else "start")
+    if phase == "review" and due is not None:
+        return _go("done")
     if phase == "done" and due is None:
         return _go("write")
 

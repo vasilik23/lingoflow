@@ -51,7 +51,11 @@ class StudyModeTests(TestCase):
             self.assertContains(result, "Испанский · A1")
             self.assertNotContains(result, 'href="/history/"')
             self.assertContains(self.client.get(reverse("learn-hub")), reverse("spanish-cafe-pilot"))
-            self.assertContains(self.client.get(reverse("practice-hub")), "?phase=review")
+            self.assertRedirects(
+                self.client.get(reverse("practice-hub")),
+                reverse("spanish-cafe-pilot") + "?phase=review",
+                fetch_redirect_response=False,
+            )
             self.assertRedirects(
                 self.client.get(reverse("course")), reverse("learn-hub"), fetch_redirect_response=False,
             )
@@ -77,11 +81,32 @@ class StudyModeTests(TestCase):
             self.assertEqual(self.client.post(self.selector, {"study_language": "es"}).status_code, 503)
         self.assertNotContains(self.client.get(reverse("home")), "Испанский · A1")
 
-    def test_spanish_review_without_saved_phrase_starts_at_the_lesson(self):
+    def test_spanish_practice_shows_empty_review_with_lesson_link(self):
         self.signed_in()
         self.user_from_token.return_value = ES_USER
         url = reverse("spanish-cafe-pilot")
-        self.assertRedirects(self.client.get(url + "?phase=review"), url, fetch_redirect_response=False)
+        for language, message, action in (
+            ("ru", "В этом браузере пока нет сохранённой фразы.", "Начать урок"),
+            ("pl", "W tej przeglądarce nie ma jeszcze zapisanego zwrotu.", "Rozpocznij lekcję"),
+            ("en", "There’s no saved phrase in this browser yet.", "Start lesson"),
+        ):
+            with self.subTest(language=language):
+                self.client.cookies["django_language"] = language
+                response = self.client.get(reverse("practice-hub"), follow=True)
+                self.assertRedirects(response, url + "?phase=review")
+                self.assertContains(response, message)
+                self.assertContains(response, f'<a class="compact-button" href="{url}">{action}</a>', html=True)
+                self.assertNotContains(response, 'name="answer"')
+
+    def test_spanish_practice_opens_saved_review(self):
+        self.signed_in()
+        self.user_from_token.return_value = ES_USER
+        url = reverse("spanish-cafe-pilot")
+        self.assertRedirects(self.client.post(url + "?phase=write", {"action": "save"}), url + "?phase=done")
+        response = self.client.get(reverse("practice-hub"), follow=True)
+        self.assertEqual(response.redirect_chain, [(url + "?phase=review", 302), (url + "?phase=done", 302)])
+        self.assertContains(response, "Фраза сохранена")
+        self.assertContains(response, '<p lang="es">Un café con leche, por favor.</p>', html=True)
 
     @override_settings(SPANISH_CAFE_PILOT_OPEN_TO_LEARNERS=False)
     def test_disabled_target_falls_back_to_polish_and_is_not_selectable(self):
