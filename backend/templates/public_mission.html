@@ -9,7 +9,7 @@
     <p class="eyebrow">B1</p>
     <h1>{{ mission.title }}</h1>
     {% if feedback %}
-      <p role="status"><strong>{{ feedback }}</strong></p>
+      <p role="status"{% if request.method == 'POST' %} tabindex="-1" autofocus{% endif %}><strong>{{ feedback }}</strong></p>
       {% if step == 1 %}<p>{{ mission.rule }}</p>{% endif %}
     {% endif %}
     {% if step < 3 %}
