@@ -5,30 +5,26 @@
 {% block content %}
 <div class="study-overview">
   <header class="study-overview-meta">
-    {% include "partials/study_course_badge.html" with level=study_mode.selected.intro_level %}
+    {% include "partials/study_course_badge.html" with level=study_mode.selected.level_range %}
   </header>
   {% if study_state.unavailable %}
     <p role="status" class="data-notice">{{ study_mode.copy.review_unavailable }}</p>
   {% endif %}
 
   {% if surface == "learn" %}
-    <ol class="task-list study-rows">
-      {% for lesson in study_state.lessons %}
-      <li>
-        <a class="task-card study-row" href="{{ lesson.continue_url|default:lesson.url }}">
-          <span class="task-icon" aria-hidden="true">{{ forloop.counter }}</span>
-          <span class="task-copy">
-            <strong>{{ lesson.title }}</strong>
-            <small>{{ lesson.summary }}</small>
-            {% if not study_state.unavailable %}
-              <small class="task-skill{% if lesson.completed %} study-status-done{% endif %}">{% if lesson.completed %}✓ {{ study_mode.copy.completed }}{% elif lesson.progress_started %}{{ study_mode.copy.in_progress }}{% else %}{{ study_mode.copy.not_started }}{% endif %}</small>
-            {% endif %}
-          </span>
-          <span class="task-arrow" aria-hidden="true">→</span>
-        </a>
-      </li>
-      {% endfor %}
-    </ol>
+    {% if study_state.lesson_groups %}
+    <nav class="learning-section-nav" aria-label="{% translate 'Выбери уровень' %}">
+      {% for level in study_state.lesson_groups %}<a href="#study-level-{{ level }}">{{ level }}</a>{% endfor %}
+    </nav>
+    {% for level, lessons in study_state.lesson_groups.items %}
+    <section aria-labelledby="study-level-{{ level }}">
+      <h2 id="study-level-{{ level }}">{{ study_mode.selected.name }} {{ level }}</h2>
+      {% include "partials/study_lesson_rows.html" with lessons=lessons %}
+    </section>
+    {% endfor %}
+    {% else %}
+      {% include "partials/study_lesson_rows.html" with lessons=study_state.lessons %}
+    {% endif %}
   {% elif surface == "practice" %}
     {% if study_state.due_lessons %}
       <section aria-labelledby="study-due-title">
@@ -38,7 +34,7 @@
           <li>
             <a class="task-card study-row" href="{{ lesson.review_url }}">
               <span class="task-icon" aria-hidden="true">↻</span>
-              <span class="task-copy"><strong>{{ lesson.title }}</strong></span>
+              <span class="task-copy"><strong>{{ lesson.title }}</strong>{% if lesson.level %}<small>{{ lesson.level }}</small>{% endif %}</span>
               <span class="task-arrow" aria-hidden="true">→</span>
             </a>
           </li>
@@ -60,7 +56,7 @@
         <h2 id="study-upcoming-title">{{ study_mode.copy.review_on }}</h2>
         <ul class="task-list study-rows">
           {% for lesson in study_state.upcoming_lessons %}
-          <li class="card study-scheduled"><strong>{{ lesson.title }}</strong><time datetime="{{ lesson.due|date:'Y-m-d' }}">{{ lesson.due|date:"SHORT_DATE_FORMAT" }}</time></li>
+          <li class="card study-scheduled"><strong>{{ lesson.title }}{% if lesson.level %} · {{ lesson.level }}{% endif %}</strong><time datetime="{{ lesson.due|date:'Y-m-d' }}">{{ lesson.due|date:"SHORT_DATE_FORMAT" }}</time></li>
           {% endfor %}
         </ul>
       </section>
@@ -68,6 +64,7 @@
   {% else %}
     <section class="card study-today-card">
       {% if study_state.next_lesson %}
+        {% if study_state.next_lesson.level %}<p class="eyebrow">{{ study_state.next_lesson.level }}</p>{% endif %}
         <h2 id="study-next-title">{{ study_state.next_lesson.title }}</h2>
         <p class="muted">{{ study_state.next_lesson.summary }}</p>
       {% elif not study_state.unavailable %}

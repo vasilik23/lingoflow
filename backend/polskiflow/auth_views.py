@@ -410,7 +410,10 @@ def register_view(request: HttpRequest) -> HttpResponse:
     context = {"mode": "register", "next": next_url}
     language = "pl"
     if study_mode.enabled():
-        suggested = "es" if next_url.split("?", 1)[0] == reverse("spanish-cafe-pilot") else "pl"
+        from polskiflow.spanish_lessons import LESSONS
+
+        spanish_paths = {reverse(lesson.route) for lesson in LESSONS}
+        suggested = "es" if urlsplit(next_url).path in spanish_paths else "pl"
         language = request.POST.get("study_language", suggested) if request.method == "POST" else suggested
         if request.method != "POST" and language not in study_mode.available_codes():
             language = "pl"

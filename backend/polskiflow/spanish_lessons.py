@@ -1,6 +1,6 @@
-"""Small, ordered Spanish A1 missions; text follows the interface locale."""
+"""Small, ordered Spanish A1 and A2 missions; text follows the interface locale."""
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 
 from django.utils.translation import get_language
 
@@ -14,13 +14,18 @@ class Mission:
     answer: str
     phrase: str
     copy: dict[str, tuple[str, ...]]
+    level: str = "A1"
+    checklist: dict[str, tuple[str, ...]] = field(default_factory=dict)
 
     def localized(self):
         keys = (
             "title", "summary", "dialogue_guide", "start_question", "retry_question",
             "retry_hint", "retry_again", "write_prompt", "write_check", "result", "recall",
         )
-        return dict(zip(keys, self.copy.get(interface_language(), self.copy["ru"]), strict=True))
+        language = interface_language()
+        labels = dict(zip(keys, self.copy.get(language, self.copy["ru"]), strict=True))
+        labels["write_checklist"] = self.checklist.get(language, self.checklist.get("ru", ()))
+        return labels
 
 
 def interface_language():
@@ -110,7 +115,121 @@ DIRECTIONS = Mission(
     },
 )
 
-LESSONS = tuple((CAFE, INTRODUCTIONS, DIRECTIONS))
+MEETING = Mission(
+    "a2-reschedule", "spanish-a2-reschedule",
+    ("¿Podemos cambiar la reunión? El martes tengo cita con el médico.",
+     "Claro. ¿Te viene bien el miércoles a las cuatro?"),
+    (("Tiene cita con el médico.", "Tiene que trabajar hasta tarde."),
+     ("El martes a las cuatro.", "El miércoles a las cuatro.")),
+    "El martes no puedo porque trabajo hasta tarde. ¿Podemos cambiar la reunión? ¿Te viene bien el jueves a las cinco?",
+    "¿Te viene bien el jueves a las cinco?",
+    {
+        "ru": ("Перенести встречу", "Объясни причину и предложи другое время.",
+               "Встреча запланирована на вторник. Посмотри, как собеседники договариваются о новом времени.",
+               "Почему нужно перенести встречу?", "Какое новое время предлагают?",
+               "Tengo cita con el médico значит «у меня приём у врача». ¿Te viene bien…? помогает узнать, подходит ли предложенное время.",
+               "Подсказка: в первой реплике назван старый день, во второй предложен новый.",
+               "Во вторник ты не можешь встретиться из-за работы. Напиши 2–3 связанные фразы: попроси перенести встречу, объясни причину и предложи другое время.",
+               "", "Теперь ты можешь договориться о переносе встречи.", "Как спросить, удобно ли в четверг в пять?"),
+        "pl": ("Przełożenie spotkania", "Podaj powód i zaproponuj inny termin.",
+               "Spotkanie jest zaplanowane na wtorek. Zobacz, jak rozmówcy ustalają nowy termin.",
+               "Dlaczego trzeba przełożyć spotkanie?", "Jaki nowy termin pada w rozmowie?",
+               "Tengo cita con el médico znaczy „mam wizytę u lekarza”. ¿Te viene bien…? pozwala zapytać, czy termin pasuje.",
+               "Podpowiedź: pierwsza osoba podaje stary termin, druga proponuje nowy.",
+               "We wtorek nie możesz się spotkać z powodu pracy. Napisz 2–3 powiązane zdania: poproś o przełożenie spotkania, wyjaśnij dlaczego i zaproponuj inny termin.",
+               "", "Potrafisz teraz ustalić nowy termin spotkania.", "Jak zapytać, czy czwartek o piątej komuś pasuje?"),
+        "en": ("Rescheduling a meeting", "Give a reason and suggest a new time.",
+               "The meeting is set for Tuesday. See how the two speakers agree on a new time.",
+               "Why does the meeting need to be rescheduled?", "What new time is suggested?",
+               "Tengo cita con el médico means “I have a doctor's appointment”. Use ¿Te viene bien…? to ask whether a time works.",
+               "Hint: the first speaker gives the original day; the second suggests a new one.",
+               "You can't meet on Tuesday because of work. Write 2–3 connected sentences asking to reschedule, explaining why and suggesting another time.",
+               "", "You can now arrange a new time for a meeting.", "How do you ask if Thursday at five works for someone?"),
+    },
+    level="A2",
+    checklist={
+        "ru": ("Есть просьба перенести встречу.", "Причина объяснена с porque.", "Указаны новый день и время."),
+        "pl": ("Jest prośba o przełożenie spotkania.", "Podajesz powód z porque.", "Proponujesz konkretny dzień i godzinę."),
+        "en": ("You asked to reschedule.", "You gave a reason using porque.", "You suggested a specific day and time."),
+    },
+)
+
+ORDER = Mission(
+    "a2-order-mixup", "spanish-a2-order-mixup",
+    ("Disculpe, pedí una sopa y me trajo una ensalada.", "Lo siento. Ahora le traigo la sopa."),
+    (("Una ensalada.", "Una sopa."), ("Trae la cuenta.", "Trae el plato que pidió el cliente.")),
+    "Disculpe, pedí pollo con arroz, pero me trajo pescado. ¿Podría cambiarlo, por favor?",
+    "¿Podría cambiarlo, por favor?",
+    {
+        "ru": ("Решить проблему с заказом", "Скажи, что принесли не то, и вежливо попроси заменить.",
+               "В кафе перепутали заказ. Обрати внимание на разницу между тем, что заказали, и тем, что принесли.",
+               "Что принесли по ошибке?", "Как официант решает проблему?",
+               "Pedí значит «я заказал». Me trajo здесь значит «вы мне принесли».",
+               "Подсказка: Ahora le traigo… значит, что официант сейчас что-то принесёт. Что именно?",
+               "Ты заказал курицу с рисом, но принесли рыбу. Напиши 2–3 связанные фразы: вежливо обратись к официанту, объясни ошибку и попроси заменить блюдо.",
+               "", "Теперь ты можешь вежливо попросить исправить заказ.", "Как вежливо попросить заменить блюдо?"),
+        "pl": ("Pomyłka w zamówieniu", "Wyjaśnij pomyłkę i uprzejmie poproś o wymianę.",
+               "W kawiarni pomylono zamówienie. Zwróć uwagę, co zamówiono, a co podano.",
+               "Co podano przez pomyłkę?", "Jak kelner rozwiązuje problem?",
+               "Pedí to „zamówiłem/zamówiłam”. Me trajo w tej rozmowie oznacza „podał mi pan / podała mi pani”.",
+               "Podpowiedź: Ahora le traigo… oznacza, że kelner zaraz coś przyniesie. Co takiego?",
+               "Zamówiłeś kurczaka z ryżem, ale podano ci rybę. Napisz 2–3 powiązane zdania: zwróć się uprzejmie do kelnera, wyjaśnij pomyłkę i poproś o wymianę dania.",
+               "", "Potrafisz teraz uprzejmie poprosić o poprawienie zamówienia.", "Jak uprzejmie poprosić o wymianę dania?"),
+        "en": ("Fixing a wrong order", "Explain the mix-up and politely ask for a replacement.",
+               "The café mixed up an order. Notice the difference between what the customer ordered and what arrived.",
+               "What did the server bring by mistake?", "How does the server fix the problem?",
+               "Pedí means “I ordered”. Here, me trajo means “you brought me”.",
+               "Hint: Ahora le traigo… means the server is about to bring something. What is it?",
+               "You ordered chicken and rice, but got fish. Write 2–3 connected sentences: address the server politely, explain the mix-up and ask for a replacement.",
+               "", "You can now politely ask for an order to be corrected.", "How do you politely ask for the dish to be replaced?"),
+    },
+    level="A2",
+    checklist={
+        "ru": ("Есть вежливое обращение.", "Понятно, что заказали и что принесли.", "Есть просьба заменить блюдо."),
+        "pl": ("Jest uprzejmy zwrot na początku.", "Wiadomo, co zamówiono i co podano.", "Jest prośba o wymianę dania."),
+        "en": ("You opened politely.", "You said what you ordered and what you got.", "You asked for a replacement."),
+    },
+)
+
+YESTERDAY = Mission(
+    "a2-yesterday", "spanish-a2-yesterday",
+    ("Ayer perdí el autobús y llegué tarde al trabajo.", "¿Y qué hiciste después?"),
+    (("Perdió el autobús.", "Salió tarde del trabajo."),
+     ("Primero perdí el autobús.", "Después hablé con mi jefe.")),
+    "Ayer perdí las llaves y llamé a mi vecino. Al final, las encontré en la bolsa.",
+    "Al final, las encontré en la bolsa.",
+    {
+        "ru": ("Рассказать, что случилось вчера", "Свяжи несколько событий в короткий рассказ.",
+               "Человек рассказывает, как опоздал на работу. Посмотри, как собеседник спрашивает, что было дальше.",
+               "Почему человек опоздал?", "Какая фраза отвечает на вопрос «Что ты сделал потом?»",
+               "Perdí el autobús значит «я пропустил автобус». Después помогает перейти к следующему событию.",
+               "Подсказка: primero значит «сначала», а después — «потом».",
+               "Вчера у тебя потерялись ключи. Ты позвонил соседу, а потом нашёл ключи в сумке. Расскажи об этом в 2–3 связанных фразах.",
+               "", "Теперь ты можешь рассказать короткую историю о вчерашнем дне.", "Как сказать: «В итоге я нашёл их (ключи) в сумке»?"),
+        "pl": ("Opowiadanie o tym, co było wczoraj", "Połącz kilka zdarzeń w krótką historię.",
+               "Ktoś opowiada, jak spóźnił się do pracy. Zobacz, jak rozmówca pyta o to, co było dalej.",
+               "Dlaczego ta osoba się spóźniła?", "Które zdanie odpowiada na pytanie „Co zrobiłeś później?”",
+               "Perdí el autobús oznacza „nie zdążyłem na autobus”. Después pozwala przejść do następnego zdarzenia.",
+               "Podpowiedź: primero to „najpierw”, a después to „później”.",
+               "Wczoraj zgubiłeś klucze, zadzwoniłeś do sąsiada, a potem znalazłeś klucze w torbie. Opowiedz o tym w 2–3 powiązanych zdaniach.",
+               "", "Potrafisz teraz opowiedzieć krótką historię o wczorajszym dniu.", "Jak powiedzieć „W końcu znalazłem je (klucze) w torbie”?"),
+        "en": ("Telling a story about yesterday", "Connect several events in a short story.",
+               "Someone says why they were late for work. Notice how the other person asks what happened next.",
+               "Why was the speaker late?", "Which sentence answers “What did you do next?”",
+               "Perdí el autobús means “I missed the bus”. Use después to move on to the next event.",
+               "Hint: primero means “first”, while después means “afterwards”.",
+               "Yesterday you lost your keys, called a neighbor and then found the keys in your bag. Tell the story in 2–3 connected sentences.",
+               "", "You can now tell a short story about what happened yesterday.", "How do you say “In the end I found them (the keys) in my bag”?"),
+    },
+    level="A2",
+    checklist={
+        "ru": ("События описаны в прошедшем времени.", "Понятно, что было сначала, а что потом.", "Есть связка después или al final."),
+        "pl": ("Zdarzenia są opisane w czasie przeszłym.", "Kolejność zdarzeń jest jasna.", "Używasz łącznika después lub al final."),
+        "en": ("You used the past tense for the events.", "The events are in a clear order.", "You used a connector like después or al final."),
+    },
+)
+
+LESSONS = (CAFE, INTRODUCTIONS, DIRECTIONS, MEETING, ORDER, YESTERDAY)
 BY_ID = {lesson.id: lesson for lesson in LESSONS}
 
 UI = {
@@ -126,7 +245,7 @@ UI = {
         "audio_unavailable": "Испанский голос недоступен. Диалог можно прочитать выше.",
         "guest": "Попробуй первый шаг без регистрации.", "guest_done": "Верно! После входа можно продолжить урок.",
         "guest_wrong": "Почти! Обрати внимание на con leche — «с молоком» и попробуй ещё раз.",
-        "register": "Создать аккаунт и продолжить", "login": "Войти", "lesson_title": "Испанский A1",
+        "register": "Создать аккаунт и продолжить", "login": "Войти", "lesson_title": "Испанский {level}",
         "placeholder": "Напиши по-испански", "sync_error": "Не удалось сохранить. Попробуй ещё раз.",
         "local_only": "Пока хранится в этом браузере.", "retry": "Попробуй ещё раз",
     },
@@ -142,7 +261,7 @@ UI = {
         "audio_unavailable": "Hiszpański głos jest niedostępny. Dialog można przeczytać powyżej.",
         "guest": "Wypróbuj pierwszy krok bez rejestracji.", "guest_done": "Dobrze! Zaloguj się, by kontynuować lekcję.",
         "guest_wrong": "Prawie! Con leche oznacza „z mlekiem”. Spróbuj ponownie.",
-        "register": "Utwórz konto i kontynuuj", "login": "Zaloguj się", "lesson_title": "Hiszpański A1",
+        "register": "Utwórz konto i kontynuuj", "login": "Zaloguj się", "lesson_title": "Hiszpański {level}",
         "placeholder": "Napisz po hiszpańsku", "sync_error": "Nie udało się zapisać. Spróbuj ponownie.",
         "local_only": "Na razie zapisano tylko w tej przeglądarce.", "retry": "Spróbuj ponownie",
     },
@@ -158,12 +277,21 @@ UI = {
         "audio_unavailable": "No Spanish voice is available. You can read the dialogue above.",
         "guest": "Try the first step without signing up.", "guest_done": "Correct! Sign in to continue the lesson.",
         "guest_wrong": "Almost! Con leche means “with milk”. Try again.",
-        "register": "Create an account and continue", "login": "Sign in", "lesson_title": "Spanish A1",
+        "register": "Create an account and continue", "login": "Sign in", "lesson_title": "Spanish {level}",
         "placeholder": "Write in Spanish", "sync_error": "Could not save. Try again.",
         "local_only": "For now this is saved in this browser.", "retry": "Try again",
     },
 }
 
 
-def ui_copy():
-    return UI.get(interface_language(), UI["ru"])
+def ui_copy(lesson=CAFE):
+    language = interface_language()
+    ui = dict(UI.get(language, UI["ru"]))
+    ui["lesson_title"] = ui["lesson_title"].format(level=lesson.level)
+    if lesson.level != "A1":
+        ui["correct"] = {
+            "ru": "Верно. Теперь напиши свой ответ.",
+            "pl": "Dobrze. Teraz napisz własną odpowiedź.",
+            "en": "Correct. Now write your own response.",
+        }.get(language, "Верно. Теперь напиши свой ответ.")
+    return ui

@@ -1,6 +1,6 @@
 <label for="study-language">{{ study_choice.copy.heading }}</label>
 <select id="study-language" name="study_language" required>
   {% for language in study_choice.courses %}
-    <option value="{{ language.code }}"{% if language.code == study_choice.selected.code %} selected{% endif %}>{{ language.name }}{% if language.intro_level %} · {{ language.intro_level }}{% endif %}</option>
+    <option value="{{ language.code }}"{% if language.code == study_choice.selected.code %} selected{% endif %}>{{ language.name }}{% if language.level_range %} · {{ language.level_range }}{% endif %}</option>
   {% endfor %}
 </select>

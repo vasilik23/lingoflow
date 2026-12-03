@@ -10,7 +10,7 @@
       <h2>{% translate "Твой профиль" %}</h2>
       {% if request.supabase_user.email %}<p class="muted">{{ request.supabase_user.email }}</p>{% endif %}
     </div>
-    {% if study_mode.selected.intro_level %}<span class="profile-level">{{ study_mode.selected.intro_level }}</span>{% endif %}
+    {% if study_mode.selected.level_range %}<span class="profile-level">{{ study_mode.selected.level_range }}</span>{% endif %}
   </header>
   {% include "partials/study_course_setting.html" %}
 {% endblock %}
