@@ -59,8 +59,9 @@
         <p>{{ labels.write_check }}</p>
         {% endif %}
       </details>
-      <form method="post" class="public-demo-form">
+      <form method="post" class="public-demo-form" data-spanish-finish-form data-empty-notice="{{ ui.empty_draft_notice }}" data-finish-anyway="{{ ui.finish_anyway }}">
         {% csrf_token %}
+        <p role="status" class="muted" data-spanish-finish-notice hidden></p>
         <button type="submit" name="action" value="finish">{{ ui.finish }}</button>
       </form>
     {% else %}
@@ -116,6 +117,13 @@
       {% if study_mode.selected.code == "es" %}
         {% if phase == "done" or phase == "review" %}<a class="compact-button secondary" href="{% url 'learn-hub' %}{% if lesson.level == 'A2' %}#study-level-A2{% endif %}">{{ ui.back }}</a>{% endif %}
       {% else %}
+        {% if study_mode and open_to_learners %}
+          <form method="post" action="{% url 'study-language-preferences' %}">
+            {% csrf_token %}
+            <input type="hidden" name="study_language" value="es">
+            <button type="submit" class="compact-button{% if phase != 'done' or not due or review_ready %} secondary{% endif %}">{{ ui.switch_to_spanish }}</button>
+          </form>
+        {% endif %}
         <a class="compact-button secondary" href="{% url 'home' %}">{% translate "Вернуться к польскому" %}</a>
       {% endif %}
       {% if due and phase != "start" and phase != "done" %}<a class="compact-button secondary" href="?phase=done">{{ ui.review_title }}</a>{% endif %}

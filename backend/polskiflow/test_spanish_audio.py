@@ -77,7 +77,8 @@ class SpanishRecordingViewTests(TestCase):
                 with self.subTest(lesson=lesson.id):
                     self.assert_listen_first(self.client.get(reverse(lesson.route)), lesson)
                     if lesson.level == "A2":
-                        retry = self.client.post(reverse(lesson.route), {"action": "start", "answer": "1"}, follow=True)
+                        wrong_start = "1" if lesson.correct_answers[0] == "0" else "0"
+                        retry = self.client.post(reverse(lesson.route), {"action": "start", "answer": wrong_start}, follow=True)
                         self.assert_listen_first(retry, lesson)
 
     def test_guest_transcript_follows_interface_language(self):

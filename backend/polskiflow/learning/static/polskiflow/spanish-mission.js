@@ -20,6 +20,32 @@
     try { storage()?.removeItem(marker.dataset.clearSpanishDraft); } catch (_) {}
   }
 
+  for (const form of document.querySelectorAll("[data-spanish-finish-form]")) {
+    const draft = document.querySelector?.("[data-spanish-draft]");
+    const notice = form.querySelector("[data-spanish-finish-notice]");
+    const button = form.querySelector('button[type="submit"]');
+    if (!draft || !notice || !button) continue;
+    const initialLabel = button.textContent;
+    let emptyConfirmed = false;
+    const resetGuard = () => {
+      if (!emptyConfirmed) return;
+      emptyConfirmed = false;
+      notice.hidden = true;
+      notice.textContent = "";
+      button.textContent = initialLabel;
+    };
+    draft.addEventListener("input", resetGuard);
+    form.addEventListener("submit", (event) => {
+      if (draft.value.trim() !== "" || emptyConfirmed) return;
+      event.preventDefault();
+      emptyConfirmed = true;
+      notice.textContent = form.dataset.emptyNotice || "";
+      notice.hidden = false;
+      if (form.dataset.finishAnyway) button.textContent = form.dataset.finishAnyway;
+      draft.focus?.();
+    });
+  }
+
   for (const block of document.querySelectorAll("[data-spanish-audio]")) {
     const controls = block.querySelector("[data-spanish-audio-controls]");
     const status = block.querySelector("[data-spanish-audio-status]");

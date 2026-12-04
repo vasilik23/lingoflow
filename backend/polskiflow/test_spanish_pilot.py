@@ -1,10 +1,14 @@
 from datetime import date
+from pathlib import Path
+import shutil
+import subprocess
 from unittest.mock import patch
 
 from django.test import Client, TestCase, override_settings
 from django.urls import reverse
 
 from polskiflow.auth import SupabaseUser
+from polskiflow.spanish_lessons import BY_ID, LESSONS
 from polskiflow.spanish_pilot import COOKIE_NAME, COOKIE_SALT, PROGRESS_COOKIE
 from polskiflow.study_review_store import StudyRow
 from django.core import signing
@@ -187,14 +191,19 @@ class SpanishCafePilotTests(TestCase):
 
     @override_settings(SPANISH_CAFE_PILOT_OPEN_TO_LEARNERS=True)
     def test_other_lessons_run_through_missions_without_reusing_cafe_progress(self):
-        ids = ("spanish-introductions-pilot", "spanish-directions-pilot")
+        ids = ("introductions", "directions")
         examples = ("Hola, me llamo Marta. Mucho gusto.", "Perdona, ¿dónde está el museo?")
         phrases = ("Hola, me llamo Ana.", "Perdona, ¿dónde está la estación?")
         hdr = {"HTTP_AUTHORIZATION": f"Bearer {OWNER}"}
-        for route, example, phrase in zip(ids, examples, phrases, strict=True):
-            with self.subTest(route=route):
-                url = reverse(route)
-                self.assertRedirects(self.client.post(url, {"action": "start", "answer": "0"}, **hdr),
+        for lesson_id, example, phrase in zip(ids, examples, phrases, strict=True):
+            with self.subTest(lesson_id=lesson_id):
+                lesson = BY_ID[lesson_id]
+                url = reverse(lesson.route)
+                correct_start = lesson.correct_answers[0]
+                wrong_start = "1" if correct_start == "0" else "0"
+                self.assertRedirects(self.client.post(url, {"action": "start", "answer": wrong_start}, **hdr),
+                                     url + "?phase=retry", fetch_redirect_response=False)
+                self.assertRedirects(self.client.post(url, {"action": "start", "answer": correct_start}, **hdr),
                                      url + "?phase=write", fetch_redirect_response=False)
                 self.assertContains(self.client.get(url + "?phase=write", **hdr), example)
                 self.assertRedirects(self.client.post(url + "?phase=write", {"action": "finish"}, **hdr),
@@ -284,3 +293,60 @@ class SpanishCafePilotTests(TestCase):
                         HTTP_AUTHORIZATION=f"Bearer {OWNER}").status_code,
             403,
         )
+
+    def test_answer_positions_are_balanced_across_spanish_lessons(self):
+        starts = [lesson.correct_answers[0] for lesson in LESSONS]
+        retries = [lesson.correct_answers[1] for lesson in LESSONS]
+        self.assertEqual(starts.count("0"), starts.count("1"))
+        self.assertEqual(retries.count("0"), retries.count("1"))
+        for lesson in LESSONS:
+            for idx in (0, 1):
+                self.assertIn(lesson.correct_answers[idx], {"0", "1"})
+                self.assertEqual(len(lesson.choice_groups[idx]), 2)
+
+    @override_settings(STUDY_LANGUAGE_SWITCH_ENABLED=True, SPANISH_CAFE_PILOT_OPEN_TO_LEARNERS=True)
+    def test_completed_spanish_lesson_offers_direct_next_lesson_and_polish_switch(self):
+        # Polish-mode user visiting Spanish lesson gets an inline switch-to-Spanish form.
+        with patch("polskiflow.spanish_pilot.timezone.localdate", return_value=date(2026, 12, 2)):
+            self.assert_phase(self.finish_and_save(), "done")
+            polish_view = self.get("done")
+            self.assertContains(polish_view, f'action="{reverse("study-language-preferences")}"')
+            self.assertContains(polish_view, 'name="study_language" value="es"')
+            self.assertContains(polish_view, "Переключиться на испанский")
+            self.assertContains(polish_view, f'href="{reverse("home")}"')
+
+        # Spanish-mode user gets a direct next-lesson CTA on done after saving.
+        with (
+            patch("polskiflow.spanish_pilot.timezone.localdate", return_value=date(2026, 12, 2)),
+            patch(
+                "polskiflow.auth.authenticate_access_token",
+                side_effect=lambda token: SupabaseUser(token, "learner@example.test", "es"),
+            ),
+        ):
+            for locale, label in (("ru", "Следующий урок"), ("pl", "Następna lekcja"), ("en", "Next lesson")):
+                with self.subTest(locale=locale):
+                    self.client.cookies["django_language"] = locale
+                    done = self.get("done")
+                    self.assertContains(done, f'href="{reverse("spanish-introductions-pilot")}"')
+                    self.assertContains(done, label)
+                    self.assertNotContains(done, 'name="study_language" value="es"')
+
+    def test_write_step_includes_empty_draft_guard_copy_in_all_locales(self):
+        for locale, notice, button in (
+            ("ru", "Поле пока пустое", "Закончить без ответа"),
+            ("pl", "Pole jest jeszcze puste", "Zakończ bez odpowiedzi"),
+            ("en", "The box is still empty", "Finish without writing"),
+        ):
+            with self.subTest(locale=locale):
+                self.client.cookies["django_language"] = locale
+                page = self.get("write")
+                self.assertContains(page, "data-spanish-finish-form")
+                self.assertContains(page, notice)
+                self.assertContains(page, button)
+
+    def test_spanish_mission_empty_draft_guard_js(self):
+        node = shutil.which("node")
+        self.assertIsNotNone(node)
+        script = Path(__file__).resolve().with_name("test_spanish_mission_guard.cjs")
+        completed = subprocess.run([node, str(script)], capture_output=True, text=True, check=False)
+        self.assertEqual(completed.returncode, 0, msg=completed.stderr or completed.stdout)
