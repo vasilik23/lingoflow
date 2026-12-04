@@ -12,8 +12,15 @@ function harness(filename, mocks = {}) {
     useEffect(fn, deps) {const f = frame, i = f.cursor++; if (!f.slots[i] || !same(f.slots[i].deps, deps)) {f.slots[i] = {deps}; f.effects.push(() => {f.cleanups[i]?.(); f.cleanups[i] = fn();});}},
   };
   const jsx = (type, props, key) => ({type, props: props || {}, key});
-  const native = {StyleSheet: {create: x => x}, useColorScheme: () => 'light'};
-  for (const name of ['View', 'Text', 'ScrollView', 'Pressable', 'ActivityIndicator', 'SafeAreaView', 'TextInput']) native[name] = name;
+  const native = {
+    StyleSheet: {create: x => x},
+    useColorScheme: () => 'light',
+    Platform: {OS: 'ios'},
+    BackHandler: {addEventListener: () => ({remove() {}})},
+    Linking: {openURL: async () => {}},
+    Share: {share: async () => ({action: 'sharedAction'})},
+  };
+  for (const name of ['View', 'Text', 'ScrollView', 'Pressable', 'ActivityIndicator', 'SafeAreaView', 'TextInput', 'KeyboardAvoidingView', 'Switch', 'RefreshControl']) native[name] = name;
   let uuid = 0;
   const module = {exports: {}};
   vm.runInNewContext(ts.transpileModule(fs.readFileSync(filename, 'utf8'), {compilerOptions: {module: ts.ModuleKind.CommonJS, jsx: ts.JsxEmit.ReactJSX}}).outputText, {
@@ -23,6 +30,7 @@ function harness(filename, mocks = {}) {
       if (name === 'react') return hooks;
       if (name === 'react/jsx-runtime') return {jsx, jsxs: jsx};
       if (name === 'react-native') return native;
+      if (name === 'react-native-safe-area-context') return {SafeAreaProvider: 'SafeAreaProvider', SafeAreaView: 'SafeAreaView', useSafeAreaInsets: () => ({top: 0, right: 0, bottom: 0, left: 0})};
       if (name === 'expo-crypto') return {randomUUID: () => `00000000-0000-4000-8000-${String(++uuid).padStart(12, '0')}`};
       throw Error('Unmocked module: ' + name);
     }, ...mocks.$globals,

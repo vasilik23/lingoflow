@@ -3,15 +3,28 @@ const {harness, deferred, flush} = require('./component-harness.cjs');
 const session = (id, token = id) => ({user: {id}, access_token: token});
 function fixture() {
   const initial = deferred(); let notify;
+  const backHandlers = new Set();
   const mocks = {
     './src/lib/supabase': {supabase: {auth: {getSession: () => initial.promise, onAuthStateChange(fn) {notify = fn; return {data: {listener: null, subscription: {unsubscribe() {}}}};}, startAutoRefresh() {}, stopAutoRefresh() {}}}},
     './src/theme': {palette: () => ({})}, 'expo-status-bar': {StatusBar: 'StatusBar'},
-    'react-native': {SafeAreaView: 'SafeAreaView', StyleSheet: {create: x => x}, useColorScheme: () => 'light', AppState: {addEventListener: () => ({remove() {}})}},
+    'react-native-safe-area-context': {SafeAreaProvider: 'SafeAreaProvider', SafeAreaView: 'SafeAreaView'},
+    'react-native': {
+      StyleSheet: {create: x => x}, useColorScheme: () => 'light',
+      AppState: {addEventListener: () => ({remove() {}})},
+      BackHandler: {addEventListener(_event, fn) {backHandlers.add(fn); return {remove() {backHandlers.delete(fn);}};},},
+    },
   };
   for (const name of ['Login','Today','Lesson','Feedback','Review','Reading','Listening','Profile','Achievements','History','Diagnostic','Writing','Interaction','Practice']) mocks['./src/components/'+name+'Screen'] = {[name+'Screen']: name+'Screen'};
   const h = harness(path.join(__dirname, '../App.tsx'), mocks); h.render({}, h.exports.default);
-  const screen = () => h.tree.props.children[1];
-  return {h, initial, screen, notify: next => {notify('SIGNED_IN', next); h.render();}};
+  const safeArea = () => h.tree.props.children;
+  const screen = () => safeArea().props.children[1];
+  const pressBack = () => {
+    for (const fn of Array.from(backHandlers).reverse()) {
+      if (fn()) return true;
+    }
+    return false;
+  };
+  return {h, initial, safeArea, screen, pressBack, notify: next => {notify('SIGNED_IN', next); h.render();}};
 }
 test('account changes remount navigation, while token refresh keeps the same learner route', () => {
   const {h, notify, screen} = fixture(); notify(session('A'));
@@ -35,4 +48,33 @@ test('a late initial session cannot replace a newer auth event', async () => {
 });
 test('session bootstrap failure does not leave login stuck loading', async () => {
   const {h, initial, screen} = fixture(); initial.reject(Error('secure storage unavailable')); await flush(); h.render(); assert.equal(screen().props.booting, false);
+});
+test('App wraps content in SafeAreaProvider and SafeAreaView', () => {
+  const {h, safeArea} = fixture();
+  assert.equal(h.tree.type, 'SafeAreaProvider');
+  assert.equal(safeArea().type, 'SafeAreaView');
+});
+test('Practice sub-screens return to Practice, Today sub-screens return to Today, and BackHandler navigates back to root', () => {
+  const {h, notify, screen, pressBack} = fixture(); notify(session('A'));
+  const learner = h.instance(); learner.render(screen().props, screen().type);
+  assert.equal(learner.tree.type, 'TodayScreen');
+  assert.equal(pressBack(), false);
+
+  // Today -> Review -> close returns to Today
+  learner.tree.props.onOpenReview(); learner.render(); assert.equal(learner.tree.type, 'ReviewScreen');
+  learner.tree.props.onClose(); learner.render(); assert.equal(learner.tree.type, 'TodayScreen');
+
+  // Today -> Practice -> Review -> close returns to Practice
+  learner.tree.props.onOpenPractice(); learner.render(); assert.equal(learner.tree.type, 'PracticeScreen');
+  learner.tree.props.onOpen('review'); learner.render(); assert.equal(learner.tree.type, 'ReviewScreen');
+  learner.tree.props.onClose(); learner.render(); assert.equal(learner.tree.type, 'PracticeScreen');
+
+  // Practice -> Reading -> Lesson -> hardware back unwinds Lesson -> Reading -> Practice -> Today -> exit
+  learner.tree.props.onOpen('reading'); learner.render(); assert.equal(learner.tree.type, 'ReadingScreen');
+  learner.tree.props.onOpenLesson('read-comp-1'); learner.render(); assert.equal(learner.tree.type, 'LessonScreen');
+  assert.equal(pressBack(), true); learner.render(); assert.equal(learner.tree.type, 'ReadingScreen');
+  assert.equal(pressBack(), true); learner.render(); assert.equal(learner.tree.type, 'PracticeScreen');
+  assert.equal(pressBack(), true); learner.render(); assert.equal(learner.tree.type, 'TodayScreen');
+  assert.equal(pressBack(), false);
+  learner.unmount();
 });

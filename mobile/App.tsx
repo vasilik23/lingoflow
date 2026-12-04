@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
-import { AppState, SafeAreaView, StyleSheet, useColorScheme } from 'react-native';
+import { AppState, BackHandler, StyleSheet, useColorScheme } from 'react-native';
+import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 import type { Session } from '@supabase/supabase-js';
 import { StatusBar } from 'expo-status-bar';
 
@@ -16,9 +17,11 @@ import { HistoryScreen } from './src/components/HistoryScreen';
 import { DiagnosticScreen } from './src/components/DiagnosticScreen';
 import { WritingScreen } from './src/components/WritingScreen';
 import { InteractionScreen } from './src/components/InteractionScreen';
-import { PracticeScreen } from './src/components/PracticeScreen';
+import { PracticeScreen, type PracticeSectionId } from './src/components/PracticeScreen';
 import { supabase } from './src/lib/supabase';
 import { palette, type Colors } from './src/theme';
+
+type ScreenId = 'today' | 'practice' | 'feedback' | 'review' | 'reading' | 'listening' | 'profile' | 'achievements' | 'history' | 'diagnostic' | 'writing' | 'interaction';
 
 export default function App() {
   const dark = useColorScheme() === 'dark';
@@ -46,43 +49,80 @@ export default function App() {
   }, []);
 
   return (
-    <SafeAreaView style={[styles.shell, { backgroundColor: colors.background }]}>
-      <StatusBar style={dark ? 'light' : 'dark'} />
-      {session ? <LearnerScreens key={session.user.id} session={session} colors={colors} /> : <LoginScreen colors={colors} booting={loading} />}
-    </SafeAreaView>
+    <SafeAreaProvider>
+      <SafeAreaView style={[styles.shell, { backgroundColor: colors.background }]}>
+        <StatusBar style={dark ? 'light' : 'dark'} />
+        {session ? <LearnerScreens key={session.user.id} session={session} colors={colors} /> : <LoginScreen colors={colors} booting={loading} />}
+      </SafeAreaView>
+    </SafeAreaProvider>
   );
 }
 
 // Owner-bound state survives token refresh, and is destroyed on logout/account change.
 function LearnerScreens({ session, colors }: { session: Session; colors: Colors }) {
   const [lessonLaunch, setLessonLaunch] = useState<{ lessonId: string; stepIndex: number; score: number } | null>(null);
-  const [screen, setScreen] = useState<'today' | 'practice' | 'feedback' | 'review' | 'reading' | 'listening' | 'profile' | 'achievements' | 'history' | 'diagnostic' | 'writing' | 'interaction'>('today');
+  const [screen, setScreen] = useState<ScreenId>('today');
+  const [returnScreen, setReturnScreen] = useState<'today' | 'practice'>('today');
+
+  function openFromToday(next: ScreenId) {
+    setReturnScreen('today');
+    setScreen(next);
+  }
+
+  function openFromPractice(next: PracticeSectionId) {
+    setReturnScreen('practice');
+    setScreen(next);
+  }
+
+  function closeChildScreen() {
+    setScreen(returnScreen);
+    setReturnScreen('today');
+  }
+
+  useEffect(() => {
+    const subscription = BackHandler.addEventListener('hardwareBackPress', () => {
+      if (lessonLaunch) {
+        setLessonLaunch(null);
+        return true;
+      }
+      if (screen === 'today') return false;
+      if (screen === 'practice' || screen === 'feedback' || screen === 'profile') {
+        setReturnScreen('today');
+        setScreen('today');
+        return true;
+      }
+      setScreen(returnScreen);
+      setReturnScreen('today');
+      return true;
+    });
+    return () => subscription.remove();
+  }, [lessonLaunch, screen, returnScreen]);
 
   return (lessonLaunch
         ? <LessonScreen key={lessonLaunch.lessonId} {...lessonLaunch} session={session} colors={colors} onClose={() => setLessonLaunch(null)} />
         : screen === 'feedback'
-          ? <FeedbackScreen session={session} colors={colors} onClose={() => setScreen('today')} />
+          ? <FeedbackScreen session={session} colors={colors} onClose={() => openFromToday('today')} />
           : screen === 'practice'
-            ? <PracticeScreen key={session.user.id} session={session} colors={colors} onClose={() => setScreen('today')} onOpen={setScreen} />
+            ? <PracticeScreen key={session.user.id} session={session} colors={colors} onClose={() => openFromToday('today')} onOpen={openFromPractice} />
           : screen === 'review'
-            ? <ReviewScreen session={session} colors={colors} onClose={() => setScreen('today')} />
+            ? <ReviewScreen session={session} colors={colors} onClose={closeChildScreen} />
             : screen === 'reading'
-              ? <ReadingScreen session={session} colors={colors} onClose={() => setScreen('today')} onOpenLesson={(lessonId) => setLessonLaunch({ lessonId, stepIndex: 0, score: 0 })} />
+              ? <ReadingScreen session={session} colors={colors} onClose={closeChildScreen} onOpenLesson={(lessonId) => setLessonLaunch({ lessonId, stepIndex: 0, score: 0 })} />
               : screen === 'listening'
-                ? <ListeningScreen session={session} colors={colors} onClose={() => setScreen('today')} />
+                ? <ListeningScreen session={session} colors={colors} onClose={closeChildScreen} />
                 : screen === 'profile'
-                  ? <ProfileScreen session={session} colors={colors} onClose={() => setScreen('today')} />
+                  ? <ProfileScreen session={session} colors={colors} onClose={() => openFromToday('today')} />
                   : screen === 'achievements'
-                    ? <AchievementsScreen session={session} colors={colors} onClose={() => setScreen('today')} />
+                    ? <AchievementsScreen session={session} colors={colors} onClose={closeChildScreen} />
                     : screen === 'history'
-                      ? <HistoryScreen session={session} colors={colors} onClose={() => setScreen('today')} />
+                      ? <HistoryScreen session={session} colors={colors} onClose={closeChildScreen} />
                       : screen === 'diagnostic'
-                        ? <DiagnosticScreen session={session} colors={colors} onClose={() => setScreen('today')} />
+                        ? <DiagnosticScreen session={session} colors={colors} onClose={closeChildScreen} />
                         : screen === 'writing'
-                          ? <WritingScreen session={session} colors={colors} onClose={() => setScreen('today')} />
+                          ? <WritingScreen session={session} colors={colors} onClose={closeChildScreen} />
                           : screen === 'interaction'
-                            ? <InteractionScreen session={session} colors={colors} onClose={() => setScreen('today')} />
-                            : <TodayScreen session={session} colors={colors} onOpenLesson={(lessonId) => setLessonLaunch({ lessonId, stepIndex: 0, score: 0 })} onResumeLesson={setLessonLaunch} onOpenFeedback={() => setScreen('feedback')} onOpenReview={() => setScreen('review')} onOpenProfile={() => setScreen('profile')} onOpenPractice={() => setScreen('practice')} />
+                            ? <InteractionScreen session={session} colors={colors} onClose={closeChildScreen} />
+                            : <TodayScreen session={session} colors={colors} onOpenLesson={(lessonId) => setLessonLaunch({ lessonId, stepIndex: 0, score: 0 })} onResumeLesson={setLessonLaunch} onOpenFeedback={() => openFromToday('feedback')} onOpenReview={() => openFromToday('review')} onOpenProfile={() => openFromToday('profile')} onOpenPractice={() => openFromToday('practice')} />
 
   );
 }

@@ -5,6 +5,7 @@ import { loadPracticePreferences, type PracticePreferences } from '../lib/api';
 import type { Colors } from '../theme';
 
 const sections = [
+  { id: 'review', emoji: '🔁', title: 'Повторение слов', copy: 'Интервальное повторение SM‑2 по словарю' },
   { id: 'reading', emoji: '📖', title: 'Читать', copy: 'Тексты A1–C2, закладки и словарь' },
   { id: 'listening', emoji: '🎧', title: 'Аудирование', copy: 'Диалоги A1–B2 и проверка понимания' },
   { id: 'writing', emoji: '📝', title: 'Письмо', copy: 'Задания B1–B2 и проверка структуры' },
@@ -14,9 +15,9 @@ const sections = [
   { id: 'history', emoji: '📈', title: 'История', copy: 'Завершённые уроки и результаты' },
 ] as const;
 
-type SectionId = typeof sections[number]['id'];
+export type PracticeSectionId = typeof sections[number]['id'];
 
-export function PracticeScreen({ session, colors, onClose, onOpen }: { session: Session; colors: Colors; onClose: () => void; onOpen: (id: SectionId) => void }) {
+export function PracticeScreen({ session, colors, onClose, onOpen }: { session: Session; colors: Colors; onClose: () => void; onOpen: (id: PracticeSectionId) => void }) {
   const [recommendation, setRecommendation] = useState<PracticePreferences['recommendation']>(null);
   const [loading, setLoading] = useState(true);
   const [failed, setFailed] = useState(false);
