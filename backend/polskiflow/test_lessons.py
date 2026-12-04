@@ -318,7 +318,7 @@ class LessonViewsTests(TestCase):
         self.assertContains(hub, 'class="practice-hub-card', count=2)
         self.assertContains(hub, "Подготовка к B1")
         self.assertNotContains(hub, "Аналитика обучения")
-        for href in ("/exam/b1/", "/dictionary/practice/", "/listening/", "/writing/", "/interaction/", "/diagnostic/"):
+        for href in ("/exam/b1/", "/dictionary/practice/?from=practice", "/listening/", "/writing/", "/interaction/", "/diagnostic/"):
             self.assertContains(hub, f'href="{href}"')
 
     def test_course_keeps_all_topic_lessons_visible(self):
@@ -931,7 +931,7 @@ class LessonViewsTests(TestCase):
 
         self.assertContains(response, "Повторение словаря")
         self.assertContains(response, "1 слово к повторению")
-        self.assertContains(response, 'href="/dictionary/practice/"')
+        self.assertContains(response, 'href="/dictionary/practice/?from=today"')
         self.assertEqual(len(response.context["tasks"]), 3)
         self.assertLessEqual(response.context["plan_estimated_minutes"], 15)
 
