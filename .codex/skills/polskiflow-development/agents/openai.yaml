@@ -1,4 +1,4 @@
 interface:
-  display_name: "PolskiFlow Development"
+  display_name: "LingoFlow Development"
   short_description: "Разработка фронтенда и Django-бэкенда"
-  default_prompt: "Use $polskiflow-development to implement the next PolskiFlow feature."
+  default_prompt: "Use $polskiflow-development to implement the next LingoFlow feature."

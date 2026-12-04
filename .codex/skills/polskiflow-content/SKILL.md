@@ -1,16 +1,16 @@
 ---
 name: polskiflow-content
-description: Create, edit, and publish LingoFlow course content from A1 through C1. Use for complete topics containing vocabulary, grammar, flashcards, quizzes, readings, glossaries, source metadata, Django seeds, and Supabase data migrations.
+description: Create, revise and release complete LingoFlow Polish-learning topics through the reviewed content workflow, Django seeds and Supabase migrations.
 ---
 
 # LingoFlow content
 
-1. Read `docs/content-roadmap.md` and `docs/content-sources.md`; use `$polskiflow-material-research` for external foundations.
-2. Build a vertical topic: 12–20 active units, two card sets, concise grammar, at least five explained exercises, a reading appropriate to the level, glossary, and eight-question final quiz.
-3. Use natural Polish, contextual Russian translations, one unambiguous answer per question, and explanations that teach the rule.
-4. Keep at least 90% of an A-level reading known or inferable. Increase genre, register, argumentation, and mediation demands progressively through C1.
-5. Mark original work with `origin`, `created_for`, and `verified_at`; store full attribution for external work.
-6. Seed SQLite through an ordered Django migration and production through a matching Supabase migration. Make rerunnable inserts explicit with `on conflict` where safe.
-7. Add count, metadata, ordering, glossary, and route tests. Then use `$polskiflow-testing` and `$polskiflow-git`.
+- Read only the target section in docs/content-roadmap.md, relevant docs/content-sources.md entries and docs/content-workflow.md for the operation. Use $polskiflow-material-research for external foundations.
+- New vertical topics normally include 12–20 active units, two card sets, concise grammar, explained exercises, level-appropriate reading/glossary and a final quiz. For edits preserve the existing topic structure unless the request changes scope.
+- Use natural Polish, contextual support in RU/PL/EN where required, unambiguous answers and teaching explanations. A-level reading should be mostly known or inferable; genre/register/argumentation demands progress by level. CEFR levels are curriculum targets, not certification.
+- Preserve original origin/created_for/verified_at metadata; external items need verified attribution/license. Do not replace per-item provenance with blanket metadata.
+- Use the existing content_workflow preview, resolutions, paired migration preview and verified promotion receipt described in docs/content-workflow.md. Keep preview, editorial approval, receipt verification and actual DB application distinct.
+- Before promotion check production drift and lossless round trips: grammar heading/text pairs, per-card metadata/order, reading glossary normalization, stable question IDs and existing card links. See docs/a1-promotion-preview-2026-11-09.md for the demonstrated zero-delta case. If final content delta is zero, do not rewrite production data.
+- Content changes use ordered Django and Supabase migrations with safe reruns and a tested rollback where applicable. Verify counts, IDs, ordering, metadata, glossary, routes and RLS/grants before authorized application.
 
-Do not claim official CEFR certification; levels are curriculum targets until independently validated.
+Use $polskiflow-testing and $polskiflow-git for verification and release. Acceptance of a topic choice is not proof that a production promotion ran.
