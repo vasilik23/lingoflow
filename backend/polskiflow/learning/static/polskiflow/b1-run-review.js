@@ -21,9 +21,18 @@
       const target = document.getElementById(link.hash.slice(1));
       if (!target || !review.contains(target)) return;
       event.preventDefault();
-      target.open = true;
+      let focusTarget;
+      if (target.tagName === 'DETAILS') {
+        target.open = true;
+        focusTarget = target.querySelector('summary') || target;
+      } else {
+        focusTarget = target.querySelector('h2, h3') || target;
+      }
+      if (!focusTarget.hasAttribute('tabindex') && focusTarget.tagName !== 'SUMMARY') {
+        focusTarget.setAttribute('tabindex', '-1');
+      }
       target.scrollIntoView({block: 'start'});
-      target.querySelector('summary')?.focus({preventScroll: true});
+      focusTarget.focus({preventScroll: true});
     }));
   });
 })();

@@ -15,7 +15,7 @@
   <section class="saved-section" aria-labelledby="saved-readings-title">
     <div class="section-heading"><div><p class="eyebrow">{% translate "Чтение" %}</p><h2 id="saved-readings-title">{% translate "Тексты" %}</h2></div><span>{{ saved_readings|length|ui_text }}</span></div>
     <div class="saved-grid">
-      {% for text in saved_readings %}<article class="card saved-card"><a href="{% url 'reader' text.id %}"><span class="saved-card-icon">{{ text.emoji|ui_text }}</span><small>{{ text.level|ui_text }} {% translate "· чтение · ~" %}{{ text.minutes|ui_text }} {% translate "мин" %}</small><h3>{{ text.title|ui_text }}</h3><p>{{ text.description|ui_text }}</p></a></article>
+      {% for text in saved_readings %}<article class="card saved-card"><a href="{% url 'reader' text.id %}"><span class="saved-card-icon">{{ text.emoji|ui_text }}</span><small>{{ text.level|ui_text }} {% translate "· чтение · ~" %}{{ text.minutes|ui_text }} {% translate "мин" %}</small><h3>{{ text.title|ui_text }}</h3><p>{{ text.description|ui_text }}</p></a><form method="post" action="{% url 'toggle-reading-bookmark' text.id %}">{% csrf_token %}<input type="hidden" name="saved" value="0"><input type="hidden" name="next" value="{{ request.get_full_path }}"><button class="bookmark-button is-saved" type="submit">{% translate "★ Убрать" %}</button></form></article>
       {% empty %}<div class="card empty-state"><span>▤</span><h3>{% translate "Текстов пока нет" %}</h3><p>{% translate "Добавляй тексты в сохранённое во время чтения." %}</p><a class="compact-button" href="{% url 'reading-library' %}">{% translate "Открыть библиотеку" %}</a></div>{% endfor %}
     </div>
   </section>
