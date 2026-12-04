@@ -30,11 +30,11 @@ class TodayStartTaskTests(TestCase):
 
     def test_dictionary_recommendation_uses_its_actual_practice_route(self):
         page = self.page([self.task('dictionary-practice',kind='dictionary-review')])
-        self.assertContains(page,'class="compact-button daily-action" href="/dictionary/practice/"')
+        self.assertContains(page,'class="compact-button daily-action" href="/dictionary/practice/?from=today"')
         self.assertContains(page,'Начать занятия')
         due = self.page([self.task('dictionary-practice', kind='dictionary-review')], due_words=1)
         self.assertContains(due, 'Повторить · 1', count=1)
-        self.assertNotContains(due, 'class="compact-button secondary" href="/dictionary/practice/"')
+        self.assertNotContains(due, 'class="compact-button secondary" href="/dictionary/practice/?from=today"')
 
     def test_completed_plan_has_no_arbitrary_primary_repeat_and_empty_plan_offers_course(self):
         completed = self.page([self.task('done', True)])
@@ -43,7 +43,7 @@ class TodayStartTaskTests(TestCase):
         self.assertNotContains(completed, 'class="compact-button daily-action" href="/lesson/done/"')
         self.assertNotContains(completed, "Повторить ·")
         review = self.page([self.task('done', True)], due_words=1)
-        self.assertContains(review, 'class="compact-button secondary" href="/dictionary/practice/"')
+        self.assertContains(review, 'class="compact-button secondary" href="/dictionary/practice/?from=today"')
         self.assertContains(review, "Повторить · 1")
         self.assertContains(completed, 'href="/lesson/done/"')  # Still reachable in the plan.
         empty = self.page([])

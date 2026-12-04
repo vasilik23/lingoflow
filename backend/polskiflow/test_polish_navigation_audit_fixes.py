@@ -48,7 +48,7 @@ class PolishNavigationAuditTests(TestCase):
         self.assertContains(response, 'class="nav-link ', count=3)
         html = response.content.decode()
         self.assertLess(html.index('id="daily-review"'), html.index('href="/listening/"'))
-        self.assertContains(response, 'href="/dictionary/practice/"', count=1)
+        self.assertContains(response, 'href="/dictionary/practice/?from=practice"', count=1)
         self.assertContains(response, 'href="/mistakes/"', count=1)
 
     def test_daily_repeat_shows_the_combined_count_only_when_available(self):

@@ -9,6 +9,7 @@ from urllib.parse import urlencode
 from django.http import Http404, HttpRequest, HttpResponse, HttpResponseBadRequest
 from django.utils.translation import gettext
 from django.shortcuts import redirect, render
+from django.urls import reverse
 from django.utils import timezone
 from django.views.decorators.http import require_POST
 
@@ -40,6 +41,7 @@ REVIEW_QUALITIES = {"again", "hard", "good", "easy"}
 PRACTICE_WORD_IDS_SESSION_KEY = "dictionary_practice_word_ids"
 PRACTICE_MODE_SESSION_KEY = "dictionary_practice_mode"
 PRACTICE_SOURCE_SESSION_KEY = "dictionary_practice_source"
+PRACTICE_ORIGIN_SESSION_KEY = "dictionary_practice_origin"
 PRACTICE_ANSWER_SESSION_KEY = "dictionary_practice_answer"
 PRACTICE_MODES = {"translation", "lemma", "context"}
 READING_LEVELS = ("A1", "A2", "B1", "B2", "C1", "C2")
@@ -247,6 +249,10 @@ def dictionary_practice(request: HttpRequest) -> HttpResponse:
     ]
     request.session[PRACTICE_MODE_SESSION_KEY] = mode
     request.session[PRACTICE_SOURCE_SESSION_KEY] = source_text_id
+    origin = request.GET.get("from", "")
+    if origin not in ("today", "practice") or source_text_id:
+        origin = ""
+    request.session[PRACTICE_ORIGIN_SESSION_KEY] = origin
     request.session.pop(PRACTICE_ANSWER_SESSION_KEY, None)
     source_word_count = sum(
         1 for word in (words or [])
@@ -264,11 +270,7 @@ def dictionary_practice(request: HttpRequest) -> HttpResponse:
             "source_text_id": source_text_id,
             "source_word_count": source_word_count,
             "mode": mode,
-            "mode_urls": {
-                item: _practice_url(source_text_id, item)
-                for item in ("translation", "lemma", "context")
-            },
-            "repeat_url": _practice_url(source_text_id, mode),
+            **_practice_navigation(source_text_id, mode, origin),
             "question": questions[0] if questions else None,
             "total": len(questions),
             "index": 0,
@@ -293,9 +295,11 @@ def dictionary_practice_step(request: HttpRequest) -> HttpResponse:
     source_text_id = request.session.get(PRACTICE_SOURCE_SESSION_KEY, "")
     if not isinstance(source_text_id, str):
         source_text_id = ""
+    origin = request.session.get(PRACTICE_ORIGIN_SESSION_KEY, "")
+    navigation = _practice_navigation(source_text_id, mode, origin)
     if words is None:
         return _render_practice_step(request, 'reading/_practice_unavailable.html',
-            {'practice_unavailable': True, 'repeat_url': _practice_url(source_text_id, mode)}, mode, source_text_id)
+            {'practice_unavailable': True}, mode, source_text_id, navigation)
     questions = _practice_questions(
         words or [],
         word_ids=session_word_ids if isinstance(session_word_ids, list) else None,
@@ -315,7 +319,7 @@ def dictionary_practice_step(request: HttpRequest) -> HttpResponse:
             question, index, score, mode, source_text_id, action == 'next')
     except (signing.BadSignature, ValueError, TypeError):
         return _render_practice_step(request, 'reading/_practice_unavailable.html',
-            {'practice_unavailable': True, 'practice_expired': True, 'repeat_url': _practice_url(source_text_id, mode)}, mode, source_text_id)
+            {'practice_unavailable': True, 'practice_expired': True}, mode, source_text_id, navigation)
     # Keep the snapshot from the displayed form, even if a concurrent review finished.
     question = {**question, 'last_reviewed_at': snapshot['reviewed_at']}
     questions[index] = question
@@ -384,8 +388,8 @@ def dictionary_practice_step(request: HttpRequest) -> HttpResponse:
             context = _practice_context(questions, index, score, selected, answered=True,
                 answer_correct=answer_correct, submitted_answer=snapshot['answer'])
             context.update(review_saved=False, review_stale=outcome == 'stale',
-                review_state=request.POST['review_state'], repeat_url=_practice_url(source_text_id, mode))
-            return _render_practice_step(request, 'reading/_practice_question.html', context, mode, source_text_id)
+                review_state=request.POST['review_state'])
+            return _render_practice_step(request, 'reading/_practice_question.html', context, mode, source_text_id, navigation)
         review_saved = True
         request.session.pop(PRACTICE_ANSWER_SESSION_KEY, None)
         next_score = score + answer_correct
@@ -393,6 +397,7 @@ def dictionary_practice_step(request: HttpRequest) -> HttpResponse:
             request.session.pop(PRACTICE_WORD_IDS_SESSION_KEY, None)
             request.session.pop(PRACTICE_MODE_SESSION_KEY, None)
             request.session.pop(PRACTICE_SOURCE_SESSION_KEY, None)
+            request.session.pop(PRACTICE_ORIGIN_SESSION_KEY, None)
             request.session.pop(PRACTICE_ANSWER_SESSION_KEY, None)
             saved = save_lesson_completion(
                 request.supabase_access_token,
@@ -400,6 +405,14 @@ def dictionary_practice_step(request: HttpRequest) -> HttpResponse:
                 "dictionary-practice",
                 len(questions),
                 next_score,
+            )
+            batch_ids = {item["id"] for item in questions}
+            today = timezone.localdate(now)
+            more_due = any(
+                is_reviewable_word(word) and str(word["id"]) not in batch_ids
+                and (not source_text_id or word.get("source_text_id") == source_text_id)
+                and is_review_due(word.get("next_review_date"), today)
+                for word in words
             )
             return _render_practice_step(
                 request,
@@ -409,11 +422,12 @@ def dictionary_practice_step(request: HttpRequest) -> HttpResponse:
                     "total": len(questions),
                     "saved": saved,
                     "review_saved": review_saved,
-                    "repeat_url": _practice_url(source_text_id, mode),
+                    "more_due": more_due,
                     "practice_complete": True,
                 },
                 mode,
                 source_text_id,
+                navigation,
             )
         context = _practice_context(questions, index + 1, next_score, None)
         context["review_saved"] = review_saved
@@ -425,10 +439,12 @@ def dictionary_practice_step(request: HttpRequest) -> HttpResponse:
         context,
         mode,
         source_text_id,
+        navigation,
     )
 
 
-def _render_practice_step(request, partial_template, context, mode, source_text_id):
+def _render_practice_step(request, partial_template, context, mode, source_text_id, navigation):
+    context = {**context, **navigation}
     if context.get('question'):
         context.setdefault('review_state', sign_review(request.supabase_user.id, context, mode, source_text_id))
     if request.headers.get("HX-Request") == "true":
@@ -439,10 +455,6 @@ def _render_practice_step(request, partial_template, context, mode, source_text_
         **context,
         "mode": mode,
         "source_text_id": source_text_id,
-        "mode_urls": {
-            item: _practice_url(source_text_id, item)
-            for item in ("translation", "lemma", "context")
-        },
     }
     response = render(request, "reading/practice_step_page.html", page_context)
     response["Cache-Control"] = "private, no-store"
@@ -634,12 +646,39 @@ def _practice_questions(
     return questions
 
 
-def _practice_url(source_text_id: str, mode: str) -> str:
+def _practice_navigation(source_text_id, mode, origin):
+    if source_text_id:
+        return_url = reverse("reader", args=[source_text_id])
+        return_label = gettext("Вернуться к тексту")
+    elif origin == "today":
+        return_url = reverse("home")
+        return_label = gettext("К плану на сегодня")
+    elif origin == "practice":
+        return_url = reverse("practice-hub") + "#daily-review"
+        return_label = gettext("Практика")
+    else:
+        return_url = reverse("dictionary")
+        return_label = gettext("Вернуться в словарь")
+    return {
+        "return_url": return_url,
+        "return_label": return_label,
+        "return_to_source": bool(source_text_id or origin in ("today", "practice")),
+        "repeat_url": _practice_url(source_text_id, mode, origin),
+        "mode_urls": {
+            item: _practice_url(source_text_id, item, origin)
+            for item in ("translation", "lemma", "context")
+        },
+    }
+
+
+def _practice_url(source_text_id: str, mode: str, origin: str = "") -> str:
     params = {}
     if source_text_id:
         params["source"] = source_text_id
-    if mode != "translation":
+    if mode != "translation" or source_text_id:
         params["mode"] = mode
+    if origin in ("today", "practice") and not source_text_id:
+        params["from"] = origin
     query = urlencode(params)
     return f"/dictionary/practice/{'?' + query if query else ''}"
 
