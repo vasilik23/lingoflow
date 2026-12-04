@@ -49,10 +49,8 @@ class MistakeViewTests(TestCase):
         self.addCleanup(patcher.stop)
 
     @patch("polskiflow.mistake_views.tasks", return_value=[{"id": "quiz", "plan_title": "Мини-тест", "emoji": "✓", "level": "A1"}])
-    @patch("polskiflow.mistake_views.Question.objects")
     @patch("polskiflow.mistake_views.load_mistakes", return_value=[])
-    def test_empty_notebook_is_honest(self, _load, questions, _tasks):
-        questions.filter.return_value.only.return_value = []
+    def test_empty_notebook_is_honest(self, _load, _tasks):
         response = self.client.get("/mistakes/")
         self.assertContains(response, "Ошибок для повторения пока нет")
 
