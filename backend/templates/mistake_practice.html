@@ -2,7 +2,7 @@
 {% load i18n ui %}
 {% block title %}{% translate "Тренировка ошибок · LingoFlow" %}{% endblock %}
 {% block content %}<div class="lesson-shell mistake-practice-shell">
-{% if return_to_today %}{% url 'home' as return_url %}{% translate "К плану на сегодня" as return_label %}{% elif return_to_lesson %}{% url 'lesson' selected_lesson as return_url %}{% translate "Вернуться к уроку" as return_label %}{% else %}{% url 'mistake-notebook' as return_url %}{% translate "Вернуться к списку ошибок" as return_label %}{% endif %}
+{% if return_to_today %}{% url 'home' as return_url %}{% translate "К плану на сегодня" as return_label %}{% elif return_to_practice %}{% url 'practice-hub' as practice_url %}{% firstof practice_url|add:"#daily-review" as return_url %}{% translate "Практика" as return_label %}{% elif return_to_lesson %}{% url 'lesson' selected_lesson as return_url %}{% translate "Вернуться к уроку" as return_label %}{% else %}{% url 'mistake-notebook' as return_url %}{% translate "Вернуться к списку ошибок" as return_label %}{% endif %}
 <header class="lesson-header"><a class="back-button" href="{{ return_url }}" aria-label="{{ return_label }}">←</a><strong>{% if focus_title %}{{ focus_title|ui_text }}{% else %}{% translate "Тренировка ошибок" %}{% endif %}</strong><span>{{ remaining|default:0|ui_text }}</span></header>
 {% if not available %}<p class="data-notice" role="alert">{% translate "Тренировка временно недоступна. Попробуй позже." %}</p>
 {% elif not question %}

@@ -24,6 +24,8 @@ from polskiflow.dictionary_store import (
 from polskiflow.domain.sm2 import DEFAULT_SM2_STATE, Sm2State, sm2_next, parse_reviewed_at
 from polskiflow.domain.daily_plan import count_due_words
 from polskiflow.domain.dictionary_review import is_review_due, is_reviewable_word, read_review, sign_review
+from polskiflow.mistake_catalog import reviewable_mistake_prompts
+from polskiflow.mistake_store import load_mistakes
 from polskiflow.domain.reading_catalog import (
     READING_DURATION_FILTERS,
     filter_reading_texts,
@@ -414,6 +416,11 @@ def dictionary_practice_step(request: HttpRequest) -> HttpResponse:
                 and is_review_due(word.get("next_review_date"), today)
                 for word in words
             )
+            mistake_review_url = ""
+            if not more_due and not source_text_id and origin in ("today", "practice"):
+                mistake_rows = load_mistakes(request.supabase_access_token, request.supabase_user.id)
+                if reviewable_mistake_prompts(mistake_rows):
+                    mistake_review_url = reverse("mistake-practice") + "?" + urlencode({"from": origin})
             return _render_practice_step(
                 request,
                 "reading/_practice_complete.html",
@@ -423,6 +430,7 @@ def dictionary_practice_step(request: HttpRequest) -> HttpResponse:
                     "saved": saved,
                     "review_saved": review_saved,
                     "more_due": more_due,
+                    "mistake_review_url": mistake_review_url,
                     "practice_complete": True,
                 },
                 mode,

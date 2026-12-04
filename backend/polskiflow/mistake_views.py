@@ -59,9 +59,11 @@ def mistake_practice(request: HttpRequest) -> HttpResponse:
     focus_title, focus_prompts = REVIEW_FOCUS[focus_id] if focus_id else (None, ())
     if len(request.GET.getlist('lesson')) > 1 or (selected_lesson and task(selected_lesson) is None):
         return HttpResponseBadRequest(gettext('Некорректная тренировка урока'))
-    from_notebook = request.GET.get('from') == 'notebook' or bool(focus_id)
-    from_result = bool(selected_lesson and request.GET.get('from') == 'lesson-result')
-    from_today = from_result or not selected_lesson and request.GET.get('from') == 'today'
+    origin = request.GET.get("from")
+    from_notebook = origin == 'notebook' or bool(focus_id)
+    from_result = bool(selected_lesson and origin == 'lesson-result')
+    from_today = from_result or not selected_lesson and origin == 'today'
+    from_practice = not (selected_lesson or focus_id) and origin == 'practice'
     query = {'lesson': selected_lesson} if selected_lesson else {}
     if focus_id:
         query['focus'] = focus_id
@@ -69,11 +71,13 @@ def mistake_practice(request: HttpRequest) -> HttpResponse:
         query['from'] = 'notebook'
     if from_today:
         query['from'] = 'lesson-result' if from_result else 'today'
+    elif from_practice:
+        query['from'] = 'practice'
     repeat_url = reverse('mistake-practice') + ('?' + urlencode(query) if query else '')
     scope = {'selected_lesson': selected_lesson, 'repeat_url': repeat_url,
              'return_to_lesson': bool(selected_lesson and not from_notebook and not from_result),
              'return_to_notebook': not from_today and bool(focus_id or selected_lesson and from_notebook),
-             'return_to_today': from_today, 'focus_title': focus_title}
+             'return_to_today': from_today, 'return_to_practice': from_practice, 'focus_title': focus_title}
     rows = load_mistakes(request.supabase_access_token, request.supabase_user.id)
     if rows is None:
         return _practice_response(request, {**scope, "available": False}, status=503)
