@@ -191,9 +191,19 @@ class SpanishCafePilotTests(TestCase):
 
     @override_settings(SPANISH_CAFE_PILOT_OPEN_TO_LEARNERS=True)
     def test_other_lessons_run_through_missions_without_reusing_cafe_progress(self):
-        ids = ("introductions", "directions")
-        examples = ("Hola, me llamo Marta. Mucho gusto.", "Perdona, ¿dónde está el museo?")
-        phrases = ("Hola, me llamo Ana.", "Perdona, ¿dónde está la estación?")
+        ids = ("introductions", "directions", "shopping", "time-transport")
+        examples = (
+            "Hola, me llamo Marta. Mucho gusto.",
+            "Perdona, ¿dónde está el museo?",
+            "Quisiera un kilo de manzanas, por favor. ¿Cuánto cuesta?",
+            "¿A qué hora sale el autobús? Un billete de ida, por favor.",
+        )
+        phrases = (
+            "Hola, me llamo Ana.",
+            "Perdona, ¿dónde está la estación?",
+            "Quisiera una barra de pan, por favor.",
+            "Un billete de ida, por favor.",
+        )
         hdr = {"HTTP_AUTHORIZATION": f"Bearer {OWNER}"}
         for lesson_id, example, phrase in zip(ids, examples, phrases, strict=True):
             with self.subTest(lesson_id=lesson_id):
@@ -298,8 +308,8 @@ class SpanishCafePilotTests(TestCase):
         starts = [lesson.correct_answers[0] for lesson in LESSONS]
         retries = [lesson.correct_answers[1] for lesson in LESSONS]
         for answer_key in ("0", "1", "2"):
-            self.assertEqual(starts.count(answer_key), 2)
-            self.assertEqual(retries.count(answer_key), 2)
+            self.assertGreaterEqual(starts.count(answer_key), 3)
+            self.assertGreaterEqual(retries.count(answer_key), 3)
         for lesson in LESSONS:
             for idx in (0, 1):
                 self.assertIn(lesson.correct_answers[idx], {"0", "1", "2"})
@@ -340,15 +350,15 @@ class SpanishCafePilotTests(TestCase):
         ):
             self.assert_phase(self.post("finish", phase="write"), "done")
             for locale, expected in (
-                ("ru", "Пройдено 1 из 6 уроков"),
-                ("pl", "Ukończono 1 z 6 lekcji"),
-                ("en", "1 of 6 lessons completed"),
+                ("ru", "Пройдено 1 из 10 уроков"),
+                ("pl", "Ukończono 1 z 10 lekcji"),
+                ("en", "1 of 10 lessons completed"),
             ):
                 with self.subTest(locale=locale):
                     self.client.cookies["django_language"] = locale
                     today_page = self.client.get(reverse("home"), HTTP_AUTHORIZATION=f"Bearer {OWNER}")
                     self.assertEqual(today_page.context["study_state"]["completed_count"], 1)
-                    self.assertEqual(today_page.context["study_state"]["total_lessons"], 6)
+                    self.assertEqual(today_page.context["study_state"]["total_lessons"], 10)
                     self.assertContains(today_page, expected)
                     profile_page = self.client.get(reverse("profile"), HTTP_AUTHORIZATION=f"Bearer {OWNER}")
                     self.assertContains(profile_page, expected)

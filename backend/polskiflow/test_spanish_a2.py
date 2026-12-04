@@ -12,7 +12,7 @@ from polskiflow.study_review_store import StudyRow
 OWNER = "eb3a9699-6dee-4820-9071-1417c2d5a659"
 DAY = date(2026, 12, 3)
 TOMORROW = date(2026, 12, 4)
-A2 = ("a2-reschedule", "a2-order-mixup", "a2-yesterday")
+A2 = ("a2-reschedule", "a2-order-mixup", "a2-yesterday", "a2-pharmacy", "a2-weekend-plans")
 
 
 @override_settings(
@@ -34,7 +34,7 @@ class SpanishA2Tests(TestCase):
         self.assertContains(learn, 'href="#study-level-A1"')
         self.assertContains(learn, 'href="#study-level-A2"')
         self.assertContains(learn, 'id="study-level-A2">Испанский A2')
-        self.assertEqual(len(learn.context["study_state"]["lesson_groups"]["A1"]), 3)
+        self.assertEqual(len(learn.context["study_state"]["lesson_groups"]["A1"]), 5)
         self.assertEqual([x["id"] for x in learn.context["study_state"]["lesson_groups"]["A2"]], list(A2))
         self.assertEqual(learn.context["study_state"]["next_lesson"]["id"], "cafe")
         for study_id in A2:
@@ -49,7 +49,7 @@ class SpanishA2Tests(TestCase):
         self.client.cookies[ACCESS_COOKIE] = "pl"
         self.assertNotContains(self.client.get(reverse("learn-hub")), 'id="study-level-A2"')
 
-    def test_a2_writing_and_review_work_for_all_three_lessons(self):
+    def test_a2_writing_and_review_work_for_all_lessons(self):
         for study_id in A2:
             with self.subTest(study_id=study_id):
                 lesson = BY_ID[study_id]

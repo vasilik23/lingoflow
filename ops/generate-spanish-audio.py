@@ -19,9 +19,15 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("model", type=Path)
     parser.add_argument("--phrases-only", action="store_true", help="Keep existing dialogue files and manifest entries")
+    parser.add_argument("--missing-only", action="store_true", help="Keep existing recordings and generate only missing lessons")
     options = parser.parse_args()
+    if options.phrases_only and options.missing_only:
+        parser.error("--phrases-only and --missing-only cannot be combined")
     model = options.model
-    from piper_tts import PiperVoice, SynthesisConfig
+    try:
+        from piper_tts import PiperVoice, SynthesisConfig
+    except ImportError:
+        from piper import PiperVoice, SynthesisConfig
     sys.path.insert(0, str(ROOT / "backend"))
     from polskiflow.spanish_lessons import LESSONS
 
@@ -36,14 +42,16 @@ def main():
         "dataset_source": "https://datashare.ed.ac.uk/handle/10283/574",
         "dataset_license": "CC BY 3.0",
         "dialogues": {},
+        "phrases": {},
     }
     manifest_path = audio_dir / "manifest.json"
-    if options.phrases_only:
+    if options.phrases_only or options.missing_only:
         original = json.loads(manifest_path.read_text(encoding="utf-8"))
         if original.get("model_sha256") != metadata["model_sha256"]:
-            parser.error("--phrases-only requires the same source voice model")
+            parser.error("incremental generation requires the same source voice model")
         metadata = original
-    metadata["phrases"] = {}
+    if not options.missing_only:
+        metadata["phrases"] = {}
     jobs = [
         ("phrases", lesson.id, f"{lesson.id}-phrase", (lesson.phrase,))
         for lesson in LESSONS
@@ -53,6 +61,13 @@ def main():
             ("dialogues", lesson.id, lesson.id, lesson.dialogue_es)
             for lesson in LESSONS
         ] + jobs
+    if options.missing_only:
+        jobs = [
+            job for job in jobs
+            if job[1] not in metadata.get(job[0], {})
+            or list(job[3]) != metadata[job[0]][job[1]].get("lines")
+            or not all((audio_dir / f"{job[2]}-{speed}.mp3").exists() for speed in ("normal", "slow"))
+        ]
     with tempfile.TemporaryDirectory() as work:
         for group, lesson_id, stem, lines in jobs:
             wav = Path(work) / "clip.wav"
@@ -76,6 +91,12 @@ def main():
                     "sha256": hashlib.sha256(out.read_bytes()).hexdigest(),
                 }
             metadata[group][lesson_id] = {"lines": list(lines), "clips": paths}
+    for group in ("dialogues", "phrases"):
+        metadata[group] = {
+            lesson.id: metadata[group][lesson.id]
+            for lesson in LESSONS
+            if lesson.id in metadata[group]
+        }
     manifest_path.write_text(json.dumps(metadata, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
