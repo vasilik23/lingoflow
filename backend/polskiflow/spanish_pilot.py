@@ -16,7 +16,7 @@ from django.views.decorators.cache import never_cache
 from django.views.decorators.http import require_http_methods
 
 from polskiflow.auth_views import require_browser_user
-from polskiflow.spanish_lessons import BY_ID, CAFE, LESSONS, ui_copy
+from polskiflow.spanish_lessons import BY_ID, CAFE, LESSONS, answer_feedback, ui_copy
 
 COOKIE_NAME = "lingoflow_es_cafe_review"
 COOKIE_PATH = "/pilot/es/a1/cafe/"
@@ -33,6 +33,7 @@ class LocalStudy:
     phase: str = "start"
     completed_on: date | None = None
     due_on: date | None = None
+    passed_question: str = ""
 
 
 def _owner_key(request):
@@ -83,16 +84,18 @@ def _read_local(request, owner_key):
         if not isinstance(values, dict):
             continue
         phase = values.get("phase")
+        passed = values.get("passed")
         known[lesson.id] = LocalStudy(
             phase if isinstance(phase, str) and phase in STEPS else "start",
             _parse_day(values.get("completed")),
             _parse_day(values.get("due")),
+            passed if phase == "write" and passed in ("start", "retry") else "",
         )
 
     legacy = _read_legacy(request, owner_key)
     if legacy and not known.get("cafe", LocalStudy()).due_on:
         older = known.get("cafe", LocalStudy())
-        known["cafe"] = LocalStudy(older.phase, older.completed_on, legacy)
+        known["cafe"] = LocalStudy(older.phase, older.completed_on, legacy, older.passed_question)
     return known
 
 
@@ -104,6 +107,8 @@ def _write_local(response, owner_key, rows):
             "completed": row.completed_on.isoformat() if row.completed_on else None,
             "due": row.due_on.isoformat() if row.due_on else None,
         }
+        if row.passed_question:
+            payload[lesson_id]["passed"] = row.passed_question
     response.set_signed_cookie(
         _progress_cookie(owner_key),
         json.dumps(payload, separators=(",", ":")),
@@ -259,12 +264,12 @@ def _spanish_mission(request, lesson):
             if answer not in {"0", "1"}:
                 return HttpResponseBadRequest(ui_copy()["check"])
             target = "write" if answer == ("0" if action == "start" else "1") else "retry" if action == "start" else "retry-again"
-            local[lesson.id] = LocalStudy(target, completed_on, due)
+            local[lesson.id] = LocalStudy(target, completed_on, due, action if target == "write" else "")
             return _write_local(_go(lesson, target), owner_key, local)
         if action == "finish" and phase == "write":
             saved = finish_study_lesson(*key, lesson.id, today) if remote is not None else None
             if key and (not saved or not saved.completed_on):
-                return _render(request, lesson, phase, due, owner_key, sync_error=True, status=503)
+                return _render(request, lesson, phase, due, owner_key, passed_question=browser.passed_question, sync_error=True, status=503)
             completed_on = (saved.completed_on if saved else None) or completed_on or today
             local[lesson.id] = LocalStudy("done", completed_on, due)
             return _write_local(_go(lesson, "done"), owner_key, local)
@@ -290,15 +295,19 @@ def _spanish_mission(request, lesson):
         return _go(lesson, "done")
     if phase == "done" and not (due or completed_on):
         return _go(lesson, "write")
-    return _render(request, lesson, phase, due, owner_key, account=bool(account and account.due_on))
+    return _render(
+        request, lesson, phase, due, owner_key,
+        account=bool(account and account.due_on), passed_question=browser.passed_question,
+    )
 
 
-def _render(request, lesson, phase, due, owner_key, *, account=False, sync_error=False, status=200):
+def _render(request, lesson, phase, due, owner_key, *, account=False, passed_question="", sync_error=False, status=200):
     labels = lesson.localized()
     question_key = "retry" if phase == "retry-again" else phase
     question_index = {"start": 0, "retry": 1}.get(question_key)
     return render(request, "spanish_cafe_pilot.html", {
         "phase": phase,
+        "answer_feedback": answer_feedback(lesson, passed_question) if phase == "write" else "",
         "open_to_learners": settings.SPANISH_CAFE_PILOT_OPEN_TO_LEARNERS,
         "lesson": lesson,
         "labels": labels,
@@ -331,6 +340,7 @@ def spanish_guest_demo(request):
         "choices": CAFE.choice_groups[0],
         "ui": ui_copy(),
         "result": "correct" if answer == "0" else "wrong" if answer == "1" else "",
+        "answer_feedback": answer_feedback(CAFE, "start") if answer == "0" else "",
         "continue_url": _url(CAFE, "write") if answer == "0" else _url(CAFE),
     })
     response["X-Robots-Tag"] = "noindex, nofollow"
