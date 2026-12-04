@@ -10,7 +10,7 @@ from polskiflow.auth_views import require_browser_user
 from polskiflow.content import tasks, task
 from polskiflow.domain.lesson_feedback_hint import feedback_hint
 from polskiflow.domain.mistake_review_focus import FOCUS_ID_BY_PROMPT, REVIEW_FOCUS
-from polskiflow.learning.models import Question
+from polskiflow.mistake_catalog import active_mistake_questions, reviewable_mistake_prompts
 from polskiflow.mistake_store import load_mistakes
 from polskiflow.mistake_store import set_mistake
 from polskiflow.domain.mistake_practice import InvalidMistakePracticeState, load_mistake, sign_mistake
@@ -21,27 +21,22 @@ from polskiflow.domain.mistake_practice import InvalidMistakePracticeState, load
 def mistake_notebook(request: HttpRequest) -> HttpResponse:
     rows = load_mistakes(request.supabase_access_token, request.supabase_user.id)
     lesson_map = {item["id"]: item for item in tasks()}
-    questions = {
-        (row.lesson_id, row.position): row.prompt
-        for row in Question.objects.filter(is_active=True).only("lesson_id", "position", "prompt")
-    }
     groups = {}
     focus_counts = {}
-    for row in rows or []:
-        lesson_id, position = row.get("lesson_id"), row.get("question_position")
+    for (lesson_id, _position), prompt in reviewable_mistake_prompts(rows).items():
         lesson = lesson_map.get(lesson_id)
-        if lesson and type(position) is int and (lesson_id, position) in questions:
-            group = groups.setdefault(lesson_id, {
-                "lesson_id": lesson_id, "title": lesson["plan_title"],
-                "emoji": lesson["emoji"], "level": lesson["level"], "questions": [],
-            })
-            prompt = questions[(lesson_id, position)]
-            focus_id = FOCUS_ID_BY_PROMPT.get(prompt)
-            focus = None
-            if focus_id:
-                focus, _ = REVIEW_FOCUS[focus_id]
-                focus_counts[focus_id] = focus_counts.get(focus_id, 0) + 1
-            group["questions"].append({"prompt": prompt, "focus": focus})
+        if not lesson:
+            continue
+        group = groups.setdefault(lesson_id, {
+            "lesson_id": lesson_id, "title": lesson["plan_title"],
+            "emoji": lesson["emoji"], "level": lesson["level"], "questions": [],
+        })
+        focus_id = FOCUS_ID_BY_PROMPT.get(prompt)
+        focus = None
+        if focus_id:
+            focus, _ = REVIEW_FOCUS[focus_id]
+            focus_counts[focus_id] = focus_counts.get(focus_id, 0) + 1
+        group["questions"].append({"prompt": prompt, "focus": focus})
     return render(request, "mistakes.html", {
         "mistake_groups": list(groups.values()),
         "focus_groups": [
@@ -82,22 +77,8 @@ def mistake_practice(request: HttpRequest) -> HttpResponse:
     rows = load_mistakes(request.supabase_access_token, request.supabase_user.id)
     if rows is None:
         return _practice_response(request, {**scope, "available": False}, status=503)
-    owned_list = [
-        (row.get("lesson_id"), row.get("question_position"))
-        for row in rows if isinstance(row, dict) and isinstance(row.get("lesson_id"), str)
-        and type(row.get("question_position")) is int and row["question_position"] >= 0
-        and (not selected_lesson or row["lesson_id"] == selected_lesson)
-    ]
-    available_questions = Question.objects.filter(
-        lesson_id__in={lesson_id for lesson_id, _ in owned_list},
-        is_active=True, lesson__is_active=True,
-        lesson__topic__is_active=True, lesson__topic__course__is_active=True,
-    ).select_related("lesson__topic__course")
-    if focus_id:
-        available_questions = available_questions.filter(prompt__in=focus_prompts)
-    matching = set(available_questions.values_list("lesson_id", "position"))
-    # Keep the saved order, but don't count retired or missing exercises.
-    queue = dict.fromkeys(key for key in owned_list if key in matching)
+    queue = reviewable_mistake_prompts(rows, lesson_id=selected_lesson, prompts=focus_prompts)
+    available_questions = active_mistake_questions().select_related("lesson__topic__course")
     result = None
     current = None
     if request.method == "POST":

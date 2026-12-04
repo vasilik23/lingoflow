@@ -218,7 +218,7 @@ def dictionary(request: HttpRequest) -> HttpResponse:
         {
             "words": filtered_words,
             "available": words is not None,
-            "can_practice": count_due_words(all_words, timezone.now().date()) > 0,
+            "can_practice": count_due_words(all_words, timezone.localdate()) > 0,
             "word_count": len(all_words),
             "result_count": len(filtered_words),
             "dictionary_query": query,
@@ -570,7 +570,7 @@ def _practice_questions(
     answers = list(dict.fromkeys(word[answer_key] for word in usable))
     recall = mode != "context" and len(answers) < 4
     if word_ids is None:
-        today = timezone.now().date()
+        today = timezone.localdate()
         chosen_words = [
             word
             for word in usable
@@ -650,7 +650,7 @@ def _filter_dictionary_words(
     """Filter only the already owner-scoped dictionary rows loaded by the store."""
 
     normalized_query = _normalize_typed_answer(query)
-    today = timezone.now().date()
+    today = timezone.localdate()
     filtered = []
     for word in words:
         if normalized_query:

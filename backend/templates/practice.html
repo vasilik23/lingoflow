@@ -12,8 +12,8 @@
       <h2 id="daily-review-title">{% translate "Повторить" %}{% if polish_repeat_count %} · {{ polish_repeat_count }}{% endif %}</h2>
     </div>
     <div class="practice-quick-links">
-      <a href="{% url 'mistake-notebook' %}"><span aria-hidden="true">↻</span>{% translate "Работа над ошибками" %}</a>
-      <a href="{% url 'dictionary-practice' %}"><span aria-hidden="true">{% include 'components/icon.html' with name='words' %}</span>{% translate "Повторение слов" %}</a>
+      <a href="{% url 'mistake-notebook' %}"><span aria-hidden="true">↻</span>{% translate "Работа над ошибками" %}{% if polish_mistake_count %} · {{ polish_mistake_count|ui_text }}{% endif %}</a>
+      <a href="{% url 'dictionary-practice' %}"><span aria-hidden="true">{% include 'components/icon.html' with name='words' %}</span>{% translate "Повторение слов" %}{% if polish_due_words %} · {{ polish_due_words|ui_text }}{% endif %}</a>
     </div>
   </section>
 
