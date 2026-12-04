@@ -1,13 +1,14 @@
 import { useEffect, useState } from 'react';
-import { ActivityIndicator, KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, Switch, Text, TextInput, View } from 'react-native';
+import { ActivityIndicator, KeyboardAvoidingView, Linking, Platform, Pressable, ScrollView, Share, StyleSheet, Switch, Text, TextInput, View } from 'react-native';
 import type { Session } from '@supabase/supabase-js';
 
-import { loadLearnerProfile, loadReminderPreferences, updateLearnerProfile, updateReminderPreferences, type LearnerProfile } from '../lib/api';
+import { deleteLearnerAccount, exportLearnerData, loadLearnerProfile, loadReminderPreferences, updateLearnerProfile, updateReminderPreferences, type LearnerProfile } from '../lib/api';
 import { supabase } from '../lib/supabase';
 import type { Colors } from '../theme';
 import { PracticePreferencesCard } from './PracticePreferencesCard';
 
 const levels = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
+const PRIVACY_URL = 'https://lingoflow-learn.vercel.app/privacy/';
 
 export function ProfileScreen({ session, colors, onClose }: { session: Session; colors: Colors; onClose: () => void }) {
   const [profile, setProfile] = useState<LearnerProfile | null>(null);
@@ -19,6 +20,13 @@ export function ProfileScreen({ session, colors, onClose }: { session: Session; 
   const [saving, setSaving] = useState(false);
   const [message, setMessage] = useState('');
   const [error, setError] = useState('');
+  const [exporting, setExporting] = useState(false);
+  const [privacyNotice, setPrivacyNotice] = useState('');
+  const [privacyError, setPrivacyError] = useState('');
+  const [deleteStepOpen, setDeleteStepOpen] = useState(false);
+  const [deletePassword, setDeletePassword] = useState('');
+  const [deleting, setDeleting] = useState(false);
+  const [deleteError, setDeleteError] = useState('');
 
   useEffect(() => {
     let mounted = true;
@@ -53,6 +61,45 @@ export function ProfileScreen({ session, colors, onClose }: { session: Session; 
     finally { setSaving(false); }
   }
 
+  async function handleExportData() {
+    if (exporting) return;
+    setExporting(true); setPrivacyError(''); setPrivacyNotice('');
+    try {
+      const snapshot = await exportLearnerData(session.access_token);
+      await Share.share({
+        title: 'LingoFlow — экспорт данных',
+        message: JSON.stringify(snapshot, null, 2),
+      });
+      setPrivacyNotice('Экспорт данных подготовлен.');
+    } catch (reason) {
+      setPrivacyError(reason instanceof Error ? reason.message : 'Не удалось экспортировать данные.');
+    } finally { setExporting(false); }
+  }
+
+  async function openPrivacyPolicy() {
+    setPrivacyError('');
+    try {
+      await Linking.openURL(PRIVACY_URL);
+    } catch {
+      setPrivacyError('Не удалось открыть политику конфиденциальности.');
+    }
+  }
+
+  async function confirmDeleteAccount() {
+    if (deleting) return;
+    if (!deletePassword) {
+      setDeleteError('Введите текущий пароль для подтверждения.');
+      return;
+    }
+    setDeleting(true); setDeleteError('');
+    try {
+      await deleteLearnerAccount(deletePassword, session.access_token);
+      try { await supabase.auth.signOut(); } catch { /* account already deleted server-side */ }
+    } catch (reason) {
+      setDeleteError(reason instanceof Error ? reason.message : 'Не удалось удалить аккаунт.');
+    } finally { setDeleting(false); }
+  }
+
   if (loading) return <View style={styles.center}><ActivityIndicator size="large" color={colors.primary} /><Text style={{ color: colors.muted }}>Загружаем профиль…</Text></View>;
   return <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : undefined} style={{ flex: 1 }}><ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={styles.page}>
     <Pressable accessibilityRole="button" onPress={onClose}><Text style={[styles.back, { color: colors.primary }]}>‹ Сегодня</Text></Pressable>
@@ -74,11 +121,46 @@ export function ProfileScreen({ session, colors, onClose }: { session: Session; 
       {!!message && <Text accessibilityRole="alert" style={{ color: colors.primary, fontWeight: '800' }}>{message}</Text>}
       <Pressable accessibilityRole="button" disabled={saving} onPress={save} style={({ pressed }) => [styles.button, { backgroundColor: colors.primary, opacity: saving || pressed ? .55 : 1 }]}>{saving ? <ActivityIndicator color={colors.onPrimary} /> : <Text style={[styles.buttonText, { color: colors.onPrimary }]}>Сохранить</Text>}</Pressable>
       <PracticePreferencesCard key={session.user.id} accessToken={session.access_token} colors={colors} />
+      <View style={[styles.card, { backgroundColor: colors.surface, borderColor: colors.border }]}>
+        <Text style={[styles.cardTitle, { color: colors.text }]}>Данные и конфиденциальность</Text>
+        <Text style={[styles.copy, { color: colors.muted }]}>Вы можете выгрузить копию всех своих данных в JSON или ознакомиться с политикой конфиденциальности.</Text>
+        <Pressable accessibilityRole="button" disabled={exporting} onPress={handleExportData} style={({ pressed }) => [styles.secondaryButton, { borderColor: colors.primary, opacity: exporting || pressed ? .55 : 1 }]}>
+          {exporting ? <ActivityIndicator color={colors.primary} /> : <Text style={[styles.secondaryButtonText, { color: colors.primary }]}>Экспорт данных</Text>}
+        </Pressable>
+        <Pressable accessibilityRole="link" onPress={openPrivacyPolicy} style={styles.linkButton}>
+          <Text style={[styles.linkText, { color: colors.primary }]}>Политика конфиденциальности</Text>
+        </Pressable>
+        {!!privacyNotice && <Text accessibilityRole="alert" style={{ color: colors.primary, fontWeight: '800' }}>{privacyNotice}</Text>}
+        {!!privacyError && <Text accessibilityRole="alert" style={{ color: colors.danger }}>{privacyError}</Text>}
+      </View>
+      <View style={[styles.card, { backgroundColor: colors.surface, borderColor: colors.danger }]}>
+        <Text style={[styles.cardTitle, { color: colors.danger }]}>Удалить аккаунт</Text>
+        <Text style={[styles.copy, { color: colors.muted }]}>Аккаунт, прогресс, словарь и история уроков будут удалены без возможности восстановления.</Text>
+        {!deleteStepOpen ? (
+          <Pressable accessibilityRole="button" onPress={() => { setDeleteStepOpen(true); setDeleteError(''); }} style={({ pressed }) => [styles.signOut, { borderColor: colors.danger, opacity: pressed ? .65 : 1 }]}>
+            <Text style={{ color: colors.danger, fontWeight: '900' }}>Удалить аккаунт</Text>
+          </Pressable>
+        ) : (
+          <View style={styles.deleteConfirm}>
+            <Text style={[styles.label, { color: colors.text }]}>Подтвердите текущим паролем</Text>
+            <TextInput accessibilityLabel="Пароль для подтверждения удаления" autoCapitalize="none" autoComplete="current-password" secureTextEntry value={deletePassword} onChangeText={(value) => { setDeletePassword(value); setDeleteError(''); }} placeholder="Введите текущий пароль" placeholderTextColor={colors.muted} editable={!deleting} style={[styles.input, { color: colors.text, borderColor: colors.border, backgroundColor: colors.background }]} />
+            {!!deleteError && <Text accessibilityRole="alert" style={{ color: colors.danger }}>{deleteError}</Text>}
+            <View style={styles.deleteActions}>
+              <Pressable accessibilityRole="button" disabled={deleting} onPress={() => { setDeleteStepOpen(false); setDeletePassword(''); setDeleteError(''); }} style={({ pressed }) => [styles.cancelButton, { borderColor: colors.border, opacity: deleting || pressed ? .55 : 1 }]}>
+                <Text style={{ color: colors.text, fontWeight: '800' }}>Отмена</Text>
+              </Pressable>
+              <Pressable accessibilityRole="button" disabled={deleting || !deletePassword} onPress={confirmDeleteAccount} style={({ pressed }) => [styles.dangerConfirmButton, { backgroundColor: colors.danger, opacity: deleting || !deletePassword || pressed ? .55 : 1 }]}>
+                {deleting ? <ActivityIndicator color={colors.onPrimary} /> : <Text style={[styles.buttonText, { color: colors.onPrimary }]}>Подтвердить удаление</Text>}
+              </Pressable>
+            </View>
+          </View>
+        )}
+      </View>
       <Pressable accessibilityRole="button" onPress={() => supabase.auth.signOut()} style={[styles.signOut, { borderColor: colors.danger }]}><Text style={{ color: colors.danger, fontWeight: '900' }}>Выйти из аккаунта</Text></Pressable>
     </>}
   </ScrollView></KeyboardAvoidingView>;
 }
 
 const styles = StyleSheet.create({
-  center: { flex: 1, justifyContent: 'center', alignItems: 'center', gap: 12 }, page: { padding: 20, paddingBottom: 44, gap: 13 }, back: { fontSize: 16, fontWeight: '800', paddingVertical: 8 }, title: { fontSize: 32, fontWeight: '900' }, label: { fontSize: 15, fontWeight: '800', marginTop: 4 }, input: { minHeight: 50, borderWidth: 1, borderRadius: 14, paddingHorizontal: 14, fontSize: 16 }, shortInput: { width: 116 }, levels: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 }, chip: { minWidth: 49, alignItems: 'center', borderWidth: 1, borderRadius: 999, paddingHorizontal: 13, paddingVertical: 10 }, card: { borderWidth: 1, borderRadius: 18, padding: 16, gap: 12, marginTop: 6 }, switchRow: { flexDirection: 'row', alignItems: 'center', gap: 12 }, switchCopy: { flex: 1, gap: 3 }, cardTitle: { fontSize: 17, fontWeight: '800' }, copy: { fontSize: 14, lineHeight: 20 }, notice: { fontSize: 12, lineHeight: 18 }, button: { minHeight: 52, borderRadius: 14, alignItems: 'center', justifyContent: 'center', marginTop: 4 }, buttonText: { fontSize: 16, fontWeight: '900' }, signOut: { minHeight: 50, borderWidth: 1, borderRadius: 14, alignItems: 'center', justifyContent: 'center', marginTop: 4 },
+  center: { flex: 1, justifyContent: 'center', alignItems: 'center', gap: 12 }, page: { padding: 20, paddingBottom: 44, gap: 13 }, back: { fontSize: 16, fontWeight: '800', paddingVertical: 8 }, title: { fontSize: 32, fontWeight: '900' }, label: { fontSize: 15, fontWeight: '800', marginTop: 4 }, input: { minHeight: 50, borderWidth: 1, borderRadius: 14, paddingHorizontal: 14, fontSize: 16 }, shortInput: { width: 116 }, levels: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 }, chip: { minWidth: 49, alignItems: 'center', borderWidth: 1, borderRadius: 999, paddingHorizontal: 13, paddingVertical: 10 }, card: { borderWidth: 1, borderRadius: 18, padding: 16, gap: 12, marginTop: 6 }, switchRow: { flexDirection: 'row', alignItems: 'center', gap: 12 }, switchCopy: { flex: 1, gap: 3 }, cardTitle: { fontSize: 17, fontWeight: '800' }, copy: { fontSize: 14, lineHeight: 20 }, notice: { fontSize: 12, lineHeight: 18 }, button: { minHeight: 52, borderRadius: 14, alignItems: 'center', justifyContent: 'center', marginTop: 4 }, buttonText: { fontSize: 16, fontWeight: '900' }, secondaryButton: { minHeight: 48, borderWidth: 1, borderRadius: 14, alignItems: 'center', justifyContent: 'center' }, secondaryButtonText: { fontSize: 15, fontWeight: '800' }, linkButton: { paddingVertical: 6 }, linkText: { fontSize: 14, fontWeight: '800' }, deleteConfirm: { gap: 10 }, deleteActions: { flexDirection: 'row', gap: 10 }, cancelButton: { minHeight: 48, borderWidth: 1, borderRadius: 14, paddingHorizontal: 16, alignItems: 'center', justifyContent: 'center' }, dangerConfirmButton: { flex: 1, minHeight: 48, borderRadius: 14, paddingHorizontal: 14, alignItems: 'center', justifyContent: 'center' }, signOut: { minHeight: 50, borderWidth: 1, borderRadius: 14, alignItems: 'center', justifyContent: 'center', marginTop: 4 },
 });

@@ -3,7 +3,9 @@ import type { LessonResultPayload } from './lesson-result';
 
 export type TodayTask = { id: string; title: string; description: string; minutes: number; emoji: string; completed: boolean; plan_type: string; reinforcement_reason: string | null };
 export type LessonStep = { position: number; type: 'flashcard' | 'choice' | 'sentence_builder'; polish?: string; translation?: string; example?: string; prompt?: string; options?: string[]; tokens?: string[] };
-export type NativeLesson = { lesson: { id: string; kind: string; title: string; description?: string }; theory: { title: string; sections: unknown[] } | null; steps: LessonStep[]; step_count: number };
+export type TheorySection = [string, string] | { title?: string; heading?: string; body?: string; text?: string } | string;
+export type LessonTheory = { title: string; sections: TheorySection[] };
+export type NativeLesson = { lesson: { id: string; kind: string; title: string; description?: string }; theory: LessonTheory | null; steps: LessonStep[]; step_count: number };
 export type AnswerResult = { correct: boolean; correct_index?: number; correct_sentence?: string; explanation: string };
 export type BootstrapData = {
   profile: { display_name: string; level: string; daily_goal_lessons: number; daily_goal_minutes: number };
@@ -141,6 +143,44 @@ export function loadPracticePreferences(accessToken: string) {
 }
 export function updatePracticePreferences(excludeRemoteWork: boolean, accessToken: string) {
   return apiRequest<PracticePreferences>('/api/v1/me/practice-preferences/', accessToken, { exclude_remote_work: excludeRemoteWork }, 'PATCH');
+}
+
+export type LearnerDataExport = {
+  schema_version: string;
+  account: { email: string | null };
+  [dataset: string]: unknown;
+};
+
+export function exportLearnerData(accessToken: string): Promise<LearnerDataExport> {
+  return apiRequest<LearnerDataExport>('/api/v1/me/export/', accessToken);
+}
+
+export async function deleteLearnerAccount(password: string, accessToken: string): Promise<{ deleted: true }> {
+  if (!password || password.length > 1024) {
+    throw new Error('Введите текущий пароль для подтверждения.');
+  }
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 12_000);
+  try {
+    const response = await fetch(`${config.apiBaseUrl}/api/v1/me/account/`, {
+      method: 'DELETE',
+      headers: { Accept: 'application/json', Authorization: `Bearer ${accessToken}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ password }),
+      signal: controller.signal,
+    });
+    if (!response.ok) {
+      if (response.status === 401) throw new Error('Сессия истекла. Войдите снова.');
+      if (response.status === 403) throw new Error('Неверный пароль. Проверьте пароль и попробуйте снова.');
+      if (response.status === 429) throw new Error('Слишком много попыток. Попробуйте немного позже.');
+      if (response.status === 503) throw new Error('Удаление аккаунта временно недоступно. Попробуйте позже.');
+      throw new Error('Не удалось удалить аккаунт.');
+    }
+    const payload = (await response.json()) as { data?: { deleted?: boolean } };
+    if (!payload?.data || payload.data.deleted !== true) {
+      throw new Error('Сервер не подтвердил удаление аккаунта.');
+    }
+    return { deleted: true };
+  } finally { clearTimeout(timeout); }
 }
 
 async function apiRequest<T>(path: string, accessToken: string, body?: object, method: 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE' = 'GET'): Promise<T> {

@@ -11,6 +11,7 @@
     "expo-status-bar": "~57.0.1",
     "react": "19.2.3",
     "react-native": "0.86.3",
+    "react-native-safe-area-context": "~5.7.0",
     "react-native-url-polyfill": "4.0.0"
   },
   "devDependencies": {
@@ -28,7 +29,7 @@
     "eas": "npx --yes eas-cli@24.14.0",
     "build:check": "node scripts/check-build-readiness.mjs",
     "test:build-readiness": "node --test scripts/build-readiness.test.mjs",
-    "test:learning": "node --test scripts/lesson-recovery.test.cjs scripts/session-isolation.test.cjs scripts/lesson-result-api.test.cjs scripts/practice-responses.test.cjs scripts/review-reliability.test.cjs"
+    "test:learning": "node --test scripts/lesson-recovery.test.cjs scripts/session-isolation.test.cjs scripts/lesson-result-api.test.cjs scripts/practice-responses.test.cjs scripts/review-reliability.test.cjs scripts/release-readiness.test.cjs"
   },
   "private": true
 }
