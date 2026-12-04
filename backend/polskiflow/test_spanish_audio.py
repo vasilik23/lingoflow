@@ -1,0 +1,57 @@
+import hashlib
+import json
+from pathlib import Path
+import shutil
+import subprocess
+from unittest import skipUnless
+from unittest.mock import patch
+
+from django.contrib.staticfiles import finders
+from django.test import SimpleTestCase, TestCase, override_settings
+from django.urls import reverse
+
+from polskiflow.auth import ACCESS_COOKIE, SupabaseUser
+from polskiflow.spanish_lessons import LESSONS
+
+
+class SpanishRecordingTests(SimpleTestCase):
+    def test_every_lesson_has_two_recordings_of_the_current_dialogue(self):
+        manifest = Path(finders.find("polskiflow/audio/spanish/manifest.json"))
+        dialogues = json.loads(manifest.read_text())["dialogues"]
+        self.assertEqual(set(dialogues), {lesson.id for lesson in LESSONS})
+        for lesson in LESSONS:
+            with self.subTest(lesson=lesson.id):
+                item = dialogues[lesson.id]
+                self.assertEqual(item["lines"], list(lesson.dialogue_es))
+                for speed in ("normal", "slow"):
+                    entry = item["clips"][speed]
+                    self.assertEqual(entry["file"], f"{lesson.id}-{speed}.mp3")
+                    content = (manifest.parent / entry["file"]).read_bytes()
+                    self.assertGreater(len(content), 1000)
+                    self.assertEqual(hashlib.sha256(content).hexdigest(), entry["sha256"])
+
+    @skipUnless(shutil.which("node"), "requires Node")
+    def test_playback_does_not_depend_on_device_voices(self):
+        result = subprocess.run(
+            ["node", str(Path(__file__).with_name("test_spanish_audio.cjs"))],
+            capture_output=True, text=True, timeout=10,
+        )
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
+
+@override_settings(STUDY_LANGUAGE_SWITCH_ENABLED=True, SPANISH_CAFE_PILOT_OPEN_TO_LEARNERS=True)
+class SpanishRecordingViewTests(TestCase):
+    def assert_recordings(self, response, lesson_id):
+        self.assertContains(response, 'preload="none" playsinline hidden data-spanish-player')
+        for speed in ("normal", "slow"):
+            self.assertContains(response, f'data-spanish-src="/static/polskiflow/audio/spanish/{lesson_id}-{speed}.mp3?shell=')
+
+    def test_guest_and_each_signed_in_lesson_use_the_same_asset_scheme(self):
+        self.assert_recordings(self.client.get(reverse("spanish-guest-demo")), "cafe")
+        with patch("polskiflow.auth.authenticate_access_token", return_value=SupabaseUser(
+            "00000000-0000-4000-8000-000000000001", "audio@example.test", "es",
+        )):
+            self.client.cookies[ACCESS_COOKIE] = "fixture"
+            for lesson in LESSONS:
+                with self.subTest(lesson=lesson.id):
+                    self.assert_recordings(self.client.get(reverse(lesson.route)), lesson.id)
