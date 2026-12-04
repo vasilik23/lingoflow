@@ -50,16 +50,41 @@ class SpanishRecordingViewTests(TestCase):
         for speed in ("normal", "slow"):
             self.assertContains(response, f'data-spanish-src="/static/polskiflow/audio/spanish/{lesson_id}-{speed}.mp3?shell=')
 
-    def test_guest_and_each_signed_in_lesson_use_the_same_asset_scheme(self):
-        self.assert_recordings(self.client.get(reverse("spanish-guest-demo")), "cafe")
+    def assert_listen_first(self, response, lesson, transcript_label="Текст диалога"):
+        self.assert_recordings(response, lesson.id)
+        html = response.content.decode()
+        details = '<details class="study-dialogue-transcript">'
+        start = html.index(details)
+        end = html.index("</details>", start)
+        self.assertLess(html.index("data-spanish-player"), start)
+        self.assertIn(f"<summary>{transcript_label}</summary>", html[start:end])
+        self.assertEqual(html.count("data-es-line"), 2)
+        self.assertEqual(html[start:end].count('lang="es" data-es-line'), 2)
+        guide = response.context["labels"]["dialogue_guide"]
+        if lesson.level == "A1":
+            self.assertIn(guide, html[start:end])
+        else:
+            self.assertIn(guide, html[:start])
+            self.assertNotIn(guide, html[start:end])
+
+    def test_guest_and_each_signed_in_lesson_offer_audio_before_collapsed_transcript(self):
+        self.assert_listen_first(self.client.get(reverse("spanish-guest-demo")), LESSONS[0])
         with patch("polskiflow.auth.authenticate_access_token", return_value=SupabaseUser(
             "00000000-0000-4000-8000-000000000001", "audio@example.test", "es",
         )):
             self.client.cookies[ACCESS_COOKIE] = "fixture"
             for lesson in LESSONS:
                 with self.subTest(lesson=lesson.id):
-                    self.assert_recordings(self.client.get(reverse(lesson.route)), lesson.id)
+                    self.assert_listen_first(self.client.get(reverse(lesson.route)), lesson)
+                    if lesson.level == "A2":
+                        retry = self.client.post(reverse(lesson.route), {"action": "start", "answer": "1"}, follow=True)
+                        self.assert_listen_first(retry, lesson)
 
+    def test_guest_transcript_follows_interface_language(self):
+        for language, label in (("pl", "Tekst dialogu"), ("en", "Dialogue transcript")):
+            with self.subTest(language=language):
+                self.client.cookies["django_language"] = language
+                self.assert_listen_first(self.client.get(reverse("spanish-guest-demo")), LESSONS[0], label)
 
     def test_phrase_audio_is_inside_the_reveal_only_after_the_phrase_is_due(self):
         day = date(2026, 12, 4)
