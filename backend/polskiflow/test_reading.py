@@ -877,6 +877,49 @@ class ReadingViewsTests(TestCase):
         self.assertEqual(remaining.context["total"], 1)
         self.assertEqual(remaining.context["question"]["id"], "word-10")
 
+    @patch("polskiflow.mistake_views.set_mistake", return_value=True)
+    @patch("polskiflow.reading_views.compare_and_save_personal_word_review", return_value="saved")
+    @patch("polskiflow.reading_views.save_lesson_completion", return_value=True)
+    @patch("polskiflow.reading_views.load_personal_words")
+    def test_words_link_to_remaining_errors_and_return_to_original_screen(self, load, _save, _review, clear):
+        load.return_value = self._practice_words()[:1]
+        step = "/dictionary/practice/step/"
+        mistake = {"lesson_id": "grammar", "question_position": 0}
+        stale = {**mistake, "question_position": 999}
+        for origin, target, rows in (
+            ("today", "/", [stale, mistake]),
+            ("practice", "/practice/#daily-review", [mistake]),
+            ("today", "/", [stale]),
+            ("practice", "/practice/#daily-review", None),
+            ("", "/dictionary/", [mistake]),
+        ):
+            with self.subTest(origin=origin, rows=rows), patch(
+                "polskiflow.reading_views.load_mistakes", return_value=rows,
+            ) as read, patch("polskiflow.mistake_views.load_mistakes", return_value=rows):
+                start = self.client.get("/dictionary/practice/", {"from": origin})
+                reveal = self.client.post(step, {
+                    "action": "reveal", "review_state": start.context["review_state"],
+                })
+                done = self.client.post(step, {
+                    "action": "next", "quality": "good", "review_state": reveal.context["review_state"],
+                }, headers={"HX-Request": "true"})
+                self.assertContains(done, f'href="{target}"')
+                if not origin or not rows or mistake not in rows:
+                    self.assertNotContains(done, '/mistakes/practice/')
+                    if not origin:
+                        read.assert_not_called()
+                    continue
+                href = "/mistakes/practice/?from=" + origin
+                self.assertContains(done, f'<a class="button" href="{href}">Работа над ошибками →</a>', html=True)
+                page = self.client.get(href)
+                self.assertEqual(page.context["remaining"], 1)
+                self.assertContains(page, f'class="back-button" href="{target}"')
+                finish = self.client.post(href, {
+                    "state": page.context["state"], "choice": page.context["question"].correct,
+                })
+                self.assertContains(finish, f'class="compact-button" href="{target}"')
+                self.assertEqual(finish.context["remaining"], 0)
+
     @patch("polskiflow.reading_views.load_personal_words", return_value=[])
     def test_empty_reader_practice_returns_to_text_and_can_switch_to_translation(self, _load):
         start = self.client.get("/dictionary/practice/?source=test-story&from=today")
