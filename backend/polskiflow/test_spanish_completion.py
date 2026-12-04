@@ -1,0 +1,99 @@
+from datetime import date
+from unittest.mock import patch
+
+from django.test import TestCase, override_settings
+from django.urls import reverse
+
+from polskiflow.auth import ACCESS_COOKIE, SupabaseUser
+from polskiflow.spanish_lessons import BY_ID
+from polskiflow.study_review_store import StudyRow
+
+
+TODAY = date(2026, 12, 4)
+TOMORROW = date(2026, 12, 5)
+
+
+@override_settings(
+    STUDY_LANGUAGE_SWITCH_ENABLED=True,
+    SPANISH_CAFE_PILOT_OPEN_TO_LEARNERS=True,
+    STUDY_ACCOUNT_SYNC_ENABLED=False,
+)
+class SpanishCompletionTests(TestCase):
+    def setUp(self):
+        session = patch("polskiflow.auth.authenticate_access_token", side_effect=lambda token: SupabaseUser(
+            "00000000-0000-4000-8000-000000000001", "learner@example.test", token,
+        ))
+        session.start()
+        self.addCleanup(session.stop)
+        self.client.cookies[ACCESS_COOKIE] = "es"
+
+    def path(self, lesson_id):
+        return reverse(BY_ID[lesson_id].route)
+
+    def finish(self, lesson_id):
+        url = self.path(lesson_id)
+        return self.client.post(url + "?phase=write", {"action": "finish"}, follow=True)
+
+    def assert_followup(self, response, path):
+        self.assertContains(response, f'href="{path}" data-spanish-followup', count=1)
+
+    def test_first_finish_recommends_same_level_and_preserves_optional_save(self):
+        result = self.finish("cafe")
+        self.assert_followup(result, self.path("introductions"))
+        self.assertContains(result, "Следующий урок · A1")
+        self.assertContains(result, 'value="save"')
+        lesson = self.client.get(result.context["completion_followup"]["continue_url"])
+        self.assertEqual(lesson.context["phase"], "start")
+        self.assertIsNone(self.client.get(reverse("practice-hub")).context["study_state"]["lessons"][0]["due"])
+
+    def test_completing_a1_offers_a2_and_skips_finished_lessons(self):
+        self.finish("introductions")
+        result = self.finish("cafe")
+        self.assert_followup(result, self.path("directions"))
+        result = self.finish("directions")
+        self.assert_followup(result, self.path("a2-reschedule"))
+        self.assertContains(result, "Следующий урок · A2")
+
+    def test_a2_resumes_in_progress_lesson_and_never_redirects_to_a1(self):
+        yesterday = self.path("a2-yesterday")
+        self.client.post(yesterday, {"action": "start", "answer": "1"})
+        result = self.finish("a2-reschedule")
+        self.assert_followup(result, yesterday + "?phase=retry")
+        self.assertContains(result, "Продолжить начатый урок · A2")
+        self.assert_followup(self.finish("a2-yesterday"), self.path("a2-order-mixup"))
+        result = self.finish("a2-order-mixup")
+        self.assert_followup(result, reverse("practice-hub"))
+        self.assertContains(result, "Все уроки этого уровня пройдены")
+        self.assertNotContains(result, f'href="{self.path("cafe")}"')
+
+    def test_save_keeps_followup_but_a_due_review_is_not_interrupted(self):
+        url = self.path("cafe")
+        with patch("polskiflow.spanish_pilot.timezone.localdate", return_value=TODAY):
+            self.finish("cafe")
+            saved = self.client.post(url + "?phase=done", {"action": "save"}, follow=True)
+            self.assert_followup(saved, self.path("introductions"))
+        with patch("polskiflow.spanish_pilot.timezone.localdate", return_value=TOMORROW):
+            review = self.client.get(url + "?phase=review", follow=True)
+            self.assertContains(review, 'value="reviewed"')
+            self.assertNotContains(review, "data-spanish-followup")
+
+    @override_settings(STUDY_ACCOUNT_SYNC_ENABLED=True, SUPABASE_URL="https://example.test", SUPABASE_ANON_KEY="fixture")
+    def test_account_completions_are_used_and_missing_account_state_is_not_guessed(self):
+        done = self.path("cafe") + "?phase=done"
+        rows = {"cafe": StudyRow("cafe", TODAY), "introductions": StudyRow("introductions", TODAY)}
+        with patch("polskiflow.study_review_store.load_study_rows", return_value=rows) as load:
+            self.assert_followup(self.client.get(done), self.path("directions"))
+            load.assert_called_once()
+        with self.settings(STUDY_ACCOUNT_SYNC_ENABLED=False):
+            self.finish("cafe")
+        with patch("polskiflow.study_review_store.load_study_rows", return_value=None):
+            result = self.client.get(done)
+            self.assertEqual(result.context["phase"], "done")
+            self.assertNotContains(result, "data-spanish-followup")
+
+    def test_polish_selection_does_not_show_spanish_followup(self):
+        self.finish("cafe")
+        self.client.cookies[ACCESS_COOKIE] = "pl"
+        result = self.client.get(self.path("cafe") + "?phase=done")
+        self.assertNotContains(result, "data-spanish-followup")
+        self.assertContains(result, "Вернуться к польскому")

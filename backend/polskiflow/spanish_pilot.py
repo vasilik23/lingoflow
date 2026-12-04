@@ -17,6 +17,7 @@ from django.views.decorators.http import require_http_methods
 
 from polskiflow.auth_views import require_browser_user
 from polskiflow.spanish_lessons import BY_ID, CAFE, LESSONS, answer_feedback, ui_copy
+from polskiflow.study_mode import active_code
 
 COOKIE_NAME = "lingoflow_es_cafe_review"
 COOKIE_PATH = "/pilot/es/a1/cafe/"
@@ -301,10 +302,33 @@ def _spanish_mission(request, lesson):
     )
 
 
+def _completion_followup(request, lesson):
+    state = spanish_study_state(request)
+    if state["unavailable"]:
+        return None
+    groups = state["lesson_groups"]
+    for level in ("A1", "A2") if lesson.level == "A1" else ("A2",):
+        pending = [
+            item for item in groups.get(level, ())
+            if item["id"] != lesson.id and not item["completed"]
+        ]
+        if pending:
+            target = next((item for item in pending if item["progress_started"]), pending[0])
+            return {**target, "resuming": target["progress_started"]}
+    return {"practice_url": reverse("practice-hub")}
+
+
 def _render(request, lesson, phase, due, owner_key, *, account=False, passed_question="", sync_error=False, status=200):
     labels = lesson.localized()
     question_key = "retry" if phase == "retry-again" else phase
     question_index = {"start": 0, "retry": 1}.get(question_key)
+    review_ready = due is not None and due <= timezone.localdate()
+    followup = (
+        _completion_followup(request, lesson)
+        if phase == "done" and not review_ready and not sync_error
+        and settings.SPANISH_CAFE_PILOT_OPEN_TO_LEARNERS and active_code(request.supabase_user) == "es"
+        else None
+    )
     return render(request, "spanish_cafe_pilot.html", {
         "phase": phase,
         "answer_feedback": answer_feedback(lesson, passed_question) if phase == "write" else "",
@@ -317,7 +341,8 @@ def _render(request, lesson, phase, due, owner_key, *, account=False, passed_que
         "choices": lesson.choice_groups[question_index] if question_index is not None else (),
         "due": due,
         "due_label": date_format(due, "SHORT_DATE_FORMAT") if due else "",
-        "review_ready": due is not None and due <= timezone.localdate(),
+        "review_ready": review_ready,
+        "completion_followup": followup,
         "start_url": _url(lesson),
         "draft_key": f"lingoflow.es.{owner_key[:24]}.{lesson.id}",
         "review_in_account": account,

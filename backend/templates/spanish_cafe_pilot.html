@@ -92,6 +92,25 @@
         </form>
       {% endif %}
       {% if due and not review_in_account %}<p class="muted">{{ ui.local_only }}</p>{% endif %}
+      {% if completion_followup.continue_url %}
+        <a class="complete-next" href="{{ completion_followup.continue_url }}" data-spanish-followup>
+          <span class="complete-next-icon" aria-hidden="true">{% include 'components/icon.html' with name='book' %}</span>
+          <span class="complete-next-copy">
+            <small>{% if completion_followup.resuming %}{{ ui.resume_lesson }}{% else %}{{ ui.next_lesson }}{% endif %} · {{ completion_followup.level }}</small>
+            <strong>{{ completion_followup.title }}</strong>
+          </span>
+          <span aria-hidden="true">→</span>
+        </a>
+      {% elif completion_followup.practice_url %}
+        <a class="complete-next" href="{{ completion_followup.practice_url }}" data-spanish-followup>
+          <span class="complete-next-icon" aria-hidden="true">↻</span>
+          <span class="complete-next-copy">
+            <small>{{ ui.level_done }}</small>
+            <strong>{{ ui.to_practice }}</strong>
+          </span>
+          <span aria-hidden="true">→</span>
+        </a>
+      {% endif %}
     {% endif %}
     <div class="study-actions lesson-footer-actions">
       {% if study_mode.selected.code == "es" %}
