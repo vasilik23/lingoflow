@@ -78,12 +78,47 @@ class MistakePracticeViewTests(TestCase):
                 self.assertContains(response, f'class="compact-button" href="{target}"')
                 self.assertNotContains(response, "Следующая ошибка")
 
+        Question.objects.create(lesson_id="mistake-quiz", position=1, prompt="Drugi przykład",
+                                options=["dobrze", "źle"], correct=0)
         load.return_value += [{"lesson_id": "mistake-quiz", "question_position": 1}]
         response = self.client.post("/mistakes/practice/?from=today", {"state": token, "choice": "1"})
         self.assertContains(response, "Следующая ошибка")
         save.return_value = False
         response = self.client.post("/mistakes/practice/?from=today", {"state": token, "choice": "1"})
         self.assertContains(response, "Обновить тренировку")
+
+    @patch("polskiflow.mistake_views.set_mistake", return_value=True)
+    @patch("polskiflow.mistake_views.load_mistakes")
+    def test_lesson_result_queue_finishes_without_phantom_next_exercise(self, load, save):
+        Question.objects.create(lesson_id="mistake-quiz", position=1, prompt="Archived",
+                                options=["dobrze", "źle"], correct=0, is_active=False)
+        stale = [{"lesson_id": "mistake-quiz", "question_position": n} for n in (1, 42)]
+        other = {"lesson_id": "grammar", "question_position": 0}
+        active = {"lesson_id": "mistake-quiz", "question_position": 0}
+        load.return_value = [*stale, active, active, other]
+        path = "/mistakes/practice/?lesson=mistake-quiz&from=lesson-result"
+
+        page = self.client.get(path)
+        self.assertEqual(page.context["question"].position, 0)
+        self.assertEqual(page.context["remaining"], 1)
+        result = self.client.post(path, {"state": page.context["state"], "choice": "1"})
+        self.assertContains(result, 'class="compact-button" href="/"')
+        self.assertNotContains(result, "Следующая ошибка")
+        self.assertEqual(result.context["remaining"], 0)
+        save.assert_called_once_with("access", "user-1", "mistake-quiz", 0, False)
+
+        load.return_value = [*stale, other]
+        self.assertContains(self.client.get(path), 'class="compact-button" href="/"')
+        self.assertEqual(self.client.get("/mistakes/practice/?from=today").context["remaining"], 1)
+
+    @patch("polskiflow.mistake_views.load_mistakes", return_value=[])
+    def test_empty_queue_uses_same_destination_as_back_button(self, _load):
+        for query, target in (("", "/mistakes/"), ("?from=today", "/"),
+                              ("?lesson=mistake-quiz", "/lesson/mistake-quiz/")):
+            with self.subTest(query=query):
+                page = self.client.get("/mistakes/practice/" + query)
+                self.assertContains(page, f'class="back-button" href="{target}"')
+                self.assertContains(page, f'class="compact-button" href="{target}"')
 
     @patch("polskiflow.mistake_views.load_mistakes", return_value=[])
     def test_empty_lesson_queue_returns_to_notebook_when_started_there(self, _load):
