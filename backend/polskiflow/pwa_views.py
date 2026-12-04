@@ -62,6 +62,10 @@ def service_worker(request):
     public_assets = [
         f'{static("polskiflow/app.css")}?shell={PWA_SHELL_VERSION}',
         f'{static("polskiflow/favicon.svg")}?shell={PWA_SHELL_VERSION}',
+        f'{static("polskiflow/i18n.js")}?shell={PWA_SHELL_VERSION}',
+        f'{static("polskiflow/audio-session.js")}?shell={PWA_SHELL_VERSION}',
+        f'{static("polskiflow/lesson-feedback.js")}?shell={PWA_SHELL_VERSION}',
+        f'{static("polskiflow/visible-focus.js")}?shell={PWA_SHELL_VERSION}',
     ]
     source = f'''"use strict";
 

@@ -549,7 +549,13 @@ def home(request: HttpRequest) -> HttpResponse:
 
         return public_intro(request)
     catalog = tasks()
-    dashboard, lesson_tasks, completed_count, progress_percent, plan_minutes, due_words = _daily_plan(request, catalog)
+    account = (request.supabase_access_token, request.supabase_user.id)
+    plan_result, draft, mistake_rows = parallel_reads(
+        partial(_daily_plan, request, catalog),
+        partial(load_latest_lesson_draft, *account),
+        partial(load_mistakes, *account),
+    )
+    dashboard, lesson_tasks, completed_count, progress_percent, plan_minutes, due_words = plan_result
     polish_exam_goal = request.supabase_user.polish_exam_goal
     b1_module_results = build_b1_module_results(
         dashboard.recent_completion_results, catalog
@@ -558,9 +564,6 @@ def home(request: HttpRequest) -> HttpResponse:
     weekly_mock_attempted = False
     weekly_mock_score = None
     previous_week_mock_score = None
-    account = (request.supabase_access_token, request.supabase_user.id)
-    read_draft = partial(load_latest_lesson_draft, *account)
-    read_mistakes = partial(load_mistakes, *account)
     if polish_exam_goal and dashboard.level == "B1":
         today = timezone.localdate()
         week_start = today - timedelta(days=today.weekday())
@@ -568,8 +571,8 @@ def home(request: HttpRequest) -> HttpResponse:
             timezone.make_aware(datetime.combine(week_start - timedelta(days=7), time.min)),
             timezone.make_aware(datetime.combine(week_start, time.min)),
         )
-        draft, mistake_rows, mock_attempts, previous_attempts = parallel_reads(
-            read_draft, read_mistakes, partial(load_b1_mock_attempts, *account, limit=1),
+        mock_attempts, previous_attempts = parallel_reads(
+            partial(load_b1_mock_attempts, *account, limit=1),
             partial(load_b1_mock_attempts, *account, limit=1, window=previous_week),
         )
         if previous_attempts:
@@ -586,8 +589,7 @@ def home(request: HttpRequest) -> HttpResponse:
         if weekly_mock_attempted:
             weekly_mock_score = b1_mock_total(mock_attempts[0])
     elif dashboard.level == 'B2':
-        draft, mistake_rows, listening_results, excluded = parallel_reads(
-            read_draft, read_mistakes,
+        listening_results, excluded = parallel_reads(
             partial(load_listening_results, request.supabase_access_token, request.supabase_user.id),
             partial(excluded_practice_topics, request),
         )
@@ -595,10 +597,6 @@ def home(request: HttpRequest) -> HttpResponse:
             b2_followup = b2_listening_followup(listening_results[0])
             if b2_followup and b2_followup["passed"]:
                 b2_followup = None
-    else:
-        draft, mistake_rows = parallel_reads(
-            read_draft, read_mistakes,
-        )
     weekly_mock_delta = None
     if weekly_mock_score and previous_week_mock_score:
         delta = weekly_mock_score["correct"] - previous_week_mock_score["correct"]
