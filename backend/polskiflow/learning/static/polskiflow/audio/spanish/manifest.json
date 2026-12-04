@@ -1,0 +1,106 @@
+{
+  "voice": "es_ES-sharvard-medium",
+  "model_card": "https://huggingface.co/rhasspy/piper-voices/raw/9642c3d66c983be64ac78d7c95eaa30aee17f638/es/es_ES/sharvard/medium/MODEL_CARD",
+  "model_sha256": "234dc4cf0fdb53ccb76b9b2c4d7ef1330364762674c1b78c1b62d8608c528a54",
+  "dataset": "Spanish Harvard (Sharvard) Corpus",
+  "dataset_source": "https://datashare.ed.ac.uk/handle/10283/574",
+  "dataset_license": "CC BY 3.0",
+  "dialogues": {
+    "cafe": {
+      "lines": [
+        "Hola, ¿qué te pongo?",
+        "Un café con leche, por favor."
+      ],
+      "clips": {
+        "normal": {
+          "file": "cafe-normal.mp3",
+          "sha256": "dd3386b77029e01cdb2dc5e4194f596425e85eefc1a230972d2645096db0c1f7"
+        },
+        "slow": {
+          "file": "cafe-slow.mp3",
+          "sha256": "7f21ccee8049c4f6be34fa5ab258e1f6948961b31fe95fb67b8ffeb4fab4c4a0"
+        }
+      }
+    },
+    "introductions": {
+      "lines": [
+        "Hola, me llamo Ana. ¿Cómo te llamas?",
+        "Me llamo Pablo. Mucho gusto."
+      ],
+      "clips": {
+        "normal": {
+          "file": "introductions-normal.mp3",
+          "sha256": "be77a4aa547d4ae47ea8e0156a39db5c9da8eeaefe09ea673ce6e12c30d6ac3d"
+        },
+        "slow": {
+          "file": "introductions-slow.mp3",
+          "sha256": "69424c5fa9a7d5a503a0e0ceadb69156eca516a3124ed9a64ad5c141a45f7342"
+        }
+      }
+    },
+    "directions": {
+      "lines": [
+        "Perdona, ¿dónde está la estación?",
+        "Sigue recto y gira a la derecha."
+      ],
+      "clips": {
+        "normal": {
+          "file": "directions-normal.mp3",
+          "sha256": "d5078c2183d7144a9187328fde6da41b03642a4f43300dbce78f2124ba6d3676"
+        },
+        "slow": {
+          "file": "directions-slow.mp3",
+          "sha256": "4271ab7e61acfcdbe8a74ed98c4cdf5c5bb4adbde76ef28c31c2be5860ace75a"
+        }
+      }
+    },
+    "a2-reschedule": {
+      "lines": [
+        "¿Podemos cambiar la reunión? El martes tengo cita con el médico.",
+        "Claro. ¿Te viene bien el miércoles a las cuatro?"
+      ],
+      "clips": {
+        "normal": {
+          "file": "a2-reschedule-normal.mp3",
+          "sha256": "6da35455e388687e1e306664e7eea8ab6da23a40374a7e632ecf28e4c71e8679"
+        },
+        "slow": {
+          "file": "a2-reschedule-slow.mp3",
+          "sha256": "003c35ffdaf0f5bb73cf251e2dec9f8466b06c0a8c827666297c094ef106edb6"
+        }
+      }
+    },
+    "a2-order-mixup": {
+      "lines": [
+        "Disculpe, pedí una sopa y me trajo una ensalada.",
+        "Lo siento. Ahora le traigo la sopa."
+      ],
+      "clips": {
+        "normal": {
+          "file": "a2-order-mixup-normal.mp3",
+          "sha256": "1521e128c50bee6633b16cc287d8ba6475f20cb607eb216141391ef9c97cd032"
+        },
+        "slow": {
+          "file": "a2-order-mixup-slow.mp3",
+          "sha256": "d257bf53ad76f4a1c926a0575f1d0e9d78acf6fc5b7edb3f047bfaceb683c567"
+        }
+      }
+    },
+    "a2-yesterday": {
+      "lines": [
+        "Ayer perdí el autobús y llegué tarde al trabajo.",
+        "¿Y qué hiciste después?"
+      ],
+      "clips": {
+        "normal": {
+          "file": "a2-yesterday-normal.mp3",
+          "sha256": "9ef92beb8260fda71795c63dd5e40d1e0d5a2abff22969bb3e4a883cb6fdc5a1"
+        },
+        "slow": {
+          "file": "a2-yesterday-slow.mp3",
+          "sha256": "e8d44ca96e64f7d6dc234f34201658855c5129c590f00e932295aec51dec22e3"
+        }
+      }
+    }
+  }
+}

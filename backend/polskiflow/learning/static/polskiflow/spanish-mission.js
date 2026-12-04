@@ -20,37 +20,57 @@
     try { storage()?.removeItem(marker.dataset.clearSpanishDraft); } catch (_) {}
   }
 
-  if (!("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)) return;
-  const speech = window.speechSynthesis;
   for (const block of document.querySelectorAll("[data-spanish-audio]")) {
     const controls = block.querySelector("[data-spanish-audio-controls]");
     const status = block.querySelector("[data-spanish-audio-status]");
-    const text = [...block.querySelectorAll("[data-es-line]")].map((line) => line.textContent.trim()).join(" ");
-    if (!controls || !status || !text) continue;
+    const player = block.querySelector("[data-spanish-player]");
+    if (!controls || !status || typeof player?.play !== "function") continue;
+
+    const buttons = [...controls.querySelectorAll("[data-spanish-src]")];
+    if (!buttons.length) continue;
+    let active = null;
+    let attempt = 0;
+    const markPlaying = (button) => {
+      for (const item of buttons) item.setAttribute("aria-pressed", String(item === button));
+    };
+    const stop = () => {
+      attempt++;
+      active = null;
+      player.pause();
+      markPlaying(null);
+    };
+    const fail = () => {
+      stop();
+      status.textContent = block.dataset.unavailable;
+    };
+
     controls.hidden = false;
-    for (const button of controls.querySelectorAll("[data-spanish-rate]")) {
+    player.addEventListener("playing", () => markPlaying(active));
+    player.addEventListener("pause", () => { if (player.paused) markPlaying(null); });
+    player.addEventListener("ended", stop);
+    player.addEventListener("error", () => { if (active && player.error) fail(); });
+    window.addEventListener("pagehide", stop);
+
+    for (const button of buttons) {
       button.addEventListener("click", () => {
-        const voices = speech.getVoices();
-        const voice = voices.find((candidate) => candidate.lang.toLowerCase() === "es-es")
-          || voices.find((candidate) => /^es(?:-|$)/i.test(candidate.lang));
-        speech.cancel();
-        if (!voice) {
-          status.textContent = block.dataset.unavailable;
+        if (active === button && !player.paused) {
+          stop();
           return;
         }
+        stop();
+        active = button;
+        const current = attempt;
         status.textContent = "";
-        const utterance = new window.SpeechSynthesisUtterance(text);
-        utterance.lang = voice.lang;
-        utterance.voice = voice;
-        utterance.rate = Number(button.dataset.spanishRate);
-        utterance.onerror = (error) => {
-          if (error.error !== "interrupted" && error.error !== "canceled") {
-            status.textContent = block.dataset.unavailable;
-          }
-        };
-        speech.speak(utterance);
+        player.src = button.dataset.spanishSrc;
+        // Set the playback audio session and begin within the same tap,
+        // before any async work, for mobile Safari and in-app browsers.
+        try {
+          window.PolskiFlowAudioSession?.prepare(player);
+          player.play()?.catch(() => { if (current === attempt) fail(); });
+        } catch (_) {
+          if (current === attempt) fail();
+        }
       });
     }
   }
-  window.addEventListener("pagehide", () => speech.cancel());
 })();
