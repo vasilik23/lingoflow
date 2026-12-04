@@ -9,19 +9,20 @@ from polskiflow.domain.writing_reinforcement import (
 
 class WritingReinforcementTests(SimpleTestCase):
     def test_every_b1_focus_resolves_to_a_specific_grammar_lesson(self):
-        prompts = enrich_writing_prompts(WRITING_PROMPTS["B1"])
+        for level in ("A1", "A2", "B1"):
+            prompts = enrich_writing_prompts(WRITING_PROMPTS[level])
 
-        for prompt in prompts:
-            self.assertEqual(
-                len(prompt["grammar_recommendations"]),
-                len(prompt["grammar_focus"]),
-            )
-            for focus, recommendation in zip(
-                prompt["grammar_focus"], prompt["grammar_recommendations"]
-            ):
-                self.assertEqual(recommendation["label"], focus)
-                self.assertTrue(recommendation["lesson_id"].endswith("-grammar"))
-                self.assertTrue(recommendation["lesson_title"])
+            for prompt in prompts:
+                self.assertEqual(
+                    len(prompt["grammar_recommendations"]),
+                    len(prompt["grammar_focus"]),
+                )
+                for focus, recommendation in zip(
+                    prompt["grammar_focus"], prompt["grammar_recommendations"]
+                ):
+                    self.assertEqual(recommendation["label"], focus)
+                    self.assertTrue(recommendation["lesson_id"].endswith("-grammar"))
+                    self.assertTrue(recommendation["lesson_title"])
 
     def test_known_focus_uses_relevant_stable_lesson(self):
         self.assertEqual(

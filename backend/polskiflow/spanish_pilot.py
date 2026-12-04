@@ -16,7 +16,7 @@ from django.views.decorators.cache import never_cache
 from django.views.decorators.http import require_http_methods
 
 from polskiflow.auth_views import require_browser_user
-from polskiflow.spanish_lessons import BY_ID, CAFE, LESSONS, answer_feedback, ui_copy
+from polskiflow.spanish_lessons import BY_ID, CAFE, LESSONS, answer_feedback, progress_summary, ui_copy
 from polskiflow.study_mode import active_code
 
 COOKIE_NAME = "lingoflow_es_cafe_review"
@@ -192,9 +192,14 @@ def spanish_study_state(request):
     next_lesson = next((item for item in candidates if item["progress_started"]), None)
     if next_lesson is None and candidates:
         next_lesson = candidates[0]
+    completed_count = sum(1 for lesson in lessons if lesson["completed"])
+    total_lessons = len(lessons)
     return {
         "lessons": lessons,
         "lesson_groups": by_level,
+        "completed_count": completed_count,
+        "total_lessons": total_lessons,
+        "progress_summary": progress_summary(completed_count, total_lessons),
         "unavailable": bool(key and account_rows is None),
         "next_lesson": next_lesson,
         "due_lessons": sorted((lesson for lesson in lessons if lesson["review_ready"]), key=lambda item: item["due"]),
@@ -261,10 +266,13 @@ def _spanish_mission(request, lesson):
 
     if request.method == "POST":
         if action in {"start", "retry"} and action == ("retry" if phase == "retry-again" else phase):
+            question_idx = 0 if action == "start" else 1
+            choices = lesson.choice_groups[question_idx]
+            valid_answers = {str(i) for i in range(len(choices))}
             answer = request.POST.get("answer")
-            if answer not in {"0", "1"}:
+            if answer not in valid_answers:
                 return HttpResponseBadRequest(ui_copy()["check"])
-            expected = lesson.correct_answers[0 if action == "start" else 1]
+            expected = lesson.correct_answers[question_idx]
             target = "write" if answer == expected else "retry" if action == "start" else "retry-again"
             local[lesson.id] = LocalStudy(target, completed_on, due, action if target == "write" else "")
             return _write_local(_go(lesson, target), owner_key, local)
@@ -357,16 +365,18 @@ def spanish_guest_demo(request):
     """Try the café's first question without touching an account or a cookie."""
     if not settings.SPANISH_CAFE_PILOT_OPEN_TO_LEARNERS:
         raise Http404
+    choices = CAFE.choice_groups[0]
+    valid_answers = {str(i) for i in range(len(choices))}
     answer = request.POST.get("answer") if request.method == "POST" else None
-    if request.method == "POST" and answer not in {"0", "1"}:
+    if request.method == "POST" and answer not in valid_answers:
         return HttpResponseBadRequest(ui_copy()["check"])
     correct = CAFE.correct_answers[0]
     response = render(request, "spanish_guest_demo.html", {
         "lesson": CAFE,
         "labels": CAFE.localized(),
-        "choices": CAFE.choice_groups[0],
+        "choices": choices,
         "ui": ui_copy(),
-        "result": "correct" if answer == correct else "wrong" if answer in {"0", "1"} else "",
+        "result": "correct" if answer == correct else "wrong" if answer in valid_answers else "",
         "answer_feedback": answer_feedback(CAFE, "start") if answer == correct else "",
         "continue_url": _url(CAFE, "write") if answer == correct else _url(CAFE),
     })

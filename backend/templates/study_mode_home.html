@@ -6,6 +6,9 @@
 <div class="study-overview">
   <header class="study-overview-meta">
     {% include "partials/study_course_badge.html" with level=study_mode.selected.level_range %}
+    {% if surface == "today" and study_state.progress_summary and not study_state.unavailable %}
+      <p class="muted study-progress-summary">{{ study_state.progress_summary }}</p>
+    {% endif %}
   </header>
   {% if study_state.unavailable %}
     <p role="status" class="data-notice">{{ study_mode.copy.review_unavailable }}</p>

@@ -68,6 +68,146 @@ from polskiflow.reminder_preference_store import load_reminder_preferences, save
 
 PROFILE_LEVELS = ("A1", "A2", "B1", "B2", "C1", "C2")
 WRITING_PROMPTS = {
+    "A1": (
+        {
+            "id": "a1-introduce-yourself",
+            "title": "Знакомство с собой",
+            "task": "Напиши 30–50 слов о себе для нового курса польского: назови имя, откуда ты, где живёшь и что любишь делать в свободное время.",
+            "hint": "Используй простые фразы «Mam na imię…», «Jestem z…», «Mieszkam w…», «Lubię…».",
+            "genre": "Krótka prezentacja",
+            "requirements": ("назвать имя и страну или город", "указать, где ты сейчас живёшь", "написать об одном увлечении"),
+            "grammar_focus": ("глагол być", "местный падеж", "настоящее время"),
+            "sample_answer": "Cześć! Mam na imię Marta i jestem z Czech. Teraz mieszkam w Krakowie i uczę się języka polskiego. Pracuję w małej firmie w centrum miasta. W wolnym czasie bardzo lubię czytać książki, pić kawę z przyjaciółmi i chodzić na spacery do parku.",
+            "min_words": 30, "min_paragraphs": 1, "markers": ("mam na imię", "mieszkam"),
+            "checklist": (
+                "Я назвал имя и написал, откуда я.",
+                "Я указал, где живу или чем занимаюсь.",
+                "Я добавил фразу о своём увлечении или свободном времени.",
+                "Я проверил формы глаголов być, mieszkać и lubić.",
+            ),
+        },
+        {
+            "id": "a1-cafe-order",
+            "title": "Заказ в кафе",
+            "task": "Напиши 25–45 слов для друга, который уже стоит в очереди в кафе: попроси напиток и что-нибудь перекусить, поблагодари и напиши, где ты сидишь.",
+            "hint": "Помогут фразы «Poproszę…», «z mlekiem / bez cukru», «Dziękuję», «Siedzę przy…».",
+            "genre": "Krótka wiadomość",
+            "requirements": ("попросить конкретный напиток", "добавить еду или уточнение к заказу", "указать своё место и поблагодарить"),
+            "grammar_focus": ("винительный падеж", "вежливая просьба", "предлоги места"),
+            "sample_answer": "Cześć, Tomku! Czy możesz zamówić dla mnie dużą kawę z mlekiem bez cukru? Poproszę też jedną kanapkę z serem albo mały kawałek ciasta. Siedzę przy stoliku obok okna. Bardzo ci dziękuję!",
+            "min_words": 25, "min_paragraphs": 1, "markers": ("poproszę", "dziękuję"),
+            "checklist": (
+                "Я ясно указал, какой напиток хочу заказать.",
+                "Я добавил еду или уточнение (например, с молоком или без сахара).",
+                "Я написал, где сижу, и вежливо поблагодарил.",
+                "Я проверил винительный падеж после poproszę и zamówić.",
+            ),
+        },
+        {
+            "id": "a1-my-day",
+            "title": "Мой обычный день",
+            "task": "Опиши в 35–55 словах свой обычный будний день: во сколько ты встаёшь, что делаешь утром, днём и вечером.",
+            "hint": "Используй слова времени «rano», «o ósmej», «po południu», «wieczorem» и глаголы в настоящем времени.",
+            "genre": "Krótki opis dnia",
+            "requirements": ("указать утреннее время и действие", "описать учёбу или работу днём", "написать, как проходит вечер"),
+            "grammar_focus": ("настоящее время", "предлоги времени", "возвратные глаголы"),
+            "sample_answer": "Codziennie rano wstaję o siódmej, jem śniadanie i piję herbatę. O ósmej jadę autobusem do pracy. Pracuję do szesnastej, a po południu robię zakupy w sklepie obok domu. Wieczorem gotuję kolację, uczę się polskiego i oglądam film. O jedenastej idę spać.",
+            "min_words": 35, "min_paragraphs": 1, "markers": ("rano", "wieczorem"),
+            "checklist": (
+                "Я описал утро, день и вечер по порядку.",
+                "В тексте есть конкретное время или части дня.",
+                "Я использовал разные глаголы повседневных действий.",
+                "Я проверил окончания глаголов настоящего времени в форме ja.",
+            ),
+        },
+        {
+            "id": "a1-friend-message",
+            "title": "Короткое сообщение другу",
+            "task": "Напиши 25–45 слов другу: поприветствуй его, предложи встретиться завтра после обеда, назови место и спроси, подходит ли время.",
+            "hint": "Начни с «Cześć!», используй «jutro», «może spotkamy się…» и короткий вопрос в конце.",
+            "genre": "SMS do znajomego",
+            "requirements": ("поприветствовать друга", "предложить время и место встречи", "задать вопрос о подтверждении"),
+            "grammar_focus": ("предлоги времени", "формы предложения", "вопросы"),
+            "sample_answer": "Cześć, Aniu! Co słychać? Czy masz czas jutro po południu? Może spotkamy się o piątej w nowej kawiarni w centrum? Dawno nie rozmawialiśmy. Napisz proszę, czy ten termin ci pasuje. Do zobaczenia!",
+            "min_words": 25, "min_paragraphs": 1, "markers": ("cześć", "jutro"),
+            "checklist": (
+                "Я поприветствовал друга в тёплом неофициальном тоне.",
+                "Я указал день, время и место встречи.",
+                "Я задал вопрос, удобно ли другу встретиться.",
+                "Я проверил предлоги времени и правописание слов.",
+            ),
+        },
+    ),
+    "A2": (
+        {
+            "id": "a2-weekend-plans",
+            "title": "Планы на выходные",
+            "task": "Напиши 50–75 слов другу о своих планах на выходные: расскажи, чем займёшься в субботу и воскресенье, с кем проведёшь время и на что надеешься.",
+            "hint": "Используй будущее время «w sobotę pojadę / będę odpoczywać», «w niedzielę planuję…» и раздели текст на два абзаца.",
+            "genre": "Wiadomość do znajomego",
+            "requirements": ("описать план на субботу", "добавить план на воскресенье", "упомянуть компанию или настроение"),
+            "grammar_focus": ("будущее время", "предлоги времени", "согласование прилагательных"),
+            "sample_answer": "Cześć, Kasiu! W ten weekend nareszcie będę mieć trochę wolnego czasu. W sobotę rano pojadę z bratem za miasto na długi spacer po lesie. Po południu planuję ugotować dobry obiad i odpocząć w domu.\n\nW niedzielę chcę pójść do kina na nowy polski film, a potem spotkać się z przyjaciółmi na kawie. Mam nadzieję, że pogoda będzie ładna. A jakie ty masz plany?",
+            "min_words": 50, "min_paragraphs": 2, "markers": ("w sobotę", "planuję"),
+            "checklist": (
+                "Я описал планы и на субботу, и на воскресенье.",
+                "Я указал, с кем и где проведу время.",
+                "Текст разделён на два понятных абзаца.",
+                "Я проверил формы будущего времени и предлоги с днями недели.",
+            ),
+        },
+        {
+            "id": "a2-doctor-message",
+            "title": "Сообщение в поликлинику",
+            "task": "Напиши 50–75 слов в регистратуру поликлиники: кратко опиши самочувствие, попроси записать тебя к врачу и уточни удобное время приёма.",
+            "hint": "Используй вежливое обращение «Dzień dobry», слова «boli mnie… / mam gorączkę» и «Czy jest wolny termin…?».",
+            "genre": "Wiadomość do recepcji",
+            "requirements": ("вежливо обратиться в регистратуру", "назвать 1–2 симптома", "попросить запись и указать удобное время"),
+            "grammar_focus": ("вежливая просьба", "предлоги времени", "окончания падежей"),
+            "sample_answer": "Dzień dobry, od wczoraj źle się czuję. Boli mnie gardło, mam katar i lekką gorączkę. Chciałbym umówić się na wizytę do lekarza rodzinnego jeszcze w tym tygodniu.\n\nCzy mają Państwo wolny termin jutro rano między ósmą a jedenastą? Jeśli nie, mogę przyjść także w czwartek po południu. Proszę o krótką odpowiedź i potwierdzenie godziny wizyty. Z góry dziękuję, Marek Nowak.",
+            "min_words": 50, "min_paragraphs": 2, "markers": ("dzień dobry", "wizyt"),
+            "checklist": (
+                "Я вежливо начал и закончил сообщение.",
+                "Я коротко и понятно описал симптомы.",
+                "Я попросил записать на приём и указал удобное время.",
+                "Я проверил вежливые формы Państwo/proszę и окончания падежей.",
+            ),
+        },
+        {
+            "id": "a2-apartment-inquiry",
+            "title": "Вопрос об аренде квартиры",
+            "task": "Напиши 50–80 слов владельцу квартиры по объявлению: представься, задай два вопроса об условиях или цене и попроси договориться о просмотре.",
+            "hint": "Помогут фразы «Piszę w sprawie ogłoszenia…», «Czy czynsz jest wliczony?», «Kiedy można obejrzeć mieszkanie?».",
+            "genre": "Wiadomość do właściciela",
+            "requirements": ("сослаться на объявление и кратко представиться", "задать два конкретных вопроса о квартире", "предложить договориться о просмотре"),
+            "grammar_focus": ("официальное обращение", "вежливая просьба", "местный падеж"),
+            "sample_answer": "Dzień dobry, piszę w sprawie ogłoszenia o wynajmie dwupokojowego mieszkania na Mokotowie. Jestem osobą pracującą, nie palę i szukam spokojnego miejsca na dłuższy czas.\n\nChciałabym zapytać, czy opłaty za wodę i prąd są już wliczone w cenę, oraz od kiedy mieszkanie jest wolne. Czy moglibyśmy umówić się w tym tygodniu, żeby obejrzeć lokal po godzinie siedemnastej? Dziękuję za odpowiedź, Anna Kowalska.",
+            "min_words": 50, "min_paragraphs": 2, "markers": ("mieszkani", "obejrzeć"),
+            "checklist": (
+                "Я указал, по какому объявлению пишу, и кратко представился.",
+                "Я задал два ясных вопроса о цене, счетах или сроке заселения.",
+                "Я предложил договориться о просмотре квартиры.",
+                "Я сохранил вежливый нейтральный тон и разделил текст на абзацы.",
+            ),
+        },
+        {
+            "id": "a2-party-invitation",
+            "title": "Приглашение другу",
+            "task": "Напиши 50–75 слов другу с приглашением на ужин или день рождения: укажи повод, день, время, адрес и попроси сообщить, сможет ли он прийти.",
+            "hint": "Используй «Zapraszam Cię na…», «w sobotę o…», «Daj znać, czy…» и раздели повод и детали на абзацы.",
+            "genre": "Zaproszenie",
+            "requirements": ("назвать повод и пригласить друга", "указать дату, время и место", "попросить подтвердить участие"),
+            "grammar_focus": ("неофициальное обращение", "предлоги времени", "винительный падеж"),
+            "sample_answer": "Cześć, Pawle! W następną sobotę mam urodziny i organizuję małą kolację w moim nowym mieszkaniu. Bardzo serdecznie zapraszam Cię na spotkanie razem z kilkoma znajomymi z pracy.\n\nZaczynamy o osiemnastej przy ulicy Lipowej 12, mieszkanie 4. Nie musisz nic przynosić, bo przygotuję jedzenie i ciasto. Daj znać proszę do czwartku, czy będziesz mógł przyjść. Bardzo się ucieszę, jeśli się zobaczymy!",
+            "min_words": 50, "min_paragraphs": 2, "markers": ("zapraszam", "daj znać"),
+            "checklist": (
+                "Я ясно назвал повод и пригласил друга.",
+                "В приглашении есть день, время и адрес.",
+                "Я попросил сообщить заранее, сможет ли друг прийти.",
+                "Я проверил неофициальное обращение и предлоги времени.",
+            ),
+        },
+    ),
     "B1": (
     {
         "id": "formal-request",
@@ -869,8 +1009,13 @@ def onboarding(request: HttpRequest) -> HttpResponse:
 @require_http_methods(["GET", "POST"])
 def profile(request: HttpRequest, section: str = "profile") -> HttpResponse:
     if section == "profile" and study_mode.active_code(request.supabase_user) != "pl":
+        study_state = None
+        if study_mode.active_code(request.supabase_user) == "es":
+            from polskiflow.spanish_pilot import spanish_study_state
+            study_state = spanish_study_state(request)
         return _no_store(render(request, "study_account_profile.html", {
             "study_choice": study_mode.preference_context(request),
+            "study_state": study_state,
         }, status=409 if request.method == "POST" else 200))
     if section == "settings" and request.method == "POST" and request.POST.get("form_action") != "reminders":
         return HttpResponseNotAllowed(["GET", "POST"])

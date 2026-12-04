@@ -9,6 +9,7 @@
     <div>
       <h2>{% translate "Твой профиль" %}</h2>
       {% if request.supabase_user.email %}<p class="muted">{{ request.supabase_user.email }}</p>{% endif %}
+      {% if study_state and study_state.progress_summary and not study_state.unavailable %}<p class="muted study-progress-summary">{{ study_state.progress_summary }}</p>{% endif %}
     </div>
     {% include "partials/study_course_badge.html" with level=study_mode.selected.level_range %}
   </header>

@@ -113,6 +113,25 @@
         </a>
       {% endif %}
     {% endif %}
+    {% if phase != "review" and not review_ready %}
+      {% if labels.grammar_note or labels.vocab %}
+      <details class="study-answer study-reference">
+        <summary>{{ ui.reference }}</summary>
+        {% if labels.grammar_note %}
+          <p class="study-reference-heading"><strong>{{ ui.grammar_heading }}</strong></p>
+          <p>{{ labels.grammar_note }}</p>
+        {% endif %}
+        {% if labels.vocab %}
+          <p class="study-reference-heading"><strong>{{ ui.vocab_heading }}</strong></p>
+          <dl class="study-vocab">
+            {% for phrase_es, meaning in labels.vocab %}
+              <div><dt lang="es">{{ phrase_es }}</dt><dd>{{ meaning }}</dd></div>
+            {% endfor %}
+          </dl>
+        {% endif %}
+      </details>
+      {% endif %}
+    {% endif %}
     <div class="study-actions lesson-footer-actions">
       {% if study_mode.selected.code == "es" %}
         {% if phase == "done" or phase == "review" %}<a class="compact-button secondary" href="{% url 'learn-hub' %}{% if lesson.level == 'A2' %}#study-level-A2{% endif %}">{{ ui.back }}</a>{% endif %}
