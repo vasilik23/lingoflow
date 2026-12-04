@@ -102,5 +102,97 @@
         }
       }
     }
+  },
+  "phrases": {
+    "cafe": {
+      "lines": [
+        "Un café con leche, por favor."
+      ],
+      "clips": {
+        "normal": {
+          "file": "cafe-phrase-normal.mp3",
+          "sha256": "1af5d7d9f744368de4c2855d68d64b1c572f4315408c2dc2b983a9f3559b5a53"
+        },
+        "slow": {
+          "file": "cafe-phrase-slow.mp3",
+          "sha256": "53af35dcafea9c3fe0fe605dca368362b249b67147450e3e89ff89a9ce793692"
+        }
+      }
+    },
+    "introductions": {
+      "lines": [
+        "Hola, me llamo Ana."
+      ],
+      "clips": {
+        "normal": {
+          "file": "introductions-phrase-normal.mp3",
+          "sha256": "9b42e7a370809fef5f5f479c90480e2b8a9184faeba8f552faa32af38fa0e3b8"
+        },
+        "slow": {
+          "file": "introductions-phrase-slow.mp3",
+          "sha256": "d824b4b04c6c44e8e1cf2d282cabb1eab5f1df2652a65044be338da1558202c1"
+        }
+      }
+    },
+    "directions": {
+      "lines": [
+        "Perdona, ¿dónde está la estación?"
+      ],
+      "clips": {
+        "normal": {
+          "file": "directions-phrase-normal.mp3",
+          "sha256": "d0f6275748684c5a93774a167c40dcf69bcf5a22f719f7a4551b67bd1a0e8fdf"
+        },
+        "slow": {
+          "file": "directions-phrase-slow.mp3",
+          "sha256": "f6ffdd812427053147aa19257f6c66d774f88fcf057014bd05235c454244f1b1"
+        }
+      }
+    },
+    "a2-reschedule": {
+      "lines": [
+        "¿Te viene bien el jueves a las cinco?"
+      ],
+      "clips": {
+        "normal": {
+          "file": "a2-reschedule-phrase-normal.mp3",
+          "sha256": "455c4ee84406f377186134e07874e237580d47b95c85d1ebaba34c85efde78fc"
+        },
+        "slow": {
+          "file": "a2-reschedule-phrase-slow.mp3",
+          "sha256": "7dd36e0cf90ba532d8db3006c3f24714b029dac4cb522940c7439af0b902eb79"
+        }
+      }
+    },
+    "a2-order-mixup": {
+      "lines": [
+        "¿Podría cambiarlo, por favor?"
+      ],
+      "clips": {
+        "normal": {
+          "file": "a2-order-mixup-phrase-normal.mp3",
+          "sha256": "8f555add8b3505c09ee9096dab4b1c65c4acebebf5934f27591345160d402054"
+        },
+        "slow": {
+          "file": "a2-order-mixup-phrase-slow.mp3",
+          "sha256": "ac48501c0d439dac1d48b23bfe67cf08316948a74132d5eb686d56e36205e2f9"
+        }
+      }
+    },
+    "a2-yesterday": {
+      "lines": [
+        "Al final, las encontré en la bolsa."
+      ],
+      "clips": {
+        "normal": {
+          "file": "a2-yesterday-phrase-normal.mp3",
+          "sha256": "842f4456759d59c69886c8fa8bc039032ec8599661df4fc7812bbb18ab3820d2"
+        },
+        "slow": {
+          "file": "a2-yesterday-phrase-slow.mp3",
+          "sha256": "85c1444c5aa3a80386bf8159bfaf8efd5f54a133511beaece39dcff41c53ee95"
+        }
+      }
+    }
   }
 }

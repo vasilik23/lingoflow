@@ -69,7 +69,11 @@
       {% if review_ready %}
         <h2 tabindex="-1" autofocus>{{ ui.review_due }}</h2>
         <p>{{ labels.recall }}</p>
-        <details class="study-answer"><summary>{{ ui.show_answer }}</summary><p lang="es">{{ lesson.phrase }}</p></details>
+        <details class="study-answer">
+          <summary>{{ ui.show_answer }}</summary>
+          <p lang="es">{{ lesson.phrase }}</p>
+          {% include "partials/spanish_audio.html" with audio_suffix="-phrase" audio_button=ui.audio_phrase %}
+        </details>
         <form method="post">
           {% csrf_token %}
           <button type="submit" name="action" value="reviewed">{{ ui.reviewed }}</button>

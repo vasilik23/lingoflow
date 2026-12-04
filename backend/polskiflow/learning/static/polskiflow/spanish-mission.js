@@ -50,6 +50,8 @@
     player.addEventListener("ended", stop);
     player.addEventListener("error", () => { if (active && player.error) fail(); });
     window.addEventListener("pagehide", stop);
+    const disclosure = block.closest("details");
+    disclosure?.addEventListener("toggle", () => { if (!disclosure.open) stop(); });
 
     for (const button of buttons) {
       button.addEventListener("click", () => {

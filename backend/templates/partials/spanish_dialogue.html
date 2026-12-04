@@ -1,17 +1,6 @@
-{% load static %}
 <p>{{ labels.dialogue_guide }}</p>
-<div class="study-dialogue" data-spanish-audio data-unavailable="{{ ui.audio_unavailable }}">
+<div class="study-dialogue">
   <p lang="es" data-es-line><strong>{{ lesson.dialogue_es.0 }}</strong></p>
   <p lang="es" data-es-line>{{ lesson.dialogue_es.1 }}</p>
-  <audio preload="none" playsinline hidden data-spanish-player></audio>
-  {% with audio_base='polskiflow/audio/spanish/'|add:lesson.id %}
-  {% with normal=audio_base|add:'-normal.mp3' slow=audio_base|add:'-slow.mp3' %}
-  <div class="study-audio" data-spanish-audio-controls hidden>
-    <button class="compact-button secondary" type="button" data-spanish-rate="1" data-spanish-src="{% static normal %}?shell={{ pwa_shell_version }}" aria-pressed="false">{% include 'components/icon.html' with name='audio' %}<span>{{ ui.audio }}</span></button>
-    <button class="compact-button secondary" type="button" data-spanish-rate="0.72" data-spanish-src="{% static slow %}?shell={{ pwa_shell_version }}" aria-pressed="false">{% include 'components/icon.html' with name='clock' %}<span>{{ ui.audio_slow }}</span></button>
-    <p class="muted">{{ ui.audio_label }}</p>
-  </div>
-  {% endwith %}
-  {% endwith %}
-  <p role="status" data-spanish-audio-status></p>
+  {% include "partials/spanish_audio.html" with audio_suffix="" audio_button=ui.audio audio_label=ui.audio_label %}
 </div>
