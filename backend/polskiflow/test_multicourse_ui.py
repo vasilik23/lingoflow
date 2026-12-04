@@ -18,7 +18,7 @@ class MulticourseUITests(TestCase):
 
     def test_spanish_has_full_link_cards_and_native_radio_labels(self):
         self.sign_in("es")
-        for lesson in ("cafe", "introductions", "directions"):
+        for lesson in ("cafe", "introductions", "directions", "shopping", "time-transport"):
             url = reverse(f"spanish-{lesson}-pilot")
             catalog = self.client.get(reverse("learn-hub"))
             self.assertContains(catalog, f'<a class="task-card study-row" href="{url}">')

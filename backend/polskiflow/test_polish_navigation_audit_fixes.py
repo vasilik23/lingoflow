@@ -26,6 +26,8 @@ class PolishNavigationAuditTests(TestCase):
         for route in (
             "learning-space", "saved-learning", "lesson-notes", "collections", "collection-action",
             "spanish-introductions-pilot", "spanish-directions-pilot",
+            "spanish-shopping-pilot", "spanish-time-transport-pilot",
+            "spanish-a2-pharmacy", "spanish-a2-weekend-plans",
         ):
             self.assertEqual(navigation_section(route), "learn")
         page = self.client.get("/mistakes/")

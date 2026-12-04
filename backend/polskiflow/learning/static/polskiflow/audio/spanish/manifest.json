@@ -54,6 +54,38 @@
         }
       }
     },
+    "shopping": {
+      "lines": [
+        "Buenos días. ¿Qué desea?",
+        "Quisiera una barra de pan, por favor. ¿Cuánto cuesta?"
+      ],
+      "clips": {
+        "normal": {
+          "file": "shopping-normal.mp3",
+          "sha256": "ec108c119c0b9245e0563761aaf8582edc75e0658e6aa0d18203d8d7b9ca6d9d"
+        },
+        "slow": {
+          "file": "shopping-slow.mp3",
+          "sha256": "b7af951b077591438420eae2c9d04a71b5ae50231fc5281b14205ba355c80c36"
+        }
+      }
+    },
+    "time-transport": {
+      "lines": [
+        "Buenos días. ¿A qué hora sale el tren?",
+        "Sale a las diez y media. ¿Quiere un billete de ida?"
+      ],
+      "clips": {
+        "normal": {
+          "file": "time-transport-normal.mp3",
+          "sha256": "9bcf900022132156d045f8b09eb9aabff92e5ec8840a7ad8923c09eead87a9a0"
+        },
+        "slow": {
+          "file": "time-transport-slow.mp3",
+          "sha256": "758bcbca20c925377a083a79e5948b79688077c2c57a93e08d2e3e00a6244e14"
+        }
+      }
+    },
     "a2-reschedule": {
       "lines": [
         "¿Podemos cambiar la reunión? El martes tengo cita con el médico.",
@@ -99,6 +131,38 @@
         "slow": {
           "file": "a2-yesterday-slow.mp3",
           "sha256": "e8d44ca96e64f7d6dc234f34201658855c5129c590f00e932295aec51dec22e3"
+        }
+      }
+    },
+    "a2-pharmacy": {
+      "lines": [
+        "Buenos días. Desde ayer me duele la garganta y tengo un poco de fiebre.",
+        "Tome una pastilla cada ocho horas y beba mucha agua."
+      ],
+      "clips": {
+        "normal": {
+          "file": "a2-pharmacy-normal.mp3",
+          "sha256": "e3d41f0b62b6b7fd0fe51c728995db1735ee08610ea4edcdca7c79cba8f433a3"
+        },
+        "slow": {
+          "file": "a2-pharmacy-slow.mp3",
+          "sha256": "9cd6345975dc3e62d51908eb99459f96c25e83c3a0484cb09b7edd2c16727fd8"
+        }
+      }
+    },
+    "a2-weekend-plans": {
+      "lines": [
+        "¿Qué planes tienes para el sábado? ¿Vamos a la montaña?",
+        "Me encantaría, pero va a llover. Si llueve, podemos ir al cine."
+      ],
+      "clips": {
+        "normal": {
+          "file": "a2-weekend-plans-normal.mp3",
+          "sha256": "3d090ab65a04b6b1ced9fd488002c5877a290abd731930764b3c89d848fcd227"
+        },
+        "slow": {
+          "file": "a2-weekend-plans-slow.mp3",
+          "sha256": "9654d0f857ec41143abde43b5248ed7e5f04c5549234bea905e3ccb35e0dcd61"
         }
       }
     }
@@ -149,6 +213,36 @@
         }
       }
     },
+    "shopping": {
+      "lines": [
+        "Quisiera una barra de pan, por favor."
+      ],
+      "clips": {
+        "normal": {
+          "file": "shopping-phrase-normal.mp3",
+          "sha256": "81111a60cd6cb9fa2e8620a69c48a72b09c2fb42f18ce2272fb3b889cda10737"
+        },
+        "slow": {
+          "file": "shopping-phrase-slow.mp3",
+          "sha256": "0c95dcf9e3176f8528053658ffede771db08b29fa1b2b7d00d1e63b8d92ae04f"
+        }
+      }
+    },
+    "time-transport": {
+      "lines": [
+        "Un billete de ida, por favor."
+      ],
+      "clips": {
+        "normal": {
+          "file": "time-transport-phrase-normal.mp3",
+          "sha256": "a59f7909a08922add6e181c6502487277c05a6ebc49c8700e15662f426c6e430"
+        },
+        "slow": {
+          "file": "time-transport-phrase-slow.mp3",
+          "sha256": "ce1ffd4dbcedf08209cb175da2b03d8f28c1fa1bb5aeec497bcf000307877995"
+        }
+      }
+    },
     "a2-reschedule": {
       "lines": [
         "¿Te viene bien el jueves a las cinco?"
@@ -191,6 +285,36 @@
         "slow": {
           "file": "a2-yesterday-phrase-slow.mp3",
           "sha256": "85c1444c5aa3a80386bf8159bfaf8efd5f54a133511beaece39dcff41c53ee95"
+        }
+      }
+    },
+    "a2-pharmacy": {
+      "lines": [
+        "Tome una pastilla cada ocho horas."
+      ],
+      "clips": {
+        "normal": {
+          "file": "a2-pharmacy-phrase-normal.mp3",
+          "sha256": "549dd85e22ade6368daa0b5c5539c8aee96bf1074a99a1250add49fa850ddd9b"
+        },
+        "slow": {
+          "file": "a2-pharmacy-phrase-slow.mp3",
+          "sha256": "adbcc0fe81d0a6122b387db93393354a68f977fd4ff7a17d60bf1494c0f04d16"
+        }
+      }
+    },
+    "a2-weekend-plans": {
+      "lines": [
+        "Si llueve, podemos ir al cine."
+      ],
+      "clips": {
+        "normal": {
+          "file": "a2-weekend-plans-phrase-normal.mp3",
+          "sha256": "82f527a6c784f3dda23c6a1e988a1376b5fd7be295c6a6d8ca64bf390bb8ff88"
+        },
+        "slow": {
+          "file": "a2-weekend-plans-phrase-slow.mp3",
+          "sha256": "e82ed1f3abf190b8f204c0622d98d40bc6c1338638888b5d2313ef024d1aec0b"
         }
       }
     }
