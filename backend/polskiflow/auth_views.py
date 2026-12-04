@@ -18,7 +18,7 @@ from django.views.decorators.http import require_http_methods, require_POST
 from polskiflow.parallel_reads import parallel_reads
 from polskiflow.domain.mistake_review_focus import FOCUS_ID_BY_PROMPT, REVIEW_FOCUS
 from polskiflow.mistake_store import load_mistakes
-from polskiflow.learning.models import Question
+from polskiflow.mistake_catalog import reviewable_mistake_prompts
 from django.core import signing
 from polskiflow.b2_listening_store import load_listening_results, save_listening_result
 from polskiflow.domain.b2_listening_followup import attempt_state, grade as grade_b2_listening, followup as b2_listening_followup
@@ -604,30 +604,17 @@ def home(request: HttpRequest) -> HttpResponse:
         delta = weekly_mock_score["correct"] - previous_week_mock_score["correct"]
         weekly_mock_delta = f"{delta:+d}" if delta else "0"
     lesson_map = {item["id"]: item for item in catalog}
-    mistake_keys = {
-        (row["lesson_id"], row["question_position"])
-        for row in mistake_rows or ()
-        if isinstance(row, dict) and isinstance(row.get("lesson_id"), str)
-        and row["lesson_id"] in lesson_map and type(row.get("question_position")) is int
-    }
-    mistake_count = 0
+    mistakes = reviewable_mistake_prompts(mistake_rows)
+    mistake_count = len(mistakes)
     recommended_focus = None
-    if mistake_keys:
-        active_questions = Question.objects.filter(
-            lesson_id__in={lesson_id for lesson_id, _ in mistake_keys}, is_active=True,
-        ).values_list("lesson_id", "position", "prompt")
-        focus_counts = Counter()
-        for lesson_id, position, prompt in active_questions:
-            if (lesson_id, position) in mistake_keys:
-                mistake_count += 1
-                focus_id = FOCUS_ID_BY_PROMPT.get(prompt)
-                if focus_id:
-                    focus_counts[focus_id] += 1
-        if focus_counts:
-            focus_id = min(focus_counts, key=lambda key: (-focus_counts[key], key))
-            recommended_focus = {
-                "id": focus_id, "title": REVIEW_FOCUS[focus_id][0], "count": focus_counts[focus_id],
-            }
+    focus_counts = Counter(
+        FOCUS_ID_BY_PROMPT[prompt] for prompt in mistakes.values() if prompt in FOCUS_ID_BY_PROMPT
+    )
+    if focus_counts:
+        focus_id = min(focus_counts, key=lambda key: (-focus_counts[key], key))
+        recommended_focus = {
+            "id": focus_id, "title": REVIEW_FOCUS[focus_id][0], "count": focus_counts[focus_id],
+        }
     draft_lesson = lesson_map.get(draft.get("lesson_id")) if isinstance(draft, dict) else None
     resume_lesson = None
     if draft_lesson and draft_lesson["id"] not in dashboard.all_completed_lesson_ids:
@@ -707,7 +694,7 @@ def practice_hub(request: HttpRequest) -> HttpResponse:
     )
     now = timezone.localdate()
     due_words = count_due_words(words, now) if words is not None else None
-    mistake_count = _active_mistake_count(mistakes)
+    mistake_count = len(reviewable_mistake_prompts(mistakes))
     polish_exam_goal = request.supabase_user.polish_exam_goal
     recommendation = practice_recommendation(dashboard.level, now, excluded_topics)
     if recommendation and not polish_exam_goal and recommendation["href"].startswith("/exam/b1/"):
@@ -722,7 +709,8 @@ def practice_hub(request: HttpRequest) -> HttpResponse:
         "exclude_remote_work": "remote-work" in excluded_topics,
         "recommendation": recommendation,
         "polish_repeat_count": _combined_repeat_count(due_words, mistake_count, mistakes),
-        "polish_due_words": due_words or 0,
+        "polish_due_words": due_words,
+        "polish_mistake_count": mistake_count if mistakes is not None else None,
         "polish_exam_goal": polish_exam_goal,
         "polish_exam_goal_error": request.GET.get("exam_goal_error") == "1",
     }))
@@ -732,23 +720,6 @@ def _combined_repeat_count(due_words, mistake_count, mistakes):
     if due_words is None or mistakes is None:
         return None
     return due_words + mistake_count
-
-
-def _active_mistake_count(mistakes):
-    keys = {
-        (row["lesson_id"], row["question_position"])
-        for row in mistakes or ()
-        if isinstance(row, dict) and isinstance(row.get("lesson_id"), str)
-        and type(row.get("question_position")) is int
-    }
-    if not keys:
-        return 0
-    questions = Question.objects.filter(
-        lesson_id__in={item[0] for item in keys},
-        lesson__is_active=True,
-        is_active=True,
-    ).values_list("lesson_id", "position")
-    return sum(pair in keys for pair in questions)
 
 
 @require_browser_user

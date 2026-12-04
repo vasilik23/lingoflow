@@ -1,9 +1,11 @@
+from datetime import datetime, timezone as utc
 from unittest.mock import patch
 
 from django.test import TestCase
+from django.utils import timezone
 
 from polskiflow.auth import ACCESS_COOKIE, SupabaseAuthError, SupabaseUser
-from polskiflow.learning.models import Question
+from polskiflow.learning.models import Course, Lesson, Question, Topic
 from polskiflow.learning.templatetags.ui import navigation_section
 from polskiflow.progress_store import DashboardProgress
 
@@ -63,6 +65,56 @@ class PolishNavigationAuditTests(TestCase):
             load_words.return_value = None
             self.assertNotContains(self.client.get("/"), "Повторить ·")
             self.assertNotContains(self.client.get("/practice/"), "Повторить ·")
+
+    def test_review_count_and_actual_mistakes_ignore_archived_content(self):
+        def add_question(key, *, course_active=True, topic_active=True, lesson_active=True, question_active=True):
+            course = Course.objects.create(id=f"course-{key}", title="A1", level="A1", is_active=course_active)
+            topic = Topic.objects.create(id=f"topic-{key}", course=course, title="Review", is_active=topic_active)
+            lesson = Lesson.objects.create(id=f"lesson-{key}", topic=topic, title=key, plan_title=key,
+                                           kind="quiz", is_active=lesson_active)
+            Question.objects.create(lesson=lesson, position=0, prompt=key,
+                                    options=["dobrze", "źle"], correct=0, is_active=question_active)
+            return {"lesson_id": lesson.id, "question_position": 0}
+
+        active = add_question("current")
+        queue = [
+            add_question("hidden-course", course_active=False),
+            add_question("hidden-topic", topic_active=False),
+            add_question("hidden-lesson", lesson_active=False),
+            add_question("hidden-question", question_active=False),
+            {**active, "question_position": 99},
+            active, active,
+        ]
+        word = {"id": "due", "word": "słowo", "translation": "слово"}
+        with patch("polskiflow.auth_views.load_personal_words", return_value=[word]), patch(
+            "polskiflow.auth_views.load_mistakes", return_value=queue,
+        ), patch("polskiflow.mistake_views.load_mistakes", return_value=queue):
+            self.assertContains(self.client.get("/"), "Повторить · 2")
+            practice = self.client.get("/practice/")
+            self.assertContains(practice, "Повторить · 2")
+            self.assertContains(practice, "Работа над ошибками · 1")
+            self.assertContains(practice, "Повторение слов · 1")
+            notebook = self.client.get("/mistakes/")
+            self.assertEqual(notebook.context["mistake_count"], 1)
+            session = self.client.get("/mistakes/practice/")
+            self.assertEqual(session.context["remaining"], 1)
+            self.assertEqual(session.context["question"].prompt, "current")
+
+    def test_newly_due_word_at_warsaw_midnight_opens_from_today_and_practice(self):
+        # 00:30 in Warsaw, still the previous date in UTC.
+        now = datetime(2026, 12, 3, 23, 30, tzinfo=utc.utc)
+        due = {"id": "due", "word": "słowo", "translation": "слово", "next_review_date": "2026-12-04"}
+        later = {**due, "id": "later", "word": "jutro", "next_review_date": "2026-12-05"}
+        with timezone.override("Europe/Warsaw"), patch("django.utils.timezone.now", return_value=now), patch(
+            "polskiflow.auth_views.load_personal_words", return_value=[due, later],
+        ), patch("polskiflow.reading_views.load_personal_words", return_value=[due, later]), patch(
+            "polskiflow.auth_views.load_mistakes", return_value=[],
+        ):
+            self.assertContains(self.client.get("/"), "Повторить · 1")
+            self.assertContains(self.client.get("/practice/"), "Повторение слов · 1")
+            session = self.client.get("/dictionary/practice/")
+            self.assertEqual(session.context["total"], 1)
+            self.assertEqual(session.context["question"]["id"], "due")
 
     def test_exam_on_today_is_opt_in_not_a_side_effect_of_b1_level(self):
         dashboard = DashboardProgress("Learner", "B1", 0, frozenset(), True)
