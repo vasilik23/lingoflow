@@ -29,6 +29,22 @@ class MulticourseUITests(TestCase):
         self.assertNotContains(self.client.get(reverse("help-center")), 'href="/beta/"')
         self.assertContains(self.client.get(reverse("beta-center")), 'name="return_to" value="/beta/"')
 
+    def test_spanish_reuses_course_badge_and_audio_control_row(self):
+        self.sign_in("es")
+        for name in ("home", "learn-hub", "practice-hub", "profile", "spanish-a2-reschedule"):
+            self.assertContains(self.client.get(reverse(name)), 'class="pill study-course-badge"', count=1)
+        lesson = self.client.get(reverse("spanish-cafe-pilot"))
+        self.assertContains(lesson, 'class="study-audio" data-spanish-audio-controls hidden')
+        self.assertContains(lesson, 'data-spanish-rate="0.72"')
+
+    def test_polish_primary_daily_action_has_no_separate_duration_column(self):
+        self.sign_in("pl")
+        screen = self.client.get(reverse("home"))
+        self.assertContains(screen, 'class="pill study-course-badge"', count=1)
+        self.assertContains(screen, 'class="compact-button daily-action"')
+        self.assertNotContains(screen, "daily-action-duration")
+        self.assertContains(screen, "daily-secondary-actions")
+
     def test_spanish_account_shares_navigation_without_polish_sections(self):
         self.sign_in("es")
         for name in ("profile", "system-settings", "account-security"):

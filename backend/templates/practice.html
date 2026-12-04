@@ -12,14 +12,14 @@
       <h2 id="daily-review-title">{% translate "Повторить" %}{% if polish_repeat_count %} · {{ polish_repeat_count }}{% endif %}</h2>
     </div>
     <div class="practice-quick-links">
-      <a href="{% url 'mistake-notebook' %}"><span aria-hidden="true">↻</span>{% translate "Работа над ошибками" %}{% if polish_mistake_count %} · {{ polish_mistake_count|ui_text }}{% endif %}</a>
+      <a href="{% url 'mistake-notebook' %}"><span aria-hidden="true">{% include 'components/icon.html' with name='repeat' %}</span>{% translate "Работа над ошибками" %}{% if polish_mistake_count %} · {{ polish_mistake_count|ui_text }}{% endif %}</a>
       <a href="{% url 'dictionary-practice' %}?from=practice"><span aria-hidden="true">{% include 'components/icon.html' with name='words' %}</span>{% translate "Повторение слов" %}{% if polish_due_words %} · {{ polish_due_words|ui_text }}{% endif %}</a>
     </div>
   </section>
 
   {% if recommendation %}
     <a class="practice-hub-card practice-card--violet practice-recommendation" href="{{ recommendation.href }}" aria-labelledby="practice-recommendation-title">
-      <span class="practice-card-icon" aria-hidden="true">↗</span>
+      <span class="practice-card-icon" aria-hidden="true">{% include 'components/icon.html' with name='target' %}</span>
       <span class="practice-card-badge">{% translate "Рекомендация на сегодня" %}</span>
       <div><h2 id="practice-recommendation-title">{{ recommendation.title|ui_text }}</h2></div>
       <span class="practice-card-action">{% translate "Начать занятия" %} <b aria-hidden="true">→</b></span>
@@ -39,7 +39,7 @@
       <span class="practice-card-action">{% translate "Открыть подготовку" %} <b aria-hidden="true">→</b></span>
     </a>
     <a class="practice-hub-card practice-card--amber" href="{% url 'diagnostic' %}">
-      <span class="practice-card-icon" aria-hidden="true">◎</span>
+      <span class="practice-card-icon" aria-hidden="true">{% include 'components/icon.html' with name='checklist' %}</span>
       <span class="practice-card-badge">{% translate "Ориентир · без оценки" %}</span>
       <div><h2>{% translate "Карта навыков" %}</h2><p>{% translate "Осторожная самооценка и короткая проба без записи результата и заявлений о CEFR." %}</p></div>
       <span class="practice-card-action">{% translate "Оценить навыки" %} <b aria-hidden="true">→</b></span>

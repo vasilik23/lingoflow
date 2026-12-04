@@ -6,7 +6,11 @@
 <div class="lesson-shell spanish-lesson">
   <header class="lesson-header">
     <a class="back-button" href="{% if study_mode.selected.code == 'es' %}{% url 'learn-hub' %}{% if lesson.level == 'A2' %}#study-level-A2{% endif %}{% else %}{% url 'home' %}{% endif %}" aria-label="{% if study_mode.selected.code == 'es' %}{{ ui.back }}{% else %}{% translate 'Вернуться к польскому' %}{% endif %}">←</a>
-    <span class="lesson-session-meta">{{ ui.lesson_title }}{% if not open_to_learners %} · {% translate "Закрытый пилот" %}{% elif study_mode.selected.code != "es" %} · {% translate "Пробный урок" %}{% endif %}</span>
+    {% if study_mode.selected.code == "es" and open_to_learners %}
+      {% include "partials/study_course_badge.html" with level=lesson.level label=ui.lesson_title %}
+    {% else %}
+      <span class="lesson-session-meta">{{ ui.lesson_title }}{% if not open_to_learners %} · {% translate "Закрытый пилот" %}{% else %} · {% translate "Пробный урок" %}{% endif %}</span>
+    {% endif %}
   </header>
   <section class="card lesson-workspace" aria-labelledby="cafe-title">
     {% if sync_error %}<p role="alert" class="form-error">{{ ui.sync_error }}</p>{% endif %}
