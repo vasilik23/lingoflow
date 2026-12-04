@@ -3,6 +3,7 @@
 import re
 import unicodedata
 from datetime import timedelta
+from functools import partial
 from django.core import signing
 from urllib.parse import urlencode
 
@@ -32,6 +33,7 @@ from polskiflow.domain.reading_catalog import (
     filter_reading_texts,
 )
 from polskiflow.progress_store import load_dashboard_progress, save_lesson_completion
+from polskiflow.parallel_reads import parallel_reads
 from polskiflow.reading_bookmark_store import load_reading_bookmarks, set_reading_bookmark
 from polskiflow.collection_store import load_collection_summaries
 from polskiflow.news_feed import CATEGORIES, CATEGORY_IDS, latest_official_news
@@ -58,10 +60,10 @@ def reading_library(request: HttpRequest) -> HttpResponse:
     if selected_category in CATEGORY_IDS:
         return redirect(f"/news/?{urlencode({'category': selected_category})}")
     fallback_name = (request.supabase_user.email or "ученик").split("@", 1)[0]
-    dashboard = load_dashboard_progress(
-        request.supabase_access_token,
-        request.supabase_user.id,
-        fallback_name,
+    token, owner = request.supabase_access_token, request.supabase_user.id
+    dashboard, bookmarks = parallel_reads(
+        partial(load_dashboard_progress, token, owner, fallback_name),
+        partial(load_reading_bookmarks, token, owner),
     )
     selected_level = select_cefr_level(request, dashboard.level)
     texts = reading_texts()
@@ -92,7 +94,6 @@ def reading_library(request: HttpRequest) -> HttpResponse:
         topic_id=filters["topic"],
         duration=filters["duration"],
     )
-    bookmarks = load_reading_bookmarks(request.supabase_access_token, request.supabase_user.id)
     saved_only = request.GET.get("saved") == "1"
     for text in filtered_texts:
         text["saved"] = text["id"] in (bookmarks or set())
@@ -162,8 +163,11 @@ def reader(request: HttpRequest, text_id: str) -> HttpResponse:
         if isinstance(comprehension_lesson_id, str) and comprehension_lesson_id
         else None
     )
-    bookmarks = load_reading_bookmarks(request.supabase_access_token, request.supabase_user.id)
-    collections = load_collection_summaries(request.supabase_access_token, request.supabase_user.id)
+    token, owner = request.supabase_access_token, request.supabase_user.id
+    bookmarks, collections = parallel_reads(
+        partial(load_reading_bookmarks, token, owner),
+        partial(load_collection_summaries, token, owner),
+    )
     paragraphs = _tokenize(text.paragraphs, text.glossary, text.id)
     matched_words = {token.get("glossary_word", token["word"]) for paragraph in paragraphs for token in paragraph if token.get("translation")}
     glossary_words = [

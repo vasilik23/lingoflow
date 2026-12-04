@@ -3,6 +3,7 @@
 import json
 from dataclasses import dataclass
 from datetime import datetime, timedelta, timezone
+from functools import partial
 from urllib.error import HTTPError, URLError
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
@@ -12,6 +13,7 @@ from django.conf import settings
 from polskiflow.domain.progress import current_streak
 from polskiflow.domain.lesson_results import LessonResult
 from polskiflow.domain.daily_goal import minutes_from_legacy_lessons, legacy_lessons_from_minutes
+from polskiflow.parallel_reads import parallel_reads
 
 
 @dataclass(frozen=True)
@@ -72,20 +74,24 @@ def load_dashboard_progress(
     if not _configured(access_token):
         return _empty_dashboard(fallback_name)
 
-    profile = _get_rows(
-        "profiles",
-        {"select": "display_name,level,daily_goal_lessons,daily_goal_minutes", "id": f"eq.{user_id}", "limit": "1"},
-        access_token,
-    )
-    completions = _get_rows(
-        "lesson_completions",
-        {
-            "select": "lesson_id,plan_date,cards_total,cards_known",
-            "user_id": f"eq.{user_id}",
-            "order": "plan_date.desc",
-            "limit": "1500",
-        },
-        access_token,
+    profile, completions = parallel_reads(
+        partial(
+            _get_rows,
+            "profiles",
+            {"select": "display_name,level,daily_goal_lessons,daily_goal_minutes", "id": f"eq.{user_id}", "limit": "1"},
+            access_token,
+        ),
+        partial(
+            _get_rows,
+            "lesson_completions",
+            {
+                "select": "lesson_id,plan_date,cards_total,cards_known",
+                "user_id": f"eq.{user_id}",
+                "order": "plan_date.desc",
+                "limit": "1500",
+            },
+            access_token,
+        ),
     )
     profile_row = profile[0] if profile else {}
     completion_rows = completions or []

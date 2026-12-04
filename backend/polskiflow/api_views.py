@@ -1,7 +1,7 @@
 """Versioned API contracts for separate clients."""
 
 from datetime import date, timedelta
-from functools import wraps
+from functools import partial, wraps
 
 import json
 import re
@@ -36,6 +36,7 @@ from polskiflow.lesson_draft_store import delete_lesson_draft, load_latest_lesso
 from polskiflow.news_feed import CATEGORIES, CATEGORY_IDS, latest_official_news
 from polskiflow.domain.daily_goal import DAILY_GOAL_MINUTES, minutes_from_legacy_lessons, legacy_lessons_from_minutes
 from polskiflow.progress_store import load_completion_history, load_dashboard_progress, record_lesson_result_event, save_profile_settings
+from polskiflow.parallel_reads import parallel_reads
 from polskiflow.privacy_export_store import load_privacy_export
 from polskiflow.reading_bookmark_store import load_reading_bookmarks, set_reading_bookmark
 from polskiflow.reminder_preference_store import load_reminder_preferences, save_reminder_preferences
@@ -644,11 +645,13 @@ def learner_today_v1(request):
         return _error_response("validation_error", "minutes must be one of 10, 15, 30", 400)
     plan_minutes = int(raw_minutes) if raw_minutes is not None else None
     user = request.supabase_user
-    progress = load_dashboard_progress(
-        request.supabase_access_token, user.id, (user.email or "learner").split("@", 1)[0]
+    token, owner = request.supabase_access_token, user.id
+    fallback_name = (user.email or "learner").split("@", 1)[0]
+    progress, words, draft_result = parallel_reads(
+        partial(load_dashboard_progress, token, owner, fallback_name),
+        partial(load_personal_words, token, owner),
+        partial(load_latest_lesson_draft_result, token, owner),
     )
-    words = load_personal_words(request.supabase_access_token, user.id)
-    draft_result = load_latest_lesson_draft_result(request.supabase_access_token, user.id)
     data = _build_today_data(progress, words, draft_result, time_budget_minutes=plan_minutes)
     if data is None:
         return _unavailable_response("learner-today")
@@ -706,13 +709,12 @@ def learner_bootstrap_v1(request):
     if not _valid_bearer(request):
         return _error_response("bearer_required", "A valid Bearer token is required", 401)
     user = request.supabase_user
+    token, owner = request.supabase_access_token, user.id
     fallback_name = (user.email or "learner").split("@", 1)[0]
-    progress = load_dashboard_progress(
-        request.supabase_access_token, user.id, fallback_name
-    )
-    words = load_personal_words(request.supabase_access_token, user.id)
-    draft_result = load_latest_lesson_draft_result(
-        request.supabase_access_token, user.id
+    progress, words, draft_result = parallel_reads(
+        partial(load_dashboard_progress, token, owner, fallback_name),
+        partial(load_personal_words, token, owner),
+        partial(load_latest_lesson_draft_result, token, owner),
     )
     today = _build_today_data(progress, words, draft_result)
     if today is None:
@@ -753,11 +755,12 @@ def learner_achievements_v1(request):
     if not _valid_bearer(request):
         return _error_response("bearer_required", "A valid Bearer token is required", 401)
     user = request.supabase_user
+    token, owner = request.supabase_access_token, user.id
     fallback_name = (user.email or "learner").split("@", 1)[0]
-    progress = load_dashboard_progress(
-        request.supabase_access_token, user.id, fallback_name
+    progress, words = parallel_reads(
+        partial(load_dashboard_progress, token, owner, fallback_name),
+        partial(load_personal_words, token, owner),
     )
-    words = load_personal_words(request.supabase_access_token, user.id)
     if not progress.available or words is None:
         return _unavailable_response("learner-achievements")
     lesson_ids = {item["id"] for item in tasks()}

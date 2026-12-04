@@ -57,6 +57,7 @@
 {% load static i18n ui %}
 <script src="{% static 'polskiflow/result-queue.js' %}?shell={{ pwa_shell_version }}" defer></script>
 <script src="{% static 'polskiflow/lesson-result-sync.js' %}?shell={{ pwa_shell_version }}" defer></script>
+<script src="{% static 'polskiflow/lesson-partial.js' %}?shell={{ pwa_shell_version }}" defer></script>
 <script>
   (function () {
   const ui = (typeof window !== "undefined" && window.PolskiFlowI18n?.t) || ((text, ...values) => Array.isArray(text) ? text.map((part, i) => part + (values[i] ?? "")).join("") : text);
@@ -114,6 +115,7 @@
     }
 
     initBuilder(document);
+    document.addEventListener("htmx:afterSwap", function (event) { initBuilder(event.target); });
   }());
 </script>
 {% endblock %}

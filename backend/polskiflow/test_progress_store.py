@@ -27,7 +27,9 @@ class ProgressStoreTests(SimpleTestCase):
         lessons = [{'id': 'bio-quiz', 'level': 'B1', 'kind': 'quiz', 'title': 'Quiz', 'minutes': 5}]
         for known in (0, 10):
             result = {'lesson_id': 'bio-quiz', 'plan_date': '2026-10-14', 'cards_total': 10, 'cards_known': known}
-            rows.side_effect = [[{'level': 'B1'}], [result, {**result, 'plan_date': '2026-10-15'}]]
+            rows.side_effect = lambda table, *_args, r=result: (
+                [{'level': 'B1'}] if table == 'profiles' else [r, {**r, 'plan_date': '2026-10-15'}]
+            )
             dashboard = load_dashboard_progress('access', 'qa-owner', 'QA')
             self.assertEqual(dashboard.recent_completion_results, (result,))
             latest = latest_completions(dashboard.recent_completion_results, today.return_value)['bio-quiz']
@@ -187,10 +189,13 @@ class ProgressStoreTests(SimpleTestCase):
                 {"lesson_id": "grammar", "plan_date": "2026-08-16", "cards_total": 5, "cards_known": 2},
             ]
         ).encode()
-        mocked_urlopen.return_value.__enter__.side_effect = [
-            profile_response,
-            completions_response,
-        ]
+        def open_url(request, **_kwargs):
+            cm = MagicMock()
+            cm.__enter__.return_value = (
+                profile_response if "/rest/v1/profiles?" in request.full_url else completions_response
+            )
+            return cm
+        mocked_urlopen.side_effect = open_url
 
         dashboard = load_dashboard_progress("access", "user-123", "learner")
 
@@ -252,10 +257,13 @@ class ProgressStoreTests(SimpleTestCase):
                 {"lesson_id": "too-old", "plan_date": "2026-08-03"},
             ]
         ).encode()
-        mocked_urlopen.return_value.__enter__.side_effect = [
-            profile_response,
-            completions_response,
-        ]
+        def open_url(request, **_kwargs):
+            cm = MagicMock()
+            cm.__enter__.return_value = (
+                profile_response if "/rest/v1/profiles?" in request.full_url else completions_response
+            )
+            return cm
+        mocked_urlopen.side_effect = open_url
 
         dashboard = load_dashboard_progress("access", "user-123", "learner")
 
