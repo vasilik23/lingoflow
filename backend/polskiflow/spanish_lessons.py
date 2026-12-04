@@ -232,6 +232,67 @@ YESTERDAY = Mission(
 LESSONS = (CAFE, INTRODUCTIONS, DIRECTIONS, MEETING, ORDER, YESTERDAY)
 BY_ID = {lesson.id: lesson for lesson in LESSONS}
 
+# One takeaway for the initial question and one for the recovery question.
+ANSWER_FEEDBACK = {
+    "cafe": {
+        "ru": ("Con leche значит «с молоком». Café solo подадут без молока.",
+               "Con limón значит «с лимоном». Con добавляет к заказу то, что названо дальше."),
+        "pl": ("Con leche znaczy „z mlekiem”. Café solo podaje się bez mleka.",
+               "Con limón znaczy „z cytryną”. Con pokazuje, co ma być dodane do zamówienia."),
+        "en": ("Con leche means “with milk”. Café solo is served without milk.",
+               "Con limón means “with lemon”. Use con to say what you want added."),
+    },
+    "introductions": {
+        "ru": ("Me llamo Pablo значит «Меня зовут Пабло». ¿Cómo te llamas? спрашивает имя собеседника.",
+               "Mucho gusto значит «Приятно познакомиться». Так можно ответить после знакомства."),
+        "pl": ("Me llamo Pablo znaczy „Mam na imię Pablo”. ¿Cómo te llamas? to pytanie o imię rozmówcy.",
+               "Mucho gusto znaczy „Miło cię poznać”. Tak możesz odpowiedzieć, gdy ktoś się przedstawia."),
+        "en": ("Me llamo Pablo means “My name is Pablo”. ¿Cómo te llamas? asks the other person's name.",
+               "Mucho gusto means “Nice to meet you”. You can say it after someone introduces themselves."),
+    },
+    "directions": {
+        "ru": ("La estación значит «вокзал», а el museo значит «музей». ¿Dónde está…? спрашивает, где находится место.",
+               "A la derecha значит «направо», а a la izquierda значит «налево»."),
+        "pl": ("La estación to „dworzec”, a el museo to „muzeum”. ¿Dónde está…? to pytanie o położenie miejsca.",
+               "A la derecha znaczy „w prawo”. A la izquierda znaczy „w lewo”."),
+        "en": ("La estación means “the station”, not “the museum”. ¿Dónde está…? asks where a place is.",
+               "A la derecha means “to the right”. A la izquierda means “to the left”."),
+    },
+    "a2-reschedule": {
+        "ru": ("Tengo cita con el médico значит «У меня приём у врача». Это причина переноса.",
+               "El miércoles a las cuatro значит «в среду в четыре». Вторник был исходным днём встречи."),
+        "pl": ("Tengo cita con el médico znaczy „Mam wizytę u lekarza”. To powód przełożenia spotkania.",
+               "El miércoles a las cuatro to „w środę o czwartej”. Wtorek był pierwotnym terminem."),
+        "en": ("Tengo cita con el médico means “I have a doctor's appointment”. That's why the meeting has to move.",
+               "El miércoles a las cuatro means “Wednesday at four”. Tuesday was the original day."),
+    },
+    "a2-order-mixup": {
+        "ru": ("Pedí una sopa: клиент заказал суп. Me trajo una ensalada: ему принесли салат.",
+               "Ahora le traigo la sopa значит «Сейчас принесу вам суп». Официант заменит блюдо."),
+        "pl": ("Pedí una sopa: klient zamówił zupę. Me trajo una ensalada: podano mu sałatkę.",
+               "Ahora le traigo la sopa znaczy „Zaraz podam panu/pani zupę”. Kelner wymieni danie."),
+        "en": ("Pedí una sopa: the customer ordered soup. Me trajo una ensalada: the server brought a salad.",
+               "Ahora le traigo la sopa means “I'll bring you the soup now”. The server is replacing the dish."),
+    },
+    "a2-yesterday": {
+        "ru": ("Perdí el autobús значит «Я пропустил автобус». Поэтому человек опоздал на работу.",
+               "Después значит «потом». Фраза Después hablé con mi jefe рассказывает, что случилось дальше."),
+        "pl": ("Perdí el autobús znaczy „Nie zdążyłem na autobus”. Dlatego ta osoba spóźniła się do pracy.",
+               "Después znaczy „później”. Zdanie Después hablé con mi jefe opisuje, co wydarzyło się potem."),
+        "en": ("Perdí el autobús means “I missed the bus”. That's why the speaker was late for work.",
+               "Después means “next” or “afterwards”. Después hablé con mi jefe tells us what happened next."),
+    },
+}
+
+
+def answer_feedback(lesson, question):
+    index = {"start": 0, "retry": 1}.get(question)
+    if index is None:
+        return ""
+    translations = ANSWER_FEEDBACK[lesson.id]
+    return translations.get(interface_language(), translations["ru"])[index]
+
+
 UI = {
     "ru": {
         "back": "К урокам", "continue_lesson": "Продолжить урок", "step_choice": "Шаг 1 из 3 · Выбери ответ", "step_write": "Шаг 2 из 3 · Напиши свой ответ",
@@ -240,7 +301,7 @@ UI = {
         "privacy": "Самопроверка: ответ не отправляется и не оценивается автоматически. Черновик хранится только до закрытия вкладки.",
         "review_title": "Испанское повторение", "review_due": "Пора повторить фразу", "empty": "Пока нет сохранённой фразы.",
         "saved_date": "Фраза сохранена для повторения:", "show_answer": "Показать ответ", "reviewed": "Повторил", "again": "Пройти ещё раз",
-        "compare": "Сравнить с примером", "check": "Проверить ответ", "correct": "Верно. Теперь составь свою фразу.",
+        "compare": "Сравнить с примером", "check": "Проверить ответ", "correct_label": "Верно.", "write_next": "Теперь составь свою фразу.",
         "audio": "Прослушать диалог", "audio_phrase": "Прослушать фразу", "audio_slow": "Медленнее", "audio_label": "Сначала послушай. Если нужно, открой текст диалога.",
         "transcript": "Текст диалога",
         "audio_unavailable": "Не удалось воспроизвести запись. Попробуй ещё раз.",
@@ -257,7 +318,7 @@ UI = {
         "privacy": "Samodzielna ocena: tekst nie jest wysyłany ani oceniany automatycznie. Szkic znika po zamknięciu karty.",
         "review_title": "Powtórka hiszpańskiego", "review_due": "Czas powtórzyć zwrot", "empty": "Nie masz jeszcze zapisanego zwrotu.",
         "saved_date": "Zwrot jest zapisany do powtórki:", "show_answer": "Pokaż odpowiedź", "reviewed": "Oznacz jako powtórzone", "again": "Przejdź ponownie",
-        "compare": "Porównaj z przykładem", "check": "Sprawdź odpowiedź", "correct": "Dobrze. Teraz ułóż własne zdanie.",
+        "compare": "Porównaj z przykładem", "check": "Sprawdź odpowiedź", "correct_label": "Dobrze.", "write_next": "Teraz ułóż własne zdanie.",
         "audio": "Odtwórz dialog", "audio_phrase": "Odtwórz zwrot", "audio_slow": "Wolniej", "audio_label": "Najpierw posłuchaj. W razie potrzeby otwórz tekst dialogu.",
         "transcript": "Tekst dialogu",
         "audio_unavailable": "Nie udało się odtworzyć nagrania. Spróbuj ponownie.",
@@ -274,7 +335,7 @@ UI = {
         "privacy": "Self-check: your answer is not sent or graded automatically. The draft stays until you close this tab.",
         "review_title": "Spanish review", "review_due": "Time to review the phrase", "empty": "You haven't saved a phrase yet.",
         "saved_date": "The phrase is saved for Spanish review:", "show_answer": "Show answer", "reviewed": "Mark as reviewed", "again": "Do the lesson again",
-        "compare": "Compare with an example", "check": "Check answer", "correct": "Correct. Now make up a phrase of your own.",
+        "compare": "Compare with an example", "check": "Check answer", "correct_label": "Correct.", "write_next": "Now make up a phrase of your own.",
         "audio": "Play the dialogue", "audio_phrase": "Play the phrase", "audio_slow": "Slower", "audio_label": "Listen first. Open the transcript if you need it.",
         "transcript": "Dialogue transcript",
         "audio_unavailable": "Could not play the recording. Try again.",
@@ -292,9 +353,9 @@ def ui_copy(lesson=CAFE):
     ui = dict(UI.get(language, UI["ru"]))
     ui["lesson_title"] = ui["lesson_title"].format(level=lesson.level)
     if lesson.level != "A1":
-        ui["correct"] = {
-            "ru": "Верно. Теперь напиши свой ответ.",
-            "pl": "Dobrze. Teraz napisz własną odpowiedź.",
-            "en": "Correct. Now write your own response.",
-        }.get(language, "Верно. Теперь напиши свой ответ.")
+        ui["write_next"] = {
+            "ru": "Теперь напиши свой ответ.",
+            "pl": "Teraz napisz własną odpowiedź.",
+            "en": "Now write your own response.",
+        }.get(language, "Теперь напиши свой ответ.")
     return ui

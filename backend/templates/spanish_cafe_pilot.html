@@ -44,7 +44,7 @@
       </form>
     {% elif phase == "write" %}
       <p class="progress-label">{{ ui.step_write }}</p>
-      <p role="status" tabindex="-1" autofocus>{{ ui.correct }}</p>
+      <p role="status" tabindex="-1" autofocus>{% if answer_feedback %}{{ ui.correct_label }} {{ answer_feedback }} {% endif %}{{ ui.write_next }}</p>
       <label for="cafe-draft">{{ labels.write_prompt }}</label>
       <p class="muted" id="cafe-draft-privacy">{{ ui.privacy }}</p>
       <textarea id="cafe-draft" rows="3" lang="es" autocomplete="off" maxlength="400" data-spanish-draft="{{ draft_key }}" aria-describedby="cafe-draft-privacy" placeholder="{{ ui.placeholder }}"></textarea>

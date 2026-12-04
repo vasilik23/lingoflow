@@ -10,7 +10,7 @@
     <h1 id="spanish-demo-title">{{ labels.title }}</h1>
     <p>{{ ui.guest }}</p>
     {% include "partials/spanish_dialogue.html" %}
-    {% if result == "correct" %}<p class="study-feedback study-feedback-correct" role="status" tabindex="-1" autofocus>{% if request.supabase_user %}{{ ui.correct }}{% else %}{{ ui.guest_done }}{% endif %}</p>{% endif %}
+    {% if result == "correct" %}<p class="study-feedback study-feedback-correct" role="status" tabindex="-1" autofocus>{% if request.supabase_user %}{{ ui.write_next }}{% else %}{{ ui.guest_done }}{% endif %} {{ answer_feedback }}</p>{% endif %}
     {% if result == "wrong" %}<p class="study-feedback study-feedback-retry" role="status" tabindex="-1" autofocus>{{ ui.guest_wrong }}</p>{% endif %}
     {% if result != "correct" %}
       <form method="post" class="public-demo-form">
