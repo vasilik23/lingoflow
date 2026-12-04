@@ -1,5 +1,5 @@
 {
-  "engine": "Piper 1.8.0",
+  "engine": "Piper 1.9.0",
   "voice": "pl_PL-bass-high",
   "model_source": "https://huggingface.co/blackbartblues/piper-pl-bass-high",
   "model_revision": "d38fb15ed4eec60c124e3da1fd67359af771c3dc",
@@ -11,10 +11,10 @@
     "codec": "AAC",
     "bitrate": 64000
   },
-  "created_at": "2026-10-21",
+  "created_at": "2026-12-04",
   "origin": "original",
   "created_for": "LingoFlow",
-  "verification": "exact transcript input and media decode; independent pronunciation review pending",
+  "verification": "exact transcript input; independent pronunciation review pending",
   "clips": {
     "b1-b1-weekly-v1-full": {
       "path": "polskiflow/audio/library/b1-b1-weekly-v1-full.m4a",
@@ -192,63 +192,63 @@
     },
     "reading-c11-tekst-full": {
       "path": "polskiflow/audio/library/reading-c11-tekst-full.m4a",
-      "transcript_sha256": "370982097723fd0fa24f6a6fa1f77f941aa89c1eac00eb96e5e8b0d4c683402b",
-      "sha256": "34e42bfeac0bf43d09674b8315c48418ed6f61e1577b7b3caeb74dffda121964",
-      "duration_seconds": 29.141043083900225
+      "transcript_sha256": "d61b6eedcac469cda82e3d41f4e3c682191364d87a507383987079078b6f54ab",
+      "sha256": "a2d23ab8676730ebbc3d013241b609834cd4fef63d13e32528cc70addc6e534b",
+      "duration_seconds": 85.7512925170068
     },
     "reading-c110-tekst-full": {
       "path": "polskiflow/audio/library/reading-c110-tekst-full.m4a",
-      "transcript_sha256": "97471f64edec35f980e9f5386eade3afa34ca31ff2bea9e121138c76c27318b6",
-      "sha256": "7fd9903e90980e5214a0d4928047a9e8b9b4637761410989e7311b248ecf58e5",
-      "duration_seconds": 38.846984126984125
+      "transcript_sha256": "6c01f9aacbf73a6874a3f2ab2126f4b2d816039d4a91307e87e56d620ad93ab8",
+      "sha256": "68bbd643b321bae767145accc78fe1e31368e06e08a2e0dc8fb4adc3224ed111",
+      "duration_seconds": 91.47501133786848
     },
     "reading-c12-tekst-full": {
       "path": "polskiflow/audio/library/reading-c12-tekst-full.m4a",
-      "transcript_sha256": "943063251259b4797d0f927614b364575070da980f86fc29e2f09f4d4da67caf",
-      "sha256": "d55a09efa4dba1753173a03e876e0e40a0d84e77e71b21d038341896a3cc4f66",
-      "duration_seconds": 32.46149659863946
+      "transcript_sha256": "f2d0fd4af19112b8d48cc2965f77d08d3c54b4cc814c17aeae42254cac37cfdf",
+      "sha256": "b0833f1b1b4fafe1dbbb3ac3ec39a670bf875f6a808b1f774ee217564b762786",
+      "duration_seconds": 86.61043083900226
     },
     "reading-c13-tekst-full": {
       "path": "polskiflow/audio/library/reading-c13-tekst-full.m4a",
-      "transcript_sha256": "f45ceb81009269206aadd039b54768cfc28c5db22e3452c04ba3361c075bc7e6",
-      "sha256": "00b9ee8991a3dacc47354a0e62b6f0defd3c48f9a57fddd7987ec0bea969f28d",
-      "duration_seconds": 30.37170068027211
+      "transcript_sha256": "9bb8bb4951d2b6add948971a90b404ca087d54482ea6dbfee8036261e8809a44",
+      "sha256": "d33d77857b1e18db2742e0c7857070cbec5d3cda8dfb8a3b79296b0fe4665668",
+      "duration_seconds": 86.20408163265306
     },
     "reading-c14-tekst-full": {
       "path": "polskiflow/audio/library/reading-c14-tekst-full.m4a",
-      "transcript_sha256": "8eef2b862371d26178fd59c18cc3d57bc4e21d7f82659c9201deb7569abadc81",
-      "sha256": "b9ee3a7887d52daf880ccb4e6a12d0b116448fa1a50754d6c11416be28955b24",
-      "duration_seconds": 32.02031746031746
+      "transcript_sha256": "3de2cf1e436b388b0b4a5c2db861048e60eb8f12e4924d0e60e70d69a9bad9c1",
+      "sha256": "fc4c6cf023993affd37e3bc8cfe345cdd065822f02fe73a2423ad8b83e3babaa",
+      "duration_seconds": 90.74358276643991
     },
     "reading-c15-tekst-full": {
       "path": "polskiflow/audio/library/reading-c15-tekst-full.m4a",
-      "transcript_sha256": "6982f66966615ad1a460f43bbd9fa6da7accf765c65c4b008c76de880a4d2e47",
-      "sha256": "91cb82fcab4c12b4729854e5493eeea2979b5d91e94f0ab783374dc52658e520",
-      "duration_seconds": 35.80517006802721
+      "transcript_sha256": "f25aa93a5397056448e0ef7c60071abfc9a0e5de491efcdd7e1bb33d7103b3f6",
+      "sha256": "3525c9cbc0c8a95804be2c8779f1d40616ba02c1f1fc4187127077c2e2e695ec",
+      "duration_seconds": 87.260589569161
     },
     "reading-c16-tekst-full": {
       "path": "polskiflow/audio/library/reading-c16-tekst-full.m4a",
-      "transcript_sha256": "cdb05737a35671eaeb6a020e0b0c868e5ebffab23d9ea9be189c23347bc14bd4",
-      "sha256": "047f2f0f98c4b6777ccfeb3180e8cdde05bfd5014a663fc1bda0803826e8c478",
-      "duration_seconds": 38.01106575963719
+      "transcript_sha256": "079749c6f32ea815bb6b4cbc78b8551cf9f4e3852c47e7fc9f1e51a8b06f6da1",
+      "sha256": "2bf0a9d64e98bf9e41798ca6715a5e37667a786b477c98900ca2fd73c5587e62",
+      "duration_seconds": 93.27455782312926
     },
     "reading-c17-tekst-full": {
       "path": "polskiflow/audio/library/reading-c17-tekst-full.m4a",
-      "transcript_sha256": "a37a2c608decf6ceff4f4a824dde129ee2ce158f8aa8706f3fc454fce5b40b62",
-      "sha256": "f7f031b8a0b7c188feb5afa535dad93f49222d26fa01afb7d53418ca50a7c255",
-      "duration_seconds": 37.72081632653061
+      "transcript_sha256": "935e170d8753a2bb418f33fa259117a635a24ab51147ebffb4ebfe1afbacc423",
+      "sha256": "8a5aa27ba65434775d583868e9618c4b8d030dc0857bd0ad1c3d0a04433703c9",
+      "duration_seconds": 83.62666666666667
     },
     "reading-c18-tekst-full": {
       "path": "polskiflow/audio/library/reading-c18-tekst-full.m4a",
-      "transcript_sha256": "c4c82ab0f5f84469b6682954cccc139657e19392ea70c17302aea4ab9125260c",
-      "sha256": "ee18511ada3280282c29854ed93a5b3e2b7d594483754ccdd9ca5a21b4119ea9",
-      "duration_seconds": 38.31292517006803
+      "transcript_sha256": "0280646ef648c4db8c471a22d23ac3a0db03b31bb38f29db11e5e612de0fdd68",
+      "sha256": "601ad8e02b1a565cf081065f04a9146a820fe74ce1ef96ca03c1bcc5f0697a68",
+      "duration_seconds": 91.67238095238095
     },
     "reading-c19-tekst-full": {
       "path": "polskiflow/audio/library/reading-c19-tekst-full.m4a",
-      "transcript_sha256": "dd2488c490c0db6f69ae6ce8456dc4be87c05151618bad20feffbb2cb44641d1",
-      "sha256": "051a4e7824b2ff07c5df076fcae5fb14a1797fc32bd555a376dfea3a876d4609",
-      "duration_seconds": 38.347755102040814
+      "transcript_sha256": "34af99794740fef86cc4aaf8a1a7a6ab11d064ecc57fd2875abadfb092ff91e7",
+      "sha256": "2c271931c0d8ca777f84aead8feaa7006d29f52509b8fec22a72fb4ae3394617",
+      "duration_seconds": 90.12825396825397
     },
     "reading-c21-tekst-full": {
       "path": "polskiflow/audio/library/reading-c21-tekst-full.m4a",
