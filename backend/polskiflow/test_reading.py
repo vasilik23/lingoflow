@@ -825,6 +825,67 @@ class ReadingViewsTests(TestCase):
         self.assertEqual(save_review.call_args.args[3].repetitions, 1)
         self.assertEqual(save_completion.call_args.args[-2:], (1, 1))
 
+    @patch("polskiflow.reading_views.compare_and_save_personal_word_review", return_value="saved")
+    @patch("polskiflow.reading_views.save_lesson_completion", return_value=True)
+    @patch("polskiflow.reading_views.load_personal_words")
+    def test_final_card_returns_to_its_entry_point_without_empty_repeat(self, load, _save, _review):
+        load.return_value = self._practice_words()[:1]
+        step = "/dictionary/practice/step/"
+        for origin, target, label, headers in (
+            ("today", "/", "К плану на сегодня", {}),
+            ("practice", "/practice/#daily-review", "Практика", {"HX-Request": "true"}),
+            ("https://example.test", "/dictionary/", "Вернуться в словарь", {}),
+        ):
+            with self.subTest(origin=origin):
+                start = self.client.get("/dictionary/practice/", {"from": origin})
+                self.assertContains(start, f'class="back-button" href="{target}"')
+                revealed = self.client.post(step, {"action": "reveal", "review_state": start.context["review_state"]})
+                done = self.client.post(step, {
+                    "action": "next", "quality": "good", "review_state": revealed.context["review_state"],
+                }, headers=headers)
+                self.assertContains(done, f'<a class="button" href="{target}">{label}</a>', html=True)
+                self.assertFalse(done.context["more_due"])
+                self.assertNotContains(done, ">Продолжить →</a>")
+
+    @patch("polskiflow.reading_views.compare_and_save_personal_word_review", return_value="saved")
+    @patch("polskiflow.reading_views.save_lesson_completion", return_value=True)
+    @patch("polskiflow.reading_views.load_personal_words")
+    def test_next_batch_only_when_more_words_are_due_and_keeps_origin(self, load, _save, review):
+        sample = self._practice_words()[0]
+        words = [{**sample, "id": f"word-{index}", "word": f"card {index}"} for index in range(11)]
+        load.return_value = words
+
+        def save_word(_token, _owner, word_id, *_):
+            next(word for word in words if word["id"] == word_id)["next_review_date"] = "2999-01-01"
+            return "saved"
+
+        review.side_effect = save_word
+        result = self.client.get("/dictionary/practice/?from=today")
+        self.assertEqual(result.context["total"], 10)
+        self.assertContains(result, 'href="/dictionary/practice/?mode=lemma&amp;from=today"')
+        path = "/dictionary/practice/step/"
+        for index in range(10):
+            data = {"index": index, "score": index, "review_state": result.context["review_state"]}
+            revealed = self.client.post(path, {**data, "action": "reveal"})
+            result = self.client.post(path, {
+                **data, "action": "next", "quality": "good", "review_state": revealed.context["review_state"],
+            })
+        self.assertTrue(result.context["more_due"])
+        self.assertContains(result, '<a class="button" href="/dictionary/practice/?from=today">Продолжить →</a>', html=True)
+        self.assertContains(result, '<a class="button secondary" href="/">К плану на сегодня</a>', html=True)
+        remaining = self.client.get(result.context["repeat_url"])
+        self.assertEqual(remaining.context["total"], 1)
+        self.assertEqual(remaining.context["question"]["id"], "word-10")
+
+    @patch("polskiflow.reading_views.load_personal_words", return_value=[])
+    def test_empty_reader_practice_returns_to_text_and_can_switch_to_translation(self, _load):
+        start = self.client.get("/dictionary/practice/?source=test-story&from=today")
+        self.assertEqual(start.context["mode"], "lemma")
+        self.assertContains(start, '<a class="button" href="/reading/test-story/">Вернуться к тексту</a>', html=True)
+        translation = self.client.get(start.context["mode_urls"]["translation"])
+        self.assertEqual(translation.context["mode"], "translation")
+        self.assertEqual(translation.context["return_url"], "/reading/test-story/")
+
     @patch("polskiflow.reading_views.load_personal_words")
     def test_dictionary_practice_shows_finished_when_only_card_is_not_due(self, load_words):
         load_words.return_value = [{**self._practice_words()[0], "next_review_date": "2999-01-01"}]

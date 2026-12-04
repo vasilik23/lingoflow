@@ -37,13 +37,13 @@
       {% elif resume_lesson %}
         <a class="compact-button daily-action" href="{% url 'lesson' resume_lesson.id %}" aria-describedby="daily-start-title">{% translate "Продолжить →" %}{% if resume_lesson.minutes %} <span class="daily-action-duration">(~{{ resume_lesson.minutes|ui_text }} {% translate "мин" %})</span>{% endif %}</a>
       {% elif daily_start_task %}
-        <a class="compact-button daily-action" href="{% if daily_start_task.kind == 'dictionary-review' %}{% url 'dictionary-practice' %}{% else %}{% url 'lesson' daily_start_task.id %}{% endif %}" aria-describedby="daily-start-title">{% if daily_start_task.kind == "dictionary-review" and polish_repeat_count and polish_repeat_count == polish_due_words %}{% translate "Повторить" %} · {{ polish_repeat_count }}{% elif daily_start_task.completed %}{% translate "Повторить задание" %}{% elif completed_count %}{% translate "Продолжить занятия" %}{% else %}{% translate "Начать занятия" %}{% endif %} →{% if daily_start_task.minutes %} <span class="daily-action-duration">(~{{ daily_start_task.minutes|ui_text }} {% translate "мин" %})</span>{% endif %}</a>
+        <a class="compact-button daily-action" href="{% if daily_start_task.kind == 'dictionary-review' %}{% url 'dictionary-practice' %}?from=today{% else %}{% url 'lesson' daily_start_task.id %}{% endif %}" aria-describedby="daily-start-title">{% if daily_start_task.kind == "dictionary-review" and polish_repeat_count and polish_repeat_count == polish_due_words %}{% translate "Повторить" %} · {{ polish_repeat_count }}{% elif daily_start_task.completed %}{% translate "Повторить задание" %}{% elif completed_count %}{% translate "Продолжить занятия" %}{% else %}{% translate "Начать занятия" %}{% endif %} →{% if daily_start_task.minutes %} <span class="daily-action-duration">(~{{ daily_start_task.minutes|ui_text }} {% translate "мин" %})</span>{% endif %}</a>
       {% else %}
         <a class="compact-button daily-action" href="{% url 'course' %}">{% translate "К курсу →" %}</a>
       {% endif %}
       {% if polish_repeat_count %}
         {% if dashboard.available and tasks and completed_count == tasks|length or resume_lesson or daily_start_task.kind != "dictionary-review" or polish_repeat_count != polish_due_words %}
-          <a class="compact-button secondary" href="{% if polish_repeat_count == polish_due_words %}{% url 'dictionary-practice' %}{% elif not polish_due_words %}{% url 'mistake-practice' %}?from=today{% else %}{% url 'practice-hub' %}#daily-review{% endif %}">{% translate "Повторить" %} · {{ polish_repeat_count }}</a>
+          <a class="compact-button secondary" href="{% if polish_repeat_count == polish_due_words %}{% url 'dictionary-practice' %}?from=today{% elif not polish_due_words %}{% url 'mistake-practice' %}?from=today{% else %}{% url 'practice-hub' %}#daily-review{% endif %}">{% translate "Повторить" %} · {{ polish_repeat_count }}</a>
         {% endif %}
       {% endif %}
       </div>
@@ -67,7 +67,7 @@
       <p class="muted daily-goal-summary">{% translate "Цель на день" %} · {{ plan_minutes|ui_text }} {% translate "минут" %} · <a href="{% url 'profile' %}">{% translate "К профилю" %}</a></p>
       <div class="task-list daily-task-list">
         {% for task in tasks %}
-          <a class="task-card" href="{% if task.kind == 'dictionary-review' %}{% url 'dictionary-practice' %}{% else %}{% url 'lesson' task.id %}{% endif %}">
+          <a class="task-card" href="{% if task.kind == 'dictionary-review' %}{% url 'dictionary-practice' %}?from=today{% else %}{% url 'lesson' task.id %}{% endif %}">
             <span class="task-icon">{{ task.emoji|ui_text }}</span>
             <span class="task-copy"><strong>{{ task.title|ui_text }}{% if task.completed %} <span class="task-complete">✓</span>{% endif %}</strong><small>{{ task.description|ui_text }} · ~{{ task.minutes|ui_text }} {% translate "мин" %}</small>{% if task.skill %}<small class="task-skill">{{ task.skill.label|ui_text }}</small>{% endif %}</span>
             <span class="task-arrow" aria-hidden="true">→</span>
