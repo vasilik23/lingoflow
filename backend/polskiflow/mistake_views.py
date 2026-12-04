@@ -88,15 +88,16 @@ def mistake_practice(request: HttpRequest) -> HttpResponse:
         and type(row.get("question_position")) is int and row["question_position"] >= 0
         and (not selected_lesson or row["lesson_id"] == selected_lesson)
     ]
-    available_questions = Question.objects.filter(is_active=True).select_related("lesson__topic__course")
+    available_questions = Question.objects.filter(
+        lesson_id__in={lesson_id for lesson_id, _ in owned_list},
+        is_active=True, lesson__is_active=True,
+        lesson__topic__is_active=True, lesson__topic__course__is_active=True,
+    ).select_related("lesson__topic__course")
     if focus_id:
-        available_questions = available_questions.filter(
-            prompt__in=focus_prompts, lesson__is_active=True,
-            lesson__topic__is_active=True, lesson__topic__course__is_active=True,
-        )
-        matching = set(available_questions.values_list("lesson_id", "position"))
-        owned_list = [key for key in owned_list if key in matching]
-    owned = set(owned_list)
+        available_questions = available_questions.filter(prompt__in=focus_prompts)
+    matching = set(available_questions.values_list("lesson_id", "position"))
+    # Keep the saved order, but don't count retired or missing exercises.
+    queue = dict.fromkeys(key for key in owned_list if key in matching)
     result = None
     current = None
     if request.method == "POST":
@@ -105,7 +106,7 @@ def mistake_practice(request: HttpRequest) -> HttpResponse:
             selected = int(request.POST.get("choice", ""))
         except (InvalidMistakePracticeState, TypeError, ValueError):
             return HttpResponseBadRequest("Некорректное состояние тренировки")
-        if (state.lesson_id, state.position) not in owned:
+        if (state.lesson_id, state.position) not in queue:
             return HttpResponseBadRequest("Задание больше не находится в списке ошибок")
         current = available_questions.filter(lesson_id=state.lesson_id, position=state.position).first()
         if current is None or not 0 <= selected < len(current.options):
@@ -113,12 +114,11 @@ def mistake_practice(request: HttpRequest) -> HttpResponse:
         correct = selected == current.correct
         saved = set_mistake(request.supabase_access_token, request.supabase_user.id, state.lesson_id, state.position, not correct)
         result = {"correct": correct, "saved": bool(saved), "selected": selected, "correct_answer": current.options[current.correct]}
-    else:
-        for lesson_id, position in owned_list:
-            current = available_questions.filter(lesson_id=lesson_id, position=position).first()
-            if current:
-                break
-    context = {**scope, "available": True, "question": current, "result": result, "remaining": len(owned) - int(bool(result and result["correct"] and result["saved"]))}
+    elif queue:
+        lesson_id, position = next(iter(queue))
+        current = available_questions.filter(lesson_id=lesson_id, position=position).first()
+    remaining = len(queue) - int(bool(result and result["correct"] and result["saved"]))
+    context = {**scope, "available": True, "question": current, "result": result, "remaining": remaining}
     if result and not result["correct"]:
         context["feedback_hint"] = feedback_hint(
             current.lesson_id, current.position, {"options": current.options, "correct": current.correct},
