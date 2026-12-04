@@ -1,3 +1,4 @@
+from datetime import date
 import hashlib
 import json
 from pathlib import Path
@@ -17,18 +18,21 @@ from polskiflow.spanish_lessons import LESSONS
 class SpanishRecordingTests(SimpleTestCase):
     def test_every_lesson_has_two_recordings_of_the_current_dialogue(self):
         manifest = Path(finders.find("polskiflow/audio/spanish/manifest.json"))
-        dialogues = json.loads(manifest.read_text())["dialogues"]
-        self.assertEqual(set(dialogues), {lesson.id for lesson in LESSONS})
-        for lesson in LESSONS:
-            with self.subTest(lesson=lesson.id):
-                item = dialogues[lesson.id]
-                self.assertEqual(item["lines"], list(lesson.dialogue_es))
-                for speed in ("normal", "slow"):
-                    entry = item["clips"][speed]
-                    self.assertEqual(entry["file"], f"{lesson.id}-{speed}.mp3")
-                    content = (manifest.parent / entry["file"]).read_bytes()
-                    self.assertGreater(len(content), 1000)
-                    self.assertEqual(hashlib.sha256(content).hexdigest(), entry["sha256"])
+        data = json.loads(manifest.read_text())
+        for group, suffix in (("dialogues", ""), ("phrases", "-phrase")):
+            recordings = data[group]
+            self.assertEqual(set(recordings), {lesson.id for lesson in LESSONS})
+            for lesson in LESSONS:
+                with self.subTest(group=group, lesson=lesson.id):
+                    item = recordings[lesson.id]
+                    expected_lines = list(lesson.dialogue_es) if group == "dialogues" else [lesson.phrase]
+                    self.assertEqual(item["lines"], expected_lines)
+                    for speed in ("normal", "slow"):
+                        entry = item["clips"][speed]
+                        self.assertEqual(entry["file"], f"{lesson.id}{suffix}-{speed}.mp3")
+                        content = (manifest.parent / entry["file"]).read_bytes()
+                        self.assertGreater(len(content), 1000)
+                        self.assertEqual(hashlib.sha256(content).hexdigest(), entry["sha256"])
 
     @skipUnless(shutil.which("node"), "requires Node")
     def test_playback_does_not_depend_on_device_voices(self):
@@ -55,3 +59,31 @@ class SpanishRecordingViewTests(TestCase):
             for lesson in LESSONS:
                 with self.subTest(lesson=lesson.id):
                     self.assert_recordings(self.client.get(reverse(lesson.route)), lesson.id)
+
+
+    def test_phrase_audio_is_inside_the_reveal_only_after_the_phrase_is_due(self):
+        day = date(2026, 12, 4)
+        later = date(2026, 12, 5)
+        with patch("polskiflow.auth.authenticate_access_token", return_value=SupabaseUser(
+            "00000000-0000-4000-8000-000000000001", "audio@example.test", "es",
+        )):
+            self.client.cookies[ACCESS_COOKIE] = "fixture"
+            for lesson in LESSONS:
+                with self.subTest(lesson=lesson.id):
+                    path = reverse(lesson.route)
+                    with patch("polskiflow.spanish_pilot.timezone.localdate", return_value=day):
+                        self.client.post(path + "?phase=write", {"action": "finish"})
+                        self.client.post(path + "?phase=done", {"action": "save"})
+                        self.assertNotContains(self.client.get(path + "?phase=done"), f"{lesson.id}-phrase-normal.mp3")
+                    with patch("polskiflow.spanish_pilot.timezone.localdate", return_value=later):
+                        screen = self.client.get(path + "?phase=review", follow=True)
+                        html = screen.content.decode()
+                        start = html.index('<details class="study-answer">')
+                        end = html.index("</details>", start)
+                        answer = html[start:end]
+                        for speed in ("normal", "slow"):
+                            self.assertIn(f"{lesson.id}-phrase-{speed}.mp3", answer)
+                        self.assertNotIn("<details open", answer)
+                        self.assertContains(screen, "Прослушать фразу")
+                        self.client.post(path + "?phase=done", {"action": "reviewed"})
+                        self.assertNotContains(self.client.get(path + "?phase=done"), f"{lesson.id}-phrase-normal.mp3")

@@ -29,7 +29,9 @@ const player = target({
     return Promise.resolve();
   },
 });
+const disclosure = target({open: true});
 const block = {
+  closest(selector) { return selector === "details" ? disclosure : null; },
   dataset: {unavailable: "retry"},
   querySelector(name) {
     return {
@@ -63,6 +65,12 @@ vm.runInNewContext(code, {
   assert.equal(player.paused, true);
   buttons[0].dispatch("click");
   assert.equal(status.textContent, "");
+  disclosure.open = false;
+  disclosure.dispatch("toggle");
+  assert.equal(player.paused, true);
+  assert.equal(buttons[0].attrs["aria-pressed"], "false");
+  disclosure.open = true;
+  buttons[0].dispatch("click");
   window.dispatch("pagehide");
   assert.equal(player.paused, true);
   assert.equal(buttons[0].attrs["aria-pressed"], "false");
