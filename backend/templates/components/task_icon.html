@@ -1,0 +1,7 @@
+{% if kind == "dictionary-review" or kind == "review" %}{% include 'components/icon.html' with name='repeat' %}
+{% elif kind == "words" or kind == "vocabulary" %}{% include 'components/icon.html' with name='words' %}
+{% elif kind == "writing" %}{% include 'components/icon.html' with name='write' %}
+{% elif kind == "listening" %}{% include 'components/icon.html' with name='audio' %}
+{% elif kind == "quiz" %}{% include 'components/icon.html' with name='checklist' %}
+{% elif kind == "speaking" or kind == "dialogue" %}{% include 'components/icon.html' with name='speak' %}
+{% else %}{% include 'components/icon.html' with name='book' %}{% endif %}

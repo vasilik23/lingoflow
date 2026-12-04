@@ -11,7 +11,8 @@
       <h2>{{ dashboard.display_name }}</h2>
       <p class="muted">{{ email }}</p>
     </div>
-    <span class="profile-level" aria-label="{% translate "Текущий уровень" %} {{ dashboard.level|ui_text }}">{{ dashboard.level|ui_text }}</span>
+    {% if study_mode %}{% include "partials/study_course_badge.html" with level=dashboard.level %}
+    {% else %}<span class="profile-level" aria-label="{% translate "Текущий уровень" %} {{ dashboard.level|ui_text }}">{{ dashboard.level|ui_text }}</span>{% endif %}
   </header>
   {% include "partials/study_course_setting.html" %}
 

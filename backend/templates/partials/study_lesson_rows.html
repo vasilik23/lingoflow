@@ -2,7 +2,7 @@
       {% for lesson in lessons %}
       <li>
         <a class="task-card study-row" href="{{ lesson.continue_url|default:lesson.url }}">
-          <span class="task-icon" aria-hidden="true">{{ forloop.counter }}</span>
+          <span class="task-icon" aria-hidden="true">{% include 'components/icon.html' with name='speak' %}</span>
           <span class="task-copy">
             <strong>{{ lesson.title }}</strong>
             <small>{{ lesson.summary }}</small>
@@ -10,7 +10,7 @@
               <small class="task-skill{% if lesson.completed %} study-status-done{% endif %}">{% if lesson.completed %}✓ {{ study_mode.copy.completed }}{% elif lesson.progress_started %}{{ study_mode.copy.in_progress }}{% else %}{{ study_mode.copy.not_started }}{% endif %}</small>
             {% endif %}
           </span>
-          <span class="task-arrow" aria-hidden="true">→</span>
+          <span class="task-arrow" aria-hidden="true">{% include 'components/icon.html' with name='arrow' %}</span>
         </a>
       </li>
       {% endfor %}
