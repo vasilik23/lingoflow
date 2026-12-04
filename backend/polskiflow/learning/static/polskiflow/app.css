@@ -1631,6 +1631,10 @@ section.run-review > h2, .run-review-source > h2 { font-size: 1.1rem; }
 .study-dialogue { margin-bottom: 1rem; padding: .9rem; border-radius: .85rem; background: var(--surface-soft); }
 .study-dialogue p { margin: 0 0 .45rem; }
 .study-dialogue p:last-child { margin-bottom: 0; }
+.study-dialogue .study-audio { margin-top: 0; }
+.study-dialogue-transcript { margin-top: .5rem; }
+.study-dialogue-transcript summary { min-height: 44px; align-content: center; cursor: pointer; font-weight: 650; }
+.study-dialogue-transcript[open] summary { margin-bottom: .35rem; }
 [data-spanish-audio-status]:empty { display: none; }
 .study-audio { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin-top: .75rem; }
 .study-audio p { flex-basis: 100%; font-size: .82rem; }
