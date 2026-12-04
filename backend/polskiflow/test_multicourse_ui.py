@@ -24,8 +24,8 @@ class MulticourseUITests(TestCase):
             self.assertContains(catalog, f'<a class="task-card study-row" href="{url}">')
             screen = self.client.get(url)
             self.assertContains(screen, 'aria-labelledby="cafe-title"')
-            self.assertContains(screen, 'name="answer"', count=2)
-            self.assertContains(screen, '<span lang="es">', count=2)
+            self.assertContains(screen, 'name="answer"', count=3)
+            self.assertContains(screen, '<span lang="es">', count=3)
         self.assertNotContains(self.client.get(reverse("help-center")), 'href="/beta/"')
         self.assertContains(self.client.get(reverse("beta-center")), 'name="return_to" value="/beta/"')
 

@@ -74,6 +74,36 @@ class SpeakingScenario:
 
 SCENARIOS = (
     InteractionScenario(
+        id="a1-greeting-intro",
+        level="A1",
+        mode="Взаимодействие",
+        title="Познакомиться в новой группе",
+        situation="На первом занятии преподаватель говорит: «Dzień dobry! Jak się nazywasz i skąd jesteś?».",
+        prompt="Какой ответ звучит естественно и вежливо?",
+        options=(
+            ScenarioOption("a", "Dzień dobry! Mam na imię Kasia i jestem z Ukrainy."),
+            ScenarioOption("b", "Cześć, ty! Nazywa się Kasia."),
+            ScenarioOption("c", "Do widzenia, dziękuję bardzo."),
+        ),
+        correct_option_id="a",
+        explanation="Ответ подходит по регистру («Dzień dobry!») и отвечает на оба вопроса: называет имя («Mam na imię…») и откуда ты («jestem z…»).",
+    ),
+    InteractionScenario(
+        id="a2-reschedule-meeting",
+        level="A2",
+        mode="Взаимодействие",
+        title="Перенести встречу на другой день",
+        situation="Ты договорился встретиться с коллегой во вторник в 17:00, но у тебя запись к врачу. Нужно вежливо перенести встречу.",
+        prompt="Какой ответ сразу помогает договориться о новом времени?",
+        options=(
+            ScenarioOption("a", "We wtorek nie mogę, bo mam wizytę u lekarza. Czy możemy przełożyć spotkanie na środę o osiemnastej?"),
+            ScenarioOption("b", "Nie przyjdę we wtorek."),
+            ScenarioOption("c", "Wtorek jest bardzo zły, wybierz coś sam."),
+        ),
+        correct_option_id="a",
+        explanation="Хороший ответ кратко объясняет причину и сразу предлагает конкретный альтернативный день и время.",
+    ),
+    InteractionScenario(
         id="weekend-plan",
         level="B1",
         mode="Взаимодействие",
@@ -155,6 +185,36 @@ SCENARIOS_BY_ID = {scenario.id: scenario for scenario in SCENARIOS}
 
 
 SEQUENCE_SCENARIOS = (
+    SequenceScenario(
+        id="a1-cafe-order",
+        level="A1",
+        mode="Взаимодействие",
+        title="Сделать простой заказ в кафе",
+        situation="Ты подходишь к кассе в кофейне и хочешь заказать кофе с молоком, а затем вежливо поблагодарить.",
+        prompt="Расставь фразы в естественном порядке диалога.",
+        blocks=(
+            SequenceBlock("thanks", "Dziękuję bardzo, płacę kartą."),
+            SequenceBlock("greeting", "Dzień dobry!"),
+            SequenceBlock("order", "Poproszę dużą kawę z mlekiem i szklankę wody."),
+        ),
+        correct_order=("greeting", "order", "thanks"),
+        explanation="Естественный порядок в польском кафе: приветствие, конкретный заказ с «Poproszę» и благодарность с указанием способа оплаты.",
+    ),
+    SequenceScenario(
+        id="a2-shop-return",
+        level="A2",
+        mode="Взаимодействие",
+        title="Обменять покупку в магазине",
+        situation="Вчера ты купил свитер, но дома понял, что размер слишком маленький. У тебя есть чек, и ты хочешь обменять его на размер больше.",
+        prompt="Собери понятное обращение к продавцу.",
+        blocks=(
+            SequenceBlock("request", "Czy mogę wymienić ten sweter na większy rozmiar?"),
+            SequenceBlock("receipt", "Dzień dobry, kupiłem wczoraj ten sweter i mam paragon."),
+            SequenceBlock("problem", "Niestety w domu okazało się, że jest za mały."),
+        ),
+        correct_order=("receipt", "problem", "request"),
+        explanation="Сначала показываем контекст и чек, затем объясняем проблему с размером и формулируем вежливую просьбу об обмене.",
+    ),
     SequenceScenario(
         id="library-request",
         level="B1",
@@ -239,6 +299,44 @@ FREE_PRODUCTION_SCENARIOS = (
 
 
 SPEAKING_SCENARIOS = (
+    SpeakingScenario(
+        id="a1-asking-directions",
+        level="A1",
+        title="Pytanie o drogę",
+        situation="Jesteś w centrum miasta i szukasz dworca głównego albo przystanku autobusowego.",
+        task="Przywitaj się uprzejmie, zapytaj przechodnia o drogę na dworzec, dopytaj, czy to daleko, i podziękuj.",
+        preparation_seconds=45,
+        response_seconds=90,
+        outline=("вежливо обратись к прохожему", "спроси, где находится вокзал", "уточни, далеко ли это, и поблагодари"),
+        checklist=(
+            "Я начал с вежливого «Przepraszam» или «Dzień dobry».",
+            "Я ясно спросил дорогу («Gdzie jest…? / Jak dojść do…?»).",
+            "Я уточнил расстояние или направление и поблагодарил.",
+        ),
+        sample_answer=(
+            "Przepraszam, dzień dobry! Czy może mi pan powiedzieć, gdzie jest dworzec główny? "
+            "Czy to daleko stąd, czy mogę iść prosto? Bardzo dziękuję za pomoc, miłego dnia!"
+        ),
+    ),
+    SpeakingScenario(
+        id="a2-doctor-appointment",
+        level="A2",
+        title="Wizyta u lekarza",
+        situation="Od dwóch dni źle się czujesz i dzwonisz albo przychodzisz do przychodni, żeby umówić wizytę i opisać objawy.",
+        task="Przywitaj się, powiedz, jakie masz objawy, od kiedy się utrzymują, i zapytaj o wolny termin u lekarza.",
+        preparation_seconds=45,
+        response_seconds=120,
+        outline=("поприветствуй и объясни цель обращения", "назови 2–3 симптома и как давно они начались", "попроси записать и уточни свободное время"),
+        checklist=(
+            "Я вежливо поприветствовал сотрудника клиники.",
+            "Я назвал конкретные симптомы и указал, сколько дней они длятся.",
+            "Я попросил записаться и уточнил удобное время приёма.",
+        ),
+        sample_answer=(
+            "Dzień dobry! Chciałbym umówić się na wizytę do lekarza rodzinnego. Od dwóch dni boli mnie gardło, "
+            "mam katar i lekką gorączkę. Czy jest wolny termin dzisiaj po południu albo jutro rano? Dziękuję za pomoc."
+        ),
+    ),
     SpeakingScenario(
         id="neighbourhood-change",
         level="B1",

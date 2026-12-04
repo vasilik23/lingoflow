@@ -297,12 +297,61 @@ class SpanishCafePilotTests(TestCase):
     def test_answer_positions_are_balanced_across_spanish_lessons(self):
         starts = [lesson.correct_answers[0] for lesson in LESSONS]
         retries = [lesson.correct_answers[1] for lesson in LESSONS]
-        self.assertEqual(starts.count("0"), starts.count("1"))
-        self.assertEqual(retries.count("0"), retries.count("1"))
+        for answer_key in ("0", "1", "2"):
+            self.assertEqual(starts.count(answer_key), 2)
+            self.assertEqual(retries.count(answer_key), 2)
         for lesson in LESSONS:
             for idx in (0, 1):
-                self.assertIn(lesson.correct_answers[idx], {"0", "1"})
-                self.assertEqual(len(lesson.choice_groups[idx]), 2)
+                self.assertIn(lesson.correct_answers[idx], {"0", "1", "2"})
+                self.assertEqual(len(lesson.choice_groups[idx]), 3)
+                self.assertEqual(len(set(lesson.choice_groups[idx])), 3)
+
+    @override_settings(SPANISH_CAFE_PILOT_OPEN_TO_LEARNERS=True)
+    def test_third_option_is_accepted_and_fourth_is_rejected_for_lesson_and_guest_demo(self):
+        self.assert_phase(self.post("start", "2"), "retry")
+        self.assertEqual(self.post("start", "3").status_code, 400)
+        url = reverse("spanish-guest-demo")
+        self.assertContains(self.client.post(url, {"answer": "2"}), "попробуй ещё раз", status_code=200)
+        self.assertEqual(self.client.post(url, {"answer": "3"}).status_code, 400)
+
+    def test_every_spanish_lesson_renders_localized_grammar_and_vocab_reference(self):
+        for locale, heading in (
+            ("ru", "Слова и грамматика"),
+            ("pl", "Słownictwo i gramatyka"),
+            ("en", "Vocabulary & grammar"),
+        ):
+            self.client.cookies["django_language"] = locale
+            for lesson in LESSONS:
+                with self.subTest(locale=locale, lesson=lesson.id):
+                    self.assertTrue(lesson.grammar_note.get(locale))
+                    self.assertGreaterEqual(len(lesson.vocab.get(locale, ())), 4)
+                    self.assertLessEqual(len(lesson.vocab.get(locale, ())), 5)
+                    page = self.client.get(reverse(lesson.route), HTTP_AUTHORIZATION=f"Bearer {OWNER}")
+                    self.assertContains(page, '<details class="study-answer study-reference">')
+                    self.assertContains(page, f"<summary>{heading}</summary>", html=True)
+                    self.assertContains(page, lesson.grammar_note[locale])
+                    self.assertContains(page, lesson.vocab[locale][0][0])
+
+    @override_settings(STUDY_LANGUAGE_SWITCH_ENABLED=True, SPANISH_CAFE_PILOT_OPEN_TO_LEARNERS=True)
+    def test_spanish_progress_counter_displays_on_today_and_profile_in_all_locales(self):
+        with patch(
+            "polskiflow.auth.authenticate_access_token",
+            side_effect=lambda token: SupabaseUser(token, "learner@example.test", "es"),
+        ):
+            self.assert_phase(self.post("finish", phase="write"), "done")
+            for locale, expected in (
+                ("ru", "Пройдено 1 из 6 уроков"),
+                ("pl", "Ukończono 1 z 6 lekcji"),
+                ("en", "1 of 6 lessons completed"),
+            ):
+                with self.subTest(locale=locale):
+                    self.client.cookies["django_language"] = locale
+                    today_page = self.client.get(reverse("home"), HTTP_AUTHORIZATION=f"Bearer {OWNER}")
+                    self.assertEqual(today_page.context["study_state"]["completed_count"], 1)
+                    self.assertEqual(today_page.context["study_state"]["total_lessons"], 6)
+                    self.assertContains(today_page, expected)
+                    profile_page = self.client.get(reverse("profile"), HTTP_AUTHORIZATION=f"Bearer {OWNER}")
+                    self.assertContains(profile_page, expected)
 
     @override_settings(STUDY_LANGUAGE_SWITCH_ENABLED=True, SPANISH_CAFE_PILOT_OPEN_TO_LEARNERS=True)
     def test_completed_spanish_lesson_offers_direct_next_lesson_and_polish_switch(self):

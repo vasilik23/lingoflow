@@ -1,6 +1,7 @@
 """Public introduction and session-free, read-only course mini-lessons."""
 from urllib.parse import urlencode
 
+from django.conf import settings
 from django.core import signing
 from django.shortcuts import redirect, render
 from django.urls import reverse
@@ -11,6 +12,7 @@ from polskiflow.domain.lesson_feedback_hint import feedback_hint
 from polskiflow.domain.public_demo import DEMO_SALT, checked_answer, demo_version
 from polskiflow.public_demo_store import DEMO_LESSONS, load_demo_lesson
 from polskiflow.public_mission import meeting_mission, meeting_mission_copy
+from polskiflow.spanish_lessons import UI as SPANISH_UI, interface_language
 
 
 def _private(response):
@@ -21,8 +23,13 @@ def _private(response):
 @require_http_methods(['GET', 'HEAD'])
 def public_intro(request):
     sample = load_demo_lesson('A2')
+    spanish_open = settings.SPANISH_CAFE_PILOT_OPEN_TO_LEARNERS
+    spanish_label = SPANISH_UI.get(interface_language(), SPANISH_UI["ru"])["public_demo_link"] if spanish_open else ""
     return _private(render(request, 'public_intro.html', {
-        'sample': sample, 'mission': meeting_mission_copy(request),
+        'sample': sample,
+        'mission': meeting_mission_copy(request),
+        'spanish_demo_open': spanish_open,
+        'spanish_demo_label': spanish_label,
     }))
 
 

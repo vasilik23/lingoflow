@@ -24,8 +24,16 @@ class NativeWritingApiTests(TestCase):
         self.assertEqual(rejected.status_code, 401)
         self.assertEqual(response.status_code, 200)
         data = response.json()["data"]
-        self.assertEqual(data["levels"], ["B1", "B2"])
-        self.assertEqual(data["prompt_count"], 11)
+        self.assertEqual(data["levels"], ["A1", "A2", "B1", "B2"])
+        self.assertEqual(data["prompt_count"], 19)
+        self.assertEqual(
+            [item["id"] for item in data["prompts"] if item["level"] == "A1"],
+            ["a1-introduce-yourself", "a1-cafe-order", "a1-my-day", "a1-friend-message"],
+        )
+        self.assertEqual(
+            [item["id"] for item in data["prompts"] if item["level"] == "A2"],
+            ["a2-weekend-plans", "a2-doctor-message", "a2-apartment-inquiry", "a2-party-invitation"],
+        )
         self.assertEqual(
             [item["id"] for item in data["prompts"] if item["level"] == "B1"],
             [
@@ -55,6 +63,22 @@ class NativeWritingApiTests(TestCase):
         self.assertFalse(result["persisted"])
         self.assertIn("не оценивает грамматику", result["limitations"])
         self.assertNotIn(text, response.content.decode())
+
+        a1_text = (
+            "Cześć! Mam na imię Ola i jestem z Polski. Teraz mieszkam w Gdańsku i pracuję w biurze. "
+            "W wolnym czasie lubię czytać książki, uczyć się języków oraz chodzić na spacery nad morzem."
+        )
+        with self._auth(), patch(
+            "polskiflow.api_views.consume_api_mutation", return_value=(True, 0)
+        ):
+            a1_response = self.client.post(
+                "/api/v1/writing/a1-introduce-yourself/check/",
+                data=json.dumps({"text": a1_text}), content_type="application/json",
+                **self.authorization,
+            )
+        self.assertEqual(a1_response.status_code, 200)
+        self.assertEqual(a1_response.json()["data"]["level"], "A1")
+        self.assertTrue(a1_response.json()["data"]["all_observable_checks_passed"])
 
     def test_check_strictly_validates_prompt_payload_and_size(self):
         cases = (

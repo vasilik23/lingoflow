@@ -18896,3 +18896,348 @@ msgstr "W tej przeglądarce nie ma jeszcze zapisanego zwrotu."
 
 msgid "Начать урок"
 msgstr "Rozpocznij lekcję"
+
+msgid "В приглашении есть день, время и адрес."
+msgstr "Zaproszenie zawiera dzień, godzinę i adres."
+
+msgid "В тексте есть конкретное время или части дня."
+msgstr "W tekście są konkretne godziny lub pory dnia."
+
+msgid "Вопрос об аренде квартиры"
+msgstr "Pytanie o wynajem mieszkania"
+
+msgid "Вчера ты купил свитер, но дома понял, что размер слишком маленький. У тебя есть чек, и ты хочешь обменять его на размер больше."
+msgstr "Wczoraj kupiłeś sweter, ale w domu okazało się, że rozmiar jest za mały. Masz paragon i chcesz wymienić go na większy rozmiar."
+
+msgid "Естественный порядок в польском кафе: приветствие, конкретный заказ с «Poproszę» и благодарность с указанием способа оплаты."
+msgstr "Naturalna kolejność w polskiej kawiarni: powitanie, konkretne zamówienie z „Poproszę” oraz podziękowanie z informacją o sposobie płatności."
+
+msgid "Заказ в кафе"
+msgstr "Zamówienie w kawiarni"
+
+msgid "Знакомство с собой"
+msgstr "Przedstawienie się"
+
+msgid "Используй «Zapraszam Cię na…», «w sobotę o…», «Daj znać, czy…» и раздели повод и детали на абзацы."
+msgstr "Użyj „Zapraszam Cię na…”, „w sobotę o…”, „Daj znać, czy…” i podziel okazję oraz szczegóły na akapity."
+
+msgid "Используй будущее время «w sobotę pojadę / będę odpoczywać», «w niedzielę planuję…» и раздели текст на два абзаца."
+msgstr "Użyj czasu przyszłego „w sobotę pojadę / będę odpoczywać”, „w niedzielę planuję…” i podziel tekst na dwa akapity."
+
+msgid "Используй вежливое обращение «Dzień dobry», слова «boli mnie… / mam gorączkę» и «Czy jest wolny termin…?»."
+msgstr "Użyj uprzejmego zwrotu „Dzień dobry”, wyrażeń „boli mnie… / mam gorączkę” oraz „Czy jest wolny termin…?”."
+
+msgid "Используй простые фразы «Mam na imię…», «Jestem z…», «Mieszkam w…», «Lubię…»."
+msgstr "Użyj prostych zwrotów „Mam na imię…”, „Jestem z…”, „Mieszkam w…”, „Lubię…”."
+
+msgid "Используй слова времени «rano», «o ósmej», «po południu», «wieczorem» и глаголы в настоящем времени."
+msgstr "Użyj określeń czasu „rano”, „o ósmej”, „po południu”, „wieczorem” oraz czasowników w czasie teraźniejszym."
+
+msgid "Какой ответ звучит естественно и вежливо?"
+msgstr "Która odpowiedź brzmi naturalnie i uprzejmie?"
+
+msgid "Какой ответ сразу помогает договориться о новом времени?"
+msgstr "Która odpowiedź od razu pomaga ustalić nowy termin?"
+
+msgid "Короткое сообщение другу"
+msgstr "Krótka wiadomość do znajomego"
+
+msgid "Мой обычный день"
+msgstr "Mój zwykły dzień"
+
+msgid "На первом занятии преподаватель говорит: «Dzień dobry! Jak się nazywasz i skąd jesteś?»."
+msgstr "Na pierwszych zajęciach lektor mówi: „Dzień dobry! Jak się nazywasz i skąd jesteś?”."
+
+msgid "Напиши 25–45 слов для друга, который уже стоит в очереди в кафе: попроси напиток и что-нибудь перекусить, поблагодари и напиши, где ты сидишь."
+msgstr "Napisz 25–45 słów do znajomego, który stoi już w kolejce w kawiarni: poproś o napój i coś małego do jedzenia, podziękuj i napisz, gdzie siedzisz."
+
+msgid "Напиши 25–45 слов другу: поприветствуй его, предложи встретиться завтра после обеда, назови место и спроси, подходит ли время."
+msgstr "Napisz 25–45 słów do znajomego: przywitaj się, zaproponuj spotkanie jutro po południu, podaj miejsce i zapytaj, czy termin pasuje."
+
+msgid "Напиши 30–50 слов о себе для нового курса польского: назови имя, откуда ты, где живёшь и что любишь делать в свободное время."
+msgstr "Napisz 30–50 słów o sobie na nowy kurs języka polskiego: podaj imię, skąd pochodzisz, gdzie mieszkasz i co lubisz robić w wolnym czasie."
+
+msgid "Напиши 50–75 слов в регистратуру поликлиники: кратко опиши самочувствие, попроси записать тебя к врачу и уточни удобное время приёма."
+msgstr "Napisz 50–75 słów do rejestracji przychodni: krótko opisz samopoczucie, poproś o zapisanie do lekarza i podaj dogodną porę wizyty."
+
+msgid "Напиши 50–75 слов другу о своих планах на выходные: расскажи, чем займёшься в субботу и воскресенье, с кем проведёшь время и на что надеешься."
+msgstr "Napisz 50–75 słów do znajomego o swoich planach na weekend: opowiedz, co zrobisz w sobotę i w niedzielę, z kim spędzisz czas i na co masz nadzieję."
+
+msgid "Напиши 50–75 слов другу с приглашением на ужин или день рождения: укажи повод, день, время, адрес и попроси сообщить, сможет ли он прийти."
+msgstr "Napisz 50–75 słów do znajomego z zaproszeniem na kolację lub urodziny: podaj okazję, dzień, godzinę, adres i poproś o potwierdzenie, czy może przyjść."
+
+msgid "Напиши 50–80 слов владельцу квартиры по объявлению: представься, задай два вопроса об условиях или цене и попроси договориться о просмотре."
+msgstr "Napisz 50–80 słów do właściciela mieszkania z ogłoszenia: przedstaw się, zadaj dwa pytania o warunki lub cenę i poproś o umówienie obejrzenia lokalu."
+
+msgid "Начни с «Cześć!», используй «jutro», «może spotkamy się…» и короткий вопрос в конце."
+msgstr "Zacznij od „Cześć!”, użyj „jutro”, „może spotkamy się…” i zakończ krótkim pytaniem."
+
+msgid "Обменять покупку в магазине"
+msgstr "Wymiana zakupu w sklepie"
+
+msgid "Опиши в 35–55 словах свой обычный будний день: во сколько ты встаёшь, что делаешь утром, днём и вечером."
+msgstr "Opisz w 35–55 słowach swój zwykły dzień roboczy: o której wstajesz oraz co robisz rano, w ciągu dnia i wieczorem."
+
+msgid "Ответ подходит по регистру («Dzień dobry!») и отвечает на оба вопроса: называет имя («Mam na imię…») и откуда ты («jestem z…»)."
+msgstr "Odpowiedź pasuje do rejestru („Dzień dobry!”) i odpowiada na oba pytania: podaje imię („Mam na imię…”) oraz pochodzenie („jestem z…”)."
+
+msgid "Откуда ты и где живёшь"
+msgstr "Skąd jesteś i gdzie mieszkasz"
+
+msgid "Перенести встречу на другой день"
+msgstr "Przełożenie spotkania na inny dzień"
+
+msgid "Планы на выходные"
+msgstr "Plany na weekend"
+
+msgid "Познакомиться в новой группе"
+msgstr "Przedstawienie się w nowej grupie"
+
+msgid "Помогут фразы «Piszę w sprawie ogłoszenia…», «Czy czynsz jest wliczony?», «Kiedy można obejrzeć mieszkanie?»."
+msgstr "Pomogą zwroty „Piszę w sprawie ogłoszenia…”, „Czy czynsz jest wliczony?”, „Kiedy można obejrzeć mieszkanie?”."
+
+msgid "Помогут фразы «Poproszę…», «z mlekiem / bez cukru», «Dziękuję», «Siedzę przy…»."
+msgstr "Pomogą zwroty „Poproszę…”, „z mlekiem / bez cukru”, „Dziękuję”, „Siedzę przy…”."
+
+msgid "Практика A1–B2"
+msgstr "Ćwiczenia A1–B2"
+
+msgid "Приглашение другу"
+msgstr "Zaproszenie dla znajomego"
+
+msgid "Расставь фразы в естественном порядке диалога."
+msgstr "Ułóż zdania w naturalnej kolejności dialogu."
+
+msgid "Сделать простой заказ в кафе"
+msgstr "Złożenie prostego zamówienia w kawiarni"
+
+msgid "Сначала показываем контекст и чек, затем объясняем проблему с размером и формулируем вежливую просьбу об обмене."
+msgstr "Najpierw podajemy kontekst i paragon, następnie wyjaśniamy problem z rozmiarem i formułujemy uprzejmą prośbę o wymianę."
+
+msgid "Собери понятное обращение к продавцу."
+msgstr "Ułóż jasną wypowiedź do sprzedawcy."
+
+msgid "Сообщение в поликлинику"
+msgstr "Wiadomość do przychodni"
+
+msgid "Текст разделён на два понятных абзаца."
+msgstr "Tekst jest podzielony na dwa przejrzyste akapity."
+
+msgid "Ты договорился встретиться с коллегой во вторник в 17:00, но у тебя запись к врачу. Нужно вежливо перенести встречу."
+msgstr "Umówiłeś się z kolegą na wtorek o 17:00, ale masz wizytę u lekarza. Musisz uprzejmie przełożyć spotkanie."
+
+msgid "Ты подходишь к кассе в кофейне и хочешь заказать кофе с молоком, а затем вежливо поблагодарить."
+msgstr "Podchodzisz do kasy w kawiarni i chcesz zamówić kawę z mlekiem, a potem uprzejmie podziękować."
+
+msgid "Хороший ответ кратко объясняет причину и сразу предлагает конкретный альтернативный день и время."
+msgstr "Dobra odpowiedź krótko wyjaśnia powód i od razu proponuje konkretny inny dzień oraz godzinę."
+
+msgid "Я вежливо начал и закончил сообщение."
+msgstr "Uprzejmie rozpocząłem i zakończyłem wiadomość."
+
+msgid "Я вежливо поприветствовал сотрудника клиники."
+msgstr "Uprzejmie przywitałem pracownika przychodni."
+
+msgid "Я добавил еду или уточнение (например, с молоком или без сахара)."
+msgstr "Dodałem jedzenie lub doprecyzowanie (na przykład z mlekiem albo bez cukru)."
+
+msgid "Я добавил фразу о своём увлечении или свободном времени."
+msgstr "Dodałem zdanie o swoim hobby lub wolnym czasie."
+
+msgid "Я задал вопрос, удобно ли другу встретиться."
+msgstr "Zadałem pytanie, czy znajomemu pasuje termin spotkania."
+
+msgid "Я задал два ясных вопроса о цене, счетах или сроке заселения."
+msgstr "Zadałem dwa jasne pytania o cenę, rachunki lub termin wprowadzenia się."
+
+msgid "Я использовал разные глаголы повседневных действий."
+msgstr "Użyłem różnych czasowników opisujących codzienne czynności."
+
+msgid "Я коротко и понятно описал симптомы."
+msgstr "Krótko i jasno opisałem objawy."
+
+msgid "Я назвал имя и написал, откуда я."
+msgstr "Podałem imię i napisałem, skąd pochodzę."
+
+msgid "Я назвал конкретные симптомы и указал, сколько дней они длятся."
+msgstr "Wymieniłem konkretne objawy i podałem, od ilu dni trwają."
+
+msgid "Я написал, где сижу, и вежливо поблагодарил."
+msgstr "Napisałem, gdzie siedzę, i uprzejmie podziękowałem."
+
+msgid "Я начал с вежливого «Przepraszam» или «Dzień dobry»."
+msgstr "Zacząłem od uprzejmego „Przepraszam” lub „Dzień dobry”."
+
+msgid "Я описал планы и на субботу, и на воскресенье."
+msgstr "Opisałem plany zarówno na sobotę, jak i na niedzielę."
+
+msgid "Я описал утро, день и вечер по порядку."
+msgstr "Opisałem po kolei poranek, dzień i wieczór."
+
+msgid "Я поприветствовал друга в тёплом неофициальном тоне."
+msgstr "Przywitałem znajomego w ciepłym, nieformalnym tonie."
+
+msgid "Я попросил записать на приём и указал удобное время."
+msgstr "Poprosiłem o zapisanie na wizytę i podałem dogodną godzinę."
+
+msgid "Я попросил записаться и уточнил удобное время приёма."
+msgstr "Poprosiłem o rejestrację i doprecyzowałem dogodny termin wizyty."
+
+msgid "Я попросил сообщить заранее, сможет ли друг прийти."
+msgstr "Poprosiłem o wcześniejszą informację, czy znajomy będzie mógł przyjść."
+
+msgid "Я предложил договориться о просмотре квартиры."
+msgstr "Zaproponowałem umówienie się na obejrzenie mieszkania."
+
+msgid "Я проверил вежливые формы Państwo/proszę и окончания падежей."
+msgstr "Sprawdziłem formy grzecznościowe Państwo/proszę oraz końcówki przypadków."
+
+msgid "Я проверил винительный падеж после poproszę и zamówić."
+msgstr "Sprawdziłem biernik po czasownikach poproszę i zamówić."
+
+msgid "Я проверил неофициальное обращение и предлоги времени."
+msgstr "Sprawdziłem nieformalny zwrot do adresata oraz przyimki czasu."
+
+msgid "Я проверил окончания глаголов настоящего времени в форме ja."
+msgstr "Sprawdziłem końcówki czasowników czasu teraźniejszego w osobie ja."
+
+msgid "Я проверил предлоги времени и правописание слов."
+msgstr "Sprawdziłem przyimki czasu oraz pisownię wyrazów."
+
+msgid "Я проверил формы будущего времени и предлоги с днями недели."
+msgstr "Sprawdziłem formy czasu przyszłego oraz przyimki przy dniach tygodnia."
+
+msgid "Я проверил формы глаголов być, mieszkać и lubić."
+msgstr "Sprawdziłem odmianę czasowników być, mieszkać i lubić."
+
+msgid "Я сохранил вежливый нейтральный тон и разделил текст на абзацы."
+msgstr "Zachowałem uprzejmy, neutralny ton i podzieliłem tekst na akapity."
+
+msgid "Я указал день, время и место встречи."
+msgstr "Podałem dzień, godzinę i miejsce spotkania."
+
+msgid "Я указал, где живу или чем занимаюсь."
+msgstr "Napisałem, gdzie mieszkam lub czym się zajmuję."
+
+msgid "Я указал, по какому объявлению пишу, и кратко представился."
+msgstr "Wskazałem, którego ogłoszenia dotyczy wiadomość, i krótko się przedstawiłem."
+
+msgid "Я указал, с кем и где проведу время."
+msgstr "Napisałem, z kim i gdzie spędzę czas."
+
+msgid "Я уточнил расстояние или направление и поблагодарил."
+msgstr "Dopytałem o odległość lub kierunek i podziękowałem."
+
+msgid "Я ясно назвал повод и пригласил друга."
+msgstr "Jasno podałem okazję i zaprosiłem znajomego."
+
+msgid "Я ясно спросил дорогу («Gdzie jest…? / Jak dojść do…?»)."
+msgstr "Jasno zapytałem o drogę („Gdzie jest…? / Jak dojść do…?”)."
+
+msgid "Я ясно указал, какой напиток хочу заказать."
+msgstr "Jasno wskazałem, jaki napój chcę zamówić."
+
+msgid "вежливо обратись к прохожему"
+msgstr "uprzejmie zwróć się do przechodnia"
+
+msgid "вежливо обратиться в регистратуру"
+msgstr "uprzejmie zwrócić się do rejestracji"
+
+msgid "возвратные глаголы"
+msgstr "czasowniki zwrotne"
+
+msgid "вопросы"
+msgstr "pytania"
+
+msgid "глагол być"
+msgstr "czasownik być"
+
+msgid "добавить еду или уточнение к заказу"
+msgstr "dodać jedzenie lub doprecyzowanie do zamówienia"
+
+msgid "добавить план на воскресенье"
+msgstr "dodać plan na niedzielę"
+
+msgid "задать вопрос о подтверждении"
+msgstr "zadać pytanie o potwierdzenie"
+
+msgid "задать два конкретных вопроса о квартире"
+msgstr "zadać dwa konkretne pytania o mieszkanie"
+
+msgid "назвать 1–2 симптома"
+msgstr "podać 1–2 objawy"
+
+msgid "назвать имя и страну или город"
+msgstr "podać imię oraz kraj lub miasto"
+
+msgid "назвать повод и пригласить друга"
+msgstr "podać okazję i zaprosić znajomego"
+
+msgid "назови 2–3 симптома и как давно они начались"
+msgstr "wymień 2–3 objawy i powiedz, jak dawno się zaczęły"
+
+msgid "написать об одном увлечении"
+msgstr "napisać o jednym zainteresowaniu"
+
+msgid "написать, как проходит вечер"
+msgstr "napisać, jak mija wieczór"
+
+msgid "настоящее время"
+msgstr "czas teraźniejszy"
+
+msgid "описать план на субботу"
+msgstr "opisać plan na sobotę"
+
+msgid "описать учёбу или работу днём"
+msgstr "opisać naukę lub pracę w ciągu dnia"
+
+msgid "поприветствовать друга"
+msgstr "przywitać znajomego"
+
+msgid "поприветствуй и объясни цель обращения"
+msgstr "przywitaj się i wyjaśnij cel rozmowy"
+
+msgid "попроси записать и уточни свободное время"
+msgstr "poproś o wizytę i zapytaj o wolny termin"
+
+msgid "попросить запись и указать удобное время"
+msgstr "poprosić o zapisanie i podać dogodną porę"
+
+msgid "попросить конкретный напиток"
+msgstr "poprosić o konkretny napój"
+
+msgid "попросить подтвердить участие"
+msgstr "poprosić o potwierdzenie obecności"
+
+msgid "предлоги места"
+msgstr "przyimki miejsca"
+
+msgid "предложить время и место встречи"
+msgstr "zaproponować czas i miejsce spotkania"
+
+msgid "предложить договориться о просмотре"
+msgstr "zaproponować umówienie obejrzenia mieszkania"
+
+msgid "сослаться на объявление и кратко представиться"
+msgstr "powołać się na ogłoszenie i krótko się przedstawić"
+
+msgid "спроси, где находится вокзал"
+msgstr "zapytaj, gdzie jest dworzec"
+
+msgid "указать дату, время и место"
+msgstr "podać datę, godzinę i miejsce"
+
+msgid "указать своё место и поблагодарить"
+msgstr "podać, gdzie siedzisz, i podziękować"
+
+msgid "указать утреннее время и действие"
+msgstr "podać poranną godzinę i czynność"
+
+msgid "указать, где ты сейчас живёшь"
+msgstr "napisać, gdzie teraz mieszkasz"
+
+msgid "упомянуть компанию или настроение"
+msgstr "wspomnieć o towarzystwie lub nastroju"
+
+msgid "уточни, далеко ли это, и поблагодари"
+msgstr "dopytaj, czy to daleko, i podziękuj"

@@ -164,6 +164,21 @@ class PublicDemoTests(TestCase):
         for path in ('/login/', '/register/'):
             self.assertContains(self.client.get(path), 'href="/demo/"')
 
+    def test_intro_shows_localized_spanish_demo_link_only_when_open(self):
+        with self.settings(SPANISH_CAFE_PILOT_OPEN_TO_LEARNERS=True):
+            for language, label in (
+                ('ru', 'Попробовать испанский · A1'),
+                ('pl', 'Wypróbuj hiszpański · A1'),
+                ('en', 'Try Spanish · A1'),
+            ):
+                with self.subTest(language=language):
+                    self.client.cookies['django_language'] = language
+                    page = self.client.get('/start/')
+                    self.assertContains(page, 'href="/demo/es/"')
+                    self.assertContains(page, label)
+        with self.settings(SPANISH_CAFE_PILOT_OPEN_TO_LEARNERS=False):
+            self.assertNotContains(self.client.get('/start/'), 'href="/demo/es/"')
+
 
 class PublicMeetingMissionTests(TestCase):
     url = "/demo/?level=B1&mission=meeting"

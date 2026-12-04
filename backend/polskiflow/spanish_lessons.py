@@ -10,13 +10,15 @@ class Mission:
     id: str
     route: str
     dialogue_es: tuple[str, str]
-    choice_groups: tuple[tuple[str, str], tuple[str, str]]
+    choice_groups: tuple[tuple[str, ...], tuple[str, ...]]
     answer: str
     phrase: str
     copy: dict[str, tuple[str, ...]]
     level: str = "A1"
     checklist: dict[str, tuple[str, ...]] = field(default_factory=dict)
     correct_answers: tuple[str, str] = ("0", "1")
+    grammar_note: dict[str, str] = field(default_factory=dict)
+    vocab: dict[str, tuple[tuple[str, str], ...]] = field(default_factory=dict)
 
     def localized(self):
         keys = (
@@ -26,6 +28,8 @@ class Mission:
         language = interface_language()
         labels = dict(zip(keys, self.copy.get(language, self.copy["ru"]), strict=True))
         labels["write_checklist"] = self.checklist.get(language, self.checklist.get("ru", ()))
+        labels["grammar_note"] = self.grammar_note.get(language, self.grammar_note.get("ru", ""))
+        labels["vocab"] = self.vocab.get(language, self.vocab.get("ru", ()))
         return labels
 
 
@@ -36,8 +40,8 @@ def interface_language():
 CAFE = Mission(
     "cafe", "spanish-cafe-pilot",
     ("Hola, ¿qué te pongo?", "Un café con leche, por favor."),
-    (("Un café con leche, por favor.", "Un café solo, por favor."),
-     ("Un té solo, por favor.", "Un té con limón, por favor.")),
+    (("Un café con leche, por favor.", "Un café solo, por favor.", "Un vaso de agua, por favor."),
+     ("Un té solo, por favor.", "Un té con limón, por favor.", "Un café con leche, por favor.")),
     "Un té y un vaso de agua, por favor.", "Un café con leche, por favor.",
     {
         "ru": ("Заказать в кафе", "Закажи напиток и попроси стакан воды.",
@@ -59,11 +63,40 @@ CAFE = Mission(
                "Check that you asked for both tea and water.", "You can now place a simple order.",
                "How do you ask for coffee with milk?"),
     },
+    grammar_note={
+        "ru": "Артикль un/una обозначает «один» при заказе (un café, un vaso de agua). Предлог con добавляет ингредиент: con leche — с молоком, con limón — с лимоном. Вежливая просьба завершается словами por favor.",
+        "pl": "Rodzajnik un/una oznacza „jeden / jedną” przy zamawianiu (un café, un vaso de agua). Przyimek con dodaje składnik: con leche — z mlekiem, con limón — z cytryną. Uprzejmą prośbę kończy zwrot por favor.",
+        "en": "Use un/una (“a/one”) when ordering (un café, un vaso de agua). The preposition con adds an ingredient: con leche (with milk), con limón (with lemon). Add por favor at the end to keep the request polite.",
+    },
+    vocab={
+        "ru": (
+            ("¿Qué te pongo?", "Что тебе подать?"),
+            ("un café con leche", "кофе с молоком"),
+            ("un café solo", "чёрный кофе (без молока)"),
+            ("un vaso de agua", "стакан воды"),
+            ("por favor", "пожалуйста (при просьбе)"),
+        ),
+        "pl": (
+            ("¿Qué te pongo?", "Co ci podać?"),
+            ("un café con leche", "kawa z mlekiem"),
+            ("un café solo", "czarna kawa (bez mleka)"),
+            ("un vaso de agua", "szklanka wody"),
+            ("por favor", "proszę (przy prośbie)"),
+        ),
+        "en": (
+            ("¿Qué te pongo?", "What can I get you?"),
+            ("un café con leche", "coffee with milk"),
+            ("un café solo", "black coffee (no milk)"),
+            ("un vaso de agua", "a glass of water"),
+            ("por favor", "please"),
+        ),
+    },
 )
 INTRODUCTIONS = Mission(
     "introductions", "spanish-introductions-pilot",
     ("Hola, me llamo Ana. ¿Cómo te llamas?", "Me llamo Pablo. Mucho gusto."),
-    (("¿Cómo te llamas?", "Me llamo Pablo."), ("Mucho gusto.", "¿Cómo te llamas?")),
+    (("¿Cómo te llamas?", "Me llamo Pablo.", "Mucho gusto."),
+     ("Mucho gusto.", "¿Cómo te llamas?", "Me llamo Ana.")),
     "Hola, me llamo Marta. Mucho gusto.", "Hola, me llamo Ana.",
     {
         "ru": ("Познакомиться", "Назови своё имя и вежливо поприветствуй собеседника.",
@@ -89,11 +122,37 @@ INTRODUCTIONS = Mission(
                "How do you say “Hi, my name is Ana”?"),
     },
     correct_answers=("1", "0"),
+    grammar_note={
+        "ru": "Возвратный глагол llamarse меняется по лицам: me llamo — меня зовут, te llamas — тебя зовут. В испанских вопросах ставится перевёрнутый знак ¿ в начале и обычный ? в конце.",
+        "pl": "Czasownik zwrotny llamarse odmienia się przez osoby: me llamo — mam na imię, te llamas — masz na imię. Pytania po hiszpańsku otwiera odwrócony znak ¿, a zamyka zwykły ?.",
+        "en": "The reflexive verb llamarse changes by person: me llamo (my name is), te llamas (your name is). Spanish questions open with ¿ and close with ?.",
+    },
+    vocab={
+        "ru": (
+            ("Hola", "Привет / Здравствуйте"),
+            ("Me llamo…", "Меня зовут…"),
+            ("¿Cómo te llamas?", "Как тебя зовут?"),
+            ("Mucho gusto.", "Приятно познакомиться."),
+        ),
+        "pl": (
+            ("Hola", "Cześć / Dzień dobry"),
+            ("Me llamo…", "Mam na imię…"),
+            ("¿Cómo te llamas?", "Jak masz na imię?"),
+            ("Mucho gusto.", "Miło cię poznać."),
+        ),
+        "en": (
+            ("Hola", "Hello / Hi"),
+            ("Me llamo…", "My name is…"),
+            ("¿Cómo te llamas?", "What’s your name?"),
+            ("Mucho gusto.", "Nice to meet you."),
+        ),
+    },
 )
 DIRECTIONS = Mission(
     "directions", "spanish-directions-pilot",
     ("Perdona, ¿dónde está la estación?", "Sigue recto y gira a la derecha."),
-    (("¿Dónde está la estación?", "¿Dónde está el museo?"), ("Gira a la derecha.", "Gira a la izquierda.")),
+    (("¿Dónde está el museo?", "Sigue recto, por favor.", "¿Dónde está la estación?"),
+     ("Gira a la derecha.", "Gira a la izquierda.", "Sigue todo recto.")),
     "Perdona, ¿dónde está el museo?", "Perdona, ¿dónde está la estación?",
     {
         "ru": ("Спросить дорогу", "Найди вокзал и пойми короткую подсказку о дороге.",
@@ -115,15 +174,43 @@ DIRECTIONS = Mission(
                "Check that you started politely and asked for the right place.", "You can now ask for directions.",
                "How do you say “Excuse me, where is the station”?"),
     },
-    correct_answers=("0", "0"),
+    correct_answers=("2", "0"),
+    grammar_note={
+        "ru": "Для местоположения используется глагол estar: ¿Dónde está…? («Где находится…?»). Артикль показывает род существительного: la estación (ж. р.), el museo (м. р.). Указания пути часто звучат в повелительном наклонении: sigue, gira.",
+        "pl": "Do określenia położenia używamy czasownika estar: ¿Dónde está…? („Gdzie jest…?”). Rodzajnik wskazuje rodzaj rzeczownika: la estación (r. ż.), el museo (r. m.). Wskazówki trasy często mają tryb rozkazujący: sigue, gira.",
+        "en": "Use estar to ask about location: ¿Dónde está…? (“Where is…?”). Notice noun gender in the article: la estación (feminine), el museo (masculine). Directions often use imperative verbs: sigue (go straight), gira (turn).",
+    },
+    vocab={
+        "ru": (
+            ("Perdona,", "Извини,"),
+            ("¿Dónde está…?", "Где находится…?"),
+            ("la estación", "вокзал / станция"),
+            ("sigue recto", "иди прямо"),
+            ("gira a la derecha / izquierda", "поверни направо / налево"),
+        ),
+        "pl": (
+            ("Perdona,", "Przepraszam,"),
+            ("¿Dónde está…?", "Gdzie jest…?"),
+            ("la estación", "dworzec / stacja"),
+            ("sigue recto", "idź prosto"),
+            ("gira a la derecha / izquierda", "skręć w prawo / w lewo"),
+        ),
+        "en": (
+            ("Perdona,", "Excuse me,"),
+            ("¿Dónde está…?", "Where is…?"),
+            ("la estación", "the station"),
+            ("sigue recto", "go straight"),
+            ("gira a la derecha / izquierda", "turn right / left"),
+        ),
+    },
 )
 
 MEETING = Mission(
     "a2-reschedule", "spanish-a2-reschedule",
     ("¿Podemos cambiar la reunión? El martes tengo cita con el médico.",
      "Claro. ¿Te viene bien el miércoles a las cuatro?"),
-    (("Tiene que trabajar hasta tarde.", "Tiene cita con el médico."),
-     ("El martes a las cuatro.", "El miércoles a las cuatro.")),
+    (("Tiene que trabajar hasta tarde.", "Tiene cita con el médico.", "Está de viaje el martes."),
+     ("El martes a las cuatro.", "El jueves a las cinco.", "El miércoles a las cuatro.")),
     "El martes no puedo porque trabajo hasta tarde. ¿Podemos cambiar la reunión? ¿Te viene bien el jueves a las cinco?",
     "¿Te viene bien el jueves a las cinco?",
     {
@@ -155,13 +242,42 @@ MEETING = Mission(
         "pl": ("Jest prośba o przełożenie spotkania.", "Podajesz powód z porque.", "Proponujesz konkretny dzień i godzinę."),
         "en": ("You asked to reschedule.", "You gave a reason using porque.", "You suggested a specific day and time."),
     },
-    correct_answers=("1", "1"),
+    correct_answers=("1", "2"),
+    grammar_note={
+        "ru": "Конструкция poder + инфинитив выражает просьбу или возможность: ¿Podemos cambiar…? («Можем ли мы перенести…?»). Перед днём недели ставится артикль el (el martes — во вторник), а перед часом — a las (a las cuatro).",
+        "pl": "Konstrukcja poder + bezokolicznik wyraża prośbę lub możliwość: ¿Podemos cambiar…? („Czy możemy przełożyć…?”). Przed dniem tygodnia stoi rodzajnik el (el martes — we wtorek), a przed godziną a las (a las cuatro).",
+        "en": "Use poder + infinitive to ask or express possibility: ¿Podemos cambiar…? (“Can we reschedule…?”). Days of the week take el (el martes = on Tuesday), and clock times use a las (a las cuatro = at four).",
+    },
+    vocab={
+        "ru": (
+            ("cambiar la reunión", "перенести встречу"),
+            ("tengo cita con el médico", "у меня приём у врача"),
+            ("¿Te viene bien…?", "Тебе удобно…?"),
+            ("el miércoles a las cuatro", "в среду в четыре"),
+            ("porque", "потому что"),
+        ),
+        "pl": (
+            ("cambiar la reunión", "przełożyć spotkanie"),
+            ("tengo cita con el médico", "mam wizytę u lekarza"),
+            ("¿Te viene bien…?", "Czy pasuje ci…?"),
+            ("el miércoles a las cuatro", "w środę o czwartej"),
+            ("porque", "ponieważ / bo"),
+        ),
+        "en": (
+            ("cambiar la reunión", "reschedule the meeting"),
+            ("tengo cita con el médico", "I have a doctor’s appointment"),
+            ("¿Te viene bien…?", "Does … work for you?"),
+            ("el miércoles a las cuatro", "on Wednesday at four"),
+            ("porque", "because"),
+        ),
+    },
 )
 
 ORDER = Mission(
     "a2-order-mixup", "spanish-a2-order-mixup",
     ("Disculpe, pedí una sopa y me trajo una ensalada.", "Lo siento. Ahora le traigo la sopa."),
-    (("Una sopa.", "Una ensalada."), ("Trae la cuenta.", "Trae el plato que pidió el cliente.")),
+    (("Una sopa.", "Un vaso de agua.", "Una ensalada."),
+     ("Trae la cuenta.", "Trae el plato que pidió el cliente.", "Cambia la mesa del cliente.")),
     "Disculpe, pedí pollo con arroz, pero me trajo pescado. ¿Podría cambiarlo, por favor?",
     "¿Podría cambiarlo, por favor?",
     {
@@ -193,14 +309,42 @@ ORDER = Mission(
         "pl": ("Jest uprzejmy zwrot na początku.", "Wiadomo, co zamówiono i co podano.", "Jest prośba o wymianę dania."),
         "en": ("You opened politely.", "You said what you ordered and what you got.", "You asked for a replacement."),
     },
-    correct_answers=("1", "1"),
+    correct_answers=("2", "1"),
+    grammar_note={
+        "ru": "При вежливом обращении на «вы» (usted) глагол стоит в 3-м лице: disculpe (извините), me trajo (вы мне принесли), le traigo (принесу вам). Прошедшее время indefinido (pedí, trajo) передаёт завершённый факт, а ¿Podría…? смягчает просьбу.",
+        "pl": "W uprzejmej formie „pan/pani” (usted) używamy form 3. osoby: disculpe (przepraszam), me trajo (podał/podała mi pan/pani), le traigo (przyniosę panu/pani). Czas przeszły indefinido (pedí, trajo) opisuje zakończone zdarzenie, a ¿Podría…? łagodzi prośbę.",
+        "en": "Formal address (usted) uses 3rd-person verb forms: disculpe (excuse me), me trajo (you brought me), le traigo (I’ll bring you). The preterite tense (pedí, trajo) describes completed actions, and ¿Podría…? softens a request.",
+    },
+    vocab={
+        "ru": (
+            ("Disculpe,", "Извините (вежливо),"),
+            ("pedí…", "я заказал(а)…"),
+            ("me trajo…", "вы мне принесли…"),
+            ("Lo siento.", "Мне жаль / Извините."),
+            ("¿Podría cambiarlo, por favor?", "Не могли бы вы заменить это?"),
+        ),
+        "pl": (
+            ("Disculpe,", "Przepraszam (uprzejmie),"),
+            ("pedí…", "zamówiłem / zamówiłam…"),
+            ("me trajo…", "podał(a) mi pan/pani…"),
+            ("Lo siento.", "Przepraszam / Przykro mi."),
+            ("¿Podría cambiarlo, por favor?", "Czy mógłby pan / mogłaby pani to wymienić?"),
+        ),
+        "en": (
+            ("Disculpe,", "Excuse me (formal),"),
+            ("pedí…", "I ordered…"),
+            ("me trajo…", "you brought me…"),
+            ("Lo siento.", "I’m sorry."),
+            ("¿Podría cambiarlo, por favor?", "Could you please replace it?"),
+        ),
+    },
 )
 
 YESTERDAY = Mission(
     "a2-yesterday", "spanish-a2-yesterday",
     ("Ayer perdí el autobús y llegué tarde al trabajo.", "¿Y qué hiciste después?"),
-    (("Perdió el autobús.", "Salió tarde del trabajo."),
-     ("Después hablé con mi jefe.", "Primero perdí el autobús.")),
+    (("Perdió el autobús.", "Salió tarde del trabajo.", "Perdió las llaves en casa."),
+     ("Primero perdí el autobús.", "Ayer llegué tarde al trabajo.", "Después hablé con mi jefe.")),
     "Ayer perdí las llaves y llamé a mi vecino. Al final, las encontré en la bolsa.",
     "Al final, las encontré en la bolsa.",
     {
@@ -232,7 +376,35 @@ YESTERDAY = Mission(
         "pl": ("Zdarzenia są opisane w czasie przeszłym.", "Kolejność zdarzeń jest jasna.", "Używasz łącznika después lub al final."),
         "en": ("You used the past tense for the events.", "The events are in a clear order.", "You used a connector like después or al final."),
     },
-    correct_answers=("0", "0"),
+    correct_answers=("0", "2"),
+    grammar_note={
+        "ru": "Для последовательности завершённых действий в прошлом используется pretérito indefinido: perdí (пропустил/потерял), llegué (пришёл), hablé (поговорил), encontré (нашёл). Связки primero, después и al final выстраивают порядок событий.",
+        "pl": "Do kolejnych zakończonych zdarzeń w przeszłości służy pretérito indefinido: perdí (nie zdążyłem / zgubiłem), llegué (dotarłem), hablé (porozmawiałem), encontré (znalazłem). Łączniki primero, después i al final porządkują historię.",
+        "en": "Use the preterite tense (pretérito indefinido) for a sequence of completed past events: perdí (I missed/lost), llegué (I arrived), hablé (I spoke), encontré (I found). Connectors primero, después, and al final keep the order clear.",
+    },
+    vocab={
+        "ru": (
+            ("ayer", "вчера"),
+            ("perdí el autobús", "я пропустил(а) автобус"),
+            ("llegué tarde", "я опоздал(а)"),
+            ("¿Y qué hiciste después?", "И что ты сделал(а) потом?"),
+            ("al final", "в итоге / в конце концов"),
+        ),
+        "pl": (
+            ("ayer", "wczoraj"),
+            ("perdí el autobús", "nie zdążyłem / nie zdążyłam na autobus"),
+            ("llegué tarde", "spóźniłem / spóźniłam się"),
+            ("¿Y qué hiciste después?", "I co zrobiłeś / zrobiłaś później?"),
+            ("al final", "w końcu / ostatecznie"),
+        ),
+        "en": (
+            ("ayer", "yesterday"),
+            ("perdí el autobús", "I missed the bus"),
+            ("llegué tarde", "I arrived late"),
+            ("¿Y qué hiciste después?", "And what did you do next?"),
+            ("al final", "in the end"),
+        ),
+    },
 )
 
 LESSONS = (CAFE, INTRODUCTIONS, DIRECTIONS, MEETING, ORDER, YESTERDAY)
@@ -320,6 +492,11 @@ UI = {
         "switch_to_spanish": "Переключиться на испанский",
         "empty_draft_notice": "Поле пока пустое. Напиши свой вариант выше или нажми ещё раз, чтобы закончить без ответа.",
         "finish_anyway": "Закончить без ответа",
+        "reference": "Слова и грамматика",
+        "grammar_heading": "Грамматика",
+        "vocab_heading": "Ключевые выражения",
+        "progress_summary": "Пройдено {completed} из {total} уроков",
+        "public_demo_link": "Попробовать испанский · A1",
     },
     "pl": {
         "back": "Do lekcji", "continue_lesson": "Kontynuuj lekcję", "step_choice": "Krok 1 z 3 · Wybierz odpowiedź", "step_write": "Krok 2 z 3 · Napisz własną odpowiedź",
@@ -341,6 +518,11 @@ UI = {
         "switch_to_spanish": "Przełącz na hiszpański",
         "empty_draft_notice": "Pole jest jeszcze puste. Napisz własną odpowiedź powyżej lub kliknij ponownie, aby zakończyć bez odpowiedzi.",
         "finish_anyway": "Zakończ bez odpowiedzi",
+        "reference": "Słownictwo i gramatyka",
+        "grammar_heading": "Gramatyka",
+        "vocab_heading": "Kluczowe zwroty",
+        "progress_summary": "Ukończono {completed} z {total} lekcji",
+        "public_demo_link": "Wypróbuj hiszpański · A1",
     },
     "en": {
         "back": "Back to lessons", "continue_lesson": "Continue lesson", "step_choice": "Step 1 of 3 · Choose an answer", "step_write": "Step 2 of 3 · Write your own answer",
@@ -362,8 +544,19 @@ UI = {
         "switch_to_spanish": "Switch to Spanish",
         "empty_draft_notice": "The box is still empty. Write your answer above, or click again to finish without writing.",
         "finish_anyway": "Finish without writing",
+        "reference": "Vocabulary & grammar",
+        "grammar_heading": "Grammar",
+        "vocab_heading": "Key expressions",
+        "progress_summary": "{completed} of {total} lessons completed",
+        "public_demo_link": "Try Spanish · A1",
     },
 }
+
+
+def progress_summary(completed: int, total: int) -> str:
+    language = interface_language()
+    template = UI.get(language, UI["ru"])["progress_summary"]
+    return template.format(completed=completed, total=total)
 
 
 def ui_copy(lesson=CAFE):

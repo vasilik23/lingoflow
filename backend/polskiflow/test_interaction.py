@@ -38,20 +38,25 @@ class InteractionScenarioTests(TestCase):
         response = self.client.get("/interaction/")
 
         self.assertEqual(response.status_code, 200)
-        self.assertEqual(len(SCENARIOS), 5)
+        self.assertEqual(len(SCENARIOS), 7)
         self.assertContains(response, "Говорение")
+        self.assertContains(response, "Практика A1–B2")
+        self.assertContains(response, "Познакомиться в новой группе")
+        self.assertContains(response, "Перенести встречу на другой день")
         self.assertContains(response, "Договориться о плане")
         self.assertContains(response, "Выбрать подходящий регистр")
         self.assertContains(response, "не экзамен, сертификат")
-        self.assertContains(response, 'name="scenario_id"', count=8)
+        self.assertContains(response, 'name="scenario_id"', count=12)
 
     def test_page_shows_sequence_tasks_beyond_multiple_choice(self):
         response = self.client.get("/interaction/")
 
-        self.assertEqual(len(SEQUENCE_SCENARIOS), 3)
+        self.assertEqual(len(SEQUENCE_SCENARIOS), 5)
         self.assertContains(response, "Собери ответ по смысловым шагам")
+        self.assertContains(response, "Сделать простой заказ в кафе")
+        self.assertContains(response, "Обменять покупку в магазине")
         self.assertContains(response, "Собрать вежливую просьбу")
-        self.assertContains(response, 'name="block_id"', count=9)
+        self.assertContains(response, 'name="block_id"', count=15)
 
     def test_page_offers_local_ungraded_free_production(self):
         response = self.client.get("/interaction/")
@@ -69,24 +74,38 @@ class InteractionScenarioTests(TestCase):
     def test_page_offers_private_b1_speaking_recording_and_self_check(self):
         response = self.client.get("/interaction/")
 
-        self.assertEqual(len(SPEAKING_SCENARIOS), 4)
+        self.assertEqual(len(SPEAKING_SCENARIOS), 6)
         self.assertContains(response, "Устная часть B1")
+        self.assertContains(response, "Pytanie o drogę")
+        self.assertContains(response, "Wizyta u lekarza")
         self.assertContains(response, "45 секунд на план")
         self.assertContains(response, "Аудио не загружается на сервер")
-        self.assertContains(response, "data-speaking-card data-preparation", count=4)
+        self.assertContains(response, "data-speaking-card data-preparation", count=6)
         self.assertContains(response, "navigator.mediaDevices.getUserMedia")
         self.assertContains(response, "MediaRecorder.isTypeSupported(type)")
         self.assertContains(response, "PolskiFlowAudioSession.beginCapture()")
         self.assertContains(response, "PolskiFlowAudioSession.prepare(audio)")
         self.assertContains(response, "История устных ответов")
-        self.assertContains(response, 'data-save-recording hidden', count=4)
+        self.assertContains(response, 'data-save-recording hidden', count=6)
         self.assertContains(response, 'indexedDB.open("polskiflow-speaking", 1)')
         self.assertContains(response, 'owner: recordingOwner')
         self.assertContains(response, "existing.slice(9)")
         self.assertContains(response, "Аудио не загружается на сервер")
-        self.assertContains(response, "Самопроверка после попытки", count=4)
-        self.assertContains(response, "Показать пример ответа", count=2)
+        self.assertContains(response, "Самопроверка после попытки", count=6)
+        self.assertContains(response, "Показать пример ответа", count=4)
         self.assertNotContains(response, 'name="speaking')
+
+    def test_a1_and_a2_starter_scenarios_validate_and_localize(self):
+        a1_choice = self.client.post("/interaction/", {"scenario_id": "a1-greeting-intro", "option_id": "a"})
+        self.assertContains(a1_choice, "Подходящий ответ")
+        a2_seq = self.client.post(
+            "/interaction/",
+            {"task_type": "sequence", "scenario_id": "a2-shop-return", "block_id": ["receipt", "problem", "request"]},
+        )
+        self.assertContains(a2_seq, "Логичная последовательность")
+        for locale, expected in (("pl", "Przedstawienie się w nowej grupie"), ("en", "Introducing yourself in a new group")):
+            self.client.cookies["django_language"] = locale
+            self.assertContains(self.client.get("/interaction/"), expected)
 
     def test_free_production_drafts_use_per_user_local_storage(self):
         response = self.client.get("/interaction/")

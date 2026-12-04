@@ -749,10 +749,29 @@ class LessonViewsTests(TestCase):
     def test_b1_writing_examples_respect_their_own_word_limits(self):
         from polskiflow.auth_views import WRITING_PROMPTS
 
-        for prompt in WRITING_PROMPTS["B1"]:
-            word_count = len(prompt["sample_answer"].split())
-            self.assertGreaterEqual(word_count, prompt["min_words"], prompt["id"])
-            self.assertLessEqual(word_count, int(prompt["task"].split("–", 1)[1].split()[0]), prompt["id"])
+        for level in ("A1", "A2", "B1"):
+            for prompt in WRITING_PROMPTS[level]:
+                word_count = len(prompt["sample_answer"].split())
+                self.assertGreaterEqual(word_count, prompt["min_words"], prompt["id"])
+                self.assertLessEqual(word_count, int(prompt["task"].split("–", 1)[1].split()[0]), prompt["id"])
+
+    def test_writing_practice_unlocks_a1_and_a2_with_localized_prompts(self):
+        for level, expected_id, expected_title_ru, expected_title_pl, expected_title_en in (
+            ("A1", "a1-introduce-yourself", "Знакомство с собой", "Przedstawienie się", "Introducing yourself"),
+            ("A2", "a2-weekend-plans", "Планы на выходные", "Plany na weekend", "Weekend plans"),
+        ):
+            with self.subTest(level=level):
+                self.client.cookies["django_language"] = "ru"
+                response = self.client.get(f"/writing/?level={level}")
+                self.assertEqual(response.status_code, 200)
+                self.assertContains(response, f"Практика {level}")
+                self.assertContains(response, expected_title_ru)
+                self.assertContains(response, f'data-writing-draft="{expected_id}"')
+                self.assertContains(response, "Проверить объём и структуру", count=4)
+                self.client.cookies["django_language"] = "pl"
+                self.assertContains(self.client.get(f"/writing/?level={level}"), expected_title_pl)
+                self.client.cookies["django_language"] = "en"
+                self.assertContains(self.client.get(f"/writing/?level={level}"), expected_title_en)
 
     def test_writing_practice_falls_back_to_b1_for_unknown_level(self):
         response = self.client.get("/writing/?level=C1")

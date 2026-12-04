@@ -2,6 +2,10 @@
 
 
 _LESSONS = {
+    "a1_countries": ("countries-grammar", "Откуда ты и где живёшь"),
+    "a1_routine": ("daily-routine-grammar", "Настоящее время"),
+    "a1_home": ("home-grammar", "Где находится?"),
+    "a1_time": ("time-grammar", "Договариваемся"),
     "bio": ("bio-grammar", "Вид и прошедшее время"),
     "travel": ("b1trip-grammar", "Падежи и направление движения"),
     "work": ("b1work-grammar", "Условные формы и официальный регистр"),
@@ -14,6 +18,11 @@ _LESSONS = {
 }
 
 _FOCUS_TO_LESSON = {
+    "глагол być": "a1_countries",
+    "настоящее время": "a1_routine",
+    "возвратные глаголы": "a1_routine",
+    "предлоги места": "a1_home",
+    "вопросы": "a1_time",
     "вежливая просьба": "work",
     "будущее время": "final",
     "официальное обращение": "work",
