@@ -264,7 +264,8 @@ def _spanish_mission(request, lesson):
             answer = request.POST.get("answer")
             if answer not in {"0", "1"}:
                 return HttpResponseBadRequest(ui_copy()["check"])
-            target = "write" if answer == ("0" if action == "start" else "1") else "retry" if action == "start" else "retry-again"
+            expected = lesson.correct_answers[0 if action == "start" else 1]
+            target = "write" if answer == expected else "retry" if action == "start" else "retry-again"
             local[lesson.id] = LocalStudy(target, completed_on, due, action if target == "write" else "")
             return _write_local(_go(lesson, target), owner_key, local)
         if action == "finish" and phase == "write":
@@ -359,14 +360,15 @@ def spanish_guest_demo(request):
     answer = request.POST.get("answer") if request.method == "POST" else None
     if request.method == "POST" and answer not in {"0", "1"}:
         return HttpResponseBadRequest(ui_copy()["check"])
+    correct = CAFE.correct_answers[0]
     response = render(request, "spanish_guest_demo.html", {
         "lesson": CAFE,
         "labels": CAFE.localized(),
         "choices": CAFE.choice_groups[0],
         "ui": ui_copy(),
-        "result": "correct" if answer == "0" else "wrong" if answer == "1" else "",
-        "answer_feedback": answer_feedback(CAFE, "start") if answer == "0" else "",
-        "continue_url": _url(CAFE, "write") if answer == "0" else _url(CAFE),
+        "result": "correct" if answer == correct else "wrong" if answer in {"0", "1"} else "",
+        "answer_feedback": answer_feedback(CAFE, "start") if answer == correct else "",
+        "continue_url": _url(CAFE, "write") if answer == correct else _url(CAFE),
     })
     response["X-Robots-Tag"] = "noindex, nofollow"
     return response

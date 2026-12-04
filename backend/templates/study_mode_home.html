@@ -56,10 +56,25 @@
         <h2 id="study-upcoming-title">{{ study_mode.copy.review_on }}</h2>
         <ul class="task-list study-rows">
           {% for lesson in study_state.upcoming_lessons %}
-          <li class="card study-scheduled"><strong>{{ lesson.title }}{% if lesson.level %} · {{ lesson.level }}{% endif %}</strong><time datetime="{{ lesson.due|date:'Y-m-d' }}">{{ lesson.due|date:"SHORT_DATE_FORMAT" }}</time></li>
+          <li>
+            <a class="task-card study-row" href="{{ lesson.review_url }}">
+              <span class="task-icon" aria-hidden="true">{% include 'components/icon.html' with name='repeat' %}</span>
+              <span class="task-copy"><strong>{{ lesson.title }}{% if lesson.level %} · {{ lesson.level }}{% endif %}</strong><small><time datetime="{{ lesson.due|date:'Y-m-d' }}">{{ lesson.due|date:"SHORT_DATE_FORMAT" }}</time></small></span>
+              <span class="task-arrow" aria-hidden="true">{% include 'components/icon.html' with name='arrow' %}</span>
+            </a>
+          </li>
           {% endfor %}
         </ul>
       </section>
+      {% if not study_state.due_lessons %}
+        <div class="study-actions today-study-actions">
+          {% if study_state.next_lesson %}
+            <a class="compact-button" href="{{ study_state.next_lesson.continue_url|default:study_state.next_lesson.url }}">{% if study_state.next_lesson.progress_started %}{{ study_mode.copy.continue }}{% else %}{{ study_mode.copy.start }}{% endif %}</a>
+          {% else %}
+            <a class="compact-button secondary" href="{% url 'learn-hub' %}">{{ study_mode.copy.back_to_lessons }}</a>
+          {% endif %}
+        </div>
+      {% endif %}
     {% endif %}
   {% else %}
     <section class="card study-today-card">

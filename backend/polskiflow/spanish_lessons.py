@@ -16,6 +16,7 @@ class Mission:
     copy: dict[str, tuple[str, ...]]
     level: str = "A1"
     checklist: dict[str, tuple[str, ...]] = field(default_factory=dict)
+    correct_answers: tuple[str, str] = ("0", "1")
 
     def localized(self):
         keys = (
@@ -62,7 +63,7 @@ CAFE = Mission(
 INTRODUCTIONS = Mission(
     "introductions", "spanish-introductions-pilot",
     ("Hola, me llamo Ana. ¿Cómo te llamas?", "Me llamo Pablo. Mucho gusto."),
-    (("Me llamo Pablo.", "¿Cómo te llamas?"), ("¿Cómo te llamas?", "Mucho gusto.")),
+    (("¿Cómo te llamas?", "Me llamo Pablo."), ("Mucho gusto.", "¿Cómo te llamas?")),
     "Hola, me llamo Marta. Mucho gusto.", "Hola, me llamo Ana.",
     {
         "ru": ("Познакомиться", "Назови своё имя и вежливо поприветствуй собеседника.",
@@ -87,11 +88,12 @@ INTRODUCTIONS = Mission(
                "Check for a greeting, your name and a polite line.", "You can now introduce yourself in Spanish.",
                "How do you say “Hi, my name is Ana”?"),
     },
+    correct_answers=("1", "0"),
 )
 DIRECTIONS = Mission(
     "directions", "spanish-directions-pilot",
     ("Perdona, ¿dónde está la estación?", "Sigue recto y gira a la derecha."),
-    (("¿Dónde está la estación?", "¿Dónde está el museo?"), ("Gira a la izquierda.", "Gira a la derecha.")),
+    (("¿Dónde está la estación?", "¿Dónde está el museo?"), ("Gira a la derecha.", "Gira a la izquierda.")),
     "Perdona, ¿dónde está el museo?", "Perdona, ¿dónde está la estación?",
     {
         "ru": ("Спросить дорогу", "Найди вокзал и пойми короткую подсказку о дороге.",
@@ -113,13 +115,14 @@ DIRECTIONS = Mission(
                "Check that you started politely and asked for the right place.", "You can now ask for directions.",
                "How do you say “Excuse me, where is the station”?"),
     },
+    correct_answers=("0", "0"),
 )
 
 MEETING = Mission(
     "a2-reschedule", "spanish-a2-reschedule",
     ("¿Podemos cambiar la reunión? El martes tengo cita con el médico.",
      "Claro. ¿Te viene bien el miércoles a las cuatro?"),
-    (("Tiene cita con el médico.", "Tiene que trabajar hasta tarde."),
+    (("Tiene que trabajar hasta tarde.", "Tiene cita con el médico."),
      ("El martes a las cuatro.", "El miércoles a las cuatro.")),
     "El martes no puedo porque trabajo hasta tarde. ¿Podemos cambiar la reunión? ¿Te viene bien el jueves a las cinco?",
     "¿Te viene bien el jueves a las cinco?",
@@ -152,12 +155,13 @@ MEETING = Mission(
         "pl": ("Jest prośba o przełożenie spotkania.", "Podajesz powód z porque.", "Proponujesz konkretny dzień i godzinę."),
         "en": ("You asked to reschedule.", "You gave a reason using porque.", "You suggested a specific day and time."),
     },
+    correct_answers=("1", "1"),
 )
 
 ORDER = Mission(
     "a2-order-mixup", "spanish-a2-order-mixup",
     ("Disculpe, pedí una sopa y me trajo una ensalada.", "Lo siento. Ahora le traigo la sopa."),
-    (("Una ensalada.", "Una sopa."), ("Trae la cuenta.", "Trae el plato que pidió el cliente.")),
+    (("Una sopa.", "Una ensalada."), ("Trae la cuenta.", "Trae el plato que pidió el cliente.")),
     "Disculpe, pedí pollo con arroz, pero me trajo pescado. ¿Podría cambiarlo, por favor?",
     "¿Podría cambiarlo, por favor?",
     {
@@ -189,13 +193,14 @@ ORDER = Mission(
         "pl": ("Jest uprzejmy zwrot na początku.", "Wiadomo, co zamówiono i co podano.", "Jest prośba o wymianę dania."),
         "en": ("You opened politely.", "You said what you ordered and what you got.", "You asked for a replacement."),
     },
+    correct_answers=("1", "1"),
 )
 
 YESTERDAY = Mission(
     "a2-yesterday", "spanish-a2-yesterday",
     ("Ayer perdí el autobús y llegué tarde al trabajo.", "¿Y qué hiciste después?"),
     (("Perdió el autobús.", "Salió tarde del trabajo."),
-     ("Primero perdí el autobús.", "Después hablé con mi jefe.")),
+     ("Después hablé con mi jefe.", "Primero perdí el autobús.")),
     "Ayer perdí las llaves y llamé a mi vecino. Al final, las encontré en la bolsa.",
     "Al final, las encontré en la bolsa.",
     {
@@ -227,6 +232,7 @@ YESTERDAY = Mission(
         "pl": ("Zdarzenia są opisane w czasie przeszłym.", "Kolejność zdarzeń jest jasna.", "Używasz łącznika después lub al final."),
         "en": ("You used the past tense for the events.", "The events are in a clear order.", "You used a connector like después or al final."),
     },
+    correct_answers=("0", "0"),
 )
 
 LESSONS = (CAFE, INTRODUCTIONS, DIRECTIONS, MEETING, ORDER, YESTERDAY)
@@ -311,6 +317,9 @@ UI = {
         "register": "Создать аккаунт и продолжить", "login": "Войти", "lesson_title": "Испанский {level}",
         "placeholder": "Напиши по-испански", "sync_error": "Не удалось сохранить. Попробуй ещё раз.",
         "local_only": "Пока хранится в этом браузере.", "retry": "Попробуй ещё раз",
+        "switch_to_spanish": "Переключиться на испанский",
+        "empty_draft_notice": "Поле пока пустое. Напиши свой вариант выше или нажми ещё раз, чтобы закончить без ответа.",
+        "finish_anyway": "Закончить без ответа",
     },
     "pl": {
         "back": "Do lekcji", "continue_lesson": "Kontynuuj lekcję", "step_choice": "Krok 1 z 3 · Wybierz odpowiedź", "step_write": "Krok 2 z 3 · Napisz własną odpowiedź",
@@ -329,6 +338,9 @@ UI = {
         "register": "Utwórz konto i kontynuuj", "login": "Zaloguj się", "lesson_title": "Hiszpański {level}",
         "placeholder": "Napisz po hiszpańsku", "sync_error": "Nie udało się zapisać. Spróbuj ponownie.",
         "local_only": "Na razie zapisano tylko w tej przeglądarce.", "retry": "Spróbuj ponownie",
+        "switch_to_spanish": "Przełącz na hiszpański",
+        "empty_draft_notice": "Pole jest jeszcze puste. Napisz własną odpowiedź powyżej lub kliknij ponownie, aby zakończyć bez odpowiedzi.",
+        "finish_anyway": "Zakończ bez odpowiedzi",
     },
     "en": {
         "back": "Back to lessons", "continue_lesson": "Continue lesson", "step_choice": "Step 1 of 3 · Choose an answer", "step_write": "Step 2 of 3 · Write your own answer",
@@ -347,6 +359,9 @@ UI = {
         "register": "Create an account and continue", "login": "Sign in", "lesson_title": "Spanish {level}",
         "placeholder": "Write in Spanish", "sync_error": "Could not save. Try again.",
         "local_only": "For now this is saved in this browser.", "retry": "Try again",
+        "switch_to_spanish": "Switch to Spanish",
+        "empty_draft_notice": "The box is still empty. Write your answer above, or click again to finish without writing.",
+        "finish_anyway": "Finish without writing",
     },
 }
 

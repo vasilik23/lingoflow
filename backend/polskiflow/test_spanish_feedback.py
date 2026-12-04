@@ -38,13 +38,16 @@ class SpanishFeedbackTests(TestCase):
                 self.client.cookies[ACCESS_COOKIE] = self.owner
                 path = reverse(lesson.route)
                 write = path + "?phase=write"
-                first_result = self.client.post(path, {"action": "start", "answer": "0"}, follow=True)
+                correct_start = lesson.correct_answers[0]
+                wrong_start = "1" if correct_start == "0" else "0"
+                correct_retry = lesson.correct_answers[1]
+                first_result = self.client.post(path, {"action": "start", "answer": correct_start}, follow=True)
                 self.assertContains(first_result, first)
                 self.assertNotContains(first_result, retry)
-                wrong = self.client.post(path, {"action": "start", "answer": "1"}, follow=True)
+                wrong = self.client.post(path, {"action": "start", "answer": wrong_start}, follow=True)
                 self.assertNotContains(wrong, first)
                 self.assertNotContains(wrong, retry)
-                retry_result = self.client.post(path + "?phase=retry", {"action": "retry", "answer": "1"}, follow=True)
+                retry_result = self.client.post(path + "?phase=retry", {"action": "retry", "answer": correct_retry}, follow=True)
                 self.assertContains(retry_result, retry)
                 self.assertNotContains(retry_result, first)
                 self.assertContains(self.client.get(write), retry)
@@ -62,7 +65,7 @@ class SpanishFeedbackTests(TestCase):
         self.client.cookies[ACCESS_COOKIE] = self.owner
         lesson = LESSONS[-1]
         url = reverse(lesson.route)
-        self.client.post(url, {"action": "start", "answer": "0"})
+        self.client.post(url, {"action": "start", "answer": lesson.correct_answers[0]})
         for language in ("ru", "pl", "en"):
             with self.subTest(language=language), override(language):
                 self.client.cookies["django_language"] = language

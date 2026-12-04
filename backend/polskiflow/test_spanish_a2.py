@@ -54,9 +54,11 @@ class SpanishA2Tests(TestCase):
             with self.subTest(study_id=study_id):
                 lesson = BY_ID[study_id]
                 path = reverse(lesson.route)
-                self.assertRedirects(self.client.post(path, {"action": "start", "answer": "1"}), path + "?phase=retry")
+                wrong_start = "1" if lesson.correct_answers[0] == "0" else "0"
+                correct_retry = lesson.correct_answers[1]
+                self.assertRedirects(self.client.post(path, {"action": "start", "answer": wrong_start}), path + "?phase=retry")
                 self.assertContains(self.client.get(path + "?phase=retry"), lesson.dialogue_es[1])
-                self.assertRedirects(self.client.post(path + "?phase=retry", {"action": "retry", "answer": "1"}),
+                self.assertRedirects(self.client.post(path + "?phase=retry", {"action": "retry", "answer": correct_retry}),
                                      path + "?phase=write")
                 write = self.client.get(path + "?phase=write")
                 self.assertContains(write, "2–3")
@@ -76,9 +78,14 @@ class SpanishA2Tests(TestCase):
                     practice = self.client.get(reverse("practice-hub"))
                     upcoming = practice.context["study_state"]["upcoming_lessons"]
                     self.assertTrue(any(x["id"] == study_id and x["due"] == TOMORROW for x in upcoming))
+                    self.assertContains(practice, f'href="{path}?phase=review"')
                     if study_id != A2[-1]:
+                        next_id = A2[A2.index(study_id) + 1]
+                        next_path = reverse(BY_ID[next_id].route)
+                        self.assertContains(practice, f'href="{next_path}"')
+                        self.assertContains(self.client.get(path + "?phase=done"), f'href="{next_path}"')
                         self.assertEqual(self.client.get(reverse("home")).context["study_state"]["next_lesson"]["id"],
-                                         A2[A2.index(study_id) + 1])
+                                         next_id)
                 with patch("polskiflow.spanish_pilot.timezone.localdate", return_value=TOMORROW):
                     review = self.client.get(path + "?phase=review", follow=True)
                     self.assertContains(review, lesson.copy["ru"][-1])
