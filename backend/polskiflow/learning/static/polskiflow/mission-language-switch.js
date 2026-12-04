@@ -1,5 +1,6 @@
 (() => {
   const languageForm = document.querySelector('.public-languages');
+  if (!languageForm) return;
   const draft = document.getElementById('mission-draft');
   const revision = document.getElementById('mission-revision');
   const revisionDetails = revision.closest('details');

@@ -1,4 +1,5 @@
 {% load i18n %}
+{% if not request.supabase_user %}
 <header class="public-heading">
   <a class="brand" href="{% url 'public-intro' %}"><span class="brand-mark">L</span> LingoFlow</a>
   <div class="public-heading-actions">
@@ -20,3 +21,4 @@
     <a href="{% url 'login' %}">{% translate "Войти" %}</a>
   </div>
 </header>
+{% endif %}

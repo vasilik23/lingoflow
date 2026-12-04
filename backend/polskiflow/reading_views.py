@@ -11,6 +11,7 @@ from django.utils.translation import gettext
 from django.shortcuts import redirect, render
 from django.urls import reverse
 from django.utils import timezone
+from django.utils.http import url_has_allowed_host_and_scheme
 from django.views.decorators.http import require_POST
 
 from polskiflow.auth_views import require_browser_user, select_cefr_level
@@ -195,6 +196,9 @@ def toggle_reading_bookmark(request: HttpRequest, text_id: str) -> HttpResponse:
         raise Http404
     saved = request.POST.get("saved") == "1"
     set_reading_bookmark(request.supabase_access_token, request.supabase_user.id, text_id, saved)
+    candidate = request.POST.get("next", "")
+    if candidate and url_has_allowed_host_and_scheme(candidate, {request.get_host()}, require_https=request.is_secure()):
+        return redirect(candidate)
     return redirect("reader", text_id=text_id)
 
 

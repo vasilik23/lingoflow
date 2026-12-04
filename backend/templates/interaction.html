@@ -30,7 +30,7 @@
           <p class="interaction-free-task" lang="pl"><strong>Zadanie:</strong> {{ scenario.task|ui_text }}</p>
           {% include "partials/speaking_visual_dialogue.html" with task=scenario dialogue_id=scenario.id %}
           <div class="speaking-outline"><strong>{% translate "План ответа" %}</strong><ol>{% for item in scenario.outline %}<li>{{ item|ui_text }}</li>{% endfor %}</ol></div>
-          <div class="speaking-timer" role="timer" aria-live="polite"><span data-timer-label>{% translate "Подготовка" %}</span><strong data-timer>00:45</strong></div>
+          <div class="speaking-timer" role="timer" aria-live="off"><span data-timer-label>{% translate "Подготовка" %}</span><strong data-timer>00:45</strong></div>
           <div class="speaking-controls">
             <button class="compact-button" type="button" data-start-preparation>{% translate "Начать подготовку" %}</button>
             <button class="compact-button" type="button" data-start-recording>{% translate "Записать ответ" %}</button>
