@@ -75,15 +75,24 @@
       {% if review_ready %}
         <h2 tabindex="-1" autofocus>{{ ui.review_due }}</h2>
         <p>{{ labels.recall }}</p>
-        <details class="study-answer">
+        <details class="study-answer"{% if spaced_review and sync_error %} open{% endif %}>
           <summary>{{ ui.show_answer }}</summary>
           <p lang="es">{{ lesson.phrase }}</p>
           {% include "partials/spanish_audio.html" with audio_suffix="-phrase" audio_button=ui.audio_phrase %}
+          {% if spaced_review %}
+            <form method="post" class="study-actions">
+              {% csrf_token %}
+              <button type="submit" name="action" value="review_hard" class="secondary">{{ ui.review_hard }}</button>
+              <button type="submit" name="action" value="review_recalled">{{ ui.review_recalled }}</button>
+            </form>
+          {% endif %}
         </details>
-        <form method="post">
-          {% csrf_token %}
-          <button type="submit" name="action" value="reviewed">{{ ui.reviewed }}</button>
-        </form>
+        {% if not spaced_review %}
+          <form method="post">
+            {% csrf_token %}
+            <button type="submit" name="action" value="reviewed">{{ ui.reviewed }}</button>
+          </form>
+        {% endif %}
       {% elif due %}
         {% if not practice_review %}<h2>{{ labels.result }}</h2>{% endif %}
         <p role="status">{{ ui.saved_date }} {{ due_label }}</p>

@@ -97,9 +97,13 @@ def save_study_phrase(
 
 
 def complete_study_review(
-    access_token: str | None, user_id: str, language: str, lesson_id: str, today: date
+    access_token: str | None, user_id: str, language: str, lesson_id: str, today: date,
+    *, rating: str | None = None,
 ) -> StudyRow | None:
-    return _action(access_token, user_id, language, lesson_id, "review", today)
+    action = {None: "review", "hard": "review_hard", "recalled": "review_recalled"}.get(rating)
+    if action is None or (rating is not None and language != "es"):
+        return None
+    return _action(access_token, user_id, language, lesson_id, action, today)
 
 
 def import_study_review_due(

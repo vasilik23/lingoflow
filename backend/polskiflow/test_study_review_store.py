@@ -85,6 +85,20 @@ class StudyReviewStoreTests(SimpleTestCase):
             "p_today": "2026-12-03", "p_legacy_due_on": "2026-12-04",
         })
 
+    def test_rating_rpc_sends_only_supported_action_and_study_keys(self, urlopen):
+        for rating, due in (("hard", date(2026, 12, 4)), ("recalled", date(2026, 12, 6))):
+            urlopen.return_value = response([raw(due_on=due.isoformat(), last_reviewed_on=TODAY.isoformat())])
+            result = store.complete_study_review("owner-token", OWNER, "es", "cafe", TODAY, rating=rating)
+            self.assertEqual(result.due_on, due)
+            self.assertEqual(json.loads(urlopen.call_args.args[0].data), {
+                "p_study_language": "es", "p_lesson_id": "cafe",
+                "p_action": "review_" + rating, "p_today": TODAY.isoformat(),
+            })
+        urlopen.reset_mock()
+        self.assertIsNone(store.complete_study_review("owner-token", OWNER, "it", "cafe", TODAY, rating="hard"))
+        self.assertIsNone(store.complete_study_review("owner-token", OWNER, "es", "cafe", TODAY, rating="other"))
+        urlopen.assert_not_called()
+
     def test_invalid_or_unconfigured_actions_do_not_call_network(self, urlopen):
         self.assertIsNone(store.load_study_rows(None, OWNER, "es"))
         self.assertIsNone(store.load_study_rows("token", OWNER, "pl-pl"))

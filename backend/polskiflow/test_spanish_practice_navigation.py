@@ -1,4 +1,4 @@
-from datetime import date
+from datetime import date, timedelta
 from unittest.mock import patch
 
 from django.test import TestCase, override_settings
@@ -105,3 +105,62 @@ class SpanishPracticeNavigationTests(TestCase):
             result = self.client.get(done_url)
             self.assertContains(result, 'href="/learn/" class="nav-link active" aria-current="true"')
             self.assertRedirects(self.client.post(done_url, {"action": "reviewed"}), done_url)
+
+    @override_settings(SPANISH_SPACED_REVIEW_ENABLED=True)
+    def test_ratings_follow_intervals_in_browser_and_keep_legacy_due_date(self):
+        self.save(self.cafe)
+        path = self.cafe + "?phase=review"
+        today = DUE
+        for action, days in [
+            ("review_recalled", 3), ("review_recalled", 7), ("review_recalled", 14),
+            ("review_recalled", 14), ("review_hard", 1), ("review_recalled", 3),
+        ]:
+            with self.subTest(today=today, action=action), patch(
+                "polskiflow.spanish_pilot.timezone.localdate", return_value=today
+            ):
+                review = self.client.get(path)
+                self.assertContains(review, 'value="review_recalled"')
+                self.assertContains(review, 'value="review_hard"')
+                next_due = today + timedelta(days=days)
+                result = self.client.post(path, {"action": action}, follow=True)
+                self.assertRedirects(result, self.practice)
+                self.assertEqual(result.context["study_state"]["upcoming_lessons"][0]["due"], next_due)
+                self.assertEqual(self.client.post(path, {"action": action}).status_code, 400)
+                today = next_due
+
+    @override_settings(SPANISH_SPACED_REVIEW_ENABLED=True)
+    def test_rating_is_unavailable_for_early_review_even_with_flag(self):
+        self.save(self.cafe)
+        path = self.cafe + "?phase=review"
+        with patch("polskiflow.spanish_pilot.timezone.localdate", return_value=SAVED):
+            self.assertNotContains(self.client.get(path), 'value="review_recalled"')
+            self.assertEqual(self.client.post(path, {"action": "review_recalled"}).status_code, 400)
+
+    @override_settings(SPANISH_SPACED_REVIEW_ENABLED=False)
+    def test_legacy_review_survives_flag_rollback(self):
+        self.save(self.cafe)
+        path = self.cafe + "?phase=review"
+        with patch("polskiflow.spanish_pilot.timezone.localdate", return_value=DUE):
+            self.assertContains(self.client.get(path), 'value="reviewed"')
+            self.assertEqual(self.client.post(path, {"action": "review_hard"}).status_code, 400)
+            self.assertRedirects(self.client.post(path, {"action": "reviewed"}), self.practice)
+
+    @override_settings(SPANISH_SPACED_REVIEW_ENABLED=True, STUDY_ACCOUNT_SYNC_ENABLED=True,
+                       SUPABASE_URL="https://example.test", SUPABASE_ANON_KEY="fixture")
+    def test_rated_review_uses_account_schedule_and_does_not_fall_back_on_failure(self):
+        path = self.cafe + "?phase=review"
+        account_due = DUE + timedelta(days=7)
+        with (
+            patch("polskiflow.spanish_pilot.timezone.localdate", return_value=DUE),
+            patch("polskiflow.study_review_store.load_study_rows", return_value={"cafe": StudyRow("cafe", SAVED, DUE)}),
+            patch("polskiflow.study_review_store.complete_study_review", side_effect=[
+                None, StudyRow("cafe", SAVED, account_due, DUE),
+            ]) as review,
+        ):
+            failed = self.client.post(path, {"action": "review_recalled"})
+            self.assertContains(failed, 'value="review_recalled"', status_code=503)
+            self.assertFalse(any(name.startswith("lingoflow_es_study") for name in failed.cookies))
+            finished = self.client.post(path, {"action": "review_recalled"})
+            self.assertRedirects(finished, self.practice, fetch_redirect_response=False)
+            review.assert_called_with("es", "00000000-0000-4000-8000-000000000001", "es",
+                                      "cafe", DUE, rating="recalled")
