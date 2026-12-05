@@ -79,29 +79,22 @@ def reading_library(request: HttpRequest) -> HttpResponse:
         },
         key=lambda item: item[1].casefold(),
     )
-    filters = {
-        "q": request.GET.get("q", "").strip()[:120],
-        "topic": request.GET.get("topic", ""),
-        "duration": request.GET.get("duration", ""),
-    }
-    if filters["topic"] not in {item[0] for item in topic_options}:
-        filters["topic"] = ""
-    if filters["duration"] not in READING_DURATION_FILTERS:
-        filters["duration"] = ""
+    filters = _catalog_filters(request.GET, {item[0] for item in topic_options})
+    saved_only = filters["saved"] == "1"
     filtered_texts = filter_reading_texts(
         level_texts,
         query=filters["q"],
         topic_id=filters["topic"],
         duration=filters["duration"],
     )
-    saved_only = request.GET.get("saved") == "1"
     for text in filtered_texts:
         text["saved"] = text["id"] in (bookmarks or set())
     if saved_only:
         filtered_texts = [text for text in filtered_texts if text["saved"]]
-    preserved_filters = {
-        key: value for key, value in filters.items() if value
-    }
+    preserved_filters = {key: value for key, value in filters.items() if value}
+    catalog_query = urlencode({"level": selected_level, **preserved_filters})
+    for text in filtered_texts:
+        text["href"] = f'{reverse("reader", args=[text["id"]])}?{catalog_query}'
     level_tabs = [
         {
             "id": level,
@@ -119,11 +112,32 @@ def reading_library(request: HttpRequest) -> HttpResponse:
             "reading_filters": filters,
             "reading_topic_options": topic_options,
             "reading_result_count": len(filtered_texts),
-            "reading_filters_active": any(filters.values()),
+            "reading_filters_active": bool(preserved_filters),
             "saved_only": saved_only,
             "bookmarks_available": bookmarks is not None,
         },
     )
+
+
+def _catalog_filters(params, topic_ids):
+    topic = params.get("topic", "")
+    duration = params.get("duration", "")
+    return {
+        "q": params.get("q", "").strip()[:120],
+        "topic": topic if topic in topic_ids else "",
+        "duration": duration if duration in READING_DURATION_FILTERS else "",
+        "saved": "1" if params.get("saved") == "1" else "",
+    }
+
+
+def _reader_catalog_query(params, text):
+    # A catalog-origin link always names the same level as the linked text.
+    # Known filter values only; never use a supplied URL as navigation context.
+    level = text.level if text.level in READING_LEVELS else "A1"
+    if params.get("level") != level:
+        return ""
+    filters = _catalog_filters(params, {text.topic_id} if text.topic_id else set())
+    return urlencode({"level": level, **{key: value for key, value in filters.items() if value}})
 
 
 @require_browser_user
@@ -156,6 +170,11 @@ def reader(request: HttpRequest, text_id: str) -> HttpResponse:
     if text is None:
         raise Http404
     pilot_id = next((key for key, value in PILOTS.items() if value['reading_id'] == text.id and key == text.topic_id), None)
+    catalog_query = _reader_catalog_query(request.GET, text)
+    level = text.level if text.level in READING_LEVELS else "A1"
+    reading_back_href = (
+        f"{reverse('reading-library')}?{catalog_query or urlencode({'level': level})}#texts-title"
+    )
     metadata = text.source_metadata if isinstance(text.source_metadata, dict) else {}
     comprehension_lesson_id = metadata.get("comprehension_lesson_id", "")
     comprehension_task = (
@@ -180,7 +199,11 @@ def reader(request: HttpRequest, text_id: str) -> HttpResponse:
         "reading/reader.html",
         {
             "text": text,
-            "journey_href": f'/course/topic/{pilot_id}/' if pilot_id else None,
+            "reading_back_href": (
+                f"/course/topic/{pilot_id}/" if pilot_id and not catalog_query else reading_back_href
+            ),
+            "reader_context": f"?{catalog_query}" if catalog_query else "",
+            "reader_return_href": f"{reverse('reader', args=[text_id])}?{catalog_query}" if catalog_query else "",
             "reading_audio_url": audio_url(f'reading-{text.id}', ' '.join(text.paragraphs)),
             "paragraphs": paragraphs,
             "glossary_words": glossary_words,
@@ -513,7 +536,9 @@ def add_dictionary_word(request: HttpRequest, text_id: str) -> HttpResponse:
             },
         )
     status = "saved" if saved else "error"
-    return redirect(f"/reading/{text.id}/?word={status}#dictionary-status")
+    catalog_query = _reader_catalog_query(request.GET, text)
+    query = f"{catalog_query}&" if catalog_query else ""
+    return redirect(f"{reverse('reader', args=[text.id])}?{query}word={status}#dictionary-status")
 
 
 @require_POST
