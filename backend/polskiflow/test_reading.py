@@ -132,6 +132,60 @@ class ReadingViewsTests(TestCase):
         self.assertNotContains(response, "Długa podróż")
         self.assertContains(response, "Krótka historia ★")
 
+    @patch("polskiflow.reading_views.load_reading_bookmarks", return_value=set())
+    def test_empty_bookmarks_keeps_level_and_offers_all_texts(self, _bookmarks):
+        response = self.client.get("/reading/?level=A2&saved=1")
+        self.assertContains(response, '<details class="card filter-panel" open>')
+        self.assertContains(response, 'href="?level=C1&amp;saved=1#texts-title"')
+        self.assertContains(response, "Сохранённое · A2")
+        self.assertContains(response, "Добавляй тексты в сохранённое во время чтения.")
+        self.assertContains(response, 'href="?level=A2#texts-title">Учебные тексты · A2</a>')
+        self.assertNotContains(response, "тексты скоро появятся")
+        self.assertContains(self.client.get("/reading/?level=A2"), "Historia A2")
+
+    @patch("polskiflow.reading_views.load_reading_bookmarks", return_value=None)
+    def test_unavailable_bookmarks_does_not_claim_user_has_none(self, _bookmarks):
+        response = self.client.get("/reading/?level=A2&saved=1")
+        self.assertContains(response, "Сохранённые материалы временно недоступны")
+        self.assertNotContains(response, "Ничего не найдено")
+
+    @patch("polskiflow.reading_views.load_reading_bookmarks", return_value={"test-story"})
+    def test_reader_returns_to_exact_catalog_filters(self, _bookmarks):
+        query = "level=A1&q=historia&topic=test-reading-life&duration=short&saved=1"
+        html_query = query.replace("&", "&amp;")
+        library = self.client.get(f"/reading/?{query}")
+        self.assertContains(library, f'href="/reading/test-story/?{html_query}"')
+        reader = self.client.get(f"/reading/test-story/?{query}")
+        self.assertContains(reader, f'href="/reading/?{html_query}#texts-title"')
+        self.assertContains(reader, f'name="next" value="/reading/test-story/?{html_query}"')
+
+    def test_direct_reader_uses_text_level_and_ignores_unknown_context(self):
+        reader = self.client.get("/reading/test-story-a2/?level=A1&saved=1")
+        self.assertContains(reader, 'href="/reading/?level=A2#texts-title"')
+        reader = self.client.get(
+            "/reading/test-story-a2/?level=A2&topic=unknown&duration=bogus&saved=invalid&next=//invalid.example"
+        )
+        self.assertContains(reader, 'href="/reading/?level=A2#texts-title"')
+
+    @patch("polskiflow.reading_views.PILOTS", {"test-reading-life": {"reading_id": "test-story"}})
+    def test_journey_reader_keeps_journey_back_link_unless_opened_from_catalog(self):
+        direct = self.client.get("/reading/test-story/")
+        self.assertContains(direct, 'href="/course/topic/test-reading-life/" aria-label="Назад"')
+        catalog = self.client.get("/reading/test-story/?level=A1")
+        self.assertContains(catalog, 'href="/reading/?level=A1#texts-title" aria-label="Назад"')
+
+    @patch("polskiflow.reading_views.save_personal_word", return_value=True)
+    def test_word_save_keeps_catalog_filters_without_javascript(self, _save_word):
+        query = "level=A1&q=historia&saved=1"
+        response = self.client.post(
+            f"/reading/test-story/save/?{query}",
+            {"word": "kota", "translation": "кот"},
+        )
+        self.assertRedirects(
+            response, f"/reading/test-story/?{query}&word=saved#dictionary-status",
+            fetch_redirect_response=False,
+        )
+
     @patch("polskiflow.reading_views.set_reading_bookmark", return_value=True)
     def test_bookmark_write_is_csrf_protected_and_owner_scoped(self, save):
         response = self.client.post("/reading/test-story/bookmark/", {"saved": "1"})
