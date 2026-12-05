@@ -1,11 +1,11 @@
 {% extends "server_translated_base.html" %}
 {% load static i18n %}
-{% block title %}{% if phase == "review" %}{{ ui.review_title }}{% else %}{{ labels.title }}{% endif %} · LingoFlow{% endblock %}
-{% block toolbar_title %}<h1 id="cafe-title">{% if phase == "review" %}{{ ui.review_title }}{% else %}{{ labels.title }}{% endif %}</h1>{% endblock %}
+{% block title %}{% if phase == "review" or practice_review %}{{ ui.review_title }}{% else %}{{ labels.title }}{% endif %} · LingoFlow{% endblock %}
+{% block toolbar_title %}<h1 id="cafe-title">{% if phase == "review" or practice_review %}{{ ui.review_title }}{% else %}{{ labels.title }}{% endif %}</h1>{% endblock %}
 {% block content %}
 <div class="lesson-shell spanish-lesson">
   <header class="lesson-header">
-    <a class="back-button" href="{% if study_mode.selected.code == 'es' %}{% url 'learn-hub' %}{% if lesson.level == 'A2' %}#study-level-A2{% endif %}{% else %}{% url 'home' %}{% endif %}" aria-label="{% if study_mode.selected.code == 'es' %}{{ ui.back }}{% else %}{% translate 'Вернуться к польскому' %}{% endif %}">←</a>
+    <a class="back-button" href="{% if practice_review %}{% url 'practice-hub' %}{% elif study_mode.selected.code == 'es' %}{% url 'learn-hub' %}{% if lesson.level == 'A2' %}#study-level-A2{% endif %}{% else %}{% url 'home' %}{% endif %}" aria-label="{% if practice_review %}{{ ui.to_practice }}{% elif study_mode.selected.code == 'es' %}{{ ui.back }}{% else %}{% translate 'Вернуться к польскому' %}{% endif %}">←</a>
     {% if study_mode.selected.code == "es" and open_to_learners %}
       {% include "partials/study_course_badge.html" with level=lesson.level label=ui.lesson_title %}
     {% else %}
@@ -67,8 +67,10 @@
         <button type="submit" name="action" value="finish">{{ ui.finish }}</button>
       </form>
     {% else %}
-      <p class="progress-label">{{ ui.step_done }}</p>
-      <span data-clear-spanish-draft="{{ draft_key }}" hidden></span>
+      {% if not practice_review %}
+        <p class="progress-label">{{ ui.step_done }}</p>
+        <span data-clear-spanish-draft="{{ draft_key }}" hidden></span>
+      {% endif %}
       {% if review_ready %}
         <h2 tabindex="-1" autofocus>{{ ui.review_due }}</h2>
         <p>{{ labels.recall }}</p>
@@ -82,7 +84,7 @@
           <button type="submit" name="action" value="reviewed">{{ ui.reviewed }}</button>
         </form>
       {% elif due %}
-        <h2>{{ labels.result }}</h2>
+        {% if not practice_review %}<h2>{{ labels.result }}</h2>{% endif %}
         <p role="status">{{ ui.saved_date }} {{ due_label }}</p>
         <p lang="es">{{ lesson.phrase }}</p>
       {% else %}
@@ -115,7 +117,7 @@
         </a>
       {% endif %}
     {% endif %}
-    {% if phase != "review" and not review_ready %}
+    {% if phase != "review" and not practice_review and not review_ready %}
       {% if labels.grammar_note or labels.vocab %}
       <details class="study-answer study-reference">
         <summary>{{ ui.reference }}</summary>
@@ -135,7 +137,9 @@
       {% endif %}
     {% endif %}
     <div class="study-actions lesson-footer-actions">
-      {% if study_mode.selected.code == "es" %}
+      {% if practice_review %}
+        <a class="compact-button secondary" href="{% url 'practice-hub' %}">{{ ui.to_practice }}</a>
+      {% elif study_mode.selected.code == "es" %}
         {% if phase == "done" or phase == "review" %}<a class="compact-button secondary" href="{% url 'learn-hub' %}{% if lesson.level == 'A2' %}#study-level-A2{% endif %}">{{ ui.back }}</a>{% endif %}
       {% else %}
         {% if study_mode and open_to_learners %}
