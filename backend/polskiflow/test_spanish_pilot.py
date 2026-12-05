@@ -138,10 +138,10 @@ class SpanishCafePilotTests(TestCase):
 
     def test_instruction_and_review_follow_interface_language(self):
         for language, title, instruction, retry_hint, write_prompt, saved, review, reviewed in (
-            ("pl", "Zamówienie w kawiarni", "Jak zamówić kawę z mlekiem?",
+            ("pl", "Zamówienie w kawiarni", "Co zamówił klient?",
              "oznacza tu czarną kawę bez mleka", "Poproś o herbatę i szklankę wody.",
              "Zwrot jest zapisany", "Czas powtórzyć zwrot", "Oznacz jako powtórzone"),
-            ("en", "Ordering at a café", "How do you order coffee with milk?",
+            ("en", "Ordering at a café", "What did the customer order?",
              "means black coffee without milk", "Ask for tea and a glass of water.",
              "The phrase is saved for Spanish review", "Time to review the phrase", "Mark as reviewed"),
         ):
@@ -180,14 +180,37 @@ class SpanishCafePilotTests(TestCase):
     @override_settings(SPANISH_CAFE_PILOT_OPEN_TO_LEARNERS=True)
     def test_guest_can_try_a_cafe_question_but_cannot_save(self):
         url = reverse("spanish-guest-demo")
-        self.assertContains(self.client.get(url), "Как заказать кофе с молоком?")
-        self.assertContains(self.client.post(url, {"answer": "1"}), "попробуй ещё раз", status_code=200)
+        self.assertContains(self.client.get(url), "Что заказал посетитель?")
+        self.assertContains(self.client.post(url, {"answer": "1"}), "Послушай, что заказал посетитель, или открой текст диалога.", status_code=200)
         result = self.client.post(url, {"answer": "0"})
         self.assertContains(result, "Верно!")
         self.assertContains(result, "%3Fphase%3Dwrite")
         self.assertNotContains(result, 'name="action"')
         self.assertEqual(self.client.post(url, {"action": "save"}).status_code, 400)
         self.assertFalse(any(key.startswith(PROGRESS_COOKIE) for key in self.client.cookies))
+
+    @override_settings(SPANISH_CAFE_PILOT_OPEN_TO_LEARNERS=True)
+    def test_a1_first_questions_ask_for_a_detail_in_the_dialogue(self):
+        for lesson_id, question, correct, option in (
+            ("cafe", "Что заказал посетитель?", 0, "Un café con leche, por favor."),
+            ("introductions", "Как зовут второго собеседника?", 1, "Pablo"),
+            ("directions", "Какое место ищет прохожий?", 2, "La estación"),
+            ("shopping", "Что хочет купить посетитель?", 1, "Una barra de pan"),
+            ("time-transport", "Во сколько отправляется поезд по словам собеседника?", 0, "A las diez y media"),
+        ):
+            with self.subTest(lesson_id=lesson_id):
+                lesson = BY_ID[lesson_id]
+                path = reverse(lesson.route)
+                response = self.client.get(path, HTTP_AUTHORIZATION=f"Bearer {OWNER}")
+                self.assertContains(response, f"<legend>{question}</legend>")
+                self.assertEqual(len(response.context["choices"]), 3)
+                self.assertEqual(response.context["choices"][correct], option)
+                self.assertContains(response, '<details class="study-dialogue-transcript">')
+                self.assertContains(response, f'{lesson.id}-normal.mp3')
+                self.assertContains(response, f'{lesson.id}-slow.mp3')
+                accepted = self.client.post(path, {"action": "start", "answer": str(correct)},
+                                            HTTP_AUTHORIZATION=f"Bearer {OWNER}")
+                self.assertRedirects(accepted, path + "?phase=write", fetch_redirect_response=False)
 
     @override_settings(SPANISH_CAFE_PILOT_OPEN_TO_LEARNERS=True)
     def test_other_lessons_run_through_missions_without_reusing_cafe_progress(self):
@@ -321,7 +344,7 @@ class SpanishCafePilotTests(TestCase):
         self.assert_phase(self.post("start", "2"), "retry")
         self.assertEqual(self.post("start", "3").status_code, 400)
         url = reverse("spanish-guest-demo")
-        self.assertContains(self.client.post(url, {"answer": "2"}), "попробуй ещё раз", status_code=200)
+        self.assertContains(self.client.post(url, {"answer": "2"}), "Послушай, что заказал посетитель, или открой текст диалога.", status_code=200)
         self.assertEqual(self.client.post(url, {"answer": "3"}).status_code, 400)
 
     def test_every_spanish_lesson_renders_localized_grammar_and_vocab_reference(self):

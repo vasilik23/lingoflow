@@ -31,8 +31,10 @@ class SpanishFeedbackTests(TestCase):
     def test_each_lesson_explains_the_question_actually_answered(self):
         for lesson in LESSONS:
             with self.subTest(lesson=lesson.id):
-                first = answer_feedback(lesson, "start")
-                retry = answer_feedback(lesson, "retry")
+                self.client.cookies["django_language"] = "ru"
+                with override("ru"):
+                    first = answer_feedback(lesson, "start")
+                    retry = answer_feedback(lesson, "retry")
                 self.assertTrue(first and retry)
                 self.assertNotEqual(first, retry)
                 self.client.cookies[ACCESS_COOKIE] = self.owner
