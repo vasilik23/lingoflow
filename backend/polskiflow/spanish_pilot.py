@@ -246,13 +246,19 @@ def _spanish_mission(request, lesson):
     phase = request.GET.get("phase", "start")
     if phase not in STEPS:
         raise Http404
+    practice_review = (
+        phase == "review" and settings.SPANISH_CAFE_PILOT_OPEN_TO_LEARNERS
+        and active_code(request.supabase_user) == "es"
+    )
+    action_phase = "done" if practice_review else phase
 
     # Adopt existing signed café dates and local fallback writes without
     # overwriting an existing account review. Do it on a genuine action, not GET.
     action = request.POST.get("action") if request.method == "POST" else None
-    if remote is not None and (phase, action) in {
-        ("write", "finish"), ("done", "save"), ("done", "reviewed"),
-    }:
+    if remote is not None and (
+        (phase, action) in {("write", "finish"), ("done", "save"), ("done", "reviewed")}
+        or (practice_review and action == "reviewed")
+    ):
         if browser.completed_on and not (account and account.completed_on):
             account = finish_study_lesson(*key, lesson.id, today) or account
         if browser.due_on and not (account and account.due_on):
@@ -292,22 +298,29 @@ def _spanish_mission(request, lesson):
             due = (saved.due_on if saved else None) or today + timedelta(days=1)
             local[lesson.id] = LocalStudy("done", completed_on or today, due)
             return _write_local(_go(lesson, "done"), owner_key, local)
-        if action == "reviewed" and phase == "done" and due is not None and due <= today:
+        if action == "reviewed" and action_phase == "done" and due is not None and due <= today:
             saved = complete_study_review(*key, lesson.id, today) if remote is not None else None
             if key and (not saved or not saved.due_on):
-                return _render(request, lesson, phase, due, owner_key, account=True, sync_error=True, status=503)
+                return _render(
+                    request, lesson, "done", due, owner_key, account=True,
+                    practice_review=practice_review, sync_error=True, status=503,
+                )
             due = (saved.due_on if saved else None) or today + timedelta(days=1)
             local[lesson.id] = LocalStudy("done", completed_on or today, due)
-            return _write_local(_go(lesson, "done"), owner_key, local)
+            destination = redirect("practice-hub") if practice_review else _go(lesson, "done")
+            return _write_local(destination, owner_key, local)
         return HttpResponseBadRequest(ui_copy()["sync_error"])
 
     if phase == "review" and due is not None:
-        return _go(lesson, "done")
+        if not practice_review:
+            return _go(lesson, "done")
+        phase = "done"
     if phase == "done" and not (due or completed_on):
         return _go(lesson, "write")
     return _render(
         request, lesson, phase, due, owner_key,
         account=bool(account and account.due_on), passed_question=browser.passed_question,
+        practice_review=practice_review,
     )
 
 
@@ -327,14 +340,17 @@ def _completion_followup(request, lesson):
     return {"practice_url": reverse("practice-hub")}
 
 
-def _render(request, lesson, phase, due, owner_key, *, account=False, passed_question="", sync_error=False, status=200):
+def _render(
+    request, lesson, phase, due, owner_key, *,
+    account=False, passed_question="", practice_review=False, sync_error=False, status=200,
+):
     labels = lesson.localized()
     question_key = "retry" if phase == "retry-again" else phase
     question_index = {"start": 0, "retry": 1}.get(question_key)
     review_ready = due is not None and due <= timezone.localdate()
     followup = (
         _completion_followup(request, lesson)
-        if phase == "done" and not review_ready and not sync_error
+        if phase == "done" and not practice_review and not review_ready and not sync_error
         and settings.SPANISH_CAFE_PILOT_OPEN_TO_LEARNERS and active_code(request.supabase_user) == "es"
         else None
     )
@@ -352,6 +368,8 @@ def _render(request, lesson, phase, due, owner_key, *, account=False, passed_que
         "due_label": date_format(due, "SHORT_DATE_FORMAT") if due else "",
         "review_ready": review_ready,
         "completion_followup": followup,
+        "practice_review": practice_review,
+        "navigation_section_override": "practice" if practice_review else "",
         "start_url": _url(lesson),
         "draft_key": f"lingoflow.es.{owner_key[:24]}.{lesson.id}",
         "review_in_account": account,
