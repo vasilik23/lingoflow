@@ -50,8 +50,13 @@
       <section class="card empty-state study-review-empty">
         <span class="task-icon" aria-hidden="true">{% include 'components/icon.html' with name='repeat' %}</span>
         <h2>{{ study_mode.copy.review }}</h2>
-        <p class="muted">{{ study_mode.copy.review_empty }}</p>
-        {% if study_state.next_lesson %}<a class="compact-button" href="{{ study_state.next_lesson.continue_url|default:study_state.next_lesson.url }}">{% if study_state.next_lesson.progress_started %}{{ study_mode.copy.continue }}{% else %}{{ study_mode.copy.start }}{% endif %}</a>{% endif %}
+        {% if study_state.phrases_to_save %}
+          <p class="muted">{{ study_mode.copy.choose_first_phrase }}</p>
+          <a class="compact-button" href="#study-save-title">{{ study_mode.copy.save_from_finished }}</a>
+        {% else %}
+          <p class="muted">{{ study_mode.copy.review_empty }}</p>
+          {% if study_state.next_lesson %}<a class="compact-button" href="{{ study_state.next_lesson.continue_url|default:study_state.next_lesson.url }}">{% if study_state.next_lesson.progress_started %}{{ study_mode.copy.continue }}{% else %}{{ study_mode.copy.start }}{% endif %}</a>{% endif %}
+        {% endif %}
       </section>
     {% endif %}
     {% if study_state.upcoming_lessons %}
@@ -78,6 +83,22 @@
           {% endif %}
         </div>
       {% endif %}
+    {% endif %}
+    {% if study_state.phrases_to_save and not study_state.unavailable %}
+      <section aria-labelledby="study-save-title">
+        <h2 id="study-save-title">{{ study_mode.copy.save_from_finished }}</h2>
+        <ul class="task-list study-rows">
+          {% for lesson in study_state.phrases_to_save %}
+          <li>
+            <a class="task-card study-row" href="{{ lesson.review_url }}">
+              <span class="task-icon" aria-hidden="true">{% include 'components/icon.html' with name='book' %}</span>
+              <span class="task-copy"><strong lang="es">{{ lesson.phrase }}</strong><small>{{ lesson.title }} · {{ lesson.level }}</small></span>
+              <span class="task-arrow" aria-hidden="true">{% include 'components/icon.html' with name='arrow' %}</span>
+            </a>
+          </li>
+          {% endfor %}
+        </ul>
+      </section>
     {% endif %}
   {% else %}
     <section class="card study-today-card">

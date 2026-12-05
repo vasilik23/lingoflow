@@ -47,7 +47,7 @@ class SpanishPracticeNavigationTests(TestCase):
             self.assertContains(review, 'href="/practice/" class="nav-link active" aria-current="true"')
             self.assertContains(review, 'aria-label="К практике"')
             self.assertContains(review, 'value="reviewed"')
-            self.assertNotContains(review, "data-clear-spanish-draft")
+            self.assertNotContains(review, "data-spanish-finish-draft")
             done = self.client.post(review_url, {"action": "reviewed"}, follow=True)
             self.assertRedirects(done, self.practice)
             self.assertEqual([x["id"] for x in done.context["study_state"]["due_lessons"]], ["introductions"])
@@ -56,6 +56,24 @@ class SpanishPracticeNavigationTests(TestCase):
             last = self.client.post(last_url, {"action": "reviewed"}, follow=True)
             self.assertEqual(last.context["study_state"]["due_lessons"], [])
             self.assertEqual(len(last.context["study_state"]["upcoming_lessons"]), 2)
+
+    def test_completed_lesson_phrase_can_be_saved_from_practice_without_retake(self):
+        path = self.cafe + "?phase=review"
+        with patch("polskiflow.spanish_pilot.timezone.localdate", return_value=SAVED):
+            self.assertEqual(self.client.post(path, {"action": "save"}).status_code, 400)
+            self.client.post(self.cafe + "?phase=write", {"action": "finish"})
+            queue = self.client.get(self.practice)
+            self.assertContains(queue, "Сохранить фразу из пройденного урока")
+            self.assertEqual([x["id"] for x in queue.context["study_state"]["phrases_to_save"]], ["cafe"])
+            phrase = self.client.get(path)
+            self.assertContains(phrase, 'aria-label="К практике"')
+            self.assertContains(phrase, 'value="save"')
+            self.assertNotContains(phrase, 'name="answer"')
+            self.assertNotContains(phrase, "data-spanish-finish-draft")
+            saved = self.client.post(path, {"action": "save"}, follow=True)
+            self.assertRedirects(saved, self.practice)
+            self.assertEqual(saved.context["study_state"]["phrases_to_save"], [])
+            self.assertEqual([x["id"] for x in saved.context["study_state"]["upcoming_lessons"]], ["cafe"])
 
     def test_upcoming_review_is_read_only_and_remains_in_practice(self):
         self.save(self.cafe)

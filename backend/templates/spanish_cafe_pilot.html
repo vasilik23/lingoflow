@@ -63,13 +63,14 @@
       </details>
       <form method="post" class="public-demo-form" data-spanish-finish-form data-empty-notice="{{ ui.empty_draft_notice }}" data-finish-anyway="{{ ui.finish_anyway }}">
         {% csrf_token %}
+        <input type="hidden" name="finish_receipt">
         <p role="status" class="muted" data-spanish-finish-notice hidden></p>
         <button type="submit" name="action" value="finish">{{ ui.finish }}</button>
       </form>
     {% else %}
       {% if not practice_review %}
         <p class="progress-label">{{ ui.step_done }}</p>
-        <span data-clear-spanish-draft="{{ draft_key }}" hidden></span>
+        <span data-spanish-finish-draft="{{ draft_key }}" hidden></span>
       {% endif %}
       {% if review_ready %}
         <h2 tabindex="-1" autofocus>{{ ui.review_due }}</h2>

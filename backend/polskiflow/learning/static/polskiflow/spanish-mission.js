@@ -9,15 +9,33 @@
     const key = draft.dataset.spanishDraft;
     const session = storage();
     if (!session) continue;
-    try { draft.value = session.getItem(key) || ""; } catch (_) {}
+    const restore = () => {
+      try { draft.value = session.getItem(key) || ""; } catch (_) {}
+    };
+    restore();
+    window.addEventListener?.("pageshow", (event) => { if (event.persisted) restore(); });
     draft.addEventListener("input", () => {
-      try { session.setItem(key, draft.value); } catch (_) {}
+      try {
+        session.removeItem(key + ".finish");
+        session.setItem(key, draft.value);
+      } catch (_) {}
     });
   }
 
-  // The text is never sent. A successfully completed lesson clears this tab's draft.
-  for (const marker of document.querySelectorAll("[data-clear-spanish-draft]")) {
-    try { storage()?.removeItem(marker.dataset.clearSpanishDraft); } catch (_) {}
+  // A plain or refreshed summary never clears a draft. Only the successful
+  // finish redirect can consume the pending receipt for this tab and lesson.
+  const completionReceipt = window.location?.hash.match(/^#finished-([a-f0-9]{32})$/)?.[1];
+  if (completionReceipt) {
+    for (const marker of document.querySelectorAll("[data-spanish-finish-draft]")) {
+      const session = storage();
+      const key = marker.dataset.spanishFinishDraft;
+      try {
+        if (session?.getItem(key + ".finish") !== completionReceipt) continue;
+        session.removeItem(key + ".finish");
+        session.removeItem(key);
+        window.history.replaceState(window.history.state, "", window.location.pathname + window.location.search);
+      } catch (_) {}
+    }
   }
 
   for (const form of document.querySelectorAll("[data-spanish-finish-form]")) {
@@ -36,13 +54,24 @@
     };
     draft.addEventListener("input", resetGuard);
     form.addEventListener("submit", (event) => {
-      if (draft.value.trim() !== "" || emptyConfirmed) return;
-      event.preventDefault();
-      emptyConfirmed = true;
-      notice.textContent = form.dataset.emptyNotice || "";
-      notice.hidden = false;
-      if (form.dataset.finishAnyway) button.textContent = form.dataset.finishAnyway;
-      draft.focus?.();
+      if (draft.value.trim() === "" && !emptyConfirmed) {
+        event.preventDefault();
+        emptyConfirmed = true;
+        notice.textContent = form.dataset.emptyNotice || "";
+        notice.hidden = false;
+        if (form.dataset.finishAnyway) button.textContent = form.dataset.finishAnyway;
+        draft.focus?.();
+        return;
+      }
+      const receiptField = form.querySelector('[name="finish_receipt"]');
+      const session = storage();
+      if (!receiptField || !session) return;
+      receiptField.value = "";
+      try {
+        const receipt = window.crypto.randomUUID().replace(/-/g, "");
+        session.setItem(draft.dataset.spanishDraft + ".finish", receipt);
+        receiptField.value = receipt;
+      } catch (_) {}
     });
   }
 
