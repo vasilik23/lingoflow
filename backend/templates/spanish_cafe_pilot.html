@@ -25,11 +25,9 @@
         </a>
       {% endif %}
       <p class="progress-label">{{ ui.step_choice }}</p>
-      {% include "partials/spanish_dialogue.html" %}
     {% elif question %}
       <p class="progress-label">{{ ui.step_choice }} · {{ ui.retry }}</p>
       <p role="status" tabindex="-1" autofocus>{% if phase == "retry-again" %}{{ labels.retry_again }}{% else %}{{ labels.retry_hint }}{% endif %}</p>
-      {% if lesson.level == "A2" %}{% include "partials/spanish_dialogue.html" %}{% endif %}
     {% endif %}
 
     {% if phase == "review" %}
@@ -39,7 +37,11 @@
       <form method="post" class="public-demo-form">
         {% csrf_token %}
         <input type="hidden" name="action" value="{{ question_key }}">
-        {% include "partials/spanish_choices.html" %}
+        {% if phase == "start" or lesson.level == "A2" %}
+          {% include "partials/spanish_choices.html" with with_dialogue=True %}
+        {% else %}
+          {% include "partials/spanish_choices.html" %}
+        {% endif %}
         <button type="submit">{{ ui.check }}</button>
       </form>
     {% elif phase == "write" %}

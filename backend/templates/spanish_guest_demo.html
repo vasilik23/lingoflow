@@ -9,15 +9,16 @@
     <p class="eyebrow">{{ ui.lesson_title }}</p>
     <h1 id="spanish-demo-title">{{ labels.title }}</h1>
     <p>{{ ui.guest }}</p>
-    {% include "partials/spanish_dialogue.html" %}
     {% if result == "correct" %}<p class="study-feedback study-feedback-correct" role="status" tabindex="-1" autofocus>{% if request.supabase_user %}{{ ui.write_next }}{% else %}{{ ui.guest_done }}{% endif %} {{ answer_feedback }}</p>{% endif %}
     {% if result == "wrong" %}<p class="study-feedback study-feedback-retry" role="status" tabindex="-1" autofocus>{{ ui.guest_wrong }}</p>{% endif %}
     {% if result != "correct" %}
       <form method="post" class="public-demo-form">
         {% csrf_token %}
-        {% include "partials/spanish_choices.html" with question=labels.start_question %}
+        {% include "partials/spanish_choices.html" with question=labels.start_question with_dialogue=True %}
         <button type="submit">{{ ui.check }}</button>
       </form>
+    {% else %}
+      {% include "partials/spanish_dialogue.html" %}
     {% endif %}
     <div class="study-actions lesson-footer-actions">
       {% if request.supabase_user %}
