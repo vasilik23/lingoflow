@@ -1,6 +1,7 @@
 """Authenticated Spanish missions, plus an account-free first-step café demo."""
 
 import json
+import re
 from dataclasses import dataclass
 from datetime import date, timedelta
 from urllib.parse import urlencode
@@ -202,6 +203,7 @@ def spanish_study_state(request):
         "progress_summary": progress_summary(completed_count, total_lessons),
         "unavailable": bool(key and account_rows is None),
         "next_lesson": next_lesson,
+        "phrases_to_save": [lesson for lesson in lessons if lesson["completed"] and not lesson["due"]],
         "due_lessons": sorted((lesson for lesson in lessons if lesson["review_ready"]), key=lambda item: item["due"]),
         "upcoming_lessons": sorted((lesson for lesson in lessons if lesson["due"] and not lesson["review_ready"]), key=lambda item: item["due"]),
     }
@@ -257,7 +259,7 @@ def _spanish_mission(request, lesson):
     action = request.POST.get("action") if request.method == "POST" else None
     if remote is not None and (
         (phase, action) in {("write", "finish"), ("done", "save"), ("done", "reviewed")}
-        or (practice_review and action == "reviewed")
+        or (practice_review and action in {"save", "reviewed"})
     ):
         if browser.completed_on and not (account and account.completed_on):
             account = finish_study_lesson(*key, lesson.id, today) or account
@@ -288,16 +290,24 @@ def _spanish_mission(request, lesson):
                 return _render(request, lesson, phase, due, owner_key, passed_question=browser.passed_question, sync_error=True, status=503)
             completed_on = (saved.completed_on if saved else None) or completed_on or today
             local[lesson.id] = LocalStudy("done", completed_on, due)
-            return _write_local(_go(lesson, "done"), owner_key, local)
-        if action == "save" and phase == "done" and (completed_on or due):
+            # A matching browser-only receipt clears a draft after this successful POST,
+            # never from an old completion link. The writing itself is not submitted.
+            receipt = request.POST.get("finish_receipt", "")
+            suffix = f"#finished-{receipt}" if re.fullmatch(r"[a-f0-9]{32}", receipt) else ""
+            return _write_local(redirect(_url(lesson, "done") + suffix), owner_key, local)
+        if action == "save" and action_phase == "done" and (completed_on or due):
+            destination = redirect("practice-hub") if practice_review else _go(lesson, "done")
             if due is not None:
-                return _go(lesson, "done")
+                return destination
             saved = save_study_phrase(*key, lesson.id, today) if remote is not None else None
             if key and (not saved or not saved.due_on):
-                return _render(request, lesson, phase, due, owner_key, sync_error=True, status=503)
+                return _render(
+                    request, lesson, "done", due, owner_key, practice_review=practice_review,
+                    sync_error=True, status=503,
+                )
             due = (saved.due_on if saved else None) or today + timedelta(days=1)
             local[lesson.id] = LocalStudy("done", completed_on or today, due)
-            return _write_local(_go(lesson, "done"), owner_key, local)
+            return _write_local(destination, owner_key, local)
         if action == "reviewed" and action_phase == "done" and due is not None and due <= today:
             saved = complete_study_review(*key, lesson.id, today) if remote is not None else None
             if key and (not saved or not saved.due_on):
@@ -311,10 +321,11 @@ def _spanish_mission(request, lesson):
             return _write_local(destination, owner_key, local)
         return HttpResponseBadRequest(ui_copy()["sync_error"])
 
-    if phase == "review" and due is not None:
-        if not practice_review:
+    if phase == "review":
+        if practice_review and (due is not None or completed_on):
+            phase = "done"
+        elif due is not None:
             return _go(lesson, "done")
-        phase = "done"
     if phase == "done" and not (due or completed_on):
         return _go(lesson, "write")
     return _render(

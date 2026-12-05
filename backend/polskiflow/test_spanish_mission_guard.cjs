@@ -24,6 +24,8 @@ const draft = target({
   focus() { focused++; },
 });
 const notice = { hidden: true, textContent: "" };
+const receipt = "a".repeat(32);
+const field = { value: "" };
 const button = { textContent: "Finish lesson" };
 const form = target({
   dataset: { emptyNotice: "Box is empty", finishAnyway: "Finish without writing" },
@@ -31,11 +33,13 @@ const form = target({
     return {
       "[data-spanish-finish-notice]": notice,
       'button[type="submit"]': button,
+      '[name="finish_receipt"]': field,
     }[selector] || null;
   },
 });
 
 const window = {
+  crypto: { randomUUID: () => receipt },
   sessionStorage: {
     getItem: (k) => store.has(k) ? store.get(k) : null,
     setItem: (k, v) => store.set(k, v),
@@ -86,3 +90,30 @@ assert.equal(notice.hidden, false);
 prevented = false;
 form.dispatch("submit", { preventDefault() { prevented = true; } });
 assert.equal(prevented, false);
+
+const key = draft.dataset.spanishDraft;
+assert.equal(field.value, receipt);
+assert.equal(store.get(key + ".finish"), receipt);
+const marker = { dataset: { spanishFinishDraft: key } };
+const renderDone = (hash) => vm.runInNewContext(code, {
+  window: {
+    ...window,
+    location: { pathname: "/lesson/", search: "?phase=done", hash },
+    history: { replaceState() {} },
+  },
+  document: {
+    querySelectorAll: (selector) => selector === "[data-spanish-finish-draft]" ? [marker] : [],
+  },
+});
+renderDone("");
+assert.equal(store.get(key), "   ");
+renderDone("#finished-" + "b".repeat(32));
+assert.equal(store.get(key), "   ");
+renderDone("#finished-" + receipt);
+assert.equal(store.has(key), false);
+assert.equal(store.has(key + ".finish"), false);
+
+draft.value = "Otro borrador.";
+draft.dispatch("input");
+renderDone("#finished-" + receipt);
+assert.equal(store.get(key), "Otro borrador.");

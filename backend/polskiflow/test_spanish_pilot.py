@@ -81,6 +81,25 @@ class SpanishCafePilotTests(TestCase):
         self.assertIn("no-store", response.headers["Cache-Control"])
         self.assertIn("noindex", response.headers["X-Robots-Tag"])
 
+    def test_only_successful_finish_with_valid_receipt_returns_fragment(self):
+        receipt = "a" * 32
+        self.assertContains(self.get("write"), 'name="finish_receipt"')
+        self.assertRedirects(
+            self.client.post(
+                self.url + "?phase=write", {"action": "finish", "finish_receipt": receipt},
+                HTTP_AUTHORIZATION=f"Bearer {OWNER}",
+            ),
+            self.url + "?phase=done#finished-" + receipt, fetch_redirect_response=False,
+        )
+        self.assert_phase(self.post("save", phase="done"), "done")
+        self.assert_phase(
+            self.client.post(
+                self.url + "?phase=write", {"action": "finish", "finish_receipt": "invalid#value"},
+                HTTP_AUTHORIZATION=f"Bearer {OWNER}",
+            ),
+            "done",
+        )
+
     def test_mission_wrong_retry_write_save_refresh_and_review_tomorrow(self):
         feedback_focus = '<p role="status" tabindex="-1" autofocus>'
         review_link = '<a class="complete-next" href="?phase=done">'
