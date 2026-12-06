@@ -780,9 +780,63 @@ EXCHANGE_SIZE = Mission(
 )
 
 
+TRAIN_CANCELLED = Mission(
+    "a2-train-cancelled", "spanish-a2-train-cancelled",
+    ("Cancelaron el tren de las seis. Tengo que llegar a Valencia antes de las nueve. ¿Hay otra opción?",
+     "Sí, hay otro tren a las siete y cuarto. Llega a las ocho y media y puede usar el mismo billete."),
+    (("A las siete y media.", "A las siete y cuarto.", "A las ocho y media."),
+     ("Sí, puede usar el mismo billete.", "No, tiene que comprar un billete nuevo.", "No, solo puede usarlo mañana.")),
+    "Cancelaron mi tren de las dos y tengo que llegar a Sevilla antes de las cinco. ¿Hay otro tren? ¿Puedo usar el mismo billete?",
+    "¿Puedo usar el mismo billete?",
+    {
+        "ru": ("Найти другой поезд после отмены", "Узнай, как добраться вовремя и подойдёт ли прежний билет.",
+               "Пассажир узнаёт об отмене поезда и обращается за помощью. Послушай, какой вариант ему предлагают.",
+               "Во сколько отправляется другой поезд?", "Можно ли воспользоваться тем же билетом?",
+               "Подсказка: после hay otro tren названо время отправления. После llega звучит время прибытия.",
+               "Подсказка: послушай последнюю часть ответа после y puede.",
+               "Твой поезд в два часа отменили, а тебе нужно быть в Севилье до пяти. В 2–3 фразах объясни ситуацию, попроси другой вариант и спроси, подойдёт ли старый билет.",
+               "", "Теперь ты можешь попросить другой вариант поездки и уточнить, действует ли твой билет.",
+               "Как спросить: «Можно воспользоваться тем же билетом?»"),
+        "pl": ("Inny pociąg po odwołaniu połączenia", "Dowiedz się, jak dotrzeć na czas i czy możesz skorzystać z tego samego biletu.",
+               "Pasażer dowiaduje się o odwołaniu pociągu i prosi o pomoc. Posłuchaj, jaką opcję mu proponują.",
+               "O której odjeżdża drugi pociąg?", "Czy można skorzystać z tego samego biletu?",
+               "Podpowiedź: po hay otro tren pada godzina odjazdu, a po llega godzina przyjazdu.",
+               "Podpowiedź: posłuchaj ostatniej części odpowiedzi po y puede.",
+               "Twój pociąg o drugiej odwołano, a musisz dotrzeć do Sewilli przed piątą. W 2–3 zdaniach wyjaśnij sytuację, poproś o inną opcję i zapytaj, czy możesz skorzystać z tego samego biletu.",
+               "", "Potrafisz teraz zapytać o inne połączenie i sprawdzić, czy Twój bilet jest ważny.",
+               "Jak zapytać: „Czy mogę skorzystać z tego samego biletu?”"),
+        "en": ("Finding another train after a cancellation", "Ask about an alternative and check whether your ticket is still valid.",
+               "A passenger finds out their train was cancelled and asks for help. Listen to the option they're offered.",
+               "What time does the alternative train leave?", "Can the passenger use the same ticket?",
+               "Hint: after hay otro tren you hear the departure time. After llega comes the arrival time.",
+               "Hint: listen to the last part of the reply after y puede.",
+               "Your two o'clock train was cancelled and you need to be in Seville before five. In 2–3 sentences, explain the situation, ask about another train and check whether you can use the same ticket.",
+               "", "You can now ask for an alternative connection and check whether your ticket is valid.",
+               "How do you ask “Can I use the same ticket?”"),
+    },
+    level="A2",
+    correct_answers=("1", "0"),
+    checklist={
+        "ru": ("Понятно, какой поезд отменили и когда тебе нужно добраться.", "Ты спрашиваешь о другом поезде или варианте.", "Ты уточняешь, можно ли использовать тот же билет."),
+        "pl": ("Wiadomo, który pociąg odwołano i do kiedy musisz dotrzeć.", "Pytasz o inny pociąg lub inną opcję.", "Sprawdzasz, czy możesz skorzystać z tego samego biletu."),
+        "en": ("You say which train was cancelled and when you need to arrive.", "You ask about another train or option.", "You check whether you can use the same ticket."),
+    },
+    grammar_note={
+        "ru": "Antes de значит «до». Прибытие ровно в девять уже не подходит, если нужно приехать antes de las nueve. A las siete y cuarto значит «в 7:15», а a las ocho y media — «в 8:30».",
+        "pl": "Antes de oznacza „przed”. Jeśli trzeba dotrzeć antes de las nueve, przyjazd o dziewiątej jest za późny. A las siete y cuarto to 7:15, a a las ocho y media to 8:30.",
+        "en": "Antes de means “before”: if you must arrive antes de las nueve, arriving at nine is too late. A las siete y cuarto is at 7:15, while a las ocho y media is at 8:30.",
+    },
+    vocab={
+        "ru": (("cancelaron el tren", "поезд отменили"), ("antes de", "до"), ("otra opción", "другой вариант"), ("y cuarto", "с четвертью"), ("el mismo billete", "тот же билет")),
+        "pl": (("cancelaron el tren", "odwołano pociąg"), ("antes de", "przed"), ("otra opción", "inna opcja"), ("y cuarto", "i kwadrans"), ("el mismo billete", "ten sam bilet")),
+        "en": (("cancelaron el tren", "they cancelled the train"), ("antes de", "before"), ("otra opción", "another option"), ("y cuarto", "quarter past"), ("el mismo billete", "the same ticket")),
+    },
+)
+
+
 LESSONS = (
     CAFE, INTRODUCTIONS, DIRECTIONS, SHOPPING, TIME_TRANSPORT,
-    MEETING, ORDER, YESTERDAY, PHARMACY, WEEKEND_PLANS, HOTEL, EXCHANGE_SIZE,
+    MEETING, ORDER, YESTERDAY, PHARMACY, WEEKEND_PLANS, HOTEL, EXCHANGE_SIZE, TRAIN_CANCELLED,
 )
 BY_ID = {lesson.id: lesson for lesson in LESSONS}
 
@@ -883,6 +937,14 @@ ANSWER_FEEDBACK = {
                "Si tiene el recibo oznacza „jeśli ma pan lub pani paragon”. W tym dialogu paragon jest potrzebny do wymiany."),
         "en": ("Me quedan pequeños means “they're too small for me”. Una talla más means “one size up”.",
                "Si tiene el recibo means “if you have the receipt”. In this dialogue, the receipt is required for the exchange."),
+    },
+    "a2-train-cancelled": {
+        "ru": ("Другой поезд отправляется a las siete y cuarto, в 7:15. A las ocho y media — это время прибытия.",
+               "Puede usar el mismo billete значит «Можете использовать тот же билет». В этом диалоге покупать новый не нужно."),
+        "pl": ("Drugi pociąg odjeżdża a las siete y cuarto, czyli o 7:15. A las ocho y media to godzina przyjazdu.",
+               "Puede usar el mismo billete znaczy „Może pan lub pani skorzystać z tego samego biletu”. W tym dialogu nie trzeba kupować nowego."),
+        "en": ("The other train leaves a las siete y cuarto, at 7:15. A las ocho y media is the arrival time.",
+               "Puede usar el mismo billete means “You can use the same ticket”. In this dialogue, no new ticket is needed."),
     },
 }
 
