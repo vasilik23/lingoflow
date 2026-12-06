@@ -1,5 +1,6 @@
 import json
 
+from django.conf import settings
 from django.http import HttpResponse
 from django.shortcuts import render
 from django.templatetags.static import static
@@ -45,8 +46,15 @@ def web_app_manifest(request):
             },
         ],
     }
-    with override(language):
-        manifest["description"] = gettext(manifest["description"])
+    if settings.SPANISH_CAFE_PILOT_OPEN_TO_LEARNERS:
+        manifest["description"] = {
+            "ru": "Практика польского A1–C2 и испанского A1–A2",
+            "pl": "Praktyka polskiego A1–C2 i hiszpańskiego A1–A2",
+            "en": "Polish A1–C2 and Spanish A1–A2 practice",
+        }.get(language, manifest["description"])
+    else:
+        with override(language):
+            manifest["description"] = gettext(manifest["description"])
     response = HttpResponse(
         json.dumps(manifest, ensure_ascii=False),
         content_type="application/manifest+json",

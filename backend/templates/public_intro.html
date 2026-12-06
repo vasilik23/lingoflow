@@ -5,19 +5,39 @@
 {% block content %}
 <div class="public-shell">
   {% include "partials/public_heading.html" %}
+  {% if course_intro %}
+  <section class="hero">
+    <h1>{{ course_intro.heading }}</h1>
+    <p>{{ course_intro.hint }}</p>
+    <div class="public-example-grid">
+      <article class="card">
+        <h2>{{ course_intro.pl }}</h2>
+        <p>{{ course_intro.pl_body }}</p>
+        <a class="compact-button" href="{% url 'public-demo' %}">{{ course_intro.pl_trial }}</a>
+        <p><a href="{% url 'public-demo' %}?level=B1&amp;mission=meeting">{{ mission.title }} · B1</a></p>
+      </article>
+      <article class="card">
+        <h2>{{ course_intro.es }}</h2>
+        <p>{{ course_intro.es_body }}</p>
+        <a class="compact-button" href="{% url 'spanish-guest-demo' %}">{{ course_intro.es_trial }}</a>
+      </article>
+    </div>
+  </section>
+  {% else %}
   <section class="hero">
     <h1>{{ mission.intro_title }}</h1>
     <p>{{ mission.intro_body }}</p>
     <a class="compact-button" href="{% url 'public-demo' %}?level=B1&amp;mission=meeting">{{ mission.title }} · B1</a>
-    <p><a href="{% url 'public-demo' %}">{% translate "Попробовать без регистрации" %} · A1</a>{% if spanish_demo_open %} · <a href="{% url 'spanish-guest-demo' %}">{{ spanish_demo_label }}</a>{% endif %}</p>
+    <p><a href="{% url 'public-demo' %}">{% translate "Попробовать без регистрации" %} · A1</a></p>
   </section>
+  {% endif %}
   {% if sample %}
   <section class="public-product-example" aria-labelledby="product-example-title">
     <h2 id="product-example-title">{% translate "Так выглядит обучение" %}</h2>
     <p class="muted">{% translate "Настоящий материал A2 из курса. Ниже — пример выбранного ответа и его разбора." %}</p>
     <div class="public-example-grid">
       <article class="card public-example-lesson">
-        <p class="eyebrow">A2 · {% translate "Пример урока" %}</p>
+        <p class="eyebrow">{% if course_intro %}{{ course_intro.sample }}{% else %}A2{% endif %} · {% translate "Пример урока" %}</p>
         {% include "partials/public_lesson_theory.html" with lesson=sample %}
         {% include "partials/public_lesson_question.html" with lesson=sample preview=True %}
       </article>
@@ -32,7 +52,7 @@
   {% endif %}
   <section class="card"><h2>{% translate "Как проходит обучение" %}</h2>
     <ol class="public-steps">
-      <li><strong>{% translate "Выбери старт" %}</strong><p>{% translate "Выбери уровень самостоятельно или пройди необязательную короткую проверку после регистрации." %}</p></li>
+      <li><strong>{% translate "Выбери старт" %}</strong><p>{% if course_intro %}{{ course_intro.steps }}{% else %}{% translate "Выбери уровень самостоятельно или пройди необязательную короткую проверку после регистрации." %}{% endif %}</p></li>
       <li><strong>{% translate "Задай ритм" %}</strong><p>{% translate "Цель 10, 15 или 30 минут помогает подобрать задания по длительности материалов." %}</p></li>
       <li><strong>{% translate "Учись и возвращайся" %}</strong><p>{% translate "Проходи уроки, читай тексты и повторяй словарь. В аккаунте сохраняются результаты и место продолжения." %}</p></li>
     </ol>

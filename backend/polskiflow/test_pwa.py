@@ -23,6 +23,19 @@ class PwaPrototypeTests(SimpleTestCase):
         self.assertNotEqual(build_shell_version("", (b"ab", b"c")), build_shell_version("", (b"a", b"bc")))
         self.assertRegex(build_shell_version('unsafe"\nvalue'), r"^build-[0-9a-f]{16}$")
 
+    def test_installed_app_description_matches_available_courses_in_every_locale(self):
+        for language, spanish in (("ru", "испанского"), ("pl", "hiszpańskiego"), ("en", "Spanish")):
+            for open_to_learners in (False, True):
+                with self.subTest(language=language, open=open_to_learners), self.settings(
+                    SPANISH_CAFE_PILOT_OPEN_TO_LEARNERS=open_to_learners
+                ):
+                    response = self.client.get(reverse("web-app-manifest"), {"language": language})
+                    manifest = json.loads(response.content)
+                    self.assertEqual(manifest["lang"], language)
+                    self.assertEqual(spanish in manifest["description"], open_to_learners)
+                    self.assertEqual(manifest["id"], "/")
+                    self.assertEqual(manifest["start_url"], "/")
+
     def test_manifest_describes_root_scoped_standalone_app(self):
         response = self.client.get(reverse("web-app-manifest"))
 

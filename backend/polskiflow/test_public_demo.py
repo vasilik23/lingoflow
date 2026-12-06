@@ -179,6 +179,32 @@ class PublicDemoTests(TestCase):
         with self.settings(SPANISH_CAFE_PILOT_OPEN_TO_LEARNERS=False):
             self.assertNotContains(self.client.get('/start/'), 'href="/demo/es/"')
 
+    def test_contextual_login_and_registration_use_spanish_guest_demo_without_javascript(self):
+        target = "/pilot/es/a1/cafe/?phase=write"
+        with self.settings(SPANISH_CAFE_PILOT_OPEN_TO_LEARNERS=True, STUDY_LANGUAGE_SWITCH_ENABLED=True):
+            for path in ("/login/", "/register/"):
+                context = self.client.get(path, {"next": target})
+                self.assertEqual(context.context["guest_demo_url"], "/demo/es/")
+                self.assertEqual(context.context["next"], target)
+                self.assertContains(context, 'href="/demo/es/"')
+                plain = self.client.get(path, {"next": "https://invalid.example" + target})
+                self.assertIsNone(plain.context.get("guest_demo_url"))
+                self.assertContains(plain, 'href="/demo/"')
+        with self.settings(SPANISH_CAFE_PILOT_OPEN_TO_LEARNERS=False):
+            self.assertNotContains(self.client.get("/login/", {"next": target}), 'href="/demo/es/"')
+
+    def test_start_keeps_both_course_choices_and_the_polish_b1_mission(self):
+        with self.settings(SPANISH_CAFE_PILOT_OPEN_TO_LEARNERS=True):
+            page = self.client.get("/start/")
+            self.assertContains(page, "Польский · A1–C2")
+            self.assertContains(page, "Испанский · A1–A2")
+            self.assertContains(page, 'href="/demo/?level=B1&amp;mission=meeting"')
+            self.assertContains(page, "Попробовать польский · A1")
+        with self.settings(SPANISH_CAFE_PILOT_OPEN_TO_LEARNERS=False):
+            page = self.client.get("/start/")
+            self.assertContains(page, "Польский для жизни в Польше")
+            self.assertNotContains(page, "Испанский · A1–A2")
+
 
 class PublicMeetingMissionTests(TestCase):
     url = "/demo/?level=B1&mission=meeting"

@@ -34,7 +34,7 @@ a difficult recall schedules tomorrow; successful recalls use 3, 7 and 14-day
 intervals, capped at 14 days. The interval is based on the prior scheduled
 interval, not elapsed time if a learner arrives late.
 
-Roll out the backwards-compatible `20261205231000_spanish_review_spacing.sql`
+Roll out the backwards-compatible `20261206101905_spanish_review_spacing.sql`
 migration before enabling `SPANISH_SPACED_REVIEW_ENABLED=true`. No backfill is
 needed. The old one-day `review` RPC continues to work, so turning off the flag
 restores the previous UI without changing currently scheduled dates. Test with
