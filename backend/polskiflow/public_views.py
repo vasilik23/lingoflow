@@ -12,7 +12,40 @@ from polskiflow.domain.lesson_feedback_hint import feedback_hint
 from polskiflow.domain.public_demo import DEMO_SALT, checked_answer, demo_version
 from polskiflow.public_demo_store import DEMO_LESSONS, load_demo_lesson
 from polskiflow.public_mission import meeting_mission, meeting_mission_copy
-from polskiflow.spanish_lessons import UI as SPANISH_UI, interface_language
+from polskiflow.spanish_lessons import interface_language
+
+COURSE_INTRO = {
+    "ru": {
+        "heading": "Польский и испанский для реальных ситуаций",
+        "hint": "Выбери язык и попробуй урок без регистрации.",
+        "pl": "Польский · A1–C2", "es": "Испанский · A1–A2",
+        "pl_trial": "Попробовать польский · A1", "es_trial": "Попробовать испанский · A1",
+        "pl_body": "Начни с основ или потренируй польский для жизни в Польше.",
+        "es_body": "Послушай диалог и потренируй фразы для повседневных ситуаций.",
+        "steps": "На регистрации выбери язык обучения. Позже его можно сменить в профиле.",
+        "sample": "Польский · A2",
+    },
+    "pl": {
+        "heading": "Polski i hiszpański w codziennych sytuacjach",
+        "hint": "Wybierz język i wypróbuj lekcję bez rejestracji.",
+        "pl": "Polski · A1–C2", "es": "Hiszpański · A1–A2",
+        "pl_trial": "Wypróbuj polski · A1", "es_trial": "Wypróbuj hiszpański · A1",
+        "pl_body": "Zacznij od podstaw lub poćwicz polski przydatny w życiu w Polsce.",
+        "es_body": "Posłuchaj dialogu i przećwicz zwroty przydatne na co dzień.",
+        "steps": "Wybierz język nauki podczas rejestracji. Później możesz go zmienić w profilu.",
+        "sample": "Polski · A2",
+    },
+    "en": {
+        "heading": "Polish and Spanish for real-life situations",
+        "hint": "Choose a language and try a lesson without signing up.",
+        "pl": "Polish · A1–C2", "es": "Spanish · A1–A2",
+        "pl_trial": "Try Polish · A1", "es_trial": "Try Spanish · A1",
+        "pl_body": "Start with the basics or practise Polish for everyday life in Poland.",
+        "es_body": "Listen to a dialogue and practise phrases for everyday situations.",
+        "steps": "Choose a study language when you sign up. You can change it later in your profile.",
+        "sample": "Polish · A2",
+    },
+}
 
 
 def _private(response):
@@ -24,12 +57,11 @@ def _private(response):
 def public_intro(request):
     sample = load_demo_lesson('A2')
     spanish_open = settings.SPANISH_CAFE_PILOT_OPEN_TO_LEARNERS
-    spanish_label = SPANISH_UI.get(interface_language(), SPANISH_UI["ru"])["public_demo_link"] if spanish_open else ""
+    course_intro = COURSE_INTRO[interface_language()] if spanish_open else None
     return _private(render(request, 'public_intro.html', {
         'sample': sample,
         'mission': meeting_mission_copy(request),
-        'spanish_demo_open': spanish_open,
-        'spanish_demo_label': spanish_label,
+        'course_intro': course_intro,
     }))
 
 

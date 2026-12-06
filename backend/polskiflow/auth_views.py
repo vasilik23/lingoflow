@@ -6,6 +6,7 @@ from datetime import datetime, time, timedelta
 from functools import partial, wraps
 from urllib.parse import urlencode, urlsplit
 
+from django.conf import settings
 from django.http import Http404, HttpRequest, HttpResponse, HttpResponseNotAllowed, JsonResponse
 from django.shortcuts import redirect, render
 from django.urls import Resolver404, resolve, reverse
@@ -514,6 +515,13 @@ def require_browser_user(view):
     return protected
 
 
+def _spanish_study_destination(next_url: str) -> bool:
+    from polskiflow.spanish_lessons import LESSONS
+
+    path = urlsplit(next_url).path
+    return path == reverse("spanish-guest-demo") or any(path == reverse(lesson.route) for lesson in LESSONS)
+
+
 @require_http_methods(["GET", "POST"])
 def login_view(request: HttpRequest) -> HttpResponse:
     if request.supabase_user is not None:
@@ -521,6 +529,8 @@ def login_view(request: HttpRequest) -> HttpResponse:
 
     next_url = _safe_next(request)
     context = {"mode": "login", "next": next_url}
+    if settings.SPANISH_CAFE_PILOT_OPEN_TO_LEARNERS and _spanish_study_destination(next_url):
+        context["guest_demo_url"] = reverse("spanish-guest-demo")
     if request.method == "POST":
         email = request.POST.get("email", "").strip()
         password = request.POST.get("password", "")
@@ -550,15 +560,14 @@ def register_view(request: HttpRequest) -> HttpResponse:
     context = {"mode": "register", "next": next_url}
     language = "pl"
     if study_mode.enabled():
-        from polskiflow.spanish_lessons import LESSONS
-
-        spanish_paths = {reverse(lesson.route) for lesson in LESSONS}
-        suggested = "es" if urlsplit(next_url).path in spanish_paths else "pl"
+        suggested = "es" if _spanish_study_destination(next_url) else "pl"
         language = request.POST.get("study_language", suggested) if request.method == "POST" else suggested
         if request.method != "POST" and language not in study_mode.available_codes():
             language = "pl"
         context["study_choice"] = study_mode.preference_context(request, selected=language)
         context["spanish_guest_available"] = "es" in study_mode.available_codes()
+        if language == "es" and context["spanish_guest_available"]:
+            context["guest_demo_url"] = reverse("spanish-guest-demo")
         if language != "pl" and language in study_mode.available_codes():
             destination = next_url if suggested == "es" else reverse("home")
         elif suggested == "es":
