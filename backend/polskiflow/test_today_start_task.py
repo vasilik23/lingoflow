@@ -28,6 +28,17 @@ class TodayStartTaskTests(TestCase):
         self.assertNotContains(page, '<details class="card daily-tasks-panel"')
         self.assertNotContains(page,'class="compact-button daily-action" href="#daily-tasks"')
 
+    def test_main_action_precedes_time_note_and_completed_plan_can_resume_a_draft(self):
+        for completed in (False, True):
+            with self.subTest(completed=completed):
+                page = self.page([self.task("planned", completed)], catalog=[self.task("draft")],
+                                 draft={"lesson_id": "draft", "step_index": 2})
+                html = page.content.decode()
+                self.assertLess(html.index('class="compact-button daily-action"'), html.index('daily-time-explanation'))
+                self.assertContains(page, 'class="compact-button daily-action" href="/lesson/draft/"')
+                if completed:
+                    self.assertContains(page, 'aria-describedby="daily-resume-title"')
+
     def test_dictionary_recommendation_uses_its_actual_practice_route(self):
         page = self.page([self.task('dictionary-practice',kind='dictionary-review')])
         self.assertContains(page,'class="compact-button daily-action" href="/dictionary/practice/?from=today"')
