@@ -47,6 +47,7 @@
     {% elif phase == "write" %}
       <p class="progress-label">{{ ui.step_write }}</p>
       <p role="status" tabindex="-1" autofocus>{% if answer_feedback %}{{ ui.correct_label }} {{ answer_feedback }} {% endif %}{{ ui.write_next }}</p>
+      {% if phrase_builder %}{% include "partials/spanish_phrase_builder.html" %}{% endif %}
       <label for="cafe-draft">{{ labels.write_prompt }}</label>
       <p class="muted" id="cafe-draft-privacy">{{ ui.privacy }}</p>
       <textarea id="cafe-draft" rows="3" lang="es" autocomplete="off" maxlength="400" data-spanish-draft="{{ draft_key }}" aria-describedby="cafe-draft-privacy" placeholder="{{ ui.placeholder }}"></textarea>
@@ -169,4 +170,5 @@
 {% block scripts %}
 {{ block.super }}
 <script src="{% static 'polskiflow/spanish-mission.js' %}?shell={{ pwa_shell_version }}" defer></script>
+{% if phrase_builder %}<script src="{% static 'polskiflow/spanish-phrase-builder.js' %}?shell={{ pwa_shell_version }}" defer></script>{% endif %}
 {% endblock %}

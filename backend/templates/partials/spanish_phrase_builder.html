@@ -1,0 +1,25 @@
+<section class="study-phrase-builder" aria-labelledby="study-phrase-title" data-phrase-builder hidden
+         data-phrase-correct="{{ phrase_builder.correct }}" data-phrase-wrong="{{ phrase_builder.wrong }}">
+  <h2 id="study-phrase-title">{{ phrase_builder.title }}</h2>
+  <p>{{ labels.recall }}</p>
+  <p class="muted" id="study-phrase-instructions">{{ phrase_builder.instructions }}</p>
+  <div class="study-phrase-area">
+    <strong id="study-phrase-selected">{{ phrase_builder.selected }}</strong>
+    <div class="study-phrase-parts study-phrase-selection" role="group" aria-labelledby="study-phrase-selected"
+         aria-describedby="study-phrase-instructions" data-phrase-selected></div>
+  </div>
+  <div class="study-phrase-area">
+    <strong id="study-phrase-choices">{{ phrase_builder.choices }}</strong>
+    <div class="study-phrase-parts" role="group" aria-labelledby="study-phrase-choices" data-phrase-choices>
+      {% for index, part in phrase_builder.parts %}
+        <button type="button" class="compact-button secondary" lang="es" aria-pressed="false" data-phrase-part="{{ index }}">{{ part }}</button>
+      {% endfor %}
+    </div>
+  </div>
+  <div class="study-phrase-parts">
+    <button type="button" class="compact-button secondary" data-phrase-check disabled>{{ phrase_builder.check }}</button>
+    <button type="button" class="compact-button secondary" data-phrase-reset disabled>{{ phrase_builder.reset }}</button>
+    <a class="compact-button secondary" href="#cafe-draft">{{ phrase_builder.skip }}</a>
+  </div>
+  <p class="study-phrase-status" role="status" data-phrase-status></p>
+</section>
