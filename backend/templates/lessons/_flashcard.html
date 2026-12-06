@@ -1,7 +1,6 @@
 {% load i18n ui %}
 {% get_current_language as study_ui_language %}
-<div class="progress-label">{% translate "Карточка" %} {{ index|add:1|ui_text }} {% translate "из" %} {{ total|ui_text }}</div>
-<div class="lesson-progress"><span style="--value: {% widthratio index|add:1 total 100 %}%; width: var(--value)"></span></div>
+{% include "partials/lesson_step_progress.html" with tracker_value=index|add:1 tracker_total=total tracker_kind="card" %}
 <div class="card lesson-card">
   <p class="eyebrow">{% if lesson_kind == "review" %}{% if LANGUAGE_CODE == 'en' %}Review{% else %}Powtórka{% endif %}{% else %}{% if LANGUAGE_CODE == 'en' %}Words of the day{% else %}Słówka dnia{% endif %}{% endif %}</p>
   <h2 class="word" lang="pl">{{ card.polish|ui_text }}</h2>
