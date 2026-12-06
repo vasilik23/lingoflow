@@ -3,7 +3,7 @@
 {% block title %}{% if surface == 'practice' %}{% translate "Практика" %}{% elif surface == 'learn' %}{% translate "Учиться" %}{% else %}{% translate "Сегодня" %}{% endif %} · {{ study_mode.selected.name }} · LingoFlow{% endblock %}
 {% block toolbar_title %}<h1>{% if surface == 'practice' %}{% translate "Практика" %}{% elif surface == 'learn' %}{% translate "Учиться" %}{% else %}{% translate "Сегодня" %}{% endif %}</h1>{% endblock %}
 {% block content %}
-<div class="study-overview">
+<div class="study-overview{% if surface == 'practice' %} practice-design{% endif %}">
   <header class="study-overview-meta">
     {% include "partials/study_course_badge.html" with level=study_mode.selected.level_range %}
     {% if surface == "today" and study_state.progress_summary and not study_state.unavailable %}
@@ -44,9 +44,9 @@
           {% for lesson in study_state.due_lessons %}
           <li>
             <a class="task-card study-row" href="{{ lesson.review_url }}">
-              <span class="task-icon" aria-hidden="true">{% include 'components/icon.html' with name='repeat' %}</span>
+              <span class="task-icon practice-tile-icon" aria-hidden="true">{% include 'components/icon.html' with name='repeat' %}</span>
               <span class="task-copy"><strong>{{ lesson.title }}</strong>{% if lesson.level %}<small>{{ lesson.level }}</small>{% endif %}</span>
-              <span class="task-arrow" aria-hidden="true">{% include 'components/icon.html' with name='arrow' %}</span>
+              <span class="task-arrow" aria-hidden="true">{% include 'components/icon.html' with name='chevron' %}</span>
             </a>
           </li>
           {% endfor %}
@@ -55,9 +55,11 @@
     {% elif study_state.upcoming_lessons %}
       <p class="muted">{{ study_mode.copy.review_waiting }}</p>
     {% elif not study_state.unavailable %}
-      <section class="card empty-state study-review-empty">
-        <span class="task-icon" aria-hidden="true">{% include 'components/icon.html' with name='repeat' %}</span>
-        <h2>{{ study_mode.copy.review }}</h2>
+      <section class="card study-review-empty practice-review-note" aria-labelledby="practice-review-note-title">
+        <div class="practice-review-heading">
+          <span class="task-icon practice-tile-icon" aria-hidden="true">{% include 'components/icon.html' with name='repeat' %}</span>
+          <h2 id="practice-review-note-title">{{ study_mode.copy.review }}</h2>
+        </div>
         {% if study_state.phrases_to_save %}
           <p class="muted">{{ study_mode.copy.choose_first_phrase }}</p>
           <a class="compact-button" href="#study-save-title">{{ study_mode.copy.save_from_finished }}</a>
@@ -75,9 +77,9 @@
           {% for lesson in study_state.upcoming_lessons %}
           <li>
             <a class="task-card study-row" href="{{ lesson.review_url }}">
-              <span class="task-icon" aria-hidden="true">{% include 'components/icon.html' with name='repeat' %}</span>
+              <span class="task-icon practice-tile-icon" aria-hidden="true">{% include 'components/icon.html' with name='repeat' %}</span>
               <span class="task-copy"><strong>{{ lesson.title }}{% if lesson.level %} · {{ lesson.level }}{% endif %}</strong><small><time datetime="{{ lesson.due|date:'Y-m-d' }}">{{ lesson.due|date:"SHORT_DATE_FORMAT" }}</time></small></span>
-              <span class="task-arrow" aria-hidden="true">{% include 'components/icon.html' with name='arrow' %}</span>
+              <span class="task-arrow" aria-hidden="true">{% include 'components/icon.html' with name='chevron' %}</span>
             </a>
           </li>
           {% endfor %}
@@ -100,9 +102,9 @@
           {% for lesson in study_state.phrases_to_save %}
           <li>
             <a class="task-card study-row" href="{{ lesson.review_url }}">
-              <span class="task-icon" aria-hidden="true">{% include 'components/icon.html' with name='book' %}</span>
+              <span class="task-icon practice-tile-icon" aria-hidden="true">{% include 'components/icon.html' with name='book' %}</span>
               <span class="task-copy"><strong lang="es">{{ lesson.phrase }}</strong><small>{{ lesson.title }} · {{ lesson.level }}</small></span>
-              <span class="task-arrow" aria-hidden="true">{% include 'components/icon.html' with name='arrow' %}</span>
+              <span class="task-arrow" aria-hidden="true">{% include 'components/icon.html' with name='chevron' %}</span>
             </a>
           </li>
           {% endfor %}

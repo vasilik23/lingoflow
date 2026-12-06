@@ -94,8 +94,8 @@ class PolishNavigationAuditTests(TestCase):
             self.assertContains(self.client.get("/"), "Повторить · 2")
             practice = self.client.get("/practice/")
             self.assertContains(practice, "Повторить · 2")
-            self.assertContains(practice, "Работа над ошибками · 1")
-            self.assertContains(practice, "Повторение слов · 1")
+            self.assertContains(practice, '<strong>Работа над ошибками</strong><span class="practice-tile-count">1</span>')
+            self.assertContains(practice, '<strong>Повторение слов</strong><span class="practice-tile-count">1</span>')
             notebook = self.client.get("/mistakes/")
             self.assertEqual(notebook.context["mistake_count"], 1)
             session = self.client.get("/mistakes/practice/")
@@ -113,7 +113,7 @@ class PolishNavigationAuditTests(TestCase):
             "polskiflow.auth_views.load_mistakes", return_value=[],
         ):
             self.assertContains(self.client.get("/"), "Повторить · 1")
-            self.assertContains(self.client.get("/practice/"), "Повторение слов · 1")
+            self.assertContains(self.client.get("/practice/"), '<strong>Повторение слов</strong><span class="practice-tile-count">1</span>')
             session = self.client.get("/dictionary/practice/")
             self.assertEqual(session.context["total"], 1)
             self.assertEqual(session.context["question"]["id"], "due")

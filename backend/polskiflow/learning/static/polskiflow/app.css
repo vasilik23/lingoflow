@@ -1791,8 +1791,6 @@ section.run-review > h2, .run-review-source > h2 { font-size: 1.1rem; }
 .study-interactive-group summary { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: .6rem; align-items: center; min-height: 3.25rem; padding: .35rem 0; cursor: pointer; list-style: none; }
 .study-interactive-group summary::-webkit-details-marker { display: none; }
 .study-interactive-group summary > strong { min-width: 0; overflow-wrap: anywhere; }
-.study-interactive-group summary > span:last-child::after { content: " ▾"; }
-.study-interactive-group[open] summary > span:last-child::after { content: " ▴"; }
 .study-interactive-group > .study-rows { margin: 0 0 .55rem; }
 .study-standalone-exercise .study-phrase-builder { margin-block-start: 0; }
 
@@ -1972,3 +1970,54 @@ section.run-review > h2, .run-review-source > h2 { font-size: 1.1rem; }
 @media (max-width: 550px) {
   .today-lesson-alternative > .compact-button { flex: 1 1 100%; }
 }
+
+/* One visual rhythm for skill tiles, reviews and the interactive catalogue. */
+.practice-design .practice-quick-links .practice-tile {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  gap: .5rem;
+  padding: .55rem .7rem;
+  border-radius: var(--radius);
+}
+.practice-tile > strong { min-width: 0; overflow-wrap: anywhere; }
+.practice-design :is(.practice-quick-links a > .practice-tile-icon, .practice-tile-icon) {
+  display: grid; place-items: center; flex: none; width: 2.45rem; height: 2.45rem;
+  border-radius: .82rem; background: var(--primary-soft); color: var(--primary-dark);
+}
+.practice-design .practice-tile-icon .ui-icon { width: 1.25rem; height: 1.25rem; }
+.practice-design :is(.practice-quick-links a > .practice-tile-count, .practice-tile-count) {
+  display: inline-grid; place-items: center; min-width: 1.52rem; min-height: 1.52rem; height: auto;
+  padding: .12rem .34rem; border-radius: 999px;
+  background: var(--primary-soft); color: var(--primary-dark); font-size: .73rem;
+  font-weight: 750; font-variant-numeric: tabular-nums; white-space: nowrap;
+}
+.practice-design :is(.practice-quick-links a > .practice-tile-direction, .practice-group-direction) {
+  display: grid; place-items: center; justify-self: end; width: 1.25rem; height: 1.25rem; color: var(--muted);
+}
+.practice-tile-direction .ui-icon, .practice-group-direction .ui-icon, .practice-design .task-arrow .ui-icon {
+  width: 1.05rem; height: 1.05rem;
+}
+.practice-design .practice-tile > .practice-tile-direction:last-child { grid-column: 4; }
+.practice-design .study-interactive-group > summary {
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  min-height: 3.75rem;
+}
+.practice-group-direction { transform: rotate(90deg); }
+.study-interactive-group[open] .practice-group-direction { transform: rotate(-90deg); }
+.practice-review-note { gap: .55rem; padding: 1rem; text-align: start; }
+.practice-review-heading { display: flex; gap: .7rem; align-items: center; min-width: 0; }
+.practice-review-heading h2 { margin: 0; overflow-wrap: anywhere; }
+.practice-review-note > a { justify-self: start; }
+.practice-level-selector {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(2.75rem, auto) minmax(2.75rem, auto);
+  justify-self: start; gap: .25rem;
+  max-width: 100%; padding: .22rem; border: 1px solid var(--line); border-radius: 999px;
+  background: var(--surface);
+}
+.practice-level-selector .compact-button {
+  min-width: 0; margin: 0; padding-inline: clamp(.52rem, 3vw, .95rem);
+  overflow-wrap: anywhere;
+}
+.practice-level-selector .compact-button.secondary { border-color: transparent; background: transparent; }
+.practice-level-selector .compact-button.secondary:hover { border-color: var(--primary); background: var(--primary-soft); }
