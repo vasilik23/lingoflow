@@ -2146,3 +2146,14 @@ section.run-review > h2, .run-review-source > h2 { font-size: 1.1rem; }
 @media (max-width: 600px) {
   .lesson-session #lesson-flow, .lesson-session .lesson-workspace { padding: .9rem; }
 }
+
+.lesson-tools-disclosure > summary { min-height: 3.25rem; padding: .62rem .85rem; }
+.lesson-tools-disclosure > summary > span:first-child { gap: .1rem; }
+.lesson-tools-disclosure > summary small { font-size: .79rem; }
+.lesson-tools-disclosure > summary:focus-visible { outline-offset: -3px; }
+.lesson-tools-disclosure .content-tools-toggle .ui-icon {
+  width: 1.15rem; height: 1.15rem; transform: rotate(90deg);
+}
+@media (prefers-reduced-motion: reduce) {
+  .lesson-tools-disclosure .content-tools-toggle { transition: none; }
+}

@@ -41,7 +41,7 @@ class LessonNotesLibraryTests(TestCase):
         response = self.client.get("/notes/")
         self.assertContains(response, "Родительный падеж")
         self.assertContains(response, "После szukać")
-        self.assertContains(response, 'href="/lesson/notes-lesson/#lesson-note"')
+        self.assertContains(response, 'href="/lesson/notes-lesson/?tools=1#lesson-note"')
         self.assertNotContains(self.client.get("/notes/?q=винительный"), "После szukać")
         self.assertContains(self.client.get("/notes/?q=SZUKAĆ"), "После szukać")
 

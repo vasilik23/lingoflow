@@ -15,9 +15,9 @@
     <section class="notes-grid" aria-label="{% translate "Сохранённые заметки" %}">
       {% for note in notes %}<article class="card note-library-card">
         <div class="note-library-meta"><span>{{ note.lesson.topic.course.level|ui_text }} · {{ note.lesson.topic.title|ui_text }}</span>{% if note.updated_at %}<time datetime="{{ note.updated_at }}">{% translate "обновлено" %} {{ note.updated_at|slice:":10"|ui_text }}</time>{% endif %}</div>
-        <h2><a href="{% url 'lesson' note.lesson.id %}#lesson-note">{{ note.lesson.plan_title|ui_text }}</a></h2>
+        <h2><a href="{% url 'lesson' note.lesson.id %}?tools=1#lesson-note">{{ note.lesson.plan_title|ui_text }}</a></h2>
         <p class="note-library-body">{{ note.body }}</p>
-        <div class="note-library-actions"><a class="compact-button" href="{% url 'lesson' note.lesson.id %}#lesson-note">{% translate "Открыть урок" %}</a><form method="post" action="{% url 'delete-lesson-note' note.lesson.id %}">{% csrf_token %}<button class="compact-button secondary danger-soft" type="submit">{% translate "Удалить" %}</button></form></div>
+        <div class="note-library-actions"><a class="compact-button" href="{% url 'lesson' note.lesson.id %}?tools=1#lesson-note">{% translate "Открыть урок" %}</a><form method="post" action="{% url 'delete-lesson-note' note.lesson.id %}">{% csrf_token %}<button class="compact-button secondary danger-soft" type="submit">{% translate "Удалить" %}</button></form></div>
       </article>{% endfor %}
     </section>
   {% elif query %}
