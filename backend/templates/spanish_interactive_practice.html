@@ -9,11 +9,20 @@
     {% include "partials/study_course_badge.html" with level=lesson.level label=ui.lesson_title %}
   </header>
   <section class="card lesson-workspace" aria-labelledby="study-exercise-title">
+    <p class="muted" id="exercise-position">{{ exercise_position }}</p>
     {% if phrase_builder %}{% include "partials/spanish_phrase_builder.html" %}{% endif %}
     {% if listening_gap %}{% include "partials/spanish_listening_gap.html" %}{% endif %}
     {% if roleplay %}{% include "partials/spanish_roleplay.html" %}{% endif %}
     <noscript><p class="data-notice">{{ exercise_copy.unavailable }}</p></noscript>
-    <div class="study-actions"><a class="compact-button secondary" href="{{ exercise_back_url }}">{{ exercise_copy.back }}</a></div>
+    {% if exercise_next_url %}
+      <p class="muted" id="exercise-next-preview">{{ exercise_next_preview }}</p>
+    {% endif %}
+    <div class="study-actions">
+      {% if exercise_next_url %}
+        <a class="compact-button" href="{{ exercise_next_url }}" aria-describedby="exercise-next-preview">{{ exercise_copy.next }}</a>
+      {% endif %}
+      <a class="compact-button{% if exercise_next_url %} secondary{% endif %}" href="{{ exercise_back_url }}">{{ exercise_copy.back }}</a>
+    </div>
   </section>
 </div>
 {% endblock %}
