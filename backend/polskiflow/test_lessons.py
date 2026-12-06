@@ -316,6 +316,8 @@ class LessonViewsTests(TestCase):
         hub = self.client.get("/practice/")
         self.assertContains(hub, "Практика")
         self.assertContains(hub, 'class="practice-hub-card', count=2)
+        self.assertContains(hub, 'class="practice-tile"', count=5)
+        self.assertContains(hub, 'aria-labelledby="practice-skills-title"')
         self.assertContains(hub, "Подготовка к B1")
         self.assertNotContains(hub, "Аналитика обучения")
         for href in ("/exam/b1/", "/dictionary/practice/?from=practice", "/listening/", "/writing/", "/interaction/", "/diagnostic/"):

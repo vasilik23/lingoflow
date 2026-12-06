@@ -40,6 +40,8 @@ class SpanishInteractivePracticeTests(TestCase):
         practice = self.client.get(reverse("practice-hub"))
         self.assertContains(practice, "Интерактивные упражнения")
         self.assertContains(practice, 'class="card study-interactive-group"', count=3)
+        self.assertContains(practice, 'class="practice-level-selector"')
+        self.assertContains(practice, 'class="practice-group-direction"', count=3)
         for lesson_id, marker in EXERCISES.items():
             with self.subTest(lesson_id=lesson_id):
                 url = reverse("spanish-interactive-practice", args=[lesson_id])
