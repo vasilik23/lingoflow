@@ -1632,6 +1632,14 @@ section.run-review > h2, .run-review-source > h2 { font-size: 1.1rem; }
 .study-overview > .data-notice, .study-overview > p { margin: 0; }
 .study-rows { margin: 0; padding: 0; list-style: none; }
 .study-row { border-color: var(--line); }
+.study-lesson-with-practice { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: .55rem; padding: 0 .85rem 0 0; }
+.study-lesson-with-practice > .study-row { border-color: transparent; background: transparent; box-shadow: none; }
+.study-lesson-with-practice > .study-row:hover { border-color: var(--primary); transform: none; }
+.study-lesson-practice { min-width: 0; justify-self: end; }
+@media (max-width: 600px) {
+  .study-lesson-with-practice { grid-template-columns: minmax(0, 1fr); gap: 0; padding: 0; }
+  .study-lesson-with-practice > .study-lesson-practice { margin: 0 .85rem .75rem; }
+}
 .study-row .task-icon { width: clamp(2.2rem, 9vw, 3.2rem); font-size: 1rem; font-weight: 750; }
 .study-row .task-skill.study-status-done { color: var(--green); background: var(--green-soft); }
 .study-today-card { border-top: 3px solid var(--primary); padding: clamp(1rem, 3vw, 1.75rem); }

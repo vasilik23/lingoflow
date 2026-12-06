@@ -5,7 +5,7 @@
 {% block content %}
 <div class="lesson-shell spanish-lesson study-standalone-exercise">
   <header class="lesson-header">
-    <a class="back-button" href="{{ exercise_back_url }}" aria-label="{{ exercise_copy.back }}">←</a>
+    <a class="back-button" href="{{ exercise_back_url }}" aria-label="{{ exercise_back_label }}">←</a>
     {% include "partials/study_course_badge.html" with level=lesson.level label=ui.lesson_title %}
   </header>
   <section class="card lesson-workspace" aria-labelledby="study-exercise-title">
@@ -21,7 +21,7 @@
       {% if exercise_next_url %}
         <a class="compact-button" href="{{ exercise_next_url }}" aria-describedby="exercise-next-preview">{{ exercise_copy.next }}</a>
       {% endif %}
-      <a class="compact-button{% if exercise_next_url %} secondary{% endif %}" href="{{ exercise_back_url }}">{{ exercise_copy.back }}</a>
+      <a class="compact-button{% if exercise_next_url %} secondary{% endif %}" href="{{ exercise_back_url }}">{{ exercise_back_label }}</a>
     </div>
   </section>
 </div>

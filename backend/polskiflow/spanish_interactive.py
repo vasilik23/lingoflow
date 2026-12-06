@@ -25,7 +25,7 @@ COPY = {
     "ru": {
         "title": "Интерактивные упражнения",
         "summary": "Выбери короткое задание. Проходить урок заново не нужно.",
-        "back": "К упражнениям", "level_filter": "Уровень упражнения", "all_levels": "Все уровни",
+        "back": "К упражнениям", "back_to_learn": "К списку уроков", "level_filter": "Уровень упражнения", "all_levels": "Все уровни",
         "unavailable": "Для этого упражнения нужен включённый JavaScript.",
         "position": "Задание {number} из {total} в этой группе",
         "next": "Следующее задание", "next_preview": "Далее: {title}",
@@ -33,7 +33,7 @@ COPY = {
     "pl": {
         "title": "Ćwiczenia interaktywne",
         "summary": "Wybierz krótkie zadanie. Nie musisz powtarzać całej lekcji.",
-        "back": "Wróć do ćwiczeń", "level_filter": "Poziom ćwiczeń", "all_levels": "Wszystkie poziomy",
+        "back": "Wróć do ćwiczeń", "back_to_learn": "Wróć do listy lekcji", "level_filter": "Poziom ćwiczeń", "all_levels": "Wszystkie poziomy",
         "unavailable": "Do tego ćwiczenia potrzebna jest włączona obsługa JavaScript.",
         "position": "Ćwiczenie {number} z {total} w tej grupie",
         "next": "Następne ćwiczenie", "next_preview": "Dalej: {title}",
@@ -41,7 +41,7 @@ COPY = {
     "en": {
         "title": "Interactive exercises",
         "summary": "Pick a short exercise without retaking the lesson.",
-        "back": "Back to exercises", "level_filter": "Exercise level", "all_levels": "All levels",
+        "back": "Back to exercises", "back_to_learn": "Back to lesson list", "level_filter": "Exercise level", "all_levels": "All levels",
         "unavailable": "This exercise needs JavaScript to run.",
         "position": "Exercise {number} of {total} in this group",
         "next": "Next exercise", "next_preview": "Up next: {title}",
@@ -59,8 +59,13 @@ def _practice_url(*, group="", level=""):
     return f'{reverse("practice-hub")}{suffix}#spanish-interactive'
 
 
-def _exercise_url(lesson_id, level=""):
-    suffix = "?" + urlencode({"interactive_level": level}) if level else ""
+def _exercise_url(lesson_id, level="", from_learn=False):
+    params = {}
+    if level:
+        params["interactive_level"] = level
+    if from_learn:
+        params["from"] = "learn"
+    suffix = "?" + urlencode(params) if params else ""
     return reverse("spanish-interactive-practice", kwargs={"lesson_id": lesson_id}) + suffix
 
 
@@ -71,11 +76,25 @@ def _group_entries(build, level=""):
     ]
 
 
-def _sequence_context(entries, index, level, copy):
+def attach_learn_shortcuts(lessons):
+    if not settings.SPANISH_CAFE_PILOT_OPEN_TO_LEARNERS:
+        return
+    shortcuts = {}
+    for _, _, build in KINDS:
+        for lesson, exercise in _group_entries(build):
+            shortcuts.setdefault(lesson.id, {
+                "title": exercise["title"], "url": _exercise_url(lesson.id, lesson.level, from_learn=True),
+            })
+    for row in lessons:
+        if row["id"] in shortcuts:
+            row["interactive_shortcut"] = shortcuts[row["id"]]
+
+
+def _sequence_context(entries, index, level, copy, from_learn=False):
     next_lesson = entries[index + 1][0] if index + 1 < len(entries) else None
     return {
         "exercise_position": copy["position"].format(number=index + 1, total=len(entries)),
-        "exercise_next_url": _exercise_url(next_lesson.id, level) if next_lesson else "",
+        "exercise_next_url": _exercise_url(next_lesson.id, level, from_learn=from_learn) if next_lesson else "",
         "exercise_next_preview": copy["next_preview"].format(title=next_lesson.localized()["title"]) if next_lesson else "",
     }
 
@@ -125,23 +144,29 @@ def spanish_interactive_practice(request, lesson_id):
         return redirect("practice-hub")
     lesson = BY_ID.get(lesson_id)
     if lesson:
-        level = lesson.level if request.GET.get("interactive_level") == lesson.level else ""
+        from_learn = request.GET.get("from") == "learn"
+        level = lesson.level if from_learn or request.GET.get("interactive_level") == lesson.level else ""
         for key, _, build_context in KINDS:
             exercise = build_context(lesson)
             if exercise:
                 entries = _group_entries(build_context, level)
                 index = next(i for i, (entry, _) in enumerate(entries) if entry.id == lesson.id)
                 copy = _copy()
+                back_url = (
+                    f'{reverse("learn-hub")}#study-level-{lesson.level}'
+                    if from_learn else _practice_url(group=key, level=level)
+                )
                 return render(request, "spanish_interactive_practice.html", {
-                    **_sequence_context(entries, index, level, copy),
+                    **_sequence_context(entries, index, level, copy, from_learn=from_learn),
                     key: exercise,
                     "exercise_title": exercise["title"],
                     "exercise_copy": copy,
-                    "exercise_back_url": _practice_url(group=key, level=level),
+                    "exercise_back_url": back_url,
+                    "exercise_back_label": copy["back_to_learn" if from_learn else "back"],
                     "standalone_exercise": True,
                     "lesson": lesson,
                     "labels": lesson.localized(),
                     "ui": ui_copy(lesson),
-                    "navigation_section_override": "practice",
+                    "navigation_section_override": "learn" if from_learn else "practice",
                 })
     raise Http404
