@@ -176,6 +176,12 @@ def reader(request: HttpRequest, text_id: str) -> HttpResponse:
         f"{reverse('reading-library')}?{catalog_query or urlencode({'level': level})}#texts-title"
     )
     metadata = text.source_metadata if isinstance(text.source_metadata, dict) else {}
+    raw_self_check = metadata.get("self_check")
+    reading_self_check = [
+        item for item in raw_self_check[:5]
+        if isinstance(item, dict)
+        and all(isinstance(item.get(key), str) and item[key].strip() for key in ("question", "answer"))
+    ] if isinstance(raw_self_check, list) else []
     comprehension_lesson_id = metadata.get("comprehension_lesson_id", "")
     comprehension_task = (
         task(comprehension_lesson_id)
@@ -208,6 +214,7 @@ def reader(request: HttpRequest, text_id: str) -> HttpResponse:
             "paragraphs": paragraphs,
             "glossary_words": glossary_words,
             "comprehension_task": comprehension_task,
+            "reading_self_check": reading_self_check,
             "is_bookmarked": text_id in (bookmarks or set()),
             "bookmarks_available": bookmarks is not None,
             "collection_choices": collections or [],

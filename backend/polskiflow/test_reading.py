@@ -194,6 +194,26 @@ class ReadingViewsTests(TestCase):
             "access", "00000000-0000-0000-0000-000000000123", "test-story", True
         )
 
+    def test_a2_original_readings_have_visible_level_tabs_and_self_checks(self):
+        library = self.client.get("/reading/?level=A2")
+        body = library.content.decode()
+        self.assertLess(body.index('class="reading-level-tabs"'), body.index('class="card filter-panel"'))
+        self.assertContains(library, 'href="?level=A2#texts-title" aria-current="page"')
+
+        for text_id, question, answer, lemma in (
+            ("a2-paczka-do-wieczora", "Do której godziny można odebrać paczkę?", "Do ósmej wieczorem.", "automat"),
+            ("a2-swiatlo-na-klatce", "Gdzie dokładnie nie działa światło?", "Na drugim piętrze w klatce B.", "klatka schodowa"),
+        ):
+            with self.subTest(text_id=text_id):
+                self.assertContains(library, f'href="/reading/{text_id}/?level=A2"')
+                self.assertNotContains(self.client.get("/reading/?level=A1"), text_id)
+                reader = self.client.get(f"/reading/{text_id}/?level=A2")
+                self.assertContains(reader, 'href="/reading/?level=A2#texts-title"')
+                self.assertContains(reader, f'lang="pl">{question}</p>')
+                self.assertContains(reader, f'lang="pl">{answer}</p>')
+                self.assertContains(reader, f'data-lemma="{lemma}"')
+                self.assertContains(reader, 'aria-describedby="reading-question-1"')
+
     def test_library_lists_active_texts(self):
         response = self.client.get("/reading/")
 
