@@ -20,6 +20,7 @@ from polskiflow.auth_views import require_browser_user
 from polskiflow.spanish_lessons import BY_ID, CAFE, LESSONS, answer_feedback, progress_summary, ui_copy
 from polskiflow.spanish_listening_gap import listening_gap_context
 from polskiflow.spanish_phrase_builder import phrase_builder_context
+from polskiflow.spanish_roleplay import roleplay_context
 from polskiflow.study_mode import active_code
 
 COOKIE_NAME = "lingoflow_es_cafe_review"
@@ -411,6 +412,7 @@ def _render(
         "labels": labels,
         "phrase_builder": phrase_builder_context(lesson.id) if phase == "write" else None,
         "listening_gap": listening_gap_context(lesson) if phase == "write" else None,
+        "roleplay": roleplay_context(lesson.id) if phase == "write" else None,
         "ui": ui_copy(lesson),
         "question_key": question_key,
         "question": labels[f"{question_key}_question"] if question_index is not None else "",
