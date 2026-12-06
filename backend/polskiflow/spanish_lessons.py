@@ -726,9 +726,63 @@ HOTEL = Mission(
 )
 
 
+EXCHANGE_SIZE = Mission(
+    "a2-exchange-size", "spanish-a2-exchange-size",
+    ("Compré estos zapatos ayer, pero me quedan pequeños. ¿Puedo cambiarlos por una talla más?",
+     "Sí, puede cambiarlos si tiene el recibo. La talla que necesita llega el jueves."),
+    (("Quiere cambiar los zapatos por una talla más.", "Quiere que le devuelvan el dinero.", "Quiere comprar los mismos zapatos en otro color."),
+     ("El número de teléfono.", "La caja original.", "El recibo.")),
+    "Compré esta chaqueta el lunes, pero me queda grande. ¿Puedo cambiarla por una talla menos? Aquí tiene el recibo.",
+    "¿Puedo cambiarlos por una talla más?",
+    {
+        "ru": ("Обменять покупку на другой размер", "Объясни, почему вещь не подошла, и попроси обменять её.",
+               "Покупатель снова пришёл в магазин. Послушай, о чём он просит и на каких условиях возможен обмен.",
+               "Чего хочет покупатель?", "Что покупатель должен предъявить для обмена?",
+               "Подсказка: после por покупатель говорит, на что хочет обменять покупку.",
+               "Подсказка: после si продавец называет условие обмена.",
+               "В понедельник ты купил(а) куртку, но она велика. Объясни это, попроси размер поменьше и предложи показать чек. Напиши 2–3 связанные фразы.",
+               "", "Теперь ты можешь объяснить, что не так с размером, и попросить обмен.",
+               "Как спросить о туфлях: «Можно обменять их на размер больше?»"),
+        "pl": ("Wymiana zakupu na inny rozmiar", "Wyjaśnij, dlaczego rzecz nie pasuje, i poproś o wymianę.",
+               "Klient wraca do sklepu. Posłuchaj, o co prosi i pod jakim warunkiem może wymienić zakup.",
+               "Czego chce klient?", "Co klient musi okazać, żeby dokonać wymiany?",
+               "Podpowiedź: po por klient mówi, na co chce wymienić zakup.",
+               "Podpowiedź: po si sprzedawca podaje warunek wymiany.",
+               "W poniedziałek kupiłeś lub kupiłaś kurtkę, ale jest za duża. Wyjaśnij to, poproś o mniejszy rozmiar i zaproponuj okazanie paragonu. Napisz 2–3 powiązane zdania.",
+               "", "Potrafisz teraz opisać problem z rozmiarem i poprosić o wymianę.",
+               "Jak zapytać o buty: „Czy mogę je wymienić na parę o rozmiar większą?”"),
+        "en": ("Exchanging a purchase for another size", "Explain why an item doesn't fit and ask to exchange it.",
+               "A customer returns to the shop. Listen to what they ask for and what they need for the exchange.",
+               "What does the customer want?", "What does the customer need to show for the exchange?",
+               "Hint: after por, the customer says what they'd like instead.",
+               "Hint: after si, the shop assistant gives the condition for the exchange.",
+               "You bought a jacket on Monday, but it's too big. Explain the problem, ask for a smaller size and offer to show the receipt. Write 2–3 connected sentences.",
+               "", "You can now explain a problem with the size and ask for an exchange.",
+               "How do you ask about the shoes, “Can I exchange them for one size up?”"),
+    },
+    level="A2",
+    correct_answers=("0", "2"),
+    checklist={
+        "ru": ("Указано, что и когда ты купил(а).", "Ты объясняешь, что куртка велика, и просишь размер поменьше.", "Ты предлагаешь показать чек."),
+        "pl": ("Podajesz, co i kiedy kupiłeś lub kupiłaś.", "Wyjaśniasz, że kurtka jest za duża, i prosisz o mniejszy rozmiar.", "Proponujesz okazanie paragonu."),
+        "en": ("You say what you bought and when.", "You explain that the jacket is too big and ask for a smaller size.", "You offer to show the receipt."),
+    },
+    grammar_note={
+        "ru": "Форма quedar зависит от вещи: la chaqueta me queda grande, но los zapatos me quedan pequeños. Cambiar X por Y значит «обменять X на Y». В cambiarla и cambiarlos окончания la и los заменяют название вещи.",
+        "pl": "Forma quedar zależy od rzeczy: la chaqueta me queda grande, ale los zapatos me quedan pequeños. Cambiar X por Y oznacza „wymienić X na Y”. W cambiarla i cambiarlos zaimki la i los zastępują nazwę rzeczy.",
+        "en": "The verb quedar agrees with the item: la chaqueta me queda grande, but los zapatos me quedan pequeños. Cambiar X por Y means “exchange X for Y”. In cambiarla and cambiarlos, la and los stand for the item.",
+    },
+    vocab={
+        "ru": (("me quedan pequeños", "они мне малы"), ("me queda grande", "мне велико"), ("una talla más", "на размер больше"), ("una talla menos", "на размер меньше"), ("el recibo", "чек")),
+        "pl": (("me quedan pequeños", "są na mnie za małe"), ("me queda grande", "jest na mnie za duża"), ("una talla más", "o rozmiar większy"), ("una talla menos", "o rozmiar mniejszy"), ("el recibo", "paragon")),
+        "en": (("me quedan pequeños", "they're too small for me"), ("me queda grande", "it's too big for me"), ("una talla más", "one size up"), ("una talla menos", "one size down"), ("el recibo", "the receipt")),
+    },
+)
+
+
 LESSONS = (
     CAFE, INTRODUCTIONS, DIRECTIONS, SHOPPING, TIME_TRANSPORT,
-    MEETING, ORDER, YESTERDAY, PHARMACY, WEEKEND_PLANS, HOTEL,
+    MEETING, ORDER, YESTERDAY, PHARMACY, WEEKEND_PLANS, HOTEL, EXCHANGE_SIZE,
 )
 BY_ID = {lesson.id: lesson for lesson in LESSONS}
 
@@ -821,6 +875,14 @@ ANSWER_FEEDBACK = {
                "Puede dejar el equipaje aquí oznacza „Może pan/pani zostawić tutaj bagaż”. Nie trzeba zmieniać rezerwacji."),
         "en": ("Estará lista a las tres means “it'll be ready at three”; lista describes the habitación.",
                "Puede dejar el equipaje aquí means “You can leave the luggage here”. There is no need to change the booking."),
+    },
+    "a2-exchange-size": {
+        "ru": ("Me quedan pequeños значит «они мне малы». Una talla más значит «на размер больше».",
+               "Si tiene el recibo значит «если у вас есть чек». В этом диалоге чек нужен для обмена."),
+        "pl": ("Me quedan pequeños znaczy „są na mnie za małe”, a una talla más — „o rozmiar większy”.",
+               "Si tiene el recibo oznacza „jeśli ma pan lub pani paragon”. W tym dialogu paragon jest potrzebny do wymiany."),
+        "en": ("Me quedan pequeños means “they're too small for me”. Una talla más means “one size up”.",
+               "Si tiene el recibo means “if you have the receipt”. In this dialogue, the receipt is required for the exchange."),
     },
 }
 

@@ -181,6 +181,22 @@
           "sha256": "1cda1e99232af68a89c20e9becd28bf20dcf7e8d8c18c975c0d885c5ae741b3a"
         }
       }
+    },
+    "a2-exchange-size": {
+      "lines": [
+        "Compré estos zapatos ayer, pero me quedan pequeños. ¿Puedo cambiarlos por una talla más?",
+        "Sí, puede cambiarlos si tiene el recibo. La talla que necesita llega el jueves."
+      ],
+      "clips": {
+        "normal": {
+          "file": "a2-exchange-size-normal.mp3",
+          "sha256": "c69cb6b7d46f9913b0bd5eca15a0211577ae9615ccc4943f93261893e884639c"
+        },
+        "slow": {
+          "file": "a2-exchange-size-slow.mp3",
+          "sha256": "5c659eb44f1bd1c2c725412eea3fd71e8611da82041227641988db96f183e41c"
+        }
+      }
     }
   },
   "phrases": {
@@ -346,6 +362,21 @@
         "slow": {
           "file": "a2-hotel-luggage-phrase-slow.mp3",
           "sha256": "8a13ba173c14f03e18c772fd5caea8f9b5d2da192ff7ac449caa6e4f1c36751b"
+        }
+      }
+    },
+    "a2-exchange-size": {
+      "lines": [
+        "¿Puedo cambiarlos por una talla más?"
+      ],
+      "clips": {
+        "normal": {
+          "file": "a2-exchange-size-phrase-normal.mp3",
+          "sha256": "3f511fce8d8e54a321fb6e877fd8d0a83bc8de5f3eb5101e08248ab63989d6cb"
+        },
+        "slow": {
+          "file": "a2-exchange-size-phrase-slow.mp3",
+          "sha256": "b56354c9f6ebcbc8c5d16b6fd2102ee51d8a581b3f83c4aaf7ea0679f77ec9c0"
         }
       }
     }

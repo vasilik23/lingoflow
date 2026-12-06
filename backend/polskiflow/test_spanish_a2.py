@@ -12,7 +12,7 @@ from polskiflow.study_review_store import StudyRow
 OWNER = "eb3a9699-6dee-4820-9071-1417c2d5a659"
 DAY = date(2026, 12, 3)
 TOMORROW = date(2026, 12, 4)
-A2 = ("a2-reschedule", "a2-order-mixup", "a2-yesterday", "a2-pharmacy", "a2-weekend-plans", "a2-hotel-luggage")
+A2 = ("a2-reschedule", "a2-order-mixup", "a2-yesterday", "a2-pharmacy", "a2-weekend-plans", "a2-hotel-luggage", "a2-exchange-size")
 
 
 @override_settings(
@@ -111,9 +111,9 @@ class SpanishA2Tests(TestCase):
         rows = {A2[-1]: StudyRow(A2[-1], completed_on=DAY)}
         with patch("polskiflow.study_review_store.load_study_rows", return_value=rows):
             for locale, a1, a2 in (
-                ("ru", "Пройдено 0 из 5 уроков", "Пройдено 1 из 6 уроков"),
-                ("pl", "Ukończono 0 z 5 lekcji", "Ukończono 1 z 6 lekcji"),
-                ("en", "0 of 5 lessons completed", "1 of 6 lessons completed"),
+                ("ru", "Пройдено 0 из 5 уроков", "Пройдено 1 из 7 уроков"),
+                ("pl", "Ukończono 0 z 5 lekcji", "Ukończono 1 z 7 lekcji"),
+                ("en", "0 of 5 lessons completed", "1 of 7 lessons completed"),
             ):
                 with self.subTest(locale=locale):
                     self.client.cookies["django_language"] = locale
