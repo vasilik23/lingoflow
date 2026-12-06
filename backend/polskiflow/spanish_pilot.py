@@ -434,7 +434,7 @@ def _render(
 @never_cache
 @require_http_methods(["GET", "POST"])
 def spanish_guest_demo(request):
-    """Try the café's first question without touching an account or a cookie."""
+    """Try the café dialogue and phrase builder without saving study progress."""
     if not settings.SPANISH_CAFE_PILOT_OPEN_TO_LEARNERS:
         raise Http404
     choices = CAFE.choice_groups[0]
@@ -443,14 +443,16 @@ def spanish_guest_demo(request):
     if request.method == "POST" and answer not in valid_answers:
         return HttpResponseBadRequest(ui_copy()["check"])
     correct = CAFE.correct_answers[0]
+    passed = answer == correct
     response = render(request, "spanish_guest_demo.html", {
         "lesson": CAFE,
         "labels": CAFE.localized(),
         "choices": choices,
         "ui": ui_copy(),
-        "result": "correct" if answer == correct else "wrong" if answer in valid_answers else "",
-        "answer_feedback": answer_feedback(CAFE, "start") if answer == correct else "",
-        "continue_url": _url(CAFE, "write") if answer == correct else _url(CAFE),
+        "result": "correct" if passed else "wrong" if answer in valid_answers else "",
+        "answer_feedback": answer_feedback(CAFE, "start") if passed else "",
+        "phrase_builder": phrase_builder_context(CAFE.id, standalone=True) if passed else None,
+        "continue_url": _url(CAFE, "write") if passed else _url(CAFE),
     })
     response["X-Robots-Tag"] = "noindex, nofollow"
     return response
