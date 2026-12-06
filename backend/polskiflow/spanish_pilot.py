@@ -225,6 +225,8 @@ def spanish_study_state(request):
             {
                 "level": level,
                 "lessons": rows,
+                "completed_count": sum(row["completed"] for row in rows),
+                "lesson_count": len(rows),
                 "progress_summary": progress_summary(sum(row["completed"] for row in rows), len(rows)),
                 "resume": _first_pending(rows) if any(row["progress_started"] for row in rows) else None,
             }

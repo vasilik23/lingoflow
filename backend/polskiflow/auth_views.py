@@ -872,7 +872,7 @@ def _combined_repeat_count(due_words, mistake_count, mistakes):
 @require_browser_user
 def learn_hub(request: HttpRequest) -> HttpResponse:
     """One entry for learning materials, with no additional account/store reads."""
-    return _no_store(render(request, "learn.html"))
+    return _no_store(render(request, "learn.html", {"learn_levels": PROFILE_LEVELS}))
 
 
 @require_browser_user
