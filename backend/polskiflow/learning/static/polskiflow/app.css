@@ -1767,6 +1767,8 @@ section.run-review > h2, .run-review-source > h2 { font-size: 1.1rem; }
 .study-phrase-builder .study-phrase-status { min-height: 1.4em; margin: .35rem 0 0; font-weight: 650; }
 .study-phrase-status[data-result="correct"] { color: var(--green); }
 .study-phrase-status[data-result="wrong"] { color: var(--red); }
+.study-phrase-builder .study-gap-line { display: block; min-height: 0; margin-block: .6rem; padding: .65rem; line-height: 1.5; }
+.study-phrase-builder .placement-option:has(input:checked) { border-color: var(--primary); background: var(--primary-soft); }
 
 
 /* Course identity, action rows, and reading order share the same spacing. */
