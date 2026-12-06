@@ -152,6 +152,26 @@ class SpanishInteractivePracticeTests(TestCase):
         self.assertContains(self.client.get(reverse("learn-hub")), f'href="{origin}?phase=write"')
         self.assertContains(self.client.get(route, {"from": "invalid"}), 'href="/practice/?interactive=phrase_builder#spanish-interactive"')
 
+    def test_full_lesson_link_resumes_existing_step_but_does_not_change_progress(self):
+        for lesson_id in ("cafe", "a2-yesterday"):
+            with self.subTest(lesson_id=lesson_id):
+                lesson = BY_ID[lesson_id]
+                route = reverse(lesson.route)
+                exercise_route = reverse("spanish-interactive-practice", args=[lesson_id])
+                resume_url = route + "?resume=1"
+                for source in ({}, {"from": "learn"}):
+                    page = self.client.get(exercise_route, source)
+                    self.assertContains(page, f'href="{resume_url}"')
+                    self.assertContains(page, "Открыть полный урок")
+                self.assertRedirects(self.client.get(resume_url), route)
+                self.client.post(route, {"action": "start", "answer": lesson.correct_answers[0]})
+                key = next(k for k in self.client.cookies if k.startswith(PROGRESS_COOKIE))
+                before = self.client.cookies[key].value
+                self.assertRedirects(self.client.get(resume_url), route + "?phase=write")
+                self.assertEqual(self.client.cookies[key].value, before)
+                self.client.post(route + "?phase=write", {"action": "finish"})
+                self.assertRedirects(self.client.get(resume_url), route)
+
     def test_opening_an_exercise_keeps_started_lesson_and_rejects_posts(self):
         lesson = BY_ID["a2-order-mixup"]
         start = reverse(lesson.route)

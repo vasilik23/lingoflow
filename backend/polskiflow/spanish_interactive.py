@@ -25,7 +25,7 @@ COPY = {
     "ru": {
         "title": "Интерактивные упражнения",
         "summary": "Выбери короткое задание. Проходить урок заново не нужно.",
-        "back": "К упражнениям", "back_to_learn": "К списку уроков", "level_filter": "Уровень упражнения", "all_levels": "Все уровни",
+        "back": "К упражнениям", "back_to_learn": "К списку уроков", "full_lesson": "Открыть полный урок", "level_filter": "Уровень упражнения", "all_levels": "Все уровни",
         "unavailable": "Для этого упражнения нужен включённый JavaScript.",
         "position": "Задание {number} из {total} в этой группе",
         "next": "Следующее задание", "next_preview": "Далее: {title}",
@@ -33,7 +33,7 @@ COPY = {
     "pl": {
         "title": "Ćwiczenia interaktywne",
         "summary": "Wybierz krótkie zadanie. Nie musisz powtarzać całej lekcji.",
-        "back": "Wróć do ćwiczeń", "back_to_learn": "Wróć do listy lekcji", "level_filter": "Poziom ćwiczeń", "all_levels": "Wszystkie poziomy",
+        "back": "Wróć do ćwiczeń", "back_to_learn": "Wróć do listy lekcji", "full_lesson": "Otwórz całą lekcję", "level_filter": "Poziom ćwiczeń", "all_levels": "Wszystkie poziomy",
         "unavailable": "Do tego ćwiczenia potrzebna jest włączona obsługa JavaScript.",
         "position": "Ćwiczenie {number} z {total} w tej grupie",
         "next": "Następne ćwiczenie", "next_preview": "Dalej: {title}",
@@ -41,7 +41,7 @@ COPY = {
     "en": {
         "title": "Interactive exercises",
         "summary": "Pick a short exercise without retaking the lesson.",
-        "back": "Back to exercises", "back_to_learn": "Back to lesson list", "level_filter": "Exercise level", "all_levels": "All levels",
+        "back": "Back to exercises", "back_to_learn": "Back to lesson list", "full_lesson": "Open full lesson", "level_filter": "Exercise level", "all_levels": "All levels",
         "unavailable": "This exercise needs JavaScript to run.",
         "position": "Exercise {number} of {total} in this group",
         "next": "Next exercise", "next_preview": "Up next: {title}",
@@ -162,6 +162,7 @@ def spanish_interactive_practice(request, lesson_id):
                     "exercise_title": exercise["title"],
                     "exercise_copy": copy,
                     "exercise_back_url": back_url,
+                    "full_lesson_url": reverse(lesson.route) + "?resume=1",
                     "exercise_back_label": copy["back_to_learn" if from_learn else "back"],
                     "standalone_exercise": True,
                     "lesson": lesson,

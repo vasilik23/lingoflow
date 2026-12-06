@@ -64,23 +64,23 @@
       <header class="app-toolbar">
         <div class="toolbar-brand"><a class="brand-mark" href="{% url 'home' %}" aria-label="{% translate "LingoFlow — на главную" %}">L</a>{% block toolbar_title %}<span>LingoFlow</span>{% endblock %}</div>
       {% if not study_mode or study_mode.selected.code == "pl" %}<a class="mobile-search-shortcut" href="{% url 'global-search' %}" aria-label="{% translate "Поиск по приложению" %}">
-        <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="m15.5 15.5 5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        {% include 'components/icon.html' with name='search' %}
       </a>{% endif %}
       <details class="user-menu app-user-menu">
         <summary aria-label="{% translate "Открыть меню пользователя" %}"><span class="avatar">{{ request.supabase_user.email|first|upper|default:"U" }}</span></summary>
         <div class="user-menu-popover">
           <span class="user-email">{{ request.supabase_user.email|default:_("Пользователь") }}</span>
-          <a class="user-menu-link" href="{% url 'profile' %}">{% translate "Профиль" %}</a>
-          {% if study_mode %}<a class="user-menu-link" href="{% url 'study-language-preferences' %}">{{ study_mode.copy.heading }} · {{ study_mode.selected.name }}</a>{% endif %}
+          <a class="user-menu-link" href="{% url 'profile' %}">{% include 'components/icon.html' with name='person' %}<span>{% translate "Профиль" %}</span></a>
+          {% if study_mode %}<a class="user-menu-link" href="{% url 'study-language-preferences' %}">{% include 'components/icon.html' with name='language' %}<span>{{ study_mode.copy.heading }} · {{ study_mode.selected.name }}</span></a>{% endif %}
           {% if not study_mode or study_mode.selected.code == "pl" %}
-          <a class="user-menu-link" href="{% url 'learning-history' %}">{% translate "Прогресс и история" %}</a>
-          <a class="user-menu-link" href="{% url 'learning-space' %}">{% translate "Мои материалы" %}</a>
+          <a class="user-menu-link" href="{% url 'learning-history' %}">{% include 'components/icon.html' with name='chart' %}<span>{% translate "Прогресс и история" %}</span></a>
+          <a class="user-menu-link" href="{% url 'learning-space' %}">{% include 'components/icon.html' with name='words' %}<span>{% translate "Мои материалы" %}</span></a>
           {% endif %}
-          <a class="user-menu-link" href="{% url 'system-settings' %}">{% translate "Системные настройки" %}</a>
-          <a class="user-menu-link" href="{% url 'account-security' %}">{% translate "Безопасность" %}</a>
-          <a class="user-menu-link" href="{% url 'help-center' %}?from={{ request.path|urlencode }}">{% translate "Помощь" %}</a>
+          <a class="user-menu-link" href="{% url 'system-settings' %}">{% include 'components/icon.html' with name='settings' %}<span>{% translate "Системные настройки" %}</span></a>
+          <a class="user-menu-link" href="{% url 'account-security' %}">{% include 'components/icon.html' with name='shield' %}<span>{% translate "Безопасность" %}</span></a>
+          <a class="user-menu-link" href="{% url 'help-center' %}?from={{ request.path|urlencode }}">{% include 'components/icon.html' with name='help' %}<span>{% translate "Помощь" %}</span></a>
           <form method="post" action="{% url 'logout' %}">
-            {% csrf_token %}<button class="user-menu-action" type="submit">{% translate "Выйти" %}</button>
+            {% csrf_token %}<button class="user-menu-action" type="submit">{% include 'components/icon.html' with name='logout' %}<span>{% translate "Выйти" %}</span></button>
           </form>
         </div>
       </details>
