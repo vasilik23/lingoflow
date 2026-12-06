@@ -1954,3 +1954,21 @@ section.run-review > h2, .run-review-source > h2 { font-size: 1.1rem; }
 @media (forced-colors: active) {
   .nav-link.active { border-color: Highlight; color: Highlight; }
 }
+
+/* The first action is above the supporting details on both Today screens. */
+.today-focus-card { align-self: start; background: linear-gradient(155deg, var(--primary-soft) -22%, var(--surface) 44%); }
+.today-focus-card .study-feature-heading { align-items: center; }
+.daily-card.today-focus-card > .data-notice { grid-column: 1 / -1; margin: 0; }
+.today-focus-card .today-study-actions > .compact-button { gap: .45rem; }
+.today-focus-card .today-study-actions .ui-icon { width: 1.05rem; height: 1.05rem; }
+.today-focus-card .daily-actions .daily-review-focus { margin: 0; overflow-wrap: anywhere; }
+.today-lesson-alternative {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: .75rem; margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--line);
+}
+.today-lesson-alternative h3, .today-upcoming-review { margin: 0; overflow-wrap: anywhere; }
+.today-lesson-alternative h3 { font-size: 1rem; }
+.today-upcoming-review { margin-top: .8rem; font-size: .82rem; }
+@media (max-width: 550px) {
+  .today-lesson-alternative > .compact-button { flex: 1 1 100%; }
+}

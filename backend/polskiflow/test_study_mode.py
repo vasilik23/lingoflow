@@ -110,6 +110,24 @@ class StudyModeTests(TestCase):
             self.assertContains(self.client.get(reverse("home")), "Повторить · 1")
             self.assertContains(self.client.get(reverse("practice-hub")), "?phase=review")
 
+    def test_spanish_today_explains_primary_action_when_review_and_lesson_are_both_available(self):
+        self.signed_in()
+        self.user_from_token.return_value = ES_USER
+        lesson = {"title": "Следующая тема", "level": "A2", "continue_url": "/learn/es/a2/yesterday/?phase=write",
+                  "progress_started": True, "url": "/learn/es/a2/yesterday/"}
+        for due in ([], [{"id": "cafe"}]):
+            with self.subTest(due=bool(due)), patch("polskiflow.spanish_pilot.spanish_study_state", return_value={
+                "due_lessons": due, "next_lesson": lesson,
+            }):
+                page = self.client.get(reverse("home"))
+                self.assertContains(page, 'aria-describedby="study-review-today-title"', count=int(bool(due)))
+                self.assertContains(page, 'class="today-lesson-alternative"', count=int(bool(due)))
+                if due:
+                    body = page.content.decode()
+                    self.assertLess(body.index('id="study-review-today-title"'), body.index('id="study-next-title"'))
+                action = "compact-button secondary" if due else "compact-button"
+                self.assertContains(page, f'class="{action}" href="{lesson["continue_url"]}" aria-describedby="study-next-title"')
+
     def test_old_polish_link_rejects_an_external_return_target(self):
         self.signed_in()
         self.user_from_token.return_value = ES_USER
