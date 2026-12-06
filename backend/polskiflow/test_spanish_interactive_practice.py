@@ -1,0 +1,94 @@
+from datetime import date
+from unittest.mock import patch
+
+from django.test import Client, TestCase, override_settings
+from django.urls import reverse
+
+from polskiflow.auth import ACCESS_COOKIE, SupabaseUser
+from polskiflow.spanish_lessons import BY_ID
+from polskiflow.spanish_pilot import PROGRESS_COOKIE
+from polskiflow.study_review_store import StudyRow
+
+EXERCISES = {
+    "cafe": "data-phrase-builder", "a2-exchange-size": "data-phrase-builder",
+    "a2-train-cancelled": "data-phrase-builder", "introductions": "data-listening-gap",
+    "a2-weekend-plans": "data-listening-gap", "a2-hotel-luggage": "data-listening-gap",
+    "directions": "data-spanish-roleplay", "a2-order-mixup": "data-spanish-roleplay",
+    "shopping": "data-spanish-roleplay", "time-transport": "data-phrase-builder",
+    "a2-reschedule": "data-spanish-roleplay", "a2-yesterday": "data-listening-gap",
+    "a2-pharmacy": "data-spanish-roleplay",
+}
+
+
+@override_settings(
+    STUDY_LANGUAGE_SWITCH_ENABLED=True,
+    SPANISH_CAFE_PILOT_OPEN_TO_LEARNERS=True,
+    STUDY_ACCOUNT_SYNC_ENABLED=False,
+)
+class SpanishInteractivePracticeTests(TestCase):
+    def setUp(self):
+        session = patch(
+            "polskiflow.auth.authenticate_access_token",
+            side_effect=lambda token: SupabaseUser("eb3a9699-6dee-4820-9071-1417c2d5a659", "learner@example.test", token),
+        )
+        session.start()
+        self.addCleanup(session.stop)
+        self.client.cookies[ACCESS_COOKIE] = "es"
+
+    def test_practice_lists_one_exercise_per_lesson_without_prerequisites(self):
+        self.assertEqual(set(EXERCISES), set(BY_ID))
+        practice = self.client.get(reverse("practice-hub"))
+        self.assertContains(practice, "Интерактивные упражнения")
+        self.assertContains(practice, 'class="card study-interactive-group"', count=3)
+        for lesson_id, marker in EXERCISES.items():
+            with self.subTest(lesson_id=lesson_id):
+                url = reverse("spanish-interactive-practice", args=[lesson_id])
+                self.assertContains(practice, f'href="{url}"', count=1)
+                page = self.client.get(url)
+                self.assertContains(page, marker)
+                group = {"data-phrase-builder": "phrase_builder", "data-listening-gap": "listening_gap",
+                         "data-spanish-roleplay": "roleplay"}[marker]
+                self.assertContains(page, f'href="/practice/?interactive={group}#spanish-interactive"')
+                reopened = self.client.get(f"/practice/?interactive={group}")
+                self.assertContains(reopened, 'class="card study-interactive-group" open', count=1)
+                self.assertContains(page, 'href="/practice/" class="nav-link active"')
+                self.assertNotContains(page, 'id="cafe-draft"')
+                self.assertFalse(any(key.startswith(PROGRESS_COOKIE) for key in page.cookies))
+                self.assertIn("no-store", page.headers["Cache-Control"])
+
+    def test_opening_an_exercise_keeps_started_lesson_and_rejects_posts(self):
+        lesson = BY_ID["a2-order-mixup"]
+        start = reverse(lesson.route)
+        self.client.post(start, {"action": "start", "answer": lesson.correct_answers[0]})
+        cookie_key = next(key for key in self.client.cookies if key.startswith(PROGRESS_COOKIE))
+        cookie = self.client.cookies[cookie_key].value
+        route = reverse("spanish-interactive-practice", args=[lesson.id])
+        self.assertEqual(self.client.get(route).status_code, 200)
+        self.assertEqual(self.client.post(route, {"action": "finish"}).status_code, 405)
+        self.assertEqual(self.client.cookies[cookie_key].value, cookie)
+        self.assertContains(self.client.get(start + "?phase=write"), 'id="cafe-draft"')
+
+    @override_settings(STUDY_ACCOUNT_SYNC_ENABLED=True, SUPABASE_URL="https://project.invalid",
+                       SUPABASE_ANON_KEY="test-key")
+    def test_due_review_stays_first_and_standalone_does_not_read_account_progress(self):
+        with patch("polskiflow.study_review_store.load_study_rows", return_value={
+            "cafe": StudyRow("cafe", completed_on=date(2026, 12, 1), due_on=date(2026, 12, 2)),
+        }) as load:
+            practice = self.client.get(reverse("practice-hub"))
+            html = practice.content.decode()
+            self.assertLess(html.index('id="study-due-title"'), html.index('id="spanish-interactive"'))
+            load.reset_mock()
+            self.assertEqual(self.client.get(reverse("spanish-interactive-practice", args=["cafe"])).status_code, 200)
+            load.assert_not_called()
+
+    def test_spanish_only_access_and_localized_navigation(self):
+        route = reverse("spanish-interactive-practice", args=["cafe"])
+        self.assertRedirects(Client().get(route), "/login/?next=%2Fpractice%2Fes%2Finteractive%2Fcafe%2F",
+                             fetch_redirect_response=False)
+        self.assertEqual(self.client.get(reverse("spanish-interactive-practice", args=["nonexistent-lesson"])).status_code, 404)
+        for locale, headline in (("pl", "Ćwiczenia interaktywne"), ("en", "Interactive exercises")):
+            self.client.cookies["django_language"] = locale
+            self.assertContains(self.client.get(reverse("practice-hub")), headline)
+        self.client.cookies[ACCESS_COOKIE] = "pl"
+        self.assertRedirects(self.client.get(route), reverse("practice-hub"), fetch_redirect_response=False)
+        self.assertNotContains(self.client.get(reverse("practice-hub")), 'id="spanish-interactive"')

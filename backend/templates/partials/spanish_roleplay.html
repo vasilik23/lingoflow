@@ -11,6 +11,6 @@
   <p class="study-phrase-status" role="status" data-roleplay-status></p>
   <div class="study-phrase-parts">
     <button type="button" class="compact-button secondary" data-roleplay-restart hidden>{{ roleplay.restart }}</button>
-    <a class="compact-button secondary" href="#cafe-draft">{{ roleplay.skip }}</a>
+    {% if not standalone_exercise %}<a class="compact-button secondary" href="#cafe-draft">{{ roleplay.skip }}</a>{% endif %}
   </div>
 </section>
