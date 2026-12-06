@@ -1,0 +1,21 @@
+<section id="spanish-interactive" class="study-interactive-catalog" aria-labelledby="spanish-interactive-title">
+  <h2 id="spanish-interactive-title">{{ interactive.title }}</h2>
+  <p class="muted">{{ interactive.summary }}</p>
+  {% for group in interactive.groups %}
+    <details class="card study-interactive-group"{% if group.open %} open{% endif %}>
+      <summary>
+        <span class="task-icon" aria-hidden="true">{% include 'components/icon.html' with name=group.icon %}</span>
+        <strong>{{ group.title }}</strong>
+        <span class="muted">{{ group.exercises|length }}</span>
+      </summary>
+      <ul class="task-list study-rows">
+        {% for exercise in group.exercises %}
+          <li><a class="task-card study-row" href="{{ exercise.url }}">
+            <span class="task-copy"><strong>{{ exercise.title }}</strong><small>{{ exercise.level }}</small></span>
+            <span class="task-arrow" aria-hidden="true">{% include 'components/icon.html' with name='arrow' %}</span>
+          </a></li>
+        {% endfor %}
+      </ul>
+    </details>
+  {% endfor %}
+</section>

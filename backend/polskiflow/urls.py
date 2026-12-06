@@ -13,6 +13,7 @@ from polskiflow.diagnostic_views import diagnostic
 from polskiflow.auth_views import learn_hub, study_language_preferences, study_languages
 from polskiflow.placement_views import placement_check
 from polskiflow.public_views import public_intro, public_demo
+from polskiflow.spanish_interactive import spanish_interactive_practice
 from polskiflow.spanish_pilot import spanish_cafe_pilot, spanish_guest_demo
 from polskiflow.feedback_views import feedback
 from polskiflow.ai_speaking_views import ai_speech_transcribe, ai_speech_review
@@ -64,6 +65,7 @@ urlpatterns = [
     path("tasks/", daily_tasks, name="daily-tasks"),
     path("course/", course, name="course"),
     path("course/topic/<slug:topic_id>/", topic_journey, name="topic-journey"),
+    path("practice/es/interactive/<slug:lesson_id>/", spanish_interactive_practice, name="spanish-interactive-practice"),
     path("practice/", practice_hub, name="practice-hub"),
     path("exam/b1/run/", b1_training_run, name="b1-training-run"),
     path("exam/b1/", b1_exam_prep, name="b1-exam-prep"),

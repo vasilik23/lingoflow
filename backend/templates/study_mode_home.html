@@ -67,6 +67,7 @@
         {% endif %}
       </section>
     {% endif %}
+    {% if interactive %}{% include "partials/spanish_interactive_catalog.html" %}{% endif %}
     {% if study_state.upcoming_lessons %}
       <section aria-labelledby="study-upcoming-title">
         <h2 id="study-upcoming-title">{{ study_mode.copy.review_on }}</h2>
