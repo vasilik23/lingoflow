@@ -1747,6 +1747,8 @@ section.run-review > h2, .run-review-source > h2 { font-size: 1.1rem; }
 /* Spanish levels keep the same lesson rows and respond to in-page jump links. */
 .study-overview > .learning-section-nav { margin: 0; }
 .study-overview [id^="study-level-"] { scroll-margin-block: 1.25rem 5.5rem; }
+.study-level-heading { display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem .75rem; margin-block-end: .65rem; }
+.study-level-heading h2 { margin: 0; }
 .study-write-checklist { margin: .55rem 0 0; padding-inline-start: 1.2rem; }
 .study-write-checklist li { margin-block: .35rem; }
 

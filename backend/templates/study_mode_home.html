@@ -15,14 +15,17 @@
   {% endif %}
 
   {% if surface == "learn" %}
-    {% if study_state.lesson_groups %}
+    {% if study_state.level_sections %}
     <nav class="learning-section-nav" aria-label="{% translate 'Выбери уровень' %}">
-      {% for level in study_state.lesson_groups %}<a href="#study-level-{{ level }}">{{ level }}</a>{% endfor %}
+      {% for section in study_state.level_sections %}<a href="#study-level-{{ section.level }}">{{ section.level }}</a>{% endfor %}
     </nav>
-    {% for level, lessons in study_state.lesson_groups.items %}
-    <section aria-labelledby="study-level-{{ level }}">
-      <h2 id="study-level-{{ level }}">{{ study_mode.selected.name }} {{ level }}</h2>
-      {% include "partials/study_lesson_rows.html" with lessons=lessons %}
+    {% for section in study_state.level_sections %}
+    <section aria-labelledby="study-level-{{ section.level }}">
+      <div class="study-level-heading">
+        <h2 id="study-level-{{ section.level }}">{{ study_mode.selected.name }} {{ section.level }}</h2>
+        {% if not study_state.unavailable %}<p class="muted study-progress-summary">{{ section.progress_summary }}</p>{% endif %}
+      </div>
+      {% include "partials/study_lesson_rows.html" with lessons=section.lessons %}
     </section>
     {% endfor %}
     {% else %}

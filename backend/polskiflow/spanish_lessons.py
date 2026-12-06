@@ -675,9 +675,60 @@ WEEKEND_PLANS = Mission(
     },
 )
 
+HOTEL = Mission(
+    "a2-hotel-luggage", "spanish-a2-hotel-luggage",
+    ("Buenos días, tengo una reserva a nombre de García. ¿Ya puedo entrar en la habitación?",
+     "La habitación estará lista a las tres, pero puede dejar el equipaje aquí."),
+    (("A las dos.", "A las cuatro.", "A las tres."),
+     ("Dejar el equipaje en recepción.", "Subir ya a la habitación.", "Cambiar la reserva.")),
+    "Buenos días, tengo una reserva a nombre de Pérez. ¿Puedo dejar la maleta aquí hasta que esté lista la habitación?",
+    "¿Puedo dejar el equipaje aquí?",
+    {
+        "ru": ("Оставить багаж в отеле", "Назови бронь и попроси оставить багаж до заселения.",
+               "Гость приехал в отель раньше времени заселения. Послушай, что предлагает администратор.",
+               "Во сколько будет готов номер?", "Что гость может сделать до заселения?",
+               "Подсказка: после estará lista администратор называет время.",
+               "Подсказка: во второй реплике после pero есть решение для багажа.",
+               "Ты приехал(а) раньше, а номер ещё не готов. Напиши 2–3 связанные фразы: представься как гость с бронью на имя Pérez и спроси, можно ли оставить чемодан до заселения.",
+               "", "Теперь ты можешь назвать бронь и попросить оставить багаж.", "Как спросить: «Можно оставить багаж здесь?»"),
+        "pl": ("Zostawienie bagażu w hotelu", "Podaj nazwisko z rezerwacji i poproś o przechowanie bagażu przed zameldowaniem.",
+               "Gość przyjeżdża do hotelu przed porą zameldowania. Posłuchaj, co proponuje recepcjonista.",
+               "O której pokój będzie gotowy?", "Co gość może zrobić przed zameldowaniem?",
+               "Podpowiedź: po estará lista recepcjonista podaje godzinę.",
+               "Podpowiedź: w drugiej wypowiedzi po pero pada propozycja dotycząca bagażu.",
+               "Przyjeżdżasz wcześniej, a pokój nie jest jeszcze gotowy. Napisz 2–3 powiązane zdania: podaj nazwisko z rezerwacji (Pérez) i zapytaj, czy możesz zostawić walizkę do zameldowania.",
+               "", "Potrafisz teraz podać nazwisko z rezerwacji i poprosić o przechowanie bagażu.", "Jak zapytać: „Czy mogę tu zostawić bagaż?”"),
+        "en": ("Leaving luggage at a hotel", "Give the name on your booking and ask to leave your luggage before check-in.",
+               "A guest arrives at the hotel before check-in. Listen to what the receptionist offers.",
+               "What time will the room be ready?", "What can the guest do before check-in?",
+               "Hint: the receptionist gives the time after estará lista.",
+               "Hint: listen for the solution involving the luggage after pero.",
+               "You arrive early and the room isn't ready. Write 2–3 connected sentences: say your booking is under Pérez and ask if you can leave your suitcase until check-in.",
+               "", "You can now give the name on your booking and ask to leave your luggage.", "How do you ask “Can I leave the luggage here?”"),
+    },
+    level="A2",
+    correct_answers=("2", "0"),
+    checklist={
+        "ru": ("Названа фамилия из брони: a nombre de Pérez.", "Есть вежливая просьба с ¿Puedo dejar…?", "Понятно, до какого момента нужно оставить чемодан."),
+        "pl": ("Podajesz nazwisko z rezerwacji: a nombre de Pérez.", "Grzecznie pytasz: ¿Puedo dejar…?", "Wiadomo, do kiedy chcesz zostawić walizkę."),
+        "en": ("You give the booking name with a nombre de Pérez.", "You ask politely with ¿Puedo dejar…?", "You make clear how long you want to leave the suitcase."),
+    },
+    grammar_note={
+        "ru": "A nombre de вводит фамилию, на которую оформлена бронь. Для вежливой просьбы подойдёт ¿Puedo + инфинитив?, например ¿Puedo dejar la maleta aquí?",
+        "pl": "A nombre de wprowadza nazwisko z rezerwacji. Aby grzecznie zapytać o pozwolenie, użyj ¿Puedo + bezokolicznik?, np. ¿Puedo dejar la maleta aquí?",
+        "en": "A nombre de introduces the name on the booking. To ask politely for permission, use ¿Puedo + infinitive?, as in ¿Puedo dejar la maleta aquí?",
+    },
+    vocab={
+        "ru": (("una reserva", "бронь"), ("a nombre de", "на имя"), ("la habitación", "номер"), ("el equipaje", "багаж"), ("la maleta", "чемодан")),
+        "pl": (("una reserva", "rezerwacja"), ("a nombre de", "na nazwisko"), ("la habitación", "pokój"), ("el equipaje", "bagaż"), ("la maleta", "walizka")),
+        "en": (("una reserva", "a booking"), ("a nombre de", "under the name of"), ("la habitación", "the room"), ("el equipaje", "the luggage"), ("la maleta", "the suitcase")),
+    },
+)
+
+
 LESSONS = (
     CAFE, INTRODUCTIONS, DIRECTIONS, SHOPPING, TIME_TRANSPORT,
-    MEETING, ORDER, YESTERDAY, PHARMACY, WEEKEND_PLANS,
+    MEETING, ORDER, YESTERDAY, PHARMACY, WEEKEND_PLANS, HOTEL,
 )
 BY_ID = {lesson.id: lesson for lesson in LESSONS}
 
@@ -762,6 +813,14 @@ ANSWER_FEEDBACK = {
                "Si llueve, podemos ir al cine znaczy „Jeśli będzie padać, możemy pójść do kina”. To plan awaryjny."),
         "en": ("Va a llover means “it's going to rain”. That's why going to the mountains may not work.",
                "Si llueve, podemos ir al cine means “If it rains, we can go to the cinema”. That's the backup plan."),
+    },
+    "a2-hotel-luggage": {
+        "ru": ("Estará lista a las tres значит «будет готова в три»; lista относится к слову habitación.",
+               "Puede dejar el equipaje aquí значит «Можете оставить багаж здесь». Бронь менять не нужно."),
+        "pl": ("Estará lista a las tres znaczy „będzie gotowy o trzeciej”; lista odnosi się do słowa habitación.",
+               "Puede dejar el equipaje aquí oznacza „Może pan/pani zostawić tutaj bagaż”. Nie trzeba zmieniać rezerwacji."),
+        "en": ("Estará lista a las tres means “it'll be ready at three”; lista describes the habitación.",
+               "Puede dejar el equipaje aquí means “You can leave the luggage here”. There is no need to change the booking."),
     },
 }
 

@@ -211,6 +211,14 @@ def spanish_study_state(request):
     return {
         "lessons": lessons,
         "lesson_groups": by_level,
+        "level_sections": [
+            {
+                "level": level,
+                "lessons": rows,
+                "progress_summary": progress_summary(sum(row["completed"] for row in rows), len(rows)),
+            }
+            for level, rows in by_level.items()
+        ],
         "completed_count": completed_count,
         "total_lessons": total_lessons,
         "progress_summary": progress_summary(completed_count, total_lessons),

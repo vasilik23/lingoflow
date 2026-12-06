@@ -165,6 +165,22 @@
           "sha256": "9654d0f857ec41143abde43b5248ed7e5f04c5549234bea905e3ccb35e0dcd61"
         }
       }
+    },
+    "a2-hotel-luggage": {
+      "lines": [
+        "Buenos días, tengo una reserva a nombre de García. ¿Ya puedo entrar en la habitación?",
+        "La habitación estará lista a las tres, pero puede dejar el equipaje aquí."
+      ],
+      "clips": {
+        "normal": {
+          "file": "a2-hotel-luggage-normal.mp3",
+          "sha256": "bc61621c792e0bd3f6fab41553919d390600c66258794a7dd414cf4e8fa9b52e"
+        },
+        "slow": {
+          "file": "a2-hotel-luggage-slow.mp3",
+          "sha256": "1cda1e99232af68a89c20e9becd28bf20dcf7e8d8c18c975c0d885c5ae741b3a"
+        }
+      }
     }
   },
   "phrases": {
@@ -315,6 +331,21 @@
         "slow": {
           "file": "a2-weekend-plans-phrase-slow.mp3",
           "sha256": "e82ed1f3abf190b8f204c0622d98d40bc6c1338638888b5d2313ef024d1aec0b"
+        }
+      }
+    },
+    "a2-hotel-luggage": {
+      "lines": [
+        "¿Puedo dejar el equipaje aquí?"
+      ],
+      "clips": {
+        "normal": {
+          "file": "a2-hotel-luggage-phrase-normal.mp3",
+          "sha256": "c34ab1ed4cf8d7f94db795eec438ade372c5c458fbb2a7a1fa90d60d0d746191"
+        },
+        "slow": {
+          "file": "a2-hotel-luggage-phrase-slow.mp3",
+          "sha256": "8a13ba173c14f03e18c772fd5caea8f9b5d2da192ff7ac449caa6e4f1c36751b"
         }
       }
     }

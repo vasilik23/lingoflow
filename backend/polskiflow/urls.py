@@ -84,6 +84,7 @@ urlpatterns = [
     path("learn/es/a2/yesterday/", spanish_cafe_pilot, {"lesson_id": "a2-yesterday"}, name="spanish-a2-yesterday"),
     path("learn/es/a2/pharmacy/", spanish_cafe_pilot, {"lesson_id": "a2-pharmacy"}, name="spanish-a2-pharmacy"),
     path("learn/es/a2/weekend-plans/", spanish_cafe_pilot, {"lesson_id": "a2-weekend-plans"}, name="spanish-a2-weekend-plans"),
+    path("learn/es/a2/hotel-luggage/", spanish_cafe_pilot, {"lesson_id": "a2-hotel-luggage"}, name="spanish-a2-hotel-luggage"),
     path("demo/es/", spanish_guest_demo, name="spanish-guest-demo"),
     path("search/", global_search, name="global-search"),
     path("saved/", saved_learning, name="saved-learning"),
