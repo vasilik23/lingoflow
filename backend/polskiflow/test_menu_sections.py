@@ -62,7 +62,8 @@ class MenuSectionTests(TestCase):
                     else:
                         self.assertNotContains(response, marker)
         menu = pages["/profile/"].content.decode().split('class="user-menu-popover">', 1)[1].split('</details>', 1)[0]
-        self.assertEqual(menu.count('class="user-menu-link"'), 6)
+        self.assertEqual(menu.count('class="user-menu-link"'), 4)
+        self.assertEqual(menu.count('class="user-menu-action"'), 1)
         self.assertNotIn('<details', menu)
 
     @patch("polskiflow.auth_views.save_profile_settings")

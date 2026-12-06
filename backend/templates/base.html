@@ -71,10 +71,6 @@
         <div class="user-menu-popover">
           <span class="user-email">{{ request.supabase_user.email|default:_("Пользователь") }}</span>
           <a class="user-menu-link" href="{% url 'profile' %}">{% include 'components/icon.html' with name='person' %}<span>{% translate "Профиль" %}</span></a>
-          {% if not study_mode or study_mode.selected.code == "pl" %}
-          <a class="user-menu-link" href="{% url 'learning-history' %}">{% include 'components/icon.html' with name='chart' %}<span>{% translate "Прогресс и история" %}</span></a>
-          <a class="user-menu-link" href="{% url 'learning-space' %}">{% include 'components/icon.html' with name='words' %}<span>{% translate "Мои материалы" %}</span></a>
-          {% endif %}
           <a class="user-menu-link" href="{% url 'system-settings' %}">{% include 'components/icon.html' with name='settings' %}<span>{% translate "Системные настройки" %}</span></a>
           <a class="user-menu-link" href="{% url 'account-security' %}">{% include 'components/icon.html' with name='shield' %}<span>{% translate "Безопасность" %}</span></a>
           <a class="user-menu-link" href="{% url 'help-center' %}?from={{ request.path|urlencode }}">{% include 'components/icon.html' with name='help' %}<span>{% translate "Помощь" %}</span></a>
