@@ -5,12 +5,13 @@
 {% block content %}
   {% include "partials/account_navigation.html" with active="settings" %}
   <div class="settings-page">
-  <section class="card" aria-labelledby="interface-language-title">
-    <h2 id="interface-language-title">{% translate "Язык интерфейса" %}</h2>
+  <div class="settings-interface-grid">
+  <section class="card settings-interface-card" aria-labelledby="interface-language-title">
+    <h2 id="interface-language-title">{% include 'components/icon.html' with name='language' %}{% translate "Язык интерфейса" %}</h2>
     {% include "partials/language_settings.html" with hide_label=True %}
   </section>
-  <section class="card" aria-labelledby="theme-title">
-    <h2 id="theme-title">{% translate "Цветовая тема" %}</h2>
+  <section class="card settings-interface-card" aria-labelledby="theme-title">
+    <h2 id="theme-title">{% include 'components/icon.html' with name='appearance' %}{% translate "Цветовая тема" %}</h2>
     <label class="theme-control"><span class="visually-hidden">{% translate "Цветовая тема" %}</span>
       <select data-theme-select aria-label="{% translate "Цветовая тема" %}">
         <option value="system">{% translate "Как в системе" %}</option>
@@ -19,6 +20,7 @@
       </select>
     </label>
   </section>
+  </div>
   {% if not study_mode or study_mode.selected.code == "pl" %}
   <section class="profile-settings" aria-labelledby="reminders-title">
     <div class="section-heading"><div><p class="eyebrow">{% translate "Ритм занятий" %}</p><h2 id="reminders-title">{% translate "Напоминания" %}</h2></div></div>

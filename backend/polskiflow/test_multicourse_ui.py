@@ -37,6 +37,21 @@ class MulticourseUITests(TestCase):
         self.assertContains(lesson, 'class="study-audio" data-spanish-audio-controls hidden')
         self.assertContains(lesson, 'data-spanish-rate="0.72"')
 
+    def test_profile_keeps_study_language_and_interface_language_separate(self):
+        for code, name, tabs in (("pl", "Польский", 4), ("es", "Испанский", 3)):
+            with self.subTest(code=code):
+                self.sign_in(code)
+                profile = self.client.get(reverse("profile"))
+                self.assertContains(profile, f'class="task-card study-row study-course-setting" href="{reverse("study-language-preferences")}"', count=1)
+                self.assertContains(profile, f"{name} ·")
+                self.assertNotContains(profile, 'id="interface-language"')
+                account_nav = profile.content.decode().split('<nav class="account-navigation', 1)[1].split('</nav>', 1)[0]
+                self.assertEqual(account_nav.count('class="ui-icon"'), tabs)
+                settings = self.client.get(reverse("system-settings"))
+                self.assertContains(settings, 'class="settings-interface-grid"')
+                self.assertContains(settings, 'id="interface-language"')
+                self.assertNotContains(settings, 'name="study_language"')
+
     def test_polish_primary_daily_action_has_no_separate_duration_column(self):
         self.sign_in("pl")
         screen = self.client.get(reverse("home"))

@@ -4,17 +4,16 @@
 {% block toolbar_title %}<h1>{% translate "Профиль" %}</h1>{% endblock %}
 {% block content %}
   {% include "partials/account_navigation.html" with active="profile" %}
-  <header class="profile-header">
+  <header class="profile-header{% if study_mode %} profile-header-course{% endif %}">
     <div class="profile-avatar" aria-hidden="true">{{ dashboard.display_name|first|upper|default:"U" }}</div>
     <div>
       <p class="eyebrow">{% translate "Твой профиль" %}</p>
       <h2>{{ dashboard.display_name }}</h2>
       <p class="muted">{{ email }}</p>
     </div>
-    {% if study_mode %}{% include "partials/study_course_badge.html" with level=dashboard.level %}
-    {% else %}<span class="profile-level" aria-label="{% translate "Текущий уровень" %} {{ dashboard.level|ui_text }}">{{ dashboard.level|ui_text }}</span>{% endif %}
+    {% if not study_mode %}<span class="profile-level" aria-label="{% translate "Текущий уровень" %} {{ dashboard.level|ui_text }}">{{ dashboard.level|ui_text }}</span>{% endif %}
   </header>
-  {% include "partials/study_course_setting.html" %}
+  {% include "partials/study_course_setting.html" with level=dashboard.level %}
 
   <section class="profile-settings" aria-labelledby="settings-title">
     <div class="section-heading"><div><p class="eyebrow">{% translate "Персонализация" %}</p><h2 id="settings-title">{% translate "Настройки обучения" %}</h2></div></div>

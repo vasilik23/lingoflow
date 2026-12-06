@@ -1,5 +1,5 @@
 {% if study_mode %}
   <span class="pill study-course-badge">
-    {% include 'components/icon.html' with name='book' %}<span>{% if label %}{{ label }}{% else %}{{ study_mode.selected.name }}{% if level %} · {{ level }}{% endif %}{% endif %}</span>
+    {% if not hide_icon %}{% include 'components/icon.html' with name='book' %}{% endif %}<span>{% if label %}{{ label }}{% else %}{{ study_mode.selected.name }}{% if level %} · {{ level }}{% endif %}{% endif %}</span>
   </span>
 {% endif %}
