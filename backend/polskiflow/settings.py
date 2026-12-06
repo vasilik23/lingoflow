@@ -48,6 +48,10 @@ ROOT_URLCONF = "polskiflow.urls"
 STUDY_ACCOUNT_SYNC_ENABLED = (
     os.environ.get("STUDY_ACCOUNT_SYNC_ENABLED", "false").lower() == "true"
 )
+# Enable only after the backwards-compatible review RPC migration is applied.
+SPANISH_SPACED_REVIEW_ENABLED = (
+    os.environ.get("SPANISH_SPACED_REVIEW_ENABLED", "false").lower() == "true"
+)
 STUDY_LANGUAGE_SWITCH_ENABLED = (
     os.environ.get("STUDY_LANGUAGE_SWITCH_ENABLED", "false").lower() == "true"
 )

@@ -25,3 +25,18 @@ is unchanged until the first flag is explicitly enabled there:
 
 To disable the selector and keep the original Polish web navigation, turn off
 the language-switch flag and redeploy. The saved preference is not deleted.
+
+### Spanish review spacing
+
+Existing due dates remain unchanged. The first review is still scheduled for
+the day after saving. On a due card, opening the answer reveals two ratings:
+a difficult recall schedules tomorrow; successful recalls use 3, 7 and 14-day
+intervals, capped at 14 days. The interval is based on the prior scheduled
+interval, not elapsed time if a learner arrives late.
+
+Roll out the backwards-compatible `20261205231000_spanish_review_spacing.sql`
+migration before enabling `SPANISH_SPACED_REVIEW_ENABLED=true`. No backfill is
+needed. The old one-day `review` RPC continues to work, so turning off the flag
+restores the previous UI without changing currently scheduled dates. Test with
+`supabase/tests/study_lesson_state.sql` and `supabase/tests/spanish_review_spacing.sql`
+on a disposable database before enabling in production.

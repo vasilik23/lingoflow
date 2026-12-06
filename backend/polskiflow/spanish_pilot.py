@@ -36,6 +36,7 @@ class LocalStudy:
     completed_on: date | None = None
     due_on: date | None = None
     passed_question: str = ""
+    last_reviewed_on: date | None = None
 
 
 def _owner_key(request):
@@ -92,6 +93,7 @@ def _read_local(request, owner_key):
             _parse_day(values.get("completed")),
             _parse_day(values.get("due")),
             passed if phase == "write" and passed in ("start", "retry") else "",
+            _parse_day(values.get("reviewed")),
         )
 
     legacy = _read_legacy(request, owner_key)
@@ -111,6 +113,8 @@ def _write_local(response, owner_key, rows):
         }
         if row.passed_question:
             payload[lesson_id]["passed"] = row.passed_question
+        if row.last_reviewed_on:
+            payload[lesson_id]["reviewed"] = row.last_reviewed_on.isoformat()
     response.set_signed_cookie(
         _progress_cookie(owner_key),
         json.dumps(payload, separators=(",", ":")),
@@ -122,6 +126,15 @@ def _write_local(response, owner_key, rows):
         samesite="Lax",
     )
     return response
+
+
+def _next_review_days(rating, due, last_reviewed_on):
+    if rating != "recalled":
+        return 1
+    # Match the SQL RPC. Use the scheduled interval, not how late the
+    # learner arrived. Legacy rows with no review history start at 3 days.
+    previous = (due - last_reviewed_on).days if last_reviewed_on else 1
+    return 3 if previous < 3 else 7 if previous < 7 else 14
 
 
 def _store_key(request):
@@ -257,9 +270,11 @@ def _spanish_mission(request, lesson):
     # Adopt existing signed café dates and local fallback writes without
     # overwriting an existing account review. Do it on a genuine action, not GET.
     action = request.POST.get("action") if request.method == "POST" else None
+    rating = {"review_hard": "hard", "review_recalled": "recalled"}.get(action)
+    is_review = action == "reviewed" or (rating is not None and settings.SPANISH_SPACED_REVIEW_ENABLED)
     if remote is not None and (
-        (phase, action) in {("write", "finish"), ("done", "save"), ("done", "reviewed")}
-        or (practice_review and action in {"save", "reviewed"})
+        (phase, action) == ("write", "finish")
+        or (action_phase == "done" and (action == "save" or is_review))
     ):
         if browser.completed_on and not (account and account.completed_on):
             account = finish_study_lesson(*key, lesson.id, today) or account
@@ -271,6 +286,7 @@ def _spanish_mission(request, lesson):
 
     due = (account.due_on if account else None) or browser.due_on
     completed_on = (account.completed_on if account else None) or browser.completed_on
+    last_reviewed_on = account.last_reviewed_on if account and account.due_on else browser.last_reviewed_on
 
     if request.method == "POST":
         if action in {"start", "retry"} and action == ("retry" if phase == "retry-again" else phase):
@@ -282,14 +298,16 @@ def _spanish_mission(request, lesson):
                 return HttpResponseBadRequest(ui_copy()["check"])
             expected = lesson.correct_answers[question_idx]
             target = "write" if answer == expected else "retry" if action == "start" else "retry-again"
-            local[lesson.id] = LocalStudy(target, completed_on, due, action if target == "write" else "")
+            local[lesson.id] = LocalStudy(
+                target, completed_on, due, action if target == "write" else "", last_reviewed_on,
+            )
             return _write_local(_go(lesson, target), owner_key, local)
         if action == "finish" and phase == "write":
             saved = finish_study_lesson(*key, lesson.id, today) if remote is not None else None
             if key and (not saved or not saved.completed_on):
                 return _render(request, lesson, phase, due, owner_key, passed_question=browser.passed_question, sync_error=True, status=503)
             completed_on = (saved.completed_on if saved else None) or completed_on or today
-            local[lesson.id] = LocalStudy("done", completed_on, due)
+            local[lesson.id] = LocalStudy("done", completed_on, due, last_reviewed_on=last_reviewed_on)
             # A matching browser-only receipt clears a draft after this successful POST,
             # never from an old completion link. The writing itself is not submitted.
             receipt = request.POST.get("finish_receipt", "")
@@ -308,15 +326,21 @@ def _spanish_mission(request, lesson):
             due = (saved.due_on if saved else None) or today + timedelta(days=1)
             local[lesson.id] = LocalStudy("done", completed_on or today, due)
             return _write_local(destination, owner_key, local)
-        if action == "reviewed" and action_phase == "done" and due is not None and due <= today:
-            saved = complete_study_review(*key, lesson.id, today) if remote is not None else None
-            if key and (not saved or not saved.due_on):
+        if is_review and action_phase == "done" and due is not None and due <= today:
+            saved = None
+            if remote is not None:
+                saved = (
+                    complete_study_review(*key, lesson.id, today, rating=rating)
+                    if rating else complete_study_review(*key, lesson.id, today)
+                )
+            if key and (not saved or not saved.due_on or saved.due_on <= today):
                 return _render(
                     request, lesson, "done", due, owner_key, account=True,
                     practice_review=practice_review, sync_error=True, status=503,
                 )
-            due = (saved.due_on if saved else None) or today + timedelta(days=1)
-            local[lesson.id] = LocalStudy("done", completed_on or today, due)
+            due = saved.due_on if saved else today + timedelta(days=_next_review_days(rating, due, last_reviewed_on))
+            reviewed = saved.last_reviewed_on if saved else today
+            local[lesson.id] = LocalStudy("done", completed_on or today, due, last_reviewed_on=reviewed)
             destination = redirect("practice-hub") if practice_review else _go(lesson, "done")
             return _write_local(destination, owner_key, local)
         return HttpResponseBadRequest(ui_copy()["sync_error"])
@@ -378,6 +402,7 @@ def _render(
         "due": due,
         "due_label": date_format(due, "SHORT_DATE_FORMAT") if due else "",
         "review_ready": review_ready,
+        "spaced_review": settings.SPANISH_SPACED_REVIEW_ENABLED,
         "completion_followup": followup,
         "practice_review": practice_review,
         "navigation_section_override": "practice" if practice_review else "",
