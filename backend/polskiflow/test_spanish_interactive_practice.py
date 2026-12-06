@@ -89,6 +89,37 @@ class SpanishInteractivePracticeTests(TestCase):
         self.assertNotContains(filtered, "/practice/es/interactive/introductions/")
         self.assertNotContains(self.client.get(route, {"interactive_level": "A1"}), "interactive_level=A1")
 
+    def test_next_follows_catalogue_order_within_group_and_level_without_wraparound(self):
+        for level in ("", "A1", "A2"):
+            with self.subTest(level=level):
+                catalogue = self.client.get(reverse("practice-hub"), {"interactive_level": level})
+                self.assertEqual(len(catalogue.context["interactive"]["groups"]), 3)
+                for group in catalogue.context["interactive"]["groups"]:
+                    entries = group["exercises"]
+                    for index, entry in enumerate(entries):
+                        page = self.client.get(entry["url"])
+                        self.assertContains(page, f'Задание {index + 1} из {len(entries)} в этой группе')
+                        self.assertFalse(any(key.startswith(PROGRESS_COOKIE) for key in page.cookies))
+                        if index + 1 < len(entries):
+                            target = entries[index + 1]
+                            self.assertContains(page, f'href="{target["url"]}" aria-describedby="exercise-next-preview"')
+                            self.assertContains(page, target["title"])
+                        else:
+                            self.assertNotContains(page, 'aria-describedby="exercise-next-preview"')
+                            self.assertContains(page, 'class="compact-button" href="/practice/?interactive=')
+
+    def test_next_caption_and_position_are_localized(self):
+        route = reverse("spanish-interactive-practice", args=["cafe"])
+        for locale, caption, position in (
+            ("pl", "Następne ćwiczenie", "Ćwiczenie 1 z 4 w tej grupie"),
+            ("en", "Next exercise", "Exercise 1 of 4 in this group"),
+        ):
+            with self.subTest(locale=locale):
+                self.client.cookies["django_language"] = locale
+                page = self.client.get(route)
+                self.assertContains(page, caption)
+                self.assertContains(page, position)
+
     def test_opening_an_exercise_keeps_started_lesson_and_rejects_posts(self):
         lesson = BY_ID["a2-order-mixup"]
         start = reverse(lesson.route)
