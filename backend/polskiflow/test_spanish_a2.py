@@ -12,7 +12,7 @@ from polskiflow.study_review_store import StudyRow
 OWNER = "eb3a9699-6dee-4820-9071-1417c2d5a659"
 DAY = date(2026, 12, 3)
 TOMORROW = date(2026, 12, 4)
-A2 = ("a2-reschedule", "a2-order-mixup", "a2-yesterday", "a2-pharmacy", "a2-weekend-plans", "a2-hotel-luggage", "a2-exchange-size")
+A2 = ("a2-reschedule", "a2-order-mixup", "a2-yesterday", "a2-pharmacy", "a2-weekend-plans", "a2-hotel-luggage", "a2-exchange-size", "a2-train-cancelled")
 
 
 @override_settings(
@@ -111,9 +111,9 @@ class SpanishA2Tests(TestCase):
         rows = {A2[-1]: StudyRow(A2[-1], completed_on=DAY)}
         with patch("polskiflow.study_review_store.load_study_rows", return_value=rows):
             for locale, a1, a2 in (
-                ("ru", "Пройдено 0 из 5 уроков", "Пройдено 1 из 7 уроков"),
-                ("pl", "Ukończono 0 z 5 lekcji", "Ukończono 1 z 7 lekcji"),
-                ("en", "0 of 5 lessons completed", "1 of 7 lessons completed"),
+                ("ru", "Пройдено 0 из 5 уроков", "Пройдено 1 из 8 уроков"),
+                ("pl", "Ukończono 0 z 5 lekcji", "Ukończono 1 z 8 lekcji"),
+                ("en", "0 of 5 lessons completed", "1 of 8 lessons completed"),
             ):
                 with self.subTest(locale=locale):
                     self.client.cookies["django_language"] = locale
@@ -124,6 +124,38 @@ class SpanishA2Tests(TestCase):
             learn = self.client.get(reverse("learn-hub"))
             self.assertNotContains(learn, "study-progress-summary")
             self.assertContains(learn, 'href="#study-level-A2"')
+
+    def test_level_continue_prefers_the_in_progress_step_without_unlocking_a1(self):
+        learn_url = reverse("learn-hub")
+        self.assertNotContains(self.client.get(learn_url), "data-study-resume-level")
+        mission = BY_ID[A2[-1]]
+        target = reverse(mission.route)
+        self.assertRedirects(
+            self.client.post(target, {"action": "start", "answer": mission.correct_answers[0]}),
+            target + "?phase=write",
+        )
+        for locale, label in (("ru", "Продолжить A2"), ("pl", "Kontynuuj A2"), ("en", "Continue A2")):
+            with self.subTest(locale=locale):
+                self.client.cookies["django_language"] = locale
+                learn = self.client.get(learn_url)
+                self.assertContains(
+                    learn, f'<a class="compact-button secondary" href="{target}?phase=write" '
+                    f'data-study-resume-level="A2">{label}</a>', html=True,
+                )
+                self.assertNotContains(learn, 'data-study-resume-level="A1"')
+        self.assertRedirects(self.client.post(target + "?phase=write", {"action": "finish"}), target + "?phase=done")
+        first_a2 = reverse(BY_ID[A2[0]].route)
+        learn = self.client.get(learn_url)
+        self.assertContains(learn, f'href="{first_a2}" data-study-resume-level="A2"')
+
+    @override_settings(STUDY_ACCOUNT_SYNC_ENABLED=True, SUPABASE_URL="https://project.invalid",
+                       SUPABASE_ANON_KEY="test-key")
+    def test_fully_completed_level_has_no_continue_link(self):
+        rows = {lesson_id: StudyRow(lesson_id, completed_on=DAY) for lesson_id in A2}
+        with patch("polskiflow.study_review_store.load_study_rows", return_value=rows):
+            learn = self.client.get(reverse("learn-hub"))
+            self.assertContains(learn, "Пройдено 8 из 8 уроков")
+            self.assertNotContains(learn, "data-study-resume-level")
 
     def test_registration_from_shared_a2_lesson_suggests_spanish(self):
         destination = reverse(BY_ID[A2[0]].route)

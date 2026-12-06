@@ -165,6 +165,11 @@ def _go(lesson, phase="start"):
     return redirect(_url(lesson, phase))
 
 
+def _first_pending(lessons):
+    remaining = [row for row in lessons if not row["completed"]]
+    return next((row for row in remaining if row["progress_started"]), remaining[0] if remaining else None)
+
+
 def spanish_study_state(request):
     """One view-model for Today, Learn and Practice without writing to storage."""
     owner_key = _owner_key(request)
@@ -203,9 +208,7 @@ def spanish_study_state(request):
     started_a2 = any(item["progress_started"] for item in by_level.get("A2", ()))
     pending_a2 = [item for item in unfinished if item["level"] == "A2"]
     candidates = pending_a2 if started_a2 and pending_a2 else unfinished
-    next_lesson = next((item for item in candidates if item["progress_started"]), None)
-    if next_lesson is None and candidates:
-        next_lesson = candidates[0]
+    next_lesson = _first_pending(candidates)
     completed_count = sum(1 for lesson in lessons if lesson["completed"])
     total_lessons = len(lessons)
     return {
@@ -216,6 +219,7 @@ def spanish_study_state(request):
                 "level": level,
                 "lessons": rows,
                 "progress_summary": progress_summary(sum(row["completed"] for row in rows), len(rows)),
+                "resume": _first_pending(rows) if any(row["progress_started"] for row in rows) else None,
             }
             for level, rows in by_level.items()
         ],

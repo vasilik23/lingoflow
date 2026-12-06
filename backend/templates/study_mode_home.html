@@ -23,7 +23,12 @@
     <section aria-labelledby="study-level-{{ section.level }}">
       <div class="study-level-heading">
         <h2 id="study-level-{{ section.level }}">{{ study_mode.selected.name }} {{ section.level }}</h2>
-        {% if not study_state.unavailable %}<p class="muted study-progress-summary">{{ section.progress_summary }}</p>{% endif %}
+        {% if not study_state.unavailable %}
+          <p class="muted study-progress-summary">{{ section.progress_summary }}</p>
+          {% if section.resume %}
+            <a class="compact-button secondary" href="{{ section.resume.continue_url }}" data-study-resume-level="{{ section.level }}">{{ study_mode.copy.continue_level }} {{ section.level }}</a>
+          {% endif %}
+        {% endif %}
       </div>
       {% include "partials/study_lesson_rows.html" with lessons=section.lessons %}
     </section>

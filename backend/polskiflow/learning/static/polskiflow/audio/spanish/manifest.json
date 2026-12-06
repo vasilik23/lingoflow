@@ -197,6 +197,22 @@
           "sha256": "5c659eb44f1bd1c2c725412eea3fd71e8611da82041227641988db96f183e41c"
         }
       }
+    },
+    "a2-train-cancelled": {
+      "lines": [
+        "Cancelaron el tren de las seis. Tengo que llegar a Valencia antes de las nueve. ¿Hay otra opción?",
+        "Sí, hay otro tren a las siete y cuarto. Llega a las ocho y media y puede usar el mismo billete."
+      ],
+      "clips": {
+        "normal": {
+          "file": "a2-train-cancelled-normal.mp3",
+          "sha256": "c444ead6c424d092a96db0c9351b19787a584c1d5620c06eb49a47ebb0af3df3"
+        },
+        "slow": {
+          "file": "a2-train-cancelled-slow.mp3",
+          "sha256": "303be142a62c2e5a39df15f3298dec9aa994c9d201aabfd94ab2766cbcba761a"
+        }
+      }
     }
   },
   "phrases": {
@@ -377,6 +393,21 @@
         "slow": {
           "file": "a2-exchange-size-phrase-slow.mp3",
           "sha256": "b56354c9f6ebcbc8c5d16b6fd2102ee51d8a581b3f83c4aaf7ea0679f77ec9c0"
+        }
+      }
+    },
+    "a2-train-cancelled": {
+      "lines": [
+        "¿Puedo usar el mismo billete?"
+      ],
+      "clips": {
+        "normal": {
+          "file": "a2-train-cancelled-phrase-normal.mp3",
+          "sha256": "b8ebd7c5c7ddb8e58047b4396aaa5660ffeb0bd377568da411ed4857e071f9f2"
+        },
+        "slow": {
+          "file": "a2-train-cancelled-phrase-slow.mp3",
+          "sha256": "0ec033e8a8470158e59caeabf1948da3b26b8a8ac46348204e72368f436f949d"
         }
       }
     }
