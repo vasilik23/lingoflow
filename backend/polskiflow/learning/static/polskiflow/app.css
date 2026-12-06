@@ -1956,7 +1956,7 @@ section.run-review > h2, .run-review-source > h2 { font-size: 1.1rem; }
 }
 
 /* The first action is above the supporting details on both Today screens. */
-.today-focus-card { align-self: start; background: linear-gradient(155deg, var(--primary-soft) -22%, var(--surface) 44%); }
+.today-focus-card { align-self: start; background: color-mix(in srgb, var(--surface) 88%, var(--primary-soft)); }
 .today-focus-card .study-feature-heading { align-items: center; }
 .daily-card.today-focus-card > .data-notice { grid-column: 1 / -1; margin: 0; }
 .today-focus-card .today-study-actions > .compact-button { gap: .45rem; }
