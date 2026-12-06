@@ -15,6 +15,7 @@ COPY = {
         "selected": "Твоя фраза", "choices": "Части фразы",
         "check": "Проверить фразу", "reset": "Начать заново", "skip": "Перейти к письму",
         "correct": "Верно! Теперь попробуй написать свой ответ.",
+        "standalone_correct": "Верно, фраза собрана!",
         "wrong": "Порядок пока не тот. Начни с «{first}».",
     },
     "pl": {
@@ -23,6 +24,7 @@ COPY = {
         "selected": "Twoje zdanie", "choices": "Fragmenty zdania",
         "check": "Sprawdź zdanie", "reset": "Zacznij od nowa", "skip": "Przejdź do pisania",
         "correct": "Dobrze! Teraz spróbuj napisać własną odpowiedź.",
+        "standalone_correct": "Dobrze, zdanie jest poprawne!",
         "wrong": "To jeszcze nie ta kolejność. Zacznij od „{first}”.",
     },
     "en": {
@@ -31,12 +33,13 @@ COPY = {
         "selected": "Your sentence", "choices": "Sentence parts",
         "check": "Check the sentence", "reset": "Start over", "skip": "Go to writing",
         "correct": "That's right! Now try writing your own reply.",
+        "standalone_correct": "That's right! You built the sentence.",
         "wrong": "Not quite. Try starting with “{first}”.",
     },
 }
 
 
-def phrase_builder_context(lesson_id):
+def phrase_builder_context(lesson_id, *, standalone=False):
     exercise = EXERCISES.get(lesson_id)
     if not exercise:
         return None
@@ -44,6 +47,7 @@ def phrase_builder_context(lesson_id):
     labels = COPY.get(interface_language(), COPY["ru"])
     return {
         **labels,
+        "correct": labels["standalone_correct"] if standalone else labels["correct"],
         "parts": [(index, parts[index]) for index in order],
         "wrong": labels["wrong"].format(first=parts[0]),
     }

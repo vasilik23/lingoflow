@@ -209,6 +209,38 @@ class SpanishCafePilotTests(TestCase):
         self.assertFalse(any(key.startswith(PROGRESS_COOKIE) for key in self.client.cookies))
 
     @override_settings(SPANISH_CAFE_PILOT_OPEN_TO_LEARNERS=True)
+    def test_guest_optional_phrase_builder_only_follows_correct_answer(self):
+        url = reverse("spanish-guest-demo")
+        guest = Client(enforce_csrf_checks=True)
+        for locale, title, success in (
+            ("ru", "Собери фразу", "Верно, фраза собрана!"),
+            ("pl", "Ułóż zdanie", "Dobrze, zdanie jest poprawne!"),
+            ("en", "Build the sentence", "That's right! You built the sentence."),
+        ):
+            with self.subTest(locale=locale):
+                guest.cookies["django_language"] = locale
+                start = guest.get(url)
+                token = guest.cookies["csrftoken"].value
+                wrong = guest.post(url, {"answer": "1", "csrfmiddlewaretoken": token})
+                for page in (start, wrong):
+                    self.assertNotContains(page, "data-phrase-builder")
+                    self.assertNotContains(page, "spanish-phrase-builder.js")
+                result = guest.post(url, {"answer": "0", "csrfmiddlewaretoken": token})
+                self.assertContains(result, "data-phrase-builder hidden")
+                self.assertContains(result, f'id="study-phrase-title">{title}</h2>')
+                self.assertEqual(result.context["phrase_builder"]["correct"], success)
+                self.assertContains(result, "spanish-phrase-builder.js?shell=")
+                self.assertContains(result, "cafe-normal.mp3")
+                self.assertContains(result, "cafe-slow.mp3")
+                self.assertContains(result, 'class="study-dialogue-transcript"')
+                self.assertNotContains(result, 'href="#cafe-draft"')
+                for name in ("register", "login"):
+                    self.assertContains(result, f'href="{reverse(name)}?next=')
+                self.assertIn("no-store", result["Cache-Control"])
+                self.assertEqual(result["X-Robots-Tag"], "noindex, nofollow")
+                self.assertFalse(any(key.startswith(PROGRESS_COOKIE) for key in guest.cookies))
+
+    @override_settings(SPANISH_CAFE_PILOT_OPEN_TO_LEARNERS=True)
     def test_a1_first_questions_ask_for_a_detail_in_the_dialogue(self):
         for lesson_id, question, correct, option in (
             ("cafe", "Что заказал посетитель?", 0, "Un café con leche, por favor."),
