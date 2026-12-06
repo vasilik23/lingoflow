@@ -148,6 +148,9 @@ class StudyModeMiddleware:
                     interactive = interactive_catalog(
                         request.GET.get("interactive", ""), request.GET.get("interactive_level", ""),
                     )
+                elif SURFACES[route] == "learn":
+                    from polskiflow.spanish_interactive import attach_learn_shortcuts
+                    attach_learn_shortcuts(state["lessons"])
             else:
                 course = preference_context(request)["selected"]
                 url = reverse(course["route"])

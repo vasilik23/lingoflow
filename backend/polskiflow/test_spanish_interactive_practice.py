@@ -120,6 +120,38 @@ class SpanishInteractivePracticeTests(TestCase):
                 self.assertContains(page, caption)
                 self.assertContains(page, position)
 
+    def test_learn_lists_a_separate_practice_shortcut_for_every_spanish_lesson(self):
+        learn = self.client.get(reverse("learn-hub"))
+        self.assertContains(learn, "study-lesson-practice", count=len(BY_ID))
+        for lesson_id, lesson in BY_ID.items():
+            with self.subTest(lesson_id=lesson_id):
+                title_id = f"study-lesson-{lesson_id}"
+                route = reverse("spanish-interactive-practice", args=[lesson_id])
+                self.assertContains(learn, f'id="{title_id}"')
+                self.assertContains(learn, f'href="{reverse(lesson.route)}"')
+                self.assertContains(learn, f'href="{route}?interactive_level={lesson.level}&amp;from=learn" aria-describedby="{title_id}"')
+        self.assertNotContains(self.client.get(reverse("home")), "study-lesson-practice")
+        self.client.cookies[ACCESS_COOKIE] = "pl"
+        self.assertNotContains(self.client.get(reverse("learn-hub")), "study-lesson-practice")
+
+    def test_learn_shortcut_and_next_return_to_the_same_level_in_learn(self):
+        lesson = BY_ID["cafe"]
+        origin = reverse(lesson.route)
+        self.client.post(origin, {"action": "start", "answer": lesson.correct_answers[0]})
+        study_cookie = next(key for key in self.client.cookies if key.startswith(PROGRESS_COOKIE))
+        before = self.client.cookies[study_cookie].value
+        route = reverse("spanish-interactive-practice", args=[lesson.id])
+        page = self.client.get(route, {"from": "learn"})
+        self.assertContains(page, 'href="/learn/#study-level-A1"')
+        self.assertContains(page, "К списку уроков")
+        self.assertContains(page, 'href="/learn/" class="nav-link active"')
+        next_url = reverse("spanish-interactive-practice", args=["time-transport"])
+        self.assertContains(page, f'{next_url}?interactive_level=A1&amp;from=learn')
+        self.assertContains(self.client.get(next_url, {"interactive_level": "A1", "from": "learn"}), 'href="/learn/#study-level-A1"')
+        self.assertEqual(self.client.cookies[study_cookie].value, before)
+        self.assertContains(self.client.get(reverse("learn-hub")), f'href="{origin}?phase=write"')
+        self.assertContains(self.client.get(route, {"from": "invalid"}), 'href="/practice/?interactive=phrase_builder#spanish-interactive"')
+
     def test_opening_an_exercise_keeps_started_lesson_and_rejects_posts(self):
         lesson = BY_ID["a2-order-mixup"]
         start = reverse(lesson.route)
