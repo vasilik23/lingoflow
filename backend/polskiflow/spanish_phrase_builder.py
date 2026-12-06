@@ -4,6 +4,7 @@ from polskiflow.spanish_lessons import interface_language
 
 # Parts are authored in spoken order; the second tuple gives their display order.
 EXERCISES = {
+    "time-transport": (("Un billete", "de ida,", "por favor."), (1, 2, 0)),
     "cafe": (("Un café", "con", "leche,", "por favor."), (2, 0, 3, 1)),
     "a2-exchange-size": (("¿Puedo", "cambiarlos", "por", "una talla", "más?"), (3, 1, 4, 0, 2)),
     "a2-train-cancelled": (("¿Puedo", "usar", "el mismo", "billete?"), (2, 3, 1, 0)),

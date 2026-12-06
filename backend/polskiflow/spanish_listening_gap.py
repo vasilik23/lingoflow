@@ -3,6 +3,7 @@
 from polskiflow.spanish_lessons import interface_language
 
 EXERCISES = {
+    "a2-yesterday": (("caja", "bolsa", "mochila"), 1),
     "introductions": (("Eva", "Ana", "Lola"), 1),
     "a2-weekend-plans": (("parque", "teatro", "cine"), 2),
     "a2-hotel-luggage": (("equipaje", "dinero", "abrigo"), 0),
