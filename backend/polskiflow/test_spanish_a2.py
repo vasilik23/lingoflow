@@ -120,9 +120,12 @@ class SpanishA2Tests(TestCase):
                     learn = self.client.get(reverse("learn-hub"))
                     self.assertContains(learn, a1)
                     self.assertContains(learn, a2)
+                    self.assertContains(learn, '<progress aria-labelledby="study-progress-A1" max="5" value="0"></progress>', html=True)
+                    self.assertContains(learn, '<progress aria-labelledby="study-progress-A2" max="8" value="1"></progress>', html=True)
         with patch("polskiflow.study_review_store.load_study_rows", return_value=None):
             learn = self.client.get(reverse("learn-hub"))
             self.assertNotContains(learn, "study-progress-summary")
+            self.assertNotContains(learn, "<progress")
             self.assertContains(learn, 'href="#study-level-A2"')
 
     def test_level_continue_prefers_the_in_progress_step_without_unlocking_a1(self):

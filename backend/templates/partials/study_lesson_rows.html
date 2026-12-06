@@ -2,7 +2,7 @@
       {% for lesson in lessons %}
       <li{% if lesson.interactive_shortcut %} class="card study-lesson-with-practice"{% endif %}>
         <a class="task-card study-row" href="{{ lesson.continue_url|default:lesson.url }}">
-          <span class="task-icon" aria-hidden="true">{% include 'components/icon.html' with name='speak' %}</span>
+          <span class="task-icon" aria-hidden="true">{% include 'components/icon.html' with name='book' %}</span>
           <span class="task-copy">
             <strong{% if lesson.interactive_shortcut %} id="study-lesson-{{ lesson.id }}"{% endif %}>{{ lesson.title }}</strong>
             <small>{{ lesson.summary }}</small>
@@ -10,7 +10,7 @@
               <small class="task-skill{% if lesson.completed %} study-status-done{% endif %}">{% if lesson.completed %}✓ {{ study_mode.copy.completed }}{% elif lesson.progress_started %}{{ study_mode.copy.in_progress }}{% else %}{{ study_mode.copy.not_started }}{% endif %}</small>
             {% endif %}
           </span>
-          <span class="task-arrow" aria-hidden="true">{% include 'components/icon.html' with name='arrow' %}</span>
+          <span class="task-arrow" aria-hidden="true">{% include 'components/icon.html' with name='chevron' %}</span>
         </a>
         {% if lesson.interactive_shortcut %}
           <a class="compact-button secondary study-lesson-practice" href="{{ lesson.interactive_shortcut.url }}" aria-describedby="study-lesson-{{ lesson.id }}">{{ lesson.interactive_shortcut.title }}</a>

@@ -39,11 +39,18 @@ class PolishNavigationAuditTests(TestCase):
         self.assertContains(page, "Мои материалы")
         self.assertContains(page, 'class="nav-link ', count=3)
 
+    def test_learn_offers_direct_links_to_all_six_polish_levels(self):
+        page = self.client.get("/learn/")
+        self.assertContains(page, 'aria-labelledby="learn-level-picker-title"')
+        for level in ("A1", "A2", "B1", "B2", "C1", "C2"):
+            with self.subTest(level=level):
+                self.assertContains(page, f'class="learn-level-link" href="/course/?level={level}">{level}</a>')
+
     def test_level_picker_is_outside_advanced_filters(self):
         response = self.client.get("/course/?level=B2")
         self.assertContains(response, '?level=B2" aria-current="page"')
         html = response.content.decode()
-        self.assertLess(html.index('class="course-levels"'), html.index('class="card filter-panel"'))
+        self.assertLess(html.index('class="course-levels learn-level-picker'), html.index('class="card filter-panel"'))
 
     def test_practice_keeps_repeat_section_first_and_never_uses_an_extra_tab(self):
         response = self.client.get("/practice/")

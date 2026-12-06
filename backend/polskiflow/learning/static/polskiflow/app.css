@@ -2021,3 +2021,58 @@ section.run-review > h2, .run-review-source > h2 { font-size: 1.1rem; }
 }
 .practice-level-selector .compact-button.secondary { border-color: transparent; background: transparent; }
 .practice-level-selector .compact-button.secondary:hover { border-color: var(--primary); background: var(--primary-soft); }
+
+/* A clear, wrapping level picker and quiet study cards. */
+.learn-level-panel { padding: clamp(.85rem, 3vw, 1.15rem); }
+.learn-level-panel-title {
+  display: flex; align-items: center; gap: .55rem;
+  margin: 0 0 .66rem; font-size: 1rem;
+}
+.learn-level-panel-title .ui-icon { width: 1.12rem; height: 1.12rem; color: var(--primary-dark); }
+.learn-level-picker, .course-levels.learn-level-picker {
+  display: grid; gap: .45rem; max-width: 100%; overflow: visible;
+}
+.learn-level-picker--six, .course-levels.learn-level-picker--six { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.learn-level-picker--two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.learn-level-picker .learn-level-link, .course-levels.learn-level-picker a {
+  display: grid; place-content: center; min-width: 0; min-height: var(--button-height);
+  padding: .45rem .3rem; border: 1px solid var(--line); border-radius: .9rem;
+  background: var(--surface-soft); color: var(--text); text-align: center;
+  font-weight: 750; text-decoration: none; overflow-wrap: anywhere;
+}
+.learn-level-picker .learn-level-link:hover, .course-levels.learn-level-picker a:hover { border-color: var(--primary); }
+.course-levels.learn-level-picker a[aria-current="page"] {
+  border-color: var(--primary); background: var(--primary-soft); color: var(--primary-dark);
+}
+.learn-hub-grid { margin-top: 1rem; }
+.learn-hub-grid .learning-space-card {
+  min-height: 0; gap: .75rem; padding: 1rem;
+  grid-template-columns: auto minmax(0, 1fr);
+}
+.learn-hub-grid .learning-space-card > span {
+  width: 2.65rem; border-radius: .82rem;
+  background: var(--primary-soft); color: var(--primary-dark);
+}
+.learn-hub-grid .learning-space-card > strong {
+  grid-column: 2; justify-self: start;
+}
+.learn-hub-grid .learning-space-card h2 { font-size: 1.12rem; }
+.learn-level-progress { min-width: 0; display: grid; gap: .28rem; }
+.learn-level-progress p { margin: 0; }
+.learn-level-progress progress {
+  display: block; width: min(100%, 10rem); height: .3rem;
+  accent-color: var(--primary);
+}
+.study-level-heading { align-items: center; gap: .55rem 1rem; margin-block-end: .8rem; }
+.study-level-heading h2:target { color: var(--primary-dark); }
+.study-level-heading [data-study-resume-level] { margin-inline-start: auto; }
+.study-lesson-with-practice .task-arrow .ui-icon { width: 1.1rem; height: 1.1rem; }
+@media (min-width: 620px) {
+  .learn-level-picker--six, .course-levels.learn-level-picker--six { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .learn-level-picker--two { width: min(100%, 19rem); }
+}
+@media (max-width: 600px) {
+  .study-lesson-with-practice > .study-row { padding-block: .7rem .45rem; }
+  .study-lesson-with-practice > .study-lesson-practice { margin-block-end: .6rem; }
+  .study-level-heading [data-study-resume-level] { margin-inline-start: 0; }
+}
