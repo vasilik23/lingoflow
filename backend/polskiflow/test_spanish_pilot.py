@@ -392,15 +392,15 @@ class SpanishCafePilotTests(TestCase):
         ):
             self.assert_phase(self.post("finish", phase="write"), "done")
             for locale, expected in (
-                ("ru", "Пройдено 1 из 10 уроков"),
-                ("pl", "Ukończono 1 z 10 lekcji"),
-                ("en", "1 of 10 lessons completed"),
+                ("ru", "Пройдено 1 из 11 уроков"),
+                ("pl", "Ukończono 1 z 11 lekcji"),
+                ("en", "1 of 11 lessons completed"),
             ):
                 with self.subTest(locale=locale):
                     self.client.cookies["django_language"] = locale
                     today_page = self.client.get(reverse("home"), HTTP_AUTHORIZATION=f"Bearer {OWNER}")
                     self.assertEqual(today_page.context["study_state"]["completed_count"], 1)
-                    self.assertEqual(today_page.context["study_state"]["total_lessons"], 10)
+                    self.assertEqual(today_page.context["study_state"]["total_lessons"], 11)
                     self.assertContains(today_page, expected)
                     profile_page = self.client.get(reverse("profile"), HTTP_AUTHORIZATION=f"Bearer {OWNER}")
                     self.assertContains(profile_page, expected)

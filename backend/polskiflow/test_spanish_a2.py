@@ -12,7 +12,7 @@ from polskiflow.study_review_store import StudyRow
 OWNER = "eb3a9699-6dee-4820-9071-1417c2d5a659"
 DAY = date(2026, 12, 3)
 TOMORROW = date(2026, 12, 4)
-A2 = ("a2-reschedule", "a2-order-mixup", "a2-yesterday", "a2-pharmacy", "a2-weekend-plans")
+A2 = ("a2-reschedule", "a2-order-mixup", "a2-yesterday", "a2-pharmacy", "a2-weekend-plans", "a2-hotel-luggage")
 
 
 @override_settings(
@@ -104,6 +104,26 @@ class SpanishA2Tests(TestCase):
                 self.assertEqual(write.headers["Content-Language"], locale)
                 self.assertContains(write, name)
                 self.assertContains(write, lesson.checklist[locale][0])
+
+    @override_settings(STUDY_ACCOUNT_SYNC_ENABLED=True, SUPABASE_URL="https://project.invalid",
+                       SUPABASE_ANON_KEY="test-key")
+    def test_learn_displays_separate_localized_counts_without_guessing_during_an_outage(self):
+        rows = {A2[-1]: StudyRow(A2[-1], completed_on=DAY)}
+        with patch("polskiflow.study_review_store.load_study_rows", return_value=rows):
+            for locale, a1, a2 in (
+                ("ru", "Пройдено 0 из 5 уроков", "Пройдено 1 из 6 уроков"),
+                ("pl", "Ukończono 0 z 5 lekcji", "Ukończono 1 z 6 lekcji"),
+                ("en", "0 of 5 lessons completed", "1 of 6 lessons completed"),
+            ):
+                with self.subTest(locale=locale):
+                    self.client.cookies["django_language"] = locale
+                    learn = self.client.get(reverse("learn-hub"))
+                    self.assertContains(learn, a1)
+                    self.assertContains(learn, a2)
+        with patch("polskiflow.study_review_store.load_study_rows", return_value=None):
+            learn = self.client.get(reverse("learn-hub"))
+            self.assertNotContains(learn, "study-progress-summary")
+            self.assertContains(learn, 'href="#study-level-A2"')
 
     def test_registration_from_shared_a2_lesson_suggests_spanish(self):
         destination = reverse(BY_ID[A2[0]].route)
