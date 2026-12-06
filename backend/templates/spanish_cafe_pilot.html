@@ -12,7 +12,7 @@
       <span class="lesson-session-meta">{{ ui.lesson_title }}{% if not open_to_learners %} · {% translate "Закрытый пилот" %}{% else %} · {% translate "Пробный урок" %}{% endif %}</span>
     {% endif %}
   </header>
-  <section class="card lesson-workspace" aria-labelledby="cafe-title">
+  <section class="card lesson-workspace{% if phase == "done" and not practice_review and not review_ready %} spanish-completion-card{% endif %}" aria-labelledby="cafe-title">
     {% if sync_error %}<p role="alert" class="form-error">{{ ui.sync_error }}</p>{% endif %}
 
     {% if phase == "start" %}
@@ -96,39 +96,47 @@
             <button type="submit" name="action" value="reviewed">{{ ui.reviewed }}</button>
           </form>
         {% endif %}
-      {% elif due %}
-        {% if not practice_review %}<h2>{{ labels.result }}</h2>{% endif %}
-        <p role="status">{{ ui.saved_date }} {{ due_label }}</p>
-        <p lang="es">{{ lesson.phrase }}</p>
       {% else %}
-        <h2 tabindex="-1" autofocus>{{ labels.result }}</h2>
-        <p>{{ ui.save_intro }}</p>
-        <p id="spanish-phrase-to-save" lang="es"><strong>{{ lesson.phrase }}</strong></p>
-        <form method="post">
-          {% csrf_token %}
-          <button type="submit" name="action" value="save" aria-describedby="spanish-phrase-to-save">{{ ui.save_phrase }}</button>
-        </form>
+        {% if not practice_review %}
+          <header class="lesson-result-heading">
+            <span class="complete-icon" aria-hidden="true">{% include 'components/icon.html' with name='check' %}</span>
+            <h2{% if not due %} tabindex="-1" autofocus{% endif %}>{{ labels.result }}</h2>
+          </header>
+        {% endif %}
+        {% if completion_followup.continue_url %}
+          <a class="complete-next" href="{{ completion_followup.continue_url }}" data-spanish-followup>
+            <span class="complete-next-icon" aria-hidden="true">{% include 'components/icon.html' with name='book' %}</span>
+            <span class="complete-next-copy">
+              <small>{% if completion_followup.resuming %}{{ ui.resume_lesson }}{% else %}{{ ui.next_lesson }}{% endif %} · {{ completion_followup.level }}</small>
+              <strong>{{ completion_followup.title }}</strong>
+            </span>
+            <span aria-hidden="true">{% include 'components/icon.html' with name='chevron' %}</span>
+          </a>
+        {% elif completion_followup.practice_url %}
+          <a class="complete-next" href="{{ completion_followup.practice_url }}" data-spanish-followup>
+            <span class="complete-next-icon" aria-hidden="true">{% include 'components/icon.html' with name='repeat' %}</span>
+            <span class="complete-next-copy">
+              <small>{{ ui.level_done }}</small>
+              <strong>{{ ui.to_practice }}</strong>
+            </span>
+            <span aria-hidden="true">{% include 'components/icon.html' with name='chevron' %}</span>
+          </a>
+        {% endif %}
+        {% if due %}
+          <p role="status">{{ ui.saved_date }} {{ due_label }}</p>
+          <p lang="es">{{ lesson.phrase }}</p>
+        {% else %}
+          <div class="lesson-result-phrase">
+            <p class="muted">{{ ui.save_intro }}</p>
+            <p id="spanish-phrase-to-save" lang="es"><strong>{{ lesson.phrase }}</strong></p>
+            <form method="post">
+              {% csrf_token %}
+              <button{% if completion_followup.continue_url or completion_followup.practice_url %} class="secondary"{% endif %} type="submit" name="action" value="save" aria-describedby="spanish-phrase-to-save">{{ ui.save_phrase }}</button>
+            </form>
+          </div>
+        {% endif %}
       {% endif %}
       {% if due and not review_in_account %}<p class="muted">{{ ui.local_only }}</p>{% endif %}
-      {% if completion_followup.continue_url %}
-        <a class="complete-next" href="{{ completion_followup.continue_url }}" data-spanish-followup>
-          <span class="complete-next-icon" aria-hidden="true">{% include 'components/icon.html' with name='book' %}</span>
-          <span class="complete-next-copy">
-            <small>{% if completion_followup.resuming %}{{ ui.resume_lesson }}{% else %}{{ ui.next_lesson }}{% endif %} · {{ completion_followup.level }}</small>
-            <strong>{{ completion_followup.title }}</strong>
-          </span>
-          <span aria-hidden="true">{% include 'components/icon.html' with name='chevron' %}</span>
-        </a>
-      {% elif completion_followup.practice_url %}
-        <a class="complete-next" href="{{ completion_followup.practice_url }}" data-spanish-followup>
-          <span class="complete-next-icon" aria-hidden="true">{% include 'components/icon.html' with name='repeat' %}</span>
-          <span class="complete-next-copy">
-            <small>{{ ui.level_done }}</small>
-            <strong>{{ ui.to_practice }}</strong>
-          </span>
-          <span aria-hidden="true">{% include 'components/icon.html' with name='chevron' %}</span>
-        </a>
-      {% endif %}
     {% endif %}
     {% if phase != "review" and not practice_review and not review_ready %}
       {% if labels.grammar_note or labels.vocab %}

@@ -1,11 +1,17 @@
 {% load i18n ui %}
-<div class="card complete-card">
-  <div class="complete-icon" aria-hidden="true">{% include 'components/icon.html' with name='check' %}</div>
-  <p class="eyebrow">{{ completed_lesson_title|ui_text }}</p>
-  <h1>{% translate "Урок завершён" %}</h1>
-  <p class="muted" data-result-score-label>{% if lesson_kind == "words" or lesson_kind == "review" %}{% translate "Отмечено «Знаю» · самооценка" %}{% else %}{% translate "Правильных ответов" %}{% endif %}</p>
-  <div class="score">{{ score|ui_text }} / {{ total|ui_text }}</div>
-  <p class="muted">{% if saved %}{% translate "Результат сохранён." %}{% elif offline_result_json %}{% translate "Урок завершён. Сохраним результат в этом браузере и повторим отправку." %}{% else %}{% translate "Урок завершён, но сейчас не удалось сохранить прогресс." %}{% endif %}</p>
+<div class="card complete-card lesson-completion-card">
+  <header class="lesson-result-heading">
+    <span class="complete-icon" aria-hidden="true">{% include 'components/icon.html' with name='check' %}</span>
+    <div>
+      <p class="eyebrow">{{ completed_lesson_title|ui_text }}</p>
+      <h1>{% translate "Урок завершён" %}</h1>
+    </div>
+  </header>
+  <div class="lesson-result-score">
+    <p class="muted" data-result-score-label>{% if lesson_kind == "words" or lesson_kind == "review" %}{% translate "Отмечено «Знаю» · самооценка" %}{% else %}{% translate "Правильных ответов" %}{% endif %}</p>
+    <strong class="score">{{ score|ui_text }} / {{ total|ui_text }}</strong>
+  </div>
+  <p class="muted lesson-result-status">{% if saved %}{% translate "Результат сохранён." %}{% elif offline_result_json %}{% translate "Урок завершён. Сохраним результат в этом браузере и повторим отправку." %}{% else %}{% translate "Урок завершён, но сейчас не удалось сохранить прогресс." %}{% endif %}</p>
   {% if offline_result_json %}
     <div class="lesson-sync" data-lesson-result-sync data-queue-namespace="{{ offline_queue_namespace }}" data-result-payload="{{ offline_result_json }}" data-csrf-token="{{ csrf_token }}">
       <p class="lesson-sync-status" data-sync-status role="status" aria-live="polite">{% translate "Подготавливаем результат к повторной отправке…" %}</p>
@@ -15,39 +21,39 @@
   {% if followup.kind == "repeat" %}
     {% if followup.mistake_practice_url %}
       <a class="complete-next" href="{{ followup.mistake_practice_url }}" data-lesson-mistakes aria-describedby="mistake-practice-hint">
-        <span class="complete-next-icon" aria-hidden="true">↻</span>
+        <span class="complete-next-icon" aria-hidden="true">{% include 'components/icon.html' with name='repeat' %}</span>
         <span class="complete-next-copy"><small>{% translate "Следующий шаг: закрепить" %}</small><strong>{% translate "Исправить ошибки" %} · {{ followup.mistake_count }}</strong></span>
-        <span aria-hidden="true">→</span>
+        <span aria-hidden="true">{% include 'components/icon.html' with name='chevron' %}</span>
       </a>
       <p class="muted" id="mistake-practice-hint">{% translate "Отдельная тренировка сохранённых вопросов, в которых была ошибка. Балл урока не изменится." %}</p>
     {% else %}
       <a class="complete-next" href="{% url 'lesson' followup.lesson.id %}">
-        <span class="complete-next-icon" aria-hidden="true">↻</span>
+        <span class="complete-next-icon" aria-hidden="true">{% include 'components/icon.html' with name='repeat' %}</span>
         <span class="complete-next-copy"><small>{% translate "Следующий шаг: закрепить" %}</small><strong>{{ followup.lesson.title|ui_text }}</strong><small>~{{ followup.lesson.minutes }} {% translate "мин" %}</small></span>
-        <span aria-hidden="true">→</span>
+        <span aria-hidden="true">{% include 'components/icon.html' with name='chevron' %}</span>
       </a>
     {% endif %}
     <p class="followup-recheck" data-followup-saved{% if not saved %} hidden{% endif %}>{% translate "Повторная проверка в плане:" %} <time datetime="{{ followup.due_date|date:'Y-m-d' }}">{{ followup.due_date|date:'d.m.Y' }}</time>. {% translate "Успешная новая попытка отменит это повторение." %}</p>
     <p class="followup-recheck" data-followup-pending{% if saved %} hidden{% endif %}>{% translate "Повторная проверка появится в плане после сохранения результата. Сейчас она не назначена." %}</p>
   {% elif followup.target %}
-    <a class="complete-next" href="{{ followup.target.href }}"><span class="complete-next-icon" aria-hidden="true">→</span><span class="complete-next-copy"><small>{% translate "Следующий шаг" %}</small><strong>{% if followup.target.kind == 'reading' %}{% translate "Чтение и аудирование" %}{% elif followup.target.kind == 'answer' %}{% translate "Самостоятельный ответ" %}{% else %}{% translate "Проверка темы" %}{% endif %}</strong></span></a>
+    <a class="complete-next" href="{{ followup.target.href }}"><span class="complete-next-icon" aria-hidden="true">{% include 'components/icon.html' with name='target' %}</span><span class="complete-next-copy"><small>{% translate "Следующий шаг" %}</small><strong>{% if followup.target.kind == 'reading' %}{% translate "Чтение и аудирование" %}{% elif followup.target.kind == 'answer' %}{% translate "Самостоятельный ответ" %}{% else %}{% translate "Проверка темы" %}{% endif %}</strong></span><span aria-hidden="true">{% include 'components/icon.html' with name='chevron' %}</span></a>
   {% elif followup.lesson %}
     <a class="complete-next" href="{% url 'lesson' followup.lesson.id %}">
       <span class="complete-next-icon" aria-hidden="true">{% include 'components/icon.html' with name='book' %}</span>
       <span class="complete-next-copy"><small>{% translate "Следующий урок темы" %} · {% translate "Общее закрепление" %}</small><strong>{{ followup.lesson.title|ui_text }}</strong><small>{{ followup.lesson.description|ui_text }} · ~{{ followup.lesson.minutes|ui_text }} {% translate "мин" %}</small></span>
-      <span aria-hidden="true">→</span>
+      <span aria-hidden="true">{% include 'components/icon.html' with name='chevron' %}</span>
     </a>
   {% elif lesson_navigation %}
     <a class="complete-next" href="{% url 'course' %}?level={{ lesson_navigation.level }}#topic-{{ lesson_navigation.topic_id }}">
       <span class="complete-next-icon" aria-hidden="true">{% include 'components/icon.html' with name='book' %}</span>
       <span class="complete-next-copy"><small>{% translate "Следующий шаг" %}</small><strong>{% translate "Вернуться к темам уровня" %} {{ lesson_navigation.level|ui_text }}</strong><small>{{ lesson_navigation.topic_title|ui_text }}</small></span>
-      <span aria-hidden="true">→</span>
+      <span aria-hidden="true">{% include 'components/icon.html' with name='chevron' %}</span>
     </a>
   {% else %}
     <a class="complete-next" href="{% url 'home' %}">
       <span class="complete-next-icon" aria-hidden="true">{% include 'components/icon.html' with name='home' %}</span>
       <span class="complete-next-copy"><small>{% translate "Следующий шаг" %}</small><strong>{% translate "Вернуться к плану" %}</strong></span>
-      <span aria-hidden="true">→</span>
+      <span aria-hidden="true">{% include 'components/icon.html' with name='chevron' %}</span>
     </a>
   {% endif %}
   {% if followup.kind == "repeat" or followup.target or followup.lesson or lesson_navigation or followup.mistake_practice_url %}
