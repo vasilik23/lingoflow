@@ -34,6 +34,18 @@
       "sha256": "913ec891bad4a48657be33e7548dc02f6f8df0f1324c8869292100f3d12def5f",
       "duration_seconds": 22.11700680272109
     },
+    "reading-a2-paczka-do-wieczora-full": {
+      "path": "polskiflow/audio/library/reading-a2-paczka-do-wieczora-full.m4a",
+      "transcript_sha256": "3952c6df500e8e8ee55ee50fdd0151d9212fd156031ad8ec8df8a4edde0fd73b",
+      "sha256": "b2d5558d52e4d330e82d6a0b947de75fd519b52297331033b92a84865e2a3179",
+      "duration_seconds": 38.09233560090703
+    },
+    "reading-a2-swiatlo-na-klatce-full": {
+      "path": "polskiflow/audio/library/reading-a2-swiatlo-na-klatce-full.m4a",
+      "transcript_sha256": "bdbc676d8c21ada0437908d67e4be100c27c43fdc66429ccbbd1132bd7d6fedf",
+      "sha256": "60a600e194ea36e14ab3365074d6fa7cf715475680881c66d7131b7299996293",
+      "duration_seconds": 40.216961451247165
+    },
     "reading-a2final-weekend-leny-full": {
       "path": "polskiflow/audio/library/reading-a2final-weekend-leny-full.m4a",
       "transcript_sha256": "cb6ab65c9a4642dda979157902493b22cf319403d9e8503b3ea2208c4d095e4e",

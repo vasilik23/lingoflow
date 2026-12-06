@@ -1,0 +1,74 @@
+{
+  "messages": {
+    "Марта не успевает забрать посылку из автомата и просит брата помочь.": {
+      "pl": "Marta nie zdąży odebrać paczki z automatu i prosi brata o pomoc.",
+      "en": "Marta cannot pick up her parcel from the locker in time and asks her brother for help."
+    },
+    "Павел замечает, что на лестничной площадке не горит свет, и пишет в управляющую компанию.": {
+      "pl": "Paweł zauważa, że na klatce schodowej nie działa światło, i pisze do administracji budynku.",
+      "en": "Paweł notices that the stairwell light is not working and contacts building management."
+    },
+    "автомат выдачи посылок": {
+      "pl": "automat paczkowy",
+      "en": "parcel locker"
+    },
+    "забрать, получить": {
+      "pl": "odebrać, dostać",
+      "en": "pick up, receive"
+    },
+    "по пути": {
+      "pl": "po drodze",
+      "en": "on the way"
+    },
+    "код получения": {
+      "pl": "kod odbioru",
+      "en": "pickup code"
+    },
+    "в половине седьмого": {
+      "pl": "o wpół do siódmej",
+      "en": "at half past six"
+    },
+    "вводить": {
+      "pl": "wpisywać",
+      "en": "enter"
+    },
+    "ячейка": {
+      "pl": "skrytka",
+      "en": "locker compartment"
+    },
+    "на втором этаже": {
+      "pl": "na drugim piętrze",
+      "en": "on the second floor"
+    },
+    "не работать": {
+      "pl": "nie działać",
+      "en": "not work"
+    },
+    "нажимать": {
+      "pl": "naciskać",
+      "en": "press"
+    },
+    "управляющая компания": {
+      "pl": "administracja budynku",
+      "en": "building management"
+    },
+    "в подъезде": {
+      "pl": "na klatce schodowej",
+      "en": "in the stairwell"
+    },
+    "отвечать письменно": {
+      "pl": "odpisywać",
+      "en": "reply in writing"
+    },
+    "загораться": {
+      "pl": "zapalać się",
+      "en": "light up"
+    }
+  },
+  "english_paragraphs": {
+    "W piątek rano Marta dostaje wiadomość: paczka już czeka w automacie przy sklepie. Marta może ją odebrać tylko do ósmej wieczorem. Zwykle kończy pracę o piątej, ale dziś musi zostać dłużej. Dzwoni do brata i pyta: „Czy możesz odebrać moją paczkę po drodze do domu?”.": "On Friday morning Marta gets a message: her parcel is waiting in the locker by the shop. She can pick it up only until eight in the evening. She usually finishes work at five, but today she has to stay longer. She calls her brother and asks, ‘Can you pick up my parcel on your way home?’",
+    "Brat ma czas, więc Marta wysyła mu kod odbioru i adres. O wpół do siódmej brat jest już przy automacie. Wpisuje kod na ekranie. Otwiera się skrytka. W środku leży małe pudełko. Brat zabiera paczkę i pisze do Marty: „Już ją mam!”": "Her brother has time, so Marta sends him the pickup code and the address. At half past six he is already at the locker. He enters the code on the screen. A compartment opens, and there is a small box inside. He takes the parcel and writes to Marta, ‘I've got it!’",
+    "W poniedziałek wieczorem Paweł wraca do domu. Na drugim piętrze nie działa światło. Naciska przycisk przy schodach, ale nadal jest ciemno. W mieszkaniu sprawdza numer telefonu do administracji budynku. Jest już późno, więc zamiast dzwonić, pisze wiadomość.": "On Monday evening Paweł comes home. The light on the second floor is not working. He presses the button by the stairs, but it is still dark. In his flat he looks up the building management's phone number. It is already late, so he sends a message instead of calling.",
+    "„Dzień dobry, na drugim piętrze w klatce B nie działa światło. Proszę o sprawdzenie lampy przy schodach. Adres: ulica Długa 12. Dziękuję, Paweł”. Następnego dnia rano administracja odpisuje, że elektryk przyjdzie po południu. Wieczorem Paweł wraca z pracy. Naciska przycisk i tym razem światło się zapala.": "‘Hello, the light on the second floor in stairwell B is not working. Please check the lamp by the stairs. The address is 12 Długa Street. Thank you, Paweł.’ The next morning building management replies that an electrician will come in the afternoon. In the evening Paweł comes home from work. He presses the button and this time the light comes on."
+  }
+}
