@@ -145,7 +145,9 @@ class StudyModeMiddleware:
                 state = spanish_study_state(request)
                 if SURFACES[route] == "practice":
                     from polskiflow.spanish_interactive import interactive_catalog
-                    interactive = interactive_catalog(request.GET.get("interactive", ""))
+                    interactive = interactive_catalog(
+                        request.GET.get("interactive", ""), request.GET.get("interactive_level", ""),
+                    )
             else:
                 course = preference_context(request)["selected"]
                 url = reverse(course["route"])

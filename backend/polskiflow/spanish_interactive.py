@@ -1,5 +1,7 @@
 """Read-only access to the Spanish in-lesson exercises from the Practice hub."""
 
+from urllib.parse import urlencode
+
 from django.conf import settings
 from django.http import Http404
 from django.shortcuts import redirect, render
@@ -23,19 +25,19 @@ COPY = {
     "ru": {
         "title": "Интерактивные упражнения",
         "summary": "Выбери короткое задание. Проходить урок заново не нужно.",
-        "back": "К упражнениям",
+        "back": "К упражнениям", "level_filter": "Уровень упражнения", "all_levels": "Все уровни",
         "unavailable": "Для этого упражнения нужен включённый JavaScript.",
     },
     "pl": {
         "title": "Ćwiczenia interaktywne",
         "summary": "Wybierz krótkie zadanie. Nie musisz powtarzać całej lekcji.",
-        "back": "Wróć do ćwiczeń",
+        "back": "Wróć do ćwiczeń", "level_filter": "Poziom ćwiczeń", "all_levels": "Wszystkie poziomy",
         "unavailable": "Do tego ćwiczenia potrzebna jest włączona obsługa JavaScript.",
     },
     "en": {
         "title": "Interactive exercises",
         "summary": "Pick a short exercise without retaking the lesson.",
-        "back": "Back to exercises",
+        "back": "Back to exercises", "level_filter": "Exercise level", "all_levels": "All levels",
         "unavailable": "This exercise needs JavaScript to run.",
     },
 }
@@ -45,27 +47,46 @@ def _copy():
     return COPY.get(interface_language(), COPY["ru"])
 
 
-def interactive_catalog(open_group=''):
+def _practice_url(*, group="", level=""):
+    query = urlencode({key: value for key, value in (("interactive", group), ("interactive_level", level)) if value})
+    suffix = f"?{query}" if query else ""
+    return f'{reverse("practice-hub")}{suffix}#spanish-interactive'
+
+
+def interactive_catalog(open_group="", selected_level=""):
     if not settings.SPANISH_CAFE_PILOT_OPEN_TO_LEARNERS:
         return None
+    catalogue = [
+        (key, icon, [(lesson, exercise["title"]) for lesson in LESSONS if (exercise := build(lesson))])
+        for key, icon, build in KINDS
+    ]
+    levels = sorted({lesson.level for _, _, entries in catalogue for lesson, _ in entries})
+    selected_level = selected_level if selected_level in levels else ""
+    copy = _copy()
+    filters = [
+        {"label": level or copy["all_levels"], "url": _practice_url(level=level), "current": level == selected_level}
+        for level in ("", *levels)
+    ]
+    suffix = "?" + urlencode({"interactive_level": selected_level}) if selected_level else ""
     groups = []
-    for key, icon, build_context in KINDS:
-        exercise_rows = []
-        for lesson in LESSONS:
-            exercise = build_context(lesson)
-            if exercise:
-                exercise_rows.append({
-                    "title": lesson.localized()["title"],
-                    "type": exercise["title"],
-                    "level": lesson.level,
-                    "url": reverse("spanish-interactive-practice", kwargs={"lesson_id": lesson.id}),
-                })
-        if exercise_rows:
+    for key, icon, entries in catalogue:
+        entries = [(lesson, title) for lesson, title in entries if not selected_level or lesson.level == selected_level]
+        if entries:
             groups.append({
-                "icon": icon, "title": exercise_rows[0]["type"], "exercises": exercise_rows,
-                "open": key == open_group,
+                "key": key, "icon": icon, "title": entries[0][1],
+                "exercises": [
+                    {"title": lesson.localized()["title"], "level": lesson.level,
+                     "url": reverse("spanish-interactive-practice", kwargs={"lesson_id": lesson.id}) + suffix}
+                    for lesson, _ in entries
+                ],
             })
-    return {**_copy(), "groups": groups} if groups else None
+    if not groups:
+        return None
+    if not any(group["key"] == open_group for group in groups):
+        open_group = ""
+    for group in groups:
+        group["open"] = group["key"] == open_group or bool(selected_level and not open_group)
+    return {**copy, "groups": groups, "filters": filters}
 
 
 @never_cache
@@ -78,6 +99,7 @@ def spanish_interactive_practice(request, lesson_id):
         return redirect("practice-hub")
     lesson = BY_ID.get(lesson_id)
     if lesson:
+        level = lesson.level if request.GET.get("interactive_level") == lesson.level else ""
         for key, _, build_context in KINDS:
             exercise = build_context(lesson)
             if exercise:
@@ -85,7 +107,7 @@ def spanish_interactive_practice(request, lesson_id):
                     key: exercise,
                     "exercise_title": exercise["title"],
                     "exercise_copy": _copy(),
-                    "exercise_back_url": f'{reverse("practice-hub")}?interactive={key}#spanish-interactive',
+                    "exercise_back_url": _practice_url(group=key, level=level),
                     "standalone_exercise": True,
                     "lesson": lesson,
                     "labels": lesson.localized(),

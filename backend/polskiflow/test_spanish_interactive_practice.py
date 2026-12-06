@@ -56,6 +56,39 @@ class SpanishInteractivePracticeTests(TestCase):
                 self.assertFalse(any(key.startswith(PROGRESS_COOKIE) for key in page.cookies))
                 self.assertIn("no-store", page.headers["Cache-Control"])
 
+    def test_level_filter_shows_only_matching_exercises_and_all_restores_full_catalog(self):
+        path = reverse("practice-hub")
+        for locale, all_label in (("ru", "Все уровни"), ("pl", "Wszystkie poziomy"), ("en", "All levels")):
+            self.client.cookies["django_language"] = locale
+            for level in ("A1", "A2"):
+                with self.subTest(locale=locale, level=level):
+                    page = self.client.get(path, {"interactive_level": level})
+                    self.assertContains(page, f'aria-current="true">{level}</a>')
+                    self.assertContains(page, f'href="{path}#spanish-interactive">{all_label}</a>')
+                    for lesson_id, lesson in BY_ID.items():
+                        url = reverse("spanish-interactive-practice", args=[lesson_id])
+                        self.assertContains(page, url, count=int(lesson.level == level))
+                    self.assertContains(page, 'class="card study-interactive-group" open', count=3)
+            all_levels = self.client.get(path, {"interactive_level": "B9", "interactive": "unknown"})
+            self.assertContains(all_levels, f'aria-current="true">{all_label}</a>')
+            self.assertContains(all_levels, 'href="/practice/es/interactive/', count=len(BY_ID))
+            self.assertNotContains(all_levels, 'class="card study-interactive-group" open')
+            self.assertNotContains(all_levels, 'interactive_level=B9')
+
+    def test_exercise_return_preserves_level_and_reopens_only_its_group(self):
+        path = reverse("practice-hub")
+        route = reverse("spanish-interactive-practice", args=["a2-yesterday"])
+        page = self.client.get(path, {"interactive_level": "A2"})
+        self.assertContains(page, f'href="{route}?interactive_level=A2"')
+        exercise = self.client.get(route, {"interactive_level": "A2"})
+        back = f"{path}?interactive=listening_gap&interactive_level=A2"
+        self.assertContains(exercise, f'{back.replace("&", "&amp;")}#spanish-interactive')
+        filtered = self.client.get(back)
+        self.assertContains(filtered, 'aria-current="true">A2</a>')
+        self.assertContains(filtered, 'class="card study-interactive-group" open', count=1)
+        self.assertNotContains(filtered, "/practice/es/interactive/introductions/")
+        self.assertNotContains(self.client.get(route, {"interactive_level": "A1"}), "interactive_level=A1")
+
     def test_opening_an_exercise_keeps_started_lesson_and_rejects_posts(self):
         lesson = BY_ID["a2-order-mixup"]
         start = reverse(lesson.route)

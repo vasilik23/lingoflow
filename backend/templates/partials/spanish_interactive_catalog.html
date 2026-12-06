@@ -1,6 +1,11 @@
 <section id="spanish-interactive" class="study-interactive-catalog" aria-labelledby="spanish-interactive-title">
   <h2 id="spanish-interactive-title">{{ interactive.title }}</h2>
   <p class="muted">{{ interactive.summary }}</p>
+  <nav class="study-actions" aria-label="{{ interactive.level_filter }}">
+    {% for filter in interactive.filters %}
+      <a class="compact-button{% if not filter.current %} secondary{% endif %}" href="{{ filter.url }}"{% if filter.current %} aria-current="true"{% endif %}>{{ filter.label }}</a>
+    {% endfor %}
+  </nav>
   {% for group in interactive.groups %}
     <details class="card study-interactive-group"{% if group.open %} open{% endif %}>
       <summary>
