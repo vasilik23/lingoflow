@@ -1,0 +1,8 @@
+{% load i18n l10n ui %}
+<div class="lesson-step-panel">
+  <p class="progress-label" id="lesson-step-label">
+    {% if tracker_label %}{{ tracker_label }}{% if tracker_retry %} · {{ tracker_retry }}{% endif %}
+    {% else %}{% if tracker_kind == "card" %}{% translate "Карточка" %}{% else %}{% translate "Вопрос" %}{% endif %} {{ tracker_value|ui_text }} {% translate "из" %} {{ tracker_total|ui_text }}{% endif %}
+  </p>
+  <progress class="lesson-step-meter" aria-labelledby="lesson-step-label" value="{{ tracker_value|unlocalize }}" max="{{ tracker_total|unlocalize }}"></progress>
+</div>

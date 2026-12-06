@@ -196,6 +196,18 @@ class SpanishCafePilotTests(TestCase):
         self.assertContains(summary, "Un café con leche, por favor.")
         self.assertNotContains(summary, "Фраза сохранена")
 
+    def test_lesson_progress_tracks_retry_writing_and_summary_without_changing_actions(self):
+        def step(page, number):
+            self.assertContains(page, f'<progress class="lesson-step-meter" aria-labelledby="lesson-step-label" value="{number}" max="3"></progress>', html=True)
+
+        step(self.get(), 1)
+        self.assert_phase(self.post("start", "1"), "retry")
+        step(self.get("retry"), 1)
+        self.assert_phase(self.post("start", "0"), "write")
+        step(self.get("write"), 2)
+        self.assert_phase(self.post("finish", phase="write"), "done")
+        step(self.get("done"), 3)
+
     @override_settings(SPANISH_CAFE_PILOT_OPEN_TO_LEARNERS=True)
     def test_guest_can_try_a_cafe_question_but_cannot_save(self):
         url = reverse("spanish-guest-demo")

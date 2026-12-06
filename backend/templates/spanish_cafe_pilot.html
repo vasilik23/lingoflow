@@ -3,9 +3,9 @@
 {% block title %}{% if phase == "review" or practice_review %}{{ ui.review_title }}{% else %}{{ labels.title }}{% endif %} · LingoFlow{% endblock %}
 {% block toolbar_title %}<h1 id="cafe-title">{% if phase == "review" or practice_review %}{{ ui.review_title }}{% else %}{{ labels.title }}{% endif %}</h1>{% endblock %}
 {% block content %}
-<div class="lesson-shell spanish-lesson">
+<div class="lesson-shell spanish-lesson lesson-session">
   <header class="lesson-header">
-    <a class="back-button" href="{% if practice_review %}{% url 'practice-hub' %}{% elif study_mode.selected.code == 'es' %}{% url 'learn-hub' %}{% if lesson.level == 'A2' %}#study-level-A2{% endif %}{% else %}{% url 'home' %}{% endif %}" aria-label="{% if practice_review %}{{ ui.to_practice }}{% elif study_mode.selected.code == 'es' %}{{ ui.back }}{% else %}{% translate 'Вернуться к польскому' %}{% endif %}">←</a>
+    <a class="back-button" href="{% if practice_review %}{% url 'practice-hub' %}{% elif study_mode.selected.code == 'es' %}{% url 'learn-hub' %}{% if lesson.level == 'A2' %}#study-level-A2{% endif %}{% else %}{% url 'home' %}{% endif %}" aria-label="{% if practice_review %}{{ ui.to_practice }}{% elif study_mode.selected.code == 'es' %}{{ ui.back }}{% else %}{% translate 'Вернуться к польскому' %}{% endif %}">{% include 'components/icon.html' with name='back' %}</a>
     {% if study_mode.selected.code == "es" and open_to_learners %}
       {% include "partials/study_course_badge.html" with level=lesson.level label=ui.lesson_title %}
     {% else %}
@@ -24,9 +24,9 @@
           </span>
         </a>
       {% endif %}
-      <p class="progress-label">{{ ui.step_choice }}</p>
+      {% include "partials/lesson_step_progress.html" with tracker_label=ui.step_choice tracker_value=1 tracker_total=3 %}
     {% elif question %}
-      <p class="progress-label">{{ ui.step_choice }} · {{ ui.retry }}</p>
+      {% include "partials/lesson_step_progress.html" with tracker_label=ui.step_choice tracker_retry=ui.retry tracker_value=1 tracker_total=3 %}
       <p role="status" tabindex="-1" autofocus>{% if phase == "retry-again" %}{{ labels.retry_again }}{% else %}{{ labels.retry_hint }}{% endif %}</p>
     {% endif %}
 
@@ -45,7 +45,7 @@
         <button type="submit">{{ ui.check }}</button>
       </form>
     {% elif phase == "write" %}
-      <p class="progress-label">{{ ui.step_write }}</p>
+      {% include "partials/lesson_step_progress.html" with tracker_label=ui.step_write tracker_value=2 tracker_total=3 %}
       <p role="status" tabindex="-1" autofocus>{% if answer_feedback %}{{ ui.correct_label }} {{ answer_feedback }} {% endif %}{{ ui.write_next }}</p>
       {% if phrase_builder %}{% include "partials/spanish_phrase_builder.html" %}{% endif %}
       {% if listening_gap %}{% include "partials/spanish_listening_gap.html" %}{% endif %}
@@ -72,7 +72,7 @@
       </form>
     {% else %}
       {% if not practice_review %}
-        <p class="progress-label">{{ ui.step_done }}</p>
+        {% include "partials/lesson_step_progress.html" with tracker_label=ui.step_done tracker_value=3 tracker_total=3 %}
         <span data-spanish-finish-draft="{{ draft_key }}" hidden></span>
       {% endif %}
       {% if review_ready %}
@@ -117,16 +117,16 @@
             <small>{% if completion_followup.resuming %}{{ ui.resume_lesson }}{% else %}{{ ui.next_lesson }}{% endif %} · {{ completion_followup.level }}</small>
             <strong>{{ completion_followup.title }}</strong>
           </span>
-          <span aria-hidden="true">→</span>
+          <span aria-hidden="true">{% include 'components/icon.html' with name='chevron' %}</span>
         </a>
       {% elif completion_followup.practice_url %}
         <a class="complete-next" href="{{ completion_followup.practice_url }}" data-spanish-followup>
-          <span class="complete-next-icon" aria-hidden="true">↻</span>
+          <span class="complete-next-icon" aria-hidden="true">{% include 'components/icon.html' with name='repeat' %}</span>
           <span class="complete-next-copy">
             <small>{{ ui.level_done }}</small>
             <strong>{{ ui.to_practice }}</strong>
           </span>
-          <span aria-hidden="true">→</span>
+          <span aria-hidden="true">{% include 'components/icon.html' with name='chevron' %}</span>
         </a>
       {% endif %}
     {% endif %}

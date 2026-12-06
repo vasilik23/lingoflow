@@ -991,6 +991,7 @@ class LessonViewsTests(TestCase):
             "/lesson/words/step/", {"action": "reveal", "state": self.lesson_state("words")}
         )
         self.assertContains(revealed, "привет")
+        self.assertContains(revealed, '<progress class="lesson-step-meter" aria-labelledby="lesson-step-label" value="1" max="5"></progress>', html=True)
 
         response = None
         for index in range(5):
@@ -1129,6 +1130,7 @@ class LessonViewsTests(TestCase):
             {"action": "next", "state": self.lesson_state("quiz", 0, 1, "answered"), "selected": 1},
         )
         self.assertContains(next_question, "Что значит")
+        self.assertContains(next_question, '<progress class="lesson-step-meter" aria-labelledby="lesson-step-label" value="2" max="5"></progress>', html=True)
 
     def test_grammar_theory_starts_exercises(self):
         page = self.client.get("/lesson/grammar/")
