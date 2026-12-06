@@ -173,6 +173,10 @@ def _first_pending(lessons):
     return next((row for row in remaining if row["progress_started"]), remaining[0] if remaining else None)
 
 
+def _resume_phase(browser, completed):
+    return browser.phase if browser.phase in RESUME_STEPS and not completed else "start"
+
+
 def spanish_study_state(request):
     """One view-model for Today, Learn and Practice without writing to storage."""
     owner_key = _owner_key(request)
@@ -189,7 +193,7 @@ def spanish_study_state(request):
         account = remote.get(lesson.id)
         due = (account.due_on if account else None) or browser.due_on
         completed = bool((account.completed_on if account else None) or browser.completed_on or due)
-        resume = browser.phase if browser.phase in RESUME_STEPS and not completed else "start"
+        resume = _resume_phase(browser, completed)
         item = {
             "id": lesson.id,
             "level": lesson.level,
@@ -272,6 +276,9 @@ def _spanish_mission(request, lesson):
     key = _store_key(request)
     remote = _remote_rows(request, key)
     account = remote.get(lesson.id) if remote is not None else None
+    if request.method == "GET" and request.GET.get("resume") == "1" and "phase" not in request.GET:
+        completed = bool(browser.completed_on or browser.due_on or (account and (account.completed_on or account.due_on)))
+        return _go(lesson, _resume_phase(browser, completed))
     today = timezone.localdate()
     phase = request.GET.get("phase", "start")
     if phase not in STEPS:
