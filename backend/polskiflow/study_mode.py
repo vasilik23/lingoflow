@@ -139,9 +139,13 @@ class StudyModeMiddleware:
         route = request.resolver_match.url_name
         safe_read = request.method in {"GET", "HEAD"}
         if route in SURFACES and safe_read:
+            interactive = None
             if active_code(user) == "es":
                 from polskiflow.spanish_pilot import spanish_study_state
                 state = spanish_study_state(request)
+                if SURFACES[route] == "practice":
+                    from polskiflow.spanish_interactive import interactive_catalog
+                    interactive = interactive_catalog(request.GET.get("interactive", ""))
             else:
                 course = preference_context(request)["selected"]
                 url = reverse(course["route"])
@@ -151,6 +155,7 @@ class StudyModeMiddleware:
             return private(render(request, "study_mode_home.html", {
                 "surface": SURFACES[route],
                 "study_state": state,
+                "interactive": interactive,
             }))
         if route in POLISH_BROWSER_ROUTES:
             return_to = request.get_full_path() if safe_read and route in POLISH_RETURN_ROUTES else ""

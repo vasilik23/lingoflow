@@ -16,7 +16,7 @@
   </fieldset>
   <div class="study-phrase-parts">
     <button type="button" class="compact-button secondary" data-gap-check disabled>{{ listening_gap.check }}</button>
-    <a class="compact-button secondary" href="#cafe-draft">{{ listening_gap.skip }}</a>
+    {% if not standalone_exercise %}<a class="compact-button secondary" href="#cafe-draft">{{ listening_gap.skip }}</a>{% endif %}
   </div>
   <p class="study-phrase-status" role="status" data-gap-status></p>
   <details class="study-dialogue-transcript">

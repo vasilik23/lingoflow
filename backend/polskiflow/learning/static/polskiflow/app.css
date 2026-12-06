@@ -1777,6 +1777,18 @@ section.run-review > h2, .run-review-source > h2 { font-size: 1.1rem; }
 .study-roleplay-choices { display: grid; gap: .4rem; margin-block-start: .4rem; }
 .study-roleplay-choices button { width: 100%; justify-content: flex-start; text-align: start; white-space: normal; overflow-wrap: anywhere; }
 
+.study-interactive-catalog { display: grid; gap: .55rem; scroll-margin-block: 1.25rem 5.5rem; }
+.study-interactive-catalog > :is(h2, p) { margin: 0; }
+.study-interactive-group { margin: 0; padding: 0 .65rem; }
+.study-interactive-group summary { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: .6rem; align-items: center; min-height: 3.25rem; padding: .35rem 0; cursor: pointer; list-style: none; }
+.study-interactive-group summary::-webkit-details-marker { display: none; }
+.study-interactive-group summary > strong { min-width: 0; overflow-wrap: anywhere; }
+.study-interactive-group summary > span:last-child::after { content: " ▾"; }
+.study-interactive-group[open] summary > span:last-child::after { content: " ▴"; }
+.study-interactive-group > .study-rows { margin: 0 0 .55rem; }
+.study-standalone-exercise .study-phrase-builder { margin-block-start: 0; }
+
+
 
 
 /* Course identity, action rows, and reading order share the same spacing. */
