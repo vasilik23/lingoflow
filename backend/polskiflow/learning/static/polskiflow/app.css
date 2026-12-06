@@ -1418,7 +1418,11 @@ button:disabled { cursor: not-allowed; }
 .practice-intro-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 1rem; margin: 0 0 1rem; }
 .practice-intro-row p { margin: 0; }
 .practice-intro-row a { font-size: .85rem; }
-.practice-quick-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .65rem; margin-bottom: 1rem; }
+/* Fit tracks to their content area, not to the viewport or a fixed tile count. */
+.practice-quick-links {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17.5rem), 1fr));
+  gap: .65rem; margin-bottom: 1rem;
+}
 .practice-quick-links a { display: flex; align-items: center; gap: .6rem; min-width: 0; min-height: 3.5rem; padding: .75rem; border: 1px solid var(--line); border-radius: .9rem; background: var(--surface); color: var(--text); font-size: .9rem; font-weight: 700; line-height: 1.4; text-decoration: none; overflow-wrap: anywhere; }
 .practice-quick-links a:hover { border-color: var(--primary); background: var(--primary-soft); }
 .practice-quick-links a > span { display: grid; place-items: center; flex: 0 0 2rem; height: 2.5rem; color: var(--primary); }
@@ -1427,10 +1431,6 @@ button:disabled { cursor: not-allowed; }
 .practice-catalog[open] > summary { margin-bottom: 1rem; }
 .practice-recommendation { grid-template-rows: auto auto auto; padding: 1rem; margin-bottom: 1rem; }
 .practice-recommendation h2 { margin: 0; font-size: 1.05rem; }
-@media (min-width: 720px) {
-  .practice-quick-links { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .practice-quick-links:has(> :nth-child(3):last-child) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-}
 
 .learning-section-nav { display: flex; gap: .5rem; flex-wrap: wrap; margin-bottom: 1rem; }
 .learning-section-nav a { padding: .5rem .8rem; border: 1px solid var(--line); border-radius: .7rem; color: var(--text); text-decoration: none; }
@@ -1709,9 +1709,6 @@ section.run-review > h2, .run-review-source > h2 { font-size: 1.1rem; }
 .account-navigation-no-progress { display: flex; flex-wrap: wrap; }
 .account-navigation-no-progress a { flex: 1 1 auto; }
 @media (max-width: 380px) {
-  .practice-quick-links { grid-template-columns: 1fr; }
-  .practice-quick-links a { min-height: 48px; padding-block: .35rem; }
-  .practice-quick-links a > span { height: 2rem; }
   .auth-panel { padding-inline: 1rem; }
 }
 
@@ -1979,7 +1976,7 @@ section.run-review > h2, .run-review-source > h2 { font-size: 1.1rem; }
   padding: .55rem .7rem;
   border-radius: var(--radius);
 }
-.practice-tile > strong { min-width: 0; overflow-wrap: anywhere; }
+.practice-tile > strong { min-width: 0; overflow-wrap: break-word; word-break: normal; }
 .practice-design :is(.practice-quick-links a > .practice-tile-icon, .practice-tile-icon) {
   display: grid; place-items: center; flex: none; width: 2.45rem; height: 2.45rem;
   border-radius: .82rem; background: var(--primary-soft); color: var(--primary-dark);
@@ -2157,3 +2154,22 @@ section.run-review > h2, .run-review-source > h2 { font-size: 1.1rem; }
 @media (prefers-reduced-motion: reduce) {
   .lesson-tools-disclosure .content-tools-toggle { transition: none; }
 }
+
+/* Fit the recommendation in the same compact rhythm as the review rows. */
+.practice-design .practice-recommendation {
+  gap: .4rem .65rem; padding: .8rem; border-radius: var(--radius);
+}
+.practice-design .practice-recommendation .practice-card-icon {
+  width: 2.45rem; height: 2.45rem; border-radius: .82rem;
+  background: var(--primary-soft); color: var(--primary-dark);
+}
+.practice-design .practice-recommendation .practice-card-icon .ui-icon { width: 1.25rem; height: 1.25rem; }
+.practice-design .practice-recommendation .practice-card-badge {
+  max-width: 100%; padding: 0; background: transparent; overflow-wrap: anywhere;
+}
+.practice-design .practice-recommendation h2 { overflow-wrap: anywhere; }
+.practice-design .practice-recommendation .practice-card-action {
+  padding-top: .55rem; margin-top: .1rem;
+  border-color: var(--line); color: var(--primary-dark);
+}
+.practice-design .practice-recommendation .practice-card-action .ui-icon { width: 1rem; height: 1rem; }
