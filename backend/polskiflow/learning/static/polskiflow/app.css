@@ -2076,3 +2076,44 @@ section.run-review > h2, .run-review-source > h2 { font-size: 1.1rem; }
   .study-lesson-with-practice > .study-lesson-practice { margin-block-end: .6rem; }
   .study-level-heading [data-study-resume-level] { margin-inline-start: 0; }
 }
+
+/* Account surfaces share the same quiet cards, icon tiles and tap targets. */
+.account-navigation a { gap: .38rem; min-width: 0; text-align: center; }
+.account-navigation a .ui-icon { width: 1.05rem; height: 1.05rem; }
+.account-navigation a > span { min-width: 0; }
+.profile-header.profile-header-course {
+  grid-template-columns: auto minmax(0, 1fr);
+  margin-bottom: .65rem; padding: 1rem; border-radius: var(--radius);
+}
+.profile-header.profile-header-course .profile-avatar {
+  display: grid; width: clamp(2.5rem, 11vw, 3.35rem);
+  border: 0; border-radius: 999px;
+  background: var(--primary-soft); color: var(--primary-dark);
+}
+.profile-header.profile-header-course h2 { font-size: clamp(1.16rem, 4vw, 1.55rem); }
+.study-course-setting.study-row {
+  border-color: var(--line); background: color-mix(in srgb, var(--surface) 88%, var(--primary-soft));
+}
+.study-course-setting.study-row:hover { border-color: var(--primary); }
+.study-course-setting .task-arrow .ui-icon { width: 1.1rem; height: 1.1rem; }
+.study-course-setting .study-course-badge { margin-top: .15rem; overflow-wrap: anywhere; }
+.settings-interface-grid { display: grid; gap: .75rem; min-width: 0; }
+.settings-interface-card { min-width: 0; padding: clamp(1rem, 3vw, 1.3rem); }
+.settings-interface-card h2 {
+  display: flex; align-items: center; gap: .55rem;
+  margin-bottom: .75rem; font-size: 1rem;
+}
+.settings-interface-card h2 .ui-icon { width: 1.15rem; height: 1.15rem; color: var(--primary-dark); }
+.settings-interface-card .theme-control select { width: 100%; }
+.study-language-current {
+  display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: .65rem;
+}
+.study-language-current .task-icon { width: 2.45rem; border-radius: .82rem; background: var(--primary-soft); color: var(--primary-dark); }
+.study-language-current p { margin: 0; overflow-wrap: anywhere; }
+@media (min-width: 620px) {
+  .settings-interface-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 480px) {
+  .account-navigation a { padding-inline: .35rem; min-height: 3.35rem; }
+  .account-navigation-no-progress a { flex-direction: column; font-size: .73rem; }
+}

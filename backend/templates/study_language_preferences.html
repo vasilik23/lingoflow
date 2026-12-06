@@ -4,10 +4,13 @@
 {% block toolbar_title %}<h1>{{ study_choice.copy.heading }}</h1>{% endblock %}
 {% block content %}
 <div class="lesson-shell">
-  <header class="lesson-header"><a class="back-button" href="{% url 'profile' %}" aria-label="{% translate 'К профилю' %}">←</a></header>
+  <header class="lesson-header"><a class="back-button" href="{% url 'profile' %}" aria-label="{% translate 'К профилю' %}">{% include 'components/icon.html' with name='back' %}</a></header>
   <form method="post" class="card onboarding-form study-preference-form" aria-describedby="study-language-hint">
     {% csrf_token %}
-    <p id="study-language-hint" class="muted">{{ study_choice.copy.hint }}</p>
+    <div class="study-language-current">
+      <span class="task-icon" aria-hidden="true">{% include 'components/icon.html' with name='language' %}</span>
+      <p class="muted" id="study-language-hint">{{ study_choice.copy.hint }}</p>
+    </div>
     {% if study_choice.error %}<p role="alert" class="form-error">{{ study_choice.error }}</p>{% endif %}
     <div>{% include "partials/study_language_select.html" %}</div>
     <button type="submit">{{ study_choice.copy.save }}</button>

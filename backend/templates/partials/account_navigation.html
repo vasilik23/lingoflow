@@ -1,7 +1,7 @@
 {% load i18n %}
 <nav class="account-navigation{% if study_mode and study_mode.selected.code != "pl" %} account-navigation-no-progress{% endif %}" aria-label="{% translate "Разделы аккаунта" %}">
-  <a href="{% url 'profile' %}"{% if active == 'profile' %} aria-current="page"{% endif %}>{% translate "Профиль" %}</a>
-  {% if not study_mode or study_mode.selected.code == "pl" %}<a href="{% url 'learning-history' %}"{% if active == 'progress' %} aria-current="page"{% endif %}>{% translate "Прогресс" %}</a>{% endif %}
-  <a href="{% url 'system-settings' %}"{% if active == 'settings' %} aria-current="page"{% endif %}>{% translate "Настройки" %}</a>
-  <a href="{% url 'account-security' %}"{% if active == 'security' %} aria-current="page"{% endif %}>{% translate "Безопасность" %}</a>
+  <a href="{% url 'profile' %}"{% if active == 'profile' %} aria-current="page"{% endif %}>{% include 'components/icon.html' with name='person' %}<span>{% translate "Профиль" %}</span></a>
+  {% if not study_mode or study_mode.selected.code == "pl" %}<a href="{% url 'learning-history' %}"{% if active == 'progress' %} aria-current="page"{% endif %}>{% include 'components/icon.html' with name='chart' %}<span>{% translate "Прогресс" %}</span></a>{% endif %}
+  <a href="{% url 'system-settings' %}"{% if active == 'settings' %} aria-current="page"{% endif %}>{% include 'components/icon.html' with name='settings' %}<span>{% translate "Настройки" %}</span></a>
+  <a href="{% url 'account-security' %}"{% if active == 'security' %} aria-current="page"{% endif %}>{% include 'components/icon.html' with name='shield' %}<span>{% translate "Безопасность" %}</span></a>
 </nav>
