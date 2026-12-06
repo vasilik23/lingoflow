@@ -72,7 +72,7 @@ class LearningNavigationTests(TestCase):
 
     @override_settings(STUDY_LANGUAGE_SWITCH_ENABLED=True, SPANISH_CAFE_PILOT_OPEN_TO_LEARNERS=True)
     @patch('polskiflow.auth.authenticate_access_token')
-    def test_learn_only_shows_switcher_in_profile_menu_for_both_courses(self, auth):
+    def test_study_language_switcher_stays_on_profile_and_not_in_the_menu(self, auth):
         self.client.cookies[ACCESS_COOKIE] = 'fixture'
         picker = reverse('study-languages')
         switcher = reverse('study-language-preferences')
@@ -81,8 +81,11 @@ class LearningNavigationTests(TestCase):
                 auth.return_value = SupabaseUser('fixture', 'fixture@example.test', code)
                 response = self.client.get(reverse('learn-hub'))
                 self.assertNotContains(response, f'href="{picker}"')
-                self.assertContains(response, f'href="{switcher}"', count=1)
-                self.assertContains(response, f'class="user-menu-link" href="{switcher}"')
+                self.assertNotContains(response, f'href="{switcher}"')
+                self.assertContains(response, f'class="user-menu-link" href="{reverse("profile")}"')
+                profile = self.client.get(reverse("profile"))
+                self.assertContains(profile, f'class="task-card study-row study-course-setting" href="{switcher}"', count=1)
+                self.assertContains(profile, f'href="{switcher}"', count=1)
                 self.assertContains(response, f'href="{reverse(destination)}"', count=1)
         self.assertRedirects(self.client.get(picker), switcher)
 
