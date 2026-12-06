@@ -1,0 +1,49 @@
+"""Optional phrase reconstruction before free writing in selected Spanish lessons."""
+
+from polskiflow.spanish_lessons import interface_language
+
+# Parts are authored in spoken order; the second tuple gives their display order.
+EXERCISES = {
+    "cafe": (("Un café", "con", "leche,", "por favor."), (2, 0, 3, 1)),
+    "a2-exchange-size": (("¿Puedo", "cambiarlos", "por", "una talla", "más?"), (3, 1, 4, 0, 2)),
+    "a2-train-cancelled": (("¿Puedo", "usar", "el mismo", "billete?"), (2, 3, 1, 0)),
+}
+COPY = {
+    "ru": {
+        "title": "Собери фразу",
+        "instructions": "Нажимай на части по порядку. Чтобы убрать часть, нажми на неё в своей фразе.",
+        "selected": "Твоя фраза", "choices": "Части фразы",
+        "check": "Проверить фразу", "reset": "Начать заново", "skip": "Перейти к письму",
+        "correct": "Верно! Теперь попробуй написать свой ответ.",
+        "wrong": "Порядок пока не тот. Начни с «{first}».",
+    },
+    "pl": {
+        "title": "Ułóż zdanie",
+        "instructions": "Wybieraj fragmenty po kolei. Aby usunąć fragment, wybierz go w swoim zdaniu.",
+        "selected": "Twoje zdanie", "choices": "Fragmenty zdania",
+        "check": "Sprawdź zdanie", "reset": "Zacznij od nowa", "skip": "Przejdź do pisania",
+        "correct": "Dobrze! Teraz spróbuj napisać własną odpowiedź.",
+        "wrong": "To jeszcze nie ta kolejność. Zacznij od „{first}”.",
+    },
+    "en": {
+        "title": "Build the sentence",
+        "instructions": "Choose the parts in order. To remove a part, select it in your sentence.",
+        "selected": "Your sentence", "choices": "Sentence parts",
+        "check": "Check the sentence", "reset": "Start over", "skip": "Go to writing",
+        "correct": "That's right! Now try writing your own reply.",
+        "wrong": "Not quite. Try starting with “{first}”.",
+    },
+}
+
+
+def phrase_builder_context(lesson_id):
+    exercise = EXERCISES.get(lesson_id)
+    if not exercise:
+        return None
+    parts, order = exercise
+    labels = COPY.get(interface_language(), COPY["ru"])
+    return {
+        **labels,
+        "parts": [(index, parts[index]) for index in order],
+        "wrong": labels["wrong"].format(first=parts[0]),
+    }
