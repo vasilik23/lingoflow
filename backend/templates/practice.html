@@ -31,7 +31,7 @@
       <span class="practice-card-icon" aria-hidden="true">{% include 'components/icon.html' with name='target' %}</span>
       <span class="practice-card-badge">{% translate "Рекомендация на сегодня" %}</span>
       <div><h2 id="practice-recommendation-title">{{ recommendation.title|ui_text }}</h2></div>
-      <span class="practice-card-action">{% translate "Начать занятия" %} <b aria-hidden="true">→</b></span>
+      <span class="practice-card-action">{% translate "Начать занятия" %} {% include 'components/icon.html' with name='chevron' %}</span>
     </a>
   {% endif %}
   <section aria-labelledby="practice-skills-title">
