@@ -419,7 +419,8 @@ class A2HousingServicesContentTests(TestCase):
         topic = Topic.objects.get(id="housing-services")
         self.assertEqual(topic.course_id, "a2-independence")
         self.assertEqual(topic.position, 2)
-        self.assertEqual(Lesson.objects.filter(topic=topic).count(), 5)
+        self.assertEqual(Lesson.objects.filter(topic=topic).count(), 6)
+        self.assertEqual(Question.objects.filter(lesson_id="a2-swiatlo-reading-check").count(), 5)
         self.assertEqual(Question.objects.filter(lesson_id="housing-grammar").count(), 7)
         self.assertEqual(Question.objects.filter(lesson_id="housing-quiz").count(), 8)
         self.assertEqual(Question.objects.filter(lesson_id="housing-reading-check").count(), 5)
@@ -442,7 +443,7 @@ class A2HousingServicesContentTests(TestCase):
             [topic["id"] for topic in a2_topics[:3]],
             ["past-weekend", "travel-plans", "housing-services"],
         )
-        self.assertEqual([len(topic["lessons"]) for topic in a2_topics[:3]], [5, 5, 5])
+        self.assertEqual([len(topic["lessons"]) for topic in a2_topics[:3]], [5, 5, 6])
 
 
 class A2WorkContentTests(TestCase):
@@ -473,7 +474,8 @@ class A2ShoppingReturnsContentTests(TestCase):
     def test_shopping_returns_is_fifth_complete_a2_topic(self):
         topic = Topic.objects.get(id="shopping-returns")
         self.assertEqual(topic.position, 4)
-        self.assertEqual(Lesson.objects.filter(topic=topic).count(), 5)
+        self.assertEqual(Lesson.objects.filter(topic=topic).count(), 6)
+        self.assertEqual(Question.objects.filter(lesson_id="a2-paczka-reading-check").count(), 5)
         self.assertEqual(Question.objects.filter(lesson_id="returns-grammar").count(), 5)
         self.assertEqual(Question.objects.filter(lesson_id="returns-quiz").count(), 8)
         self.assertEqual(Question.objects.filter(lesson_id="returns-reading-check").count(), 5)

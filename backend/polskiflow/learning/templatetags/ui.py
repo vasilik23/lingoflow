@@ -41,6 +41,11 @@ for _message in json.loads((Path(__file__).resolve().parents[2] / "localization/
     _PATTERNS.append((re.compile(_regex), _message))
 
 
+@lru_cache(maxsize=1)
+def _a2_reading_support():
+    return json.loads((Path(__file__).resolve().parents[2] / "localization/reading_a2_support.json").read_text())
+
+
 @register.filter
 def ui_text(value):
     if not isinstance(value, str) or get_language() not in {"pl", "en"}:
@@ -52,6 +57,9 @@ def ui_text(value):
     translated = gettext(normalized)
     if translated != normalized:
         return translated
+    supplemental = _a2_reading_support()["messages"].get(normalized, {}).get(get_language())
+    if supplemental:
+        return supplemental
     counted = re.fullmatch(r"(\d+) (урок|урока|уроков|тема|темы|тем|слово|слова|слов|попытка|попытки|попыток)\b(.*)", value)
     if counted:
         count, unit, suffix = counted.groups()
@@ -136,7 +144,8 @@ def learning_markup(value):
 
 @lru_cache(maxsize=1)
 def _english_readings():
-    return json.loads((Path(__file__).resolve().parents[2] / "localization/reading_english.json").read_text())
+    base = json.loads((Path(__file__).resolve().parents[2] / "localization/reading_english.json").read_text())
+    return {**base, **_a2_reading_support()["english_paragraphs"]}
 
 
 @register.filter

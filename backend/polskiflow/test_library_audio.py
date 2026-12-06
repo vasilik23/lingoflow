@@ -18,7 +18,7 @@ class LibraryAudioTests(SimpleTestCase):
     def test_every_file_matches_manifest(self):
         root = Path(__file__).parent / 'learning/static'
         clips = manifest()
-        self.assertEqual(len(clips), 73)
+        self.assertEqual(len(clips), 75)
         self.assertEqual({str(path.relative_to(root)) for path in (root / 'polskiflow/audio/library').glob('*.m4a')},
                          {clip['path'] for clip in clips.values()})
         for clip in clips.values():
@@ -37,6 +37,6 @@ class LibraryAudioTests(SimpleTestCase):
 class ReadingAudioCoverageTests(TestCase):
     def test_all_migrated_readings_have_matching_audio(self):
         texts = ReadingText.objects.filter(is_active=True)
-        self.assertEqual(texts.count(), 70)
+        self.assertEqual(texts.count(), 72)
         for text in texts:
             self.assertIsNotNone(audio_url(f'reading-{text.id}', ' '.join(text.paragraphs)), text.id)

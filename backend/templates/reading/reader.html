@@ -42,6 +42,19 @@
           </section>
         {% endif %}
       {% endwith %}
+      {% if reading_self_check %}
+        <section class="card reading-self-check" aria-labelledby="reading-self-check-title">
+          <p class="eyebrow">{% translate "После чтения" %}</p>
+          <h2 id="reading-self-check-title">{% translate "Проверь понимание текста" %}</h2>
+          {% for item in reading_self_check %}
+            <p id="reading-question-{{ forloop.counter }}" lang="pl">{{ item.question }}</p>
+            <details class="study-answer">
+              <summary aria-describedby="reading-question-{{ forloop.counter }}">{% translate "Показать ответ" %}</summary>
+              <p lang="pl">{{ item.answer }}</p>
+            </details>
+          {% endfor %}
+        </section>
+      {% endif %}
       {% if comprehension_task %}
         <section class="card reading-check-card" aria-labelledby="reading-check-title">
           <span class="reading-check-icon" aria-hidden="true">{% include 'components/icon.html' with name='check' %}</span>

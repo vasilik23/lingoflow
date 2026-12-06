@@ -10,13 +10,13 @@
   </header>
   <section aria-labelledby="texts-title">
     <div class="section-heading"><div><p class="eyebrow">{% translate "По уровню" %}</p><h2 id="texts-title">{% translate "Учебные тексты" %}</h2></div></div>
-    <details class="card filter-panel"{% if reading_filters_active %} open{% endif %}>
-      <summary>{% translate "Фильтры" %}<span class="level-badge">{{ selected_reading_level|ui_text }}</span></summary>
     <nav class="reading-level-tabs" aria-label="{% translate "Уровень учебных текстов" %}">
       {% for level in reading_levels %}
         <a href="{{ level.href }}"{% if selected_reading_level == level.id %} aria-current="page"{% endif %}>{{ level.id|ui_text }}</a>
       {% endfor %}
     </nav>
+    <details class="card filter-panel"{% if reading_filters_active %} open{% endif %}>
+      <summary>{% translate "Фильтры" %}</summary>
     <form class="catalog-filters reading-filters" method="get" action="{% url 'reading-library' %}" role="search">
       <input type="hidden" name="level" value="{{ selected_reading_level }}">
       <div class="catalog-search-field">
