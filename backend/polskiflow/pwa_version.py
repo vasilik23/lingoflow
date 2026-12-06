@@ -37,6 +37,7 @@ def current_shell_version() -> str:
         "polskiflow/learning/static/polskiflow/spanish-mission.js",
         "polskiflow/learning/static/polskiflow/spanish-phrase-builder.js",
         "polskiflow/learning/static/polskiflow/spanish-listening-gap.js",
+        "polskiflow/learning/static/polskiflow/spanish-roleplay.js",
         "polskiflow/learning/static/polskiflow/audio/spanish/manifest.json",
         "polskiflow/learning/static/polskiflow/i18n-pl.js",
         "locale/pl/LC_MESSAGES/django.mo",

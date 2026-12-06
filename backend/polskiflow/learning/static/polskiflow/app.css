@@ -1770,6 +1770,14 @@ section.run-review > h2, .run-review-source > h2 { font-size: 1.1rem; }
 .study-phrase-builder .study-gap-line { display: block; min-height: 0; margin-block: .6rem; padding: .65rem; line-height: 1.5; }
 .study-phrase-builder .placement-option:has(input:checked) { border-color: var(--primary); background: var(--primary-soft); }
 
+.study-roleplay-turns { display: grid; gap: .45rem; list-style: none; margin: .65rem 0; padding: 0; }
+.study-roleplay-turns > li { display: grid; gap: .15rem; min-width: 0; width: fit-content; max-width: 94%; padding: .5rem .65rem; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--surface); overflow-wrap: anywhere; }
+.study-roleplay-turns > li[data-speaker="you"] { justify-self: end; border-color: var(--primary); background: var(--primary-soft); }
+.study-roleplay-turns strong { color: var(--muted); font-size: .78rem; }
+.study-roleplay-choices { display: grid; gap: .4rem; margin-block-start: .4rem; }
+.study-roleplay-choices button { width: 100%; justify-content: flex-start; text-align: start; white-space: normal; overflow-wrap: anywhere; }
+
+
 
 /* Course identity, action rows, and reading order share the same spacing. */
 .study-overview { min-width: 0; gap: .85rem; }
