@@ -3,11 +3,11 @@ import json
 from datetime import datetime, timezone, timedelta
 from urllib.error import HTTPError, URLError
 from urllib.parse import urlencode
-from urllib.request import urlopen
 from django.conf import settings
 from django.utils import timezone as django_timezone
 from polskiflow.b1_mock_store import _configured, _request, ATTEMPT_LABELS
 from polskiflow.domain.b1_exam_simulation import B1_SIMULATION_PARTS
+from polskiflow.supabase_http import supabase_urlopen as urlopen
 
 
 def aggregate_results(results):

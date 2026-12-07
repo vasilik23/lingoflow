@@ -2,10 +2,9 @@
 import json
 from urllib.error import HTTPError, URLError
 from urllib.parse import urlencode
-from urllib.request import urlopen
-
 from django.conf import settings
 from polskiflow.b1_mock_store import _configured, _request
+from polskiflow.supabase_http import supabase_urlopen as urlopen
 
 FIELD = 'practice_exclude_remote_work'
 

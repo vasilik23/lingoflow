@@ -2,9 +2,11 @@
 
 import json
 from urllib.error import HTTPError, URLError
-from urllib.request import Request, urlopen
+from urllib.request import Request
 
 from django.conf import settings
+
+from polskiflow.supabase_http import supabase_urlopen as urlopen
 
 
 def consume_distributed_api_mutation(access_token: str | None, action: str) -> tuple[bool, int] | None:

@@ -1,11 +1,13 @@
 """Coalesced, acknowledged activity stamps; never keep request paths or tokens."""
 import json
 from urllib.error import HTTPError, URLError
-from urllib.request import Request, urlopen
+from urllib.request import Request
 from uuid import UUID
 
 from django.conf import settings
 from django.core.cache import cache
+
+from polskiflow.supabase_http import supabase_urlopen as urlopen
 
 
 def record_activity(token, user_id):

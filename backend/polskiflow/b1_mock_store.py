@@ -4,9 +4,11 @@ from datetime import datetime
 import json
 from urllib.error import HTTPError, URLError
 from urllib.parse import urlencode
-from urllib.request import Request, urlopen
+from urllib.request import Request
 
 from django.conf import settings
+
+from polskiflow.supabase_http import supabase_urlopen as urlopen
 
 ATTEMPT_LABELS = {
     "b1-weekly-v1": "Вариант 1",

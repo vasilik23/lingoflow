@@ -3,12 +3,13 @@
 import json
 from urllib.error import HTTPError, URLError
 from urllib.parse import urlencode
-from urllib.request import Request, urlopen
+from urllib.request import Request
 
 from django.conf import settings
 from django.utils.dateparse import parse_datetime
 
 from polskiflow.b1_mock_store import ATTEMPT_LABELS
+from polskiflow.supabase_http import supabase_urlopen as urlopen
 
 
 SECTION_LABELS = {

@@ -7,11 +7,12 @@ import time
 import uuid
 from datetime import datetime, timezone
 from urllib.error import HTTPError, URLError
-from urllib.request import Request, urlopen
+from urllib.request import Request
 
 from django.conf import settings
 from django.shortcuts import render
 from polskiflow.domain.lesson_state import sign_lesson_state
+from polskiflow.supabase_http import supabase_urlopen as urlopen
 
 
 def configured():

@@ -4,12 +4,12 @@ from datetime import datetime
 from django.utils import formats, timezone
 from urllib.error import HTTPError, URLError
 from urllib.parse import urlencode
-from urllib.request import urlopen
 from uuid import UUID
 
 from django.conf import settings
 from polskiflow.b1_mock_store import _configured, _request
 from polskiflow.domain.b2_listening_followup import FIELDS, MATERIAL, VERSION
+from polskiflow.supabase_http import supabase_urlopen as urlopen
 
 
 def load_listening_results(token, owner, attempt_id=None):

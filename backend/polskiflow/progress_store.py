@@ -1,12 +1,16 @@
 """RLS-aware persistence through the Supabase Data API."""
 
+import hashlib
 import json
+import threading
+from contextlib import contextmanager
+from contextvars import ContextVar
 from dataclasses import dataclass
 from datetime import datetime, timedelta, timezone
 from functools import partial
 from urllib.error import HTTPError, URLError
 from urllib.parse import urlencode
-from urllib.request import Request, urlopen
+from urllib.request import Request
 
 from django.conf import settings
 
@@ -14,6 +18,94 @@ from polskiflow.domain.progress import current_streak
 from polskiflow.domain.lesson_results import LessonResult
 from polskiflow.domain.daily_goal import minutes_from_legacy_lessons, legacy_lessons_from_minutes
 from polskiflow.parallel_reads import parallel_reads
+from polskiflow.supabase_http import supabase_urlopen as urlopen
+
+_PROFILE_DASHBOARD_SELECT = "display_name,level,daily_goal_lessons,daily_goal_minutes"
+
+
+class _RequestReadScope:
+    """Thread-safe single-request read coalescer (never shared across requests)."""
+
+    def __init__(self) -> None:
+        self._lock = threading.Lock()
+        self._entries: dict[tuple, list[dict]] = {}
+        self._inflight: dict[tuple, threading.Event] = {}
+
+    def get_or_load(self, key: tuple, loader) -> list[dict] | None:
+        while True:
+            with self._lock:
+                if key in self._entries:
+                    return [dict(row) for row in self._entries[key]]
+                inflight = self._inflight.get(key)
+                if inflight is None:
+                    event = threading.Event()
+                    self._inflight[key] = event
+                    break
+            inflight.wait()
+            with self._lock:
+                if key in self._entries:
+                    return [dict(row) for row in self._entries[key]]
+            # Leader failed or scope was invalidated while waiting; retry directly.
+            return loader()
+
+        try:
+            rows = loader()
+            if rows is not None:
+                snapshot = [dict(row) if isinstance(row, dict) else row for row in rows]
+                with self._lock:
+                    # Only store if this flight is still active (not invalidated mid-flight).
+                    if self._inflight.get(key) is event:
+                        self._entries[key] = snapshot
+            return rows
+        finally:
+            with self._lock:
+                if self._inflight.get(key) is event:
+                    self._inflight.pop(key, None)
+            event.set()
+
+    def peek(self, key: tuple) -> list[dict] | None:
+        with self._lock:
+            rows = self._entries.get(key)
+            return [dict(row) for row in rows] if rows is not None else None
+
+    def invalidate(self) -> None:
+        with self._lock:
+            self._entries.clear()
+            events = list(self._inflight.values())
+            self._inflight.clear()
+        for event in events:
+            event.set()
+
+
+_REQUEST_READ_SCOPE: ContextVar[_RequestReadScope | None] = ContextVar(
+    "polskiflow_progress_read_scope", default=None
+)
+
+
+@contextmanager
+def request_read_scope():
+    """Activate request-local read coalescing for the duration of one HTTP request."""
+    token = _REQUEST_READ_SCOPE.set(_RequestReadScope())
+    try:
+        yield
+    finally:
+        _REQUEST_READ_SCOPE.reset(token)
+
+
+def invalidate_request_read_scope() -> None:
+    scope = _REQUEST_READ_SCOPE.get()
+    if scope is not None:
+        scope.invalidate()
+
+
+def _scope_key(table: str, query: dict[str, str], access_token: str) -> tuple:
+    token_digest = hashlib.sha256(access_token.encode("utf-8")).hexdigest()
+    return (
+        settings.SUPABASE_URL.rstrip("/"),
+        token_digest,
+        table,
+        tuple(sorted(query.items())),
+    )
 
 
 @dataclass(frozen=True)
@@ -68,6 +160,17 @@ def load_profile_level(access_token: str | None, user_id: str) -> str | None:
     """Read only the caller's saved course level for standalone practice."""
     if not _configured(access_token):
         return None
+    scope = _REQUEST_READ_SCOPE.get()
+    if scope is not None:
+        dashboard_profile_key = _scope_key(
+            "profiles",
+            {"select": _PROFILE_DASHBOARD_SELECT, "id": f"eq.{user_id}", "limit": "1"},
+            access_token,
+        )
+        cached_rows = scope.peek(dashboard_profile_key)
+        if cached_rows is not None:
+            level = cached_rows[0].get("level") if cached_rows and isinstance(cached_rows[0], dict) else None
+            return level if isinstance(level, str) else None
     rows = _get_rows(
         "profiles", {"select": "level", "id": f"eq.{user_id}", "limit": "1"}, access_token
     )
@@ -89,7 +192,7 @@ def load_dashboard_progress(
         partial(
             _get_rows,
             "profiles",
-            {"select": "display_name,level,daily_goal_lessons,daily_goal_minutes", "id": f"eq.{user_id}", "limit": "1"},
+            {"select": _PROFILE_DASHBOARD_SELECT, "id": f"eq.{user_id}", "limit": "1"},
             access_token,
         ),
         partial(
@@ -270,6 +373,8 @@ def save_lesson_completion_result(
     try:
         with urlopen(request, timeout=settings.SUPABASE_AUTH_TIMEOUT) as response:
             saved = response.status in (200, 201, 204)
+            if saved:
+                invalidate_request_read_scope()
             return CompletionSaveResult(saved=saved, retryable=response.status >= 500)
     except HTTPError as error:
         return CompletionSaveResult(saved=False, retryable=error.code >= 500)
@@ -310,7 +415,10 @@ def record_lesson_result_event(
             stored = json.load(response)
     except (HTTPError, URLError, TimeoutError, json.JSONDecodeError):
         return None
-    return stored if isinstance(stored, dict) else None
+    if isinstance(stored, dict):
+        invalidate_request_read_scope()
+        return stored
+    return None
 
 
 def save_profile_settings(
@@ -342,26 +450,35 @@ def save_profile_settings(
     )
     try:
         with urlopen(request, timeout=settings.SUPABASE_AUTH_TIMEOUT) as response:
-            return response.status in (200, 204)
+            saved = response.status in (200, 204)
+            if saved:
+                invalidate_request_read_scope()
+            return saved
     except (HTTPError, URLError, TimeoutError):
         return False
 
 
 def _get_rows(table: str, query: dict[str, str], access_token: str) -> list[dict] | None:
-    request = Request(
-        f"{settings.SUPABASE_URL.rstrip('/')}/rest/v1/{table}?{urlencode(query)}",
-        headers={
-            "apikey": settings.SUPABASE_ANON_KEY,
-            "Authorization": f"Bearer {access_token}",
-            "Accept": "application/json",
-        },
-    )
-    try:
-        with urlopen(request, timeout=settings.SUPABASE_AUTH_TIMEOUT) as response:
-            rows = json.load(response)
-            return rows if isinstance(rows, list) else None
-    except (HTTPError, URLError, TimeoutError, json.JSONDecodeError):
-        return None
+    def _fetch() -> list[dict] | None:
+        request = Request(
+            f"{settings.SUPABASE_URL.rstrip('/')}/rest/v1/{table}?{urlencode(query)}",
+            headers={
+                "apikey": settings.SUPABASE_ANON_KEY,
+                "Authorization": f"Bearer {access_token}",
+                "Accept": "application/json",
+            },
+        )
+        try:
+            with urlopen(request, timeout=settings.SUPABASE_AUTH_TIMEOUT) as response:
+                rows = json.load(response)
+                return rows if isinstance(rows, list) else None
+        except (HTTPError, URLError, TimeoutError, json.JSONDecodeError):
+            return None
+
+    scope = _REQUEST_READ_SCOPE.get()
+    if scope is None:
+        return _fetch()
+    return scope.get_or_load(_scope_key(table, query, access_token), _fetch)
 
 
 def _configured(access_token: str | None) -> bool:
