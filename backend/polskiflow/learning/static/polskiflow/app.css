@@ -1121,7 +1121,6 @@ button:disabled { cursor: not-allowed; }
 .filter-panel > summary { cursor: pointer; font-weight: 800; min-height: 44px; align-content: center; }
 .filter-panel > summary .level-badge { margin-left: .75rem; }
 .filter-panel .catalog-filters { margin-top: 1rem; padding: 0; border: 0; box-shadow: none; }
-.news-entry { gap: .45rem; }
 .mock-question label:has(input:checked) { border-color: var(--primary); background: var(--primary-soft); }
 .mock-feedback { display: grid; gap: .2rem; padding: .75rem; border-radius: .75rem; font-size: .86rem; }
 .mock-feedback.correct { background: var(--green-soft); }
@@ -2573,6 +2572,10 @@ section.run-review > h2, .run-review-source > h2 { font-size: 1.1rem; }
   border-radius: var(--radius-control); background: var(--primary-soft); color: var(--primary-dark);
 }
 .materials-icon .ui-icon { width: 1.12rem; height: 1.12rem; }
+.materials-screen .news-entry {
+  max-width: 33rem; padding: .8rem; border-color: var(--segment-active-border);
+}
+.materials-screen .news-entry:hover { border-color: var(--primary); }
 .materials-card { display: grid; gap: .55rem; padding: .8rem; }
 .materials-card form { justify-self: end; }
 .materials-actions, .materials-jump { display: flex; flex-wrap: wrap; gap: .45rem; }

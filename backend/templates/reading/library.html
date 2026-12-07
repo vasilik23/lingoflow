@@ -7,9 +7,11 @@
   {% translate "Короткие адаптированные истории с переводом слов по нажатию." as page_description %}
   {% include "partials/practice_screen_header.html" with title=page_title eyebrow="Czytelnia" description=page_description icon="reading" level_settings=True %}
   {% include "partials/learn_navigation.html" with active="reading" %}
-  <div class="materials-actions">
-    <a class="compact-button secondary news-entry" href="{% url 'news-library' %}">{% translate "Свежие новости →" %}</a>
-  </div>
+  <a class="card materials-row news-entry" href="{% url 'news-library' %}">
+    <span class="materials-icon" aria-hidden="true">{% include "components/icon.html" with name="news" %}</span>
+    <span><strong>{% translate "Новости на польском" %}</strong><small>{% translate "Свежие заголовки из польских RSS по разным темам." %}</small></span>
+    {% include "components/icon.html" with name="chevron" %}
+  </a>
   <section aria-labelledby="texts-title">
     <div class="section-heading"><div><p class="eyebrow">{% translate "Уровень" %} {{ selected_reading_level|ui_text }}</p><h2 id="texts-title">{% translate "Учебные тексты" %}</h2></div></div>
     <div class="reading-filter-controls">

@@ -234,7 +234,12 @@ class ReadingViewsTests(TestCase):
         self.assertNotContains(response, "Historia A2")
         self.assertContains(response, "Тестовый рассказ")
         self.assertNotContains(response, "Свежие новости</h2>")
-        self.assertContains(response, 'href="/news/">Свежие новости →</a>')
+        content = response.content.decode()
+        entry = '<a class="card materials-row news-entry" href="/news/">'
+        self.assertContains(response, entry, count=1)
+        self.assertContains(response, "<strong>Новости на польском</strong>", count=1)
+        self.assertLess(content.index(entry), content.index('id="texts-title"'))
+        self.news_mock.assert_not_called()
         self.assertNotContains(response, 'href="/dictionary/">Мой словарь →</a>')
         self.assertContains(response, 'href="/profile/?next=%2Freading%2F#profile-course-level"')
         self.assertEqual(response.context["selected_reading_level"], "A1")
@@ -363,7 +368,8 @@ class ReadingViewsTests(TestCase):
         self.assertContains(response, 'target="_blank" rel="noopener noreferrer"')
         self.assertContains(response, 'href="/learn/" class="nav-link active"')
         self.assertNotContains(response, '<span>Новости</span>')
-        self.assertContains(response, 'href="/reading/">Учебные тексты</a>')
+        self.assertContains(response, 'class="back-button" href="/reading/" aria-label="Учебные тексты"', count=1)
+        self.assertContains(response, 'href="/reading/"', count=1)
 
     def test_news_tab_preserves_unavailable_feed_behavior(self):
         response = self.client.get("/news/")
