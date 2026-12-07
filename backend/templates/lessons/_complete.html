@@ -4,7 +4,7 @@
     <span class="complete-icon" aria-hidden="true">{% include 'components/icon.html' with name='check' %}</span>
     <div>
       <p class="eyebrow">{{ completed_lesson_title|ui_text }}</p>
-      <h1>{% translate "Урок завершён" %}</h1>
+      {% if is_partial %}<h2 class="lesson-complete-title">{% translate "Урок завершён" %}</h2>{% else %}<h1 class="lesson-complete-title">{% translate "Урок завершён" %}</h1>{% endif %}
     </div>
   </header>
   <div class="lesson-result-score">

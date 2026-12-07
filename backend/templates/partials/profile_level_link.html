@@ -1,2 +1,2 @@
 {% load i18n %}
-<a class="profile-level-link" href="{% url 'profile' %}#profile-course-level">{% include 'components/icon.html' with name='settings' %}<span>{% translate "Настройки обучения" %}</span></a>
+<a class="profile-level-link" href="{% url 'profile' %}{% if request.path %}?next={{ request.path|urlencode:"" }}{% endif %}#profile-course-level">{% include 'components/icon.html' with name='settings' %}<span>{% translate "Настройки обучения" %}</span></a>

@@ -14,6 +14,9 @@
   {% include "partials/practice_screen_header.html" with title=practice_title eyebrow=practice_label level=selected_writing_level icon="write" back_url=practice_url back_label=practice_label secondary_url=course_target secondary_label=course_label level_settings=True %}
   {% endwith %}
   {% endwith %}
+  {% if c1_c2_fallback_level %}
+    <p class="level-fallback-notice" role="status">{% translate "Тренажёры для уровней C1–C2 ещё в разработке — пока показываем практику B2." %}</p>
+  {% endif %}
 
   <section class="card writing-workspace" aria-label="{% translate "Редактор письменного ответа" %}">
     <div class="writing-selection"><label for="writing-prompt">{% translate "Выбери задание" %}</label>

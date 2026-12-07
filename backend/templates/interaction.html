@@ -9,19 +9,43 @@
   {% translate "Практика A1–B2" as practice_eyebrow %}
   {% url "course" as course_url %}
   {% translate "К курсу" as course_label %}
-  {% with course_target=course_url|add:"?level=B1" %}
   {% translate "Выбирай реплику, которая помогает договориться, сохраняет смысл и учитывает адресата." as practice_description %}
-  {% include "partials/practice_screen_header.html" with title=practice_title eyebrow=practice_eyebrow icon="speak" back_url=practice_url back_label=practice_label secondary_url=course_target secondary_label=course_label description=practice_description %}
-  {% endwith %}
+  {% if interaction_course_level %}
+    {% with level_fragment="?level="|add:interaction_course_level %}
+    {% with course_target=course_url|add:level_fragment %}
+    {% if active_interaction_level == "all" %}
+      {% include "partials/practice_screen_header.html" with title=practice_title eyebrow=practice_eyebrow icon="speak" back_url=practice_url back_label=practice_label secondary_url=course_target secondary_label=course_label description=practice_description level_settings=True %}
+    {% else %}
+      {% include "partials/practice_screen_header.html" with title=practice_title eyebrow=practice_label level=active_interaction_level icon="speak" back_url=practice_url back_label=practice_label secondary_url=course_target secondary_label=course_label description=practice_description level_settings=True %}
+    {% endif %}
+    {% endwith %}
+    {% endwith %}
+  {% else %}
+    {% if active_interaction_level == "all" %}
+      {% include "partials/practice_screen_header.html" with title=practice_title eyebrow=practice_eyebrow icon="speak" back_url=practice_url back_label=practice_label secondary_url=course_url secondary_label=course_label description=practice_description level_settings=True %}
+    {% else %}
+      {% include "partials/practice_screen_header.html" with title=practice_title eyebrow=practice_label level=active_interaction_level icon="speak" back_url=practice_url back_label=practice_label secondary_url=course_url secondary_label=course_label description=practice_description level_settings=True %}
+    {% endif %}
+  {% endif %}
+  {% if c1_c2_fallback_level %}
+    <p class="level-fallback-notice" role="status">{% translate "Тренажёры для уровней C1–C2 ещё в разработке — пока показываем практику B2." %}</p>
+  {% endif %}
+  <nav class="listening-level-switcher" aria-label="{% translate "Уровень практики" %}">
+    <a class="compact-button{% if active_interaction_level != 'all' %} secondary{% endif %}" href="{% url 'interaction-practice' %}?level=all"{% if active_interaction_level == 'all' %} aria-current="page"{% endif %}>{% translate "Все" %}</a>
+    {% for lvl in interaction_levels %}
+      <a class="compact-button{% if active_interaction_level != lvl %} secondary{% endif %}" href="{% url 'interaction-practice' %}?level={{ lvl }}"{% if active_interaction_level == lvl %} aria-current="page"{% endif %}>{{ lvl|ui_text }}</a>
+    {% endfor %}
+  </nav>
 
   <details class="exercise-support interaction-note">
     <summary>{% include "components/icon.html" with name="shield" %}<strong>{% translate "Как работает тренажёр" %}</strong>{% include "components/icon.html" with name="chevron" %}</summary>
     <p>{% translate "Здесь проверяется выбор ответа в конкретной ситуации. Это практика с прозрачными объяснениями, а не экзамен, сертификат или полная оценка языкового уровня." %}</p>
   </details>
 
+  {% if speaking_scenarios %}
   <section class="speaking-practice" id="speaking-practice" aria-labelledby="speaking-title">
     <header class="section-heading interaction-sequence-heading">
-      <div><p class="eyebrow">{% translate "Устная часть B1" %}</p><h2 id="speaking-title">{% translate "Ответь вслух за 2–3 минуты" %}</h2></div>
+      <div><p class="eyebrow">{% if active_interaction_level == "B1" %}{% translate "Устная часть B1" %}{% elif active_interaction_level == "all" %}{% translate "Устная практика" %} · A1–B1{% else %}{% translate "Устная практика" %} {{ active_interaction_level|ui_text }}{% endif %}</p><h2 id="speaking-title">{% translate "Ответь вслух за 2–3 минуты" %}</h2></div>
       <p class="muted">{% translate "45 секунд на план, затем запись и самостоятельная проверка." %}</p>
     </header>
     <details class="exercise-support speaking-privacy-note">
@@ -61,6 +85,7 @@
       <div data-speaking-history-list></div>
     </section>
   </section>
+  {% endif %}
 
   {% if error %}<div class="card interaction-error" role="alert"><strong>{% translate "Ответ не проверен" %}</strong><p>{{ error|ui_text }}</p></div>{% endif %}
 
@@ -70,7 +95,7 @@
         <header><span>{{ scenario.level|ui_text }}</span><span>{% if scenario.mode == "Медиация" %}{% translate "Передай смысл" %}{% else %}{{ scenario.mode|ui_text }}{% endif %}</span></header>
         <h2>{{ scenario.title|ui_text }}</h2>
         <p>{{ scenario.situation|ui_text }}</p>
-        <form method="post" action="{% url 'interaction-practice' %}#scenario-{{ scenario.id }}">
+        <form method="post" action="{% url 'interaction-practice' %}{% if requested_level_query %}?level={{ requested_level_query }}{% endif %}#scenario-{{ scenario.id }}">
           {% csrf_token %}
           <input type="hidden" name="scenario_id" value="{{ scenario.id }}">
           <input type="hidden" name="task_type" value="choice">
@@ -112,7 +137,7 @@
         <header><span>{{ scenario.level|ui_text }}</span><span>{{ scenario.mode|ui_text }}</span><span>{% translate "Последовательность" %}</span></header>
         <h2>{{ scenario.title|ui_text }}</h2>
         <p>{{ scenario.situation|ui_text }}</p>
-        <form method="post" action="{% url 'interaction-practice' %}#scenario-{{ scenario.id }}">
+        <form method="post" action="{% url 'interaction-practice' %}{% if requested_level_query %}?level={{ requested_level_query }}{% endif %}#scenario-{{ scenario.id }}">
           {% csrf_token %}
           <input type="hidden" name="scenario_id" value="{{ scenario.id }}">
           <input type="hidden" name="task_type" value="sequence">
@@ -152,6 +177,7 @@
     {% endfor %}
   </div>
 
+  {% if free_production_scenarios %}
   <header class="section-heading interaction-sequence-heading" id="free-production">
     <div><p class="eyebrow">{% translate "Свободная практика" %}</p><h2>{% translate "Сформулируй ответ самостоятельно" %}</h2></div>
     <p class="muted">{% translate "Черновик остаётся только в этом браузере. Он не отправляется на сервер и не оценивается автоматически." %}</p>
@@ -178,6 +204,7 @@
       </article>
     {% endfor %}
   </div>
+  {% endif %}
 {% endblock %}
 {% block scripts %}
 <script src="{% static 'polskiflow/speaking-dialogue.js' %}?shell={{ pwa_shell_version }}" defer></script>
@@ -235,6 +262,7 @@
       }
 
       async function renderRecordingHistory() {
+        if (!historyList || !historyEmpty || !historyWarning) return;
         historyUrls.splice(0).forEach(function (url) { URL.revokeObjectURL(url); });
         historyList.replaceChildren();
         historyWarning.hidden = true;

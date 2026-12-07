@@ -15,6 +15,14 @@
   {% with course_target=course_url %}
   {% include "partials/practice_screen_header.html" with title=practice_title eyebrow=practice_eyebrow icon="audio" back_url=practice_url back_label=practice_label secondary_url=course_target secondary_label=course_label level_settings=True %}
   {% endwith %}
+  {% if c1_c2_fallback_level %}
+    <p class="level-fallback-notice" role="status">{% translate "Тренажёры для уровней C1–C2 ещё в разработке — пока показываем практику B2." %}</p>
+  {% endif %}
+  <nav class="listening-level-switcher" aria-label="{% translate "Уровень аудирования" %}">
+    <a class="compact-button{% if listening_active_section != 'a1-a2-listening' and listening_active_section != 'listening-words' %} secondary{% endif %}" href="#a1-a2-listening" data-listening-switch="a1-a2-listening"{% if listening_active_section == 'a1-a2-listening' or listening_active_section == 'listening-words' %} aria-current="location"{% endif %}>A1–A2</a>
+    <a class="compact-button{% if listening_active_section != 'b1-listening' %} secondary{% endif %}" href="#b1-listening" data-listening-switch="b1-listening"{% if listening_active_section == 'b1-listening' %} aria-current="location"{% endif %}>B1</a>
+    <a class="compact-button{% if listening_active_section != 'b2-listening' %} secondary{% endif %}" href="#b2-listening" data-listening-switch="b2-listening"{% if listening_active_section == 'b2-listening' %} aria-current="location"{% endif %}>B2</a>
+  </nav>
   {% if submitted %}
     <section class="card listening-result" aria-live="polite"><strong>{{ score|ui_text }} / {{ listening_items|length|ui_text }}</strong><span>{% if score == listening_items|length %}{% translate "Все слова распознаны" %}{% else %}{% translate "Можно прослушать ещё раз и повторить" %}{% endif %}</span></section>
   {% endif %}

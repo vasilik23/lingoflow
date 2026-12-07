@@ -4,7 +4,7 @@ from django.http import HttpRequest, HttpResponse
 from django.shortcuts import render
 from django.views.decorators.http import require_http_methods
 
-from polskiflow.auth_views import require_browser_user
+from polskiflow.auth_views import PROFILE_LEVELS, require_browser_user
 from polskiflow.domain.interaction_scenarios import (
     FREE_PRODUCTION_SCENARIOS,
     SPEAKING_SCENARIOS,
@@ -13,6 +13,28 @@ from polskiflow.domain.interaction_scenarios import (
     validate_answer,
     validate_sequence_answer,
 )
+from polskiflow.progress_store import load_profile_level
+
+
+INTERACTION_LEVELS = ("A1", "A2", "B1", "B2")
+
+
+def _resolve_interaction_level(request: HttpRequest) -> tuple[str, str, str, str]:
+    """Return (active_level, course_level, requested_query, c1_c2_fallback)."""
+    requested = request.GET.get("level", "").strip().upper()
+    if requested == "ALL":
+        return "all", "", "all", ""
+    if requested in PROFILE_LEVELS:
+        active = "B2" if requested in {"C1", "C2"} else requested
+        fallback = requested if requested in {"C1", "C2"} else ""
+        return active, requested, requested, fallback
+    saved = load_profile_level(request.supabase_access_token, request.supabase_user.id)
+    saved_upper = saved.upper() if isinstance(saved, str) else ""
+    if saved_upper in PROFILE_LEVELS:
+        active = "B2" if saved_upper in {"C1", "C2"} else saved_upper
+        fallback = saved_upper if saved_upper in {"C1", "C2"} else ""
+        return active, saved_upper, "", fallback
+    return "all", "", "", ""
 
 
 @require_browser_user
@@ -72,14 +94,35 @@ def interaction_practice(request: HttpRequest) -> HttpResponse:
                         blocks_by_id[block_id] for block_id in scenario.correct_order
                     )
 
+    active_level, course_level, requested_level_query, c1_c2_fallback_level = (
+        _resolve_interaction_level(request)
+    )
+    if (
+        result is not None
+        and active_level != "all"
+        and result["scenario"].level in INTERACTION_LEVELS
+        and result["scenario"].level != active_level
+    ):
+        active_level = result["scenario"].level
+
+    def _for_level(items):
+        if active_level == "all":
+            return items
+        return tuple(item for item in items if item.level == active_level)
+
     return render(
         request,
         "interaction.html",
         {
-            "scenarios": SCENARIOS,
-            "sequence_scenarios": SEQUENCE_SCENARIOS,
-            "free_production_scenarios": FREE_PRODUCTION_SCENARIOS,
-            "speaking_scenarios": SPEAKING_SCENARIOS,
+            "scenarios": _for_level(SCENARIOS),
+            "sequence_scenarios": _for_level(SEQUENCE_SCENARIOS),
+            "free_production_scenarios": _for_level(FREE_PRODUCTION_SCENARIOS),
+            "speaking_scenarios": _for_level(SPEAKING_SCENARIOS),
+            "interaction_levels": INTERACTION_LEVELS,
+            "active_interaction_level": active_level,
+            "interaction_course_level": course_level,
+            "requested_level_query": requested_level_query,
+            "c1_c2_fallback_level": c1_c2_fallback_level,
             "result": result,
             "error": error,
         },

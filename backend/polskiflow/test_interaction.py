@@ -75,7 +75,7 @@ class InteractionScenarioTests(TestCase):
         response = self.client.get("/interaction/")
 
         self.assertEqual(len(SPEAKING_SCENARIOS), 6)
-        self.assertContains(response, "Устная часть B1")
+        self.assertContains(response, "Устная практика")
         self.assertContains(response, "Pytanie o drogę")
         self.assertContains(response, "Wizyta u lekarza")
         self.assertContains(response, "45 секунд на план")

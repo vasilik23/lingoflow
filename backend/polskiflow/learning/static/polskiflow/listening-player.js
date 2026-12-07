@@ -35,6 +35,13 @@
         if (opened && link.getAttribute('href') === '#' + opened.id) link.setAttribute('aria-current', 'location');
         else link.removeAttribute('aria-current');
       });
+      const activeSwitchId = opened && opened.id === 'listening-words' ? 'a1-a2-listening' : opened?.id;
+      document.querySelectorAll('[data-listening-switch]').forEach(link => {
+        const isCurrent = Boolean(activeSwitchId && link.dataset.listeningSwitch === activeSwitchId);
+        link.classList.toggle('secondary', !isCurrent);
+        if (isCurrent) link.setAttribute('aria-current', 'location');
+        else link.removeAttribute('aria-current');
+      });
     };
     const initial = levels.find(section => section.id === selected.value) || levels[0];
     levels.forEach(section => { section.hidden = section !== initial; });
@@ -44,9 +51,10 @@
       sync();
     };
     selected.form.classList.add('listening-enhanced');
-    document.querySelectorAll('.listening-format-link a').forEach(link => {
+    document.querySelectorAll('.listening-format-link a, [data-listening-switch]').forEach(link => {
       link.addEventListener('click', () => {
-        const target = levels.find(section => link.hash === '#' + section.id);
+        const targetId = link.dataset.listeningSwitch || (link.hash ? link.hash.slice(1) : '');
+        const target = levels.find(section => section.id === targetId);
         if (!target) return;
         levels.forEach(section => { section.hidden = section !== target; });
         sync();
