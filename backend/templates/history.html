@@ -1,13 +1,52 @@
 {% extends "base.html" %}
 {% load i18n ui %}
 {% block title %}{% translate "Прогресс и история · LingoFlow" %}{% endblock %}
-{% block toolbar_title %}<h1>{% translate "Прогресс и история" %}</h1>{% endblock %}
 {% block content %}
+  <div class="history-screen">
+  {% url 'profile' as profile_url %}
+  {% translate "Профиль" as profile_label %}
+  {% translate "Прогресс и история" as page_title %}
+  {% include "partials/practice_screen_header.html" with title=page_title icon="chart" back_url=profile_url back_label=profile_label only %}
   {% include "partials/account_navigation.html" with active="progress" %}
-  <header class="content-header">
-    <div><p class="eyebrow">{% translate "Твой прогресс" %}</p><p class="muted">{% translate "Динамика за последние 28 дней и завершённые уроки доступны только тебе." %}</p></div>
-  </header>
-  {% include "partials/progress_overview.html" %}
+  <nav class="materials-jump history-jumps" aria-label="{% translate 'Прогресс и история' %}">
+    {% if weekly_review.available %}<a class="compact-button secondary" href="#weekly-review-title">{% translate "Итог недели" %}</a>{% endif %}
+    <a class="compact-button secondary" href="#history-progress-overview">{% translate "Твой прогресс" %}</a>
+    <a class="compact-button secondary" href="#b1-run-history">{% translate "История прогонов B1" %}</a>
+  </nav>
+
+  <section class="history-journal" aria-labelledby="history-journal-title">
+  <div class="section-heading history-heading"><div><p class="eyebrow">{% translate "Журнал" %}</p><h2 id="history-journal-title" tabindex="-1">{% translate "Завершённые занятия" %}</h2></div></div>
+  <nav class="history-periods" aria-label="{% translate "Период истории" %}">
+    <a href="?period=7#history-journal-title"{% if selected_period == "7" %} aria-current="page"{% endif %}>{% translate "7 дней" %}</a>
+    <a href="?period=30#history-journal-title"{% if selected_period == "30" %} aria-current="page"{% endif %}>{% translate "30 дней" %}</a>
+    <a href="?period=90#history-journal-title"{% if selected_period == "90" %} aria-current="page"{% endif %}>{% translate "90 дней" %}</a>
+    <a href="?period=all#history-journal-title"{% if selected_period == "all" %} aria-current="page"{% endif %}>{% translate "Всё время" %}</a>
+  </nav>
+  {% if not history_available %}
+    <p class="data-notice" role="status">{% translate "История временно недоступна. Попробуй обновить страницу позже." %}</p>
+  {% elif history_rows %}
+    <ol class="history-list" aria-label="{% translate "Завершённые занятия" %}">
+      {% for item in history_rows %}
+        <li class="card history-item">
+          <span class="history-icon" aria-hidden="true">{% if item.source %}{% include "components/icon.html" with name="words" %}{% else %}{% include "components/icon.html" with name="book" %}{% endif %}</span>
+          <div><strong>{{ item.title|ui_text }}</strong><small>{{ item.level|ui_text }} · {{ item.plan_date|ui_text }}</small></div>
+          <span class="history-score">{{ item.score|ui_text }}{% if item.source %}<small>{{ item.source|ui_text }}</small>{% endif %}</span>
+        </li>
+      {% endfor %}
+    </ol>
+    {% if history_page.has_previous or history_page.has_next %}<nav class="history-pagination" aria-label="{% translate "Страницы истории" %}">
+      {% if history_page.has_previous %}<a class="compact-button secondary-link" href="?period={{ selected_period }}&amp;page={{ history_page.page|add:'-1' }}#history-journal-title">{% translate "← Новее" %}</a>{% endif %}
+      <span>{% translate "Страница" %} {{ history_page.page|ui_text }}</span>
+      {% if history_page.has_next %}<a class="compact-button secondary-link" href="?period={{ selected_period }}&amp;page={{ history_page.page|add:'1' }}#history-journal-title">{% translate "Старее →" %}</a>{% endif %}
+    </nav>{% endif %}
+  {% else %}
+    <div class="card empty-state"><span class="complete-icon" aria-hidden="true">{% include "components/icon.html" with name="chart" %}</span><h2>{% translate "Пока нет завершённых занятий" %}</h2><p class="muted">{% translate "Выбери урок из дневного плана — он появится здесь после завершения." %}</p><a class="compact-button" href="{% url 'home' %}">{% translate "Перейти к плану" %}</a></div>
+  {% endif %}
+  </section>
+
+  <div id="history-progress-overview" tabindex="-1">
+    {% include "partials/progress_overview.html" %}
+  </div>
   {% if b2_listening_results %}
     <section class="card b2-listening-history">
       <h2>{% translate "Аудирование B2" %}</h2>
@@ -19,7 +58,7 @@
   {% endif %}
   {% if weekly_review.available %}
     <section class="weekly-review" aria-labelledby="weekly-review-title">
-      <div class="section-heading"><div><p class="eyebrow">{% translate "Последние 7 дней" %}</p><h2 id="weekly-review-title">{% translate "Итог недели" %}</h2></div></div>
+      <div class="section-heading"><div><p class="eyebrow">{% translate "Последние 7 дней" %}</p><h2 id="weekly-review-title" tabindex="-1">{% translate "Итог недели" %}</h2></div></div>
       <div class="weekly-review-summary">
         <article class="card insight-stat"><span>{% translate "Активных дней" %}</span><strong>{{ weekly_review.active_days|ui_text }}</strong><small>{% translate "из последних 7" %}</small></article>
         <article class="card insight-stat"><span>{% translate "Завершено" %}</span><strong>{{ weekly_review.completed_lessons|ui_text }}</strong><small>{% if weekly_review.completed_delta > 0 %}{% translate "на" %} {{ weekly_review.completed_delta|ui_text }} {% translate "больше прошлой недели" %}{% elif weekly_review.completed_delta < 0 %}{% translate "на" %} {{ weekly_review.completed_delta|stringformat:"d"|slice:"1:" }} {% translate "меньше прошлой недели" %}{% else %}{% translate "как на прошлой неделе" %}{% endif %}</small></article>
@@ -67,35 +106,9 @@
       {% if insights.breakdown %}<div class="skill-breakdown-list">{% for item in insights.breakdown %}<article class="card skill-breakdown-item"><div><strong>{{ item.label|ui_text }}</strong><small>{% translate "Проверяемые ответы" %}: {{ item.answers|ui_text }}</small></div><div class="skill-meter" role="progressbar" aria-label="{{ item.label|ui_text }}: {{ item.accuracy|ui_text }}%" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ item.accuracy }}"><span style="--value: {{ item.accuracy }}%"></span></div><strong>{{ item.accuracy|ui_text }}%</strong></article>{% endfor %}</div>{% else %}<p class="card muted">{% translate "Заверши несколько уроков, чтобы увидеть распределение результатов." %}</p>{% endif %}
     </section>
   {% else %}
-    <p class="data-notice">{% translate "Аналитика временно недоступна. История ниже может оставаться доступной." %}</p>
+    <p class="data-notice">{% if LANGUAGE_CODE == "en" %}Analytics is temporarily unavailable.{% elif LANGUAGE_CODE == "pl" %}Statystyki są chwilowo niedostępne.{% else %}Аналитика временно недоступна.{% endif %}</p>
   {% endif %}
-  <div class="section-heading history-heading"><div><p class="eyebrow">{% translate "Журнал" %}</p><h2>{% translate "Завершённые занятия" %}</h2></div></div>
-  <nav class="history-periods" aria-label="{% translate "Период истории" %}">
-    <a href="?period=7"{% if selected_period == "7" %} aria-current="page"{% endif %}>{% translate "7 дней" %}</a>
-    <a href="?period=30"{% if selected_period == "30" %} aria-current="page"{% endif %}>{% translate "30 дней" %}</a>
-    <a href="?period=90"{% if selected_period == "90" %} aria-current="page"{% endif %}>{% translate "90 дней" %}</a>
-    <a href="?period=all"{% if selected_period == "all" %} aria-current="page"{% endif %}>{% translate "Всё время" %}</a>
-  </nav>
   {% include "partials/b1_run_history.html" %}
-{% include "partials/b1_writing_history.html" %}
-  {% if not history_available %}
-    <p class="data-notice" role="status">{% translate "История временно недоступна. Попробуй обновить страницу позже." %}</p>
-  {% elif history_rows %}
-    <ol class="history-list" aria-label="{% translate "Завершённые занятия" %}">
-      {% for item in history_rows %}
-        <li class="card history-item">
-          <span class="history-icon" aria-hidden="true">{% if item.source %}{% include "components/icon.html" with name="words" %}{% else %}{% include "components/icon.html" with name="book" %}{% endif %}</span>
-          <div><strong>{{ item.title|ui_text }}</strong><small>{{ item.level|ui_text }} · {{ item.plan_date|ui_text }}</small></div>
-          <span class="history-score">{{ item.score|ui_text }}{% if item.source %}<small>{{ item.source|ui_text }}</small>{% endif %}</span>
-        </li>
-      {% endfor %}
-    </ol>
-    {% if history_page.has_previous or history_page.has_next %}<nav class="history-pagination" aria-label="{% translate "Страницы истории" %}">
-      {% if history_page.has_previous %}<a class="compact-button secondary-link" href="?period={{ selected_period }}&page={{ history_page.page|add:'-1' }}">{% translate "← Новее" %}</a>{% endif %}
-      <span>{% translate "Страница" %} {{ history_page.page|ui_text }}</span>
-      {% if history_page.has_next %}<a class="compact-button secondary-link" href="?period={{ selected_period }}&page={{ history_page.page|add:'1' }}">{% translate "Старее →" %}</a>{% endif %}
-    </nav>{% endif %}
-  {% else %}
-    <div class="card empty-state"><span class="complete-icon" aria-hidden="true">{% include "components/icon.html" with name="chart" %}</span><h2>{% translate "Пока нет завершённых занятий" %}</h2><p class="muted">{% translate "Выбери урок из дневного плана — он появится здесь после завершения." %}</p><a class="compact-button" href="{% url 'home' %}">{% translate "Перейти к плану" %}</a></div>
-  {% endif %}
+  {% include "partials/b1_writing_history.html" %}
+  </div>
 {% endblock %}
