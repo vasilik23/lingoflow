@@ -13,7 +13,9 @@ class TodayStartTaskTests(TestCase):
 
     def page(self, tasks, available=True, level='A1', catalog=None, draft=None, due_words=0):
         dashboard = DashboardProgress('Learner',level,0,frozenset(),available)
-        with patch('polskiflow.auth_views._daily_plan',return_value=(dashboard,tasks,sum(task['completed'] for task in tasks),0,15,due_words)), patch('polskiflow.auth_views.tasks',return_value=catalog or []), patch('polskiflow.auth_views.load_latest_lesson_draft',return_value=draft):
+        completed_count = sum(task['completed'] for task in tasks)
+        progress = round(100 * completed_count / len(tasks)) if tasks else 0
+        with patch('polskiflow.auth_views._daily_plan',return_value=(dashboard,tasks,completed_count,progress,15,due_words)), patch('polskiflow.auth_views.tasks',return_value=catalog or []), patch('polskiflow.auth_views.load_latest_lesson_draft',return_value=draft):
             return self.client.get('/')
 
     def task(self, id, completed=False, kind='words'):
@@ -24,8 +26,8 @@ class TodayStartTaskTests(TestCase):
         self.assertEqual(page.context['daily_start_task']['id'],'next')
         self.assertContains(page,'class="compact-button daily-action" href="/lesson/next/"')
         self.assertContains(page,'Продолжить занятия')
-        self.assertContains(page, '<section class="card daily-tasks-panel" id="daily-tasks">')
-        self.assertNotContains(page, '<details class="card daily-tasks-panel"')
+        self.assertContains(page, '<section class="daily-tasks-panel" id="daily-tasks" aria-labelledby="daily-tasks-title">')
+        self.assertNotContains(page, '<details class="daily-tasks-panel"')
         self.assertNotContains(page,'class="compact-button daily-action" href="#daily-tasks"')
 
     def test_main_action_precedes_time_note_and_completed_plan_can_resume_a_draft(self):
@@ -50,7 +52,7 @@ class TodayStartTaskTests(TestCase):
     def test_completed_plan_has_no_arbitrary_primary_repeat_and_empty_plan_offers_course(self):
         completed = self.page([self.task('done', True)])
         self.assertNotContains(completed, 'Повторить задание')
-        self.assertContains(completed, '<h2 id="daily-start-title">На сегодня всё</h2>', html=True)
+        self.assertContains(completed, '<h2 id="daily-start-title">Готово</h2>', html=True)
         self.assertNotContains(completed, 'class="compact-button daily-action" href="/lesson/done/"')
         self.assertNotContains(completed, "Повторить ·")
         review = self.page([self.task('done', True)], due_words=1)
@@ -61,6 +63,19 @@ class TodayStartTaskTests(TestCase):
         self.assertIsNone(empty.context['daily_start_task'])
         self.assertContains(empty,'class="compact-button daily-action" href="/course/"')
         self.assertNotContains(empty,'Повторить задание')
+
+    def test_completed_plan_uses_one_card_with_estimate_goal_and_tasks(self):
+        page = self.page([self.task('lesson-1', True), self.task('lesson-2', True)])
+        self.assertContains(page, 'class="card daily-card today-focus-card polish-daily-plan"', count=1)
+        self.assertContains(page, '~10 из 10 мин', count=1)
+        self.assertContains(page, 'Цель на день · 15 минут', count=1)
+        self.assertContains(page, '<span>2 из 2</span>', count=1, html=True)
+        self.assertContains(page, 'aria-valuenow="100"', count=1)
+        self.assertContains(page, 'href="/lesson/lesson-1/"')
+        self.assertContains(page, 'href="/lesson/lesson-2/"')
+        self.assertNotContains(page, 'План на сегодня')
+        self.assertNotContains(page, 'План на день')
+        self.assertNotContains(page, 'На сегодня всё')
 
     def test_unavailable_progress_still_allows_start_without_claiming_completion(self):
         page = self.page([self.task('first')],available=False)
@@ -82,7 +97,7 @@ class TodayStartTaskTests(TestCase):
         self.assertContains(page, 'href="/exam/b1/"')
         self.assertNotContains(page, 'exam-home-card')
         self.assertNotContains(page, 'минут по трём экзаменационным навыкам')
-        self.assertContains(page, '<section class="card daily-tasks-panel" id="daily-tasks">')
+        self.assertContains(page, '<section class="daily-tasks-panel" id="daily-tasks" aria-labelledby="daily-tasks-title">')
 
     @patch('polskiflow.auth_views.load_mistakes')
     def test_today_only_suggests_available_mistake_questions(self, load):
