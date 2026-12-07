@@ -24,8 +24,8 @@ class NativeWritingApiTests(TestCase):
         self.assertEqual(rejected.status_code, 401)
         self.assertEqual(response.status_code, 200)
         data = response.json()["data"]
-        self.assertEqual(data["levels"], ["A1", "A2", "B1", "B2"])
-        self.assertEqual(data["prompt_count"], 19)
+        self.assertEqual(data["levels"], ["A1", "A2", "B1", "B2", "C1", "C2"])
+        self.assertEqual(data["prompt_count"], 23)
         self.assertEqual(
             [item["id"] for item in data["prompts"] if item["level"] == "A1"],
             ["a1-introduce-yourself", "a1-cafe-order", "a1-my-day", "a1-friend-message"],

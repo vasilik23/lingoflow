@@ -302,7 +302,7 @@ class PostRedesignUxFlowTests(TestCase):
                     self.assertContains(response, '<details class="exercise-support level-exercise-options">', count=1)
                     self.assertContains(response, f"<strong>{label}</strong>", html=True)
                     if path == "/listening/":
-                        self.assertContains(response, 'class="listening-heading-text"', count=3)
+                        self.assertContains(response, 'class="listening-heading-text"', count=5)
 
     def test_interaction_respects_profile_level_updates_headings_and_back_to_course_link(self):
         with patch("polskiflow.interaction_views.load_profile_level", return_value="A1"):
@@ -331,32 +331,16 @@ class PostRedesignUxFlowTests(TestCase):
                     localized = self.client.get("/interaction/")
                     self.assertContains(localized, expected_label)
 
-    def test_c1_c2_fallback_notice_appears_in_all_languages_on_writing_listening_and_interaction(self):
-        expected_copy = {
-            "ru": "Тренажёры для уровней C1–C2 ещё в разработке — пока показываем практику B2.",
-            "pl": "Ćwiczenia dla poziomów C1–C2 są jeszcze w przygotowaniu — na razie pokazujemy praktykę B2.",
-            "en": "C1–C2 trainers are still in progress — showing B2 practice for now.",
-        }
+    def test_c1_c2_profiles_open_native_trainers_without_b2_fallback_notice(self):
         for profile_level in ("C1", "C2"):
             with patch("polskiflow.auth_views.load_profile_level", return_value=profile_level), patch(
                 "polskiflow.interaction_views.load_profile_level", return_value=profile_level
             ):
-                for lang, copy in expected_copy.items():
-                    self.client.cookies[settings.LANGUAGE_COOKIE_NAME] = lang
-                    for route in ("/writing/", "/listening/", "/interaction/"):
-                        with self.subTest(level=profile_level, lang=lang, route=route):
-                            response = self.client.get(route)
-                            self.assertContains(response, 'class="level-fallback-notice"')
-                            self.assertContains(response, copy)
-
-        self.client.cookies[settings.LANGUAGE_COOKIE_NAME] = "ru"
-        with patch("polskiflow.auth_views.load_profile_level", return_value="B2"), patch(
-            "polskiflow.interaction_views.load_profile_level", return_value="B2"
-        ):
-            for route in ("/writing/", "/listening/", "/interaction/"):
-                with self.subTest(route=route):
-                    response = self.client.get(route)
-                    self.assertNotContains(response, 'class="level-fallback-notice"')
+                for route in ("/writing/", "/listening/", "/interaction/"):
+                    with self.subTest(level=profile_level, route=route):
+                        response = self.client.get(route)
+                        self.assertEqual(response.status_code, 200)
+                        self.assertNotContains(response, 'class="level-fallback-notice"')
 
     def test_reading_library_empty_state_points_to_profile_settings_in_all_languages(self):
         ReadingText.objects.filter(level="C2").update(is_active=False)

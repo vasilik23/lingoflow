@@ -9,7 +9,7 @@
   {% url "practice-hub" as practice_url %}
   {% translate "Практика" as practice_label %}
   {% translate "Аудирование" as practice_title %}
-  {% translate "Аудирование · A1–B2" as practice_eyebrow %}
+  {% translate "Аудирование" as practice_eyebrow %}
   {% url "course" as course_url %}
   {% translate "К курсу" as course_label %}
   {% with course_target=course_url %}
@@ -24,6 +24,8 @@
       <a class="compact-button{% if listening_active_section != 'a1-a2-listening' and listening_active_section != 'listening-words' %} secondary{% endif %}" href="#a1-a2-listening" data-listening-switch="a1-a2-listening"{% if listening_active_section == 'a1-a2-listening' or listening_active_section == 'listening-words' %} aria-current="location"{% endif %}>A1–A2</a>
       <a class="compact-button{% if listening_active_section != 'b1-listening' %} secondary{% endif %}" href="#b1-listening" data-listening-switch="b1-listening"{% if listening_active_section == 'b1-listening' %} aria-current="location"{% endif %}>B1</a>
       <a class="compact-button{% if listening_active_section != 'b2-listening' %} secondary{% endif %}" href="#b2-listening" data-listening-switch="b2-listening"{% if listening_active_section == 'b2-listening' %} aria-current="location"{% endif %}>B2</a>
+      <a class="compact-button{% if listening_active_section != 'c1-listening' %} secondary{% endif %}" href="#c1-listening" data-listening-switch="c1-listening"{% if listening_active_section == 'c1-listening' %} aria-current="location"{% endif %}>C1</a>
+      <a class="compact-button{% if listening_active_section != 'c2-listening' %} secondary{% endif %}" href="#c2-listening" data-listening-switch="c2-listening"{% if listening_active_section == 'c2-listening' %} aria-current="location"{% endif %}>C2</a>
     </nav>
   </details>
   {% if submitted %}
@@ -128,6 +130,40 @@
         </fieldset>
       {% endfor %}
       <p class="muted listening-audio-note">{% translate "Нейросетевая польская озвучка Piper. Это учебный аудиофайл, не запись диктора." %}</p>
+    </section>
+    <section class="card listening-dialogue" data-listening-level id="c1-listening" tabindex="-1" aria-labelledby="c1-listening-title">
+      <header class="listening-level-summary"><h2 id="c1-listening-title"><span class="level-badge">{{ c1_listening.level|ui_text }}</span><span class="listening-heading-text">{{ c1_listening.title|ui_text }}</span></h2></header>
+      {{ c1_listening.lines|json_script:"c1-listening-lines" }}
+      <details class="audio-transcript">
+        <summary>{% translate "Текстовая альтернатива записи" %}</summary>
+        {% for line in c1_listening.lines %}<p lang="pl">{{ line }}</p>{% endfor %}
+      </details>
+      {% for question in c1_listening.questions %}
+        <fieldset class="card listening-card">
+          <legend>{{ question.prompt|ui_text }}</legend>
+          <div class="listening-options">
+            {% for option in question.options %}<label><input type="radio" name="{{ question.id }}" value="{{ option }}" {% if question.selected == option %}checked{% endif %} required> {{ option|ui_text }}</label>{% endfor %}
+          </div>
+          {% if c1_submitted %}<p class="listening-feedback {% if question.is_correct %}is-correct{% else %}is-wrong{% endif %}">{% if question.is_correct %}{% translate "Верно." %}{% else %}{% translate "Правильный ответ:" %} <strong>{{ question.answer|ui_text }}</strong>.{% endif %} {{ question.explanation|ui_text }}</p>{% endif %}
+        </fieldset>
+      {% endfor %}
+    </section>
+    <section class="card listening-dialogue" data-listening-level id="c2-listening" tabindex="-1" aria-labelledby="c2-listening-title">
+      <header class="listening-level-summary"><h2 id="c2-listening-title"><span class="level-badge">{{ c2_listening.level|ui_text }}</span><span class="listening-heading-text">{{ c2_listening.title|ui_text }}</span></h2></header>
+      {{ c2_listening.lines|json_script:"c2-listening-lines" }}
+      <details class="audio-transcript">
+        <summary>{% translate "Текстовая альтернатива записи" %}</summary>
+        {% for line in c2_listening.lines %}<p lang="pl">{{ line }}</p>{% endfor %}
+      </details>
+      {% for question in c2_listening.questions %}
+        <fieldset class="card listening-card">
+          <legend>{{ question.prompt|ui_text }}</legend>
+          <div class="listening-options">
+            {% for option in question.options %}<label><input type="radio" name="{{ question.id }}" value="{{ option }}" {% if question.selected == option %}checked{% endif %} required> {{ option|ui_text }}</label>{% endfor %}
+          </div>
+          {% if c2_submitted %}<p class="listening-feedback {% if question.is_correct %}is-correct{% else %}is-wrong{% endif %}">{% if question.is_correct %}{% translate "Верно." %}{% else %}{% translate "Правильный ответ:" %} <strong>{{ question.answer|ui_text }}</strong>.{% endif %} {{ question.explanation|ui_text }}</p>{% endif %}
+        </fieldset>
+      {% endfor %}
     </section>
     <section class="card listening-word-level" data-listening-level id="listening-words" tabindex="-1"><header class="listening-level-summary"><h2>{% translate "Отдельные слова · A1" %}</h2></header>
     <p class="listening-format-link"><a href="#a1-a2-listening">{% translate "A1–A2 · диалог" %}</a></p>

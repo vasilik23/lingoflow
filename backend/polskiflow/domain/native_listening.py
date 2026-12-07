@@ -94,11 +94,106 @@ LISTENING_B2 = {
 }
 
 
+LISTENING_A1_EXTRA = {
+    "title": "Zakupy w piekarni", "level": "A1",
+    "lines": (
+        "Dzień dobry! Poproszę jeden mały chleb i dwie bułki z sezamem.",
+        "Czy chleb ma być krojony?",
+        "Tak, poproszę krojony. Czy jest dziś świeże ciasto z jabłkami?",
+        "Tak, właśnie je wyjęliśmy z pieca. Razem będzie osiemnaście złotych.",
+    ),
+    "questions": (
+        {"id": "a1_bakery_items", "prompt": "Co zamawia klient na początku?", "options": ("Mały chleb i dwie bułki z sezamem", "Duży chleb i trzy rogaliki", "Tylko ciasto z jabłkami"), "answer": "Mały chleb i dwie bułki z sezamem", "explanation": "Klient mówi: „Poproszę jeden mały chleb i dwie bułki z sezamem”."},
+        {"id": "a1_bakery_price", "prompt": "Ile wynosi cały rachunek?", "options": ("Osiemnaście złotych", "Osiem złotych", "Dwadzieścia osiem złotych"), "answer": "Osiemnaście złotych", "explanation": "Sprzedawczyni podaje kwotę: „Razem będzie osiemnaście złotych”."},
+    ),
+}
+
+LISTENING_A2_EXTRA = {
+    "title": "Przełożenie wizyty u dentysty", "level": "A2",
+    "lines": (
+        "Dzień dobry, dzwonię, żeby przełożyć moją wizytę z czwartku na przyszły tydzień.",
+        "Dobrze, sprawdzę kalendarz. W poniedziałek mamy wolne miejsce o szesnastej trzydzieści, a we wtorek rano o dziewiątej.",
+        "We wtorek rano mam ważne spotkanie w pracy, więc wolę poniedziałek po południu.",
+        "Zapisane: poniedziałek, szesnasta trzydzieści. Dzień wcześniej wyślemy SMS z przypomnieniem.",
+    ),
+    "questions": (
+        {"id": "a2_dentist_choice", "prompt": "Który termin wybiera pacjent?", "options": ("Poniedziałek o 16:30", "Wtorek o 9:00", "Czwartek po południu"), "answer": "Poniedziałek o 16:30", "explanation": "Pacjent wybiera poniedziałek po południu, ponieważ we wtorek rano ma spotkanie w pracy."},
+        {"id": "a2_dentist_reminder", "prompt": "Jak przychodnia przypomni o wizycie?", "options": ("Wyśle SMS dzień wcześniej", "Zadzwoni w poniedziałek rano", "Wyśle list pocztą"), "answer": "Wyśle SMS dzień wcześniej", "explanation": "Recepcja zapowiada: „Dzień wcześniej wyślemy SMS z przypomnieniem”."},
+    ),
+}
+
+LISTENING_B1_EXTRA = {
+    "title": "Zapis do biblioteki i warsztaty", "level": "B1",
+    "lines": (
+        "Dzień dobry, chciałbym założyć kartę biblioteczną i zapytać o czwartkowe warsztaty językowe.",
+        "Do założenia karty wystarczy dokument tożsamości i adres e-mail. Jednorazowo można wypożyczyć pięć książek na trzydzieści dni.",
+        "A czy na warsztaty trzeba zapisać się wcześniej, czy można po prostu przyjść?",
+        "Ze względu na ograniczoną liczbę miejsc prosimy o rejestrację online do środy wieczorem. Udział jest bezpłatny.",
+    ),
+    "questions": (
+        {"id": "b1_lib_limit", "prompt": "Ile książek można wypożyczyć jednocześnie?", "options": ("Pięć książek na trzydzieści dni", "Trzy książki na dwa tygodnie", "Dziesięć książek na miesiąc"), "answer": "Pięć książek na trzydzieści dni", "explanation": "Bibliotekarka wyjaśnia: „Jednorazowo można wypożyczyć pięć książek na trzydzieści dni”."},
+        {"id": "b1_lib_workshops", "prompt": "Jaki jest warunek udziału w warsztatach?", "options": ("Rejestracja online do środy wieczorem", "Opłata przy wejściu", "Wypożyczenie przynajmniej jednej książki"), "answer": "Rejestracja online do środy wieczorem", "explanation": "Udział jest bezpłatny, ale wymaga rejestracji online do środy wieczorem."},
+    ),
+}
+
+LISTENING_B2_EXTRA = {
+    "title": "Konsultacje w sprawie zieleni miejskiej", "level": "B2",
+    "lines": (
+        "Podczas konsultacji dzielnicowych przedstawiono projekt zastąpienia części betonowego placu nowymi rabatami i drzewami dającymi cień.",
+        "Choć większość mieszkańców poparła pomysł, właściciele lokali usługowych obawiali się utrudnień dla samochodów dostawczych.",
+        "Architektka zaproponowała kompromis: wyznaczenie utwardzonej zatoki do rozładunku w godzinach porannych oraz zachowanie szerokiego przejścia dla pieszych.",
+        "Ostateczny wariant trafi pod głosowanie po dwutygodniowym okresie zbierania uwag pisemnych.",
+    ),
+    "questions": (
+        {"id": "b2_green_concern", "prompt": "Czego obawiali się właściciele lokali usługowych?", "options": ("Utrudnień dla samochodów dostawczych", "Zbyt wysokich kosztów pielęgnacji drzew", "Zmniejszenia liczby ławek na placu"), "answer": "Utrudnień dla samochodów dostawczych", "explanation": "Właściciele lokali obawiali się utrudnień w dojeździe dostaw."},
+        {"id": "b2_green_compromise", "prompt": "Na czym polega kompromis zaproponowany przez architektkę?", "options": ("Wyznaczenie porannej zatoki do rozładunku przy szerokim przejściu dla pieszych", "Rezygnacja z sadzenia drzew przy sklepach", "Całkowite zamknięcie placu dla dostaw"), "answer": "Wyznaczenie porannej zatoki do rozładunku przy szerokim przejściu dla pieszych", "explanation": "Architektka połączyła poranną zatokę dostawczą z szerokim przejściem dla pieszych."},
+    ),
+}
+
+LISTENING_C1 = {
+    "title": "Debata o transformacji energetycznej gmin", "level": "C1",
+    "lines": (
+        "Choć przejście na odnawialne źródła energii obniża koszty ogrzewania w długiej perspektywie, mniejsze gminy wskazują na wysoką barierę nakładów początkowych.",
+        "Ekspertka ds. finansów publicznych podkreśliła, że samo przyznanie dotacji nie wystarczy, jeśli samorządy nie mają zaplecza technicznego do przygotowania przetargów.",
+        "W konsekwencji zaproponowano utworzenie regionalnego biura wsparcia, które koordynowałoby wspólne zakupy oraz nadzór nad modernizacją budynków.",
+        "Krytycy zastrzegli jednak, że centralizacja postępowań może wydłużyć harmonogram, o ile nie powstaną przejrzyste terminy rozpatrywania wniosków.",
+    ),
+    "questions": (
+        {"id": "c1_energy_bottleneck", "prompt": "Na jakie ograniczenie poza samymi dotacjami zwraca uwagę ekspertka?", "options": ("Brak zaplecza technicznego gmin do przygotowania przetargów", "Niski poziom zainteresowania mieszkańców", "Zbyt szybkie tempo zmian przepisów budowlanych"), "answer": "Brak zaplecza technicznego gmin do przygotowania przetargów", "explanation": "Ekspertka wskazuje, że dotacje nie wystarczą bez zaplecza technicznego do przetargów."},
+        {"id": "c1_energy_caveat", "prompt": "Jakie zastrzeżenie zgłosili krytycy regionalnego biura?", "options": ("Możliwe wydłużenie harmonogramu bez jasnych terminów", "Całkowity brak oszczędności w długim okresie", "Konieczność rezygnacji z modernizacji budynków"), "answer": "Możliwe wydłużenie harmonogramu bez jasnych terminów", "explanation": "Krytycy ostrzegli przed wydłużeniem harmonogramu bez przejrzystych terminów rozpatrywania wniosków."},
+    ),
+}
+
+LISTENING_C2 = {
+    "title": "Panel o odpowiedzialności redakcyjnej i źródłach", "level": "C2",
+    "lines": (
+        "Uczestnicy panelu zgodzili się, że presja natychmiastowej publikacji coraz częściej zaciera granicę między zweryfikowaną informacją a wstępną hipotezą.",
+        "Redaktorka naczelna zaznaczyła, iż rzetelność nie polega na pozornym symetryzmie, lecz na jawnym ujawnianiu metodologii oraz skali niepewności danych.",
+        "Z kolei medioznawca zauważył, że skrótowe nagłówki w mediach społecznościowych potrafią zniekształcić nawet starannie wyważony artykuł analityczny.",
+        "W ostatecznym rozrachunku paneliści rekomendowali stałą praktykę oznaczania korekt oraz rozdzielania komentarza redakcyjnego od depeszy faktograficznej.",
+    ),
+    "questions": (
+        {"id": "c2_ethics_rigor", "prompt": "Jak redaktorka naczelna definiuje rzetelność dziennikarską?", "options": ("Jawne ujawnianie metodologii i skali niepewności danych zamiast pozornego symetryzmu", "Publikowanie każdej hipotezy w czasie rzeczywistym", "Rezygnacja z publikacji komentarzy analitycznych"), "answer": "Jawne ujawnianie metodologii i skali niepewności danych zamiast pozornego symetryzmu", "explanation": "Redaktorka przeciwstawia pozorny symetryzm jawności metodologii i skali niepewności."},
+        {"id": "c2_ethics_recommendation", "prompt": "Jaką wspólną praktykę rekomendowali paneliści?", "options": ("Wyraźne oznaczanie korekt i oddzielanie komentarza od relacji faktograficznej", "Zakaz używania nagłówków w mediach społecznościowych", "Skrócenie wszystkich artykułów analitycznych do depesz"), "answer": "Wyraźne oznaczanie korekt i oddzielanie komentarza od relacji faktograficznej", "explanation": "Paneliści zalecili jawne oznaczanie korekt oraz rozdzielenie komentarza od faktów."},
+    ),
+}
+
+EXTRA_LISTENING_EXERCISES = (
+    ("a1-bakery-order", LISTENING_A1_EXTRA),
+    ("a2-dentist-reschedule", LISTENING_A2_EXTRA),
+    ("b1-library-membership", LISTENING_B1_EXTRA),
+    ("b2-urban-trees-consultation", LISTENING_B2_EXTRA),
+    ("c1-energy-transition-debate", LISTENING_C1),
+    ("c2-editorial-ethics-panel", LISTENING_C2),
+)
+
+
 def build_native_listening() -> list[dict]:
     exercises = [_word_exercise()]
     exercises.extend(_speech_exercise(identifier, content) for identifier, content in (
         ("travel-dialogue", LISTENING_DIALOGUE), ("neighbourhood-message", LISTENING_B1),
         ("hybrid-work-message", LISTENING_B2),
+        *EXTRA_LISTENING_EXERCISES,
     ))
     return exercises
 
@@ -123,7 +218,12 @@ def _exercise(exercise_id: str) -> NativeListeningExercise | None:
             tuple({"id": item["id"], "transcript": item["answer"], "audio_path": f"/static/{item['audio']}"} for item in LISTENING_ITEMS),
             tuple({"id": item["id"], "prompt": "Które słowo słyszysz?", **item} for item in LISTENING_ITEMS),
         )
-    mapping = {"travel-dialogue": LISTENING_DIALOGUE, "neighbourhood-message": LISTENING_B1, "hybrid-work-message": LISTENING_B2}
+    mapping = {
+        "travel-dialogue": LISTENING_DIALOGUE,
+        "neighbourhood-message": LISTENING_B1,
+        "hybrid-work-message": LISTENING_B2,
+        **dict(EXTRA_LISTENING_EXERCISES),
+    }
     content = mapping.get(exercise_id)
     if content is None:
         return None

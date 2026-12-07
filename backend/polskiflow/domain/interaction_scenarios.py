@@ -295,6 +295,34 @@ FREE_PRODUCTION_SCENARIOS = (
             "Текст понятен человеку, который не видел исходного объявления.",
         ),
     ),
+    FreeProductionScenario(
+        id="c1-policy-mediation",
+        level="C1",
+        mode="Медиация · C1",
+        title="Синтез двух позиций на консультации",
+        situation="Жители района и владельцы малого бизнеса спорят об ограничении въезда автомобилей в центр. Нужно подготовить нейтральное резюме для протокола.",
+        task="Напиши 6–8 предложений по-польски: сформулируй суть обеих позиций без оценочных ярлыков, выдели общую цель и предложи условие пилотного решения.",
+        checklist=(
+            "Я точно передал аргументы обеих сторон без искажения.",
+            "Я выделил точку согласия, на которую можно опереться.",
+            "Пилотное условие сформулировано конкретно и проверяемо.",
+            "Регистр выдержан как нейтральный протокольный.",
+        ),
+    ),
+    FreeProductionScenario(
+        id="c2-executive-reframing",
+        level="C2",
+        mode="Медиация · C2",
+        title="Переформулировка экспертных рисков для широкой аудитории",
+        situation="Технический аудит выявил три ограничения в городском цифровом сервисе. Нужно объяснить их гражданам честно, но без паники и канцеляризмов.",
+        task="Напиши 7–9 предложений по-польски: передай суть ограничений, обозначь границы ответственности и конкретные шаги по устранению в выверенном публичном регистре.",
+        checklist=(
+            "Ни одно существенное техническое ограничение не скрыто и не приукрашено.",
+            "Формулировки ясны неспециалисту и лишены канцелярских штампов.",
+            "Границы ответственности и сроки обозначены однозначно.",
+            "Тон остаётся спокойным, точным и уважительным.",
+        ),
+    ),
 )
 
 
@@ -381,6 +409,48 @@ SPEAKING_SCENARIOS = (
             "żebyśmy w sobotę rano pojechali na krótką trasę, a po południu odpoczęli nad jeziorem. Osoby, które "
             "nie chcą jechać rowerem, mogłyby spotkać się z nami dopiero nad wodą. Dzięki temu każdy wybierze "
             "odpowiedni poziom aktywności, a mimo to spędzimy część dnia razem."
+        ),
+    ),
+    SpeakingScenario(
+        id="c1-stakeholder-mediation",
+        level="C1",
+        title="Mediacja interesów w sporze publicznym",
+        situation="Prowadzisz spotkanie mieszkańców i przedsiębiorców dotyczące przebudowy ulicy handlowej. Obie strony mają silne, częściowo sprzeczne argumenty.",
+        task="Podsumuj krótko oba stanowiska, wskaż wspólny mianownik i zaproponuj dwuetapowy pilotaż z jasnym kryterium oceny.",
+        preparation_seconds=60,
+        response_seconds=210,
+        outline=("nazwij oba stanowiska bez oceniania", "wskaż obszar wspólny", "zaproponuj pilotaż i kryterium oceny"),
+        checklist=(
+            "Я разграничил факты, интересы сторон и проверяемые условия пилота.",
+            "Использованы точные связки уступки и следствия (wprawdzie, tym niemniej, pod warunkiem że).",
+            "Тон модератора нейтрален и помогает снизить напряжение.",
+        ),
+        sample_answer=(
+            "Z jednej strony mieszkańcy słusznie podkreślają potrzebę ograniczenia hałasu i poprawy bezpieczeństwa pieszych. "
+            "Z drugiej strony lokalni przedsiębiorcy obawiają się utrudnień dla dostaw i spadku liczby klientów. "
+            "Wspólnym celem obu grup jest jednak żywa, dostępna ulica. Proponuję trzymiesięczny pilotaż z wyznaczonymi oknami "
+            "dla dostaw oraz późniejszą oceną na podstawie danych o ruchu i obrotach."
+        ),
+    ),
+    SpeakingScenario(
+        id="c2-nuanced-defense",
+        level="C2",
+        title="Obrona złożonej tezy z zastrzeżeniami",
+        situation="Podczas debaty eksperckiej bronisz tezy, że automatyzacja pracy biurowej nie musi obniżać jakości usług, pod warunkiem zachowania ludzkiego nadzoru.",
+        task="Przedstaw tezę, odpowiedz na kontrargument dotyczący utraty odpowiedzialności, wprowadź precyzyjne zastrzeżenia i zamknij wypowiedź wyważoną konkluzją.",
+        preparation_seconds=60,
+        response_seconds=240,
+        outline=("sformułuj precyzyjną tezę", "odeprzyj kontrargument z zastrzeżeniem", "zamknij wyważoną konkluzją"),
+        checklist=(
+            "Тезис защищён без категоричных обобщений и с ясными оговорками.",
+            "Ответ на контраргумент учитывает его сильную сторону.",
+            "Лексика, регистр и ритм речи соответствуют уровню экспертной дискуссии C2.",
+        ),
+        sample_answer=(
+            "Automatyzacja może podnieść spójność i szybkość obsługi, należy jednak wyraźnie zastrzec, że nie zastępuje ona "
+            "odpowiedzialności instytucjonalnej. Zarzut rozmycia odpowiedzialności jest zasadny wyłącznie wtedy, gdy system działa "
+            "bez przejrzystej ścieżki odwoławczej. W ostatecznym rozrachunku o jakości decyduje nie samo narzędzie, lecz standard "
+            "nadzoru oraz możliwość rzetelnej weryfikacji każdej decyzji."
         ),
     ),
 )
