@@ -58,7 +58,7 @@ test('ListeningScreen hides transcript and fragment text by default and resets o
   const h = harness(path.join(__dirname, '../src/components/ListeningScreen.tsx'), {
     '../lib/request-gate': harness(path.join(__dirname, '../src/lib/request-gate.ts')).exports,
     '../lib/api': {loadListening: async () => exercises, checkListeningAnswer: async () => ({question_id: 'q1', correct: true, correct_index: 0, explanation: 'OK'})},
-    'expo-speech': {stop: async () => {}, speak() {}},
+    '../lib/audio': {stopPlayback() {}, playAudioOrSpeech() { return 'tts'; }},
   });
   h.render({session: {access_token: 'tok'}, colors: {}, onClose() {}}, h.exports.ListeningScreen);
   await flush(); h.render();

@@ -11,7 +11,14 @@ from django.utils import timezone
 from django.views.decorators.csrf import csrf_exempt
 from django.views.decorators.http import require_http_methods, require_POST, require_safe
 
-from polskiflow.auth import SupabaseAuthError, delete_account, require_supabase_user as require_authenticated_user
+from polskiflow.auth import (
+    SupabaseAuthError,
+    delete_account,
+    require_supabase_user as require_authenticated_user,
+    update_polish_exam_goal,
+    update_study_language,
+)
+from polskiflow import study_mode
 from polskiflow.content import flashcards, grammar, public_course_catalog, quiz, reading_text, reading_texts, task, tasks
 from polskiflow.dictionary_store import delete_personal_word, load_personal_words, save_personal_word, save_personal_word_review, compare_and_save_personal_word_review
 from polskiflow.feedback_store import load_feedback, save_feedback
@@ -297,10 +304,15 @@ def native_listening_answer_v1(request, exercise_id):
 @require_safe
 @require_supabase_user
 def native_interaction_v1(request):
-    """Return interaction prompts without answer keys."""
+    """Return interaction and speaking prompts without answer keys."""
     if not _valid_bearer(request):
         return _error_response("bearer_required", "A valid Bearer token is required", 401)
-    return _private_response("native-interaction", build_native_interaction())
+    level = request.GET.get("level") or None
+    try:
+        data = build_native_interaction(level=level)
+    except NativeInteractionError as error:
+        return _error_response("validation_error", str(error), 400)
+    return _private_response("native-interaction", data)
 
 
 @csrf_exempt
@@ -369,10 +381,15 @@ def native_diagnostic_evaluate_v1(request):
 @require_safe
 @require_supabase_user
 def native_writing_v1(request):
-    """Return B1/B2 writing prompts and honest structural criteria."""
+    """Return writing prompts (optionally filtered by ?level=) and structural criteria."""
     if not _valid_bearer(request):
         return _error_response("bearer_required", "A valid Bearer token is required", 401)
-    return _private_response("native-writing", build_native_writing())
+    level = request.GET.get("level") or None
+    try:
+        data = build_native_writing(level=level)
+    except NativeWritingError as error:
+        return _error_response("validation_error", str(error), 400)
+    return _private_response("native-writing", data)
 
 
 @csrf_exempt
@@ -447,10 +464,15 @@ def learner_profile_v1(request):
     )
     if not progress.available:
         return _unavailable_response("learner-profile")
+    available_languages = sorted(study_mode.available_codes())
     profile = {
         "display_name": progress.display_name,
         "level": progress.level,
-        "daily_goal_lessons": progress.daily_goal_lessons, "daily_goal_minutes": progress.daily_goal_minutes,
+        "daily_goal_lessons": progress.daily_goal_lessons,
+        "daily_goal_minutes": progress.daily_goal_minutes,
+        "study_language": user.study_language,
+        "available_study_languages": available_languages,
+        "polish_exam_goal": user.polish_exam_goal,
     }
     if request.method in {"GET", "HEAD"}:
         return _private_response("learner-profile", {"profile": profile})
@@ -462,18 +484,31 @@ def learner_profile_v1(request):
         payload = json.loads(request.body)
     except (json.JSONDecodeError, UnicodeDecodeError):
         return _error_response("invalid_json", "Request body must be valid JSON", 400)
-    allowed = {"display_name", "level", "daily_goal_lessons", "daily_goal_minutes"}
+    allowed = {
+        "display_name",
+        "level",
+        "daily_goal_lessons",
+        "daily_goal_minutes",
+        "study_language",
+        "polish_exam_goal",
+    }
     if not isinstance(payload, dict) or not payload or not set(payload) <= allowed:
         return _error_response("validation_error", "Use one or more supported profile fields", 400)
     display_name = payload.get("display_name", profile["display_name"])
     level = payload.get("level", profile["level"])
     daily_goal = payload.get("daily_goal_lessons", profile["daily_goal_lessons"])
+    study_language = payload.get("study_language", profile["study_language"])
+    polish_exam_goal = payload.get("polish_exam_goal", profile["polish_exam_goal"])
     if not isinstance(display_name, str) or not display_name.strip() or len(display_name.strip()) > 80:
         return _error_response("validation_error", "display_name must contain 1..80 characters", 400)
     if not isinstance(level, str) or level not in Level.values:
         return _error_response("validation_error", "level must be A1, A2, B1, B2, C1, or C2", 400)
     if isinstance(daily_goal, bool) or not isinstance(daily_goal, int) or not 1 <= daily_goal <= 10:
         return _error_response("validation_error", "daily_goal_lessons must be an integer from 1 to 10", 400)
+    if not isinstance(study_language, str) or study_language not in available_languages:
+        return _error_response("validation_error", "study_language must be one of " + ", ".join(available_languages), 400)
+    if not isinstance(polish_exam_goal, bool):
+        return _error_response("validation_error", "polish_exam_goal must be a boolean", 400)
     minute_goal = payload.get("daily_goal_minutes", minutes_from_legacy_lessons(daily_goal) if "daily_goal_lessons" in payload else progress.daily_goal_minutes)
     if isinstance(minute_goal, bool) or not isinstance(minute_goal, int) or minute_goal not in DAILY_GOAL_MINUTES:
         return _error_response("validation_error", "daily_goal_minutes must be one of 10, 15, 30", 400)
@@ -486,13 +521,31 @@ def learner_profile_v1(request):
             minute_goal = minutes_from_legacy_lessons(daily_goal)
     if "daily_goal_minutes" in payload:
         daily_goal = legacy_lessons_from_minutes(minute_goal)
-    profile = {"display_name": display_name.strip(), "level": level, "daily_goal_lessons": daily_goal, "daily_goal_minutes": minute_goal}
-    if not save_profile_settings(
-        request.supabase_access_token, user.id,
-        profile["display_name"], profile["level"], profile["daily_goal_lessons"],
-        **({"daily_goal_minutes": minute_goal} if "daily_goal_lessons" not in payload else {}),
-    ):
+
+    db_fields = {"display_name", "level", "daily_goal_lessons", "daily_goal_minutes"}
+    if set(payload) & db_fields:
+        if not save_profile_settings(
+            request.supabase_access_token, user.id,
+            display_name.strip(), level, daily_goal,
+            **({"daily_goal_minutes": minute_goal} if "daily_goal_lessons" not in payload else {}),
+        ):
+            return _unavailable_response("learner-profile")
+    try:
+        if "study_language" in payload:
+            update_study_language(request.supabase_access_token, study_language)
+        if "polish_exam_goal" in payload:
+            update_polish_exam_goal(request.supabase_access_token, polish_exam_goal)
+    except SupabaseAuthError:
         return _unavailable_response("learner-profile")
+    profile = {
+        "display_name": display_name.strip(),
+        "level": level,
+        "daily_goal_lessons": daily_goal,
+        "daily_goal_minutes": minute_goal,
+        "study_language": study_language,
+        "available_study_languages": available_languages,
+        "polish_exam_goal": polish_exam_goal,
+    }
     return _private_response("learner-profile", {"profile": profile})
 
 
@@ -725,7 +778,11 @@ def learner_bootstrap_v1(request):
             "profile": {
                 "display_name": progress.display_name,
                 "level": progress.level,
-                "daily_goal_lessons": progress.daily_goal_lessons, "daily_goal_minutes": progress.daily_goal_minutes,
+                "daily_goal_lessons": progress.daily_goal_lessons,
+                "daily_goal_minutes": progress.daily_goal_minutes,
+                "study_language": user.study_language,
+                "available_study_languages": sorted(study_mode.available_codes()),
+                "polish_exam_goal": user.polish_exam_goal,
             },
             "progress": {
                 "streak_days": progress.streak_days,

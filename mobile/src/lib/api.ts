@@ -8,12 +8,28 @@ export type LessonTheory = { title: string; sections: TheorySection[] };
 export type NativeLesson = { lesson: { id: string; kind: string; title: string; description?: string }; theory: LessonTheory | null; steps: LessonStep[]; step_count: number };
 export type AnswerResult = { correct: boolean; correct_index?: number; correct_sentence?: string; explanation: string };
 export type BootstrapData = {
-  profile: { display_name: string; level: string; daily_goal_lessons: number; daily_goal_minutes: number };
+  profile: {
+    display_name: string;
+    level: string;
+    daily_goal_lessons: number;
+    daily_goal_minutes: number;
+    study_language?: string;
+    available_study_languages?: string[];
+    polish_exam_goal?: boolean;
+  };
   progress: { streak_days: number; active_days: number; completed_lesson_count: number };
   today: { estimated_minutes?: number; completed_estimated_minutes?: number; date: string; completed_count: number; task_count: number; progress_percent: number; tasks: TodayTask[]; resume: { lesson_id: string; title: string; kind: string; step: number } | null };
 };
 export type LessonDraft = { lesson_id: string; lesson_kind: string; step_index: number; score: number };
-export type LearnerProfile = { display_name: string; level: string; daily_goal_lessons: number; daily_goal_minutes: number };
+export type LearnerProfile = {
+  display_name: string;
+  level: string;
+  daily_goal_lessons: number;
+  daily_goal_minutes: number;
+  study_language?: string;
+  available_study_languages?: string[];
+  polish_exam_goal?: boolean;
+};
 export type ReminderPreferences = { daily_reminder_enabled: boolean; reminder_time: string; timezone: string };
 export type Achievement = {
   id: string;
@@ -94,7 +110,16 @@ export async function gradeSm2Review(wordId: string, quality: Sm2Quality, access
 
 export type ReadingSummary = { id: string; title: string; description: string; level: string; minutes: number; emoji: string; saved: boolean };
 export type GlossaryEntry = { surface: string; lemma: string; translation: string; part_of_speech: string };
-export type ReadingDetail = ReadingSummary & { paragraphs: string[]; glossary: GlossaryEntry[]; comprehension_lesson_id: string | null; comprehension_api_path: string | null };
+export type ReadingSelfCheck = { question: string; answer: string };
+export type ReadingDetail = ReadingSummary & {
+  paragraphs: string[];
+  glossary: GlossaryEntry[];
+  comprehension_lesson_id: string | null;
+  comprehension_api_path: string | null;
+  audio_url?: string | null;
+  self_check?: ReadingSelfCheck[];
+  translations?: { en?: { title?: string; description?: string } };
+};
 export async function loadReadingLibrary(level: string, accessToken: string): Promise<ReadingSummary[]> {
   const result = await apiRequest<{ texts: ReadingSummary[] }>(`/api/v1/reading/?level=${encodeURIComponent(level)}`, accessToken);
   return result.texts;
@@ -111,7 +136,16 @@ export function addReadingWord(textId: string, surface: string, accessToken: str
 }
 
 export type ListeningQuestion = { id: string; prompt: string; options: string[] };
-export type ListeningExercise = { id: string; title: string; level: string; delivery: 'device_tts' | 'audio_files'; transcript: string; fragments: { id: string; transcript: string; audio_path?: string }[]; questions: ListeningQuestion[] };
+export type ListeningExercise = {
+  id: string;
+  title: string;
+  level: string;
+  delivery: 'device_tts' | 'audio_files';
+  transcript: string;
+  media?: Record<string, string>;
+  fragments: { id: string; transcript: string; audio_path?: string }[];
+  questions: ListeningQuestion[];
+};
 export type ListeningAnswer = { question_id: string; correct: boolean; correct_index: number; explanation: string };
 export async function loadListening(accessToken: string): Promise<ListeningExercise[]> {
   const result = await apiRequest<{ exercises: ListeningExercise[] }>('/api/v1/listening/', accessToken);
@@ -143,6 +177,80 @@ export function loadPracticePreferences(accessToken: string) {
 }
 export function updatePracticePreferences(excludeRemoteWork: boolean, accessToken: string) {
   return apiRequest<PracticePreferences>('/api/v1/me/practice-preferences/', accessToken, { exclude_remote_work: excludeRemoteWork }, 'PATCH');
+}
+
+export type CatalogLesson = { id: string; title: string; description: string; kind: string; minutes?: number };
+export type CatalogTopic = { id: string; title: string; description?: string; lessons: CatalogLesson[] };
+export type CatalogCourse = { id?: string; level: string; title: string; topics?: CatalogTopic[]; lessons?: CatalogLesson[] };
+export async function loadCourseCatalog(): Promise<CatalogCourse[]> {
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 12_000);
+  try {
+    const response = await fetch(`${config.apiBaseUrl}/api/v1/catalog/`, { headers: { Accept: 'application/json' }, signal: controller.signal });
+    if (!response.ok) throw new Error('Не удалось загрузить каталог курса.');
+    const payload = (await response.json()) as { data?: { courses?: CatalogCourse[] } };
+    return Array.isArray(payload?.data?.courses) ? payload.data.courses : [];
+  } finally { clearTimeout(timeout); }
+}
+
+export type SpanishLessonState = {
+  completed: boolean;
+  completed_on: string | null;
+  saved_for_review: boolean;
+  due_on: string | null;
+  review_due: boolean;
+  last_reviewed_on: string | null;
+};
+export type SpanishAudio = {
+  dialogue_normal: string;
+  dialogue_slow: string;
+  phrase_normal: string;
+  phrase_slow: string;
+};
+export type SpanishLessonSummary = {
+  id: string;
+  level: string;
+  title: string;
+  summary: string;
+  phrase: string;
+  audio: SpanishAudio;
+  state: SpanishLessonState;
+};
+export type SpanishOverview = {
+  language: 'es';
+  levels: string[];
+  lesson_count: number;
+  completed_lesson_count: number;
+  due_review_count: number;
+  interactive_count: number;
+  interactive_completed_count: number;
+  lessons: SpanishLessonSummary[];
+};
+export type SpanishLessonDetail = SpanishLessonSummary & {
+  dialogue: string[];
+  dialogue_guide: string;
+  grammar_note: string;
+  vocab: { phrase: string; translation: string }[];
+  questions: { id: string; prompt: string; hint?: string; options: string[]; correct_index: number }[];
+  writing: { prompt: string; check: string; sample_answer: string; checklist: string[] };
+  recall: string;
+};
+export async function loadSpanishOverview(accessToken: string): Promise<SpanishOverview> {
+  return apiRequest<SpanishOverview>('/api/v1/study/es/', accessToken);
+}
+export async function loadSpanishLesson(lessonId: string, accessToken: string): Promise<SpanishLessonDetail> {
+  const result = await apiRequest<{ lesson: SpanishLessonDetail }>(`/api/v1/study/es/lessons/${encodeURIComponent(lessonId)}/`, accessToken);
+  return result.lesson;
+}
+export async function applySpanishLessonAction(
+  lessonId: string,
+  action: 'finish' | 'save' | 'unsave' | 'review',
+  accessToken: string,
+  rating?: 'hard' | 'recalled',
+): Promise<SpanishLessonState> {
+  const body = rating ? { action, rating } : { action };
+  const result = await apiRequest<{ state: SpanishLessonState }>(`/api/v1/study/es/lessons/${encodeURIComponent(lessonId)}/action/`, accessToken, body, 'POST');
+  return result.state;
 }
 
 export type LearnerDataExport = {
