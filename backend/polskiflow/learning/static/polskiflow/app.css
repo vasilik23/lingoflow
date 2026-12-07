@@ -2173,3 +2173,37 @@ section.run-review > h2, .run-review-source > h2 { font-size: 1.1rem; }
   border-color: var(--line); color: var(--primary-dark);
 }
 .practice-design .practice-recommendation .practice-card-action .ui-icon { width: 1rem; height: 1rem; }
+
+/* Make the result and the next step fit naturally at phone widths. */
+.lesson-completion-card {
+  min-height: 0; align-content: start; justify-items: stretch;
+  gap: .75rem; padding: clamp(1rem, 3vw, 1.5rem); text-align: start;
+}
+.lesson-result-heading { display: flex; align-items: center; gap: .68rem; min-width: 0; }
+.lesson-result-heading :is(h1, h2, .eyebrow) { margin: 0; overflow-wrap: anywhere; }
+.lesson-result-heading h1 { font-size: clamp(1.3rem, 4vw, 1.85rem); }
+.lesson-result-heading h2 { font-size: clamp(1.16rem, 4vw, 1.6rem); }
+.lesson-result-heading .complete-icon {
+  flex: 0 0 2.8rem; width: 2.8rem; margin: 0; border-radius: .85rem;
+  color: var(--green); background: var(--green-soft);
+}
+.lesson-result-heading .complete-icon .ui-icon { width: 1.35rem; height: 1.35rem; }
+.lesson-result-score {
+  display: flex; align-items: center; justify-content: space-between; gap: .5rem;
+  padding: .45rem .7rem; border: 1px solid var(--line); border-radius: .85rem;
+  background: var(--surface-soft);
+}
+.lesson-result-score p, .lesson-result-status { margin: 0; font-size: .82rem; overflow-wrap: anywhere; }
+.lesson-result-score .score { margin: 0; font-size: 1.6rem; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.lesson-completion-card > .complete-next, .spanish-completion-card > .complete-next {
+  width: 100%; margin: 0; background: var(--primary-soft);
+}
+.lesson-completion-card .complete-next .ui-icon, .spanish-completion-card .complete-next .ui-icon {
+  width: 1.15rem; height: 1.15rem; color: var(--primary-dark);
+}
+.lesson-completion-card > .complete-actions { justify-content: flex-start; }
+.lesson-completion-card .lesson-sync { justify-items: start; margin: 0; }
+.spanish-completion-card > .complete-next { margin-block: .8rem; }
+.lesson-result-phrase { margin-top: .8rem; padding-top: .7rem; border-top: 1px solid var(--line); }
+.lesson-result-phrase > p { margin: 0 0 .45rem; }
+.lesson-result-phrase button { margin-top: .3rem; }

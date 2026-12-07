@@ -2,6 +2,7 @@ from datetime import date
 from unittest.mock import patch
 
 from django.test import RequestFactory, TestCase, override_settings
+from django.utils.translation import override
 
 from polskiflow.auth import SupabaseUser
 from polskiflow.content import tasks
@@ -58,9 +59,14 @@ class LessonFollowupTests(TestCase):
         request.supabase_user = SupabaseUser('owner', 'owner@example.test')
         for saved in (True, False):
             save.return_value = CompletionSaveResult(saved, False)
-            response = _complete(request, 'quiz', 2, 5)
+            with override('ru'):
+                response = _complete(request, 'quiz', 2, 5)
             self.assertContains(response, 'Следующий шаг: закрепить')
             self.assertContains(response, 'class="complete-next"', count=1)
+            self.assertContains(response, 'class="lesson-result-score"')
+            self.assertContains(response, '<strong class="score">2 / 5</strong>', html=True)
+            body = response.content.decode()
+            self.assertLess(body.index('class="lesson-result-score"'), body.index('class="complete-next"'))
             self.assertNotContains(response, 'Продолжить тему →')
             self.assertContains(response, 'data-followup-saved' + ('' if saved else ' hidden'))
             self.assertContains(response, 'data-followup-pending' + (' hidden' if saved else ''))
@@ -106,7 +112,8 @@ class LessonFollowupTests(TestCase):
         request=RequestFactory().post('/lesson/quiz/step/')
         request.supabase_access_token='fixture'
         request.supabase_user=SupabaseUser('owner','owner@example.test')
-        response=_complete(request,'quiz',2,5)
+        with override('ru'):
+            response=_complete(request,'quiz',2,5)
         self.assertContains(response,'Что закрепить')
         self.assertContains(response,quiz('quiz')[0]['prompt'])
         self.assertContains(response,quiz('quiz')[0]['explanation'])
