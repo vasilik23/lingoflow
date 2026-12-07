@@ -2,6 +2,31 @@
 
 from dataclasses import dataclass
 
+from django.templatetags.static import static
+
+from polskiflow.domain.practice_listening_media import manifest as practice_manifest, practice_media
+
+
+_MEDIA_KEYS = {
+    "travel-dialogue": "dialogue",
+    "neighbourhood-message": "b1",
+    "hybrid-work-message": "b2",
+}
+
+
+def _piper_media_urls(exercise_id: str, lines: tuple[str, ...]) -> dict[str, str]:
+    media_name = _MEDIA_KEYS.get(exercise_id)
+    if not media_name:
+        return {}
+    paths = practice_media(media_name, lines)
+    if not paths:
+        return {}
+    clips = practice_manifest()
+    return {
+        part: static(path) + "?v=" + clips[f"{media_name}-{part}"]["sha256"][:12]
+        for part, path in paths.items()
+    }
+
 
 class NativeListeningError(ValueError):
     pass
@@ -15,6 +40,7 @@ class NativeListeningExercise:
     delivery: str
     fragments: tuple[dict, ...]
     questions: tuple[dict, ...]
+    media: dict[str, str] | None = None
 
 
 LISTENING_ITEMS = (
@@ -101,7 +127,23 @@ def _exercise(exercise_id: str) -> NativeListeningExercise | None:
     content = mapping.get(exercise_id)
     if content is None:
         return None
-    return NativeListeningExercise(exercise_id, content["title"], content["level"], "device_tts", tuple({"id": str(index), "transcript": line} for index, line in enumerate(content["lines"])), content["questions"])
+    media = _piper_media_urls(exercise_id, content["lines"])
+    fragments = []
+    for index, line in enumerate(content["lines"]):
+        frag = {"id": str(index), "transcript": line}
+        frag_url = media.get(f"fragment-{index}")
+        if frag_url:
+            frag["audio_path"] = frag_url
+        fragments.append(frag)
+    return NativeListeningExercise(
+        exercise_id,
+        content["title"],
+        content["level"],
+        "device_tts",
+        tuple(fragments),
+        content["questions"],
+        media=media or None,
+    )
 
 
 def _word_exercise() -> dict:
@@ -113,9 +155,12 @@ def _speech_exercise(identifier: str, _content: dict) -> dict:
 
 
 def _public_exercise(exercise: NativeListeningExercise) -> dict:
-    return {
+    payload = {
         "id": exercise.id, "title": exercise.title, "level": exercise.level,
         "delivery": exercise.delivery, "transcript": " ".join(item["transcript"] for item in exercise.fragments),
         "fragments": list(exercise.fragments),
         "questions": [{"id": item["id"], "prompt": item["prompt"], "options": list(item["options"])} for item in exercise.questions],
     }
+    if exercise.media:
+        payload["media"] = dict(exercise.media)
+    return payload

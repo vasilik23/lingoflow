@@ -78,6 +78,46 @@ def build_openapi_v1():
                     "responses": {"200": _json_response("Public course catalog")},
                 }
             },
+            "/api/v1/study/es/": {
+                "get": {
+                    "operationId": "getSpanishStudyOverview",
+                    "summary": "Get Spanish A1-A2 course overview, lesson states, and interactive progress",
+                    "security": [{"supabaseBearer": []}],
+                    "responses": {"200": _json_response("Spanish study overview"), **private_errors},
+                }
+            },
+            "/api/v1/study/es/lessons/{lesson_id}/": {
+                "get": {
+                    "operationId": "getSpanishStudyLesson",
+                    "summary": "Get full Spanish lesson content, Piper audio URLs, and learner state",
+                    "security": [{"supabaseBearer": []}],
+                    "responses": {"200": _json_response("Spanish study lesson"), **private_errors, "404": error_response},
+                }
+            },
+            "/api/v1/study/es/lessons/{lesson_id}/action/": {
+                "post": {
+                    "operationId": "postSpanishStudyLessonAction",
+                    "summary": "Persist finish, save, unsave, or review action for a Spanish lesson",
+                    "security": [{"supabaseBearer": []}],
+                    "responses": {"200": _json_response("Updated Spanish lesson state"), **{str(code): error_response for code in (400, 401, 404, 405, 413, 415, 429, 503)}},
+                }
+            },
+            "/api/v1/study/es/interactive/": {
+                "get": {
+                    "operationId": "getSpanishInteractiveCatalog",
+                    "summary": "Get Spanish A1-A2 interactive exercises and completion state",
+                    "security": [{"supabaseBearer": []}],
+                    "responses": {"200": _json_response("Spanish interactive exercises"), **private_errors, "400": error_response},
+                }
+            },
+            "/api/v1/study/es/interactive/{lesson_id}/{kind}/complete/": {
+                "post": {
+                    "operationId": "completeSpanishInteractiveExercise",
+                    "summary": "Mark one Spanish interactive exercise completed",
+                    "security": [{"supabaseBearer": []}],
+                    "responses": {"200": _json_response("Completed Spanish interactive exercise"), **{str(code): error_response for code in (401, 404, 405, 429, 503)}},
+                }
+            },
             "/api/v1/news/": {
                 "get": {
                     "operationId": "getNewsHeadlines",

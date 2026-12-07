@@ -10,37 +10,39 @@ function fixture() {
     'react-native-safe-area-context': {SafeAreaProvider: 'SafeAreaProvider', SafeAreaView: 'SafeAreaView'},
     'react-native': {
       StyleSheet: {create: x => x}, useColorScheme: () => 'light',
+      View: 'View', Text: 'Text', Pressable: 'Pressable',
       AppState: {addEventListener: () => ({remove() {}})},
       BackHandler: {addEventListener(_event, fn) {backHandlers.add(fn); return {remove() {backHandlers.delete(fn);}};},},
     },
   };
-  for (const name of ['Login','Today','Lesson','Feedback','Review','Reading','Listening','Profile','Achievements','History','Diagnostic','Writing','Interaction','Practice']) mocks['./src/components/'+name+'Screen'] = {[name+'Screen']: name+'Screen'};
+  for (const name of ['Login','Today','Learn','Lesson','SpanishLesson','Feedback','Review','Reading','Listening','Profile','Achievements','History','Diagnostic','Writing','Interaction','Practice']) mocks['./src/components/'+name+'Screen'] = {[name+'Screen']: name+'Screen'};
   const h = harness(path.join(__dirname, '../App.tsx'), mocks); h.render({}, h.exports.default);
   const safeArea = () => h.tree.props.children;
   const screen = () => safeArea().props.children[1];
+  const activeScreen = (learner) => learner.tree.props.children[0].props.children;
   const pressBack = () => {
     for (const fn of Array.from(backHandlers).reverse()) {
       if (fn()) return true;
     }
     return false;
   };
-  return {h, initial, safeArea, screen, pressBack, notify: next => {notify('SIGNED_IN', next); h.render();}};
+  return {h, initial, safeArea, screen, activeScreen, pressBack, notify: next => {notify('SIGNED_IN', next); h.render();}};
 }
 test('account changes remount navigation, while token refresh keeps the same learner route', () => {
-  const {h, notify, screen} = fixture(); notify(session('A'));
+  const {h, notify, screen, activeScreen} = fixture(); notify(session('A'));
   const first = screen(); assert.equal(first.key, 'A');
   const learner = h.instance(); learner.render(first.props, first.type);
-  learner.tree.props.onOpenLesson('lesson-A'); learner.render(); assert.equal(learner.tree.type, 'LessonScreen');
+  activeScreen(learner).props.onOpenLesson('lesson-A'); learner.render(); assert.equal(activeScreen(learner).type, 'LessonScreen');
   notify(session('A', 'refreshed')); const refreshed = screen(); assert.equal(refreshed.key, first.key);
-  learner.render(refreshed.props, refreshed.type); assert.equal(learner.tree.type, 'LessonScreen'); assert.equal(learner.tree.props.session.access_token, 'refreshed');
+  learner.render(refreshed.props, refreshed.type); assert.equal(activeScreen(learner).type, 'LessonScreen'); assert.equal(activeScreen(learner).props.session.access_token, 'refreshed');
   notify(session('B')); const second = screen(); assert.notEqual(second.key, first.key); learner.unmount();
-  const next = h.instance(); next.render(second.props, second.type); assert.equal(next.tree.type, 'TodayScreen'); assert.equal(next.tree.props.session.user.id, 'B');
+  const next = h.instance(); next.render(second.props, second.type); assert.equal(activeScreen(next).type, 'TodayScreen'); assert.equal(activeScreen(next).props.session.user.id, 'B');
 });
 test('logout removes learner navigation even when the same account signs in again', () => {
-  const {h, notify, screen} = fixture(); notify(session('A')); const node = screen(), learner = h.instance(); learner.render(node.props, node.type);
-  learner.tree.props.onOpenProfile(); learner.render(); assert.equal(learner.tree.type, 'ProfileScreen');
+  const {h, notify, screen, activeScreen} = fixture(); notify(session('A')); const node = screen(), learner = h.instance(); learner.render(node.props, node.type);
+  activeScreen(learner).props.onOpenProfile(); learner.render(); assert.equal(activeScreen(learner).type, 'ProfileScreen');
   notify(null); assert.equal(screen().type, 'LoginScreen'); learner.unmount();
-  notify(session('A')); const fresh = h.instance(); fresh.render(screen().props, screen().type); assert.equal(fresh.tree.type, 'TodayScreen');
+  notify(session('A')); const fresh = h.instance(); fresh.render(screen().props, screen().type); assert.equal(activeScreen(fresh).type, 'TodayScreen');
 });
 test('a late initial session cannot replace a newer auth event', async () => {
   const {h, notify, initial, screen} = fixture(); notify(session('B')); initial.resolve({data: {session: session('A')}}); await flush(); h.render(); assert.equal(screen().key, 'B');
@@ -55,26 +57,26 @@ test('App wraps content in SafeAreaProvider and SafeAreaView', () => {
   assert.equal(safeArea().type, 'SafeAreaView');
 });
 test('Practice sub-screens return to Practice, Today sub-screens return to Today, and BackHandler navigates back to root', () => {
-  const {h, notify, screen, pressBack} = fixture(); notify(session('A'));
+  const {h, notify, screen, activeScreen, pressBack} = fixture(); notify(session('A'));
   const learner = h.instance(); learner.render(screen().props, screen().type);
-  assert.equal(learner.tree.type, 'TodayScreen');
+  assert.equal(activeScreen(learner).type, 'TodayScreen');
   assert.equal(pressBack(), false);
 
   // Today -> Review -> close returns to Today
-  learner.tree.props.onOpenReview(); learner.render(); assert.equal(learner.tree.type, 'ReviewScreen');
-  learner.tree.props.onClose(); learner.render(); assert.equal(learner.tree.type, 'TodayScreen');
+  activeScreen(learner).props.onOpenReview(); learner.render(); assert.equal(activeScreen(learner).type, 'ReviewScreen');
+  activeScreen(learner).props.onClose(); learner.render(); assert.equal(activeScreen(learner).type, 'TodayScreen');
 
   // Today -> Practice -> Review -> close returns to Practice
-  learner.tree.props.onOpenPractice(); learner.render(); assert.equal(learner.tree.type, 'PracticeScreen');
-  learner.tree.props.onOpen('review'); learner.render(); assert.equal(learner.tree.type, 'ReviewScreen');
-  learner.tree.props.onClose(); learner.render(); assert.equal(learner.tree.type, 'PracticeScreen');
+  activeScreen(learner).props.onOpenPractice(); learner.render(); assert.equal(activeScreen(learner).type, 'PracticeScreen');
+  activeScreen(learner).props.onOpen('review'); learner.render(); assert.equal(activeScreen(learner).type, 'ReviewScreen');
+  activeScreen(learner).props.onClose(); learner.render(); assert.equal(activeScreen(learner).type, 'PracticeScreen');
 
   // Practice -> Reading -> Lesson -> hardware back unwinds Lesson -> Reading -> Practice -> Today -> exit
-  learner.tree.props.onOpen('reading'); learner.render(); assert.equal(learner.tree.type, 'ReadingScreen');
-  learner.tree.props.onOpenLesson('read-comp-1'); learner.render(); assert.equal(learner.tree.type, 'LessonScreen');
-  assert.equal(pressBack(), true); learner.render(); assert.equal(learner.tree.type, 'ReadingScreen');
-  assert.equal(pressBack(), true); learner.render(); assert.equal(learner.tree.type, 'PracticeScreen');
-  assert.equal(pressBack(), true); learner.render(); assert.equal(learner.tree.type, 'TodayScreen');
+  activeScreen(learner).props.onOpen('reading'); learner.render(); assert.equal(activeScreen(learner).type, 'ReadingScreen');
+  activeScreen(learner).props.onOpenLesson('read-comp-1'); learner.render(); assert.equal(activeScreen(learner).type, 'LessonScreen');
+  assert.equal(pressBack(), true); learner.render(); assert.equal(activeScreen(learner).type, 'ReadingScreen');
+  assert.equal(pressBack(), true); learner.render(); assert.equal(activeScreen(learner).type, 'PracticeScreen');
+  assert.equal(pressBack(), true); learner.render(); assert.equal(activeScreen(learner).type, 'TodayScreen');
   assert.equal(pressBack(), false);
   learner.unmount();
 });

@@ -1,9 +1,9 @@
-import * as Speech from 'expo-speech';
 import { useCallback, useEffect, useState } from 'react';
 import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import type { Session } from '@supabase/supabase-js';
 
 import { checkListeningAnswer, loadListening, type ListeningAnswer, type ListeningExercise } from '../lib/api';
+import { playAudioOrSpeech, stopPlayback } from '../lib/audio';
 import { RequestGate } from '../lib/request-gate';
 import type { Colors } from '../theme';
 
@@ -16,9 +16,19 @@ export function ListeningScreen({ session, colors, onClose }: { session: Session
   const [answers, setAnswers] = useState<Record<string, ListeningAnswer>>({}); const [loading, setLoading] = useState(true); const [error, setError] = useState('');
   const [requests] = useState(() => new RequestGate());
   const load = useCallback(async () => { requests.invalidate(); setLoading(true); setError(''); try { const rows = await loadListening(session.access_token); setItems(rows.filter((item) => item.delivery === 'device_tts')); } catch { setError('Не удалось загрузить аудирование.'); } finally { setLoading(false); } }, [session.access_token, requests]);
-  useEffect(() => { void load(); return () => { requests.invalidate(); void Speech.stop(); }; }, [load, requests]);
+  useEffect(() => { void load(); return () => { requests.invalidate(); stopPlayback(); }; }, [load, requests]);
 
-  function speak(text: string) { void Speech.stop().then(() => { setSpeaking(true); Speech.speak(text, { language: 'pl-PL', rate: speed, onDone: () => setSpeaking(false), onStopped: () => setSpeaking(false), onError: () => { setSpeaking(false); setError('Системный голос недоступен на этом устройстве.'); } }); }); }
+  function speak(text: string, mediaPath?: string | null) {
+    playAudioOrSpeech({
+      mediaPath,
+      fallbackText: text,
+      language: 'pl-PL',
+      rate: speed,
+      onStart: () => setSpeaking(true),
+      onDone: () => setSpeaking(false),
+      onError: (msg) => { setSpeaking(false); setError(msg); },
+    });
+  }
   async function answer(questionId: string, selectedIndex: number) {
     if (!exercise || answers[questionId]) return;
     const ticket = requests.begin(); if (ticket === null) return;
@@ -29,15 +39,15 @@ export function ListeningScreen({ session, colors, onClose }: { session: Session
     } catch { if (requests.isCurrent(ticket)) setError('Ответ не проверился. Попробуйте снова.'); }
     finally { if (requests.finish(ticket)) setLoading(false); }
   }
-  function leaveExercise() { requests.invalidate(); void Speech.stop(); setExercise(null); setAnswers({}); setError(''); setLoading(false); setSpeaking(false); setShowTranscript(false); }
-  function choose(item: ListeningExercise) { requests.invalidate(); setLoading(false); void Speech.stop(); setExercise(item); setAnswers({}); setError(''); setSpeaking(false); setShowTranscript(false); }
+  function leaveExercise() { requests.invalidate(); stopPlayback(); setExercise(null); setAnswers({}); setError(''); setLoading(false); setSpeaking(false); setShowTranscript(false); }
+  function choose(item: ListeningExercise) { requests.invalidate(); setLoading(false); stopPlayback(); setExercise(item); setAnswers({}); setError(''); setSpeaking(false); setShowTranscript(false); }
 
-  if (!exercise) return <ScrollView contentContainerStyle={styles.page}><Pressable accessibilityRole="button" onPress={onClose}><Text style={[styles.back, { color: colors.primary }]}>‹ Сегодня</Text></Pressable><Text style={[styles.title, { color: colors.text }]}>Аудирование</Text><Text style={[styles.copy, { color: colors.muted }]}>Связные оригинальные записи через системный польский голос. Это не студийное аудио.</Text>{loading ? <ActivityIndicator color={colors.primary} /> : items.map((item) => <Pressable accessibilityRole="button" key={item.id} onPress={() => choose(item)} style={[styles.item, { backgroundColor: colors.surface, borderColor: colors.border }]}><Text style={[styles.itemTitle, { color: colors.text }]}>{item.title}</Text><Text style={[styles.level, { color: colors.primary }]}>{item.level} · {item.questions.length} задания</Text></Pressable>)}{!loading && !items.length && !error && <Text style={{ color: colors.muted }}>Упражнения пока недоступны.</Text>}{!!error && <Text accessibilityRole="alert" style={{ color: colors.danger }}>{error}</Text>}</ScrollView>;
+  if (!exercise) return <ScrollView contentContainerStyle={styles.page}><Pressable accessibilityRole="button" onPress={onClose}><Text style={[styles.back, { color: colors.primary }]}>‹ Сегодня</Text></Pressable><Text style={[styles.title, { color: colors.text }]}>Аудирование</Text><Text style={[styles.copy, { color: colors.muted }]}>Связные оригинальные записи с озвучкой Piper (или системным польским голосом в резерве).</Text>{loading ? <ActivityIndicator color={colors.primary} /> : items.map((item) => <Pressable accessibilityRole="button" key={item.id} onPress={() => choose(item)} style={[styles.item, { backgroundColor: colors.surface, borderColor: colors.border }]}><Text style={[styles.itemTitle, { color: colors.text }]}>{item.title}</Text><Text style={[styles.level, { color: colors.primary }]}>{item.level} · {item.questions.length} задания{item.media?.full ? ' · Piper' : ''}</Text></Pressable>)}{!loading && !items.length && !error && <Text style={{ color: colors.muted }}>Упражнения пока недоступны.</Text>}{!!error && <Text accessibilityRole="alert" style={{ color: colors.danger }}>{error}</Text>}</ScrollView>;
 
   return <ScrollView contentContainerStyle={styles.page}>
-    <Pressable accessibilityRole="button" onPress={leaveExercise}><Text style={[styles.back, { color: colors.primary }]}>‹ Все упражнения</Text></Pressable><Text style={[styles.level, { color: colors.primary }]}>{exercise.level} · SYSTEMOWY GŁOS PL‑PL</Text><Text style={[styles.title, { color: colors.text }]}>{exercise.title}</Text>
-    <View style={styles.controls}><Pressable accessibilityRole="button" onPress={() => speaking ? void Speech.stop() : speak(exercise.transcript)} style={[styles.play, { backgroundColor: colors.primary }]}><Text style={[styles.playText, { color: colors.onPrimary }]}>{speaking ? '■ Стоп' : '▶ Весь текст'}</Text></Pressable>{speeds.map((rate) => <Pressable key={rate} accessibilityRole="button" accessibilityState={{ selected: speed === rate }} onPress={() => setSpeed(rate)} style={[styles.speed, { borderColor: speed === rate ? colors.primary : colors.border }]}><Text style={{ color: speed === rate ? colors.primary : colors.text, fontWeight: '800' }}>{rate}×</Text></Pressable>)}</View>
-    <Text style={[styles.section, { color: colors.text }]}>Фрагменты</Text>{exercise.fragments.map((fragment, index) => <Pressable accessibilityRole="button" key={fragment.id} onPress={() => speak(fragment.transcript)} style={[styles.fragment, { borderColor: colors.border }]}><Text style={{ color: colors.primary, fontWeight: '900' }}>▶ {index + 1}</Text><Text style={{ color: colors.text, flex: 1 }}>{showTranscript ? fragment.transcript : `Фрагмент ${index + 1}`}</Text></Pressable>)}
+    <Pressable accessibilityRole="button" onPress={leaveExercise}><Text style={[styles.back, { color: colors.primary }]}>‹ Все упражнения</Text></Pressable><Text style={[styles.level, { color: colors.primary }]}>{exercise.level} · {exercise.media?.full ? 'PIPER AUDIO PL‑PL' : 'SYSTEMOWY GŁOS PL‑PL'}</Text><Text style={[styles.title, { color: colors.text }]}>{exercise.title}</Text>
+    <View style={styles.controls}><Pressable accessibilityRole="button" onPress={() => speaking ? (stopPlayback(), setSpeaking(false)) : speak(exercise.transcript, exercise.media?.full)} style={[styles.play, { backgroundColor: colors.primary }]}><Text style={[styles.playText, { color: colors.onPrimary }]}>{speaking ? '■ Стоп' : '▶ Весь текст'}</Text></Pressable>{speeds.map((rate) => <Pressable key={rate} accessibilityRole="button" accessibilityState={{ selected: speed === rate }} onPress={() => setSpeed(rate)} style={[styles.speed, { borderColor: speed === rate ? colors.primary : colors.border }]}><Text style={{ color: speed === rate ? colors.primary : colors.text, fontWeight: '800' }}>{rate}×</Text></Pressable>)}</View>
+    <Text style={[styles.section, { color: colors.text }]}>Фрагменты</Text>{exercise.fragments.map((fragment, index) => <Pressable accessibilityRole="button" key={fragment.id} onPress={() => speak(fragment.transcript, fragment.audio_path)} style={[styles.fragment, { borderColor: colors.border }]}><Text style={{ color: colors.primary, fontWeight: '900' }}>▶ {index + 1}</Text><Text style={{ color: colors.text, flex: 1 }}>{showTranscript ? fragment.transcript : `Фрагмент ${index + 1}`}</Text></Pressable>)}
     <View style={[styles.transcript, { backgroundColor: colors.surface, borderColor: colors.border }]}>
       <View style={styles.transcriptHeader}>
         <Text style={[styles.transcriptTitle, { color: colors.text }]}>Транскрипт</Text>

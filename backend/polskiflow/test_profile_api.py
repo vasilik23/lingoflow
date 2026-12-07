@@ -46,7 +46,18 @@ class ProfileApiTests(TestCase):
         with self._auth(), patch("polskiflow.api_views.load_dashboard_progress", return_value=self._progress()) as load:
             response = self.client.get("/api/v1/me/profile/", **self.authorization)
         self.assertEqual(response.status_code, 200)
-        self.assertEqual(response.json()["data"]["profile"], {"display_name": "Ada", "level": "A2", "daily_goal_lessons": 4, "daily_goal_minutes": 15})
+        self.assertEqual(
+            response.json()["data"]["profile"],
+            {
+                "display_name": "Ada",
+                "level": "A2",
+                "daily_goal_lessons": 4,
+                "daily_goal_minutes": 15,
+                "study_language": "pl",
+                "available_study_languages": ["pl"],
+                "polish_exam_goal": False,
+            },
+        )
         load.assert_called_once_with("owner-token", "owner-1", "ada")
         self.assertNotIn("owner-1", str(response.json()))
         self.assertNotIn("email", response.json()["data"]["profile"])
@@ -60,7 +71,18 @@ class ProfileApiTests(TestCase):
                 content_type="application/json", **self.authorization,
             )
         self.assertEqual(response.status_code, 200)
-        self.assertEqual(response.json()["data"]["profile"], {"display_name": "Anna", "level": "A2", "daily_goal_lessons": 6, "daily_goal_minutes": 30})
+        self.assertEqual(
+            response.json()["data"]["profile"],
+            {
+                "display_name": "Anna",
+                "level": "A2",
+                "daily_goal_lessons": 6,
+                "daily_goal_minutes": 30,
+                "study_language": "pl",
+                "available_study_languages": ["pl"],
+                "polish_exam_goal": False,
+            },
+        )
         save.assert_called_once_with("owner-token", "owner-1", "Anna", "A2", 6)
 
     def test_patch_accepts_all_curriculum_levels(self):

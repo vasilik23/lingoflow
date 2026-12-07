@@ -4,17 +4,28 @@ from polskiflow.domain.interaction_scenarios import (
     FREE_PRODUCTION_SCENARIOS,
     SCENARIOS,
     SEQUENCE_SCENARIOS,
+    SPEAKING_SCENARIOS,
     validate_answer,
     validate_sequence_answer,
 )
+
+INTERACTION_LEVELS = ("A1", "A2", "B1", "B2", "C1", "C2")
 
 
 class NativeInteractionError(ValueError):
     pass
 
 
-def build_native_interaction() -> dict:
+def _matches_level(item_level: str, selected_level: str | None) -> bool:
+    if not selected_level:
+        return True
+    return selected_level in item_level
+
+
+def build_native_interaction(*, level: str | None = None) -> dict:
     """Serialize prompts without exposing answer keys or explanations."""
+    if level is not None and level not in INTERACTION_LEVELS:
+        raise NativeInteractionError("level must be A1, A2, B1, B2, C1, or C2")
     choice = [
         {
             "id": item.id,
@@ -27,6 +38,7 @@ def build_native_interaction() -> dict:
             "options": [{"id": option.id, "text": option.text} for option in item.options],
         }
         for item in SCENARIOS
+        if _matches_level(item.level, level)
     ]
     sequence = [
         {
@@ -40,6 +52,7 @@ def build_native_interaction() -> dict:
             "blocks": [{"id": block.id, "text": block.text} for block in item.blocks],
         }
         for item in SEQUENCE_SCENARIOS
+        if _matches_level(item.level, level)
     ]
     free_production = [
         {
@@ -54,10 +67,34 @@ def build_native_interaction() -> dict:
             "submission": "local_only",
         }
         for item in FREE_PRODUCTION_SCENARIOS
+        if _matches_level(item.level, level)
     ]
+    speaking = [
+        {
+            "id": item.id,
+            "kind": "speaking",
+            "level": item.level,
+            "title": item.title,
+            "situation": item.situation,
+            "task": item.task,
+            "preparation_seconds": item.preparation_seconds,
+            "response_seconds": item.response_seconds,
+            "outline": list(item.outline),
+            "checklist": list(item.checklist),
+            "sample_answer": item.sample_answer,
+            "submission": "local_only",
+        }
+        for item in SPEAKING_SCENARIOS
+        if _matches_level(item.level, level)
+    ]
+    scenarios = choice + sequence + free_production
     return {
-        "scenarios": choice + sequence + free_production,
-        "scenario_count": len(choice) + len(sequence) + len(free_production),
+        "levels": list(INTERACTION_LEVELS),
+        "selected_level": level,
+        "scenarios": scenarios,
+        "scenario_count": len(scenarios),
+        "speaking_scenarios": speaking,
+        "speaking_scenario_count": len(speaking),
     }
 
 

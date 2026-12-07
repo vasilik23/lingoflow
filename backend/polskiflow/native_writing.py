@@ -16,25 +16,30 @@ PROMPTS_BY_ID = {
 }
 
 
-def build_native_writing() -> dict:
+def build_native_writing(*, level: str | None = None) -> dict:
+    if level is not None and level not in WRITING_PROMPTS:
+        raise NativeWritingError("level must be one of " + ", ".join(WRITING_PROMPTS))
+    selected_levels = (level,) if level is not None else tuple(WRITING_PROMPTS)
+    prompts = [
+        {
+            "id": prompt["id"],
+            "level": lvl,
+            "title": prompt["title"],
+            "task": prompt["task"],
+            "hint": prompt["hint"],
+            "minimum_words": prompt["min_words"],
+            "minimum_paragraphs": prompt["min_paragraphs"],
+            "required_markers": list(prompt["markers"]),
+            "checklist": list(prompt["checklist"]),
+        }
+        for lvl in selected_levels
+        for prompt in WRITING_PROMPTS[lvl]
+    ]
     return {
         "levels": list(WRITING_PROMPTS),
-        "prompts": [
-            {
-                "id": prompt["id"],
-                "level": level,
-                "title": prompt["title"],
-                "task": prompt["task"],
-                "hint": prompt["hint"],
-                "minimum_words": prompt["min_words"],
-                "minimum_paragraphs": prompt["min_paragraphs"],
-                "required_markers": list(prompt["markers"]),
-                "checklist": list(prompt["checklist"]),
-            }
-            for level, prompts in WRITING_PROMPTS.items()
-            for prompt in prompts
-        ],
-        "prompt_count": sum(len(prompts) for prompts in WRITING_PROMPTS.values()),
+        "selected_level": level,
+        "prompts": prompts,
+        "prompt_count": len(prompts),
         "persistence": "none",
         "assessment": "observable_structure_only",
     }
