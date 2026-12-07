@@ -1,17 +1,31 @@
 {% extends "base.html" %}
 {% load i18n ui %}
 {% block title %}{% translate "Курс · LingoFlow" %}{% endblock %}
-{% block toolbar_title %}<h1>{% translate "Курс польского" %}</h1>{% endblock %}
 {% block content %}
+<div class="course-design">
+  {% url 'learn-hub' as learn_url %}
+  {% url 'practice-hub' as practice_url %}
+  {% translate "Учиться" as learn_label %}
+  {% translate "Курс польского" as course_title %}
+  {% translate "Уровень" as level_label %}
+  {% translate "Все тренажёры" as practice_label %}
+  {% include "partials/practice_screen_header.html" with title=course_title eyebrow=level_label level=selected_level icon="book" back_url=learn_url back_label=learn_label secondary_url=practice_url secondary_label=practice_label level_settings=True %}
   {% include "partials/learn_navigation.html" with active="course" %}
-  <header class="content-header">
-    <div><p class="eyebrow">{% translate "Уровень" %} {{ selected_level|ui_text }}</p><p class="muted">{% translate "Проходи темы по порядку: слова, грамматика, повторение, чтение и проверка знаний." %}</p>{% include "partials/profile_level_link.html" %}</div>
-    <a class="compact-button secondary" href="{% url 'practice-hub' %}">{% translate "Все тренажёры →" %}</a>
-  </header>
+  {% if course_resume %}
+    <a class="complete-next course-resume" href="{% url 'lesson' course_resume.lesson.id %}" data-course-resume>
+      <span class="complete-next-icon" aria-hidden="true">{% include "components/task_icon.html" with kind=course_resume.lesson.kind only %}</span>
+      <span class="complete-next-copy">
+        <small>{% translate "Следующий урок темы" %} · {{ course_resume.topic|ui_text }}</small>
+        <strong>{{ course_resume.lesson.title|ui_text }}</strong>
+        <small>{{ course_resume.lesson.minutes|ui_text }} {% translate "мин" %}</small>
+      </span>
+      <span aria-hidden="true">{% include "components/icon.html" with name="chevron" %}</span>
+    </a>
+  {% endif %}
   {% if diagnostic_level_applied %}
     <p class="save-success" role="status">{% translate "Уровень" %} {{ selected_level|ui_text }} {% translate "сохранён в профиле. Курс и библиотека теперь открываются с него." %}</p>
   {% endif %}
-  <details class="card filter-panel"{% if catalog_filters.q or catalog_filters.topic or catalog_filters.kind or catalog_filters.duration or catalog_filters.completion %} open{% endif %}>
+  <details class="card filter-panel"{% if catalog_filters_active %} open{% endif %}>
     <summary>{% translate "Фильтры" %}</summary>
   <form class="catalog-filters" method="get" action="{% url 'course' %}" role="search">
     <input type="hidden" name="level" value="{{ selected_level }}">
@@ -50,7 +64,7 @@
     </div>
     <div class="catalog-filter-actions">
       <button class="compact-button" type="submit">{% translate "Показать" %}</button>
-      {% if catalog_filters.q or catalog_filters.topic or catalog_filters.kind or catalog_filters.duration or catalog_filters.completion %}<a href="?level={{ selected_level }}">{% translate "Сбросить" %}</a>{% endif %}
+      {% if catalog_filters_active %}<a href="?level={{ selected_level }}">{% translate "Сбросить" %}</a>{% endif %}
     </div>
   </form>
   </details>
@@ -58,9 +72,17 @@
     <h2>{% translate "Темы и уроки" %}</h2>
     <span>{{ catalog_result_topic_label|ui_text }} · {{ catalog_result_lesson_label|ui_text }}</span>
   </div>
+  {% if course_topics|length > 1 %}
+    <details class="exercise-support course-topic-index">
+      <summary>{% include "components/icon.html" with name="checklist" %}<strong>{% translate "Темы курса" %}</strong>{% include "components/icon.html" with name="chevron" %}</summary>
+      <nav aria-label="{% translate 'Темы курса' %}">
+        {% for topic in course_topics %}<a class="compact-button secondary" href="#topic-{{ topic.id }}">{{ topic.title|ui_text }}</a>{% endfor %}
+      </nav>
+    </details>
+  {% endif %}
   <div class="topic-list" aria-label="{% translate "Темы курса" %}">
     {% for topic in course_topics %}
-      <section class="topic-card" id="topic-{{ topic.id }}" data-course-topic{% if topic.id == primary_topic_id %} data-course-topic-primary="true"{% endif %}>
+      <section class="topic-card" id="topic-{{ topic.id }}" tabindex="-1" data-course-topic{% if topic.id == primary_topic_id %} data-course-topic-primary="true"{% endif %}>
         <header class="topic-summary">
           <span class="topic-header">
             <span class="topic-emoji" aria-hidden="true">{{ forloop.counter|stringformat:"02d" }}</span>
@@ -75,6 +97,15 @@
           </span>
         </header>
         <div class="topic-lessons">
+          {% if not catalog_filters_active %}
+            {% if topic.journey %}
+              <a class="topic-action" href="{% url 'topic-journey' topic.id %}">{% translate "Продолжить" %} <span aria-hidden="true">→</span></a>
+            {% elif topic.next_lesson %}
+              <a class="topic-action" href="{% url 'lesson' topic.next_lesson.id %}">{% translate "Продолжить" %} <span aria-hidden="true">→</span></a>
+            {% else %}
+              <p class="topic-complete-status"><span aria-hidden="true">✓</span> {% translate "Все уроки пройдены" %}</p>
+            {% endif %}
+          {% endif %}
           <div class="task-list">
             {% for task in topic.lessons %}
               <div class="task-card-row"><a class="task-card" href="{% url 'lesson' task.id %}">
@@ -84,17 +115,11 @@
               </a>{% if lesson_bookmarks_available %}<form method="post" action="{% url 'toggle-lesson-bookmark' task.id %}">{% csrf_token %}<input type="hidden" name="saved" value="{% if task.saved %}0{% else %}1{% endif %}"><input type="hidden" name="next" value="{{ request.get_full_path }}#topic-{{ topic.id }}"><button class="bookmark-icon-button{% if task.saved %} is-saved{% endif %}" type="submit" aria-label="{% if task.saved %}{% translate "Убрать урок «" %}{{ task.title|ui_text }}{% translate "» из сохранённого" %}{% else %}{% translate "Сохранить урок «" %}{{ task.title|ui_text }}»{% endif %}">{% if task.saved %}★{% else %}☆{% endif %}</button></form>{% endif %}</div>
             {% endfor %}
           </div>
-          {% if topic.journey %}
-            <a class="topic-action" href="{% url 'topic-journey' topic.id %}">{% translate "Продолжить" %} <span aria-hidden="true">→</span></a>
-          {% elif topic.next_lesson %}
-            <a class="topic-action" href="{% url 'lesson' topic.next_lesson.id %}">{% translate "Продолжить" %} <span aria-hidden="true">→</span></a>
-          {% else %}
-            <p class="topic-complete-status"><span aria-hidden="true">✓</span> {% translate "Все уроки пройдены" %}</p>
-          {% endif %}
         </div>
       </section>
     {% empty %}
       <div class="card empty-state"><span aria-hidden="true">{% include 'components/icon.html' with name='search' %}</span><h2>{% translate "Ничего не найдено" %}</h2><p>{% translate "Попробуй изменить запрос или сбросить фильтры." %}</p><a class="compact-button" href="?level={{ selected_level }}">{% translate "Сбросить фильтры" %}</a></div>
     {% endfor %}
   </div>
+</div>
 {% endblock %}

@@ -2692,3 +2692,20 @@ section.run-review > h2, .run-review-source > h2 { font-size: 1.1rem; }
 .study-due-heading { gap: .35rem .7rem; }
 .study-due-heading h2 { margin: 0; }
 .study-due-heading .compact-button { white-space: normal; overflow-wrap: anywhere; }
+
+/* Course topics remain visible; only the index is a disclosure. */
+.course-design .course-resume {
+  width: 100%; max-width: 35rem; margin: .55rem 0 .85rem;
+  padding: .8rem; gap: .65rem; min-width: 0;
+}
+.course-resume .complete-next-copy { overflow-wrap: anywhere; }
+.course-resume > span:last-child .ui-icon { width: 1rem; height: 1rem; }
+.course-topic-index { margin-bottom: .75rem; }
+.course-topic-index > nav {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: .35rem; padding: .55rem; border-top: 1px solid var(--line);
+}
+.course-topic-index a { white-space: normal; overflow-wrap: anywhere; }
+.course-design .topic-card { scroll-margin-block-start: .5rem; }
+.course-design .topic-action { margin: 0 0 .7rem; }
+.course-design .topic-complete-status { margin: 0 0 .7rem; }
