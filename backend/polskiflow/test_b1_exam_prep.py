@@ -178,6 +178,7 @@ class B1ExamPrepViewTests(TestCase):
         self.assertContains(response, '<details class="card content-tools exam-utility">', count=2)
         self.assertContains(response, 'href="/exam/b1/" aria-current="page"')
         self.assertContains(response, 'id="exam-results-title"')
+        self.assertContains(response, 'class="compact-button secondary-link exam-history-action" href="/history/#b1-run-history"')
         self.assertContains(response, 'id="exam-preference"')
         self.assertNotContains(response, 'class="exam-daily-list"')
         self.assertNotContains(response, 'class="b1-skill-grid"')

@@ -102,6 +102,7 @@
       <div><p class="eyebrow">{% translate "Последние 30 дней" %}</p><h2 id="exam-results-title" tabindex="-1">{% translate "Результаты по модулям" %}</h2></div>
       <span>{% translate "это тренировки, не прогноз экзамена" %}</span>
     </div>
+    <div class="exam-history-actions">{% include "partials/b1_run_history_action.html" %}</div>
     {% if not results_available %}
       <p class="card muted">{% translate "Сейчас история результатов недоступна. План подготовки продолжает работать." %}</p>
     {% endif %}
@@ -127,7 +128,6 @@
     <p class="exam-results-note">{% if has_mock_result %}{% translate "Для аудирования, чтения и грамматики показана последняя завершённая мини‑попытка и изменение относительно предыдущей; обычные уроки не смешиваются с ней. Рекомендация в ежедневном плане использует средний балл по 3–5 последним попыткам; до трёх попыток мини‑модуль не меняет приоритет. Выборка мала: 2–3 вопроса на навык, поэтому уверенность в выводах низкая. Процент и изменение не доказывают устойчивое владение навыком." %}{% else %}{% translate "Процент считается только по сохранённым заданиям чтения и грамматики B1." %}{% endif %} {% translate "Для письма и говорения числовая динамика не создаётся. Результат не подтверждает уровень CEFR и не заменяет официальный пробный экзамен." %}</p>
   </section>
 
-    <p><a href="{% url 'learning-history' %}#b1-run-history">{% translate "История прогонов B1" %} →</a></p>
   </div>
   <section class="card exam-preference" id="exam-preference" aria-labelledby="exam-preference-title">
     <h2 id="exam-preference-title">{% translate "Настройки обучения" %}</h2>

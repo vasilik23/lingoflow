@@ -48,6 +48,8 @@ class SpanishInteractivePracticeTests(TestCase):
                 self.assertContains(practice, f'href="{url}"', count=1)
                 page = self.client.get(url)
                 self.assertContains(page, marker)
+                self.assertContains(page, 'class="practice-screen-header"', count=1)
+                self.assertContains(page, 'id="study-exercise-title"', count=1)
                 group = {"data-phrase-builder": "phrase_builder", "data-listening-gap": "listening_gap",
                          "data-spanish-roleplay": "roleplay"}[marker]
                 self.assertContains(page, f'href="/practice/?interactive={group}#spanish-interactive"')

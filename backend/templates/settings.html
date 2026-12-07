@@ -22,6 +22,19 @@
   </section>
   </div>
   {% if not study_mode or study_mode.selected.code == "pl" %}
+  {% if exclude_remote_work or profile_error %}
+  <section class="card settings-interface-card" id="practice-topics-settings" aria-labelledby="practice-topics-title">
+    <h2 id="practice-topics-title">{% include 'components/icon.html' with name='target' %}{% translate "Персонализация" %}</h2>
+    {% if profile_error %}<p class="form-error" role="alert">{{ profile_error|ui_text }}</p>{% endif %}
+    {% if exclude_remote_work %}
+      <p class="muted">{% translate "Не предлагать удалённую и гибридную работу" %}</p>
+      <form method="post">
+        {% csrf_token %}
+        <button class="compact-button secondary" type="submit" name="form_action" value="restore_practice_topics">{% translate "Все темы" %}</button>
+      </form>
+    {% endif %}
+  </section>
+  {% endif %}
   <section class="profile-settings" aria-labelledby="reminders-title">
     <div class="section-heading"><div><p class="eyebrow">{% translate "Ритм занятий" %}</p><h2 id="reminders-title">{% translate "Напоминания" %}</h2></div></div>
     <form class="card profile-form" method="post">
