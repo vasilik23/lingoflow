@@ -34,7 +34,7 @@
     <input type="hidden" name="b2_attempt" value="{{ b2_state }}">
     <input type="hidden" name="active_section" data-listening-active value="{{ listening_active_section }}">
     <section class="card listening-dialogue" data-listening-level id="a1-a2-listening" tabindex="-1" aria-labelledby="dialogue-title">
-      <header class="listening-level-summary"><h2 id="dialogue-title"><span class="level-badge">{{ dialogue.level|ui_text }}</span> {{ dialogue.title|ui_text }}</h2></header>
+      <header class="listening-level-summary"><h2 id="dialogue-title"><span class="level-badge">{{ dialogue.level|ui_text }}</span><span class="listening-heading-text">{{ dialogue.title|ui_text }}</span></h2></header>
       <p class="listening-format-link"><a href="#listening-words">{% translate "A1 · отдельные слова" %}</a></p>
       {{ dialogue.media|json_script:"dialogue-listening-media" }}
       {{ dialogue.lines|json_script:"listening-dialogue-lines" }}
@@ -68,7 +68,7 @@
       <p class="muted listening-audio-note">{% translate "Нейросетевая польская озвучка Piper. Это учебный аудиофайл, не запись диктора." %}</p>
     </section>
     <section class="card listening-dialogue" data-listening-level id="b1-listening" tabindex="-1" aria-labelledby="b1-listening-title">
-      <header class="listening-level-summary"><h2 id="b1-listening-title"><span class="level-badge">{{ b1_listening.level|ui_text }}</span> {{ b1_listening.title|ui_text }}</h2></header>
+      <header class="listening-level-summary"><h2 id="b1-listening-title"><span class="level-badge">{{ b1_listening.level|ui_text }}</span><span class="listening-heading-text" lang="pl">{{ b1_listening.title|ui_text }}</span></h2></header>
       {{ b1_listening.media|json_script:"b1-listening-media" }}
       {{ b1_listening.lines|json_script:"b1-listening-lines" }}
       <div class="listening-dialogue-player" data-b1-player data-media-id="b1-listening-media" hidden>
@@ -97,7 +97,7 @@
       <p class="muted listening-audio-note">{% translate "Нейросетевая польская озвучка Piper. Это учебный аудиофайл, не запись диктора." %}</p>
     </section>
     <section class="card listening-dialogue" data-listening-level id="b2-listening" tabindex="-1" aria-labelledby="b2-listening-title">
-      <header class="listening-level-summary"><h2 id="b2-listening-title"><span class="level-badge">{{ b2_listening.level|ui_text }}</span> {{ b2_listening.title|ui_text }}</h2></header>
+      <header class="listening-level-summary"><h2 id="b2-listening-title"><span class="level-badge">{{ b2_listening.level|ui_text }}</span><span class="listening-heading-text" lang="pl">{{ b2_listening.title|ui_text }}</span></h2></header>
       {{ b2_listening.media|json_script:"b2-listening-media" }}
       {{ b2_listening.lines|json_script:"b2-listening-lines" }}
       <div class="listening-dialogue-player" data-b2-player data-media-id="b2-listening-media" hidden>
