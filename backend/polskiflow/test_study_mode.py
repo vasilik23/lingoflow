@@ -24,6 +24,16 @@ class StudyModeTests(TestCase):
     def signed_in(self):
         self.client.cookies[ACCESS_COOKIE] = "fixture"
 
+    def test_grouped_toolbar_preserves_course_specific_search(self):
+        self.signed_in()
+        for user, search_count in ((PL_USER, 1), (ES_USER, 0)):
+            with self.subTest(course=user.study_language):
+                self.user_from_token.return_value = user
+                response = self.client.get(reverse("practice-hub"))
+                self.assertContains(response, 'class="toolbar-actions"', count=1)
+                self.assertContains(response, 'class="user-menu app-user-menu"', count=1)
+                self.assertContains(response, 'class="mobile-search-shortcut"', count=search_count)
+
     def test_registration_persists_language_even_if_email_confirmation_prevents_session(self):
         response = self.client.get(reverse("register"))
         self.assertContains(response, 'name="study_language"')
