@@ -95,19 +95,11 @@ def reading_library(request: HttpRequest) -> HttpResponse:
     catalog_query = urlencode({"level": selected_level, **preserved_filters})
     for text in filtered_texts:
         text["href"] = f'{reverse("reader", args=[text["id"]])}?{catalog_query}'
-    level_tabs = [
-        {
-            "id": level,
-            "href": f"?{urlencode({'level': level, **preserved_filters})}#texts-title",
-        }
-        for level in READING_LEVELS
-    ]
     return render(
         request,
         "reading/library.html",
         {
             "texts": filtered_texts,
-            "reading_levels": level_tabs,
             "selected_reading_level": selected_level,
             "reading_filters": filters,
             "reading_topic_options": topic_options,

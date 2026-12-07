@@ -4,15 +4,9 @@
 {% block toolbar_title %}<h1 class="study-title">{% translate "Аудирование" %}</h1>{% endblock %}
 {% block content %}
   <header class="content-header listening-header">
-    <div><p class="eyebrow">{% translate "Аудирование · A1–B2" %}</p><p class="muted">{% translate "Выбери уровень: короткий диалог A1–A2 или связная речь B1/B2. Результат B2 сохраняется отдельно от уроков и самооценки карточек." %}</p></div>
+    <div><p class="eyebrow">{% translate "Аудирование · A1–B2" %}</p>{% include "partials/profile_level_link.html" %}</div>
     <a class="compact-button secondary-link" href="{% url 'course' %}">{% translate "К курсу →" %}</a>
   </header>
-  <nav class="reading-audio-actions listening-level-nav" aria-label="{% translate "Уровни аудирования" %}">
-    <a class="compact-button" href="#a1-a2-listening">{% translate "A1–A2 · диалог" %}</a>
-    <a class="compact-button" href="#b1-listening">{% translate "B1 · связная речь" %}</a>
-    <a class="compact-button" href="#b2-listening">{% translate "B2 · связная речь" %}</a>
-    <a class="compact-button" href="#listening-words">{% translate "A1 · отдельные слова" %}</a>
-  </nav>
   {% if submitted %}
     <section class="card listening-result" aria-live="polite"><strong>{{ score|ui_text }} / {{ listening_items|length|ui_text }}</strong><span>{% if score == listening_items|length %}{% translate "Все слова распознаны" %}{% else %}{% translate "Можно прослушать ещё раз и повторить" %}{% endif %}</span></section>
   {% endif %}
@@ -22,6 +16,7 @@
     <input type="hidden" name="active_section" data-listening-active value="{{ listening_active_section }}">
     <section class="card listening-dialogue" data-listening-level id="a1-a2-listening" tabindex="-1" aria-labelledby="dialogue-title">
       <header class="listening-level-summary"><h2 id="dialogue-title"><span class="level-badge">{{ dialogue.level|ui_text }}</span> {{ dialogue.title|ui_text }}</h2></header>
+      <p class="listening-format-link"><a href="#listening-words">{% translate "A1 · отдельные слова" %}</a></p>
       {{ dialogue.media|json_script:"dialogue-listening-media" }}
       {{ dialogue.lines|json_script:"listening-dialogue-lines" }}
       <div class="listening-dialogue-player" data-dialogue-player data-media-id="dialogue-listening-media" hidden>
@@ -115,7 +110,8 @@
       {% endfor %}
       <p class="muted listening-audio-note">{% translate "Нейросетевая польская озвучка Piper. Это учебный аудиофайл, не запись диктора." %}</p>
     </section>
-    <section class="card listening-word-level" data-listening-level id="listening-words"><header class="listening-level-summary"><h2>{% translate "Отдельные слова · A1" %}</h2></header>
+    <section class="card listening-word-level" data-listening-level id="listening-words" tabindex="-1"><header class="listening-level-summary"><h2>{% translate "Отдельные слова · A1" %}</h2></header>
+    <p class="listening-format-link"><a href="#a1-a2-listening">{% translate "A1–A2 · диалог" %}</a></p>
     {% for item in listening_items %}
       <fieldset class="card listening-card">
         <legend>{% translate "Запись" %} {{ forloop.counter|ui_text }}</legend>

@@ -80,11 +80,12 @@ class C2ReadingRoutesTests(TestCase):
                 self.assertContains(response, f'href="/lesson/{prefix}-reading-check/"')
                 self.assertContains(response, "Добавить в словарь")
 
-    def test_reading_catalog_offers_c2_tab_and_filters_c2_texts(self):
+    def test_reading_catalog_filters_c2_texts_without_a_second_level_picker(self):
         with patch("polskiflow.reading_views.select_cefr_level", return_value="C2"):
             response = self.client.get("/reading/?level=C2")
         self.assertEqual(response.status_code, 200)
-        self.assertContains(response, 'href="?level=C2#texts-title"')
+        self.assertEqual(response.context["selected_reading_level"], "C2")
+        self.assertContains(response, 'href="/profile/#profile-course-level"')
         self.assertContains(response, "Смысловая точность")
         self.assertContains(response, "Риторическая стратегия")
         self.assertContains(response, "Критическая полемика")

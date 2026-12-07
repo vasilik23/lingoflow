@@ -5,18 +5,9 @@
 {% block content %}
 {% get_current_language as study_ui_language %}
   <header class="content-header writing-header">
-    <div><p class="eyebrow">{% translate "Практика" %} {{ selected_writing_level|ui_text }}</p></div>
+    <div><p class="eyebrow">{% translate "Практика" %} {{ selected_writing_level|ui_text }}</p>{% include "partials/profile_level_link.html" %}</div>
     <a class="compact-button secondary-link" href="{% url 'course' %}?level={{ selected_writing_level }}">{% translate "К темам" %} {{ selected_writing_level|ui_text }} →</a>
   </header>
-
-  <details class="card filter-panel writing-options"><summary>{% translate "Уровень письменной практики" %} · {{ selected_writing_level }}</summary>
-  <p><a class="compact-button" href="{% url 'b1-exam-writing' %}">{% translate "Экзаменационное письмо B1" %} →</a></p>
-  <nav class="course-levels writing-levels" aria-label="{% translate "Уровень письменной практики" %}">
-    {% for level in writing_levels %}<a href="?level={{ level.id }}"{% if level.id == selected_writing_level %} aria-current="page"{% endif %}><strong>{{ level.id|ui_text }}</strong><small>{{ level.prompt_count|ui_text }} {% translate "заданий" %}</small></a>{% endfor %}
-  </nav>
-  </details>
-
-
 
   <section class="card writing-workspace" aria-label="{% translate "Редактор письменного ответа" %}">
     <div class="writing-selection"><label for="writing-prompt">{% translate "Выбери задание" %}</label>
@@ -90,6 +81,7 @@
       <ol data-writing-focus-list hidden></ol>
     </div>
   </section>
+  <p class="writing-exam-link"><a class="compact-button secondary" href="{% url 'b1-exam-writing' %}">{% translate "Экзаменационное письмо B1" %} →</a></p>
 {% endblock %}
 {% block scripts %}
   {% csrf_token %}

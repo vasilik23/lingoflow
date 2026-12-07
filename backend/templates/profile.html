@@ -37,7 +37,7 @@
         </label>
         <label>
           <span>{% translate "Уровень курса" %}</span>
-          <select name="level" aria-describedby="level-help">
+          <select id="profile-course-level" name="level" aria-describedby="level-help">
             {% for level in profile_levels %}
               <option value="{{ level }}"{% if profile_form.level == level %} selected{% endif %}>{{ level|ui_text }}</option>
             {% endfor %}

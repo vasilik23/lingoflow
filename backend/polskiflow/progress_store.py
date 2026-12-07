@@ -64,6 +64,17 @@ class CompletionHistoryPage:
     page: int
 
 
+def load_profile_level(access_token: str | None, user_id: str) -> str | None:
+    """Read only the caller's saved course level for standalone practice."""
+    if not _configured(access_token):
+        return None
+    rows = _get_rows(
+        "profiles", {"select": "level", "id": f"eq.{user_id}", "limit": "1"}, access_token
+    )
+    level = rows[0].get("level") if rows and isinstance(rows[0], dict) else None
+    return level if isinstance(level, str) else None
+
+
 def load_dashboard_progress(
     access_token: str | None,
     user_id: str,
