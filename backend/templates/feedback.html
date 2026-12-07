@@ -2,7 +2,13 @@
 {% load i18n ui %}
 {% block title %}{% translate "Обратная связь · LingoFlow" %}{% endblock %}
 {% block content %}
-  <header class="content-header"><div><p class="eyebrow">{% translate "Помоги улучшить LingoFlow" %}</p><h1>{% translate "Обратная связь" %}</h1><p class="muted">{% translate "Сообщи об ошибке или предложи улучшение. Мы сохраним только текст, категорию и указанный путь страницы." %}</p></div></header>
+<div class="materials-screen">
+  {% url 'help-center' as help_url %}
+  {% translate "Помощь" as help_label %}
+  {% translate "Помоги улучшить LingoFlow" as page_eyebrow %}
+  {% translate "Обратная связь" as page_title %}
+  {% translate "Сообщи об ошибке или предложи улучшение. Мы сохраним только текст, категорию и указанный путь страницы." as page_description %}
+  {% include "partials/practice_screen_header.html" with title=page_title eyebrow=page_eyebrow description=page_description icon="feedback" back_url=help_url back_label=help_label only %}
   <div class="feedback-layout">
     <form class="card profile-form feedback-form" method="post">
       {% csrf_token %}
@@ -34,4 +40,5 @@
       {% endif %}
     </section>
   </div>
+</div>
 {% endblock %}

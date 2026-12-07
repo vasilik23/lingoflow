@@ -1,15 +1,19 @@
 {% extends "base.html" %}
 {% load i18n ui %}
 {% block title %}{% translate "Чтение · LingoFlow" %}{% endblock %}
-{% block toolbar_title %}<h1>{% translate "Читай по-польски" %}</h1>{% endblock %}
 {% block content %}
+<div class="materials-screen">
+  {% url 'learn-hub' as learn_url %}
+  {% translate "Учиться" as learn_label %}
+  {% translate "Читай по-польски" as page_title %}
+  {% translate "Короткие адаптированные истории с переводом слов по нажатию." as page_description %}
+  {% include "partials/practice_screen_header.html" with title=page_title eyebrow="Czytelnia" description=page_description icon="reading" back_url=learn_url back_label=learn_label level_settings=True %}
   {% include "partials/learn_navigation.html" with active="reading" %}
-  <header class="content-header">
-    <div><p class="eyebrow">Czytelnia</p><p class="muted">{% translate "Короткие адаптированные истории с переводом слов по нажатию." %}</p></div>
-    <a class="compact-button news-entry" href="{% url 'news-library' %}">{% translate "Свежие новости →" %}</a>
-  </header>
+  <div class="materials-actions">
+    <a class="compact-button secondary news-entry" href="{% url 'news-library' %}">{% translate "Свежие новости →" %}</a>
+  </div>
   <section aria-labelledby="texts-title">
-    <div class="section-heading"><div><p class="eyebrow">{% translate "Уровень" %} {{ selected_reading_level|ui_text }}</p><h2 id="texts-title">{% translate "Учебные тексты" %}</h2></div>{% include "partials/profile_level_link.html" %}</div>
+    <div class="section-heading"><div><p class="eyebrow">{% translate "Уровень" %} {{ selected_reading_level|ui_text }}</p><h2 id="texts-title">{% translate "Учебные тексты" %}</h2></div></div>
     <details class="card filter-panel"{% if reading_filters_active %} open{% endif %}>
       <summary>{% translate "Фильтры" %}</summary>
     <form class="catalog-filters reading-filters" method="get" action="{% url 'reading-library' %}" role="search">
@@ -46,11 +50,11 @@
     {% for text in texts %}
       <a class="reading-card" href="{{ text.href }}">
         <span class="reading-cover" aria-hidden="true">{% include 'components/icon.html' with name='reading' %}</span>
-        <span class="reading-card-copy"><span class="level-badge">{{ text.level|ui_text }}</span><strong>{{ text.title|ui_text }}{% if text.saved %} ★{% endif %}</strong><small>{{ text.description|ui_text }}</small><span>◷ {{ text.minutes|ui_text }} {% translate "мин · Читать →" %}</span></span>
+        <span class="reading-card-copy"><span class="level-badge">{{ text.level|ui_text }}</span><strong>{{ text.title|ui_text }}{% if text.saved %} ★{% endif %}</strong><small>{{ text.description|ui_text }}</small><span class="reading-card-meta">{% include 'components/icon.html' with name='clock' %}<span>{{ text.minutes|ui_text }} {% translate "мин · Читать →" %}</span></span></span>
       </a>
     {% empty %}
-      <div class="card empty-state">
-        <span aria-hidden="true">{% include 'components/icon.html' with name='reading' %}</span>
+      <div class="card empty-state materials-empty">
+        <span class="complete-icon" aria-hidden="true">{% include 'components/icon.html' with name='reading' %}</span>
         {% if saved_only %}
           <h3>{% translate "Сохранённое" %} · {{ selected_reading_level|ui_text }}</h3>
           {% if not bookmarks_available %}
@@ -73,4 +77,5 @@
     {% endfor %}
     </div>
   </section>
+</div>
 {% endblock %}

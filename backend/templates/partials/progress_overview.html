@@ -13,10 +13,10 @@
     </div>
     <p class="muted course-progress-summary">{% translate "Общий результат" %} · A1–C2: {{ course_completed_lessons|ui_text }} / {{ course_total_lessons|ui_text }} · {{ course_progress_percent|ui_text }}%</p>
     <div class="profile-stats">
-      <article class="card profile-stat"><span aria-hidden="true">✓</span><strong>{{ completed_lessons|ui_text }} / {{ total_lessons|ui_text }}</strong><small>{% translate "уроков пройдено" %}</small></article>
-      <article class="card profile-stat"><span aria-hidden="true">🔥</span><strong>{{ dashboard.streak_days|ui_text }}</strong><small>{% translate "дней подряд" %}</small></article>
-      <article class="card profile-stat"><span aria-hidden="true">◷</span><strong>{{ dashboard.active_days|ui_text }}</strong><small>{% translate "активных дней" %}</small></article>
-      <article class="card profile-stat"><span aria-hidden="true">◇</span><strong>{{ dictionary_count|ui_text }}</strong><small>{% translate "слов в словаре" %}</small></article>
+      <article class="card profile-stat"><span aria-hidden="true">{% include "components/icon.html" with name="check" %}</span><strong>{{ completed_lessons|ui_text }} / {{ total_lessons|ui_text }}</strong><small>{% translate "уроков пройдено" %}</small></article>
+      <article class="card profile-stat"><span aria-hidden="true">{% include "components/icon.html" with name="flame" %}</span><strong>{{ dashboard.streak_days|ui_text }}</strong><small>{% translate "дней подряд" %}</small></article>
+      <article class="card profile-stat"><span aria-hidden="true">{% include "components/icon.html" with name="clock" %}</span><strong>{{ dashboard.active_days|ui_text }}</strong><small>{% translate "активных дней" %}</small></article>
+      <article class="card profile-stat"><span aria-hidden="true">{% include "components/icon.html" with name="words" %}</span><strong>{{ dictionary_count|ui_text }}</strong><small>{% translate "слов в словаре" %}</small></article>
     </div>
   </section>
 
@@ -44,8 +44,8 @@
   <section aria-labelledby="monthly-title">
     <div class="section-heading"><div><p class="eyebrow">{% translate "Последние 30 дней" %}</p><h2 id="monthly-title">{% translate "Месячный обзор" %}</h2></div></div>
     <div class="profile-stats weekly-stats">
-      <article class="card profile-stat"><span aria-hidden="true">✓</span><strong>{{ dashboard.monthly_completed_count|ui_text }}</strong><small>{% translate "уникальных уроков" %}</small></article>
-      <article class="card profile-stat"><span aria-hidden="true">●</span><strong>{{ dashboard.monthly_active_days|ui_text }} / 30</strong><small>{% translate "активных дней" %}</small></article>
+      <article class="card profile-stat"><span aria-hidden="true">{% include "components/icon.html" with name="check" %}</span><strong>{{ dashboard.monthly_completed_count|ui_text }}</strong><small>{% translate "уникальных уроков" %}</small></article>
+      <article class="card profile-stat"><span aria-hidden="true">{% include "components/icon.html" with name="calendar" %}</span><strong>{{ dashboard.monthly_active_days|ui_text }} / 30</strong><small>{% translate "активных дней" %}</small></article>
     </div>
     <p class="muted">{% translate "Обзор помогает увидеть устойчивость занятий за более длинный период, не заменяя дневной план." %}</p>
   </section>
@@ -56,13 +56,13 @@
     </div>
     <div class="profile-stats weekly-stats">
       <article class="card profile-stat weekly-stat">
-        <span aria-hidden="true">▦</span><strong>{{ dashboard.weekly_completed_count|ui_text }}</strong><small>{% translate "уроков завершено" %}</small>
+        <span aria-hidden="true">{% include "components/icon.html" with name="chart" %}</span><strong>{{ dashboard.weekly_completed_count|ui_text }}</strong><small>{% translate "уроков завершено" %}</small>
         <p class="weekly-compare {% if dashboard.weekly_completed_delta > 0 %}is-positive{% elif dashboard.weekly_completed_delta < 0 %}is-negative{% endif %}">
           {% if dashboard.weekly_completed_delta > 0 %}{% translate "↑ на" %} {{ dashboard.weekly_completed_delta|ui_text }} {% translate "больше" %}{% elif dashboard.weekly_completed_delta < 0 %}{% translate "↓ на" %} {{ dashboard.weekly_completed_delta|stringformat:"d"|slice:"1:" }} {% translate "меньше" %}{% else %}{% translate "без изменений" %}{% endif %}
         </p>
       </article>
       <article class="card profile-stat weekly-stat">
-        <span aria-hidden="true">●</span><strong>{{ dashboard.weekly_active_days|ui_text }} / 7</strong><small>{% translate "активных дней" %}</small>
+        <span aria-hidden="true">{% include "components/icon.html" with name="calendar" %}</span><strong>{{ dashboard.weekly_active_days|ui_text }} / 7</strong><small>{% translate "активных дней" %}</small>
         <p class="weekly-compare {% if dashboard.weekly_active_days_delta > 0 %}is-positive{% elif dashboard.weekly_active_days_delta < 0 %}is-negative{% endif %}">
           {% if dashboard.weekly_active_days_delta > 0 %}{% translate "↑ на" %} {{ dashboard.weekly_active_days_delta|ui_text }} {% translate "больше" %}{% elif dashboard.weekly_active_days_delta < 0 %}{% translate "↓ на" %} {{ dashboard.weekly_active_days_delta|stringformat:"d"|slice:"1:" }} {% translate "меньше" %}{% else %}{% translate "без изменений" %}{% endif %}
         </p>

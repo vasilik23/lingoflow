@@ -30,11 +30,11 @@
         <div class="weekly-review-columns">
           <article class="card weekly-review-card">
             <p class="eyebrow">{% translate "Получается уверенно" %}</p><h3>{% translate "Сильные результаты" %}</h3>
-            {% if weekly_review.strongest %}<ul>{% for item in weekly_review.strongest %}<li><span aria-hidden="true">{{ item.emoji|ui_text }}</span><div><strong>{{ item.title|ui_text }}</strong><small>{{ item.level|ui_text }} · {{ item.known|ui_text }} {% translate "из" %} {{ item.total|ui_text }}</small></div><b>{{ item.accuracy|ui_text }}%</b></li>{% endfor %}</ul>{% else %}<p class="muted">{{ "Здесь появятся уроки с результатом от 80%."|ui_text }}</p>{% endif %}
+            {% if weekly_review.strongest %}<ul>{% for item in weekly_review.strongest %}<li><span class="materials-icon" aria-hidden="true">{% include "components/icon.html" with name="book" %}</span><div><strong>{{ item.title|ui_text }}</strong><small>{{ item.level|ui_text }} · {{ item.known|ui_text }} {% translate "из" %} {{ item.total|ui_text }}</small></div><b>{{ item.accuracy|ui_text }}%</b></li>{% endfor %}</ul>{% else %}<p class="muted">{{ "Здесь появятся уроки с результатом от 80%."|ui_text }}</p>{% endif %}
           </article>
           <article class="card weekly-review-card weekly-review-focus">
             <p class="eyebrow">{% translate "Можно закрепить" %}</p><h3>{% translate "Фокус на следующую неделю" %}</h3>
-            {% if weekly_review.reinforcement %}<ul>{% for item in weekly_review.reinforcement %}<li><span aria-hidden="true">{{ item.emoji|ui_text }}</span><div><strong>{{ item.title|ui_text }}</strong><small>{{ item.level|ui_text }} · {{ item.known|ui_text }} {% translate "из" %} {{ item.total|ui_text }}</small></div><a href="{% url 'lesson' item.id %}" aria-label="{% translate "Повторить" %} {{ item.title|ui_text }}">{% translate "Повторить" %}</a></li>{% endfor %}</ul>{% else %}<p class="muted">{{ "Нет результатов ниже 70%. Продолжай план — это не оценка уровня, а подсказка по недавним ответам."|ui_text }}</p>{% endif %}
+            {% if weekly_review.reinforcement %}<ul>{% for item in weekly_review.reinforcement %}<li><span class="materials-icon" aria-hidden="true">{% include "components/icon.html" with name="repeat" %}</span><div><strong>{{ item.title|ui_text }}</strong><small>{{ item.level|ui_text }} · {{ item.known|ui_text }} {% translate "из" %} {{ item.total|ui_text }}</small></div><a href="{% url 'lesson' item.id %}" aria-label="{% translate "Повторить" %} {{ item.title|ui_text }}">{% translate "Повторить" %}</a></li>{% endfor %}</ul>{% else %}<p class="muted">{{ "Нет результатов ниже 70%. Продолжай план — это не оценка уровня, а подсказка по недавним ответам."|ui_text }}</p>{% endif %}
           </article>
         </div>
       {% else %}
@@ -58,7 +58,7 @@
       </article>
       <article class="card recommendation-card">
         <p class="eyebrow">{% translate "Следующий шаг" %}</p><h2>{{ insights.recommendation.title|ui_text }}</h2><p class="muted">{{ insights.recommendation.reason|ui_text }}</p>
-        <a class="compact-button" href="{{ insights.recommendation.href }}">{{ insights.recommendation.action|ui_text }} →</a>
+        <a class="compact-button" href="{{ insights.recommendation.href }}"><span>{{ insights.recommendation.action|ui_text }}</span>{% include "components/icon.html" with name="arrow" %}</a>
       </article>
     </section>
     <section class="skill-breakdown" aria-labelledby="skill-breakdown-title">
@@ -84,7 +84,7 @@
     <ol class="history-list" aria-label="{% translate "Завершённые занятия" %}">
       {% for item in history_rows %}
         <li class="card history-item">
-          <span class="history-icon" aria-hidden="true">{{ item.emoji|ui_text }}</span>
+          <span class="history-icon" aria-hidden="true">{% if item.source %}{% include "components/icon.html" with name="words" %}{% else %}{% include "components/icon.html" with name="book" %}{% endif %}</span>
           <div><strong>{{ item.title|ui_text }}</strong><small>{{ item.level|ui_text }} · {{ item.plan_date|ui_text }}</small></div>
           <span class="history-score">{{ item.score|ui_text }}{% if item.source %}<small>{{ item.source|ui_text }}</small>{% endif %}</span>
         </li>
@@ -96,6 +96,6 @@
       {% if history_page.has_next %}<a class="compact-button secondary-link" href="?period={{ selected_period }}&page={{ history_page.page|add:'1' }}">{% translate "Старее →" %}</a>{% endif %}
     </nav>{% endif %}
   {% else %}
-    <div class="card empty-state"><h2>{% translate "Пока нет завершённых занятий" %}</h2><p>{% translate "Выбери урок из дневного плана — он появится здесь после завершения." %}</p><a class="compact-button" href="{% url 'home' %}">{% translate "Перейти к плану" %}</a></div>
+    <div class="card empty-state"><span class="complete-icon" aria-hidden="true">{% include "components/icon.html" with name="chart" %}</span><h2>{% translate "Пока нет завершённых занятий" %}</h2><p class="muted">{% translate "Выбери урок из дневного плана — он появится здесь после завершения." %}</p><a class="compact-button" href="{% url 'home' %}">{% translate "Перейти к плану" %}</a></div>
   {% endif %}
 {% endblock %}
