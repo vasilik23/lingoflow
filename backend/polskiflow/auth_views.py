@@ -1508,6 +1508,15 @@ def course(request: HttpRequest) -> HttpResponse:
         (topic["id"] for topic in topics if not topic["completed"]),
         topics[0]["id"] if topics else "",
     )
+    catalog_filters_active = any(filters.values())
+    course_resume = next(
+        (
+            {"lesson": topic["next_lesson"], "topic": topic["title"]}
+            for topic in topics
+            if topic["next_lesson"]
+        ),
+        None,
+    ) if dashboard.available and not catalog_filters_active else None
     result_lesson_count = sum(len(topic["lessons"]) for topic in topics)
     return render(
         request,
@@ -1516,6 +1525,8 @@ def course(request: HttpRequest) -> HttpResponse:
             "dashboard": dashboard,
             "course_topics": topics,
             "primary_topic_id": primary_topic_id,
+            "course_resume": course_resume,
+            "catalog_filters_active": catalog_filters_active,
             "selected_level": selected_level,
             "diagnostic_level_applied": request.GET.get("diagnostic") == "applied",
             "catalog_filters": filters,

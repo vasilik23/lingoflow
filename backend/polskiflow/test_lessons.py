@@ -334,6 +334,25 @@ class LessonViewsTests(TestCase):
         self.assertNotContains(response, '<details class="topic-card"')
         self.assertNotContains(response, "Показать уроки")
 
+    @patch("polskiflow.auth_views.load_dashboard_progress")
+    def test_course_quick_resume_respects_progress_level_and_filters(self, load):
+        load.return_value = DashboardProgress("Learner", "A1", 1, frozenset(), True, all_completed_lesson_ids=frozenset({"words"}))
+        page = self.client.get("/course/")
+        lesson = page.context["course_resume"]["lesson"]
+        self.assertEqual(lesson["id"], "grammar")
+        self.assertContains(page, 'href="/lesson/grammar/" data-course-resume')
+        self.assertLess(page.content.index(b'data-course-resume'), page.content.index(b'class="topic-list"'))
+        self.assertContains(page, 'href="/profile/?next=%2Fcourse%2F#profile-course-level"')
+        filtered = self.client.get("/course/?kind=quiz")
+        self.assertNotContains(filtered, 'data-course-resume')
+        self.assertNotContains(filtered, 'class="topic-action"')
+        self.assertContains(filtered, 'href="/lesson/quiz/"')
+
+        load.return_value = DashboardProgress("Learner", "A1", 1, frozenset(), False)
+        self.assertNotContains(self.client.get("/course/"), 'data-course-resume')
+        load.return_value = DashboardProgress("Learner", "A1", 1, frozenset(), True, all_completed_lesson_ids=frozenset({"words", "grammar", "review", "quiz"}))
+        self.assertNotContains(self.client.get("/course/"), 'data-course-resume')
+
     def test_home_keeps_daily_plan_focused_and_course_page_lists_topics(self):
         course = Course.objects.create(id="catalog-test", title="A1", level="A1")
         topic = Topic.objects.create(id="catalog-topic", course=course, title="Новая тема")
