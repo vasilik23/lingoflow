@@ -38,6 +38,21 @@ class PlacementTests(TestCase):
         self.assertNotContains(response, "correct_text")
         self.assertEqual(response["Cache-Control"], "private, no-store")
 
+    def test_mobile_layout_keeps_progress_and_manual_choice_visible(self):
+        response = self.client.get("/welcome/check/")
+        for step in (1, 2, 3, 4):
+            self.assertContains(response, f'max="4" value="{step}"')
+            self.assertContains(response, 'aria-labelledby="placement-progress-label"')
+            self.assertContains(response, 'class="placement-actions"')
+            self.assertContains(response, 'href="/welcome/"')
+            self.assertContains(response, 'static/polskiflow/placement.css')
+            response = self.advance(response, [-1, -1, -1])
+        self.assertContains(response, 'id="placement-result"')
+        self.assertContains(response, 'href="/welcome/?suggested_level=A1"')
+        self.assertContains(response, '<details class="card placement-disclosure">', count=2)
+        self.assertContains(response, 'class="placement-review-status"', count=12)
+        self.assertNotContains(response, '<progress')
+
     @patch("polskiflow.auth_views.save_profile_settings")
     @patch("polskiflow.lesson_views.save_lesson_completion_result")
     def test_complete_check_recommends_without_profile_or_progress_writes(self, completion, profile):
