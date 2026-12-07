@@ -71,7 +71,7 @@ class GlobalSearchTests(TestCase):
         self.assertContains(response, "Путешествия по Польше")
         self.assertContains(response, "Билеты и вокзал")
         self.assertContains(response, "Weekend w Krakowie")
-        self.assertContains(response, 'href="/course/?level=A2#topic-search-travel"')
+        self.assertContains(response, 'href="/course/?level=A2&amp;show=search-travel#topic-search-travel"')
         self.assertContains(response, 'href="/lesson/search-tickets/"')
         self.assertContains(response, 'href="/reading/search-weekend/"')
         self.assertContains(response, 'href="/search/"')

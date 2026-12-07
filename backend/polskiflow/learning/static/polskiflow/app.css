@@ -2742,7 +2742,10 @@ section.run-review > h2, .run-review-source > h2 { font-size: 1.1rem; }
   display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
   gap: .35rem; padding: .55rem; border-top: 1px solid var(--line);
 }
-.course-topic-index a { white-space: normal; overflow-wrap: anywhere; }
+.course-topic-index a { height: auto; min-height: 44px; white-space: normal; overflow-wrap: anywhere; }
+.course-topic-index a[aria-current="page"] {
+  border-color: var(--segment-active-border); background: var(--segment-active-bg); color: var(--segment-active-color);
+}
 .course-design .topic-card { scroll-margin-block-start: .5rem; }
 .course-design .topic-action { margin: 0 0 .7rem; }
 .course-design .topic-complete-status { margin: 0 0 .7rem; }

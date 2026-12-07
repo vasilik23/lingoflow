@@ -4,7 +4,7 @@
 {% block toolbar_title %}<h1 class="study-title">{{ topic.title|ui_text }}</h1>{% endblock %}
 {% block content %}
 <div class="lesson-shell topic-journey">
-  <header class="lesson-header"><a class="back-button" href="{% url 'course' %}?level={{ journey.level }}#topic-{{ topic.id }}" aria-label="{% translate 'Назад' %}">←</a><span class="level-badge">{{ journey.level }}</span></header>
+  <header class="lesson-header"><a class="back-button" href="{% url 'course' %}?level={{ journey.level }}&amp;show={{ topic.id|urlencode }}#topic-{{ topic.id }}" aria-label="{% translate 'Назад' %}">←</a><span class="level-badge">{{ journey.level }}</span></header>
   <section class="card"><h2>{{ journey.goal }}</h2><p class="muted">{{ journey.scenario }}</p>
     {% if not progress_available %}<p role="status" class="muted">{% translate 'Прогресс временно недоступен. Уроки по-прежнему можно проходить.' %}</p>{% endif %}
     {% if next_action %}<a class="button" data-journey-next href="{{ next_action.href }}">{% if next_action.needs_review %}{% translate 'Следующий шаг: закрепить' %}{% else %}{% translate 'Продолжить' %}{% endif %} · {{ next_action.title|ui_text }}</a>{% else %}<a class="button" data-journey-next href="#own-answer">{% translate 'Самостоятельный ответ' %}</a>{% endif %}
