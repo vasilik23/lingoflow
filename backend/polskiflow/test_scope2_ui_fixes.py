@@ -265,6 +265,19 @@ class Scope2TemplateAndViewFixesTests(TestCase):
                 self.assertNotContains(signed_in, '<header class="public-heading')
                 self.assertContains(signed_in, 'class="app-toolbar"')
 
+    def test_polish_training_screens_share_a_back_link_and_one_title(self):
+        self.sign_in()
+        for path, title in (
+            ("/listening/", "Аудирование"),
+            ("/writing/", "Письменные ответы"),
+            ("/interaction/", "Говорение"),
+        ):
+            with self.subTest(path=path):
+                response = self.client.get(path)
+                self.assertContains(response, 'class="practice-screen-header"', count=1)
+                self.assertContains(response, '<a class="back-button" href="/practice/"')
+                self.assertContains(response, f"<h1>{title}</h1>", count=1)
+
     def test_speaking_timer_on_interaction_page_uses_aria_live_off(self):
         self.sign_in()
         response = self.client.get(reverse("interaction-practice"))

@@ -1030,8 +1030,17 @@ def profile(request: HttpRequest, section: str = "profile") -> HttpResponse:
             "study_choice": study_mode.preference_context(request),
             "study_state": study_state,
         }, status=409 if request.method == "POST" else 200))
-    if section == "settings" and request.method == "POST" and request.POST.get("form_action") != "reminders":
-        return HttpResponseNotAllowed(["GET", "POST"])
+    if section == "settings" and request.method == "POST":
+        settings_action = request.POST.get("form_action")
+        if settings_action == "restore_practice_topics":
+            if study_mode.active_code(request.supabase_user) != "pl":
+                return _no_store(HttpResponse(status=409))
+            response = redirect("system-settings")
+            if not persist_practice_topics(response, request, exclude_remote_work=False):
+                return _no_store(redirect(f"{reverse('system-settings')}?practice_sync_error=1#practice-topics-settings"))
+            return _no_store(response)
+        if settings_action != "reminders":
+            return HttpResponseNotAllowed(["GET", "POST"])
     fallback_name = (request.supabase_user.email or "ученик").split("@", 1)[0]
     dashboard = load_dashboard_progress(
         request.supabase_access_token,

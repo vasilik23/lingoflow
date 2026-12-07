@@ -1,13 +1,16 @@
 {% extends "server_translated_base.html" %}
 {% load static %}
 {% block title %}{{ exercise_title }} · {{ labels.title }} · LingoFlow{% endblock %}
-{% block toolbar_title %}<h1 id="study-exercise-title">{{ labels.title }}</h1>{% endblock %}
+{% block body_class %}exercise-screen exercise-screen-es{% endblock %}
 {% block content %}
 <div class="lesson-shell spanish-lesson study-standalone-exercise">
-  <header class="lesson-header">
-    <a class="back-button" href="{{ exercise_back_url }}" aria-label="{{ exercise_back_label }}">{% include 'components/icon.html' with name='back' %}</a>
-    {% include "partials/study_course_badge.html" with level=lesson.level label=ui.lesson_title %}
-  </header>
+  {% if listening_gap %}
+    {% include "partials/practice_screen_header.html" with title=labels.title title_id="study-exercise-title" eyebrow=lesson.level icon="audio" back_url=exercise_back_url back_label=exercise_back_label %}
+  {% elif roleplay %}
+    {% include "partials/practice_screen_header.html" with title=labels.title title_id="study-exercise-title" eyebrow=lesson.level icon="speak" back_url=exercise_back_url back_label=exercise_back_label %}
+  {% else %}
+    {% include "partials/practice_screen_header.html" with title=labels.title title_id="study-exercise-title" eyebrow=lesson.level icon="words" back_url=exercise_back_url back_label=exercise_back_label %}
+  {% endif %}
   <section class="card lesson-workspace" aria-labelledby="study-exercise-title">
     <p class="muted" id="exercise-position">{{ exercise_position }}</p>
     {% if phrase_builder %}{% include "partials/spanish_phrase_builder.html" %}{% endif %}

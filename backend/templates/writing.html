@@ -1,13 +1,19 @@
 {% extends "base.html" %}
 {% load i18n ui static %}
 {% block title %}{% translate "Письменная практика" %} {{ selected_writing_level|ui_text }} · LingoFlow{% endblock %}
-{% block toolbar_title %}<h1 class="study-title">{% translate "Письменные ответы" %}</h1>{% endblock %}
+{% block body_class %}exercise-screen exercise-screen-writing{% endblock %}
 {% block content %}
 {% get_current_language as study_ui_language %}
-  <header class="content-header writing-header">
-    <div><p class="eyebrow">{% translate "Практика" %} {{ selected_writing_level|ui_text }}</p>{% include "partials/profile_level_link.html" %}</div>
-    <a class="compact-button secondary-link" href="{% url 'course' %}?level={{ selected_writing_level }}">{% translate "К темам" %} {{ selected_writing_level|ui_text }} →</a>
-  </header>
+  {% url "practice-hub" as practice_url %}
+  {% translate "Практика" as practice_label %}
+  {% translate "Письменные ответы" as practice_title %}
+  {% url "course" as course_url %}
+  {% translate "К темам" as course_label %}
+  {% with level_fragment="?level="|add:selected_writing_level %}
+  {% with course_target=course_url|add:level_fragment %}
+  {% include "partials/practice_screen_header.html" with title=practice_title eyebrow=practice_label level=selected_writing_level icon="write" back_url=practice_url back_label=practice_label secondary_url=course_target secondary_label=course_label level_settings=True %}
+  {% endwith %}
+  {% endwith %}
 
   <section class="card writing-workspace" aria-label="{% translate "Редактор письменного ответа" %}">
     <div class="writing-selection"><label for="writing-prompt">{% translate "Выбери задание" %}</label>

@@ -2454,3 +2454,70 @@ section.run-review > h2, .run-review-source > h2 { font-size: 1.1rem; }
   .exam-page .b1-entry-action { grid-template-columns: auto minmax(0, 1fr); }
   .exam-page .b1-entry-direction { grid-column: 2; justify-self: end; }
 }
+
+/* Training screens share a short route back, a clear title and quiet workspace. */
+.practice-screen-header {
+  display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: start;
+  gap: .45rem .7rem; margin-bottom: .85rem;
+}
+.practice-screen-heading { min-width: 0; align-self: center; overflow-wrap: anywhere; }
+.practice-screen-heading h1 { margin: 0; font-size: clamp(1.3rem, 3.8vw, 2rem); line-height: 1.16; }
+.practice-screen-heading .eyebrow { margin: 0 0 .2rem; }
+.practice-screen-description { margin: .45rem 0 0; color: var(--muted); font-size: .88rem; line-height: 1.48; }
+.practice-screen-icon {
+  display: grid; place-items: center; width: var(--button-height); height: var(--button-height);
+  border-radius: var(--radius-control); background: var(--primary-soft); color: var(--primary-dark);
+}
+.practice-screen-icon .ui-icon { width: 1.22rem; height: 1.22rem; }
+.practice-screen-links { grid-column: 2 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: .25rem .6rem; }
+.practice-screen-links :is(.profile-level-link, .practice-screen-secondary) {
+  display: inline-flex; align-items: center; gap: .28rem; min-height: 44px;
+  min-width: 0; padding: .3rem .45rem; border-radius: .65rem;
+  color: var(--primary-dark); font-size: .8rem; font-weight: 650; line-height: 1.25;
+  text-decoration: none; overflow-wrap: anywhere;
+}
+.practice-screen-links a:hover { background: var(--primary-soft); }
+.practice-screen-links .ui-icon { flex: none; width: .9rem; height: .9rem; }
+.exercise-support {
+  color: var(--text); border: 1px solid var(--line); border-radius: var(--radius-control); background: var(--surface);
+}
+.exercise-support > summary {
+  display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: .55rem;
+  min-height: 44px; padding: .65rem .75rem; border-radius: inherit; cursor: pointer; list-style: none;
+  font-size: .87rem; line-height: 1.35; overflow-wrap: anywhere;
+}
+.exercise-support > summary::-webkit-details-marker { display: none; }
+.exercise-support > summary .ui-icon { width: 1rem; height: 1rem; color: var(--primary-dark); }
+.exercise-support[open] > summary .ui-icon:last-child { transform: rotate(90deg); }
+.exercise-support > p { margin: 0; padding: .7rem .75rem; border-top: 1px solid var(--line); font-size: .84rem; line-height: 1.5; }
+.exercise-screen .speaking-practice,
+.exercise-screen .speaking-practice > .interaction-sequence-heading { margin-top: 1.15rem; }
+.exercise-screen .speaking-timer { background: var(--surface-soft); }
+.exercise-screen :is(.writing-prompt-select, .listening-rate select, .interaction-sequence-fields select) {
+  min-height: var(--button-height); border-radius: var(--radius-control); border-color: var(--control-border);
+}
+.exercise-screen .writing-prompt-select { max-width: 100%; }
+.exercise-screen :is(.reading-audio-actions, .speaking-controls, .writing-feedback-actions, .study-actions) > :is(button, a) {
+  white-space: normal; overflow-wrap: anywhere;
+}
+.exercise-screen .audio-transcript summary { display: list-item; min-height: 44px; align-content: center; }
+.exercise-screen .listening-dialogue-player { border-radius: var(--radius-control); }
+.exercise-screen-es #exercise-position {
+  width: fit-content; max-width: 100%; margin: 0 0 .65rem; padding: .3rem .55rem; border-radius: 999px;
+  background: var(--surface-soft); color: var(--muted); font-size: .8rem; font-weight: 650; overflow-wrap: anywhere;
+}
+.exercise-screen-es .study-actions .ui-icon { flex: none; width: 1rem; height: 1rem; }
+@media (max-width: 560px) {
+  .practice-screen-links { grid-column: 1 / -1; }
+  .exercise-screen :is(.writing-workspace, .interaction-card, .listening-list > .card, .study-standalone-exercise .lesson-workspace) { padding: .85rem; }
+  .exercise-screen .writing-selection { padding-bottom: .75rem; }
+  .exercise-screen .reading-audio-actions > button:first-child { flex-basis: 100%; }
+}
+.exercise-screen .reading-audio-actions .ui-icon, .exam-history-action .ui-icon {
+  flex: none; width: 1rem; height: 1rem;
+}
+.exercise-screen .reading-audio-actions button, .exam-history-action { gap: .4rem; }
+.exam-history-actions { display: flex; flex-wrap: wrap; margin-bottom: .85rem; }
+.exam-history-action span { min-width: 0; overflow-wrap: anywhere; }
+#practice-topics-settings { margin-top: 1rem; scroll-margin-top: 1rem; }
+#practice-topics-settings > p { margin-bottom: 0; }

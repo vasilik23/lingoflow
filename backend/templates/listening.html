@@ -1,12 +1,20 @@
 {% extends "base.html" %}
 {% load static i18n ui %}
 {% block title %}{% translate "Аудирование · LingoFlow" %}{% endblock %}
-{% block toolbar_title %}<h1 class="study-title">{% translate "Аудирование" %}</h1>{% endblock %}
+{% block body_class %}exercise-screen exercise-screen-listening{% endblock %}
 {% block content %}
-  <header class="content-header listening-header">
-    <div><p class="eyebrow">{% translate "Аудирование · A1–B2" %}</p>{% include "partials/profile_level_link.html" %}</div>
-    <a class="compact-button secondary-link" href="{% url 'course' %}">{% translate "К курсу →" %}</a>
-  </header>
+  {% translate "▶ Весь диалог" as play_dialogue_label %}
+  {% translate "▶ Прослушать" as play_recording_label %}
+  {% translate "↻ Повторить фрагмент" as repeat_fragment_label %}
+  {% url "practice-hub" as practice_url %}
+  {% translate "Практика" as practice_label %}
+  {% translate "Аудирование" as practice_title %}
+  {% translate "Аудирование · A1–B2" as practice_eyebrow %}
+  {% url "course" as course_url %}
+  {% translate "К курсу" as course_label %}
+  {% with course_target=course_url %}
+  {% include "partials/practice_screen_header.html" with title=practice_title eyebrow=practice_eyebrow icon="audio" back_url=practice_url back_label=practice_label secondary_url=course_target secondary_label=course_label level_settings=True %}
+  {% endwith %}
   {% if submitted %}
     <section class="card listening-result" aria-live="polite"><strong>{{ score|ui_text }} / {{ listening_items|length|ui_text }}</strong><span>{% if score == listening_items|length %}{% translate "Все слова распознаны" %}{% else %}{% translate "Можно прослушать ещё раз и повторить" %}{% endif %}</span></section>
   {% endif %}
@@ -22,9 +30,9 @@
       <div class="listening-dialogue-player" data-dialogue-player data-media-id="dialogue-listening-media" hidden>
         <div class="listening-player-heading"><p class="muted" data-dialogue-status aria-live="polite">{% translate "Готово к воспроизведению" %}</p><label class="listening-rate"><span>{% translate "Скорость" %}</span><select data-dialogue-rate><option value="0.75">0,75×</option><option value="1" selected>1×</option><option value="1.15">1,15×</option></select></label></div>
         <div class="reading-audio-actions">
-          <button type="button" data-dialogue-play>{% translate "▶ Весь диалог" %}</button>
-          <button type="button" class="secondary" data-dialogue-repeat disabled>{% translate "↻ Повторить фрагмент" %}</button>
-          <button type="button" class="secondary" data-listening-stop disabled>{% translate "Остановить" %}</button>
+          <button type="button" data-dialogue-play>{% include 'components/icon.html' with name='play' %}<span>{{ play_dialogue_label|cut:"▶" }}</span></button>
+          <button type="button" class="secondary" data-dialogue-repeat disabled>{% include 'components/icon.html' with name='repeat' %}<span>{{ repeat_fragment_label|cut:"↻" }}</span></button>
+          <button type="button" class="secondary" data-listening-stop disabled>{% include 'components/icon.html' with name='stop' %}<span>{% translate "Остановить" %}</span></button>
         </div>
         <section class="listening-fragment-tools"><h2>{% translate "Фрагменты диалога" %}</h2>
         <div class="listening-fragments" aria-label="{% translate "Фрагменты диалога" %}">
@@ -55,9 +63,9 @@
       <div class="listening-dialogue-player" data-b1-player data-media-id="b1-listening-media" hidden>
         <div class="listening-player-heading"><p class="muted" data-b1-status aria-live="polite">{% translate "Готово к воспроизведению" %}</p><label class="listening-rate"><span>{% translate "Скорость" %}</span><select data-b1-rate><option value="0.75">0,75×</option><option value="1" selected>1×</option><option value="1.15">1,15×</option></select></label></div>
         <div class="reading-audio-actions">
-          <button type="button" data-b1-play>{% translate "▶ Прослушать" %}</button>
-          <button type="button" class="secondary" data-b1-repeat disabled>{% translate "↻ Повторить" %}</button>
-          <button type="button" class="secondary" data-listening-stop disabled>{% translate "Остановить" %}</button>
+          <button type="button" data-b1-play>{% include 'components/icon.html' with name='play' %}<span>{{ play_recording_label|cut:"▶" }}</span></button>
+          <button type="button" class="secondary" data-b1-repeat disabled>{% include 'components/icon.html' with name='repeat' %}<span>{% translate "Повторить" %}</span></button>
+          <button type="button" class="secondary" data-listening-stop disabled>{% include 'components/icon.html' with name='stop' %}<span>{% translate "Остановить" %}</span></button>
         </div>
       </div>
       <noscript><p class="muted">{% translate "Для воспроизведения нужен JavaScript; постоянный транскрипт доступен ниже." %}</p></noscript>
@@ -84,9 +92,9 @@
       <div class="listening-dialogue-player" data-b2-player data-media-id="b2-listening-media" hidden>
         <div class="listening-player-heading"><p class="muted" data-b2-status aria-live="polite">{% translate "Готово к воспроизведению" %}</p><label class="listening-rate"><span>{% translate "Скорость" %}</span><select data-b2-rate><option value="0.75">0,75×</option><option value="1" selected>1×</option><option value="1.15">1,15×</option></select></label></div>
         <div class="reading-audio-actions">
-          <button type="button" data-b2-play>{% translate "▶ Прослушать" %}</button>
-          <button type="button" class="secondary" data-b2-repeat disabled>{% translate "↻ Повторить" %}</button>
-          <button type="button" class="secondary" data-listening-stop disabled>{% translate "Остановить" %}</button>
+          <button type="button" data-b2-play>{% include 'components/icon.html' with name='play' %}<span>{{ play_recording_label|cut:"▶" }}</span></button>
+          <button type="button" class="secondary" data-b2-repeat disabled>{% include 'components/icon.html' with name='repeat' %}<span>{% translate "Повторить" %}</span></button>
+          <button type="button" class="secondary" data-listening-stop disabled>{% include 'components/icon.html' with name='stop' %}<span>{% translate "Остановить" %}</span></button>
         </div>
       </div>
       <noscript><p class="muted">{% translate "Для воспроизведения нужен JavaScript; постоянный транскрипт доступен ниже." %}</p></noscript>

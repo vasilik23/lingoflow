@@ -125,7 +125,33 @@ class PracticePreferenceViewTests(TestCase):
         with patch('polskiflow.practice_preferences.load_practice_preferences', return_value=None):
             unavailable = self.client.get('/profile/')
         self.assertNotContains(unavailable, 'name="practice_topics_present"')
-        self.assertContains(unavailable, 'Темы практики временно не загружены')
+        self.assertNotContains(unavailable, 'Темы практики временно не загружены')
+
+    def test_single_topic_filter_no_longer_clutters_profile_and_can_be_reset(self):
+        default_settings = self.client.get('/settings/')
+        self.assertNotContains(default_settings, 'id="practice-topics-settings"')
+        with patch('polskiflow.practice_preferences.load_practice_preferences', return_value={
+                'configured': True, 'exclude_remote_work': True, 'level': 'B1'}), patch(
+                'polskiflow.practice_preferences.save_practice_preferences', return_value=True) as saved:
+            profile = self.client.get('/profile/')
+            self.assertTrue(profile.context['exclude_remote_work'])
+            self.assertNotContains(profile, 'name="exclude_remote_work"')
+            self.assertNotContains(profile, 'name="practice_topics_present"')
+            settings_page = self.client.get('/settings/')
+            self.assertContains(settings_page, 'id="practice-topics-settings"')
+            self.assertContains(settings_page, 'value="restore_practice_topics"')
+            saved.assert_not_called()
+            reset = self.client.post('/settings/', {'form_action': 'restore_practice_topics'})
+            self.assertRedirects(reset, '/settings/', fetch_redirect_response=False)
+            saved.assert_called_once_with('access', 'user-123', False)
+            self.assertEqual(reset.cookies[PREFERENCE_COOKIE]['max-age'], 0)
+
+    @patch('polskiflow.practice_preferences.save_practice_preferences', return_value=False)
+    def test_topic_reset_failure_stays_visible_and_does_not_change_cookie(self, saved):
+        reset = self.client.post('/settings/', {'form_action': 'restore_practice_topics'}, follow=True)
+        self.assertContains(reset, 'id="practice-topics-settings"')
+        self.assertContains(reset, 'Не удалось сохранить темы практики.')
+        self.assertNotIn(PREFERENCE_COOKIE, reset.cookies)
 
     def test_account_reset_overrides_an_old_cookie_and_get_does_not_migrate(self):
         request = RequestFactory().get('/profile/')

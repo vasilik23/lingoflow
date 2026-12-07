@@ -1,26 +1,33 @@
 {% extends "base.html" %}
 {% load i18n ui static %}
 {% block title %}{% translate "Говорение" %} · LingoFlow{% endblock %}
+{% block body_class %}exercise-screen exercise-screen-interaction{% endblock %}
 {% block content %}
-  <header class="content-header interaction-header">
-    <div><p class="eyebrow">{% translate "Практика A1–B2" %}</p><h1>{% translate "Говорение" %}</h1><p class="muted">{% translate "Выбирай реплику, которая помогает договориться, сохраняет смысл и учитывает адресата." %}</p></div>
-    <a class="compact-button" href="{% url 'course' %}?level=B1">{% translate "К курсу →" %}</a>
-  </header>
+  {% url "practice-hub" as practice_url %}
+  {% translate "Практика" as practice_label %}
+  {% translate "Говорение" as practice_title %}
+  {% translate "Практика A1–B2" as practice_eyebrow %}
+  {% url "course" as course_url %}
+  {% translate "К курсу" as course_label %}
+  {% with course_target=course_url|add:"?level=B1" %}
+  {% translate "Выбирай реплику, которая помогает договориться, сохраняет смысл и учитывает адресата." as practice_description %}
+  {% include "partials/practice_screen_header.html" with title=practice_title eyebrow=practice_eyebrow icon="speak" back_url=practice_url back_label=practice_label secondary_url=course_target secondary_label=course_label description=practice_description %}
+  {% endwith %}
 
-  <div class="card interaction-note" role="note">
-    <strong>{% translate "Как работает тренажёр" %}</strong>
+  <details class="exercise-support interaction-note">
+    <summary>{% include "components/icon.html" with name="shield" %}<strong>{% translate "Как работает тренажёр" %}</strong>{% include "components/icon.html" with name="chevron" %}</summary>
     <p>{% translate "Здесь проверяется выбор ответа в конкретной ситуации. Это практика с прозрачными объяснениями, а не экзамен, сертификат или полная оценка языкового уровня." %}</p>
-  </div>
+  </details>
 
   <section class="speaking-practice" id="speaking-practice" aria-labelledby="speaking-title">
     <header class="section-heading interaction-sequence-heading">
       <div><p class="eyebrow">{% translate "Устная часть B1" %}</p><h2 id="speaking-title">{% translate "Ответь вслух за 2–3 минуты" %}</h2></div>
       <p class="muted">{% translate "45 секунд на план, затем запись и самостоятельная проверка." %}</p>
     </header>
-    <div class="card speaking-privacy-note" role="note">
-      <strong>{% translate "Запись остаётся на устройстве" %}</strong>
+    <details class="exercise-support speaking-privacy-note">
+      <summary>{% include "components/icon.html" with name="shield" %}<strong>{% translate "Запись остаётся на устройстве" %}</strong>{% include "components/icon.html" with name="chevron" %}</summary>
       <p>{% translate "Браузер использует микрофон только после твоего разрешения. Аудио не загружается на сервер и не оценивается автоматически. Сохранение в локальную историю всегда требует отдельного нажатия." %}</p>
-    </div>
+    </details>
     <div class="interaction-list">
       {% for scenario in speaking_scenarios %}
         <article class="card interaction-card speaking-card" id="speaking-{{ scenario.id }}" data-speaking-card data-preparation-seconds="{{ scenario.preparation_seconds }}" data-response-seconds="{{ scenario.response_seconds }}">
