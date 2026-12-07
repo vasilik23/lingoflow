@@ -33,7 +33,11 @@
       if (blocked() || step >= turns.length) return;
       step += 1; save(); render();
       const current = turns[step];
-      if (current) { current.tabIndex = -1; current.focus({preventScroll: true}); }
+      if (current) {
+        current.tabIndex = -1;
+        if (globalThis.LingoFlowScroll) globalThis.LingoFlowScroll.reveal(current, {focus: true});
+        else current.focus({preventScroll: true});
+      } else globalThis.LingoFlowScroll?.reveal(status);
     });
     restart.addEventListener('click', () => { step = 0; save(); render(); next.focus(); });
     if (run) {

@@ -42,7 +42,7 @@
       {% include "partials/lesson_step_progress.html" with tracker_label=ui.step_choice tracker_value=1 tracker_total=3 %}
     {% elif question %}
       {% include "partials/lesson_step_progress.html" with tracker_label=ui.step_choice tracker_retry=ui.retry tracker_value=1 tracker_total=3 %}
-      <p role="status" tabindex="-1" autofocus>{% if phase == "retry-again" %}{{ labels.retry_again }}{% else %}{{ labels.retry_hint }}{% endif %}</p>
+      <p role="status" tabindex="-1" data-scroll-feedback>{% if phase == "retry-again" %}{{ labels.retry_again }}{% else %}{{ labels.retry_hint }}{% endif %}</p>
     {% endif %}
 
     {% if phase == "review" %}
@@ -61,7 +61,7 @@
       </form>
     {% elif phase == "write" %}
       {% include "partials/lesson_step_progress.html" with tracker_label=ui.step_write tracker_value=2 tracker_total=3 %}
-      <p role="status" tabindex="-1" autofocus>{% if answer_feedback %}{{ ui.correct_label }} {{ answer_feedback }} {% endif %}{{ ui.write_next }}</p>
+      <p role="status" tabindex="-1" data-scroll-feedback>{% if answer_feedback %}{{ ui.correct_label }} {{ answer_feedback }} {% endif %}{{ ui.write_next }}</p>
       {% if phrase_builder %}{% include "partials/spanish_phrase_builder.html" %}{% endif %}
       {% if listening_gap %}{% include "partials/spanish_listening_gap.html" %}{% endif %}
       {% if roleplay %}{% include "partials/spanish_roleplay.html" %}{% endif %}
@@ -91,7 +91,7 @@
         <span data-spanish-finish-draft="{{ draft_key }}" hidden></span>
       {% endif %}
       {% if review_ready %}
-        <h2 tabindex="-1" autofocus>{{ ui.review_due }}</h2>
+        <h2 tabindex="-1" data-scroll-feedback>{{ ui.review_due }}</h2>
         <p class="review-recall">{% if is_vocab_review %}{{ vocab_recall }}{% else %}{{ labels.recall }}{% endif %}</p>
         <details class="study-answer review-reveal"{% if spaced_review and sync_error %} open{% endif %}>
           <summary><span>{{ ui.show_answer }}</span>{% include 'components/icon.html' with name='chevron' %}</summary>
@@ -115,7 +115,7 @@
         {% if not practice_review %}
           <header class="lesson-result-heading">
             <span class="complete-icon" aria-hidden="true">{% include 'components/icon.html' with name='check' %}</span>
-            <h2{% if not due %} tabindex="-1" autofocus{% endif %}>{{ labels.result }}</h2>
+            <h2{% if not due %} tabindex="-1" data-scroll-feedback{% endif %}>{{ labels.result }}</h2>
           </header>
         {% endif %}
         {% if completion_followup.continue_url %}

@@ -182,9 +182,10 @@
         result.append(next);
         result.hidden = false;
         panel.querySelector('[data-writing-self-check]').hidden = false;
-        result.focus();
         const revision = panel.querySelector("[data-writing-revision]");
         if (revision) revision.hidden = false;
+        if (window.LingoFlowScroll) window.LingoFlowScroll.reveal(result, {focus: true});
+        else result.focus();
       }
 
       function showPrompt(id) {

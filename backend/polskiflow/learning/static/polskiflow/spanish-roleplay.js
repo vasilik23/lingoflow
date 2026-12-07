@@ -74,12 +74,15 @@
         });
         choices.append(button);
       }
-      if (moveFocus) currentReply.focus();
       status.textContent = node.result ? results[node.result] : '';
       if (node.result) {
         status.dataset.result = node.result === 'success' ? 'correct' : 'wrong';
         if (node.result === 'success') reportComplete(root);
       } else delete status.dataset.result;
+      if (moveFocus) {
+        if (globalThis.LingoFlowScroll) globalThis.LingoFlowScroll.reveal(currentReply, {focus: true});
+        else currentReply.focus();
+      }
     }
 
     restart.addEventListener('click', () => {

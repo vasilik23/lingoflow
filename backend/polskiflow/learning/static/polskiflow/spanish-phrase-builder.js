@@ -60,7 +60,8 @@
           selected.append(part);
           part.setAttribute('aria-pressed', 'true');
         } else returnPart(part);
-        part.focus();
+        if (globalThis.LingoFlowScroll) globalThis.LingoFlowScroll.reveal(part, {focus: true});
+        else part.focus();
         update();
       });
     }
@@ -70,12 +71,14 @@
       const correct = [...selected.children].every((part, index) => Number(part.dataset.phrasePart) === index);
       status.dataset.result = correct ? 'correct' : 'wrong';
       status.textContent = correct ? root.dataset.phraseCorrect : root.dataset.phraseWrong;
+      globalThis.LingoFlowScroll?.reveal(status);
       if (correct) reportComplete(root);
     });
 
     reset.addEventListener('click', () => {
       parts.forEach(returnPart);
-      parts[0].focus();
+      if (globalThis.LingoFlowScroll) globalThis.LingoFlowScroll.reveal(parts[0], {focus: true});
+      else parts[0].focus();
       update();
     });
 

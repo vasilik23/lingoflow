@@ -8,8 +8,8 @@
   {% include "partials/public_heading.html" with entry_heading=True %}
   <section class="card onboarding-form trial-lesson spanish-demo" aria-labelledby="trial-lesson-title">
     {% include "partials/public_trial_header.html" with course="ES" badge=ui.lesson_title title=labels.title description=ui.guest %}
-    {% if result == "correct" %}<p class="study-feedback study-feedback-correct" role="status" tabindex="-1" autofocus>{{ ui.guest_done }} {{ answer_feedback }}</p>{% endif %}
-    {% if result == "wrong" %}<p class="study-feedback study-feedback-retry" role="status" tabindex="-1" autofocus>{{ ui.guest_wrong }}</p>{% endif %}
+    {% if result == "correct" %}<p class="study-feedback study-feedback-correct" role="status" tabindex="-1" data-scroll-feedback>{{ ui.guest_done }} {{ answer_feedback }}</p>{% endif %}
+    {% if result == "wrong" %}<p class="study-feedback study-feedback-retry" role="status" tabindex="-1" data-scroll-feedback>{{ ui.guest_wrong }}</p>{% endif %}
     {% if result != "correct" %}
       <form method="post" class="public-demo-form">
         {% csrf_token %}
