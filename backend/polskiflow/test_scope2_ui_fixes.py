@@ -225,12 +225,15 @@ class Scope2TemplateAndViewFixesTests(TestCase):
         self.assertNotContains(response, 'class="lesson-progress"')
         self.assertContains(response, "Урок Scope2")
 
-    def test_reader_has_no_dead_accordion_chevron(self):
+    def test_reader_organizing_tools_use_a_native_disclosure(self):
         self.sign_in()
         response = self.client.get("/reading/scope2-reading/")
-        self.assertContains(response, '<section class="card content-tools reader-tools"')
+        self.assertRegex(
+            response.content.decode(),
+            r'<details class="card content-tools reader-tools" id="reading-collection">\s*<summary>',
+        )
+        self.assertContains(response, 'class="reader-disclosure-toggle"')
         self.assertNotContains(response, "content-tools-toggle")
-        self.assertNotContains(response, "⌄")
 
     def test_auth_recovery_removes_duplicate_brand_and_localizes_eyebrows(self):
         cases = (
