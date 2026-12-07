@@ -66,6 +66,17 @@ class MenuSectionTests(TestCase):
         self.assertEqual(menu.count('class="user-menu-action"'), 1)
         self.assertNotIn('<details', menu)
 
+    def test_avatar_marks_progress_current_and_keeps_help_separate(self):
+        for path, target in (("/history/", "/history/"), ("/help/?from=/reading/", "/help/?from=/help/")):
+            with self.subTest(path=path):
+                page = self.client.get(path)
+                menu = page.content.decode().split('class="user-menu-popover">', 1)[1].split('</details>', 1)[0]
+                self.assertIn(f'href="{target}" aria-current="page"', menu)
+                self.assertEqual(menu.count('aria-current="page"'), 1)
+                self.assertIn('<small class="user-email">learner@example.com</small>', menu)
+        help_page = self.client.get("/help/?from=/reading/")
+        self.assertContains(help_page, 'href="/feedback/?from=/reading/"')
+
     @patch("polskiflow.auth_views.save_profile_settings")
     @patch("polskiflow.auth_views.save_reminder_preferences", return_value=True)
     def test_system_settings_save_reminders_without_writing_profile(self, reminders, profile):

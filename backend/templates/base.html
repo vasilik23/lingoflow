@@ -70,14 +70,24 @@
           <details class="user-menu app-user-menu">
             <summary aria-label="{% translate "Открыть меню пользователя" %}"><span class="avatar">{{ request.supabase_user.email|first|upper|default:"U" }}</span></summary>
             <div class="user-menu-popover">
-              <span class="user-email">{{ request.supabase_user.email|default:_("Пользователь") }}</span>
-              <a class="user-menu-link" href="{% url 'profile' %}">{% include 'components/icon.html' with name='person' %}<span>{% translate "Профиль" %}</span></a>
-              <a class="user-menu-link" href="{% url 'system-settings' %}">{% include 'components/icon.html' with name='settings' %}<span>{% translate "Системные настройки" %}</span></a>
-              <a class="user-menu-link" href="{% url 'account-security' %}">{% include 'components/icon.html' with name='shield' %}<span>{% translate "Безопасность" %}</span></a>
-              <a class="user-menu-link" href="{% url 'help-center' %}?from={{ request.path|urlencode }}">{% include 'components/icon.html' with name='help' %}<span>{% translate "Помощь" %}</span></a>
-              <form method="post" action="{% url 'logout' %}">
-                {% csrf_token %}<button class="user-menu-action" type="submit">{% include 'components/icon.html' with name='logout' %}<span>{% translate "Выйти" %}</span></button>
-              </form>
+              {% with account_page=request.resolver_match.url_name %}
+              <a class="user-menu-link" href="{% url 'profile' %}"{% if account_page == 'profile' %} aria-current="page"{% endif %} data-user-menu-profile>
+                {% include 'components/icon.html' with name='person' %}
+                <span class="user-menu-profile-copy"><span>{% translate "Профиль" %}</span><small class="user-email">{{ request.supabase_user.email|default:_("Пользователь") }}</small></span>
+                {% include 'components/icon.html' with name='chevron' %}
+              </a>
+              {% if not study_mode or study_mode.selected.code == "pl" %}
+                <a class="user-menu-link" href="{% url 'learning-history' %}"{% if account_page == 'learning-history' %} aria-current="page"{% endif %}>{% include 'components/icon.html' with name='chart' %}<span>{% translate "Прогресс" %}</span></a>
+              {% endif %}
+              <a class="user-menu-link" href="{% url 'system-settings' %}"{% if account_page == 'system-settings' %} aria-current="page"{% endif %}>{% include 'components/icon.html' with name='settings' %}<span>{% translate "Настройки" %}</span></a>
+              <a class="user-menu-link" href="{% url 'account-security' %}"{% if account_page == 'account-security' %} aria-current="page"{% endif %}>{% include 'components/icon.html' with name='shield' %}<span>{% translate "Безопасность" %}</span></a>
+              <div class="user-menu-utilities">
+                <a class="user-menu-link user-menu-help" href="{% url 'help-center' %}?from={{ request.path|urlencode }}"{% if account_page == 'help-center' %} aria-current="page"{% endif %}>{% include 'components/icon.html' with name='help' %}<span>{% translate "Помощь" %}</span></a>
+                <form method="post" action="{% url 'logout' %}">
+                  {% csrf_token %}<button class="user-menu-action" type="submit">{% include 'components/icon.html' with name='logout' %}<span>{% translate "Выйти" %}</span></button>
+                </form>
+              </div>
+              {% endwith %}
             </div>
           </details>
         </div>
