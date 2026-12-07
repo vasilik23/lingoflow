@@ -3,13 +3,11 @@
 {% block title %}{% translate "Курс · LingoFlow" %}{% endblock %}
 {% block content %}
 <div class="course-design">
-  {% url 'learn-hub' as learn_url %}
   {% url 'practice-hub' as practice_url %}
-  {% translate "Учиться" as learn_label %}
   {% translate "Курс польского" as course_title %}
   {% translate "Уровень" as level_label %}
   {% translate "Все тренажёры" as practice_label %}
-  {% include "partials/practice_screen_header.html" with title=course_title eyebrow=level_label level=selected_level icon="book" back_url=learn_url back_label=learn_label secondary_url=practice_url secondary_label=practice_label level_settings=True %}
+  {% include "partials/practice_screen_header.html" with title=course_title eyebrow=level_label level=selected_level icon="book" secondary_url=practice_url secondary_label=practice_label level_settings=True %}
   {% include "partials/learn_navigation.html" with active="course" %}
   {% if course_resume %}
     <a class="complete-next course-resume" href="{% url 'lesson' course_resume.lesson.id %}" data-course-resume>

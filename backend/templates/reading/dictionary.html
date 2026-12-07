@@ -3,10 +3,8 @@
 {% block title %}{% translate "Мой словарь · LingoFlow" %}{% endblock %}
 {% block content %}
 <div class="materials-screen">
-  {% url 'learn-hub' as learn_url %}
-  {% translate "Учиться" as learn_label %}
   {% translate "Личный словарь" as page_title %}
-  {% include "partials/practice_screen_header.html" with title=page_title icon="words" back_url=learn_url back_label=learn_label only %}
+  {% include "partials/practice_screen_header.html" with title=page_title icon="words" only %}
   {% include "partials/learn_navigation.html" with active="dictionary" %}
   {% if not available %}
     <p class="data-notice" role="alert">{% translate "Словарь временно недоступен. Попробуйте обновить страницу." %}</p>

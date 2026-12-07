@@ -3,12 +3,11 @@
 {% block title %}{% translate "Мои материалы · LingoFlow" %}{% endblock %}
 {% block content %}
 <div class="materials-screen">
-  {% url 'learn-hub' as learn_url %}
   {% url 'global-search' as search_url %}
   {% translate "Мои материалы" as page_title %}
-  {% translate "Учиться" as learn_label %}
   {% translate "Найти материал" as search_label %}
-  {% include "partials/practice_screen_header.html" with title=page_title icon="bookmark" back_url=learn_url back_label=learn_label secondary_url=search_url secondary_label=search_label only %}
+  {% include "partials/practice_screen_header.html" with title=page_title icon="bookmark" secondary_url=search_url secondary_label=search_label only %}
+  {% include "partials/learn_navigation.html" with active="materials" %}
   <section class="learning-space-grid" aria-label="{% translate 'Разделы личных материалов' %}">
     <a class="card materials-row" href="{% url 'saved-learning' %}"><span class="materials-icon">{% include "components/icon.html" with name="bookmark" %}</span><span><strong>{% translate "Сохранённое" %}</strong><small>{% translate "Отмеченные уроки и тексты, к которым хочется вернуться." %}</small></span>{% include "components/icon.html" with name="chevron" %}</a>
     <a class="card materials-row" href="{% url 'dictionary' %}"><span class="materials-icon">{% include "components/icon.html" with name="words" %}</span><span><strong>{% translate "Личный словарь" %}</strong><small>{% translate "Слова, которые встретились тебе во время чтения." %}</small></span>{% include "components/icon.html" with name="chevron" %}</a>

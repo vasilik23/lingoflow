@@ -33,20 +33,21 @@ class PolishNavigationAuditTests(TestCase):
         page = self.client.get("/mistakes/")
         self.assertContains(page, 'href="/practice/" class="nav-link active"')
 
-    def test_materials_card_has_a_visible_entry_in_learn(self):
-        page = self.client.get("/learn/")
-        self.assertContains(page, 'class="card learning-space-card" href="/my-learning/"')
+    def test_materials_tab_has_a_visible_entry_in_learn(self):
+        page = self.client.get("/learn/", follow=True)
+        self.assertContains(page, 'class="learning-section-nav"')
+        self.assertContains(page, 'href="/my-learning/"')
         self.assertContains(page, "Мои материалы")
         self.assertContains(page, 'class="nav-link ', count=3)
 
     def test_polish_navigation_keeps_level_selection_only_in_profile(self):
-        learn = self.client.get("/learn/")
+        learn = self.client.get("/learn/", follow=True)
         self.assertNotContains(learn, "learn-level-picker")
         self.assertContains(learn, 'href="/course/"')
         with patch("polskiflow.auth_views.load_dashboard_progress", return_value=DashboardProgress(
             "Learner", "B2", 0, frozenset(), True
         )):
-            course = self.client.get("/course/")
+            course = self.client.get("/learn/", follow=True)
             self.assertEqual(course.context["selected_level"], "B2")
             self.assertNotContains(course, "course-levels")
             self.assertContains(course, 'href="/profile/?next=%2Fcourse%2F#profile-course-level"')

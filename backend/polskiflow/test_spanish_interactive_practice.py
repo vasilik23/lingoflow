@@ -160,7 +160,7 @@ class SpanishInteractivePracticeTests(TestCase):
                 self.assertContains(learn, f'href="{route}?interactive_level={lesson.level}&amp;from=learn" aria-describedby="{title_id}"')
         self.assertNotContains(self.client.get(reverse("home")), "study-lesson-practice")
         self.client.cookies[ACCESS_COOKIE] = "pl"
-        self.assertNotContains(self.client.get(reverse("learn-hub")), "study-lesson-practice")
+        self.assertNotContains(self.client.get(reverse("learn-hub"), follow=True), "study-lesson-practice")
 
     def test_learn_shortcut_and_next_return_to_the_same_level_in_learn(self):
         lesson = BY_ID["cafe"]

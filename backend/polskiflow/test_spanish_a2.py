@@ -47,7 +47,7 @@ class SpanishA2Tests(TestCase):
             self.assertRedirects(Client().get(path), reverse("login") + "?" + urlencode({"next": path}),
                                  fetch_redirect_response=False)
         self.client.cookies[ACCESS_COOKIE] = "pl"
-        self.assertNotContains(self.client.get(reverse("learn-hub")), 'id="study-level-A2"')
+        self.assertNotContains(self.client.get(reverse("learn-hub"), follow=True), 'id="study-level-A2"')
 
     def test_a2_writing_and_review_work_for_all_lessons(self):
         for study_id in A2:
