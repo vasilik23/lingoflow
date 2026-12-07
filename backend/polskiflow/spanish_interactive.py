@@ -18,7 +18,7 @@ from polskiflow.spanish_lessons import BY_ID, LESSONS, interface_language, ui_co
 from polskiflow.spanish_listening_gap import listening_gap_context
 from polskiflow.spanish_phrase_builder import phrase_builder_context
 from polskiflow.spanish_roleplay import roleplay_context
-from polskiflow.study_mode import active_code
+from polskiflow.study_mode import active_code, learn_level_url
 
 INTERACTIVE_COOKIE = "lingoflow_es_interactive"
 INTERACTIVE_SALT = "lingoflow.es.interactive.v1"
@@ -401,7 +401,7 @@ def spanish_interactive_practice(request, lesson_id, kind=None):
             index = next(i for i, (entry, _) in enumerate(entries) if entry.id == lesson.id)
             copy = _copy()
             back_url = (
-                f'{reverse("learn-hub")}#study-level-{lesson.level}'
+                learn_level_url(lesson.level)
                 if from_learn else _practice_url(group=key, level=level)
             )
             return render(request, "spanish_interactive_practice.html", {

@@ -1,9 +1,10 @@
 {% extends "base.html" %}
-{% load i18n %}
+{% load static i18n %}
 {% block title %}{% if surface == 'practice' %}{% translate "Практика" %}{% elif surface == 'learn' %}{% translate "Учиться" %}{% else %}{% translate "Сегодня" %}{% endif %} · {{ study_mode.selected.name }} · LingoFlow{% endblock %}
 {% block toolbar_title %}<h1>{% if surface == 'practice' %}{% translate "Практика" %}{% elif surface == 'learn' %}{% translate "Учиться" %}{% else %}{% translate "Сегодня" %}{% endif %}</h1>{% endblock %}
+{% block page_styles %}{% if surface == "learn" and study_state.level_sections %}<link rel="stylesheet" href="{% static 'polskiflow/spanish-learn.css' %}?shell={{ pwa_shell_version }}">{% endif %}{% endblock %}
 {% block content %}
-<div class="study-overview{% if surface == 'practice' %} practice-design{% endif %}">
+<div class="study-overview{% if surface == 'practice' %} practice-design{% elif surface == 'learn' and study_state.level_sections %} spanish-learn{% endif %}">
   <header class="study-overview-meta">
     {% include "partials/study_course_badge.html" with level=study_mode.selected.level_range %}
     {% if surface == "today" and study_state.progress_summary and not study_state.unavailable %}
@@ -11,34 +12,12 @@
     {% endif %}
   </header>
   {% if study_state.unavailable %}
-    <p role="status" class="data-notice">{{ study_mode.copy.review_unavailable }}</p>
+    <p role="status" class="data-notice">{% if surface == "learn" %}{{ study_mode.copy.learn_progress_unavailable }}{% else %}{{ study_mode.copy.review_unavailable }}{% endif %}</p>
   {% endif %}
 
   {% if surface == "learn" %}
     {% if study_state.level_sections %}
-    <section class="card learn-level-panel" aria-labelledby="learn-level-picker-title">
-      <h2 class="learn-level-panel-title" id="learn-level-picker-title">{% include 'components/icon.html' with name='book' %}{% translate "Уровни курса" %}</h2>
-      <nav class="learn-level-picker learn-level-picker--two" aria-labelledby="learn-level-picker-title">
-        {% for section in study_state.level_sections %}<a class="learn-level-link" href="#study-level-{{ section.level }}">{{ section.level }}</a>{% endfor %}
-      </nav>
-    </section>
-    {% for section in study_state.level_sections %}
-    <section aria-labelledby="study-level-{{ section.level }}">
-      <div class="study-level-heading">
-        <h2 id="study-level-{{ section.level }}">{{ study_mode.selected.name }} {{ section.level }}</h2>
-        {% if not study_state.unavailable %}
-          <div class="learn-level-progress">
-            <p class="muted study-progress-summary" id="study-progress-{{ section.level }}">{{ section.progress_summary }}</p>
-            <progress aria-labelledby="study-progress-{{ section.level }}" max="{{ section.lesson_count }}" value="{{ section.completed_count }}"></progress>
-          </div>
-          {% if section.resume %}
-            <a class="compact-button secondary" href="{{ section.resume.continue_url }}" data-study-resume-level="{{ section.level }}">{{ study_mode.copy.continue_level }} {{ section.level }}</a>
-          {% endif %}
-        {% endif %}
-      </div>
-      {% include "partials/study_lesson_rows.html" with lessons=section.lessons %}
-    </section>
-    {% endfor %}
+      {% include "partials/spanish_learn.html" %}
     {% else %}
       {% include "partials/study_lesson_rows.html" with lessons=study_state.lessons %}
     {% endif %}
@@ -185,4 +164,9 @@
     </section>
   {% endif %}
 </div>
+{% endblock %}
+{% block scripts %}
+{% if surface == "learn" and study_state.level_sections %}
+<script src="{% static 'polskiflow/spanish-learn.js' %}?shell={{ pwa_shell_version }}" defer></script>
+{% endif %}
 {% endblock %}

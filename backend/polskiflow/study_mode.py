@@ -1,5 +1,7 @@
 """Authenticated web study mode. Preference is independent of interface locale."""
 
+from urllib.parse import urlencode
+
 from django.conf import settings
 from django.shortcuts import redirect, render
 from django.urls import reverse
@@ -24,6 +26,7 @@ PREFERENCE_COPY = {
         "review_waiting": "На сегодня повторений нет. Следующие уже запланированы.",
         "review_on": "Дата повторения", "all_done": "Все доступные уроки пройдены.",
         "review_unavailable": "Сохранённые повторения пока не загрузились. Попробуй обновить страницу.",
+        "learn_progress_unavailable": "Прогресс пока не загрузился. Уроки можно открыть из списка.",
         "polish_route_title": "Это материал польского курса",
         "polish_route_body": "Сейчас активен другой язык. Чтобы открыть материал, переключись на польский.",
         "open_polish": "Переключиться на польский", "stay": "Остаться в текущем курсе",
@@ -43,6 +46,7 @@ PREFERENCE_COPY = {
         "review_waiting": "Dziś nie ma powtórek. Kolejne są już zaplanowane.",
         "review_on": "Termin powtórki", "all_done": "Wszystkie dostępne lekcje są ukończone.",
         "review_unavailable": "Nie udało się wczytać powtórek. Spróbuj odświeżyć stronę.",
+        "learn_progress_unavailable": "Nie udało się wczytać postępów. Nadal możesz otworzyć lekcje z listy.",
         "polish_route_title": "To materiał z kursu polskiego",
         "polish_route_body": "Uczysz się teraz innego języka. Przełącz się na polski, aby otworzyć ten materiał.",
         "open_polish": "Przełącz na polski", "stay": "Zostań w bieżącym kursie",
@@ -62,6 +66,7 @@ PREFERENCE_COPY = {
         "review_waiting": "No reviews today. Your next reviews are already scheduled.",
         "review_on": "Review date", "all_done": "You've finished all available lessons.",
         "review_unavailable": "Could not load your saved reviews. Try refreshing the page.",
+        "learn_progress_unavailable": "Progress could not be loaded. You can still open lessons from the list.",
         "polish_route_title": "This material belongs to the Polish course",
         "polish_route_body": "Another study language is active. Switch to Polish to open this material.",
         "open_polish": "Switch to Polish", "stay": "Stay in your current course",
@@ -90,6 +95,12 @@ POLISH_RETURN_ROUTES = frozenset({
     "b1-exam-simulation", "diagnostic", "placement-check", "b1-exam-writing",
     "writing-practice", "interaction-practice", "listening-practice", "onboarding",
 })
+
+
+def learn_level_url(level):
+    """Return to the course shelf, including the selected level without JavaScript."""
+    query = urlencode({"level": level})
+    return f"{reverse('learn-hub')}?{query}#study-level-{level}"
 
 
 def enabled():
@@ -143,6 +154,7 @@ class StudyModeMiddleware:
         safe_read = request.method in {"GET", "HEAD"}
         if route in SURFACES and safe_read:
             interactive = None
+            learn_level = ""
             if active_code(user) == "es":
                 from polskiflow.spanish_pilot import spanish_study_state
                 state = spanish_study_state(request)
@@ -157,6 +169,9 @@ class StudyModeMiddleware:
                 elif SURFACES[route] == "learn":
                     from polskiflow.spanish_interactive import attach_learn_shortcuts
                     attach_learn_shortcuts(state["lessons"])
+                    requested = request.GET.get("level", "").strip().upper()
+                    if any(section["level"] == requested for section in state["level_sections"]):
+                        learn_level = requested
             else:
                 course = preference_context(request)["selected"]
                 url = reverse(course["route"])
@@ -167,6 +182,7 @@ class StudyModeMiddleware:
                 "surface": SURFACES[route],
                 "study_state": state,
                 "interactive": interactive,
+                "learn_level": learn_level,
             }))
         if route in POLISH_BROWSER_ROUTES:
             return_to = request.get_full_path() if safe_read and route in POLISH_RETURN_ROUTES else ""

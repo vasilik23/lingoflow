@@ -9,8 +9,7 @@
       {% url 'practice-hub' as review_back_url %}
       {% firstof ui.to_practice as review_back_label %}
     {% elif study_mode.selected.code == 'es' %}
-      {% url 'learn-hub' as review_back_url %}
-      {% if lesson.level == 'A2' %}{% firstof review_back_url|add:"#study-level-A2" as review_back_url %}{% endif %}
+      {% firstof study_learn_url as review_back_url %}
       {% firstof ui.back as review_back_label %}
     {% else %}
       {% url 'home' as review_back_url %}
@@ -19,7 +18,7 @@
     {% include "partials/practice_screen_header.html" with title=ui.review_title title_id="cafe-title" eyebrow=lesson.level icon="repeat" back_url=review_back_url back_label=review_back_label only %}
   {% else %}
   <header class="lesson-header">
-    <a class="back-button" href="{% if practice_review %}{% url 'practice-hub' %}{% elif study_mode.selected.code == 'es' %}{% url 'learn-hub' %}{% if lesson.level == 'A2' %}#study-level-A2{% endif %}{% else %}{% url 'home' %}{% endif %}" aria-label="{% if practice_review %}{{ ui.to_practice }}{% elif study_mode.selected.code == 'es' %}{{ ui.back }}{% else %}{% translate 'Вернуться к польскому' %}{% endif %}">{% include 'components/icon.html' with name='back' %}</a>
+    <a class="back-button" href="{% if practice_review %}{% url 'practice-hub' %}{% elif study_mode.selected.code == 'es' %}{{ study_learn_url }}{% else %}{% url 'home' %}{% endif %}" aria-label="{% if practice_review %}{{ ui.to_practice }}{% elif study_mode.selected.code == 'es' %}{{ ui.back }}{% else %}{% translate 'Вернуться к польскому' %}{% endif %}">{% include 'components/icon.html' with name='back' %}</a>
     {% if study_mode.selected.code == "es" and open_to_learners %}
       {% include "partials/study_course_badge.html" with level=lesson.level label=ui.lesson_title %}
     {% else %}
@@ -185,7 +184,7 @@
       {% if practice_review %}
         <a class="compact-button secondary" href="{% url 'practice-hub' %}">{{ ui.to_practice }}</a>
       {% elif study_mode.selected.code == "es" %}
-        {% if phase == "done" or phase == "review" %}<a class="compact-button secondary" href="{% url 'learn-hub' %}{% if lesson.level == 'A2' %}#study-level-A2{% endif %}">{{ ui.back }}</a>{% endif %}
+        {% if phase == "done" or phase == "review" %}<a class="compact-button secondary" href="{{ study_learn_url }}">{{ ui.back }}</a>{% endif %}
       {% else %}
         {% if study_mode and open_to_learners %}
           <form method="post" action="{% url 'study-language-preferences' %}">
