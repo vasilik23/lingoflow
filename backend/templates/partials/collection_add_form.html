@@ -1,0 +1,22 @@
+{% load i18n ui %}
+<form method="post" action="{% url 'collection-action' collection.id %}" class="collection-add">
+  {% csrf_token %}
+  <input type="hidden" name="action" value="add">
+  <label for="material-{{ row_number }}">{% translate "Выбери материал" %}</label>
+  <div class="filter-search-row">
+    <select id="material-{{ row_number }}" name="material" required>
+      <option value="">{% translate "Выбери материал" %}</option>
+      {% if saved_lessons %}
+        <optgroup label="{% translate 'Уроки' %}">
+          {% for lesson in saved_lessons %}<option value="lesson:{{ lesson.id }}">{{ lesson.plan_title|ui_text }}</option>{% endfor %}
+        </optgroup>
+      {% endif %}
+      {% if saved_readings %}
+        <optgroup label="{% translate 'Тексты' %}">
+          {% for text in saved_readings %}<option value="reading:{{ text.id }}">{{ text.title|ui_text }}</option>{% endfor %}
+        </optgroup>
+      {% endif %}
+    </select>
+    <button class="compact-button" type="submit">{% translate "Добавить" %}</button>
+  </div>
+</form>

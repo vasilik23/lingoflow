@@ -82,3 +82,51 @@ class CollectionViewTests(TestCase):
     def test_direct_add_rejects_non_owned_collection(self,_load):
         response=self.client.post("/collections/add/reading/col-reading/",{"collection_id":"11111111-1111-4111-8111-111111111112"})
         self.assertEqual(response.status_code,404)
+
+    @patch("polskiflow.collection_views.load_reading_bookmarks", return_value={"col-reading"})
+    @patch("polskiflow.collection_views.load_lesson_bookmarks", return_value={"col-lesson"})
+    @patch("polskiflow.collection_views.load_collections")
+    @patch("polskiflow.collection_views.add_collection_item", return_value=True)
+    @patch("polskiflow.collection_views.create_collection", return_value=True)
+    def test_create_add_first_reading_and_continue(self, create, add, load, _lessons, _readings):
+        collection_id = "11111111-1111-4111-8111-111111111112"
+        load.return_value = ([{"id": collection_id, "name": "Для работы"}], [])
+        created = self.client.post("/collections/create/", {"name": "Для работы"}, follow=True)
+        create.assert_called_once()
+        markup = created.content.decode()
+        first = markup.split('class="collection-first-material"', 1)[1]
+        picker, manage = first.split('class="exercise-support collection-manage"', 1)
+        self.assertIn('value="reading:col-reading"', picker)
+        self.assertIn('name="csrfmiddlewaretoken"', picker)
+        self.assertIn('value="lesson:col-lesson"', picker)
+        self.assertNotIn('value="delete"', picker)
+        self.assertIn('value="delete"', manage)
+        self.assertNotContains(created, 'class="collection-continue"')
+
+        load.return_value[1].append({
+            "id": "11111111-1111-4111-8111-111111111113", "collection_id": collection_id,
+            "content_type": "reading", "content_id": "col-reading",
+        })
+        populated = self.client.post(f"/collections/{collection_id}/", {
+            "action": "add", "material": "reading:col-reading",
+        }, follow=True)
+        add.assert_called_once_with("access", "11111111-1111-4111-8111-111111111111",
+                                    UUID(collection_id), "reading", "col-reading")
+        self.assertContains(populated, 'class="collection-continue" href="/reading/col-reading/"')
+        self.assertContains(populated, 'class="exercise-support collection-add-disclosure"')
+        self.assertNotContains(populated, 'class="collection-first-material"')
+        self.assertLess(populated.content.index(b'class="collection-continue"'),
+                        populated.content.index(b'value="delete"'))
+
+    @patch("polskiflow.collection_views.load_reading_bookmarks", return_value=set())
+    @patch("polskiflow.collection_views.load_lesson_bookmarks", return_value=set())
+    @patch("polskiflow.collection_views.load_collections", return_value=(
+        [{"id": "11111111-1111-4111-8111-111111111112", "name": "Цель"}], [],
+    ))
+    def test_empty_collection_without_bookmarks_points_to_course_and_library(self, *_):
+        page = self.client.get("/collections/")
+        self.assertNotContains(page, 'name="material"')
+        first = page.content.decode().split('class="collection-first-material"', 1)[1]
+        first = first.split('class="exercise-support collection-manage"', 1)[0]
+        self.assertIn('href="/course/"', first)
+        self.assertIn('href="/reading/"', first)

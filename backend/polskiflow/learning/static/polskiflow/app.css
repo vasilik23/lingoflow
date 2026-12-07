@@ -2576,3 +2576,25 @@ section.run-review > h2, .run-review-source > h2 { font-size: 1.1rem; }
   border-radius: .8rem; background: var(--surface-soft);
   color: var(--text); font-size: .84rem;
 }
+
+/* Put study actions before collection maintenance. */
+.collection-card { min-width: 0; }
+.collection-card h2, .collection-items strong { overflow-wrap: anywhere; }
+.collection-items strong { white-space: normal; }
+.collection-card .collection-continue { min-height: var(--button-height); border-radius: var(--radius-control); }
+.collection-first-material {
+  margin-bottom: .65rem; padding: .8rem; border: 1px solid var(--line);
+  border-radius: var(--radius-control); background: var(--surface-soft);
+}
+.collection-first-material > :is(h3, p) { margin: 0 0 .45rem; }
+.collection-first-material .materials-actions { margin: 0; }
+.collection-add-disclosure { margin-bottom: .55rem; }
+.collection-card .collection-manage { padding-top: 0; }
+.collection-manage-body, .collection-add-disclosure > form {
+  padding: .75rem; border-top: 1px solid var(--line);
+}
+.collection-manage-body { display: grid; gap: .75rem; }
+.collection-card :is(.collection-add, .collection-rename) { margin: 0; min-width: 0; }
+.collection-card :is(.collection-add, .collection-rename) label { display: block; margin-bottom: .35rem; }
+.collection-card .filter-search-row { flex-wrap: wrap; }
+.collection-card .filter-search-row :is(input, select) { min-width: 0; max-width: 100%; }

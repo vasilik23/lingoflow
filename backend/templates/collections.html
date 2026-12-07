@@ -20,7 +20,6 @@
         <article class="card collection-card">
           <header>
             <div><p class="eyebrow">{{ collection.items|length|ui_text }} {% translate "материалов" %}</p><h2>{{ collection.name }}</h2></div>
-            <form method="post" action="{% url 'collection-action' collection.id %}">{% csrf_token %}<button class="compact-button secondary danger-soft" name="action" value="delete">{% include "components/icon.html" with name="trash" %}{% translate "Удалить список" %}</button></form>
           </header>
           {% if collection.lesson_count %}
             <div class="collection-progress"><div><span>{{ collection.completed_count|ui_text }} {% translate "из" %} {{ collection.lesson_count|ui_text }} {% translate "уроков" %}</span><strong>{{ collection.progress_percent|ui_text }}%</strong></div><progress max="100" value="{{ collection.progress_percent }}" aria-label="{% translate "Прогресс подборки" %} {{ collection.name }}: {{ collection.progress_percent|ui_text }} {% translate "процентов" %}">{{ collection.progress_percent|ui_text }}%</progress></div>
@@ -28,6 +27,7 @@
           {% if collection.next_item %}
             <a class="collection-continue" href="{% if collection.next_item.content_type == 'lesson' %}{% url 'lesson' collection.next_item.content.id %}{% else %}{% url 'reader' collection.next_item.content.id %}{% endif %}"><span>{% if collection.all_lessons_completed %}{% translate "Повторить подборку" %}{% else %}{% translate "Продолжить подборку" %}{% endif %}</span>{% include "components/icon.html" with name="chevron" %}</a>
           {% endif %}
+          {% if collection.items %}
           <ul class="collection-items">
             {% for item in collection.items %}
               <li>
@@ -37,11 +37,50 @@
                 </a>
                 <form method="post" action="{% url 'remove-collection-item' item.id %}">{% csrf_token %}<button class="icon-button" aria-label="{% translate "Убрать материал из подборки" %}">{% include "components/icon.html" with name="close" %}</button></form>
               </li>
-            {% empty %}
-              <li class="muted">{% translate "Добавь первый материал из сохранённого." %}</li>
             {% endfor %}
           </ul>
-          <details class="collection-manage"><summary>{% translate "Настроить подборку" %}</summary><form method="post" action="{% url 'collection-action' collection.id %}" class="collection-rename">{% csrf_token %}<input type="hidden" name="action" value="rename"><label for="rename-{{ forloop.counter }}">{% translate "Название" %}</label><div class="filter-search-row"><input id="rename-{{ forloop.counter }}" name="name" value="{{ collection.name }}" maxlength="60" required><button type="submit">{% translate "Сохранить" %}</button></div></form>{% if saved_lessons or saved_readings %}<form method="post" action="{% url 'collection-action' collection.id %}" class="collection-add">{% csrf_token %}<input type="hidden" name="action" value="add"><label for="material-{{ forloop.counter }}">{% translate "Добавить сохранённое" %}</label><div class="filter-search-row"><select id="material-{{ forloop.counter }}" name="material" required><option value="">{% translate "Выбери материал" %}</option>{% for lesson in saved_lessons %}<option value="lesson:{{ lesson.id }}">{% translate "Урок ·" %} {{ lesson.plan_title|ui_text }}</option>{% endfor %}{% for text in saved_readings %}<option value="reading:{{ text.id }}">{% translate "Текст ·" %} {{ text.title|ui_text }}</option>{% endfor %}</select><button type="submit">{% translate "Добавить" %}</button></div></form>{% else %}<p class="muted">{% translate "Сначала сохрани урок или текст." %}</p>{% endif %}</details>
+          {% endif %}
+
+          {% if saved_lessons or saved_readings %}
+            {% if collection.items %}
+              <details class="exercise-support collection-add-disclosure">
+                <summary>{% include "components/icon.html" with name="bookmark" %}<strong>{% translate "Добавить сохранённое" %}</strong>{% include "components/icon.html" with name="chevron" %}</summary>
+                {% include "partials/collection_add_form.html" with collection=collection saved_lessons=saved_lessons saved_readings=saved_readings row_number=forloop.counter csrf_token=csrf_token only %}
+              </details>
+            {% else %}
+              <div class="collection-first-material">
+                <h3>{% translate "Добавить сохранённое" %}</h3>
+                {% include "partials/collection_add_form.html" with collection=collection saved_lessons=saved_lessons saved_readings=saved_readings row_number=forloop.counter csrf_token=csrf_token only %}
+              </div>
+            {% endif %}
+          {% elif not collection.items %}
+            <div class="collection-first-material">
+              <p>{% translate "Сначала сохрани урок или текст." %}</p>
+              <div class="materials-actions">
+                <a class="compact-button secondary" href="{% url 'course' %}">{% include "components/icon.html" with name="book" %}{% translate "Открыть курс" %}</a>
+                <a class="compact-button secondary" href="{% url 'reading-library' %}">{% include "components/icon.html" with name="reading" %}{% translate "Открыть библиотеку" %}</a>
+              </div>
+            </div>
+          {% endif %}
+
+          <details class="exercise-support collection-manage">
+            <summary>{% include "components/icon.html" with name="settings" %}<strong>{% translate "Настроить подборку" %}</strong>{% include "components/icon.html" with name="chevron" %}</summary>
+            <div class="collection-manage-body">
+              <form method="post" action="{% url 'collection-action' collection.id %}" class="collection-rename">
+                {% csrf_token %}
+                <input type="hidden" name="action" value="rename">
+                <label for="rename-{{ forloop.counter }}">{% translate "Название" %}</label>
+                <div class="filter-search-row">
+                  <input id="rename-{{ forloop.counter }}" name="name" value="{{ collection.name }}" maxlength="60" required>
+                  <button class="compact-button secondary" type="submit">{% translate "Сохранить" %}</button>
+                </div>
+              </form>
+              <form method="post" action="{% url 'collection-action' collection.id %}">
+                {% csrf_token %}
+                <button class="compact-button secondary danger-soft" type="submit" name="action" value="delete">{% include "components/icon.html" with name="trash" %}{% translate "Удалить список" %}</button>
+              </form>
+            </div>
+          </details>
         </article>
       {% empty %}
         <article class="card empty-state materials-empty"><span class="complete-icon" aria-hidden="true">{% include "components/icon.html" with name="folder" %}</span><h2>{% translate "Подборок пока нет" %}</h2><p class="muted">{% translate "Создай первую подборку для своей цели." %}</p></article>
