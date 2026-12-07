@@ -158,7 +158,8 @@ class PolishNavigationAuditTests(TestCase):
                 "learner", "learner@example.test", polish_exam_goal=True,
             )
             self.assertContains(self.client.get("/"), 'class="muted today-exam-link"')
-            self.assertContains(self.client.get("/practice/"), 'value="off"')
+            self.assertNotContains(self.client.get("/practice/"), 'name="polish_exam_goal"')
+            self.assertContains(self.client.get("/exam/b1/"), 'name="polish_exam_goal" value="off"')
 
     @patch("polskiflow.auth_views.update_polish_exam_goal")
     def test_practice_uses_the_dedicated_exam_preference_submission(self, update):
@@ -174,4 +175,21 @@ class PolishNavigationAuditTests(TestCase):
             "form_action": "polish_exam_goal", "polish_exam_goal": "off",
         }, follow=True)
         self.assertContains(response, 'role="alert"')
+        self.assertContains(response, "Не удалось сохранить настройки.")
+
+    @patch("polskiflow.auth_views.update_polish_exam_goal")
+    def test_exam_toggle_returns_to_its_own_tab_but_rejects_external_returns(self, update):
+        payload = {"form_action": "polish_exam_goal", "polish_exam_goal": "on"}
+        response = self.client.post("/practice/", {**payload, "return_to": "b1-exam-prep"})
+        self.assertRedirects(response, "/exam/b1/#exam-preference", fetch_redirect_response=False)
+        update.assert_called_once_with("fixture", True)
+        response = self.client.post("/practice/", {**payload, "return_to": "https://example.test"})
+        self.assertRedirects(response, "/practice/", fetch_redirect_response=False)
+
+    @patch("polskiflow.auth_views.update_polish_exam_goal", side_effect=SupabaseAuthError("unavailable"))
+    def test_exam_toggle_error_returns_to_exam(self, update):
+        response = self.client.post("/practice/", {
+            "form_action": "polish_exam_goal", "polish_exam_goal": "on", "return_to": "b1-exam-prep",
+        }, follow=True)
+        self.assertRedirects(response, "/exam/b1/?exam_goal_error=1#exam-preference", fetch_redirect_response=False)
         self.assertContains(response, "Не удалось сохранить настройки.")

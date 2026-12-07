@@ -822,11 +822,14 @@ def practice_hub(request: HttpRequest) -> HttpResponse:
             value = request.POST.get("polish_exam_goal")
             if value not in {"on", "off"}:
                 return _no_store(HttpResponse(status=400))
+            exam_page = request.POST.get("return_to") == "b1-exam-prep"
+            target = reverse("b1-exam-prep" if exam_page else "practice-hub")
+            anchor = "#exam-preference" if exam_page else ""
             try:
                 update_polish_exam_goal(request.supabase_access_token, value == "on")
             except SupabaseAuthError:
-                return _no_store(redirect(f"{reverse('practice-hub')}?exam_goal_error=1"))
-            return _no_store(redirect("practice-hub"))
+                return _no_store(redirect(f"{target}?exam_goal_error=1{anchor}"))
+            return _no_store(redirect(f"{target}{anchor}"))
         response = redirect("practice-hub")
         response["Cache-Control"] = "private, no-store"
         if not persist_practice_topics(response, request, exclude_remote_work=request.POST.get("exclude_remote_work") == "on"):
@@ -858,7 +861,6 @@ def practice_hub(request: HttpRequest) -> HttpResponse:
         "polish_repeat_count": _combined_repeat_count(due_words, mistake_count, mistakes),
         "polish_due_words": due_words,
         "polish_mistake_count": mistake_count if mistakes is not None else None,
-        "polish_exam_goal": polish_exam_goal,
         "polish_exam_goal_error": request.GET.get("exam_goal_error") == "1",
     }))
 
@@ -951,6 +953,8 @@ def b1_exam_prep(request: HttpRequest) -> HttpResponse:
             "module_results": module_results,
             "results_available": dashboard.available or mock_attempts is not None,
             "has_mock_result": latest_mock is not None,
+            "polish_exam_goal": request.supabase_user.polish_exam_goal,
+            "polish_exam_goal_error": request.GET.get("exam_goal_error") == "1",
         },
     )
 

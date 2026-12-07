@@ -2356,3 +2356,51 @@ section.run-review > h2, .run-review-source > h2 { font-size: 1.1rem; }
 #profile-course-level:target { outline: 2px solid var(--focus); outline-offset: 3px; }
 .listening-format-link { margin: 0; }
 .listening-format-link a { display: inline-flex; align-items: center; min-height: 44px; font-size: .875rem; }
+
+/* Exam preparation is a sibling of skill training within Polish Practice. */
+.practice-section-nav {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .25rem;
+  max-width: 28rem; margin-bottom: 1rem; padding: .25rem;
+  border: 1px solid var(--line); border-radius: 1rem; background: var(--surface-soft);
+}
+.practice-section-nav a {
+  display: flex; align-items: center; justify-content: center; min-width: 0; min-height: 44px;
+  gap: .35rem; padding: .4rem .3rem; border-radius: .75rem; color: var(--muted);
+  font-size: .88rem; font-weight: 750; line-height: 1.25; text-align: center; text-decoration: none;
+}
+.practice-section-nav a span { min-width: 0; overflow-wrap: anywhere; }
+.practice-section-nav .ui-icon { flex: 0 0 .95rem; width: .95rem; height: .95rem; }
+.practice-section-nav a[aria-current="page"] { color: var(--primary-dark); background: var(--primary-soft); }
+.practice-section-nav a:hover:not([aria-current]) { color: var(--text); background: var(--surface); }
+.practice-catalog .practice-hub-card:only-child { grid-column: 1 / -1; }
+.exam-page .b1-entry-header { display: grid; gap: .55rem; margin-bottom: .85rem; }
+.b1-entry-header > p { margin: 0; }
+.exam-date-note {
+  display: inline-flex; align-items: center; justify-self: start; gap: .35rem;
+  padding: .3rem .6rem; border-radius: .65rem; background: var(--surface-soft);
+  color: var(--muted); font-size: .8rem; line-height: 1.4;
+}
+.exam-date-note .ui-icon, .b1-entry-direction .ui-icon { flex: none; width: 1rem; height: 1rem; }
+.exam-page .b1-entry-action {
+  display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: .55rem;
+  align-items: start; padding: .75rem; color: var(--text); overflow-wrap: anywhere;
+}
+.exam-page .b1-entry-action h2 { margin: 0 0 .25rem; font-size: 1rem; }
+.exam-page .b1-entry-action p { font-size: .85rem; line-height: 1.45; }
+.b1-entry-direction { display: grid; align-self: center; color: var(--muted); }
+.exam-utility { box-shadow: none; }
+.exam-utility > summary { min-height: 3.25rem; gap: .5rem; padding: .75rem .85rem; }
+.exam-utility > summary > strong { min-width: 0; overflow-wrap: anywhere; }
+.exam-utility > summary:focus-visible { outline-offset: -3px; }
+.exam-utility .content-tools-toggle { display: grid; }
+.exam-utility .content-tools-toggle .ui-icon { width: 1rem; height: 1rem; transform: rotate(90deg); }
+.exam-utility-body { padding: .85rem; border-top: 1px solid var(--line); }
+.exam-utility .exam-source-note { margin-bottom: 0; }
+.exam-results-panel { margin-top: 1.25rem; }
+.exam-preference { margin-top: 1rem; scroll-margin-top: 1rem; box-shadow: none; }
+.exam-preference h2 { margin-bottom: .6rem; font-size: 1rem; }
+.exam-preference button { max-width: 100%; }
+@media (min-width: 850px) {
+  .exam-page .b1-entry-action { grid-template-columns: auto minmax(0, 1fr); }
+  .exam-page .b1-entry-direction { grid-column: 2; justify-self: end; }
+}
