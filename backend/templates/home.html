@@ -64,7 +64,7 @@
         </div>
         <span>{{ completed_count|ui_text }} {% translate "из" %} {{ tasks|length|ui_text }} {% translate "выполнено · ~" %}{{ plan_estimated_minutes|ui_text }} {% translate "мин" %}</span>
       </div>
-      <p class="muted daily-goal-summary"><span>{% include 'components/icon.html' with name='clock' %}{% translate "Цель на день" %} · {{ plan_minutes|ui_text }} {% translate "минут" %}</span><a href="{% url 'profile' %}">{% translate "К профилю" %}</a></p>
+      <p class="muted daily-goal-summary">{% include 'components/icon.html' with name='clock' %}<span>{% translate "Цель на день" %} · {{ plan_minutes|ui_text }} {% translate "минут" %}</span></p>
       <div class="task-list daily-task-list">
         {% for task in tasks %}
           <a class="task-card" href="{% if task.kind == 'dictionary-review' %}{% url 'dictionary-practice' %}?from=today{% else %}{% url 'lesson' task.id %}{% endif %}">

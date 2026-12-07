@@ -1617,7 +1617,7 @@ section.run-review > h2, .run-review-source > h2 { font-size: 1.1rem; }
 .word-delete { border: 1px solid var(--red); background: var(--red-soft); }
 .word-delete:hover { background: var(--red); color: var(--on-danger); }
 :where(.public-heading-actions) > a,
-:where(.practice-intro-row, .daily-goal-summary, .today-exam-link, .content-tool-panel .muted) > a {
+:where(.practice-intro-row, .today-exam-link, .content-tool-panel .muted) > a {
   display: inline-flex; align-items: center; justify-content: center; min-height: var(--button-height);
   padding: var(--button-padding); border: 1px solid var(--control-border); border-radius: var(--button-radius);
   background: var(--surface); color: var(--text); font-size: var(--button-font-size);
@@ -1708,8 +1708,8 @@ section.run-review > h2, .run-review-source > h2 { font-size: 1.1rem; }
   flex: 0 0 1rem; width: 1rem; height: 1rem;
 }
 .daily-secondary-actions a span, .study-audio button span { min-width: 0; overflow-wrap: anywhere; }
-.daily-goal-summary { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .6rem; }
-.daily-goal-summary > span { display: inline-flex; align-items: center; gap: .4rem; }
+.daily-goal-summary { display: flex; align-items: center; gap: .4rem; }
+.daily-goal-summary > span { min-width: 0; overflow-wrap: anywhere; }
 .section-heading { flex-wrap: wrap; gap: .35rem .85rem; }
 .section-heading > * { min-width: 0; }
 .home-plan-grid .daily-task-list .task-card { border-color: var(--line); padding: .8rem; gap: .65rem; }
