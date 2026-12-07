@@ -207,6 +207,21 @@ def load_dashboard_progress(
             access_token,
         ),
     )
+    return build_dashboard_progress(
+        profile,
+        completions,
+        fallback_name,
+        available=profile is not None and completions is not None,
+    )
+
+
+def build_dashboard_progress(
+    profile: list[dict] | None,
+    completions: list[dict] | None,
+    fallback_name: str,
+    *,
+    available: bool,
+) -> DashboardProgress:
     profile_row = profile[0] if profile else {}
     completion_rows = completions or []
     today = _utc_today()
@@ -273,7 +288,7 @@ def load_dashboard_progress(
         level=profile_row.get("level") or "A1",
         streak_days=current_streak(active_dates, today),
         completed_lesson_ids=frozenset(completed_today),
-        available=profile is not None and completions is not None,
+        available=available,
         all_completed_lesson_ids=frozenset(completed_all_time),
         active_days=len(set(active_dates)),
         weekly_active_days=len(weekly_dates),

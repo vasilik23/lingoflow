@@ -62,6 +62,14 @@ from polskiflow.domain.course_catalog import (
     filter_course_topics,
 )
 from polskiflow.progress_store import load_dashboard_progress, load_profile_level, save_profile_settings
+from polskiflow.today_snapshot_store import load_today_snapshot
+
+_DEFAULT_TODAY_LOADERS = (
+    load_dashboard_progress,
+    load_personal_words,
+    load_latest_lesson_draft,
+    load_mistakes,
+)
 from polskiflow.privacy_export_store import load_privacy_export
 from polskiflow.reading_bookmark_store import load_reading_bookmarks
 from polskiflow.reminder_preference_store import load_reminder_preferences, save_reminder_preferences
@@ -699,11 +707,27 @@ def home(request: HttpRequest) -> HttpResponse:
         return public_intro(request)
     catalog = tasks()
     account = (request.supabase_access_token, request.supabase_user.id)
-    plan_result, draft, mistake_rows = parallel_reads(
-        partial(_daily_plan, request, catalog),
-        partial(load_latest_lesson_draft, *account),
-        partial(load_mistakes, *account),
-    )
+    fallback_name = (request.supabase_user.email or "ученик").split("@", 1)[0]
+    snapshot = None
+    if (
+        load_dashboard_progress,
+        load_personal_words,
+        load_latest_lesson_draft,
+        load_mistakes,
+    ) == _DEFAULT_TODAY_LOADERS:
+        snapshot = load_today_snapshot(*account, fallback_name)
+    if snapshot is not None:
+        plan_result = _build_daily_plan_result(
+            request, catalog, snapshot.dashboard, snapshot.personal_words
+        )
+        draft = snapshot.latest_draft
+        mistake_rows = snapshot.mistakes
+    else:
+        plan_result, draft, mistake_rows = parallel_reads(
+            partial(_daily_plan, request, catalog),
+            partial(load_latest_lesson_draft, *account),
+            partial(load_mistakes, *account),
+        )
     dashboard, lesson_tasks, completed_count, progress_percent, plan_minutes, due_words = plan_result
     polish_exam_goal = request.supabase_user.polish_exam_goal
     b1_module_results = build_b1_module_results(
@@ -1399,19 +1423,14 @@ def listening_practice(request: HttpRequest) -> HttpResponse:
     return _no_store(response)
 
 
-def _daily_plan(request: HttpRequest, catalog):
+def _build_daily_plan_result(request: HttpRequest, catalog, dashboard, personal_words):
     try:
         plan_minutes = int(request.GET.get("minutes", "15"))
     except (TypeError, ValueError):
         plan_minutes = 15
     if plan_minutes not in DAILY_TIME_MODES:
         plan_minutes = 15
-    fallback_name = (request.supabase_user.email or "ученик").split("@", 1)[0]
-    token, owner = request.supabase_access_token, request.supabase_user.id
-    dashboard, personal_words = parallel_reads(
-        partial(load_dashboard_progress, token, owner, fallback_name),
-        partial(load_personal_words, token, owner),
-    )
+    effective_minutes = plan_minutes if "minutes" in request.GET else dashboard.daily_goal_minutes
     lesson_tasks = build_daily_plan(
         catalog,
         level=dashboard.level,
@@ -1421,12 +1440,22 @@ def _daily_plan(request: HttpRequest, catalog):
         today=timezone.localdate(),
         daily_task_limit=dashboard.daily_goal_lessons,
         recent_completion_results=dashboard.recent_completion_results,
-        time_budget_minutes=plan_minutes if "minutes" in request.GET else dashboard.daily_goal_minutes,
+        time_budget_minutes=effective_minutes,
     )
     completed_count = sum(task["completed"] for task in lesson_tasks)
     progress_percent = daily_plan_progress(lesson_tasks)["progress_percent"]
     due_words = count_due_words(personal_words, timezone.localdate()) if personal_words is not None else None
-    return dashboard, lesson_tasks, completed_count, progress_percent, plan_minutes if "minutes" in request.GET else dashboard.daily_goal_minutes, due_words
+    return dashboard, lesson_tasks, completed_count, progress_percent, effective_minutes, due_words
+
+
+def _daily_plan(request: HttpRequest, catalog):
+    fallback_name = (request.supabase_user.email or "ученик").split("@", 1)[0]
+    token, owner = request.supabase_access_token, request.supabase_user.id
+    dashboard, personal_words = parallel_reads(
+        partial(load_dashboard_progress, token, owner, fallback_name),
+        partial(load_personal_words, token, owner),
+    )
+    return _build_daily_plan_result(request, catalog, dashboard, personal_words)
 
 
 def _no_store(response: HttpResponse) -> HttpResponse:

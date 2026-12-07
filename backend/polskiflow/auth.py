@@ -26,6 +26,7 @@ from polskiflow.auth_cache import (
     revoke_token,
     set_cached_user,
 )
+from polskiflow.jwks import verify_jwks_jwt
 from polskiflow.progress_store import request_read_scope
 from polskiflow.supabase_http import DEFAULT_SSL_CONTEXT, supabase_urlopen as urlopen
 
@@ -161,38 +162,7 @@ def _unverified_jwt_exp(token: str) -> float | None:
     return float(exp) if _is_number(exp) else None
 
 
-def _verify_hs256_jwt(
-    token: str, secret: str, supabase_url: str
-) -> SupabaseUser | None:
-    parts = token.split(".")
-    if len(parts) != 3:
-        return None
-    header_b64, payload_b64, sig_b64 = parts
-    header_bytes = _b64url_decode(header_b64)
-    payload_bytes = _b64url_decode(payload_b64)
-    sig_bytes = _b64url_decode(sig_b64)
-    if header_bytes is None or payload_bytes is None or sig_bytes is None:
-        return None
-    try:
-        header = json.loads(header_bytes.decode("utf-8"))
-        payload = json.loads(payload_bytes.decode("utf-8"))
-    except (UnicodeDecodeError, json.JSONDecodeError):
-        return None
-    if not isinstance(header, dict) or not isinstance(payload, dict):
-        return None
-    if header.get("alg") != "HS256":
-        return None
-    typ = header.get("typ")
-    if typ is not None and (not isinstance(typ, str) or typ.upper() != "JWT"):
-        return None
-
-    signing_input = f"{header_b64}.{payload_b64}".encode("ascii")
-    expected_sig = hmac.new(
-        secret.encode("utf-8"), signing_input, hashlib.sha256
-    ).digest()
-    if not hmac.compare_digest(sig_bytes, expected_sig):
-        return None
-
+def _validate_jwt_claims(payload: dict, supabase_url: str) -> SupabaseUser | None:
     now = time.time()
     exp = payload.get("exp")
     if not _is_number(exp) or float(exp) <= now:
@@ -228,6 +198,41 @@ def _verify_hs256_jwt(
     )
 
 
+def _verify_hs256_jwt(
+    token: str, secret: str, supabase_url: str
+) -> SupabaseUser | None:
+    parts = token.split(".")
+    if len(parts) != 3:
+        return None
+    header_b64, payload_b64, sig_b64 = parts
+    header_bytes = _b64url_decode(header_b64)
+    payload_bytes = _b64url_decode(payload_b64)
+    sig_bytes = _b64url_decode(sig_b64)
+    if header_bytes is None or payload_bytes is None or sig_bytes is None:
+        return None
+    try:
+        header = json.loads(header_bytes.decode("utf-8"))
+        payload = json.loads(payload_bytes.decode("utf-8"))
+    except (UnicodeDecodeError, json.JSONDecodeError):
+        return None
+    if not isinstance(header, dict) or not isinstance(payload, dict):
+        return None
+    if header.get("alg") != "HS256":
+        return None
+    typ = header.get("typ")
+    if typ is not None and (not isinstance(typ, str) or typ.upper() != "JWT"):
+        return None
+
+    signing_input = f"{header_b64}.{payload_b64}".encode("ascii")
+    expected_sig = hmac.new(
+        secret.encode("utf-8"), signing_input, hashlib.sha256
+    ).digest()
+    if not hmac.compare_digest(sig_bytes, expected_sig):
+        return None
+
+    return _validate_jwt_claims(payload, supabase_url)
+
+
 def _token_remaining_ttl(token: str, default: int = 3600) -> int:
     exp = _unverified_jwt_exp(token)
     if exp is None:
@@ -259,8 +264,18 @@ def authenticate_access_token(token: str) -> SupabaseUser | None:
         return None
 
     jwt_secret = getattr(settings, "SUPABASE_JWT_SECRET", "")
-    if jwt_secret and not is_metadata_stale(supabase_url, token):
+    metadata_stale = is_metadata_stale(supabase_url, token)
+    if jwt_secret and not metadata_stale:
         return _verify_hs256_jwt(token, jwt_secret, supabase_url)
+
+    if not metadata_stale and getattr(settings, "SUPABASE_JWKS_ENABLED", True):
+        jwks_status, jwks_user = verify_jwks_jwt(
+            token, supabase_url, _validate_jwt_claims
+        )
+        if jwks_status == "verified":
+            return jwks_user
+        if jwks_status == "invalid":
+            return None
 
     cache_ttl = int(getattr(settings, "SUPABASE_AUTH_USER_CACHE_TTL", 0))
     cached = get_cached_user(supabase_url, anon_key, token, ttl=cache_ttl)
