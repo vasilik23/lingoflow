@@ -81,6 +81,7 @@
       </details>
       </header>
     {% else %}
+      {% block guest_theme_control %}
       <label class="theme-control theme-control-guest">
         <span class="visually-hidden">{% translate "Цветовая тема" %}</span>
         <select data-theme-select aria-label="{% translate "Цветовая тема" %}">
@@ -89,6 +90,7 @@
           <option value="dark">{% translate "Тёмная тема" %}</option>
         </select>
       </label>
+      {% endblock %}
     {% endif %}
     <main id="main-content" class="page-shell {% if request.supabase_user %}with-nav{% endif %}" tabindex="-1">
       {% block content %}{% endblock %}

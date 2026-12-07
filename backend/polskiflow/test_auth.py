@@ -261,6 +261,17 @@ class BrowserAuthTests(SimpleTestCase):
         self.assertContains(response, "/static/polskiflow/app.css")
         self.assertContains(response, 'href="/forgot-password/"')
 
+    def test_auth_entry_uses_one_inline_theme_control_and_keeps_context(self):
+        lesson_path = "/demo/es/?phase=write"
+        for path, alternate in (("/login/", "/register/"), ("/register/", "/login/")):
+            with self.subTest(path=path):
+                response = self.client.get(path, {"next": lesson_path})
+                self.assertContains(response, "data-theme-select aria-label=", count=1)
+                self.assertContains(response, 'class="auth-entry-heading"')
+                self.assertContains(response, f'name="next" value="{lesson_path}"')
+                self.assertContains(response, f'href="{alternate}?next=%2Fdemo%2Fes%2F%3Fphase%3Dwrite"')
+                self.assertContains(response, 'name="language"')
+
     @patch("polskiflow.auth_views.request_password_reset")
     def test_password_recovery_request_is_generic_and_not_cached(self, recover):
         response = self.client.post(

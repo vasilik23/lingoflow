@@ -2207,3 +2207,77 @@ section.run-review > h2, .run-review-source > h2 { font-size: 1.1rem; }
 .lesson-result-phrase { margin-top: .8rem; padding-top: .7rem; border-top: 1px solid var(--line); }
 .lesson-result-phrase > p { margin: 0 0 .45rem; }
 .lesson-result-phrase button { margin-top: .3rem; }
+
+/* Public entry: the two courses are peers; interface controls are separate. */
+.public-entry { gap: clamp(1.25rem, 3vw, 2rem); }
+.public-entry-heading {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center;
+  padding-bottom: .85rem; border-bottom: 1px solid var(--line);
+}
+.public-entry-heading .public-heading-actions {
+  grid-column: 1 / -1; width: auto; justify-content: flex-start; gap: .5rem;
+}
+.public-entry-heading .public-languages { border-radius: var(--button-radius); }
+.public-entry-heading .public-languages button { margin: 0; min-height: 44px; border-radius: var(--button-radius); }
+.public-entry-heading .entry-login-link { justify-self: end; }
+.entry-intro h1 { max-width: 22ch; font-size: clamp(1.55rem, 7vw, 3rem); overflow-wrap: break-word; }
+.entry-intro > p { margin-bottom: 1rem; line-height: 1.5; }
+.entry-course-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: .8rem;
+}
+.entry-course-card {
+  --entry-accent: var(--primary);
+  display: flex; flex-direction: column; min-width: 0; gap: .65rem;
+  padding: clamp(.85rem, 3vw, 1.25rem);
+  background: linear-gradient(155deg, color-mix(in srgb, var(--entry-accent) 7%, var(--surface)), var(--surface) 68%);
+}
+.entry-course-es { --entry-accent: #d78a37; }
+.entry-course-heading { display: flex; align-items: center; gap: .75rem; min-width: 0; }
+.entry-course-heading h2 { margin: 0 0 .1rem; font-size: 1.2rem; overflow-wrap: break-word; }
+.entry-course-icon {
+  display: grid; place-items: center; flex: 0 0 2.85rem; min-height: 2.85rem;
+  border-radius: .9rem; color: var(--text);
+  background: color-mix(in srgb, var(--entry-accent) 18%, var(--surface));
+  font-size: .85rem; font-weight: 850; letter-spacing: .04em;
+}
+.entry-level { color: var(--muted); font-size: .77rem; font-weight: 700; }
+.entry-course-card p { margin: 0 0 .15rem; color: var(--muted); line-height: 1.5; }
+.entry-course-link { justify-content: space-between; gap: .6rem; margin-top: auto; text-align: start; }
+.entry-course-link .ui-icon { width: 1rem; height: 1rem; flex-shrink: 0; }
+.entry-quick-links, .auth-entry-links { display: flex; flex-wrap: wrap; gap: .55rem; }
+.entry-quick-links { margin-top: .75rem; }
+.entry-steps-card { box-shadow: none; }
+@media (min-width: 650px) {
+  .public-entry-heading { grid-template-columns: minmax(0, 1fr) auto auto; }
+  .public-entry-heading .public-heading-actions { grid-column: 3; grid-row: 1; }
+  .public-entry-heading .entry-login-link { grid-column: 2; grid-row: 1; }
+}
+
+/* Login and account creation keep the form first, with optional links below. */
+.auth-entry-page .page-shell:not(.with-nav) { padding-block: clamp(1rem, 5vw, 3rem); }
+.auth-entry-page .auth-layout { border: 1px solid var(--line); box-shadow: var(--shadow); }
+.auth-entry-page .auth-panel { padding: clamp(.95rem, 4vw, 2rem); }
+.auth-entry-heading {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+  gap: .55rem; margin-bottom: 1rem;
+}
+.auth-entry-heading .brand { margin: 0; }
+.auth-entry-heading .public-theme-control select { max-width: 10rem; }
+:is(.auth-entry-heading, .public-entry-heading) .public-theme-control select,
+.auth-entry-footer .language-settings select {
+  padding: .45rem .65rem; border: 1px solid var(--control-border);
+  border-radius: var(--button-radius); background: var(--surface); color: var(--text);
+}
+.auth-entry-page h1 { margin-bottom: .35rem; }
+.auth-entry-form :is(input:not([type="checkbox"]):not([type="hidden"]), select) { min-width: 0; font-size: max(16px, 1rem); }
+.auth-entry-form button[type="submit"] { font-size: var(--button-font-size); }
+.auth-entry-page .auth-switch { margin-top: .8rem; }
+.auth-entry-footer { margin-top: 1.15rem; padding-top: .85rem; border-top: 1px solid var(--line); }
+.auth-entry-links a { flex: 1 1 9rem; }
+.auth-entry-footer .language-settings { margin: .8rem 0 0; }
+.auth-entry-footer .language-settings label { flex-basis: 100%; margin: 0; font-size: .78rem; color: var(--muted); }
+.auth-entry-footer .language-settings select { flex: 1 1 7rem; margin: 0; min-height: 44px; }
+.auth-entry-footer .language-settings button {
+  margin: 0; background: var(--surface); color: var(--text); border-color: var(--control-border);
+}
+.auth-entry-footer .language-settings button:hover { background: var(--surface-soft); border-color: var(--primary); }
