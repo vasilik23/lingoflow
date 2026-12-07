@@ -19241,3 +19241,21 @@ msgstr "wspomnieć o towarzystwie lub nastroju"
 
 msgid "уточни, далеко ли это, и поблагодари"
 msgstr "dopytaj, czy to daleko, i podziękuj"
+
+msgid "Вернуться"
+msgstr "Wróć"
+
+msgid "Уровень аудирования"
+msgstr "Poziom słuchania"
+
+msgid "Уровень практики"
+msgstr "Poziom praktyki"
+
+msgid "Устная практика"
+msgstr "Praktyka ustna"
+
+msgid "Тренажёры для уровней C1–C2 ещё в разработке — пока показываем практику B2."
+msgstr "Ćwiczenia dla poziomów C1–C2 są jeszcze w przygotowaniu — na razie pokazujemy praktykę B2."
+
+msgid "Измени уровень курса в настройках профиля или загляни позже."
+msgstr "Zmień poziom kursu w ustawieniach profilu lub zajrzyj później."

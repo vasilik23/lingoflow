@@ -367,7 +367,7 @@ class LessonViewsTests(TestCase):
         )
 
         a1_page = self.client.get("/course/")
-        self.assertContains(a1_page, 'href="/profile/#profile-course-level"')
+        self.assertContains(a1_page, 'href="/profile/?next=%2Fcourse%2F#profile-course-level"')
         self.assertEqual(a1_page.context["selected_level"], "A1")
         self.assertNotContains(a1_page, "Miniony weekend")
 
@@ -846,7 +846,7 @@ class LessonViewsTests(TestCase):
         profile_response = self.client.get("/profile/")
 
         self.assertEqual(course_response.context["selected_level"], "C2")
-        self.assertContains(course_response, 'href="/profile/#profile-course-level"')
+        self.assertContains(course_response, 'href="/profile/?next=%2Fcourse%2F#profile-course-level"')
         self.assertContains(profile_response, '<option value="C2" selected>')
 
     @patch("polskiflow.auth_views.save_profile_settings", return_value=False)

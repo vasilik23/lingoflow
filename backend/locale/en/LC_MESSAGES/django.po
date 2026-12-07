@@ -18384,3 +18384,21 @@ msgstr "mention who you will be with or how you feel about it"
 
 msgid "уточни, далеко ли это, и поблагодари"
 msgstr "ask if it is far and say thank you"
+
+msgid "Вернуться"
+msgstr "Go back"
+
+msgid "Уровень аудирования"
+msgstr "Listening level"
+
+msgid "Уровень практики"
+msgstr "Practice level"
+
+msgid "Устная практика"
+msgstr "Speaking practice"
+
+msgid "Тренажёры для уровней C1–C2 ещё в разработке — пока показываем практику B2."
+msgstr "C1–C2 trainers are still in progress — showing B2 practice for now."
+
+msgid "Измени уровень курса в настройках профиля или загляни позже."
+msgstr "Change your course level in profile settings or check back later."

@@ -20,6 +20,7 @@
     <form class="card profile-form" method="post">
       {% csrf_token %}
       <input type="hidden" name="form_action" value="profile">
+      {% if return_next %}<input type="hidden" name="next" value="{{ return_next }}">{% endif %}
       {% if profile_message %}<p class="form-message" role="status">{{ profile_message|ui_text }}</p>{% endif %}
       {% if profile_error %}<p class="form-error" role="alert">{{ profile_error|ui_text }}</p>{% endif %}
       <div class="profile-form-fields">
@@ -45,7 +46,10 @@
           <small id="level-help">{% translate "Определяет материалы в плане на день, курсе и библиотеке." %}</small>
         </label>
       </div>
-      <button type="submit">{% translate "Сохранить профиль" %}</button>
+      <div class="profile-form-actions">
+        <button type="submit">{% translate "Сохранить профиль" %}</button>
+        {% if return_next %}<a class="compact-button secondary" href="{{ return_next }}">{% include 'components/icon.html' with name='back' %}<span>{% translate "Вернуться" %}</span></a>{% endif %}
+      </div>
     </form>
   </section>
 {% endblock %}

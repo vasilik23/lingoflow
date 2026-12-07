@@ -432,9 +432,11 @@ def _complete(request: HttpRequest, lesson_id: str, score: int, total: int) -> H
                 ),
             }
         )
+    is_partial = request.headers.get("HX-Request") == "true"
+    context["is_partial"] = is_partial
     template = (
         "lessons/_complete.html"
-        if request.headers.get("HX-Request") == "true"
+        if is_partial
         else "lessons/complete_page.html"
     )
     return render_for_metrics(request, template, context)

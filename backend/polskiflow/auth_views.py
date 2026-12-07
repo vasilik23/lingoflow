@@ -1072,6 +1072,7 @@ def profile(request: HttpRequest, section: str = "profile") -> HttpResponse:
         }
     reminder_message = ""
     reminder_error = ""
+    return_next = _safe_profile_next(request) if section == "profile" else ""
     form_action = request.POST.get("form_action") if request.method == "POST" else None
     if request.method == "POST" and form_action == "reminders":
         reminder_time = request.POST.get("reminder_time", "")
@@ -1140,6 +1141,11 @@ def profile(request: HttpRequest, section: str = "profile") -> HttpResponse:
                     profile_error = 'Профиль сохранён, но темы практики не синхронизированы. Попробуй ещё раз.'
         else:
             profile_error = "Не удалось сохранить профиль. Попробуйте ещё раз."
+    if profile_message and not profile_error and return_next and section == "profile":
+        response = _no_store(redirect(return_next))
+        if request.POST.get("practice_topics_present") == "1":
+            set_practice_topics(response, request, exclude_remote_work=request.POST.get("exclude_remote_work") == "on")
+        return response
     response = render(
         request,
         "settings.html" if section == "settings" or form_action == "reminders" else "profile.html",
@@ -1149,6 +1155,7 @@ def profile(request: HttpRequest, section: str = "profile") -> HttpResponse:
             "profile_levels": PROFILE_LEVELS,
             "daily_goal_minutes_options": DAILY_GOAL_MINUTES,
             "profile_form": profile_form,
+            "return_next": return_next,
             "exclude_remote_work": request.POST.get("exclude_remote_work") == "on" if request.method == "POST" and request.POST.get("practice_topics_present") == "1" and request.POST.get("form_action") != "reminders" else "remote-work" in excluded_topics,
             "practice_sync_available": practice_sync_available,
             "profile_message": profile_message,
@@ -1204,26 +1211,32 @@ def profile_data_export(request: HttpRequest) -> HttpResponse:
     return response
 
 
-def _practice_level(request, available_levels, fallback):
-    """Keep specific older links usable while using the profile for normal entry."""
+def _practice_level_resolution(request, available_levels, fallback):
+    """Return (resolved_available_level, requested_or_profile_level)."""
     level = request.GET.get("level", "").upper()
     if level not in PROFILE_LEVELS:
         saved = load_profile_level(request.supabase_access_token, request.supabase_user.id)
         level = saved.upper() if saved else fallback
     if level not in PROFILE_LEVELS:
-        return fallback
-    return next(
+        return fallback, fallback
+    resolved = next(
         (candidate for candidate in reversed(PROFILE_LEVELS[:PROFILE_LEVELS.index(level) + 1])
          if candidate in available_levels),
         next(iter(available_levels)),
     )
+    return resolved, level
+
+
+def _practice_level(request, available_levels, fallback):
+    """Keep specific older links usable while using the profile for normal entry."""
+    return _practice_level_resolution(request, available_levels, fallback)[0]
 
 
 @require_browser_user
 def writing_practice(request: HttpRequest) -> HttpResponse:
     """Browser-local writing practice with optional, explicit AI feedback."""
     from polskiflow.ai_writing import assignment_token, practice_assignment, writing_ai_available
-    selected_level = _practice_level(request, WRITING_PROMPTS, "B1")
+    selected_level, source_level = _practice_level_resolution(request, WRITING_PROMPTS, "B1")
     return _no_store(render(
         request,
         "writing.html",
@@ -1231,6 +1244,7 @@ def writing_practice(request: HttpRequest) -> HttpResponse:
             "writing_prompts": tuple({**prompt, "ai_token": assignment_token(request.supabase_user.id, practice_assignment(prompt, selected_level))} for prompt in enrich_writing_prompts(WRITING_PROMPTS[selected_level])),
             "writing_ai_available": writing_ai_available(),
             "selected_writing_level": selected_level,
+            "c1_c2_fallback_level": source_level if source_level in {"C1", "C2"} and selected_level == "B2" else "",
         },
     ))
 
@@ -1340,6 +1354,7 @@ def listening_practice(request: HttpRequest) -> HttpResponse:
         "A1": "a1-a2-listening", "A2": "a1-a2-listening",
         "B1": "b1-listening", "B2": "b2-listening",
     }
+    c1_c2_fallback_level = ""
     if active_section not in {*listening_sections.values(), "listening-words"}:
         if b2_submitted or request.GET.get("result"):
             active_section = "b2-listening"
@@ -1350,7 +1365,10 @@ def listening_practice(request: HttpRequest) -> HttpResponse:
         elif submitted:
             active_section = "a1-a2-listening"
         else:
-            active_section = listening_sections[_practice_level(request, listening_sections, "A1")]
+            resolved_level, source_level = _practice_level_resolution(request, listening_sections, "A1")
+            active_section = listening_sections[resolved_level]
+            if source_level in {"C1", "C2"} and resolved_level == "B2":
+                c1_c2_fallback_level = source_level
     response = render(
         request,
         "listening.html",
@@ -1359,6 +1377,7 @@ def listening_practice(request: HttpRequest) -> HttpResponse:
             "score": score,
             "submitted": word_submitted,
             "listening_active_section": active_section,
+            "c1_c2_fallback_level": c1_c2_fallback_level,
             "dialogue": dialogue,
             "dialogue_submitted": dialogue_submitted,
             "dialogue_score": dialogue_score,
@@ -1522,3 +1541,16 @@ def _safe_next(request: HttpRequest) -> str:
     ):
         return candidate
     return "/"
+
+
+def _safe_profile_next(request: HttpRequest) -> str:
+    candidate = (request.POST.get("next") or request.GET.get("next") or "").strip()
+    if not candidate or not candidate.startswith("/") or candidate.startswith("//") or "\\" in candidate:
+        return ""
+    if url_has_allowed_host_and_scheme(
+        candidate,
+        allowed_hosts={request.get_host()},
+        require_https=request.is_secure(),
+    ):
+        return candidate
+    return ""

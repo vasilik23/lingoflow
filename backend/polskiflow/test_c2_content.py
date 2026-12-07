@@ -85,7 +85,7 @@ class C2ReadingRoutesTests(TestCase):
             response = self.client.get("/reading/?level=C2")
         self.assertEqual(response.status_code, 200)
         self.assertEqual(response.context["selected_reading_level"], "C2")
-        self.assertContains(response, 'href="/profile/#profile-course-level"')
+        self.assertContains(response, 'href="/profile/?next=%2Freading%2F#profile-course-level"')
         self.assertContains(response, "Смысловая точность")
         self.assertContains(response, "Риторическая стратегия")
         self.assertContains(response, "Критическая полемика")
