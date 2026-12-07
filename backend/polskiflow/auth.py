@@ -2,24 +2,38 @@
 
 from __future__ import annotations
 
+import base64
+import hashlib
+import hmac
 import json
 import logging
-import ssl
+import re
 import time
 from dataclasses import dataclass
 from functools import wraps
 from urllib.error import HTTPError, URLError
 from urllib.parse import quote
-from urllib.request import Request, urlopen
+from urllib.request import Request
 
-import certifi
 from django.conf import settings
 from django.http import JsonResponse
+
+from polskiflow.auth_cache import (
+    get_cached_user,
+    invalidate_cached_user,
+    is_metadata_stale,
+    is_token_revoked,
+    revoke_token,
+    set_cached_user,
+)
+from polskiflow.progress_store import request_read_scope
+from polskiflow.supabase_http import DEFAULT_SSL_CONTEXT, supabase_urlopen as urlopen
 
 ACCESS_COOKIE = "polskiflow_access_token"
 REFRESH_COOKIE = "polskiflow_refresh_token"
 REFRESH_COOKIE_MAX_AGE = 60 * 60 * 24 * 30
-HTTPS_CONTEXT = ssl.create_default_context(cafile=certifi.where())
+HTTPS_CONTEXT = DEFAULT_SSL_CONTEXT
+_B64URL_RE = re.compile(r"^[A-Za-z0-9_-]+$")
 logger = logging.getLogger(__name__)
 
 
@@ -60,13 +74,14 @@ class SupabaseAuthMiddleware:
     def __call__(self, request):
         request.supabase_user = None
         request.supabase_access_token = None
+        request._supabase_user_cache = {}
         authorization = request.headers.get("Authorization", "")
         scheme, _, token = authorization.partition(" ")
         bearer_token = token if scheme.lower() == "bearer" and token else None
         access_token = bearer_token or request.COOKIES.get(ACCESS_COOKIE)
 
         if access_token:
-            request.supabase_user = authenticate_access_token(access_token)
+            request.supabase_user = get_request_supabase_user(request, access_token)
             if request.supabase_user is not None:
                 request.supabase_access_token = access_token
 
@@ -84,10 +99,14 @@ class SupabaseAuthMiddleware:
             else:
                 request.supabase_user = refreshed_session.user
                 request.supabase_access_token = refreshed_session.access_token
+                request._supabase_user_cache[refreshed_session.access_token] = (
+                    refreshed_session.user
+                )
 
         from polskiflow.account_activity import record_if_due
-        record_if_due(request)
-        response = self.get_response(request)
+        with request_read_scope():
+            record_if_due(request)
+            response = self.get_response(request)
         if refreshed_session is not None:
             set_auth_cookies(response, refreshed_session)
         elif clear_cookies:
@@ -95,14 +114,163 @@ class SupabaseAuthMiddleware:
         return response
 
 
+def get_request_supabase_user(request, token: str) -> SupabaseUser | None:
+    """Memoize token verification on a single Django request object."""
+    if not token:
+        return None
+    cache_dict = getattr(request, "_supabase_user_cache", None)
+    if not isinstance(cache_dict, dict):
+        cache_dict = {}
+        request._supabase_user_cache = cache_dict
+    if token in cache_dict:
+        return cache_dict[token]
+    user = authenticate_access_token(token)
+    cache_dict[token] = user
+    return user
+
+
+def _b64url_decode(segment: str) -> bytes | None:
+    if not segment or _B64URL_RE.fullmatch(segment) is None:
+        return None
+    padded = segment + "=" * (-len(segment) % 4)
+    try:
+        return base64.urlsafe_b64decode(padded.encode("ascii"))
+    except (ValueError, UnicodeEncodeError):
+        return None
+
+
+def _is_number(value: object) -> bool:
+    return isinstance(value, (int, float)) and not isinstance(value, bool)
+
+
+def _unverified_jwt_exp(token: str) -> float | None:
+    """Read JWT exp solely to bound cache TTL after upstream verification."""
+    parts = token.split(".")
+    if len(parts) != 3:
+        return None
+    payload_bytes = _b64url_decode(parts[1])
+    if payload_bytes is None:
+        return None
+    try:
+        payload = json.loads(payload_bytes.decode("utf-8"))
+    except (UnicodeDecodeError, json.JSONDecodeError):
+        return None
+    if not isinstance(payload, dict):
+        return None
+    exp = payload.get("exp")
+    return float(exp) if _is_number(exp) else None
+
+
+def _verify_hs256_jwt(
+    token: str, secret: str, supabase_url: str
+) -> SupabaseUser | None:
+    parts = token.split(".")
+    if len(parts) != 3:
+        return None
+    header_b64, payload_b64, sig_b64 = parts
+    header_bytes = _b64url_decode(header_b64)
+    payload_bytes = _b64url_decode(payload_b64)
+    sig_bytes = _b64url_decode(sig_b64)
+    if header_bytes is None or payload_bytes is None or sig_bytes is None:
+        return None
+    try:
+        header = json.loads(header_bytes.decode("utf-8"))
+        payload = json.loads(payload_bytes.decode("utf-8"))
+    except (UnicodeDecodeError, json.JSONDecodeError):
+        return None
+    if not isinstance(header, dict) or not isinstance(payload, dict):
+        return None
+    if header.get("alg") != "HS256":
+        return None
+    typ = header.get("typ")
+    if typ is not None and (not isinstance(typ, str) or typ.upper() != "JWT"):
+        return None
+
+    signing_input = f"{header_b64}.{payload_b64}".encode("ascii")
+    expected_sig = hmac.new(
+        secret.encode("utf-8"), signing_input, hashlib.sha256
+    ).digest()
+    if not hmac.compare_digest(sig_bytes, expected_sig):
+        return None
+
+    now = time.time()
+    exp = payload.get("exp")
+    if not _is_number(exp) or float(exp) <= now:
+        return None
+    nbf = payload.get("nbf")
+    if nbf is not None and (not _is_number(nbf) or float(nbf) > now):
+        return None
+    iat = payload.get("iat")
+    if iat is not None and not _is_number(iat):
+        return None
+
+    aud = payload.get("aud")
+    valid_aud = aud == "authenticated" or (
+        isinstance(aud, list) and "authenticated" in aud
+    )
+    if not valid_aud:
+        return None
+
+    expected_iss = f"{supabase_url.rstrip('/')}/auth/v1"
+    if payload.get("iss") != expected_iss:
+        return None
+
+    sub = payload.get("sub")
+    if not isinstance(sub, str) or not sub.strip():
+        return None
+
+    email = payload.get("email")
+    return SupabaseUser(
+        id=sub,
+        email=email if isinstance(email, str) else None,
+        study_language=_study_language_metadata(payload),
+        polish_exam_goal=_polish_exam_goal_metadata(payload),
+    )
+
+
+def _token_remaining_ttl(token: str, default: int = 3600) -> int:
+    exp = _unverified_jwt_exp(token)
+    if exp is None:
+        return default
+    return max(1, min(86400, int(exp - time.time()) + 1))
+
+
+def invalidate_access_token(access_token: str) -> None:
+    """Immediately revoke a cached or locally verified access token."""
+    if not access_token or not settings.SUPABASE_URL:
+        return
+    revoke_token(
+        settings.SUPABASE_URL,
+        settings.SUPABASE_ANON_KEY,
+        access_token,
+        ttl=_token_remaining_ttl(access_token),
+    )
+
+
 def authenticate_access_token(token: str) -> SupabaseUser | None:
+    if not isinstance(token, str) or not token:
+        return None
     if not settings.SUPABASE_URL or not settings.SUPABASE_ANON_KEY:
         return None
 
+    supabase_url = settings.SUPABASE_URL.rstrip("/")
+    anon_key = settings.SUPABASE_ANON_KEY
+    if is_token_revoked(supabase_url, token):
+        return None
+
+    jwt_secret = getattr(settings, "SUPABASE_JWT_SECRET", "")
+    if jwt_secret and not is_metadata_stale(supabase_url, token):
+        return _verify_hs256_jwt(token, jwt_secret, supabase_url)
+
+    cache_ttl = int(getattr(settings, "SUPABASE_AUTH_USER_CACHE_TTL", 0))
+    cached = get_cached_user(supabase_url, anon_key, token, ttl=cache_ttl)
+    if cached is not None:
+        return cached
+
     request = Request(
-        f"{settings.SUPABASE_URL.rstrip('/')}/auth/v1/user",
+        f"{supabase_url}/auth/v1/user",
         headers={
-            "apikey": settings.SUPABASE_ANON_KEY,
+            "apikey": anon_key,
             "Authorization": f"Bearer {token}",
         },
     )
@@ -120,12 +288,21 @@ def authenticate_access_token(token: str) -> SupabaseUser | None:
     if not isinstance(user_id, str):
         return None
     email = payload.get("email")
-    return SupabaseUser(
+    user = SupabaseUser(
         id=user_id,
         email=email if isinstance(email, str) else None,
         study_language=_study_language_metadata(payload),
         polish_exam_goal=_polish_exam_goal_metadata(payload),
     )
+    set_cached_user(
+        supabase_url,
+        anon_key,
+        token,
+        user,
+        ttl=cache_ttl,
+        token_exp=_unverified_jwt_exp(token),
+    )
+    return user
 
 
 def _study_language_metadata(payload: dict) -> str:
@@ -149,6 +326,13 @@ def update_polish_exam_goal(access_token: str, enabled: bool) -> None:
     metadata = payload.get("user_metadata")
     if not isinstance(metadata, dict) or metadata.get("lingoflow_polish_exam_goal") is not enabled:
         raise SupabaseAuthError("Polish exam goal was not saved")
+    invalidate_cached_user(
+        settings.SUPABASE_URL,
+        settings.SUPABASE_ANON_KEY,
+        access_token,
+        mark_metadata_stale=True,
+        ttl=_token_remaining_ttl(access_token),
+    )
 
 
 def update_study_language(access_token: str, language: str) -> None:
@@ -162,6 +346,13 @@ def update_study_language(access_token: str, language: str) -> None:
     metadata = payload.get("user_metadata")
     if not isinstance(metadata, dict) or metadata.get("lingoflow_study_language") != language:
         raise SupabaseAuthError("Study language was not saved")
+    invalidate_cached_user(
+        settings.SUPABASE_URL,
+        settings.SUPABASE_ANON_KEY,
+        access_token,
+        mark_metadata_stale=True,
+        ttl=_token_remaining_ttl(access_token),
+    )
 
 
 def sign_in(email: str, password: str) -> SupabaseSession:
@@ -223,6 +414,7 @@ def update_password(
         access_token=access_token,
         method="PUT",
     )
+    invalidate_access_token(access_token)
 
 
 def refresh_session(refresh_token: str) -> SupabaseSession:
@@ -235,7 +427,10 @@ def refresh_session(refresh_token: str) -> SupabaseSession:
 
 def sign_out(access_token: str) -> None:
     """End this browser session without revoking the user's other sessions."""
-    _auth_request("/auth/v1/logout?scope=local", {}, access_token=access_token)
+    try:
+        _auth_request("/auth/v1/logout?scope=local", {}, access_token=access_token)
+    finally:
+        invalidate_access_token(access_token)
 
 
 def delete_account(access_token: str, user_id: str, password: str) -> None:
@@ -248,6 +443,7 @@ def delete_account(access_token: str, user_id: str, password: str) -> None:
     )
     if payload.get("deleted_user_id") != user_id:
         raise SupabaseAuthError("Не удалось подтвердить удаление аккаунта")
+    invalidate_access_token(access_token)
 
 
 def set_auth_cookies(response, session: SupabaseSession) -> None:

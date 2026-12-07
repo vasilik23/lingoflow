@@ -2,8 +2,9 @@
 import json
 from urllib.error import HTTPError, URLError
 from urllib.parse import urlencode
-from urllib.request import Request, urlopen
+from urllib.request import Request
 from django.conf import settings
+from polskiflow.supabase_http import supabase_urlopen as urlopen
 
 def load_feedback(token, user_id):
     if not _configured(token): return []

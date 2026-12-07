@@ -4,11 +4,10 @@ from datetime import datetime, timedelta, timezone
 from uuid import UUID
 from urllib.error import HTTPError, URLError
 from urllib.parse import urlencode
-from urllib.request import urlopen
-
 from django.conf import settings
 from django.utils import formats, timezone as django_timezone
 from polskiflow.b1_mock_store import _configured, _request
+from polskiflow.supabase_http import supabase_urlopen as urlopen
 
 FIELDS = 'attempt_id,set_id,content_version,started_at,finished_at,timed_out,remaining_seconds,words_a,words_b'
 
