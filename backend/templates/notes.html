@@ -11,21 +11,46 @@
   {% include "partials/practice_screen_header.html" with title=page_title eyebrow=page_eyebrow description=page_description icon="write" back_url=overview_url back_label=overview_label only %}
   {% include "partials/personal_learning_nav.html" %}
   {% if request.GET.status == "deleted" %}<p class="form-success" role="status">{% translate "Заметка удалена." %}</p>{% elif request.GET.status == "error" %}<p class="form-error" role="alert">{% translate "Не удалось удалить заметку. Попробуй ещё раз." %}</p>{% endif %}
+  {% if notes_available and total_count or notes_available and query %}
   <form class="card materials-search notes-filter" method="get" role="search">
     <label for="notes-search">{% translate "Поиск по заметкам и урокам" %}</label>
     <div class="filter-search-row"><input id="notes-search" type="search" name="q" value="{{ query }}" maxlength="80" placeholder="{% translate "Например: падеж или szukać" %}"><button type="submit">{% translate "Найти" %}</button>{% if query %}<a class="compact-button secondary" href="{% url 'lesson-notes' %}">{% translate "Сбросить" %}</a>{% endif %}</div>
   </form>
-  {% if notes_available %}<p class="reading-result-summary" aria-live="polite"><strong>{{ total_count|ui_text }}</strong> {% translate "заметок" %}</p>{% endif %}
+  <p class="reading-result-summary" aria-live="polite"><strong>{{ notes|length|ui_text }}</strong>{% if query %} {% translate "из" %} {{ total_count|ui_text }}{% endif %} {% translate "заметок" %}</p>
+  {% endif %}
   {% if not notes_available %}
     <section class="card empty-state materials-empty"><span class="complete-icon" aria-hidden="true">{% include "components/icon.html" with name="write" %}</span><h2>{% translate "Заметки временно недоступны" %}</h2><p class="muted">{% translate "Уроки продолжают работать. Попробуй открыть страницу позже." %}</p></section>
   {% elif notes %}
     <section class="notes-grid" aria-label="{% translate "Сохранённые заметки" %}">
-      {% for note in notes %}<article class="card note-library-card">
-        <div class="note-library-meta"><span>{{ note.lesson.topic.course.level|ui_text }} · {{ note.lesson.topic.title|ui_text }}</span>{% if note.updated_at %}<time datetime="{{ note.updated_at }}">{% translate "обновлено" %} {{ note.updated_at|slice:":10"|ui_text }}</time>{% endif %}</div>
-        <h2><a href="{% url 'lesson' note.lesson.id %}?tools=1#lesson-note">{{ note.lesson.plan_title|ui_text }}</a></h2>
-        <p class="note-library-body">{{ note.body }}</p>
-        <div class="note-library-actions"><a class="compact-button" href="{% url 'lesson' note.lesson.id %}?tools=1#lesson-note">{% translate "Открыть урок" %}</a><form method="post" action="{% url 'delete-lesson-note' note.lesson.id %}">{% csrf_token %}<button class="compact-button secondary danger-soft" type="submit">{% include "components/icon.html" with name="trash" %}{% translate "Удалить" %}</button></form></div>
-      </article>{% endfor %}
+      {% for note in notes %}
+        <article class="card note-library-card">
+          <details class="note-library-disclosure">
+            <summary>
+              <span class="materials-icon" aria-hidden="true">{% include "components/icon.html" with name="write" %}</span>
+              <span class="note-library-summary">
+                <strong>{{ note.lesson.plan_title|ui_text }}</strong>
+                <span class="note-library-meta">
+                  <span>{{ note.lesson.topic.course.level|ui_text }} · {{ note.lesson.topic.title|ui_text }}</span>
+                  {% if note.updated_at %}<time datetime="{{ note.updated_at }}">{{ note.updated_at|slice:":10"|ui_text }}</time>{% endif %}
+                </span>
+                <span class="note-library-preview">{{ note.preview }}</span>
+              </span>
+              {% include "components/icon.html" with name="chevron" %}
+            </summary>
+            <div class="note-library-content">
+              <p class="note-library-body" dir="auto">{{ note.body }}</p>
+              <div class="note-library-actions">
+                <a class="compact-button secondary" href="{% url 'lesson' note.lesson.id %}?tools=1#lesson-note">{% include "components/icon.html" with name="book" %}{% translate "Открыть урок" %}</a>
+                <form method="post" action="{% url 'delete-lesson-note' note.lesson.id %}">
+                  {% csrf_token %}
+                  {% if query %}<input type="hidden" name="q" value="{{ query }}">{% endif %}
+                  <button class="compact-button secondary danger-soft" type="submit">{% include "components/icon.html" with name="trash" %}{% translate "Удалить" %}</button>
+                </form>
+              </div>
+            </div>
+          </details>
+        </article>
+      {% endfor %}
     </section>
   {% elif query %}
     <section class="card empty-state materials-empty"><span class="complete-icon" aria-hidden="true">{% include "components/icon.html" with name="search" %}</span><h2>{% translate "Ничего не найдено" %}</h2><p class="muted">{% translate "Попробуй другое слово или сбрось поиск." %}</p><a class="compact-button" href="{% url 'lesson-notes' %}">{% translate "Показать все заметки" %}</a></section>

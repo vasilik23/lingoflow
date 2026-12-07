@@ -56,3 +56,26 @@ class LessonNotesLibraryTests(TestCase):
         self.assertContains(self.client.get("/notes/"), "Заметок пока нет")
         self.client.cookies.clear()
         self.assertEqual(self.client.get("/notes/").status_code, 302)
+
+    @patch("polskiflow.note_views.load_lesson_notes")
+    def test_long_note_is_collapsed_and_search_excerpt_includes_match(self, load):
+        body = "Pierwsza linia\n\n" + ("Następny przykład. " * 20) + "Wreszcie szukać."
+        load.return_value = [{"lesson_id": "notes-lesson", "body": body}]
+        response = self.client.get("/notes/?q=SZUKAĆ")
+        self.assertContains(response, '<details class="note-library-disclosure">', count=1)
+        self.assertContains(response, 'name="q" value="SZUKAĆ"', count=2)
+        text = response.content.decode()
+        preview = text.split('class="note-library-preview">', 1)[1].split("</span>", 1)[0]
+        self.assertIn("szukać", preview)
+        self.assertNotIn("Pierwsza linia", preview)
+        self.assertContains(response, body)
+        self.assertContains(response, 'href="/lesson/notes-lesson/?tools=1#lesson-note"', count=1)
+
+    @patch("polskiflow.note_views.save_lesson_note")
+    def test_delete_keeps_filter_for_success_and_error(self, save):
+        for result, status in ((True, "deleted"), (False, "error")):
+            with self.subTest(status=status):
+                save.return_value = result
+                response = self.client.post("/notes/notes-lesson/delete/", {"q": "szukać & dom"})
+                self.assertRedirects(response, f"/notes/?status={status}&q=szuka%C4%87+%26+dom",
+                                     fetch_redirect_response=False)
