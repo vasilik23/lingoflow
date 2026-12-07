@@ -1334,7 +1334,6 @@ button:disabled { cursor: not-allowed; }
 .practice-recommendation { grid-template-rows: auto auto auto; padding: 1rem; margin-bottom: 1rem; }
 .practice-recommendation h2 { margin: 0; font-size: 1.05rem; }
 
-.learning-section-nav { display: flex; gap: var(--segment-gap); flex-wrap: wrap; margin-bottom: 1rem; }
 
 /* Explicit radio dimensions avoid Safari's flex intrinsic sizing. */
 .placement-option input[type="radio"], .diagnostic-check input[type="radio"], .listening-options input[type="radio"] { width: 1.1rem; height: 1.1rem; min-height: 0; padding: 0; flex: 0 0 1.1rem; margin: .15rem 0 0; accent-color: var(--primary);
@@ -1939,34 +1938,34 @@ section.run-review > h2, .run-review-source > h2 { font-size: 1.1rem; }
 }
 
 /* Unified segmented controls and filter pill strips share height, radius, active surface and dark-mode contrast. */
-:is(.practice-section-nav, .account-navigation) {
+:is(.practice-section-nav, .account-navigation, .learning-section-nav) {
   gap: var(--segment-gap); padding: var(--segment-track-padding);
   border: 1px solid var(--segment-track-border); border-radius: var(--segment-track-radius);
   background: var(--segment-track-bg);
 }
-:is(.practice-section-nav, .account-navigation) a {
+:is(.practice-section-nav, .account-navigation, .learning-section-nav) a {
   min-height: var(--segment-item-height); border: 1px solid transparent;
   border-radius: calc(var(--segment-track-radius) - var(--segment-track-padding));
   color: var(--muted); text-decoration: none;
 }
-:is(.practice-section-nav, .account-navigation) a:hover:not([aria-current="page"]) {
+:is(.practice-section-nav, .account-navigation, .learning-section-nav) a:hover:not([aria-current="page"]) {
   color: var(--text); background: var(--surface);
 }
-:is(.practice-section-nav, .account-navigation) a[aria-current="page"] {
+:is(.practice-section-nav, .account-navigation, .learning-section-nav) a[aria-current="page"] {
   border-color: var(--segment-active-border);
   background: var(--segment-active-bg); color: var(--segment-active-color);
 }
-:is(.news-filters, .personal-learning-nav, .history-periods, .learning-section-nav, .practice-mode-tabs, .public-levels, .course-levels) a {
+:is(.news-filters, .personal-learning-nav, .history-periods, .practice-mode-tabs, .public-levels, .course-levels) a {
   display: inline-flex; align-items: center; justify-content: center;
   min-height: var(--segment-item-height); padding: .5rem .85rem;
   border: 1px solid var(--control-border); border-radius: var(--segment-item-radius);
   background: var(--surface); color: var(--muted);
   font-size: .8rem; font-weight: 750; text-decoration: none;
 }
-:is(.news-filters, .personal-learning-nav, .history-periods, .learning-section-nav, .practice-mode-tabs, .public-levels, .course-levels) a:hover:not([aria-current="page"]) {
+:is(.news-filters, .personal-learning-nav, .history-periods, .practice-mode-tabs, .public-levels, .course-levels) a:hover:not([aria-current="page"]) {
   border-color: var(--primary); color: var(--text); background: var(--surface-soft);
 }
-:is(.news-filters, .personal-learning-nav, .history-periods, .learning-section-nav, .practice-mode-tabs, .public-levels, .course-levels) a[aria-current="page"] {
+:is(.news-filters, .personal-learning-nav, .history-periods, .practice-mode-tabs, .public-levels, .course-levels) a[aria-current="page"] {
   border-color: var(--segment-active-border);
   background: var(--segment-active-bg); color: var(--segment-active-color);
 }
@@ -2071,19 +2070,6 @@ section.run-review > h2, .run-review-source > h2 { font-size: 1.1rem; }
   font-weight: 750; text-decoration: none; overflow-wrap: anywhere;
 }
 .learn-level-picker .learn-level-link:hover { border-color: var(--primary); background: var(--surface); }
-.learn-hub-grid { margin-top: 1rem; }
-.learn-hub-grid .learning-space-card {
-  min-height: 0; gap: .75rem; padding: 1rem;
-  grid-template-columns: auto minmax(0, 1fr);
-}
-.learn-hub-grid .learning-space-card > span {
-  width: 2.65rem; border-radius: .82rem;
-  background: var(--primary-soft); color: var(--primary-dark);
-}
-.learn-hub-grid .learning-space-card > strong {
-  grid-column: 2; justify-self: start;
-}
-.learn-hub-grid .learning-space-card h2 { font-size: 1.12rem; }
 .learn-level-progress { min-width: 0; display: grid; gap: .28rem; }
 .learn-level-progress p { margin: 0; }
 .learn-level-progress progress {
@@ -2355,17 +2341,21 @@ section.run-review > h2, .run-review-source > h2 { font-size: 1.1rem; }
 .listening-format-link a { display: inline-flex; align-items: center; min-height: 44px; font-size: .875rem; }
 
 /* Exam preparation is a sibling of skill training within Polish Practice. */
-.practice-section-nav {
-  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
-  max-width: 28rem; margin-bottom: 1rem;
+.practice-section-nav, .learning-section-nav {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-bottom: 1rem;
 }
-.practice-section-nav a {
+.practice-section-nav { max-width: 28rem; }
+.learning-section-nav { max-width: 40rem; }
+@media (min-width: 560px) {
+  .learning-section-nav { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+:is(.practice-section-nav, .learning-section-nav) a {
   display: flex; align-items: center; justify-content: center; min-width: 0;
   gap: .35rem; padding: .4rem .3rem;
   font-size: .88rem; font-weight: 750; line-height: 1.25; text-align: center;
 }
-.practice-section-nav a span { min-width: 0; overflow-wrap: anywhere; }
-.practice-section-nav .ui-icon { flex: 0 0 .95rem; width: .95rem; height: .95rem; }
+:is(.practice-section-nav, .learning-section-nav) a span { min-width: 0; overflow-wrap: anywhere; }
+:is(.practice-section-nav, .learning-section-nav) .ui-icon { flex: 0 0 .95rem; width: .95rem; height: .95rem; }
 .practice-catalog .practice-hub-card:only-child { grid-column: 1 / -1; }
 .exam-page .b1-entry-header { display: grid; gap: .55rem; margin-bottom: .85rem; }
 .b1-entry-header > p { margin: 0; }
@@ -2426,6 +2416,8 @@ section.run-review > h2, .run-review-source > h2 { font-size: 1.1rem; }
   display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: start;
   gap: .45rem .7rem; margin-bottom: .85rem;
 }
+.practice-screen-header:not(:has(> .back-button)) { grid-template-columns: minmax(0, 1fr) auto; }
+.practice-screen-header:not(:has(> .back-button)) .practice-screen-links { grid-column: 1 / -1; }
 .practice-screen-heading { min-width: 0; align-self: center; overflow-wrap: anywhere; }
 .practice-screen-heading h1 { margin: 0; font-size: clamp(1.3rem, 3.8vw, 2rem); line-height: 1.16; }
 .practice-screen-heading .eyebrow { margin: 0 0 .2rem; }

@@ -3,11 +3,9 @@
 {% block title %}{% translate "Чтение · LingoFlow" %}{% endblock %}
 {% block content %}
 <div class="materials-screen">
-  {% url 'learn-hub' as learn_url %}
-  {% translate "Учиться" as learn_label %}
   {% translate "Читай по-польски" as page_title %}
   {% translate "Короткие адаптированные истории с переводом слов по нажатию." as page_description %}
-  {% include "partials/practice_screen_header.html" with title=page_title eyebrow="Czytelnia" description=page_description icon="reading" back_url=learn_url back_label=learn_label level_settings=True %}
+  {% include "partials/practice_screen_header.html" with title=page_title eyebrow="Czytelnia" description=page_description icon="reading" level_settings=True %}
   {% include "partials/learn_navigation.html" with active="reading" %}
   <div class="materials-actions">
     <a class="compact-button secondary news-entry" href="{% url 'news-library' %}">{% translate "Свежие новости →" %}</a>

@@ -873,8 +873,8 @@ def _combined_repeat_count(due_words, mistake_count, mistakes):
 
 @require_browser_user
 def learn_hub(request: HttpRequest) -> HttpResponse:
-    """One entry for learning materials, with no additional account/store reads."""
-    return _no_store(render(request, "learn.html"))
+    """Open the Polish course; the Spanish study surface is handled by middleware."""
+    return _no_store(redirect("course"))
 
 
 @require_browser_user

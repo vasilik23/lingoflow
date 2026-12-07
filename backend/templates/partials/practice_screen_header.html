@@ -1,6 +1,6 @@
 {% load i18n ui %}
 <header class="practice-screen-header">
-  <a class="back-button" href="{{ back_url }}" aria-label="{{ back_label }}">{% include 'components/icon.html' with name='back' %}</a>
+  {% if back_url %}<a class="back-button" href="{{ back_url }}" aria-label="{{ back_label }}">{% include 'components/icon.html' with name='back' %}</a>{% endif %}
   <div class="practice-screen-heading">
     {% if eyebrow %}<p class="eyebrow">{{ eyebrow }}{% if level %} {{ level|ui_text }}{% endif %}</p>{% endif %}
     <h1{% if title_id %} id="{{ title_id }}"{% endif %}>{{ title }}</h1>

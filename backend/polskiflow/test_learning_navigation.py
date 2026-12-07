@@ -18,20 +18,29 @@ class LearningNavigationTests(TestCase):
         self.assertIn('next=%2Flearn%2Flanguages%2F', response.url)
 
     @patch('polskiflow.auth.authenticate_access_token', return_value=SupabaseUser('fixture', 'fixture@example.test'))
-    def test_hub_keeps_old_routes_and_three_primary_destinations(self, auth):
+    def test_learn_opens_course_and_all_four_sections_have_peer_navigation(self, auth):
         self.client.cookies[ACCESS_COOKIE] = 'fixture'
+        destinations = ['/course/', '/reading/', '/dictionary/', '/my-learning/']
         for lang, label in [('ru', 'Учиться'), ('pl', 'Nauka'), ('en', 'Learn')]:
             with self.subTest(language=lang), override(lang):
                 self.client.cookies['django_language'] = lang
-                response = self.client.get('/learn/')
-                self.assertEqual(response.status_code, 200)
-                self.assertContains(response, label)
-                self.assertContains(response, 'class="nav-link ', count=3)
-                self.assertContains(response, 'href="/learn/" class="nav-link active"')
-                self.assertContains(response, 'aria-current="true"', count=1)
-                for href in ['/course/', '/reading/', '/dictionary/', '/search/']:
-                    self.assertContains(response, f'href="{href}"', count=1)
-                self.assertIn('no-store', response['Cache-Control'])
+                entry = self.client.get('/learn/')
+                self.assertRedirects(entry, '/course/', fetch_redirect_response=False)
+                self.assertIn('no-store', entry['Cache-Control'])
+                for path in destinations:
+                    with self.subTest(path=path):
+                        response = self.client.get(path)
+                        self.assertContains(response, label)
+                        self.assertContains(response, 'class="nav-link ', count=3)
+                        self.assertContains(response, 'href="/learn/" class="nav-link active"')
+                        self.assertContains(response, 'aria-current="true"', count=1)
+                        self.assertNotContains(response, 'class="back-button" href="/learn/"')
+                        html = response.content.decode()
+                        tabs = html.split('<nav class="learning-section-nav"', 1)[1].split('</nav>', 1)[0]
+                        self.assertEqual(tabs.count('aria-current="page"'), 1)
+                        self.assertIn(f'href="{path}" aria-current="page"', tabs)
+                        for href in destinations:
+                            self.assertIn(f'href="{href}"', tabs)
 
     @override_settings(SPANISH_CAFE_PILOT_OPEN_TO_LEARNERS=True)
     @patch('polskiflow.auth.authenticate_access_token', return_value=SupabaseUser('fixture', 'fixture@example.test'))
@@ -47,7 +56,7 @@ class LearningNavigationTests(TestCase):
         ]:
             with self.subTest(language=lang):
                 self.client.cookies['django_language'] = lang
-                hub = self.client.get(reverse('learn-hub'))
+                hub = self.client.get(reverse('learn-hub'), follow=True)
                 self.assertNotContains(hub, f'href="{picker}"')
                 self.assertNotContains(hub, f'href="{lesson}"')
                 response = self.client.get(picker)
@@ -79,7 +88,7 @@ class LearningNavigationTests(TestCase):
         for code, destination in [('pl', 'course'), ('es', 'spanish-cafe-pilot')]:
             with self.subTest(study_language=code):
                 auth.return_value = SupabaseUser('fixture', 'fixture@example.test', code)
-                response = self.client.get(reverse('learn-hub'))
+                response = self.client.get(reverse('learn-hub'), follow=True)
                 self.assertNotContains(response, f'href="{picker}"')
                 self.assertNotContains(response, f'href="{switcher}"')
                 menu = response.content.decode().split('class="user-menu-popover">', 1)[1].split('</details>', 1)[0]
@@ -96,7 +105,11 @@ class LearningNavigationTests(TestCase):
                 if code == "pl":
                     self.assertContains(profile, f'href="{reverse("learning-history")}"', count=1)
                     self.assertContains(response, f'href="{reverse("learning-space")}"', count=1)
-                self.assertContains(response, f'href="{reverse(destination)}"', count=1)
+                    self.assertEqual(response.redirect_chain, [(reverse(destination), 302)])
+                else:
+                    self.assertEqual(response.redirect_chain, [])
+                    self.assertContains(response, f'href="{reverse(destination)}"', count=1)
+                    self.assertNotContains(response, 'class="learning-section-nav"')
         self.assertRedirects(self.client.get(picker), switcher)
 
     def test_materials_and_training_keep_correct_section(self):
