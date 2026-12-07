@@ -1164,7 +1164,7 @@ button:disabled { cursor: not-allowed; }
 .settings-links a { color: var(--text); text-decoration: none; font-weight: 800; }
 .settings-links a:hover { border-color: var(--primary); }
 
-.settings-page { display: grid; gap: 1.25rem; }
+.settings-page { --settings-card-gap: .75rem; display: grid; gap: var(--settings-card-gap); }
 .settings-page .language-settings { display: grid; gap: .75rem; }
 .settings-page .language-settings select { width: 100%; min-height: 44px; padding: .65rem .8rem; border: 1px solid var(--line); border-radius: .75rem; background: var(--surface); color: var(--text); font: inherit; }
 .settings-page .theme-control { margin: 0; padding: 0; border: 0; }
@@ -2141,7 +2141,7 @@ section.run-review > h2, .run-review-source > h2 { font-size: 1.1rem; }
 .study-course-setting.study-row:hover { border-color: var(--primary); }
 .study-course-setting .task-arrow .ui-icon { width: 1.1rem; height: 1.1rem; }
 .study-course-setting .study-course-badge { margin-top: .15rem; overflow-wrap: anywhere; }
-.settings-interface-grid { display: grid; gap: .75rem; min-width: 0; }
+.settings-interface-grid { display: grid; gap: var(--settings-card-gap); min-width: 0; }
 .settings-interface-card { min-width: 0; padding: clamp(1rem, 3vw, 1.3rem); }
 .settings-interface-card h2 {
   display: flex; align-items: center; gap: .55rem;
@@ -2149,6 +2149,11 @@ section.run-review > h2, .run-review-source > h2 { font-size: 1.1rem; }
 }
 .settings-interface-card h2 .ui-icon { width: 1.15rem; height: 1.15rem; color: var(--primary-dark); }
 .settings-interface-card .theme-control select { width: 100%; }
+.settings-reminders { display: grid; gap: var(--settings-card-gap); }
+.settings-reminder-form { margin: 0; padding: clamp(1rem, 3vw, 1.3rem); }
+.settings-reminder-form > :is(label, button) { margin: 0; }
+.settings-reminder-heading { display: grid; gap: .3rem; }
+.settings-reminder-heading :is(p, h2) { margin: 0; }
 .study-language-current {
   display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: .65rem;
 }

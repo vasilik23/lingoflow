@@ -35,9 +35,12 @@
     {% endif %}
   </section>
   {% endif %}
-  <section class="profile-settings" aria-labelledby="reminders-title">
-    <div class="section-heading"><div><p class="eyebrow">{% translate "Ритм занятий" %}</p><h2 id="reminders-title">{% translate "Напоминания" %}</h2></div></div>
-    <form class="card profile-form" method="post">
+  <section class="settings-reminders" aria-labelledby="reminders-title">
+    <form class="card profile-form settings-reminder-form" method="post">
+      <header class="settings-reminder-heading">
+        <p class="eyebrow">{% translate "Ритм занятий" %}</p>
+        <h2 id="reminders-title">{% translate "Напоминания" %}</h2>
+      </header>
       {% csrf_token %}
       <input type="hidden" name="form_action" value="reminders">
       {% if reminder_message %}<p class="form-message" role="status">{{ reminder_message|ui_text }}</p>{% endif %}
