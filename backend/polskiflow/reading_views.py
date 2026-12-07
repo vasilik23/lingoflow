@@ -205,6 +205,7 @@ def reader(request: HttpRequest, text_id: str) -> HttpResponse:
             "reading_audio_url": audio_url(f'reading-{text.id}', ' '.join(text.paragraphs)),
             "paragraphs": paragraphs,
             "glossary_words": glossary_words,
+            "has_inline_glossary": bool(matched_words),
             "comprehension_task": comprehension_task,
             "reading_self_check": reading_self_check,
             "is_bookmarked": text_id in (bookmarks or set()),
