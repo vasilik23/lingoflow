@@ -52,6 +52,20 @@ class MulticourseUITests(TestCase):
                 self.assertContains(settings, 'id="interface-language"')
                 self.assertNotContains(settings, 'name="study_language"')
 
+    def test_avatar_menu_combines_identity_with_profile_and_marks_current_page(self):
+        for code in ("pl", "es"):
+            with self.subTest(code=code):
+                self.sign_in(code)
+                for page in ("profile", "system-settings", "account-security"):
+                    response = self.client.get(reverse(page))
+                    menu = response.content.decode().split('class="user-menu-popover">', 1)[1].split('</details>', 1)[0]
+                    self.assertIn(f'href="{reverse(page)}" aria-current="page"', menu)
+                    self.assertEqual(menu.count('aria-current="page"'), 1)
+                    self.assertIn('data-user-menu-profile', menu)
+                    profile_row = menu.split('data-user-menu-profile>', 1)[1].split('</a>', 1)[0]
+                    self.assertIn('<small class="user-email">learner@example.test</small>', profile_row)
+                    self.assertIn(f'method="post" action="{reverse("logout")}"', menu)
+
     def test_polish_primary_daily_action_has_no_separate_duration_column(self):
         self.sign_in("pl")
         screen = self.client.get(reverse("home"))

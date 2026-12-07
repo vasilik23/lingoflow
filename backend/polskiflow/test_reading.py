@@ -132,10 +132,21 @@ class ReadingViewsTests(TestCase):
         self.assertNotContains(response, "Długa podróż")
         self.assertContains(response, "Krótka historia ★")
 
+    def test_library_disclosure_is_closed_and_counts_only_valid_filters(self):
+        default = self.client.get("/reading/?level=A1")
+        self.assertContains(default, '<details class="reading-filter-disclosure">')
+        self.assertNotContains(default, 'reading-filter-reset"')
+        response = self.client.get("/reading/?level=A1&q=historia&duration=short&topic=invalid")
+        self.assertContains(response, '<details class="reading-filter-disclosure">')
+        self.assertContains(response, "Фильтры · 2")
+        self.assertContains(response, 'reading-filter-reset" href="?level=A1#texts-title"')
+        self.assertContains(response, 'name="q" value="historia"')
+        self.assertContains(response, 'option value="short" selected')
+
     @patch("polskiflow.reading_views.load_reading_bookmarks", return_value=set())
     def test_empty_bookmarks_keeps_level_and_offers_all_texts(self, _bookmarks):
         response = self.client.get("/reading/?level=A2&saved=1")
-        self.assertContains(response, '<details class="card filter-panel" open>')
+        self.assertContains(response, '<details class="reading-filter-disclosure">')
         self.assertContains(response, 'name="saved" value="1" checked')
         self.assertContains(response, "Сохранённое · A2")
         self.assertContains(response, "Добавляй тексты в сохранённое во время чтения.")
