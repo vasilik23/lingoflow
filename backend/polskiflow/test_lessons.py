@@ -415,6 +415,20 @@ class LessonViewsTests(TestCase):
         self.assertContains(missing, "Ничего не найдено")
         self.assertContains(missing, 'href="?level=A1">Сбросить фильтры</a>')
 
+    def test_course_filter_disclosure_is_closed_with_clear_active_count(self):
+        unfiltered = self.client.get("/course/?level=A1")
+        self.assertContains(unfiltered, '<details class="course-filter-disclosure">')
+        self.assertNotContains(unfiltered, 'course-filter-reset"')
+        self.assertEqual(unfiltered.context["catalog_filter_count"], 0)
+
+        filtered = self.client.get("/course/?level=A1&q=Gramatyka&kind=grammar&duration=invalid")
+        self.assertContains(filtered, '<details class="course-filter-disclosure">')
+        self.assertContains(filtered, 'Фильтры · 2')
+        self.assertContains(filtered, 'course-filter-reset" href="?level=A1"')
+        self.assertContains(filtered, 'name="q" value="Gramatyka"')
+        self.assertContains(filtered, 'option value="grammar" selected')
+        self.assertContains(filtered, '1 тема · 1 урок')
+
     @patch("polskiflow.auth_views.load_dashboard_progress")
     def test_course_catalog_filters_kind_duration_and_completion(self, mocked_progress):
         Lesson.objects.filter(id="grammar").update(minutes=15)
