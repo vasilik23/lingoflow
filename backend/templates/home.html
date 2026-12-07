@@ -17,13 +17,18 @@
   </header>
 
   <div class="dashboard-grid home-plan-grid">
-    <section class="card daily-card today-focus-card" id="daily-plan">
-      <div class="progress-ring" style="--value: {{ progress_percent }}" role="progressbar" aria-label="{% translate "Выполнение плана по оценочной длительности" %}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ progress_percent }}"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><circle cx="50" cy="50" r="45"/><circle class="progress-ring-value" cx="50" cy="50" r="45" pathLength="100"/></svg><strong>{{ progress_percent|ui_text }}%</strong></div>
+    <section class="card daily-card today-focus-card polish-daily-plan" id="daily-plan" aria-labelledby="daily-start-title">
+      <div class="daily-progress-metrics">
+        <div class="progress-ring" style="--value: {{ progress_percent }}" role="progressbar" aria-label="{% translate "Выполнение плана по оценочной длительности" %}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ progress_percent }}"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><circle cx="50" cy="50" r="45"/><circle class="progress-ring-value" cx="50" cy="50" r="45" pathLength="100"/></svg><strong>{{ progress_percent|ui_text }}%</strong></div>
+        {% if tasks %}
+          <p class="muted daily-task-count">{% include 'components/icon.html' with name='check' %}<span>{{ completed_count|ui_text }} {% translate "из" %} {{ tasks|length|ui_text }}</span></p>
+        {% endif %}
+      </div>
       <div class="daily-copy">
-        <p class="eyebrow">{% translate "План на сегодня" %}</p>
-        <h2 id="daily-start-title">{% if dashboard.available and tasks and completed_count == tasks|length %}{% translate "На сегодня всё" %}{% elif resume_lesson %}{{ resume_lesson.title|ui_text }}{% elif daily_start_task %}{{ daily_start_task.title|ui_text }}{% else %}{% translate "Курс" %}{% endif %}</h2>
+        <h2 id="daily-start-title">{% if dashboard.available and tasks and completed_count == tasks|length %}{% translate "Готово" %}{% elif resume_lesson %}{{ resume_lesson.title|ui_text }}{% elif daily_start_task %}{{ daily_start_task.title|ui_text }}{% else %}{% translate "Курс" %}{% endif %}</h2>
         {% if resume_lesson and not dashboard.available or resume_lesson and not tasks or resume_lesson and completed_count != tasks|length %}<p class="muted">{% translate "Незавершённый урок" %} {% translate "· продолжим с шага" %} {{ resume_lesson.step|ui_text }}</p>{% endif %}
-        <p class="daily-time">~{{ completed_estimated_minutes|ui_text }} {% translate "из" %} {{ plan_estimated_minutes|ui_text }} {% translate "мин" %}</p>
+        {% if tasks %}<p class="daily-time" aria-describedby="daily-time-note">~{{ completed_estimated_minutes|ui_text }} {% translate "из" %} {{ plan_estimated_minutes|ui_text }} {% translate "мин" %}</p>{% endif %}
+        <p class="muted daily-goal-summary">{% include 'components/icon.html' with name='clock' %}<span>{% translate "Цель на день" %} · {{ plan_minutes|ui_text }} {% translate "минут" %}</span></p>
       </div>
       <div class="daily-actions">
       {% if dashboard.available and tasks and completed_count == tasks|length %}
@@ -39,7 +44,7 @@
         <a class="compact-button daily-action" href="{% url 'course' %}">{% translate "К курсу →" %}</a>
       {% endif %}
       </div>
-      <p class="muted daily-time-explanation">{% translate "Оценочная длительность выполненных заданий, не время по таймеру." %}</p>
+      {% if tasks %}<p class="muted daily-time-explanation" id="daily-time-note">{% translate "Оценочная длительность выполненных заданий, не время по таймеру." %}</p>{% endif %}
       {% if not dashboard.available %}<p class="data-notice">{% translate "Прогресс временно недоступен. Уроки по-прежнему можно проходить." %}</p>{% endif %}
       <div class="daily-secondary-actions">
       {% if polish_repeat_count %}
@@ -54,29 +59,22 @@
       {% endif %}
       </div>
       {% if recommended_focus %}<p class="muted daily-review-focus" id="daily-review-focus">{% translate "Что повторить" %} · {{ recommended_focus.title|ui_text }} · {{ recommended_focus.count|ui_text }}</p>{% endif %}
-    </section>
-    <section class="card daily-tasks-panel" id="daily-tasks">
-    <section aria-labelledby="daily-tasks-title">
-      <div class="section-heading daily-tasks-heading">
-        <div>
-          <p class="eyebrow">{% translate "План на день" %}</p>
-          <h2 id="daily-tasks-title">{% translate "Задания на сегодня" %}</h2>
-        </div>
-        <span>{{ completed_count|ui_text }} {% translate "из" %} {{ tasks|length|ui_text }} {% translate "выполнено · ~" %}{{ plan_estimated_minutes|ui_text }} {% translate "мин" %}</span>
-      </div>
-      <p class="muted daily-goal-summary">{% include 'components/icon.html' with name='clock' %}<span>{% translate "Цель на день" %} · {{ plan_minutes|ui_text }} {% translate "минут" %}</span></p>
-      <div class="task-list daily-task-list">
-        {% for task in tasks %}
-          <a class="task-card" href="{% if task.kind == 'dictionary-review' %}{% url 'dictionary-practice' %}?from=today{% else %}{% url 'lesson' task.id %}{% endif %}">
-            <span class="task-icon" aria-hidden="true">{% include 'components/task_icon.html' with kind=task.kind only %}</span>
-            <span class="task-copy"><strong>{{ task.title|ui_text }}{% if task.completed %} <span class="task-complete">✓</span>{% endif %}</strong><small>{{ task.description|ui_text }} · ~{{ task.minutes|ui_text }} {% translate "мин" %}</small>{% if task.skill %}<small class="task-skill">{{ task.skill.label|ui_text }}</small>{% endif %}</span>
-            <span class="task-arrow" aria-hidden="true">{% include 'components/icon.html' with name='arrow' %}</span>
-          </a>
-        {% empty %}
-          <section class="card empty-state"><span>✓</span><h2>{% translate "На сегодня всё" %}</h2><p class="muted">{% translate "Новые задания появятся в вашем плане." %}</p></section>
-        {% endfor %}
-      </div>
-    </section>
+      <section class="daily-tasks-panel" id="daily-tasks" aria-labelledby="daily-tasks-title">
+        <h3 class="visually-hidden" id="daily-tasks-title">{% translate "Задания на сегодня" %}</h3>
+        {% if tasks %}
+          <div class="task-list daily-task-list">
+            {% for task in tasks %}
+              <a class="task-card" href="{% if task.kind == 'dictionary-review' %}{% url 'dictionary-practice' %}?from=today{% else %}{% url 'lesson' task.id %}{% endif %}">
+                <span class="task-icon" aria-hidden="true">{% include 'components/task_icon.html' with kind=task.kind only %}</span>
+                <span class="task-copy"><strong>{{ task.title|ui_text }}{% if task.completed %} <span class="task-complete">✓</span>{% endif %}</strong><small>{{ task.description|ui_text }} · ~{{ task.minutes|ui_text }} {% translate "мин" %}</small>{% if task.skill %}<small class="task-skill">{{ task.skill.label|ui_text }}</small>{% endif %}</span>
+                <span class="task-arrow" aria-hidden="true">{% include 'components/icon.html' with name='arrow' %}</span>
+              </a>
+            {% endfor %}
+          </div>
+        {% else %}
+          <p class="muted daily-no-tasks">{% translate "Новые задания появятся в вашем плане." %}</p>
+        {% endif %}
+      </section>
     </section>
   </div>
   {% include 'partials/b2_listening_followup.html' %}

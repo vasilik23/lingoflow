@@ -1989,6 +1989,25 @@ section.run-review > h2, .run-review-source > h2 { font-size: 1.1rem; }
 
 /* The first action is above the supporting details on both Today screens. */
 .today-focus-card { align-self: start; background: color-mix(in srgb, var(--surface) 88%, var(--primary-soft)); }
+.home-plan-grid > .polish-daily-plan { grid-column: 1 / -1; }
+.polish-daily-plan .daily-goal-summary { margin: .45rem 0 0; }
+.polish-daily-plan > .daily-tasks-panel {
+  grid-column: 1 / -1; padding: .8rem 0 0; border-top: 1px solid var(--line);
+}
+.polish-daily-plan .daily-task-list { max-width: none; }
+.polish-daily-plan .daily-progress-metrics {
+  grid-column: 2; grid-row: 1; display: grid; justify-items: center; gap: .3rem;
+}
+.polish-daily-plan .daily-progress-metrics > .progress-ring { grid-area: auto; }
+.polish-daily-plan .daily-task-count {
+  display: flex; align-items: center; gap: .25rem; margin: 0; font-size: .75rem;
+}
+.polish-daily-plan .daily-task-count .ui-icon { flex: 0 0 1rem; width: 1rem; height: 1rem; }
+.polish-daily-plan .daily-no-tasks { margin: 0; }
+@media (min-width: 760px) {
+  .polish-daily-plan .daily-actions { justify-items: start; }
+  .polish-daily-plan .daily-secondary-actions { display: flex; flex-wrap: wrap; }
+}
 .today-focus-card .study-feature-heading { align-items: center; }
 .daily-card.today-focus-card > .data-notice { grid-column: 1 / -1; margin: 0; }
 .today-focus-card .today-study-actions > .compact-button { gap: .45rem; }
