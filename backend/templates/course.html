@@ -5,22 +5,14 @@
 {% block content %}
   {% include "partials/learn_navigation.html" with active="course" %}
   <header class="content-header">
-    <div><p class="eyebrow">{% translate "Траектория A1 → C2" %}</p><p class="muted">{% translate "Проходи темы по порядку: слова, грамматика, повторение, чтение и проверка знаний." %}</p></div>
-    <a class="compact-button" href="{% url 'practice-hub' %}">{% translate "Все тренажёры →" %}</a>
+    <div><p class="eyebrow">{% translate "Уровень" %} {{ selected_level|ui_text }}</p><p class="muted">{% translate "Проходи темы по порядку: слова, грамматика, повторение, чтение и проверка знаний." %}</p>{% include "partials/profile_level_link.html" %}</div>
+    <a class="compact-button secondary" href="{% url 'practice-hub' %}">{% translate "Все тренажёры →" %}</a>
   </header>
   {% if diagnostic_level_applied %}
     <p class="save-success" role="status">{% translate "Уровень" %} {{ selected_level|ui_text }} {% translate "сохранён в профиле. Курс и библиотека теперь открываются с него." %}</p>
   {% endif %}
-  <nav class="course-levels learn-level-picker learn-level-picker--six" aria-label="{% translate "Уровни курса" %}">
-    {% for level in course_levels %}
-      <a href="?level={{ level.name }}"{% if level.name == selected_level %} aria-current="page"{% endif %}>
-        <strong>{{ level.name }}</strong>
-        <small>{{ level.topic_count_label|ui_text }}</small>
-      </a>
-    {% endfor %}
-  </nav>
   <details class="card filter-panel"{% if catalog_filters.q or catalog_filters.topic or catalog_filters.kind or catalog_filters.duration or catalog_filters.completion %} open{% endif %}>
-    <summary>{% translate "Фильтры" %}<span class="level-badge">{{ selected_level|ui_text }}</span></summary>
+    <summary>{% translate "Фильтры" %}</summary>
   <form class="catalog-filters" method="get" action="{% url 'course' %}" role="search">
     <input type="hidden" name="level" value="{{ selected_level }}">
     <div class="catalog-search-field">
@@ -63,7 +55,7 @@
   </form>
   </details>
   <div class="section-heading course-level-heading">
-    <div><p class="eyebrow">{% translate "Уровень" %} {{ selected_level|ui_text }}</p><h2>{% translate "Темы и уроки" %}</h2></div>
+    <h2>{% translate "Темы и уроки" %}</h2>
     <span>{{ catalog_result_topic_label|ui_text }} · {{ catalog_result_lesson_label|ui_text }}</span>
   </div>
   <div class="topic-list" aria-label="{% translate "Темы курса" %}">

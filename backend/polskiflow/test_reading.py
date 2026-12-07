@@ -136,7 +136,7 @@ class ReadingViewsTests(TestCase):
     def test_empty_bookmarks_keeps_level_and_offers_all_texts(self, _bookmarks):
         response = self.client.get("/reading/?level=A2&saved=1")
         self.assertContains(response, '<details class="card filter-panel" open>')
-        self.assertContains(response, 'href="?level=C1&amp;saved=1#texts-title"')
+        self.assertContains(response, 'name="saved" value="1" checked')
         self.assertContains(response, "Сохранённое · A2")
         self.assertContains(response, "Добавляй тексты в сохранённое во время чтения.")
         self.assertContains(response, 'href="?level=A2#texts-title">Учебные тексты · A2</a>')
@@ -194,11 +194,12 @@ class ReadingViewsTests(TestCase):
             "access", "00000000-0000-0000-0000-000000000123", "test-story", True
         )
 
-    def test_a2_original_readings_have_visible_level_tabs_and_self_checks(self):
+    def test_a2_original_readings_keep_self_checks_with_level_settings_in_profile(self):
         library = self.client.get("/reading/?level=A2")
-        body = library.content.decode()
-        self.assertLess(body.index('class="reading-level-tabs"'), body.index('class="card filter-panel"'))
-        self.assertContains(library, 'href="?level=A2#texts-title" aria-current="page"')
+        self.assertNotContains(library, 'class="reading-level-tabs"')
+        self.assertContains(library, 'href="/profile/#profile-course-level"')
+        self.assertContains(library, 'name="saved"')
+        self.assertEqual(library.context["selected_reading_level"], "A2")
 
         for text_id, question, answer, lemma in (
             ("a2-paczka-do-wieczora", "Do której godziny można odebrać paczkę?", "Do ósmej wieczorem.", "automat"),
@@ -224,19 +225,19 @@ class ReadingViewsTests(TestCase):
         self.assertNotContains(response, "Свежие новости</h2>")
         self.assertContains(response, 'href="/news/">Свежие новости →</a>')
         self.assertNotContains(response, 'href="/dictionary/">Мой словарь →</a>')
-        self.assertContains(response, 'aria-label="Уровень учебных текстов"')
-        self.assertContains(response, 'href="?level=A1#texts-title" aria-current="page"')
+        self.assertContains(response, 'href="/profile/#profile-course-level"')
+        self.assertEqual(response.context["selected_reading_level"], "A1")
 
     def test_library_filters_texts_by_level_and_falls_back_to_a1(self):
         response = self.client.get("/reading/?level=A2")
 
         self.assertContains(response, "Historia A2")
         self.assertNotContains(response, "Krótka historia")
-        self.assertContains(response, 'href="?level=A2#texts-title" aria-current="page"')
+        self.assertEqual(response.context["selected_reading_level"], "A2")
 
         response = self.client.get("/reading/?level=unknown")
         self.assertContains(response, "Krótka historia")
-        self.assertContains(response, 'href="?level=A1#texts-title" aria-current="page"')
+        self.assertEqual(response.context["selected_reading_level"], "A1")
 
     @patch("polskiflow.reading_views.load_dashboard_progress")
     def test_library_defaults_to_profile_level(self, mocked_progress):
@@ -252,7 +253,7 @@ class ReadingViewsTests(TestCase):
 
         self.assertContains(response, "Historia A2")
         self.assertNotContains(response, "Krótka historia")
-        self.assertContains(response, 'href="?level=A2#texts-title" aria-current="page"')
+        self.assertEqual(response.context["selected_reading_level"], "A2")
 
     @patch("polskiflow.reading_views.load_dashboard_progress")
     def test_library_explicit_level_overrides_profile_level(self, mocked_progress):
@@ -282,7 +283,7 @@ class ReadingViewsTests(TestCase):
         response = self.client.get("/reading/?level=unknown")
 
         self.assertContains(response, "Historia A2")
-        self.assertContains(response, 'href="?level=A2#texts-title" aria-current="page"')
+        self.assertEqual(response.context["selected_reading_level"], "A2")
 
     def test_legacy_reading_news_category_redirects_to_news_tab(self):
         response = self.client.get("/reading/?category=sport")
@@ -320,7 +321,7 @@ class ReadingViewsTests(TestCase):
         self.assertContains(response, '<option value="test-reading-life" selected>')
         self.assertContains(response, '<option value="short" selected>')
 
-    def test_library_keeps_search_filters_in_level_navigation(self):
+    def test_library_preserves_search_filters_in_text_links(self):
         response = self.client.get(
             "/reading/?level=A1&q=historia&topic=test-reading-life"
             "&duration=short"
@@ -330,7 +331,7 @@ class ReadingViewsTests(TestCase):
         self.assertContains(response, "Krótka historia")
         self.assertContains(
             response,
-            'href="?level=A2&amp;q=historia&amp;topic=test-reading-life&amp;duration=short#texts-title"',
+            'href="/reading/test-story/?level=A1&amp;q=historia&amp;topic=test-reading-life&amp;duration=short"',
         )
 
     def test_news_tab_has_navigation_state_and_source_attribution(self):

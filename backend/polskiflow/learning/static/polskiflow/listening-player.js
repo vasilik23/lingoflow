@@ -31,7 +31,7 @@
       });
       check.disabled = !opened;
       if (opened) selected.value = opened.id;
-      document.querySelectorAll('nav.reading-audio-actions a').forEach(link => {
+      document.querySelectorAll('.listening-format-link a').forEach(link => {
         if (opened && link.getAttribute('href') === '#' + opened.id) link.setAttribute('aria-current', 'location');
         else link.removeAttribute('aria-current');
       });
@@ -40,13 +40,13 @@
     levels.forEach(section => { section.hidden = section !== initial; });
     const openLinked = () => {
       const target = levels.find(section => '#' + section.id === window.location.hash);
-      if (target) { levels.forEach(section => { section.hidden = section !== target; }); }
+      levels.forEach(section => { section.hidden = section !== (target || initial); });
       sync();
     };
     selected.form.classList.add('listening-enhanced');
-    document.querySelectorAll('nav.reading-audio-actions a').forEach(link => {
+    document.querySelectorAll('.listening-format-link a').forEach(link => {
       link.addEventListener('click', () => {
-        const target = levels.find(section => link.getAttribute('href') === '#' + section.id);
+        const target = levels.find(section => link.hash === '#' + section.id);
         if (!target) return;
         levels.forEach(section => { section.hidden = section !== target; });
         sync();

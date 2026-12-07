@@ -366,12 +366,12 @@ class LessonViewsTests(TestCase):
         )
 
         a1_page = self.client.get("/course/")
-        self.assertContains(a1_page, 'aria-label="Уровни курса"')
-        self.assertContains(a1_page, 'href="?level=A1" aria-current="page"')
+        self.assertContains(a1_page, 'href="/profile/#profile-course-level"')
+        self.assertEqual(a1_page.context["selected_level"], "A1")
         self.assertNotContains(a1_page, "Miniony weekend")
 
         a2_page = self.client.get("/course/?level=A2")
-        self.assertContains(a2_page, 'href="?level=A2" aria-current="page"')
+        self.assertEqual(a2_page.context["selected_level"], "A2")
         self.assertContains(a2_page, "1 тема")
         self.assertContains(a2_page, "Прошедшие выходные")
         self.assertContains(a2_page, "Miniony weekend")
@@ -379,7 +379,7 @@ class LessonViewsTests(TestCase):
 
     def test_course_catalog_falls_back_to_a1_for_unknown_level(self):
         response = self.client.get("/course/?level=Z9")
-        self.assertContains(response, 'href="?level=A1" aria-current="page"')
+        self.assertEqual(response.context["selected_level"], "A1")
 
     def test_course_catalog_searches_topics_and_lessons(self):
         by_topic = self.client.get("/course/?level=A1&q=основы")
@@ -443,7 +443,7 @@ class LessonViewsTests(TestCase):
 
         response = self.client.get("/course/")
 
-        self.assertContains(response, 'href="?level=A2" aria-current="page"')
+        self.assertEqual(response.context["selected_level"], "A2")
 
     @patch("polskiflow.auth_views.load_dashboard_progress")
     def test_course_catalog_explicit_level_overrides_profile_level(self, mocked_progress):
@@ -457,7 +457,7 @@ class LessonViewsTests(TestCase):
 
         response = self.client.get("/course/?level=A1")
 
-        self.assertContains(response, 'href="?level=A1" aria-current="page"')
+        self.assertEqual(response.context["selected_level"], "A1")
 
     @patch("polskiflow.auth_views.load_dashboard_progress")
     def test_course_catalog_invalid_level_falls_back_to_profile_level(self, mocked_progress):
@@ -471,7 +471,7 @@ class LessonViewsTests(TestCase):
 
         response = self.client.get("/course/?level=Z9")
 
-        self.assertContains(response, 'href="?level=A2" aria-current="page"')
+        self.assertEqual(response.context["selected_level"], "A2")
 
     @patch("polskiflow.auth_views.load_dashboard_progress")
     def test_course_catalog_invalid_profile_level_falls_back_to_a1(self, mocked_progress):
@@ -485,7 +485,7 @@ class LessonViewsTests(TestCase):
 
         response = self.client.get("/course/")
 
-        self.assertContains(response, 'href="?level=A1" aria-current="page"')
+        self.assertEqual(response.context["selected_level"], "A1")
 
     @patch("polskiflow.auth_views.load_dashboard_progress")
     def test_course_topic_shows_all_time_progress_and_next_lesson(self, mocked_progress):
@@ -721,7 +721,7 @@ class LessonViewsTests(TestCase):
         self.assertContains(response, "Gratulacje")
         self.assertContains(response, "Ogłoszenie")
         self.assertContains(response, "Opis osoby")
-        self.assertContains(response, "7 заданий")
+        self.assertEqual(len(response.context["writing_prompts"]), 7)
         self.assertContains(response, "data-writing-requirement>", count=21)
         self.assertContains(response, "data-writing-error value=", count=28)
         self.assertContains(response, 'localStorage.setItem(reviewKey, JSON.stringify(checked))')
@@ -745,8 +745,8 @@ class LessonViewsTests(TestCase):
         self.assertContains(response, '<label><input type="checkbox">', count=16)
         self.assertContains(response, 'data-writing-draft="source-comparison"')
         self.assertContains(response, "polskiflow-writing-b2:")
-        self.assertContains(response, 'href="?level=B2" aria-current="page"')
-        self.assertContains(response, "4 заданий")
+        self.assertEqual(response.context["selected_writing_level"], "B2")
+        self.assertEqual(len(response.context["writing_prompts"]), 4)
 
     def test_b1_writing_examples_respect_their_own_word_limits(self):
         from polskiflow.auth_views import WRITING_PROMPTS
@@ -775,11 +775,11 @@ class LessonViewsTests(TestCase):
                 self.client.cookies["django_language"] = "en"
                 self.assertContains(self.client.get(f"/writing/?level={level}"), expected_title_en)
 
-    def test_writing_practice_falls_back_to_b1_for_unknown_level(self):
+    def test_writing_practice_uses_closest_available_level(self):
         response = self.client.get("/writing/?level=C1")
 
-        self.assertContains(response, "Практика B1")
-        self.assertNotContains(response, "Сравнение двух сообщений")
+        self.assertEqual(response.context["selected_writing_level"], "B2")
+        self.assertContains(response, "Практика B2")
 
     def test_writing_practice_requires_authentication(self):
         self.auth_patch.stop()
@@ -844,8 +844,8 @@ class LessonViewsTests(TestCase):
         course_response = self.client.get("/course/")
         profile_response = self.client.get("/profile/")
 
-        self.assertContains(course_response, "Траектория A1 → C2")
-        self.assertContains(course_response, 'href="?level=C2"')
+        self.assertEqual(course_response.context["selected_level"], "C2")
+        self.assertContains(course_response, 'href="/profile/#profile-course-level"')
         self.assertContains(profile_response, '<option value="C2" selected>')
 
     @patch("polskiflow.auth_views.save_profile_settings", return_value=False)

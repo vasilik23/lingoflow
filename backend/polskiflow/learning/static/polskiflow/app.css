@@ -2313,3 +2313,14 @@ section.run-review > h2, .run-review-source > h2 { font-size: 1.1rem; }
 .trial-primary .ui-icon, .trial-lesson-back .ui-icon { width: 1rem; height: 1rem; flex-shrink: 0; }
 .trial-secondary { justify-self: start; }
 .trial-lesson-back > a { gap: .3rem; }
+
+/* The level lives in Profile; other screens only link to the setting. */
+.profile-level-link {
+  display: inline-flex; align-items: center; gap: .35rem; min-height: 44px;
+  max-width: 100%; font-size: .86rem; font-weight: 650;
+}
+.profile-level-link .ui-icon { width: 1rem; height: 1rem; flex-shrink: 0; }
+#profile-course-level { scroll-margin-block: 4rem; }
+#profile-course-level:target { outline: 2px solid var(--focus); outline-offset: 3px; }
+.listening-format-link { margin: 0; }
+.listening-format-link a { display: inline-flex; align-items: center; min-height: 44px; font-size: .875rem; }

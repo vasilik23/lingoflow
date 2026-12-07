@@ -61,7 +61,7 @@ from polskiflow.domain.course_catalog import (
     LESSON_KINDS,
     filter_course_topics,
 )
-from polskiflow.progress_store import load_dashboard_progress, save_profile_settings
+from polskiflow.progress_store import load_dashboard_progress, load_profile_level, save_profile_settings
 from polskiflow.privacy_export_store import load_privacy_export
 from polskiflow.reading_bookmark_store import load_reading_bookmarks
 from polskiflow.reminder_preference_store import load_reminder_preferences, save_reminder_preferences
@@ -872,7 +872,7 @@ def _combined_repeat_count(due_words, mistake_count, mistakes):
 @require_browser_user
 def learn_hub(request: HttpRequest) -> HttpResponse:
     """One entry for learning materials, with no additional account/store reads."""
-    return _no_store(render(request, "learn.html", {"learn_levels": PROFILE_LEVELS}))
+    return _no_store(render(request, "learn.html"))
 
 
 @require_browser_user
@@ -1191,26 +1191,35 @@ def profile_data_export(request: HttpRequest) -> HttpResponse:
     return response
 
 
+def _practice_level(request, available_levels, fallback):
+    """Keep specific older links usable while using the profile for normal entry."""
+    level = request.GET.get("level", "").upper()
+    if level not in PROFILE_LEVELS:
+        saved = load_profile_level(request.supabase_access_token, request.supabase_user.id)
+        level = saved.upper() if saved else fallback
+    if level not in PROFILE_LEVELS:
+        return fallback
+    return next(
+        (candidate for candidate in reversed(PROFILE_LEVELS[:PROFILE_LEVELS.index(level) + 1])
+         if candidate in available_levels),
+        next(iter(available_levels)),
+    )
+
+
 @require_browser_user
 def writing_practice(request: HttpRequest) -> HttpResponse:
     """Browser-local writing practice with optional, explicit AI feedback."""
     from polskiflow.ai_writing import assignment_token, practice_assignment, writing_ai_available
-    selected_level = request.GET.get("level", "B1").upper()
-    if selected_level not in WRITING_PROMPTS:
-        selected_level = "B1"
-    return render(
+    selected_level = _practice_level(request, WRITING_PROMPTS, "B1")
+    return _no_store(render(
         request,
         "writing.html",
         {
             "writing_prompts": tuple({**prompt, "ai_token": assignment_token(request.supabase_user.id, practice_assignment(prompt, selected_level))} for prompt in enrich_writing_prompts(WRITING_PROMPTS[selected_level])),
             "writing_ai_available": writing_ai_available(),
-            "writing_levels": tuple(
-                {"id": level, "prompt_count": len(prompts)}
-                for level, prompts in WRITING_PROMPTS.items()
-            ),
             "selected_writing_level": selected_level,
         },
-    )
+    ))
 
 
 @require_browser_user
@@ -1314,9 +1323,21 @@ def listening_practice(request: HttpRequest) -> HttpResponse:
     b2_listening = {**LISTENING_B2, "questions": b2_questions, "media": media_urls("b2", LISTENING_B2)}
     word_submitted = submitted and any(answers.values())
     active_section = request.POST.get("active_section", "")
-    if active_section not in {"a1-a2-listening", "b1-listening", "b2-listening", "listening-words"}:
-        active_section = ("b2-listening" if b2_submitted else "b1-listening" if b1_submitted
-                          else "listening-words" if word_submitted else "a1-a2-listening")
+    listening_sections = {
+        "A1": "a1-a2-listening", "A2": "a1-a2-listening",
+        "B1": "b1-listening", "B2": "b2-listening",
+    }
+    if active_section not in {*listening_sections.values(), "listening-words"}:
+        if b2_submitted or request.GET.get("result"):
+            active_section = "b2-listening"
+        elif b1_submitted:
+            active_section = "b1-listening"
+        elif word_submitted:
+            active_section = "listening-words"
+        elif submitted:
+            active_section = "a1-a2-listening"
+        else:
+            active_section = listening_sections[_practice_level(request, listening_sections, "A1")]
     response = render(
         request,
         "listening.html",
@@ -1396,12 +1417,8 @@ def course(request: HttpRequest) -> HttpResponse:
         partial(load_dashboard_progress, token, owner, fallback_name),
         partial(load_lesson_bookmarks, token, owner),
     )
-    levels = PROFILE_LEVELS
     selected_level = select_cefr_level(request, dashboard.level)
     all_topics = course_topics()
-    level_counts = {
-        level: sum(topic["level"] == level for topic in all_topics) for level in levels
-    }
 
     def count_label(count: int, forms: tuple[str, str, str]) -> str:
         if count % 10 == 1 and count % 100 != 11:
@@ -1467,18 +1484,6 @@ def course(request: HttpRequest) -> HttpResponse:
             "dashboard": dashboard,
             "course_topics": topics,
             "primary_topic_id": primary_topic_id,
-            "course_levels": [
-                {
-                    "name": level,
-                    "topic_count": level_counts[level],
-                    "topic_count_label": (
-                        count_label(level_counts[level], ("тема", "темы", "тем"))
-                        if level_counts[level]
-                        else "Скоро"
-                    ),
-                }
-                for level in levels
-            ],
             "selected_level": selected_level,
             "diagnostic_level_applied": request.GET.get("diagnostic") == "applied",
             "catalog_filters": filters,

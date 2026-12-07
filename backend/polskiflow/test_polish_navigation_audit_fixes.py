@@ -39,18 +39,42 @@ class PolishNavigationAuditTests(TestCase):
         self.assertContains(page, "Мои материалы")
         self.assertContains(page, 'class="nav-link ', count=3)
 
-    def test_learn_offers_direct_links_to_all_six_polish_levels(self):
-        page = self.client.get("/learn/")
-        self.assertContains(page, 'aria-labelledby="learn-level-picker-title"')
-        for level in ("A1", "A2", "B1", "B2", "C1", "C2"):
-            with self.subTest(level=level):
-                self.assertContains(page, f'class="learn-level-link" href="/course/?level={level}">{level}</a>')
+    def test_polish_navigation_keeps_level_selection_only_in_profile(self):
+        learn = self.client.get("/learn/")
+        self.assertNotContains(learn, "learn-level-picker")
+        self.assertContains(learn, 'href="/course/"')
+        with patch("polskiflow.auth_views.load_dashboard_progress", return_value=DashboardProgress(
+            "Learner", "B2", 0, frozenset(), True
+        )):
+            course = self.client.get("/course/")
+            self.assertEqual(course.context["selected_level"], "B2")
+            self.assertNotContains(course, "course-levels")
+            self.assertContains(course, 'href="/profile/#profile-course-level"')
+            self.assertContains(course, 'name="q"')
+            self.assertContains(course, 'name="completion"')
+            profile = self.client.get("/profile/")
+            self.assertContains(profile, 'id="profile-course-level" name="level"')
+            self.assertContains(profile, '<option value="B2" selected>B2</option>', html=True)
+            self.assertEqual(self.client.get("/course/?level=A2").context["selected_level"], "A2")
 
-    def test_level_picker_is_outside_advanced_filters(self):
-        response = self.client.get("/course/?level=B2")
-        self.assertContains(response, '?level=B2" aria-current="page"')
-        html = response.content.decode()
-        self.assertLess(html.index('class="course-levels learn-level-picker'), html.index('class="card filter-panel"'))
+    def test_practice_defaults_to_profile_and_keeps_contextual_links(self):
+        with patch("polskiflow.auth_views.load_profile_level", return_value="C1") as load:
+            writing = self.client.get("/writing/")
+            self.assertEqual(writing.context["selected_writing_level"], "B2")
+            self.assertNotContains(writing, "writing-levels")
+            self.assertContains(writing, 'href="/profile/#profile-course-level"')
+            self.assertContains(writing, 'href="/writing/exam/b1/"')
+            listening = self.client.get("/listening/")
+            self.assertEqual(listening.context["listening_active_section"], "b2-listening")
+            self.assertNotContains(listening, "listening-level-nav")
+            self.assertContains(listening, 'id="listening-words"')
+            load.assert_called_with("fixture", "learner")
+            load.reset_mock()
+            self.assertEqual(self.client.get("/writing/?level=A2").context["selected_writing_level"], "A2")
+            self.assertEqual(self.client.get("/listening/?level=B1").context["listening_active_section"], "b1-listening")
+            load.assert_not_called()
+            load.return_value = "A2"
+            self.assertEqual(self.client.get("/listening/").context["listening_active_section"], "a1-a2-listening")
 
     def test_practice_keeps_repeat_section_first_and_never_uses_an_extra_tab(self):
         response = self.client.get("/practice/")

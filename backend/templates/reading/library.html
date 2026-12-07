@@ -9,12 +9,7 @@
     <a class="compact-button news-entry" href="{% url 'news-library' %}">{% translate "Свежие новости →" %}</a>
   </header>
   <section aria-labelledby="texts-title">
-    <div class="section-heading"><div><p class="eyebrow">{% translate "По уровню" %}</p><h2 id="texts-title">{% translate "Учебные тексты" %}</h2></div></div>
-    <nav class="reading-level-tabs" aria-label="{% translate "Уровень учебных текстов" %}">
-      {% for level in reading_levels %}
-        <a href="{{ level.href }}"{% if selected_reading_level == level.id %} aria-current="page"{% endif %}>{{ level.id|ui_text }}</a>
-      {% endfor %}
-    </nav>
+    <div class="section-heading"><div><p class="eyebrow">{% translate "Уровень" %} {{ selected_reading_level|ui_text }}</p><h2 id="texts-title">{% translate "Учебные тексты" %}</h2></div>{% include "partials/profile_level_link.html" %}</div>
     <details class="card filter-panel"{% if reading_filters_active %} open{% endif %}>
       <summary>{% translate "Фильтры" %}</summary>
     <form class="catalog-filters reading-filters" method="get" action="{% url 'reading-library' %}" role="search">
