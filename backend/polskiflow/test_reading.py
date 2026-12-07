@@ -384,7 +384,7 @@ class ReadingViewsTests(TestCase):
         response = self.client.get("/reading/test-story/")
         self.assertContains(response, 'class="card reading-glossary"')
         self.assertContains(response, 'data-word="czytać między wierszami"')
-        self.assertNotContains(response, 'class="card reading-glossary" open')
+        self.assertContains(response, '<details class="card reading-glossary">')
         self.client.post("/reading/test-story/save/", {
             "word": "czytać między wierszami", "translation": "читать между строк", "context": "",
         })
@@ -438,7 +438,13 @@ class ReadingViewsTests(TestCase):
         response = self.client.get('/reading/pierwszy-dzien-na-kursie/')
         self.assertContains(response, 'data-reading-player controls preload="none" playsinline')
         self.assertContains(response, 'reading-audio.js')
+        self.assertContains(response, '<details class="card reader-disclosure reading-audio" data-reading-audio>')
         self.assertContains(response, 'Нейросетевая польская озвучка Piper')
+
+    def test_reader_without_glossary_does_not_show_the_dictionary_hint(self):
+        response = self.client.get('/reading/test-long-story/')
+        self.assertNotContains(response, 'class="reading-word-hint"')
+        self.assertNotContains(response, 'id="word-panel"')
 
     def test_reader_links_saved_words_to_sm2_practice(self):
         response = self.client.get("/reading/test-story/")
@@ -462,8 +468,9 @@ class ReadingViewsTests(TestCase):
         )
 
         open_response = self.client.get("/reading/test-story/?collection=added")
-        self.assertContains(open_response, '<section class="card content-tools reader-tools"')
-        self.assertNotContains(open_response, '<details class="card content-tools reader-tools"')
+        self.assertContains(response, '<details class="card content-tools reader-tools" id="reading-collection">')
+        self.assertContains(open_response, 'id="reading-collection" open')
+        self.assertContains(open_response, 'Текст добавлен в подборку.')
         self.assertContains(response, 'data-lemma="kot"')
         self.assertContains(response, 'data-translation="кот"')
         self.assertContains(response, 'data-part-of-speech="существительное"')
