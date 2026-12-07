@@ -1,4 +1,4 @@
-<section id="spanish-interactive" class="study-interactive-catalog" aria-labelledby="spanish-interactive-title">
+<section id="spanish-interactive" class="study-interactive-catalog" tabindex="-1" aria-labelledby="spanish-interactive-title">
   <h2 id="spanish-interactive-title">{{ interactive.title }}</h2>
   <p class="muted">{{ interactive.summary }}</p>
   {% if not study_state.unavailable %}<p class="pill" data-interactive-progress>{{ interactive.progress_label }}</p>{% endif %}
@@ -7,6 +7,16 @@
       <a class="compact-button{% if not filter.current %} secondary{% endif %}" href="{{ filter.url }}"{% if filter.current %} aria-current="true"{% endif %}>{{ filter.label }}</a>
     {% endfor %}
   </nav>
+  {% if interactive.quick_start and not study_state.unavailable %}
+    <a class="complete-next study-quick-exercise" href="{{ interactive.quick_start.url }}" data-study-quick-exercise>
+      <span class="complete-next-icon" aria-hidden="true">{% include 'components/icon.html' with name=interactive.quick_start.icon %}</span>
+      <span class="complete-next-copy">
+        <small>{{ interactive.next }} · {{ interactive.quick_start.level }} · {{ interactive.quick_start.exercise_title }}</small>
+        <strong>{{ interactive.quick_start.title }}</strong>
+      </span>
+      <span aria-hidden="true">{% include 'components/icon.html' with name='chevron' %}</span>
+    </a>
+  {% endif %}
   {% for group in interactive.groups %}
     <details class="card study-interactive-group"{% if group.open %} open{% endif %}>
       <summary>

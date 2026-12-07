@@ -296,8 +296,20 @@ def interactive_catalog(open_group="", selected_level="", completed_keys=None):
         open_group = ""
     for group in groups:
         group["open"] = group["key"] == open_group or bool(selected_level and not open_group)
+    lesson_order = {lesson.id: index for index, lesson in enumerate(LESSONS)}
+    quick_start = min(
+        (
+            {**exercise, "icon": group["icon"], "exercise_title": group["title"]}
+            for group in groups
+            for exercise in group["exercises"]
+            if not exercise["completed"]
+        ),
+        key=lambda exercise: lesson_order[exercise["lesson_id"]],
+        default=None,
+    )
     return {
         **copy,
+        "quick_start": quick_start,
         "groups": groups,
         "filters": filters,
         "completed_count": completed_count,

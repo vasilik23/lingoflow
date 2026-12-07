@@ -45,7 +45,8 @@ class SpanishInteractivePracticeTests(TestCase):
         for lesson_id, marker in EXERCISES.items():
             with self.subTest(lesson_id=lesson_id):
                 url = reverse("spanish-interactive-practice", args=[lesson_id])
-                self.assertContains(practice, f'href="{url}"', count=1)
+                quick = practice.context["interactive"]["quick_start"]["url"]
+                self.assertContains(practice, f'href="{url}"', count=1 + int(quick == url))
                 page = self.client.get(url)
                 self.assertContains(page, marker)
                 self.assertContains(page, 'class="practice-screen-header"', count=1)
@@ -71,13 +72,36 @@ class SpanishInteractivePracticeTests(TestCase):
                     self.assertContains(page, f'href="{path}#spanish-interactive">{all_label}</a>')
                     for lesson_id, lesson in BY_ID.items():
                         url = reverse("spanish-interactive-practice", args=[lesson_id])
-                        self.assertContains(page, url, count=int(lesson.level == level))
+                        self.assertContains(page, url, count=int(lesson.level == level) + int(page.context["interactive"]["quick_start"]["lesson_id"] == lesson_id))
                     self.assertContains(page, 'class="card study-interactive-group" open', count=3)
             all_levels = self.client.get(path, {"interactive_level": "B9", "interactive": "unknown"})
             self.assertContains(all_levels, f'aria-current="true">{all_label}</a>')
-            self.assertContains(all_levels, 'href="/practice/es/interactive/', count=len(BY_ID))
+            self.assertContains(all_levels, 'href="/practice/es/interactive/', count=len(BY_ID) + 1)
             self.assertNotContains(all_levels, 'class="card study-interactive-group" open')
             self.assertNotContains(all_levels, 'interactive_level=B9')
+
+    def test_quick_start_skips_completed_exercises_and_keeps_level_filter(self):
+        path = reverse("practice-hub")
+        page = self.client.get(path)
+        quick = page.context["interactive"]["quick_start"]
+        self.assertEqual(quick["lesson_id"], "cafe")
+        self.assertContains(page, f'href="{quick["url"]}" data-study-quick-exercise')
+        self.assertLess(page.content.index(b'data-study-quick-exercise'),
+                        page.content.index(b'id="practice-review-note-title"'))
+        self.client.post(reverse("spanish-interactive-complete", args=["cafe", "phrase_builder"]))
+        page = self.client.get(path)
+        self.assertNotEqual(page.context["interactive"]["quick_start"]["lesson_id"], "cafe")
+        a2 = self.client.get(path, {"interactive_level": "A2"}).context["interactive"]["quick_start"]
+        self.assertEqual(a2["level"], "A2")
+        self.assertIn("interactive_level=A2", a2["url"])
+        catalog = page.context["interactive"]
+        for group in catalog["groups"]:
+            for exercise in group["exercises"]:
+                if not exercise["completed"]:
+                    self.client.post(reverse("spanish-interactive-complete", args=[exercise["lesson_id"], exercise["kind"]]))
+        done = self.client.get(path)
+        self.assertEqual(done.context["interactive"]["completed_count"], len(BY_ID))
+        self.assertNotContains(done, "data-study-quick-exercise")
 
     def test_exercise_return_preserves_level_and_reopens_only_its_group(self):
         path = reverse("practice-hub")
@@ -197,6 +221,8 @@ class SpanishInteractivePracticeTests(TestCase):
             practice = self.client.get(reverse("practice-hub"))
             html = practice.content.decode()
             self.assertLess(html.index('id="study-due-title"'), html.index('id="spanish-interactive"'))
+            self.assertContains(practice, 'href="#spanish-interactive"')
+            self.assertLess(html.index('id="study-due-title"'), html.index('data-study-quick-exercise'))
             load.reset_mock()
             self.assertEqual(self.client.get(reverse("spanish-interactive-practice", args=["cafe"])).status_code, 200)
             load.assert_not_called()
