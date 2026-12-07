@@ -48,6 +48,27 @@ class InteractionScenarioTests(TestCase):
         self.assertContains(response, "не экзамен, сертификат")
         self.assertContains(response, 'name="scenario_id"', count=12)
 
+    def test_default_and_result_point_to_one_task_with_all_links_available(self):
+        response = self.client.get("/interaction/?level=all")
+        self.assertEqual(response.context["default_task_id"], SPEAKING_SCENARIOS[0].id)
+        self.assertContains(response, 'data-interaction-picker')
+        self.assertContains(response, ' is-default-task', count=1)
+        for group, prefix in ((SPEAKING_SCENARIOS, "speaking"), (SCENARIOS, "scenario"),
+                              (SEQUENCE_SCENARIOS, "scenario"), (FREE_PRODUCTION_SCENARIOS, "free")):
+            for task in group:
+                self.assertContains(response, f'href="#{prefix}-{task.id}"')
+        response = self.client.post("/interaction/?level=all", {"scenario_id": "meeting-position", "option_id": "a"})
+        self.assertEqual(response.context["default_task_id"], "meeting-position")
+        self.assertContains(response, 'is-default-task" id="scenario-meeting-position"')
+
+    def test_default_task_stays_inside_profile_level(self):
+        response = self.client.get("/interaction/?level=C2")
+        self.assertEqual(response.context["active_interaction_level"], "C2")
+        self.assertEqual(response.context["default_task_id"], response.context["speaking_scenarios"][0].id)
+        self.assertTrue(all(task.level == "C2" for task in response.context["speaking_scenarios"]))
+        self.assertTrue(response.context["default_task_id"])
+        self.assertContains(response, ' is-default-task', count=1)
+
     def test_page_shows_sequence_tasks_beyond_multiple_choice(self):
         response = self.client.get("/interaction/")
 
