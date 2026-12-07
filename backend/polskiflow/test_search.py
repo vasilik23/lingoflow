@@ -1,4 +1,5 @@
 from unittest.mock import patch
+from urllib.parse import quote
 
 from django.test import TestCase
 
@@ -90,3 +91,27 @@ class GlobalSearchTests(TestCase):
             "/login/?next=%2Fsearch%2F",
             fetch_redirect_response=False,
         )
+
+    @patch("polskiflow.search_views.load_lesson_bookmarks", return_value={"search-tickets"})
+    @patch("polskiflow.saved_views.set_lesson_bookmark", return_value=True)
+    def test_mobile_search_has_group_jumps_and_bookmarks_return_to_result(self, save, _bookmarks):
+        response = self.client.get("/search/?q=экспедици")
+        self.assertNotContains(response, "autofocus")
+        for group in ("search-topics", "search-lessons", "search-readings"):
+            self.assertContains(response, f'href="#{group}"')
+            self.assertContains(response, f'id="{group}" tabindex="-1"')
+        self.assertContains(response, 'class="bookmark-icon-button is-saved"')
+        self.assertContains(response, 'aria-label="Убрать урок «Билеты и вокзал» из сохранённого"')
+        target = response.wsgi_request.get_full_path() + "#search-lesson-search-tickets"
+        self.assertContains(response, f'value="{target}"')
+        bookmark = self.client.post("/lesson/search-tickets/bookmark/", {"saved": "0", "next": target})
+        self.assertRedirects(bookmark, target, fetch_redirect_response=False)
+        save.assert_called_once_with("access", "user-1", "search-tickets", False)
+        self.assertNotContains(self.client.get("/search/?q=Bilety"), 'class="materials-jump search-result-jumps"')
+
+    def test_suggestions_use_the_displayed_interface_language(self):
+        for lang, query in (("en", "Travels"), ("pl", "Podróże")):
+            with self.subTest(lang=lang):
+                self.client.cookies["django_language"] = lang
+                response = self.client.get("/search/")
+                self.assertContains(response, f'href="?q={quote(query)}">{query}</a>')
