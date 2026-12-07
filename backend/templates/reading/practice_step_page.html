@@ -1,10 +1,10 @@
 {% extends "base.html" %}
 {% load i18n ui %}
 {% block title %}{% translate "Тренировка слов · LingoFlow" %}{% endblock %}
-{% block toolbar_title %}<h1 class="study-title">{% translate "Тренировка слов" %}</h1>{% endblock %}
 {% block content %}
-  <div class="lesson-shell">
-    <header class="lesson-header"><a class="back-button" href="{{ return_url }}" aria-label="{{ return_label }}">←</a><span></span><span></span></header>
+  <div class="lesson-shell review-screen">
+    {% translate "Тренировка слов" as review_title %}
+    {% include "partials/practice_screen_header.html" with title=review_title icon="words" back_url=return_url back_label=return_label only %}
     <nav class="level-tabs practice-mode-tabs" aria-label="{% translate "Режим тренировки" %}">
       <a href="{{ mode_urls.translation }}"{% if mode == "translation" %} aria-current="page"{% endif %}>{% translate "Перевод" %}</a>
       <a href="{{ mode_urls.lemma }}"{% if mode == "lemma" %} aria-current="page"{% endif %}>{% translate "Слово по-польски" %}</a>

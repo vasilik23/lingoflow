@@ -36,6 +36,9 @@ class MistakePracticeViewTests(TestCase):
     def test_get_renders_only_owned_mistake_without_answer_key(self, _load):
         response = self.client.get("/mistakes/practice/")
         self.assertContains(response, "Wybierz odpowiedź")
+        self.assertContains(response, 'class="practice-screen-header"', count=1)
+        self.assertContains(response, "<h2>Wybierz odpowiedź</h2>")
+        self.assertContains(response, 'class="review-count"')
         self.assertContains(response, "Тест ошибок")
         self.assertNotContains(response, "Dobry wariant pasuje")
 

@@ -2521,3 +2521,60 @@ section.run-review > h2, .run-review-source > h2 { font-size: 1.1rem; }
 .exam-history-action span { min-width: 0; overflow-wrap: anywhere; }
 #practice-topics-settings { margin-top: 1rem; scroll-margin-top: 1rem; }
 #practice-topics-settings > p { margin-bottom: 0; }
+
+/* Review flows use the same structure as the standalone training screens. */
+.review-screen .practice-mode-tabs { gap: .3rem; }
+.review-screen .practice-mode-tabs a {
+  display: grid; place-items: center; min-height: var(--button-height);
+  min-width: 0; white-space: normal; overflow-wrap: anywhere; line-height: 1.25;
+}
+.review-screen .review-progress .progress-label {
+  margin-bottom: .28rem; text-align: start; font-variant-numeric: tabular-nums;
+}
+.review-screen .review-progress .lesson-progress { margin-bottom: .85rem; }
+.review-screen .question-card { min-height: auto; overflow-wrap: anywhere; }
+.review-screen .question-card h2 { margin: 0; }
+.review-screen .practice-card { padding-block: clamp(1.05rem, 3vw, 1.65rem); }
+.review-screen .practice-card h2 { font-size: clamp(1.35rem, 6vw, 2.25rem); color: var(--primary-dark); }
+.review-screen .practice-empty { min-height: 0; padding-block: clamp(1.1rem, 5vw, 2rem); }
+.review-screen .complete-icon .ui-icon { width: 1.25rem; height: 1.25rem; }
+.review-screen :is(.compact-button, .button, .review-quality button, .review-rating button) {
+  white-space: normal; overflow-wrap: anywhere;
+}
+.review-screen :is(.compact-button, .button) > .ui-icon { flex: none; width: 1rem; height: 1rem; }
+.review-screen .review-quality { min-inline-size: 0; }
+.review-screen .review-quality legend { text-align: start; line-height: 1.45; }
+.review-screen .review-quality button:only-of-type { grid-column: 1 / -1; }
+.review-screen .mistake-queue-meta { align-items: center; margin-bottom: .65rem; overflow-wrap: anywhere; }
+.review-screen .review-count {
+  padding: .27rem .54rem; border-radius: 999px;
+  background: var(--surface-soft); font-size: .79rem;
+}
+.spanish-review-screen .lesson-workspace { overflow-wrap: anywhere; }
+.spanish-review-screen .review-recall { margin: .55rem 0 .85rem; line-height: 1.55; }
+.spanish-review-screen .review-reveal {
+  padding: .2rem .75rem; background: var(--surface-soft); border-radius: var(--radius-control);
+}
+.spanish-review-screen .review-reveal > summary {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center;
+  gap: .5rem; color: var(--primary-dark); list-style: none;
+}
+.spanish-review-screen .review-reveal > summary::-webkit-details-marker { display: none; }
+.spanish-review-screen .review-reveal > summary .ui-icon { width: 1rem; height: 1rem; }
+.spanish-review-screen .review-reveal[open] > summary .ui-icon { transform: rotate(90deg); }
+.spanish-review-screen .review-reveal .review-revealed-phrase {
+  border-top: 1px solid var(--line); margin: 0; padding-top: .75rem;
+  font-size: clamp(1.05rem, 4vw, 1.35rem); font-weight: 650; line-height: 1.4;
+}
+.spanish-review-screen .review-rating {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin: .8rem 0 .55rem;
+}
+@media (max-width: 380px) {
+  .spanish-review-screen .review-rating { grid-template-columns: 1fr; }
+}
+.mistake-focus-list {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: .45rem; margin: 0; padding: 0; list-style: none;
+}
+.mistake-focus-list .compact-button { width: 100%; justify-content: space-between; text-align: start; }
+.mistake-focus-list .compact-button > span { min-width: 0; }

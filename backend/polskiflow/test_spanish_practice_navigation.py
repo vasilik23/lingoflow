@@ -120,6 +120,9 @@ class SpanishPracticeNavigationTests(TestCase):
             ):
                 review = self.client.get(path)
                 self.assertContains(review, 'value="review_recalled"')
+                self.assertContains(review, 'id="cafe-title"', count=1)
+                self.assertContains(review, '<details class="study-answer review-reveal">')
+                self.assertContains(review, 'class="study-actions review-rating"')
                 self.assertContains(review, 'value="review_hard"')
                 next_due = today + timedelta(days=days)
                 result = self.client.post(path, {"action": action}, follow=True)
