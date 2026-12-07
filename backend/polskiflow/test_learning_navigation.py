@@ -92,18 +92,24 @@ class LearningNavigationTests(TestCase):
                 self.assertNotContains(response, f'href="{picker}"')
                 self.assertNotContains(response, f'href="{switcher}"')
                 menu = response.content.decode().split('class="user-menu-popover">', 1)[1].split('</details>', 1)[0]
-                self.assertEqual(menu.count('class="user-menu-link"'), 4)
-                for name in ("profile", "system-settings", "account-security"):
-                    self.assertIn(f'href="{reverse(name)}"', menu)
-                self.assertIn(f'href="{reverse("help-center")}?from=', menu)
-                self.assertIn(f'action="{reverse("logout")}"', menu)
-                for name in ("learning-history", "learning-space"):
-                    self.assertNotIn(f'href="{reverse(name)}"', menu)
+                sections = ["profile", "system-settings", "account-security"]
+                if code == "pl":
+                    sections.insert(1, "learning-history")
+                else:
+                    self.assertNotIn(f'href="{reverse("learning-history")}"', menu)
+                self.assertEqual(menu.count('class="user-menu-link"'), len(sections))
+                indexes = [menu.index(f'href="{reverse(name)}"') for name in sections]
+                self.assertEqual(indexes, sorted(indexes))
+                core, utilities = menu.split('class="user-menu-utilities">', 1)
+                self.assertNotIn(f'href="{reverse("help-center")}', core)
+                self.assertIn(f'href="{reverse("help-center")}?from=', utilities)
+                self.assertIn(f'action="{reverse("logout")}"', utilities)
+                self.assertNotIn(f'href="{reverse("learning-space")}"', menu)
                 profile = self.client.get(reverse("profile"))
                 self.assertContains(profile, f'class="task-card study-row study-course-setting" href="{switcher}"', count=1)
                 self.assertContains(profile, f'href="{switcher}"', count=1)
                 if code == "pl":
-                    self.assertContains(profile, f'href="{reverse("learning-history")}"', count=1)
+                    self.assertContains(profile, f'href="{reverse("learning-history")}"', count=2)
                     self.assertContains(response, f'href="{reverse("learning-space")}"', count=1)
                     self.assertEqual(response.redirect_chain, [(reverse(destination), 302)])
                 else:
