@@ -9,7 +9,6 @@
   {% translate "Свежие заголовки из польских RSS по разным темам." as page_description %}
   {% include "partials/practice_screen_header.html" with title=page_title eyebrow="Żywy polski" description=page_description icon="news" back_url=reading_url back_label=reading_label only %}
   <div class="materials-actions">
-    <a class="compact-button secondary-link" href="{% url 'reading-library' %}">{% translate "Учебные тексты" %}</a>
     <a class="compact-button" href="{% url 'dictionary' %}">{% translate "Мой словарь →" %}</a>
   </div>
   <section aria-labelledby="news-title">
