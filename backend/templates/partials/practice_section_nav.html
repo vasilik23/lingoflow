@@ -1,0 +1,5 @@
+{% load i18n %}
+<nav class="practice-section-nav" aria-label="{% translate 'Практика' %}">
+  <a href="{% url 'practice-hub' %}"{% if active == 'skills' %} aria-current="page"{% endif %}>{% include 'components/icon.html' with name='target' %}<span>{% translate "Тренажёры" %}</span></a>
+  <a href="{% url 'b1-exam-prep' %}"{% if active == 'exam' %} aria-current="page"{% endif %}>{% include 'components/icon.html' with name='checklist' %}<span>{% if LANGUAGE_CODE == 'pl' %}Egzamin B1{% elif LANGUAGE_CODE == 'en' %}B1 exam{% else %}Экзамен B1{% endif %}</span></a>
+</nav>

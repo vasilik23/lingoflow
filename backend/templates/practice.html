@@ -4,6 +4,7 @@
 {% block toolbar_title %}<h1 id="practice-title">{% translate "Практика" %}</h1>{% endblock %}
 {% block content %}
 <div class="practice-design">
+  {% include "partials/practice_section_nav.html" with active="skills" %}
 {% if study_mode %}<header class="study-overview-meta">{% include "partials/study_course_badge.html" %}</header>{% endif %}
   <div class="practice-intro-row"><p class="muted">{% translate "Тренируй отдельные навыки" %}</p><a href="{% url 'course' %}">{% translate "Вернуться к темам →" %}</a></div>
 
@@ -56,12 +57,6 @@
   </section>
   <section class="practice-catalog">
   <section class="practice-hub-grid" aria-label="{% translate "Тренажёры" %}">
-    <a class="practice-hub-card practice-card--exam" href="{% url 'b1-exam-prep' %}">
-      <span class="practice-card-icon" aria-hidden="true">B1</span>
-      <span class="practice-card-badge">{% translate "Экзамен · 5 модулей" %}</span>
-      <div><h2>{% translate "Подготовка к B1" %}</h2><p>{% translate "Короткий план на сегодня, практика навыка или пробный прогон пяти частей." %}</p></div>
-      <span class="practice-card-action">{% translate "Открыть подготовку" %} <b aria-hidden="true">→</b></span>
-    </a>
     <a class="practice-hub-card practice-card--amber" href="{% url 'diagnostic' %}">
       <span class="practice-card-icon" aria-hidden="true">{% include 'components/icon.html' with name='checklist' %}</span>
       <span class="practice-card-badge">{% translate "Ориентир · без оценки" %}</span>
@@ -70,17 +65,6 @@
     </a>
   </section>
   {% if polish_exam_goal_error %}<p role="alert" class="error">{% translate "Не удалось сохранить настройки. Попробуй ещё раз." %}</p>{% endif %}
-  <form method="post" action="{% url 'practice-hub' %}">
-    {% csrf_token %}
-    <input type="hidden" name="form_action" value="polish_exam_goal">
-    <button class="compact-button secondary" type="submit" name="polish_exam_goal" value="{% if polish_exam_goal %}off{% else %}on{% endif %}">
-      {% if polish_exam_goal %}
-        {% if LANGUAGE_CODE == "en" %}Hide B1 exam recommendations{% elif LANGUAGE_CODE == "pl" %}Ukryj polecane ćwiczenia do egzaminu B1{% else %}Скрыть рекомендации к экзамену B1{% endif %}
-      {% else %}
-        {% if LANGUAGE_CODE == "en" %}Show B1 exam recommendations{% elif LANGUAGE_CODE == "pl" %}Pokazuj polecane ćwiczenia do egzaminu B1{% else %}Показывать рекомендации к экзамену B1{% endif %}
-      {% endif %}
-    </button>
-  </form>
   </section>
 </div>
 {% endblock %}
