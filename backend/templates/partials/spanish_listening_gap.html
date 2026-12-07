@@ -1,4 +1,5 @@
 <section class="study-phrase-builder" aria-labelledby="study-gap-title" data-listening-gap hidden
+         {% if listening_gap.complete_url %}data-complete-url="{{ listening_gap.complete_url }}"{% endif %}
          data-gap-answer="{{ listening_gap.answer_index }}" data-gap-correct="{{ listening_gap.correct }}"
          data-gap-wrong="{{ listening_gap.wrong }}" data-gap-blank="{{ listening_gap.blank }}">
   <h2 id="study-gap-title">{{ listening_gap.title }}</h2>

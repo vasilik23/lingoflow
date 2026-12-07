@@ -1,4 +1,23 @@
 (() => {
+  function csrfToken() {
+    const input = document.querySelector?.('input[name="csrfmiddlewaretoken"]');
+    if (input && input.value) return input.value;
+    const match = (document.cookie || '').match(/(?:^|;\s*)csrftoken=([^;]+)/);
+    return match ? decodeURIComponent(match[1]) : '';
+  }
+
+  function reportComplete(root) {
+    const url = root.dataset.completeUrl;
+    if (!url || root.dataset.completeReported === '1' || typeof fetch !== 'function') return;
+    root.dataset.completeReported = '1';
+    try {
+      const headers = { 'X-Requested-With': 'XMLHttpRequest' };
+      const token = csrfToken();
+      if (token) headers['X-CSRFToken'] = token;
+      Promise.resolve(fetch(url, { method: 'POST', credentials: 'same-origin', headers })).catch(() => {});
+    } catch (_) {}
+  }
+
   function wire(root) {
     const choices = root.querySelector('[data-phrase-choices]');
     const selected = root.querySelector('[data-phrase-selected]');
@@ -38,6 +57,7 @@
       const correct = [...selected.children].every((part, index) => Number(part.dataset.phrasePart) === index);
       status.dataset.result = correct ? 'correct' : 'wrong';
       status.textContent = correct ? root.dataset.phraseCorrect : root.dataset.phraseWrong;
+      if (correct) reportComplete(root);
     });
 
     reset.addEventListener('click', () => {

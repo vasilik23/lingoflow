@@ -147,9 +147,12 @@ class StudyModeMiddleware:
                 from polskiflow.spanish_pilot import spanish_study_state
                 state = spanish_study_state(request)
                 if SURFACES[route] == "practice":
-                    from polskiflow.spanish_interactive import interactive_catalog
+                    from polskiflow.spanish_interactive import completed_interactive_keys, interactive_catalog
+                    remote_rows = getattr(request, "_es_study_rows", None)
                     interactive = interactive_catalog(
-                        request.GET.get("interactive", ""), request.GET.get("interactive_level", ""),
+                        request.GET.get("interactive", ""),
+                        request.GET.get("interactive_level", ""),
+                        completed_keys=completed_interactive_keys(request, remote_rows),
                     )
                 elif SURFACES[route] == "learn":
                     from polskiflow.spanish_interactive import attach_learn_shortcuts

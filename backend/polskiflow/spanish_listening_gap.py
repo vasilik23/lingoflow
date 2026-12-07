@@ -1,5 +1,7 @@
 """Optional audio gap exercises based on existing Spanish phrase recordings."""
 
+from django.urls import reverse
+
 from polskiflow.spanish_lessons import interface_language
 
 EXERCISES = {
@@ -52,4 +54,5 @@ def listening_gap_context(lesson):
         "answer_index": correct,
         "before": before,
         "after": after,
+        "complete_url": reverse("spanish-interactive-complete", kwargs={"lesson_id": lesson.id, "kind": "listening_gap"}),
     }

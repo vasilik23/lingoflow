@@ -13,8 +13,8 @@ from polskiflow.diagnostic_views import diagnostic
 from polskiflow.auth_views import learn_hub, study_language_preferences, study_languages
 from polskiflow.placement_views import placement_check
 from polskiflow.public_views import public_intro, public_demo
-from polskiflow.spanish_interactive import spanish_interactive_practice
-from polskiflow.spanish_pilot import spanish_cafe_pilot, spanish_guest_demo
+from polskiflow.spanish_interactive import spanish_interactive_complete, spanish_interactive_practice
+from polskiflow.spanish_pilot import spanish_cafe_pilot, spanish_guest_demo, spanish_vocab_review, spanish_vocab_toggle
 from polskiflow.feedback_views import feedback
 from polskiflow.ai_speaking_views import ai_speech_transcribe, ai_speech_review
 from polskiflow.ai_writing_views import ai_writing_review
@@ -66,6 +66,10 @@ urlpatterns = [
     path("course/", course, name="course"),
     path("course/topic/<slug:topic_id>/", topic_journey, name="topic-journey"),
     path("practice/es/interactive/<slug:lesson_id>/", spanish_interactive_practice, name="spanish-interactive-practice"),
+    path("practice/es/interactive/<slug:lesson_id>/<slug:kind>/", spanish_interactive_practice, name="spanish-interactive-practice-kind"),
+    path("practice/es/interactive/<slug:lesson_id>/<slug:kind>/complete/", spanish_interactive_complete, name="spanish-interactive-complete"),
+    path("practice/es/vocab/<slug:lesson_id>/<int:index>/", spanish_vocab_review, name="spanish-vocab-review"),
+    path("practice/es/vocab/<slug:lesson_id>/<int:index>/toggle/", spanish_vocab_toggle, name="spanish-vocab-toggle"),
     path("practice/", practice_hub, name="practice-hub"),
     path("exam/b1/run/", b1_training_run, name="b1-training-run"),
     path("exam/b1/", b1_exam_prep, name="b1-exam-prep"),

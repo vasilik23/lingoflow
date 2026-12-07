@@ -1,4 +1,23 @@
 (() => {
+  function csrfToken() {
+    const input = document.querySelector?.('input[name="csrfmiddlewaretoken"]');
+    if (input && input.value) return input.value;
+    const match = (document.cookie || '').match(/(?:^|;\s*)csrftoken=([^;]+)/);
+    return match ? decodeURIComponent(match[1]) : '';
+  }
+
+  function reportComplete(root) {
+    const url = root.dataset.completeUrl;
+    if (!url || root.dataset.completeReported === '1' || typeof fetch !== 'function') return;
+    root.dataset.completeReported = '1';
+    try {
+      const headers = { 'X-Requested-With': 'XMLHttpRequest' };
+      const token = csrfToken();
+      if (token) headers['X-CSRFToken'] = token;
+      Promise.resolve(fetch(url, { method: 'POST', credentials: 'same-origin', headers })).catch(() => {});
+    } catch (_) {}
+  }
+
   function wire(root) {
     const choices = [...root.querySelectorAll('input[type="radio"]')];
     const word = root.querySelector('[data-gap-word]');
@@ -31,6 +50,7 @@
         word.textContent = answer;
         reader.lang = 'es';
         reader.textContent = answer;
+        reportComplete(root);
       }
     });
 

@@ -1,4 +1,23 @@
 (() => {
+  function csrfToken() {
+    const input = document.querySelector?.('input[name="csrfmiddlewaretoken"]');
+    if (input && input.value) return input.value;
+    const match = (document.cookie || '').match(/(?:^|;\s*)csrftoken=([^;]+)/);
+    return match ? decodeURIComponent(match[1]) : '';
+  }
+
+  function reportComplete(root) {
+    const url = root.dataset.completeUrl;
+    if (!url || root.dataset.completeReported === '1' || typeof fetch !== 'function') return;
+    root.dataset.completeReported = '1';
+    try {
+      const headers = { 'X-Requested-With': 'XMLHttpRequest' };
+      const token = csrfToken();
+      if (token) headers['X-CSRFToken'] = token;
+      Promise.resolve(fetch(url, { method: 'POST', credentials: 'same-origin', headers })).catch(() => {});
+    } catch (_) {}
+  }
+
   function wire(root) {
     const payload = root.querySelector('script[type="application/json"]');
     const history = root.querySelector('[data-roleplay-turns]');
@@ -44,8 +63,10 @@
       }
       if (moveFocus) currentReply.focus();
       status.textContent = node.result ? results[node.result] : '';
-      if (node.result) status.dataset.result = node.result === 'success' ? 'correct' : 'wrong';
-      else delete status.dataset.result;
+      if (node.result) {
+        status.dataset.result = node.result === 'success' ? 'correct' : 'wrong';
+        if (node.result === 'success') reportComplete(root);
+      } else delete status.dataset.result;
     }
 
     restart.addEventListener('click', () => {

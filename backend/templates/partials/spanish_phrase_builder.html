@@ -1,4 +1,5 @@
 <section class="study-phrase-builder" aria-labelledby="study-phrase-title" data-phrase-builder hidden
+         {% if phrase_builder.complete_url %}data-complete-url="{{ phrase_builder.complete_url }}"{% endif %}
          data-phrase-correct="{{ phrase_builder.correct }}" data-phrase-wrong="{{ phrase_builder.wrong }}">
   <h2 id="study-phrase-title">{{ phrase_builder.title }}</h2>
   <p>{{ labels.recall }}</p>

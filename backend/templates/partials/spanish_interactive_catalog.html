@@ -1,6 +1,7 @@
 <section id="spanish-interactive" class="study-interactive-catalog" aria-labelledby="spanish-interactive-title">
   <h2 id="spanish-interactive-title">{{ interactive.title }}</h2>
   <p class="muted">{{ interactive.summary }}</p>
+  {% if not study_state.unavailable %}<p class="pill" data-interactive-progress>{{ interactive.progress_label }}</p>{% endif %}
   <nav class="practice-level-selector" aria-label="{{ interactive.level_filter }}">
     {% for filter in interactive.filters %}
       <a class="compact-button{% if not filter.current %} secondary{% endif %}" href="{{ filter.url }}"{% if filter.current %} aria-current="true"{% endif %}>{{ filter.label }}</a>
@@ -11,13 +12,19 @@
       <summary>
         <span class="task-icon practice-tile-icon" aria-hidden="true">{% include 'components/icon.html' with name=group.icon %}</span>
         <strong>{{ group.title }}</strong>
-        <span class="practice-tile-count">{{ group.exercises|length }}</span>
+        <span class="practice-tile-count">{% if not study_state.unavailable and group.completed_count %}{{ group.completed_count }} / {% endif %}{{ group.exercises|length }}</span>
         <span class="practice-group-direction" aria-hidden="true">{% include 'components/icon.html' with name='chevron' %}</span>
       </summary>
       <ul class="task-list study-rows">
         {% for exercise in group.exercises %}
           <li><a class="task-card study-row" href="{{ exercise.url }}">
-            <span class="task-copy"><strong>{{ exercise.title }}</strong><small>{{ exercise.level }}</small></span>
+            <span class="task-copy">
+              <strong>{{ exercise.title }}</strong>
+              <small>{{ exercise.level }}</small>
+              {% if not study_state.unavailable and exercise.completed %}
+                <small class="task-skill study-status-done" data-interactive-done>✓ {{ interactive.completed_badge }}</small>
+              {% endif %}
+            </span>
             <span class="task-arrow" aria-hidden="true">{% include 'components/icon.html' with name='chevron' %}</span>
           </a></li>
         {% endfor %}

@@ -92,11 +92,11 @@
       {% endif %}
       {% if review_ready %}
         <h2 tabindex="-1" autofocus>{{ ui.review_due }}</h2>
-        <p class="review-recall">{{ labels.recall }}</p>
+        <p class="review-recall">{% if is_vocab_review %}{{ vocab_recall }}{% else %}{{ labels.recall }}{% endif %}</p>
         <details class="study-answer review-reveal"{% if spaced_review and sync_error %} open{% endif %}>
           <summary><span>{{ ui.show_answer }}</span>{% include 'components/icon.html' with name='chevron' %}</summary>
-          <p class="review-revealed-phrase" lang="es">{{ lesson.phrase }}</p>
-          {% include "partials/spanish_audio.html" with audio_suffix="-phrase" audio_button=ui.audio_phrase %}
+          <p class="review-revealed-phrase" lang="es">{% if is_vocab_review %}{{ vocab_phrase_es }}{% else %}{{ lesson.phrase }}{% endif %}</p>
+          {% if not is_vocab_review %}{% include "partials/spanish_audio.html" with audio_suffix="-phrase" audio_button=ui.audio_phrase %}{% endif %}
           {% if spaced_review %}
             <form method="post" class="study-actions review-rating">
               {% csrf_token %}
@@ -139,7 +139,8 @@
         {% endif %}
         {% if due %}
           <p role="status">{{ ui.saved_date }} {{ due_label }}</p>
-          <p lang="es">{{ lesson.phrase }}</p>
+          <p lang="es">{% if is_vocab_review %}{{ vocab_phrase_es }}{% else %}{{ lesson.phrase }}{% endif %}</p>
+          {% if is_vocab_review and vocab_meaning %}<p class="muted">{{ vocab_meaning }}</p>{% endif %}
         {% else %}
           <div class="lesson-result-phrase">
             <p class="muted">{{ ui.save_intro }}</p>
@@ -154,18 +155,26 @@
       {% if due and not review_in_account %}<p class="muted">{{ ui.local_only }}</p>{% endif %}
     {% endif %}
     {% if phase != "review" and not practice_review and not review_ready %}
-      {% if labels.grammar_note or labels.vocab %}
-      <details class="study-answer study-reference">
+      {% if labels.grammar_note or vocab_items %}
+      <details class="study-answer study-reference"{% if vocab_reference_open %} open{% endif %}>
         <summary>{{ ui.reference }}</summary>
         {% if labels.grammar_note %}
           <p class="study-reference-heading"><strong>{{ ui.grammar_heading }}</strong></p>
           <p>{{ labels.grammar_note }}</p>
         {% endif %}
-        {% if labels.vocab %}
+        {% if vocab_items %}
           <p class="study-reference-heading"><strong>{{ ui.vocab_heading }}</strong></p>
           <dl class="study-vocab">
-            {% for phrase_es, meaning in labels.vocab %}
-              <div><dt lang="es">{{ phrase_es }}</dt><dd>{{ meaning }}</dd></div>
+            {% for item in vocab_items %}
+              <div>
+                <dt lang="es">{{ item.phrase_es }}</dt>
+                <dd>{{ item.meaning }}</dd>
+                <form method="post" action="{% url 'spanish-vocab-toggle' lesson.id item.index %}">
+                  {% csrf_token %}
+                  <input type="hidden" name="next" value="{{ request.get_full_path }}">
+                  <button type="submit" class="compact-button secondary" aria-pressed="{% if item.saved %}true{% else %}false{% endif %}" data-vocab-toggle="{{ item.index }}">{% if item.saved %}✓ {{ ui.vocab_saved }}{% else %}{{ ui.vocab_save }}{% endif %}</button>
+                </form>
+              </div>
             {% endfor %}
           </dl>
         {% endif %}

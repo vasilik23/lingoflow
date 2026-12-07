@@ -1,5 +1,7 @@
 """Optional phrase reconstruction before free writing in selected Spanish lessons."""
 
+from django.urls import reverse
+
 from polskiflow.spanish_lessons import interface_language
 
 # Parts are authored in spoken order; the second tuple gives their display order.
@@ -51,4 +53,5 @@ def phrase_builder_context(lesson_id, *, standalone=False):
         "correct": labels["standalone_correct"] if standalone else labels["correct"],
         "parts": [(index, parts[index]) for index in order],
         "wrong": labels["wrong"].format(first=parts[0]),
+        "complete_url": reverse("spanish-interactive-complete", kwargs={"lesson_id": lesson_id, "kind": "phrase_builder"}),
     }
