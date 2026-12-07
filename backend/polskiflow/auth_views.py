@@ -1171,12 +1171,6 @@ def profile(request: HttpRequest, section: str = "profile") -> HttpResponse:
     return response
 
 
-@require_browser_user
-@require_http_methods(["GET"])
-def help_center(request: HttpRequest) -> HttpResponse:
-    return render(request, "help.html")
-
-
 def sources(request: HttpRequest) -> HttpResponse:
     """Show the public attribution and content-source policy summary."""
     return render(request, "sources.html")

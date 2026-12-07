@@ -1,6 +1,6 @@
 from django.shortcuts import redirect, render
-from django.views.decorators.http import require_http_methods
-from polskiflow.auth_views import require_browser_user
+from django.views.decorators.http import require_GET, require_http_methods
+from polskiflow.auth_views import _no_store, require_browser_user
 from polskiflow.feedback_store import load_feedback, save_feedback
 
 CATEGORIES = (("content", "Ошибка в уроке"), ("translation", "Перевод или слово"), ("interface", "Интерфейс"), ("technical", "Техническая проблема"), ("idea", "Идея"))
@@ -9,8 +9,18 @@ STATUS_LABELS = {"new": "Получено", "in_review": "На рассмотр�
 PRIORITY_LABELS = dict(PRIORITIES)
 
 @require_browser_user
+@require_GET
+def help_center(request):
+    return _feedback_page(request)
+
+
+@require_browser_user
 @require_http_methods(["GET", "POST"])
 def feedback(request):
+    return _feedback_page(request)
+
+
+def _feedback_page(request):
     form = {"category": request.POST.get("category", "content"), "priority": request.POST.get("priority", "normal"), "message": request.POST.get("message", "").strip(), "page_url": request.POST.get("page_url", request.GET.get("from", "")).strip()[:300]}
     error = ""
     if form["page_url"] and (not form["page_url"].startswith("/") or form["page_url"].startswith("//")): form["page_url"] = ""
@@ -33,4 +43,4 @@ def feedback(request):
         for item in (items or [])
         if isinstance(item, dict)
     ]
-    return render(request, "feedback.html", {"categories": CATEGORIES, "priorities": PRIORITIES, "form": form, "error": error, "sent": request.GET.get("sent") == "1", "items": visible_items, "available": items is not None}, status=400 if error else 200)
+    return _no_store(render(request, "feedback.html", {"categories": CATEGORIES, "priorities": PRIORITIES, "form": form, "error": error, "sent": request.GET.get("sent") == "1", "items": visible_items, "available": items is not None}, status=400 if error else 200))

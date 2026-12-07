@@ -23,6 +23,28 @@ class FeedbackTests(TestCase):
         self.assertNotContains(response, 'class="feedback-launcher')
         self.assertContains(self.client.get("/help/?from=/course/"), 'href="/feedback/?from=/course/"')
 
+    @patch("polskiflow.feedback_views.load_feedback", return_value=[])
+    def test_help_opens_feedback_with_tabs_and_preserves_origin(self, _load):
+        origin = "?from=/reading/"
+        response = self.client.get("/help/" + origin)
+        self.assertEqual(response["Cache-Control"], "private, no-store")
+        self.assertContains(response, 'action="/feedback/?from=/reading/"')
+        self.assertContains(response, 'value="/reading/"')
+        for path, current in (("/help/", "/feedback/"), ("/sources/", "/sources/"), ("/beta/", "/beta/")):
+            with self.subTest(path=path):
+                page = self.client.get(path + origin)
+                nav = page.content.decode().split('<nav class="help-section-nav', 1)[1].split('</nav>', 1)[0]
+                self.assertIn(f'href="{current}{origin}" aria-current="page"', nav)
+                self.assertEqual(nav.count('aria-current="page"'), 1)
+                for target in ("/feedback/", "/sources/", "/beta/"):
+                    self.assertIn(f'href="{target}{origin}"', nav)
+
+    def test_public_sources_does_not_expose_signed_in_help_tabs(self):
+        self.client.cookies.clear()
+        source = self.client.get("/sources/")
+        self.assertEqual(source.status_code, 200)
+        self.assertNotContains(source, 'class="help-section-nav')
+
     @patch(
         "polskiflow.feedback_views.load_feedback",
         return_value=[{"category": "interface", "priority": "blocking", "status": "resolved", "message": "Кнопка перекрывала текст.", "page_url": "/course/"}],
