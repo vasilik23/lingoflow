@@ -1942,7 +1942,7 @@ section.run-review > h2, .run-review-source > h2 { font-size: 1.1rem; }
 }
 @media (forced-colors: active) {
   .nav-link.active, .user-menu-popover .user-menu-link[aria-current="page"],
-  :is(.practice-section-nav, .account-navigation, .learning-section-nav, .personal-learning-nav, .news-filters, .history-periods, .practice-mode-tabs, .public-levels, .course-levels) a[aria-current="page"],
+  :is(.practice-section-nav, .account-navigation, .learning-section-nav, .help-section-nav, .personal-learning-nav, .news-filters, .history-periods, .practice-mode-tabs, .public-levels, .course-levels) a[aria-current="page"],
   .listening-level-switcher a[aria-current="location"],
   :is(.public-languages, .run-review-filters) button[aria-pressed="true"] {
     outline: 1px solid Highlight; color: Highlight;
@@ -1951,20 +1951,20 @@ section.run-review > h2, .run-review-source > h2 { font-size: 1.1rem; }
 }
 
 /* Unified segmented controls and filter pill strips share height, radius, active surface and dark-mode contrast. */
-:is(.practice-section-nav, .account-navigation, .learning-section-nav) {
+:is(.practice-section-nav, .account-navigation, .learning-section-nav, .help-section-nav) {
   gap: var(--segment-gap); padding: var(--segment-track-padding);
   border: 1px solid var(--segment-track-border); border-radius: var(--segment-track-radius);
   background: var(--segment-track-bg);
 }
-:is(.practice-section-nav, .account-navigation, .learning-section-nav) a {
+:is(.practice-section-nav, .account-navigation, .learning-section-nav, .help-section-nav) a {
   min-height: var(--segment-item-height); border: 1px solid transparent;
   border-radius: calc(var(--segment-track-radius) - var(--segment-track-padding));
   color: var(--muted); text-decoration: none;
 }
-:is(.practice-section-nav, .account-navigation, .learning-section-nav) a:hover:not([aria-current="page"]) {
+:is(.practice-section-nav, .account-navigation, .learning-section-nav, .help-section-nav) a:hover:not([aria-current="page"]) {
   color: var(--text); background: var(--surface);
 }
-:is(.practice-section-nav, .account-navigation, .learning-section-nav) a[aria-current="page"] {
+:is(.practice-section-nav, .account-navigation, .learning-section-nav, .help-section-nav) a[aria-current="page"] {
   border-color: var(--segment-active-border);
   background: var(--segment-active-bg); color: var(--segment-active-color);
 }
@@ -1995,7 +1995,7 @@ section.run-review > h2, .run-review-source > h2 { font-size: 1.1rem; }
 :is(.listening-level-switcher, .practice-level-selector) .compact-button.secondary:hover {
   border-color: var(--segment-active-border); background: var(--surface); color: var(--text);
 }
-:is(.practice-section-nav, .account-navigation, .listening-level-switcher, .practice-level-selector, .news-filters, .personal-learning-nav, .history-periods, .learning-section-nav, .practice-mode-tabs, .public-levels, .course-levels, .learn-level-picker, .run-review-filters) :is(a, button):focus-visible {
+:is(.practice-section-nav, .account-navigation, .listening-level-switcher, .practice-level-selector, .news-filters, .personal-learning-nav, .history-periods, .learning-section-nav, .help-section-nav, .practice-mode-tabs, .public-levels, .course-levels, .learn-level-picker, .run-review-filters) :is(a, button):focus-visible {
   outline: 3px solid var(--focus); outline-offset: 2px;
 }
 
@@ -2378,21 +2378,26 @@ section.run-review > h2, .run-review-source > h2 { font-size: 1.1rem; }
 .listening-format-link a { display: inline-flex; align-items: center; min-height: 44px; font-size: .875rem; }
 
 /* Exam preparation is a sibling of skill training within Polish Practice. */
-.practice-section-nav, .learning-section-nav {
+.practice-section-nav, .learning-section-nav, .help-section-nav {
   display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-bottom: 1rem;
 }
 .practice-section-nav { max-width: 28rem; }
 .learning-section-nav { max-width: 40rem; }
+.help-section-nav { max-width: 37rem; margin-top: .75rem; }
+.help-section-nav-beta { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 @media (min-width: 560px) {
   .learning-section-nav { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
-:is(.practice-section-nav, .learning-section-nav) a {
+:is(.practice-section-nav, .learning-section-nav, .help-section-nav) a {
   display: flex; align-items: center; justify-content: center; min-width: 0;
   gap: .35rem; padding: .4rem .3rem;
   font-size: .88rem; font-weight: 750; line-height: 1.25; text-align: center;
 }
-:is(.practice-section-nav, .learning-section-nav) a span { min-width: 0; overflow-wrap: anywhere; }
-:is(.practice-section-nav, .learning-section-nav) .ui-icon { flex: 0 0 .95rem; width: .95rem; height: .95rem; }
+:is(.practice-section-nav, .learning-section-nav, .help-section-nav) a span { min-width: 0; overflow-wrap: anywhere; }
+:is(.practice-section-nav, .learning-section-nav, .help-section-nav) .ui-icon { flex: 0 0 .95rem; width: .95rem; height: .95rem; }
+@media (max-width: 519px) {
+  .help-section-nav a { flex-direction: column; min-height: 44px; }
+}
 .practice-catalog .practice-hub-card:only-child { grid-column: 1 / -1; }
 .exam-page .b1-entry-header { display: grid; gap: .55rem; margin-bottom: .85rem; }
 .b1-entry-header > p { margin: 0; }

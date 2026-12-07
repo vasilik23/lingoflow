@@ -1,6 +1,7 @@
 {% extends "server_translated_base.html" %}
 {% load i18n ui %}
 {% block title %}{% translate "Источники · LingoFlow" %}{% endblock %}
+{% block toolbar_title %}<span>{% translate "Помощь" %}</span>{% endblock %}
 {% block content %}
   <header class="profile-header">
     <div>
@@ -9,6 +10,7 @@
       <p class="muted">{% translate "Как мы создаём учебные материалы и используем внешние источники." %}</p>
     </div>
   </header>
+  {% if request.supabase_user %}{% include "partials/help_navigation.html" with active="sources" %}{% endif %}
 
   <section aria-labelledby="original-content-title">
     <div class="section-heading">

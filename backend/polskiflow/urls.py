@@ -9,14 +9,14 @@ from polskiflow.api_views import catalog_v1, learner_account_v1, learner_achieve
 from polskiflow.spanish_api_views import study_es_interactive_complete_v1, study_es_interactive_v1, study_es_lesson_action_v1, study_es_lesson_v1, study_es_overview_v1
 from polskiflow.account_views import account_delete, account_security
 from polskiflow.auth import require_supabase_user
-from polskiflow.auth_views import b1_exam_prep, course, daily_tasks, forgot_password, help_center, home, listening_practice, login_view, logout_view, onboarding, practice_hub, privacy, profile, profile_data_export, register_view, resend_confirmation, reset_password, sources, writing_practice
+from polskiflow.auth_views import b1_exam_prep, course, daily_tasks, forgot_password, home, listening_practice, login_view, logout_view, onboarding, practice_hub, privacy, profile, profile_data_export, register_view, resend_confirmation, reset_password, sources, writing_practice
 from polskiflow.diagnostic_views import diagnostic
 from polskiflow.auth_views import learn_hub, study_language_preferences, study_languages
 from polskiflow.placement_views import placement_check
 from polskiflow.public_views import public_intro, public_demo
 from polskiflow.spanish_interactive import spanish_interactive_complete, spanish_interactive_practice
 from polskiflow.spanish_pilot import spanish_cafe_pilot, spanish_guest_demo, spanish_vocab_review, spanish_vocab_toggle
-from polskiflow.feedback_views import feedback
+from polskiflow.feedback_views import feedback, help_center
 from polskiflow.ai_speaking_views import ai_speech_transcribe, ai_speech_review
 from polskiflow.ai_writing_views import ai_writing_review
 from polskiflow.b1_writing_views import exam_writing, writing_history_save

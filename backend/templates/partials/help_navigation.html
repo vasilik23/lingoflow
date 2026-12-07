@@ -1,0 +1,8 @@
+{% load i18n %}
+{% with origin=request.GET.from %}
+<nav class="help-section-nav{% if not study_mode or study_mode.selected.code == "pl" %} help-section-nav-beta{% endif %}" aria-label="{% translate 'Помощь' %}">
+  <a href="{% url 'feedback' %}{% if origin %}?from={{ origin|urlencode }}{% endif %}"{% if active == 'feedback' %} aria-current="page"{% endif %}>{% include 'components/icon.html' with name='feedback' %}<span>{% translate "Обратная связь" %}</span></a>
+  <a href="{% url 'sources' %}{% if origin %}?from={{ origin|urlencode }}{% endif %}"{% if active == 'sources' %} aria-current="page"{% endif %}>{% include 'components/icon.html' with name='book' %}<span>{% translate "Источники" %}</span></a>
+  {% if not study_mode or study_mode.selected.code == "pl" %}<a href="{% url 'beta-center' %}{% if origin %}?from={{ origin|urlencode }}{% endif %}"{% if active == 'beta' %} aria-current="page"{% endif %}>{% include 'components/icon.html' with name='checklist' %}<span>{% translate "Закрытая beta" %}</span></a>{% endif %}
+</nav>
+{% endwith %}
