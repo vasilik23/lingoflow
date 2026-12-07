@@ -2,12 +2,12 @@
 {% load i18n static ui %}
 {% block title %}{{ mission.title }} · LingoFlow{% endblock %}
 {% block body_class %}public-page{% endblock %}
+{% block guest_theme_control %}{% endblock %}
 {% block content %}
-<div class="public-shell">
-  {% include "partials/public_heading.html" %}
-  <section class="card onboarding-form">
-    <p class="eyebrow">B1</p>
-    <h1>{{ mission.title }}</h1>
+<div class="public-shell trial-shell">
+  {% include "partials/public_heading.html" with entry_heading=True %}
+  <section class="card onboarding-form trial-lesson" aria-labelledby="trial-lesson-title">
+    {% include "partials/public_trial_header.html" with course="PL" badge="B1" title=mission.title %}
     {% if feedback %}
       <p role="status"{% if request.method == 'POST' %} tabindex="-1" autofocus{% endif %}><strong>{{ feedback }}</strong></p>
       {% if step == 1 %}<p>{{ mission.rule }}</p>{% endif %}
@@ -19,7 +19,7 @@
         <fieldset>
           <legend>{% if step == 0 %}{{ mission.situation }}{% elif step == 1 %}{{ mission.retry }}{% else %}{{ mission.transfer }}{% endif %}</legend>
           {% for option in options %}
-            <label lang="pl"><input type="radio" name="answer" value="{{ forloop.counter0 }}" required> {{ option }}</label>
+            <label class="placement-option" lang="pl"><input type="radio" name="answer" value="{{ forloop.counter0 }}" required><span>{{ option }}</span></label>
           {% endfor %}
         </fieldset>
         <button type="submit">{{ mission.check }}</button>
@@ -72,8 +72,9 @@
         {% endwith %}
       {% endif %}
     {% endif %}
-    <p><a href="{% url 'public-demo' %}">{% translate "Пробное задание" %}</a></p>
+    <a class="compact-button secondary trial-secondary" href="{% url 'public-demo' %}">{% translate "Пробное задание" %}</a>
   </section>
+  {% include "partials/public_trial_back.html" %}
 </div>
 {% endblock %}
 
