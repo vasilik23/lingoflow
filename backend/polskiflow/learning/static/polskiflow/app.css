@@ -2226,18 +2226,17 @@ section.run-review > h2, .run-review-source > h2 { font-size: 1.1rem; }
   display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: .8rem;
 }
 .entry-course-card {
-  --entry-accent: var(--primary);
+  --entry-icon-bg: var(--primary-soft);
   display: flex; flex-direction: column; min-width: 0; gap: .65rem;
   padding: clamp(.85rem, 3vw, 1.25rem);
-  background: linear-gradient(155deg, color-mix(in srgb, var(--entry-accent) 7%, var(--surface)), var(--surface) 68%);
 }
-.entry-course-es { --entry-accent: #d78a37; }
+.entry-course-es { --entry-icon-bg: var(--warning-soft); }
 .entry-course-heading { display: flex; align-items: center; gap: .75rem; min-width: 0; }
 .entry-course-heading h2 { margin: 0 0 .1rem; font-size: 1.2rem; overflow-wrap: break-word; }
 .entry-course-icon {
   display: grid; place-items: center; flex: 0 0 2.85rem; min-height: 2.85rem;
   border-radius: .9rem; color: var(--text);
-  background: color-mix(in srgb, var(--entry-accent) 18%, var(--surface));
+  background: var(--entry-icon-bg);
   font-size: .85rem; font-weight: 850; letter-spacing: .04em;
 }
 .entry-level { color: var(--muted); font-size: .77rem; font-weight: 700; }
