@@ -1461,7 +1461,8 @@ def course(request: HttpRequest) -> HttpResponse:
             suffix = forms[2]
         return f"{count} {suffix}"
     level_topics = [topic for topic in all_topics if topic["level"] == selected_level]
-    for topic in level_topics:
+    for position, topic in enumerate(level_topics, 1):
+        topic["course_position"] = position
         pilot = journey(topic['id'], get_language())
         topic['journey'] = pilot if pilot and set(pilot['lessons']) <= {item['id'] for item in topic['lessons']} else None
         completed_count = 0
@@ -1504,28 +1505,42 @@ def course(request: HttpRequest) -> HttpResponse:
         completion=filters["completion"],
         localize=gettext,
     )
-    primary_topic_id = next(
-        (topic["id"] for topic in topics if not topic["completed"]),
-        topics[0]["id"] if topics else "",
+    default_topic = next(
+        (topic for topic in topics if not topic["completed"]),
+        topics[0] if topics else None,
     )
-    catalog_filter_count = sum(bool(value) for value in filters.values())
-    catalog_filters_active = catalog_filter_count > 0
-    course_resume = next(
-        (
-            {"lesson": topic["next_lesson"], "topic": topic["title"]}
-            for topic in topics
-            if topic["next_lesson"]
-        ),
-        None,
-    ) if dashboard.available and not catalog_filters_active else None
+    requested_topic_id = request.GET.get("show")
+    active_topic = next(
+        (topic for topic in topics if topic["id"] == requested_topic_id),
+        default_topic,
+    )
+    active_topic_id = active_topic["id"] if active_topic else ""
+    active_filters = {key: value for key, value in filters.items() if value}
+    course_path = reverse("course")
+    course_topic_index = [
+        {
+            "id": topic["id"],
+            "title": topic["title"],
+            "href": f'{course_path}?{urlencode({**active_filters, "level": selected_level, "show": topic["id"]})}#topic-{topic["id"]}',
+        }
+        for topic in topics
+    ]
+    catalog_filter_count = len(active_filters)
+    catalog_filters_active = bool(active_filters)
+    course_resume = (
+        {"lesson": active_topic["next_lesson"], "topic": active_topic["title"]}
+        if dashboard.available and not catalog_filters_active and active_topic and active_topic["next_lesson"]
+        else None
+    )
     result_lesson_count = sum(len(topic["lessons"]) for topic in topics)
     return render(
         request,
         "course.html",
         {
             "dashboard": dashboard,
-            "course_topics": topics,
-            "primary_topic_id": primary_topic_id,
+            "course_topics": [active_topic] if active_topic else [],
+            "course_topic_index": course_topic_index,
+            "active_topic_id": active_topic_id,
             "course_resume": course_resume,
             "catalog_filters_active": catalog_filters_active,
             "catalog_filter_count": catalog_filter_count,

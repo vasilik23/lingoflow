@@ -35,6 +35,7 @@
       </summary>
       <form class="catalog-filters" method="get" action="{% url 'course' %}" role="search">
         <input type="hidden" name="level" value="{{ selected_level }}">
+        {% if request.GET.show %}<input type="hidden" name="show" value="{{ active_topic_id }}">{% endif %}
         <div class="catalog-search-field">
           <label for="catalog-search">{% translate "Поиск по курсу" %}</label>
           <input id="catalog-search" type="search" name="q" value="{{ catalog_filters.q }}" placeholder="{% translate "Например, путешествия или грамматика" %}">
@@ -77,21 +78,21 @@
       <a class="compact-button secondary course-filter-reset" href="?level={{ selected_level }}">{% translate "Сбросить" %}</a>
     {% endif %}
   </div>
-  {% if course_topics|length > 1 %}
+  {% if course_topic_index|length > 1 %}
     <details class="exercise-support course-topic-index">
       <summary>{% include "components/icon.html" with name="checklist" %}<strong>{% translate "Темы курса" %}</strong>{% include "components/icon.html" with name="chevron" %}</summary>
       <nav aria-label="{% translate 'Темы курса' %}">
-        {% for topic in course_topics %}<a class="compact-button secondary" href="#topic-{{ topic.id }}">{{ topic.title|ui_text }}</a>{% endfor %}
+        {% for topic in course_topic_index %}<a class="compact-button secondary" href="{{ topic.href }}"{% if topic.id == active_topic_id %} aria-current="page"{% endif %}>{{ topic.title|ui_text }}</a>{% endfor %}
       </nav>
     </details>
   {% endif %}
   <div class="topic-list" aria-label="{% translate "Темы курса" %}">
     {% for topic in course_topics %}
-      <section class="topic-card" id="topic-{{ topic.id }}" tabindex="-1" data-course-topic{% if topic.id == primary_topic_id %} data-course-topic-primary="true"{% endif %}>
+      <section class="topic-card" id="topic-{{ topic.id }}" tabindex="-1" data-course-topic data-course-topic-primary="true">
         <header class="topic-summary">
           <span class="topic-header">
-            <span class="topic-emoji" aria-hidden="true">{{ forloop.counter|stringformat:"02d" }}</span>
-            <span><small>{{ selected_level|ui_text }} {% translate "· Тема" %} {{ forloop.counter|ui_text }}</small><strong>{{ topic.title|ui_text }}</strong><span>{% if topic.journey %}{{ topic.journey.goal }}{% else %}{{ topic.description|ui_text }}{% endif %}</span></span>
+            <span class="topic-emoji" aria-hidden="true">{{ topic.course_position|stringformat:"02d" }}</span>
+            <span><small>{{ selected_level|ui_text }} {% translate "· Тема" %} {{ topic.course_position|ui_text }}</small><strong>{{ topic.title|ui_text }}</strong><span>{% if topic.journey %}{{ topic.journey.goal }}{% else %}{{ topic.description|ui_text }}{% endif %}</span></span>
           </span>
           <span class="topic-progress-row">
             <span>{{ topic.completed_count|ui_text }} / {{ topic.lesson_count|ui_text }} {% translate "уроков" %}</span>
@@ -127,4 +128,19 @@
     {% endfor %}
   </div>
 </div>
+{% endblock %}
+
+{% block scripts %}
+  {{ block.super }}
+  <script>
+    (function () {
+      // Old links can name a non-visible topic using only a fragment.
+      const hash = window.location.hash;
+      if (!hash.startsWith("#topic-") || document.getElementById(hash.slice(1))) return;
+      const link = Array.from(document.querySelectorAll(".course-topic-index a")).find(function (entry) {
+        return entry.hash === hash;
+      });
+      if (link) window.location.replace(link.href);
+    }());
+  </script>
 {% endblock %}

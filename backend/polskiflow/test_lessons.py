@@ -327,15 +327,39 @@ class LessonViewsTests(TestCase):
         for href in ("/exam/b1/", "/dictionary/practice/?from=practice", "/listening/", "/writing/", "/interaction/", "/diagnostic/"):
             self.assertContains(hub, f'href="{href}"')
 
-    def test_course_keeps_all_topic_lessons_visible(self):
-        response = self.client.get("/course/?level=A1")
-        topic_count = len(response.context["course_topics"])
+    @patch("polskiflow.auth_views.load_dashboard_progress")
+    def test_course_shows_only_next_or_selected_topic(self, load):
+        primary = Topic.objects.get(id="lesson-test-topic")
+        other = Topic.objects.create(id="second-topic", course=primary.course, title="Другая тема", position=40)
+        Lesson.objects.create(id="second-lesson", topic=other, title="Another lesson", kind="quiz", minutes=7)
+        load.return_value = DashboardProgress("Learner", "A1", 1, frozenset(), True)
+        default = self.client.get("/course/")
+        self.assertContains(default, '<section class="topic-card"', count=1)
+        self.assertContains(default, 'id="topic-lesson-test-topic"')
+        self.assertContains(default, 'href="/course/?level=A1&amp;show=second-topic#topic-second-topic"')
+        self.assertNotContains(default, 'href="/lesson/second-lesson/"')
+        self.assertContains(default, "Gramatyka")
 
-        self.assertGreater(topic_count, 0)
-        self.assertContains(response, '<section class="topic-card"', count=topic_count)
-        self.assertContains(response, 'data-course-topic-primary="true"', count=1)
-        self.assertNotContains(response, '<details class="topic-card"')
-        self.assertNotContains(response, "Показать уроки")
+        selected = self.client.get("/course/?show=second-topic")
+        self.assertContains(selected, 'id="topic-second-topic"')
+        self.assertContains(selected, 'href="/course/?level=A1&amp;show=second-topic#topic-second-topic" aria-current="page"')
+        self.assertContains(selected, "Another lesson")
+        self.assertNotContains(selected, 'href="/lesson/grammar/"')
+        self.assertEqual(selected.context["course_resume"]["lesson"]["id"], "second-lesson")
+
+        filtered = self.client.get("/course/?kind=quiz&show=second-topic")
+        self.assertContains(filtered, 'href="/course/?kind=quiz&amp;level=A1&amp;show=lesson-test-topic#topic-lesson-test-topic"')
+        self.assertContains(filtered, "Another lesson")
+        self.assertEqual(filtered.context["catalog_filter_count"], 1)
+        self.assertNotContains(filtered, 'data-course-resume')
+
+        unavailable = self.client.get("/course/?kind=grammar&show=second-topic")
+        self.assertContains(unavailable, 'id="topic-lesson-test-topic"')
+        self.assertNotContains(unavailable, "Another lesson")
+
+        load.return_value = DashboardProgress("Learner", "A1", 1, frozenset(), True, all_completed_lesson_ids=frozenset({"words", "grammar", "review", "quiz"}))
+        next_topic = self.client.get("/course/")
+        self.assertContains(next_topic, 'id="topic-second-topic"')
 
     @patch("polskiflow.auth_views.load_dashboard_progress")
     def test_course_quick_resume_respects_progress_level_and_filters(self, load):
@@ -357,7 +381,7 @@ class LessonViewsTests(TestCase):
         self.assertNotContains(self.client.get("/course/"), 'data-course-resume')
 
     def test_home_keeps_daily_plan_focused_and_course_page_lists_topics(self):
-        course = Course.objects.create(id="catalog-test", title="A1", level="A1")
+        course = Course.objects.create(id="catalog-test", title="A1", level="A1", position=90)
         topic = Topic.objects.create(id="catalog-topic", course=course, title="Новая тема")
         extra = Lesson.objects.create(id="extra-lesson", topic=topic, title="Extra", plan_title="Extra", subtitle="A1", description="Каталог", position=5)
 
@@ -369,7 +393,9 @@ class LessonViewsTests(TestCase):
 
         course_page = self.client.get("/course/")
         self.assertContains(course_page, "Новая тема")
-        self.assertContains(course_page, extra.title)
+        self.assertNotContains(course_page, extra.title)
+        selected = self.client.get("/course/?show=catalog-topic")
+        self.assertContains(selected, extra.title)
 
     def test_course_catalog_separates_topics_by_cefr_level(self):
         a2_course = Course.objects.create(
@@ -1075,7 +1101,7 @@ class LessonViewsTests(TestCase):
         self.assertContains(response, "Основы")
         self.assertContains(
             response,
-            'href="/course/?level=A1#topic-lesson-test-topic"',
+            'href="/course/?level=A1&amp;show=lesson-test-topic#topic-lesson-test-topic"',
         )
         self.assertNotContains(response, "Продолжить тему")
 

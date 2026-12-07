@@ -44,7 +44,7 @@
       <span aria-hidden="true">{% include 'components/icon.html' with name='chevron' %}</span>
     </a>
   {% elif lesson_navigation %}
-    <a class="complete-next" href="{% url 'course' %}?level={{ lesson_navigation.level }}#topic-{{ lesson_navigation.topic_id }}">
+    <a class="complete-next" href="{% url 'course' %}?level={{ lesson_navigation.level }}&amp;show={{ lesson_navigation.topic_id|urlencode }}#topic-{{ lesson_navigation.topic_id }}">
       <span class="complete-next-icon" aria-hidden="true">{% include 'components/icon.html' with name='book' %}</span>
       <span class="complete-next-copy"><small>{% translate "Следующий шаг" %}</small><strong>{% translate "Вернуться к темам уровня" %} {{ lesson_navigation.level|ui_text }}</strong><small>{{ lesson_navigation.topic_title|ui_text }}</small></span>
       <span aria-hidden="true">{% include 'components/icon.html' with name='chevron' %}</span>
