@@ -841,8 +841,8 @@ class LessonViewsTests(TestCase):
     def test_writing_practice_uses_closest_available_level(self):
         response = self.client.get("/writing/?level=C1")
 
-        self.assertEqual(response.context["selected_writing_level"], "B2")
-        self.assertContains(response, "Практика B2")
+        self.assertEqual(response.context["selected_writing_level"], "C1")
+        self.assertContains(response, "c1-policy-brief")
 
     def test_writing_practice_requires_authentication(self):
         self.auth_patch.stop()

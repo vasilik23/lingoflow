@@ -392,6 +392,74 @@ WRITING_PROMPTS = {
             ),
         },
     ),
+    "C1": (
+        {
+            "id": "c1-policy-brief",
+            "title": "Аналитическая записка (C1)",
+            "task": "Напиши 220–260 слов для экспертного обсуждения: оцени предложение по изменению городской мобильности, сопоставь выгоды и издержки, обозначь риски внедрения и сформулируй условную рекомендацию.",
+            "hint": "Выстраивай аргументацию через «z jednej strony», «tym niemniej», «w konsekwencji», «pod warunkiem że».",
+            "genre": "Notatka analityczna",
+            "requirements": ("сформулировать тезис и рамку анализа", "взвесить минимум два аргумента и ограничение", "завершить условной рекомендацией"),
+            "grammar_focus": ("сложные союзы уступки и следствия", "безличные обороты", "официально-аналитический регистр"),
+            "min_words": 220, "min_paragraphs": 3, "markers": ("z jednej strony", "w konsekwencji"),
+            "checklist": (
+                "Тезис и критерии оценки ясно заданы уже в первом абзаце.",
+                "Ограничения и риски представлены без упрощения позиции оппонентов.",
+                "Рекомендация содержит конкретные условия пилотного внедрения.",
+                "Я проверил сложные связки, управление и единый аналитический стиль.",
+            ),
+        },
+        {
+            "id": "c1-editorial-polemic",
+            "title": "Публицистическая колонка (C1)",
+            "task": "Напиши 220–260 слов в формате колонки мнений о влиянии алгоритмов на чтение новостей: обозначь спорный тезис, разбери скрытое допущение и предложи более взвешенный взгляд.",
+            "hint": "Используй маркеры «warto podkreślić», «niemniej jednak», «z perspektywy odbiorcy».",
+            "genre": "Felieton / komentarz",
+            "requirements": ("представить предмет спора", "разобрать контраргумент без ярлыков", "сделать точный публицистический вывод"),
+            "grammar_focus": ("оценочные конструкции без резкости", "сложноподчинённые предложения", "лексическая вариативность"),
+            "min_words": 220, "min_paragraphs": 3, "markers": ("warto podkreślić", "niemniej jednak"),
+            "checklist": (
+                "Полемика направлена на аргументы, а не на личности.",
+                "Различаются факты, интерпретации и авторская оценка.",
+                "Стиль остаётся живым и одновременно точным.",
+                "Я проверил пунктуацию при вводных словах и причастных оборотах.",
+            ),
+        },
+    ),
+    "C2": (
+        {
+            "id": "c2-critical-synthesis",
+            "title": "Критический синтез источников (C2)",
+            "task": "Напиши 260–320 слов: сопоставь два противоположных подхода к регулированию ИИ в образовании, раскрой их методологические допущения, введи необходимые оговорки и обоснуй собственную синтетическую позицию.",
+            "hint": "Опирайся на точные маркеры нюансировки: «należy jednak zastrzec», «w ostatecznym rozrachunku», «nie sposób pominąć».",
+            "genre": "Synteza krytyczna",
+            "requirements": ("синтезировать подходы без механического пересказа", "выявить скрытые предпосылки и границы применимости", "сформулировать выверенный итоговый вывод"),
+            "grammar_focus": ("высокая стилевая точность", "модальность оговорок", "синтаксическое разнообразие"),
+            "min_words": 260, "min_paragraphs": 4, "markers": ("należy jednak zastrzec", "w ostatecznym rozrachunku"),
+            "checklist": (
+                "Источники сопоставлены по проблемам, а не пересказаны по очереди.",
+                "Оговорки точно ограничивают масштаб выводов.",
+                "Логические переходы между абзацами прозрачны и не перегружены.",
+                "Я проверил точность терминологии, коллокаций и регистра C2.",
+            ),
+        },
+        {
+            "id": "c2-register-transformation",
+            "title": "Редакционная трансформация регистра (C2)",
+            "task": "Напиши 240–300 слов: преобразуй сухой технический вывод о модернизации энергосети в убедительное и одновременно честное публичное обращение к жителям, сохранив все существенные оговорки и сроки.",
+            "hint": "Сочетай ясность и ответственность за точность через «zważywszy na», «podsumowując», «w praktyce oznacza to».",
+            "genre": "Komunikat ekspercki",
+            "requirements": ("перевести экспертные ограничения на понятный язык без искажения смысла", "сохранить сроки и условия", "выдержать уважительный, не менторский тон"),
+            "grammar_focus": ("переключение регистра", "точность формулировок", "избегание канцеляризмов"),
+            "min_words": 240, "min_paragraphs": 3, "markers": ("zważywszy na", "podsumowując"),
+            "checklist": (
+                "Упрощение формы не привело к потере технических оговорок.",
+                "Тон остаётся партнёрским и избегает канцелярских штампов.",
+                "Читатель сразу понимает практические последствия и сроки.",
+                "Я проверил ритм фраз, сочетаемость и точность терминов.",
+            ),
+        },
+    ),
 }
 
 LISTENING_ITEMS = (
@@ -1372,15 +1440,38 @@ def listening_practice(request: HttpRequest) -> HttpResponse:
         b2_questions = tuple({**question, 'is_correct': not bool(b2_result['missed_mask'] & (1 << index))}
                              for index, question in enumerate(b2_questions))
     b2_listening = {**LISTENING_B2, "questions": b2_questions, "media": media_urls("b2", LISTENING_B2)}
+    from polskiflow.domain.native_listening import LISTENING_C1, LISTENING_C2
+
+    c1_answers = {q["id"]: request.POST.get(q["id"], "") for q in LISTENING_C1["questions"]}
+    c1_questions = tuple(
+        {**q, "selected": c1_answers[q["id"]], "is_correct": submitted and c1_answers[q["id"]] == q["answer"]}
+        for q in LISTENING_C1["questions"]
+    )
+    c1_submitted = submitted and any(c1_answers.values())
+    c1_listening = {**LISTENING_C1, "questions": c1_questions, "media": {}}
+
+    c2_answers = {q["id"]: request.POST.get(q["id"], "") for q in LISTENING_C2["questions"]}
+    c2_questions = tuple(
+        {**q, "selected": c2_answers[q["id"]], "is_correct": submitted and c2_answers[q["id"]] == q["answer"]}
+        for q in LISTENING_C2["questions"]
+    )
+    c2_submitted = submitted and any(c2_answers.values())
+    c2_listening = {**LISTENING_C2, "questions": c2_questions, "media": {}}
+
     word_submitted = submitted and any(answers.values())
     active_section = request.POST.get("active_section", "")
     listening_sections = {
         "A1": "a1-a2-listening", "A2": "a1-a2-listening",
         "B1": "b1-listening", "B2": "b2-listening",
+        "C1": "c1-listening", "C2": "c2-listening",
     }
     c1_c2_fallback_level = ""
     if active_section not in {*listening_sections.values(), "listening-words"}:
-        if b2_submitted or request.GET.get("result"):
+        if c2_submitted:
+            active_section = "c2-listening"
+        elif c1_submitted:
+            active_section = "c1-listening"
+        elif b2_submitted or request.GET.get("result"):
             active_section = "b2-listening"
         elif b1_submitted:
             active_section = "b1-listening"
@@ -1389,10 +1480,8 @@ def listening_practice(request: HttpRequest) -> HttpResponse:
         elif submitted:
             active_section = "a1-a2-listening"
         else:
-            resolved_level, source_level = _practice_level_resolution(request, listening_sections, "A1")
+            resolved_level, _source_level = _practice_level_resolution(request, listening_sections, "A1")
             active_section = listening_sections[resolved_level]
-            if source_level in {"C1", "C2"} and resolved_level == "B2":
-                c1_c2_fallback_level = source_level
     response = render(
         request,
         "listening.html",
@@ -1403,6 +1492,10 @@ def listening_practice(request: HttpRequest) -> HttpResponse:
             "listening_active_section": active_section,
             "c1_c2_fallback_level": c1_c2_fallback_level,
             "dialogue": dialogue,
+            "c1_listening": c1_listening,
+            "c1_submitted": c1_submitted,
+            "c2_listening": c2_listening,
+            "c2_submitted": c2_submitted,
             "dialogue_submitted": dialogue_submitted,
             "dialogue_score": dialogue_score,
             "b1_listening": b1_listening,

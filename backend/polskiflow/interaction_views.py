@@ -16,7 +16,7 @@ from polskiflow.domain.interaction_scenarios import (
 from polskiflow.progress_store import load_profile_level
 
 
-INTERACTION_LEVELS = ("A1", "A2", "B1", "B2")
+INTERACTION_LEVELS = ("A1", "A2", "B1", "B2", "C1", "C2")
 
 
 def _resolve_interaction_level(request: HttpRequest) -> tuple[str, str, str, str]:
@@ -25,15 +25,11 @@ def _resolve_interaction_level(request: HttpRequest) -> tuple[str, str, str, str
     if requested == "ALL":
         return "all", "", "all", ""
     if requested in PROFILE_LEVELS:
-        active = "B2" if requested in {"C1", "C2"} else requested
-        fallback = requested if requested in {"C1", "C2"} else ""
-        return active, requested, requested, fallback
+        return requested, requested, requested, ""
     saved = load_profile_level(request.supabase_access_token, request.supabase_user.id)
     saved_upper = saved.upper() if isinstance(saved, str) else ""
     if saved_upper in PROFILE_LEVELS:
-        active = "B2" if saved_upper in {"C1", "C2"} else saved_upper
-        fallback = saved_upper if saved_upper in {"C1", "C2"} else ""
-        return active, saved_upper, "", fallback
+        return saved_upper, saved_upper, "", ""
     return "all", "", "", ""
 
 

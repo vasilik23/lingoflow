@@ -61,12 +61,12 @@ class PolishNavigationAuditTests(TestCase):
     def test_practice_defaults_to_profile_and_keeps_contextual_links(self):
         with patch("polskiflow.auth_views.load_profile_level", return_value="C1") as load:
             writing = self.client.get("/writing/")
-            self.assertEqual(writing.context["selected_writing_level"], "B2")
+            self.assertEqual(writing.context["selected_writing_level"], "C1")
             self.assertNotContains(writing, "writing-levels")
             self.assertContains(writing, 'href="/profile/?next=%2Fwriting%2F#profile-course-level"')
             self.assertContains(writing, 'href="/writing/exam/b1/"')
             listening = self.client.get("/listening/")
-            self.assertEqual(listening.context["listening_active_section"], "b2-listening")
+            self.assertEqual(listening.context["listening_active_section"], "c1-listening")
             self.assertNotContains(listening, "listening-level-nav")
             self.assertContains(listening, 'id="listening-words"')
             load.assert_called_with("fixture", "learner")

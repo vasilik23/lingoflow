@@ -61,38 +61,38 @@ class InteractionScenarioTests(TestCase):
     def test_page_offers_local_ungraded_free_production(self):
         response = self.client.get("/interaction/")
 
-        self.assertEqual(len(FREE_PRODUCTION_SCENARIOS), 2)
+        self.assertEqual(len(FREE_PRODUCTION_SCENARIOS), 4)
         self.assertContains(response, "Сформулируй ответ самостоятельно")
         self.assertContains(response, "Предложить компромисс в переписке")
         self.assertContains(response, "Передать важное из объявления")
         self.assertContains(response, "не отправляется на сервер")
         self.assertContains(response, "не оценивается автоматически")
-        self.assertContains(response, "Жанровая самопроверка", count=2)
-        self.assertContains(response, 'data-interaction-draft="', count=2)
+        self.assertContains(response, "Жанровая самопроверка", count=4)
+        self.assertContains(response, 'data-interaction-draft="', count=4)
         self.assertNotContains(response, 'name="free_draft')
 
     def test_page_offers_private_b1_speaking_recording_and_self_check(self):
         response = self.client.get("/interaction/")
 
-        self.assertEqual(len(SPEAKING_SCENARIOS), 6)
+        self.assertEqual(len(SPEAKING_SCENARIOS), 8)
         self.assertContains(response, "Устная практика")
         self.assertContains(response, "Pytanie o drogę")
         self.assertContains(response, "Wizyta u lekarza")
         self.assertContains(response, "45 секунд на план")
         self.assertContains(response, "Аудио не загружается на сервер")
-        self.assertContains(response, "data-speaking-card data-preparation", count=6)
+        self.assertContains(response, "data-speaking-card data-preparation", count=8)
         self.assertContains(response, "navigator.mediaDevices.getUserMedia")
         self.assertContains(response, "MediaRecorder.isTypeSupported(type)")
         self.assertContains(response, "PolskiFlowAudioSession.beginCapture()")
         self.assertContains(response, "PolskiFlowAudioSession.prepare(audio)")
         self.assertContains(response, "История устных ответов")
-        self.assertContains(response, 'data-save-recording hidden', count=6)
+        self.assertContains(response, 'data-save-recording hidden', count=8)
         self.assertContains(response, 'indexedDB.open("polskiflow-speaking", 1)')
         self.assertContains(response, 'owner: recordingOwner')
         self.assertContains(response, "existing.slice(9)")
         self.assertContains(response, "Аудио не загружается на сервер")
-        self.assertContains(response, "Самопроверка после попытки", count=6)
-        self.assertContains(response, "Показать пример ответа", count=4)
+        self.assertContains(response, "Самопроверка после попытки", count=8)
+        self.assertContains(response, "Показать пример ответа", count=6)
         self.assertNotContains(response, 'name="speaking')
 
     def test_a1_and_a2_starter_scenarios_validate_and_localize(self):
@@ -116,7 +116,7 @@ class InteractionScenarioTests(TestCase):
         )
         self.assertContains(response, "localStorage.setItem(key, textarea.value)")
         self.assertContains(response, "localStorage.removeItem(key)")
-        self.assertContains(response, 'type="button" data-reset-interaction-draft', count=2)
+        self.assertContains(response, 'type="button" data-reset-interaction-draft', count=4)
 
     def test_correct_answer_has_transparent_explanation(self):
         response = self.client.post(

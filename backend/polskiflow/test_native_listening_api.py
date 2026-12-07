@@ -24,7 +24,7 @@ class NativeListeningApiTests(TestCase):
         self.assertEqual(rejected.status_code, 401)
         self.assertEqual(response.status_code, 200)
         data = response.json()["data"]
-        self.assertEqual(data["exercise_count"], 4)
+        self.assertEqual(data["exercise_count"], 10)
         self.assertTrue(data["exercises"][0]["transcript"])
         self.assertTrue(data["exercises"][0]["fragments"])
         self.assertTrue(data["exercises"][0]["questions"])

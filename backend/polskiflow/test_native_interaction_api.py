@@ -24,8 +24,8 @@ class NativeInteractionApiTests(TestCase):
         self.assertEqual(rejected.status_code, 401)
         self.assertEqual(response.status_code, 200)
         data = response.json()["data"]
-        self.assertEqual(data["scenario_count"], 14)
-        self.assertEqual({item["level"] for item in data["scenarios"]}, {"A1", "A2", "B1", "B2"})
+        self.assertEqual(data["scenario_count"], 16)
+        self.assertEqual({item["level"] for item in data["scenarios"]}, {"A1", "A2", "B1", "B2", "C1", "C2"})
         self.assertEqual({item["kind"] for item in data["scenarios"]}, {"choice", "sequence", "free_production"})
         serialized = json.dumps(data, ensure_ascii=False)
         self.assertNotIn("correct_option_id", serialized)
