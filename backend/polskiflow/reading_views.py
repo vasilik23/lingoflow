@@ -105,6 +105,7 @@ def reading_library(request: HttpRequest) -> HttpResponse:
             "reading_topic_options": topic_options,
             "reading_result_count": len(filtered_texts),
             "reading_filters_active": bool(preserved_filters),
+            "reading_filter_count": len(preserved_filters),
             "saved_only": saved_only,
             "bookmarks_available": bookmarks is not None,
         },
