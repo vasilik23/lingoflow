@@ -2,6 +2,7 @@
 {% load i18n ui static %}
 {% block title %}{% translate "Говорение" %} · LingoFlow{% endblock %}
 {% block body_class %}exercise-screen exercise-screen-interaction{% endblock %}
+{% block page_styles %}<link rel="stylesheet" href="{% static 'polskiflow/interaction.css' %}?shell={{ pwa_shell_version }}">{% endblock %}
 {% block content %}
   {% url "practice-hub" as practice_url %}
   {% translate "Практика" as practice_label %}
@@ -30,40 +31,22 @@
   {% if c1_c2_fallback_level %}
     <p class="level-fallback-notice" role="status">{% translate "Тренажёры для уровней C1–C2 ещё в разработке — пока показываем практику B2." %}</p>
   {% endif %}
-  <details class="exercise-support level-exercise-options">
-    {% include "partials/other_exercises_summary.html" %}
-    <nav class="listening-level-switcher" aria-label="{% translate "Уровень практики" %}">
-      <a class="compact-button{% if active_interaction_level != 'all' %} secondary{% endif %}" href="{% url 'interaction-practice' %}?level=all"{% if active_interaction_level == 'all' %} aria-current="page"{% endif %}>{% translate "Все" %}</a>
-      {% for lvl in interaction_levels %}
-        <a class="compact-button{% if active_interaction_level != lvl %} secondary{% endif %}" href="{% url 'interaction-practice' %}?level={{ lvl }}"{% if active_interaction_level == lvl %} aria-current="page"{% endif %}>{{ lvl|ui_text }}</a>
-      {% endfor %}
-    </nav>
-  </details>
+  {% include "partials/interaction_task_picker.html" %}
+  {% if error %}<div class="card interaction-error" role="alert"><strong>{% translate "Ответ не проверен" %}</strong><p>{{ error|ui_text }}</p></div>{% endif %}
 
-  <details class="exercise-support interaction-note">
-    <summary>{% include "components/icon.html" with name="shield" %}<strong>{% translate "Как работает тренажёр" %}</strong>{% include "components/icon.html" with name="chevron" %}</summary>
-    <p>{% translate "Здесь проверяется выбор ответа в конкретной ситуации. Это практика с прозрачными объяснениями, а не экзамен, сертификат или полная оценка языкового уровня." %}</p>
-  </details>
-
+  <div class="interaction-workspace">
   {% if speaking_scenarios %}
-  <section class="speaking-practice" id="speaking-practice" aria-labelledby="speaking-title">
-    <header class="section-heading interaction-sequence-heading">
-      <div><p class="eyebrow">{% if active_interaction_level == "B1" %}{% translate "Устная часть B1" %}{% elif active_interaction_level == "all" %}{% translate "Устная практика" %} · A1–B1{% else %}{% translate "Устная практика" %} {{ active_interaction_level|ui_text }}{% endif %}</p><h2 id="speaking-title">{% translate "Ответь вслух за 2–3 минуты" %}</h2></div>
-      <p class="muted">{% translate "45 секунд на план, затем запись и самостоятельная проверка." %}</p>
-    </header>
-    <details class="exercise-support speaking-privacy-note">
-      <summary>{% include "components/icon.html" with name="shield" %}<strong>{% translate "Запись остаётся на устройстве" %}</strong>{% include "components/icon.html" with name="chevron" %}</summary>
-      <p>{% translate "Браузер использует микрофон только после твоего разрешения. Аудио не загружается на сервер и не оценивается автоматически. Сохранение в локальную историю всегда требует отдельного нажатия." %}</p>
-    </details>
-    <div class="interaction-list">
+  <section class="speaking-practice interaction-task-group" id="speaking-practice" aria-label="{% if active_interaction_level == "B1" %}{% translate "Устная часть B1" %}{% elif active_interaction_level == "all" %}{% translate "Устная практика" %}{% else %}{% translate "Устная практика" %} {{ active_interaction_level|ui_text }}{% endif %}">
+    <div class="interaction-list interaction-task-group">
       {% for scenario in speaking_scenarios %}
-        <article class="card interaction-card speaking-card" id="speaking-{{ scenario.id }}" data-speaking-card data-preparation-seconds="{{ scenario.preparation_seconds }}" data-response-seconds="{{ scenario.response_seconds }}">
+        <article class="card interaction-card speaking-card interaction-task{% if scenario.id == default_task_id %} is-default-task{% endif %}{% if forloop.first %} is-first-speaking{% endif %}" id="speaking-{{ scenario.id }}" tabindex="-1" data-speaking-card data-preparation-seconds="{{ scenario.preparation_seconds }}" data-response-seconds="{{ scenario.response_seconds }}">
           <header><span>{{ scenario.level|ui_text }}</span><span>{% translate "Говорение" %}</span><span>{% translate "до 3 минут" %}</span></header>
-          <h3>{{ scenario.title|ui_text }}</h3>
+          <h2>{{ scenario.title|ui_text }}</h2>
           <p lang="pl">{{ scenario.situation|ui_text }}</p>
           <p class="interaction-free-task" lang="pl"><strong>Zadanie:</strong> {{ scenario.task|ui_text }}</p>
           {% include "partials/speaking_visual_dialogue.html" with task=scenario dialogue_id=scenario.id %}
           <div class="speaking-outline"><strong>{% translate "План ответа" %}</strong><ol>{% for item in scenario.outline %}<li>{{ item|ui_text }}</li>{% endfor %}</ol></div>
+          <p class="muted">{% translate "45 секунд на план, затем запись и самостоятельная проверка." %}</p>
           <div class="speaking-timer" role="timer" aria-live="off"><span data-timer-label>{% translate "Подготовка" %}</span><strong data-timer>00:45</strong></div>
           <div class="speaking-controls">
             <button class="compact-button" type="button" data-start-preparation>{% translate "Начать подготовку" %}</button>
@@ -81,20 +64,14 @@
         </article>
       {% endfor %}
     </div>
-    <section class="card speaking-history" aria-labelledby="speaking-history-title">
-      <div><p class="eyebrow">{% translate "Только на этом устройстве" %}</p><h3 id="speaking-history-title">{% translate "История устных ответов" %}</h3><p class="muted">{% translate "До 10 записей в браузере. Они не синхронизируются и удаляются вместе с данными сайта." %}</p></div>
-      <p class="muted" data-speaking-history-empty>{% translate "Сохранённых записей пока нет." %}</p>
-      <p class="muted" data-speaking-history-warning role="status" hidden>{% translate "Некоторые локальные записи не удалось открыть. Они сохранены в браузере." %}</p>
-      <div data-speaking-history-list></div>
-    </section>
   </section>
   {% endif %}
 
-  {% if error %}<div class="card interaction-error" role="alert"><strong>{% translate "Ответ не проверен" %}</strong><p>{{ error|ui_text }}</p></div>{% endif %}
 
-  <div class="interaction-list">
+
+  <div class="interaction-list interaction-task-group">
     {% for scenario in scenarios %}
-      <article class="card interaction-card" id="scenario-{{ scenario.id }}">
+      <article class="card interaction-card interaction-task{% if scenario.id == default_task_id %} is-default-task{% endif %}" id="scenario-{{ scenario.id }}" tabindex="-1">
         <header><span>{{ scenario.level|ui_text }}</span><span>{% if scenario.mode == "Медиация" %}{% translate "Передай смысл" %}{% else %}{{ scenario.mode|ui_text }}{% endif %}</span></header>
         <h2>{{ scenario.title|ui_text }}</h2>
         <p>{{ scenario.situation|ui_text }}</p>
@@ -130,16 +107,13 @@
     {% endfor %}
   </div>
 
-  <header class="section-heading interaction-sequence-heading">
-    <div><p class="eyebrow">{% translate "Новый формат" %}</p><h2>{% translate "Собери ответ по смысловым шагам" %}</h2></div>
-    <p class="muted">{% translate "Каждый блок нужен один раз. Выбери, что будет первым, вторым и третьим." %}</p>
-  </header>
-  <div class="interaction-list">
+  <div class="interaction-list interaction-task-group">
     {% for scenario in sequence_scenarios %}
-      <article class="card interaction-card" id="scenario-{{ scenario.id }}">
+      <article class="card interaction-card interaction-task{% if scenario.id == default_task_id %} is-default-task{% endif %}" id="scenario-{{ scenario.id }}" tabindex="-1">
         <header><span>{{ scenario.level|ui_text }}</span><span>{{ scenario.mode|ui_text }}</span><span>{% translate "Последовательность" %}</span></header>
         <h2>{{ scenario.title|ui_text }}</h2>
         <p>{{ scenario.situation|ui_text }}</p>
+        <p class="muted">{% translate "Каждый блок нужен один раз. Выбери, что будет первым, вторым и третьим." %}</p>
         <form method="post" action="{% url 'interaction-practice' %}{% if requested_level_query %}?level={{ requested_level_query }}{% endif %}#scenario-{{ scenario.id }}">
           {% csrf_token %}
           <input type="hidden" name="scenario_id" value="{{ scenario.id }}">
@@ -181,17 +155,14 @@
   </div>
 
   {% if free_production_scenarios %}
-  <header class="section-heading interaction-sequence-heading" id="free-production">
-    <div><p class="eyebrow">{% translate "Свободная практика" %}</p><h2>{% translate "Сформулируй ответ самостоятельно" %}</h2></div>
-    <p class="muted">{% translate "Черновик остаётся только в этом браузере. Он не отправляется на сервер и не оценивается автоматически." %}</p>
-  </header>
-  <div class="interaction-list">
+  <div class="interaction-list interaction-task-group" id="free-production">
     {% for scenario in free_production_scenarios %}
-      <article class="card interaction-card interaction-free-practice" id="free-{{ scenario.id }}">
+      <article class="card interaction-card interaction-free-practice interaction-task{% if scenario.id == default_task_id %} is-default-task{% endif %}{% if forloop.first %} is-first-free{% endif %}" id="free-{{ scenario.id }}" tabindex="-1">
         <header><span>{{ scenario.level|ui_text }}</span><span>{{ scenario.mode|ui_text }}</span><span>{% translate "Свободный ответ" %}</span></header>
         <h2>{{ scenario.title|ui_text }}</h2>
         <p>{{ scenario.situation|ui_text }}</p>
         <p class="interaction-free-task"><strong>{% translate "Задание:" %}</strong> {{ scenario.task|ui_text }}</p>
+        <p class="muted">{% translate "Черновик остаётся только в этом браузере. Он не отправляется на сервер и не оценивается автоматически." %}</p>
         <label for="free-draft-{{ scenario.id }}">{% translate "Твой черновик" %}</label>
         <textarea id="free-draft-{{ scenario.id }}" rows="7" data-interaction-draft="{{ scenario.id }}" aria-describedby="free-status-{{ scenario.id }}"></textarea>
         <div class="writing-draft-meta" id="free-status-{{ scenario.id }}">
@@ -208,10 +179,50 @@
     {% endfor %}
   </div>
   {% endif %}
+  </div>
+  <div class="interaction-support-stack">
+<details class="exercise-support level-exercise-options">
+    <summary>{% include "components/icon.html" with name="settings" %}<strong>{% translate "Уровень практики" %}</strong>{% include "components/icon.html" with name="chevron" %}</summary>
+    <nav class="listening-level-switcher" aria-label="{% translate "Уровень практики" %}">
+      <a class="compact-button{% if active_interaction_level != 'all' %} secondary{% endif %}" href="{% url 'interaction-practice' %}?level=all"{% if active_interaction_level == 'all' %} aria-current="page"{% endif %}>{% translate "Все" %}</a>
+      {% for lvl in interaction_levels %}
+        <a class="compact-button{% if active_interaction_level != lvl %} secondary{% endif %}" href="{% url 'interaction-practice' %}?level={{ lvl }}"{% if active_interaction_level == lvl %} aria-current="page"{% endif %}>{{ lvl|ui_text }}</a>
+      {% endfor %}
+    </nav>
+  </details>
+
+  <details class="exercise-support interaction-note">
+    <summary>{% include "components/icon.html" with name="shield" %}<strong>{% translate "Как работает тренажёр" %}</strong>{% include "components/icon.html" with name="chevron" %}</summary>
+    <p>{% translate "Здесь проверяется выбор ответа в конкретной ситуации. Это практика с прозрачными объяснениями, а не экзамен, сертификат или полная оценка языкового уровня." %}</p>
+  </details>
+  {% if speaking_scenarios %}
+    <details class="exercise-support speaking-privacy-note">
+      <summary>{% include "components/icon.html" with name="shield" %}<strong>{% translate "Запись остаётся на устройстве" %}</strong>{% include "components/icon.html" with name="chevron" %}</summary>
+      <p>{% translate "Браузер использует микрофон только после твоего разрешения. Аудио не загружается на сервер и не оценивается автоматически. Сохранение в локальную историю всегда требует отдельного нажатия." %}</p>
+    </details>
+    <details class="exercise-support speaking-history">
+      <summary>{% include "components/icon.html" with name="clock" %}<strong>{% translate "История устных ответов" %}</strong>{% include "components/icon.html" with name="chevron" %}</summary><p class="muted">{% translate "До 10 записей в браузере. Они не синхронизируются и удаляются вместе с данными сайта." %}</p>
+      <p class="muted" data-speaking-history-empty>{% translate "Сохранённых записей пока нет." %}</p>
+      <p class="muted" data-speaking-history-warning role="status" hidden>{% translate "Некоторые локальные записи не удалось открыть. Они сохранены в браузере." %}</p>
+      <div data-speaking-history-list></div>
+    </details>
+  {% endif %}
+  </div>
 {% endblock %}
 {% block scripts %}
 <script src="{% static 'polskiflow/speaking-dialogue.js' %}?shell={{ pwa_shell_version }}" defer></script>
   <script>
+    document.querySelectorAll("[data-interaction-picker] a").forEach(link => {
+      link.addEventListener("click", event => {
+        if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+        requestAnimationFrame(() => {
+          const target = document.getElementById(link.hash.slice(1));
+          if (!target || location.hash !== link.hash) return;
+          link.closest("details").open = false;
+          window.LingoFlowScroll?.reveal(target, {position: "anchor", focus: event.detail === 0});
+        });
+      });
+    });
     (function () {
   const ui = (typeof window !== "undefined" && window.PolskiFlowI18n?.t) || ((text, ...values) => Array.isArray(text) ? text.map((part, i) => part + (values[i] ?? "")).join("") : text);
 

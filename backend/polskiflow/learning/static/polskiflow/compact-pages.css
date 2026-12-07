@@ -1,0 +1,25 @@
+.privacy-page .reading-copy { min-width: 0; overflow-wrap: anywhere; }
+.privacy-page .reading-copy dd { margin-inline-start: 1rem; }
+@media (max-width: 560px) {
+  .privacy-page .theme-control-guest {
+    position: static;
+    display: flex;
+    justify-content: flex-end;
+    margin: .65rem 1rem 0;
+  }
+  .privacy-page .page-shell { padding-top: .75rem; }
+  .course-design .topic-lessons .task-card-row > .task-card {
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: .55rem;
+    padding: .65rem;
+  }
+  .course-design .topic-lessons .task-card-row > .task-card .task-icon { width: 1.8rem; border-radius: .55rem; }
+  .course-design .topic-lessons .task-card-row > .task-card .task-arrow { display: none; }
+  .course-design .topic-lessons .task-card-row:has(> form) > .task-card { padding-inline-end: calc(44px + .8rem); }
+  .course-design .topic-lessons .task-card-row > form { inset-inline-end: .4rem; margin: 0; }
+  .course-design .topic-lessons .bookmark-icon-button { width: 44px; height: 44px; min-height: 44px; }
+}
+@media (max-width: 360px) {
+  .course-design .topic-lessons .task-card-row > .task-card { grid-template-columns: minmax(0, 1fr); }
+  .course-design .topic-lessons .task-card-row > .task-card .task-icon { display: none; }
+}

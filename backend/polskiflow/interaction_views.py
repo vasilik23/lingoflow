@@ -106,14 +106,22 @@ def interaction_practice(request: HttpRequest) -> HttpResponse:
             return items
         return tuple(item for item in items if item.level == active_level)
 
+    scenarios = _for_level(SCENARIOS)
+    sequence_scenarios = _for_level(SEQUENCE_SCENARIOS)
+    free_production_scenarios = _for_level(FREE_PRODUCTION_SCENARIOS)
+    speaking_scenarios = _for_level(SPEAKING_SCENARIOS)
+    visible_tasks = (*speaking_scenarios, *scenarios, *sequence_scenarios, *free_production_scenarios)
+    default_task = result["scenario"] if result else next(iter(visible_tasks), None)
+
     return render(
         request,
         "interaction.html",
         {
-            "scenarios": _for_level(SCENARIOS),
-            "sequence_scenarios": _for_level(SEQUENCE_SCENARIOS),
-            "free_production_scenarios": _for_level(FREE_PRODUCTION_SCENARIOS),
-            "speaking_scenarios": _for_level(SPEAKING_SCENARIOS),
+            "scenarios": scenarios,
+            "sequence_scenarios": sequence_scenarios,
+            "free_production_scenarios": free_production_scenarios,
+            "speaking_scenarios": speaking_scenarios,
+            "default_task_id": default_task.id if default_task else "",
             "interaction_levels": INTERACTION_LEVELS,
             "active_interaction_level": active_level,
             "interaction_course_level": course_level,

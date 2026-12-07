@@ -1,6 +1,8 @@
 {% extends "server_translated_base.html" %}
-{% load i18n ui %}
+{% load static i18n ui %}
 {% block title %}{% translate "Приватность и данные · LingoFlow" %}{% endblock %}
+{% block body_class %}privacy-page{% endblock %}
+{% block page_styles %}<link rel="stylesheet" href="{% static 'polskiflow/compact-pages.css' %}?shell={{ pwa_shell_version }}">{% endblock %}
 {% block content %}
   <header class="content-header"><div><p class="eyebrow">{% translate "Прозрачность" %}</p><h1>{% translate "Приватность и данные" %}</h1><p class="muted">{% translate "Какие данные использует LingoFlow, зачем они нужны и чем ты можешь управлять." %}</p></div></header>
 

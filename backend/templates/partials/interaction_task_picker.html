@@ -1,0 +1,32 @@
+{% load i18n ui %}
+{% if speaking_scenarios or scenarios or sequence_scenarios or free_production_scenarios %}
+<details class="exercise-support interaction-task-picker" data-interaction-picker>
+  {% include "partials/other_exercises_summary.html" %}
+  <div class="interaction-task-index">
+    {% if speaking_scenarios %}
+    <section>
+      <h2>{% translate "Ответь вслух за 2–3 минуты" %}</h2>
+      <ul>{% for scenario in speaking_scenarios %}<li><a href="#speaking-{{ scenario.id }}"><span>{{ scenario.title|ui_text }}</span><span class="level-badge">{{ scenario.level|ui_text }}</span></a></li>{% endfor %}</ul>
+    </section>
+    {% endif %}
+    {% if scenarios %}
+    <section>
+      <h2>{% translate "Общение и медиация" %}</h2>
+      <ul>{% for scenario in scenarios %}<li><a href="#scenario-{{ scenario.id }}"><span>{{ scenario.title|ui_text }}</span><span class="level-badge">{{ scenario.level|ui_text }}</span></a></li>{% endfor %}</ul>
+    </section>
+    {% endif %}
+    {% if sequence_scenarios %}
+    <section>
+      <h2>{% translate "Собери ответ по смысловым шагам" %}</h2>
+      <ul>{% for scenario in sequence_scenarios %}<li><a href="#scenario-{{ scenario.id }}"><span>{{ scenario.title|ui_text }}</span><span class="level-badge">{{ scenario.level|ui_text }}</span></a></li>{% endfor %}</ul>
+    </section>
+    {% endif %}
+    {% if free_production_scenarios %}
+    <section>
+      <h2>{% translate "Сформулируй ответ самостоятельно" %}</h2>
+      <ul>{% for scenario in free_production_scenarios %}<li><a href="#free-{{ scenario.id }}"><span>{{ scenario.title|ui_text }}</span><span class="level-badge">{{ scenario.level|ui_text }}</span></a></li>{% endfor %}</ul>
+    </section>
+    {% endif %}
+  </div>
+</details>
+{% endif %}

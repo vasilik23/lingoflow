@@ -1,6 +1,7 @@
 {% extends "base.html" %}
-{% load i18n ui %}
+{% load static i18n ui %}
 {% block title %}{% translate "Курс · LingoFlow" %}{% endblock %}
+{% block page_styles %}<link rel="stylesheet" href="{% static 'polskiflow/compact-pages.css' %}?shell={{ pwa_shell_version }}">{% endblock %}
 {% block content %}
 <div class="course-design">
   {% url 'practice-hub' as practice_url %}
