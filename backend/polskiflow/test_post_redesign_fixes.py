@@ -293,6 +293,17 @@ class PostRedesignUxFlowTests(TestCase):
                     self.assertContains(response, 'data-listening-switch="b2-listening"')
                     self.assertNotContains(response, "level-fallback-notice")
 
+    def test_other_exercises_are_collapsed_by_default_in_both_trainers(self):
+        for lang, label in (("ru", "Другие упражнения"), ("pl", "Inne ćwiczenia"), ("en", "Other exercises")):
+            self.client.cookies[settings.LANGUAGE_COOKIE_NAME] = lang
+            for path in ("/listening/", "/interaction/", "/interaction/?level=A2"):
+                with self.subTest(lang=lang, path=path):
+                    response = self.client.get(path)
+                    self.assertContains(response, '<details class="exercise-support level-exercise-options">', count=1)
+                    self.assertContains(response, f"<strong>{label}</strong>", html=True)
+                    if path == "/listening/":
+                        self.assertContains(response, 'class="listening-heading-text"', count=3)
+
     def test_interaction_respects_profile_level_updates_headings_and_back_to_course_link(self):
         with patch("polskiflow.interaction_views.load_profile_level", return_value="A1"):
             a1 = self.client.get("/interaction/")

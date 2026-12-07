@@ -18,11 +18,14 @@
   {% if c1_c2_fallback_level %}
     <p class="level-fallback-notice" role="status">{% translate "Тренажёры для уровней C1–C2 ещё в разработке — пока показываем практику B2." %}</p>
   {% endif %}
-  <nav class="listening-level-switcher" aria-label="{% translate "Уровень аудирования" %}">
-    <a class="compact-button{% if listening_active_section != 'a1-a2-listening' and listening_active_section != 'listening-words' %} secondary{% endif %}" href="#a1-a2-listening" data-listening-switch="a1-a2-listening"{% if listening_active_section == 'a1-a2-listening' or listening_active_section == 'listening-words' %} aria-current="location"{% endif %}>A1–A2</a>
-    <a class="compact-button{% if listening_active_section != 'b1-listening' %} secondary{% endif %}" href="#b1-listening" data-listening-switch="b1-listening"{% if listening_active_section == 'b1-listening' %} aria-current="location"{% endif %}>B1</a>
-    <a class="compact-button{% if listening_active_section != 'b2-listening' %} secondary{% endif %}" href="#b2-listening" data-listening-switch="b2-listening"{% if listening_active_section == 'b2-listening' %} aria-current="location"{% endif %}>B2</a>
-  </nav>
+  <details class="exercise-support level-exercise-options">
+    {% include "partials/other_exercises_summary.html" %}
+    <nav class="listening-level-switcher" aria-label="{% translate "Уровень аудирования" %}">
+      <a class="compact-button{% if listening_active_section != 'a1-a2-listening' and listening_active_section != 'listening-words' %} secondary{% endif %}" href="#a1-a2-listening" data-listening-switch="a1-a2-listening"{% if listening_active_section == 'a1-a2-listening' or listening_active_section == 'listening-words' %} aria-current="location"{% endif %}>A1–A2</a>
+      <a class="compact-button{% if listening_active_section != 'b1-listening' %} secondary{% endif %}" href="#b1-listening" data-listening-switch="b1-listening"{% if listening_active_section == 'b1-listening' %} aria-current="location"{% endif %}>B1</a>
+      <a class="compact-button{% if listening_active_section != 'b2-listening' %} secondary{% endif %}" href="#b2-listening" data-listening-switch="b2-listening"{% if listening_active_section == 'b2-listening' %} aria-current="location"{% endif %}>B2</a>
+    </nav>
+  </details>
   {% if submitted %}
     <section class="card listening-result" aria-live="polite"><strong>{{ score|ui_text }} / {{ listening_items|length|ui_text }}</strong><span>{% if score == listening_items|length %}{% translate "Все слова распознаны" %}{% else %}{% translate "Можно прослушать ещё раз и повторить" %}{% endif %}</span></section>
   {% endif %}
@@ -31,7 +34,7 @@
     <input type="hidden" name="b2_attempt" value="{{ b2_state }}">
     <input type="hidden" name="active_section" data-listening-active value="{{ listening_active_section }}">
     <section class="card listening-dialogue" data-listening-level id="a1-a2-listening" tabindex="-1" aria-labelledby="dialogue-title">
-      <header class="listening-level-summary"><h2 id="dialogue-title"><span class="level-badge">{{ dialogue.level|ui_text }}</span> {{ dialogue.title|ui_text }}</h2></header>
+      <header class="listening-level-summary"><h2 id="dialogue-title"><span class="level-badge">{{ dialogue.level|ui_text }}</span><span class="listening-heading-text">{{ dialogue.title|ui_text }}</span></h2></header>
       <p class="listening-format-link"><a href="#listening-words">{% translate "A1 · отдельные слова" %}</a></p>
       {{ dialogue.media|json_script:"dialogue-listening-media" }}
       {{ dialogue.lines|json_script:"listening-dialogue-lines" }}
@@ -65,7 +68,7 @@
       <p class="muted listening-audio-note">{% translate "Нейросетевая польская озвучка Piper. Это учебный аудиофайл, не запись диктора." %}</p>
     </section>
     <section class="card listening-dialogue" data-listening-level id="b1-listening" tabindex="-1" aria-labelledby="b1-listening-title">
-      <header class="listening-level-summary"><h2 id="b1-listening-title"><span class="level-badge">{{ b1_listening.level|ui_text }}</span> {{ b1_listening.title|ui_text }}</h2></header>
+      <header class="listening-level-summary"><h2 id="b1-listening-title"><span class="level-badge">{{ b1_listening.level|ui_text }}</span><span class="listening-heading-text" lang="pl">{{ b1_listening.title|ui_text }}</span></h2></header>
       {{ b1_listening.media|json_script:"b1-listening-media" }}
       {{ b1_listening.lines|json_script:"b1-listening-lines" }}
       <div class="listening-dialogue-player" data-b1-player data-media-id="b1-listening-media" hidden>
@@ -94,7 +97,7 @@
       <p class="muted listening-audio-note">{% translate "Нейросетевая польская озвучка Piper. Это учебный аудиофайл, не запись диктора." %}</p>
     </section>
     <section class="card listening-dialogue" data-listening-level id="b2-listening" tabindex="-1" aria-labelledby="b2-listening-title">
-      <header class="listening-level-summary"><h2 id="b2-listening-title"><span class="level-badge">{{ b2_listening.level|ui_text }}</span> {{ b2_listening.title|ui_text }}</h2></header>
+      <header class="listening-level-summary"><h2 id="b2-listening-title"><span class="level-badge">{{ b2_listening.level|ui_text }}</span><span class="listening-heading-text" lang="pl">{{ b2_listening.title|ui_text }}</span></h2></header>
       {{ b2_listening.media|json_script:"b2-listening-media" }}
       {{ b2_listening.lines|json_script:"b2-listening-lines" }}
       <div class="listening-dialogue-player" data-b2-player data-media-id="b2-listening-media" hidden>

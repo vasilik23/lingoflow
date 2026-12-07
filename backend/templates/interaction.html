@@ -30,12 +30,15 @@
   {% if c1_c2_fallback_level %}
     <p class="level-fallback-notice" role="status">{% translate "Тренажёры для уровней C1–C2 ещё в разработке — пока показываем практику B2." %}</p>
   {% endif %}
-  <nav class="listening-level-switcher" aria-label="{% translate "Уровень практики" %}">
-    <a class="compact-button{% if active_interaction_level != 'all' %} secondary{% endif %}" href="{% url 'interaction-practice' %}?level=all"{% if active_interaction_level == 'all' %} aria-current="page"{% endif %}>{% translate "Все" %}</a>
-    {% for lvl in interaction_levels %}
-      <a class="compact-button{% if active_interaction_level != lvl %} secondary{% endif %}" href="{% url 'interaction-practice' %}?level={{ lvl }}"{% if active_interaction_level == lvl %} aria-current="page"{% endif %}>{{ lvl|ui_text }}</a>
-    {% endfor %}
-  </nav>
+  <details class="exercise-support level-exercise-options">
+    {% include "partials/other_exercises_summary.html" %}
+    <nav class="listening-level-switcher" aria-label="{% translate "Уровень практики" %}">
+      <a class="compact-button{% if active_interaction_level != 'all' %} secondary{% endif %}" href="{% url 'interaction-practice' %}?level=all"{% if active_interaction_level == 'all' %} aria-current="page"{% endif %}>{% translate "Все" %}</a>
+      {% for lvl in interaction_levels %}
+        <a class="compact-button{% if active_interaction_level != lvl %} secondary{% endif %}" href="{% url 'interaction-practice' %}?level={{ lvl }}"{% if active_interaction_level == lvl %} aria-current="page"{% endif %}>{{ lvl|ui_text }}</a>
+      {% endfor %}
+    </nav>
+  </details>
 
   <details class="exercise-support interaction-note">
     <summary>{% include "components/icon.html" with name="shield" %}<strong>{% translate "Как работает тренажёр" %}</strong>{% include "components/icon.html" with name="chevron" %}</summary>

@@ -1339,7 +1339,8 @@ nav.reading-audio-actions { margin-bottom: 1rem; }
 .listening-level-summary { cursor: pointer; list-style: none; }
 .listening-level-summary::-webkit-details-marker { display: none; }
 .listening-level-summary h2 { display: flex; align-items: center; flex-wrap: wrap; gap: .55rem; margin: 0; font-size: 1.05rem; line-height: 1.5; }
-.listening-level-summary h2 > span:last-child { margin-left: auto; }
+.listening-level-summary h2:has(.listening-heading-text) { display: grid; grid-template-columns: max-content minmax(0, 1fr); align-items: start; }
+.listening-heading-text { min-inline-size: 0; overflow-wrap: anywhere; }
 [data-listening-level][open] > .listening-level-summary { margin-bottom: 1rem; }
 .listening-word-level > fieldset { margin-top: 1rem; box-shadow: none; }
 .reading-audio-actions a[aria-current="location"] { color: var(--primary-dark); border-color: var(--primary); background: var(--primary-soft); }
@@ -2562,6 +2563,12 @@ section.run-review > h2, .run-review-source > h2 { font-size: 1.1rem; }
 .b1-inline-link { display: inline-flex; align-items: center; gap: .35rem; }
 .b1-inline-link .ui-icon { width: .95rem; height: .95rem; flex: none; }
 .exam-writing-sets { gap: var(--segment-gap); margin-bottom: 1rem; }
+
+.level-exercise-options { margin-block: 0 .85rem; }
+.level-exercise-options .listening-level-switcher {
+  display: flex; padding: .5rem .7rem; margin: 0;
+  border: 0; border-top: 1px solid var(--line); border-radius: 0; background: transparent;
+}
 
 .level-fallback-notice {
   margin: 0 0 1rem; padding: .75rem 1rem;
