@@ -183,7 +183,7 @@ class SpanishCafePilotTests(TestCase):
                     due = self.get("done")
                     self.assertContains(due, review)
                     self.assertContains(due, reviewed)
-                    self.assertContains(due, '<p lang="es">Un café con leche, por favor.</p>', html=True)
+                    self.assertContains(due, '<p class="review-revealed-phrase" lang="es">Un café con leche, por favor.</p>', html=True)
 
     def test_finish_leaves_separate_explicit_phrase_save(self):
         self.assert_phase(self.post("start", "0"), "write")

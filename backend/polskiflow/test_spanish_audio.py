@@ -111,7 +111,7 @@ class SpanishRecordingViewTests(TestCase):
                     with patch("polskiflow.spanish_pilot.timezone.localdate", return_value=later):
                         screen = self.client.get(path + "?phase=review", follow=True)
                         html = screen.content.decode()
-                        start = html.index('<details class="study-answer">')
+                        start = html.index('<details class="study-answer review-reveal">')
                         end = html.index("</details>", start)
                         answer = html[start:end]
                         for speed in ("normal", "slow"):
