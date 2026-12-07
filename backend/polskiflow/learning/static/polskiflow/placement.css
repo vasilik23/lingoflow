@@ -1,0 +1,60 @@
+.placement-flow {
+  display: grid;
+  gap: .75rem;
+  max-width: 42rem;
+  margin-inline: auto;
+  scroll-margin-block-start: 5rem;
+}
+.placement-flow > .practice-screen-header { margin: 0; }
+.placement-flow :is(.placement-card, .placement-disclosure) {
+  min-width: 0;
+  padding: clamp(.85rem, 3.5vw, 1.25rem);
+}
+.placement-flow .placement-card { display: grid; gap: .85rem; }
+.placement-flow .placement-card > :is(h2, p), .placement-flow .placement-meter { margin: 0; }
+.placement-flow .placement-question { display: grid; gap: .38rem; }
+.placement-flow .placement-question legend { padding: 0 0 .45rem; }
+.placement-flow .placement-option {
+  align-items: center;
+  min-height: 44px;
+  padding: .5rem .65rem;
+  border: 1px solid var(--line);
+  border-radius: .75rem;
+  background: var(--surface-soft);
+  cursor: pointer;
+}
+.placement-flow .placement-option input[type="radio"] { margin: 0; }
+.placement-flow .placement-option:has(input:checked) {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+}
+.placement-flow .placement-option:has(input:focus-visible) {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+.placement-flow .placement-actions { display: grid; gap: .45rem; }
+.placement-flow .placement-actions > * { margin: 0; }
+.placement-flow .placement-restart { justify-self: start; }
+.placement-flow .placement-disclosure summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .6rem;
+  min-height: 44px;
+  margin-block: -.35rem;
+  font-weight: 750;
+  list-style: none;
+  cursor: pointer;
+}
+.placement-flow .placement-disclosure summary::-webkit-details-marker { display: none; }
+.placement-flow .placement-disclosure summary .ui-icon { flex: 0 0 1rem; width: 1rem; height: 1rem; }
+.placement-flow .placement-disclosure[open] summary .ui-icon { transform: rotate(90deg); }
+.placement-flow .placement-disclosure-body { display: grid; gap: .65rem; margin-top: .65rem; }
+.placement-flow .placement-disclosure-body > * { margin-block: 0; }
+.placement-flow .placement-scores { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 4.5rem), 1fr)); gap: .4rem; }
+.placement-flow .placement-scores > div { padding: .45rem; border-radius: .65rem; background: var(--surface-soft); text-align: center; }
+.placement-flow .placement-scores dd { margin: 0; color: var(--muted); }
+.placement-flow .placement-answers { padding-inline-start: 1.4rem; }
+.placement-flow .placement-review p { margin: .25rem 0 0; }
+.placement-flow .placement-review:last-child { padding-bottom: 0; border-bottom: 0; }
+.placement-flow .placement-review-status { color: var(--muted); font-size: .85rem; }

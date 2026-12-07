@@ -6,6 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#F7F7F9">
     <link rel="stylesheet" href="{% static 'polskiflow/app.css' %}?shell={{ pwa_shell_version }}">
+    {% block page_styles %}{% endblock %}
     <script>
       (function () {
         const storageKey = "polskiflow-theme";
