@@ -1,7 +1,7 @@
 {% load i18n ui %}
 {% if review_saved == False %}<div class="card feedback save-error" role="alert">{% if review_stale %}{% translate "Расписание уже изменилось. Обнови тренировку перед следующей оценкой." %}{% else %}{% translate "Не удалось подтвердить сохранение. Ответ остаётся здесь; повтори оценку или обнови тренировку." %}{% endif %}</div>{% endif %}
-<div class="progress-label">{% translate "Слово" %} {{ index|add:1|ui_text }} {% translate "из" %} {{ total|ui_text }}</div>
-<div class="lesson-progress"><span style="--value: {% widthratio index|add:1 total 100 %}%"></span></div>
+<div class="review-progress"><div class="progress-label">{% translate "Слово" %} {{ index|add:1|ui_text }} {% translate "из" %} {{ total|ui_text }}</div>
+<div class="lesson-progress"><span style="--value: {% widthratio index|add:1 total 100 %}%"></span></div></div>
 <section class="card question-card practice-card">
   <p class="eyebrow">{{ question.instruction|ui_text }}</p>
   <h2>{{ question.prompt|learning_text }}</h2>
@@ -22,7 +22,7 @@
     {% csrf_token %}<input type="hidden" name="review_state" value="{{ review_state }}"><input type="hidden" name="action" value="next"><input type="hidden" name="index" value="{{ index }}"><input type="hidden" name="score" value="{{ score }}">{% if not question.typed and not question.recall %}<input type="hidden" name="selected" value="{{ selected }}">{% endif %}
     <fieldset class="review-quality"><legend>{% if question.recall or answer_correct or not question.typed and selected == question.correct %}{% translate "Насколько легко вспомнилось слово?" %}{% else %}{% translate "Это слово вернётся завтра" %}{% endif %}</legend>
       {% if question.recall or answer_correct or not question.typed and selected == question.correct %}
-        <button type="submit" name="quality" value="again">{% translate "Снова · 1 день" %}</button><button type="submit" name="quality" value="hard">{% translate "Трудно" %}</button><button type="submit" name="quality" value="good">{% translate "Хорошо" %}</button><button type="submit" name="quality" value="easy">{% translate "Легко" %}</button>
+        <button class="secondary" type="submit" name="quality" value="again">{% translate "Снова · 1 день" %}</button><button class="secondary" type="submit" name="quality" value="hard">{% translate "Трудно" %}</button><button type="submit" name="quality" value="good">{% translate "Хорошо" %}</button><button class="secondary" type="submit" name="quality" value="easy">{% translate "Легко" %}</button>
       {% else %}
         <button type="submit" name="quality" value="again">{% if index|add:1 == total %}{% translate "Завершить" %}{% else %}{% translate "Следующее слово →" %}{% endif %}</button>
       {% endif %}
