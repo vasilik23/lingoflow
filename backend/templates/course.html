@@ -25,52 +25,59 @@
   {% if diagnostic_level_applied %}
     <p class="save-success" role="status">{% translate "Уровень" %} {{ selected_level|ui_text }} {% translate "сохранён в профиле. Курс и библиотека теперь открываются с него." %}</p>
   {% endif %}
-  <details class="card filter-panel"{% if catalog_filters_active %} open{% endif %}>
-    <summary>{% translate "Фильтры" %}</summary>
-  <form class="catalog-filters" method="get" action="{% url 'course' %}" role="search">
-    <input type="hidden" name="level" value="{{ selected_level }}">
-    <div class="catalog-search-field">
-      <label for="catalog-search">{% translate "Поиск по курсу" %}</label>
-      <input id="catalog-search" type="search" name="q" value="{{ catalog_filters.q }}" placeholder="{% translate "Например, путешествия или грамматика" %}">
-    </div>
-    <div class="catalog-filter-grid">
-      <label>{% translate "Тема" %}
-        <select name="topic">
-          <option value="">{% translate "Все темы" %}</option>
-          {% for topic in catalog_topic_options %}<option value="{{ topic.id }}"{% if catalog_filters.topic == topic.id %} selected{% endif %}>{{ topic.title|ui_text }}</option>{% endfor %}
-        </select>
-      </label>
-      <label>{% translate "Тип урока" %}
-        <select name="kind">
-          <option value="">{% translate "Все типы" %}</option>
-          {% for value, label in catalog_kind_options %}<option value="{{ value }}"{% if catalog_filters.kind == value %} selected{% endif %}>{{ label|ui_text }}</option>{% endfor %}
-        </select>
-      </label>
-      <label>{% translate "Длительность" %}
-        <select name="duration">
-          <option value="">{% translate "Любая" %}</option>
-          <option value="short"{% if catalog_filters.duration == "short" %} selected{% endif %}>{% translate "До 10 минут" %}</option>
-          <option value="medium"{% if catalog_filters.duration == "medium" %} selected{% endif %}>{% translate "11–20 минут" %}</option>
-          <option value="long"{% if catalog_filters.duration == "long" %} selected{% endif %}>{% translate "Больше 20 минут" %}</option>
-        </select>
-      </label>
-      <label>{% translate "Статус" %}
-        <select name="completion">
-          <option value="">{% translate "Любой" %}</option>
-          <option value="not-started"{% if catalog_filters.completion == "not-started" %} selected{% endif %}>{% translate "Не пройден" %}</option>
-          <option value="completed"{% if catalog_filters.completion == "completed" %} selected{% endif %}>{% translate "Пройден" %}</option>
-        </select>
-      </label>
-    </div>
-    <div class="catalog-filter-actions">
-      <button class="compact-button" type="submit">{% translate "Показать" %}</button>
-      {% if catalog_filters_active %}<a href="?level={{ selected_level }}">{% translate "Сбросить" %}</a>{% endif %}
-    </div>
-  </form>
-  </details>
   <div class="section-heading course-level-heading">
     <h2>{% translate "Темы и уроки" %}</h2>
     <span>{{ catalog_result_topic_label|ui_text }} · {{ catalog_result_lesson_label|ui_text }}</span>
+  </div>
+  <div class="course-filter-controls">
+    <details class="course-filter-disclosure">
+      <summary class="compact-button secondary">
+        {% translate "Фильтры" %}{% if catalog_filters_active %} · {{ catalog_filter_count }}{% endif %}
+        {% include "components/icon.html" with name="chevron" %}
+      </summary>
+      <form class="catalog-filters" method="get" action="{% url 'course' %}" role="search">
+        <input type="hidden" name="level" value="{{ selected_level }}">
+        <div class="catalog-search-field">
+          <label for="catalog-search">{% translate "Поиск по курсу" %}</label>
+          <input id="catalog-search" type="search" name="q" value="{{ catalog_filters.q }}" placeholder="{% translate "Например, путешествия или грамматика" %}">
+        </div>
+        <div class="catalog-filter-grid">
+          <label>{% translate "Тема" %}
+            <select name="topic">
+              <option value="">{% translate "Все темы" %}</option>
+              {% for topic in catalog_topic_options %}<option value="{{ topic.id }}"{% if catalog_filters.topic == topic.id %} selected{% endif %}>{{ topic.title|ui_text }}</option>{% endfor %}
+            </select>
+          </label>
+          <label>{% translate "Тип урока" %}
+            <select name="kind">
+              <option value="">{% translate "Все типы" %}</option>
+              {% for value, label in catalog_kind_options %}<option value="{{ value }}"{% if catalog_filters.kind == value %} selected{% endif %}>{{ label|ui_text }}</option>{% endfor %}
+            </select>
+          </label>
+          <label>{% translate "Длительность" %}
+            <select name="duration">
+              <option value="">{% translate "Любая" %}</option>
+              <option value="short"{% if catalog_filters.duration == "short" %} selected{% endif %}>{% translate "До 10 минут" %}</option>
+              <option value="medium"{% if catalog_filters.duration == "medium" %} selected{% endif %}>{% translate "11–20 минут" %}</option>
+              <option value="long"{% if catalog_filters.duration == "long" %} selected{% endif %}>{% translate "Больше 20 минут" %}</option>
+            </select>
+          </label>
+          <label>{% translate "Статус" %}
+            <select name="completion">
+              <option value="">{% translate "Любой" %}</option>
+              <option value="not-started"{% if catalog_filters.completion == "not-started" %} selected{% endif %}>{% translate "Не пройден" %}</option>
+              <option value="completed"{% if catalog_filters.completion == "completed" %} selected{% endif %}>{% translate "Пройден" %}</option>
+            </select>
+          </label>
+        </div>
+        <div class="catalog-filter-actions">
+          <button class="compact-button" type="submit">{% translate "Показать" %}</button>
+        </div>
+      </form>
+    </details>
+    {% if catalog_filters_active %}
+      <a class="compact-button secondary course-filter-reset" href="?level={{ selected_level }}">{% translate "Сбросить" %}</a>
+    {% endif %}
   </div>
   {% if course_topics|length > 1 %}
     <details class="exercise-support course-topic-index">
