@@ -2,14 +2,15 @@
 {% load i18n ui %}
 {% block title %}{% translate "Предварительная диагностика · LingoFlow" %}{% endblock %}
 {% block content %}
-  <header class="content-header diagnostic-header">
-    <div>
-      <p class="eyebrow">{% translate "Карта навыков" %}</p>
-      <h1>{% translate "Предварительная диагностика" %}</h1>
-      <p class="muted">{% translate "Оцени, что обычно можешь делать на польском. Это самооценка для выбора старта, а не тест уровня, экзамен или сертификат." %}</p>
-    </div>
-    <a class="compact-button secondary-link" href="{% url 'course' %}">{% translate "К курсу" %}</a>
-  </header>
+<div class="exercise-screen">
+  {% url 'practice-hub' as practice_url %}
+  {% url 'course' as course_url %}
+  {% translate "Практика" as practice_label %}
+  {% translate "Карта навыков" as page_eyebrow %}
+  {% translate "Предварительная диагностика" as page_title %}
+  {% translate "Оцени, что обычно можешь делать на польском. Это самооценка для выбора старта, а не тест уровня, экзамен или сертификат." as page_description %}
+  {% translate "К курсу" as course_label %}
+  {% include "partials/practice_screen_header.html" with title=page_title eyebrow=page_eyebrow description=page_description icon="checklist" back_url=practice_url back_label=practice_label secondary_url=course_url secondary_label=course_label only %}
 
   {% if result %}
     <section class="card diagnostic-result" aria-labelledby="diagnostic-result-title" aria-live="polite">
@@ -85,4 +86,5 @@
       <p class="diagnostic-disclaimer">{% translate "Ответы обрабатываются только для этого результата и не записываются в профиль. После результата можно отдельно подтвердить сохранение рекомендованного уровня." %}</p>
     </form>
   {% endif %}
+</div>
 {% endblock %}

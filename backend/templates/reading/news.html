@@ -1,12 +1,17 @@
 {% extends "base.html" %}
 {% load i18n ui %}
 {% block title %}{% translate "Новости · LingoFlow" %}{% endblock %}
-{% block toolbar_title %}<h1>{% translate "Новости на польском" %}</h1>{% endblock %}
 {% block content %}
-  <header class="content-header">
-    <div><p class="eyebrow">Żywy polski</p><p class="muted">{% translate "Свежие заголовки из польских RSS по разным темам." %}</p></div>
-    <div class="content-header-actions"><a class="compact-button secondary-link" href="{% url 'reading-library' %}">{% translate "Учебные тексты" %}</a><a class="compact-button" href="{% url 'dictionary' %}">{% translate "Мой словарь →" %}</a></div>
-  </header>
+<div class="materials-screen">
+  {% url 'reading-library' as reading_url %}
+  {% translate "Учебные тексты" as reading_label %}
+  {% translate "Новости на польском" as page_title %}
+  {% translate "Свежие заголовки из польских RSS по разным темам." as page_description %}
+  {% include "partials/practice_screen_header.html" with title=page_title eyebrow="Żywy polski" description=page_description icon="news" back_url=reading_url back_label=reading_label only %}
+  <div class="materials-actions">
+    <a class="compact-button secondary-link" href="{% url 'reading-library' %}">{% translate "Учебные тексты" %}</a>
+    <a class="compact-button" href="{% url 'dictionary' %}">{% translate "Мой словарь →" %}</a>
+  </div>
   <section aria-labelledby="news-title">
     <div class="section-heading"><div><p class="eyebrow">{% translate "Живой польский" %}</p><h2 id="news-title">{% translate "Свежие новости" %}</h2></div><span>{% translate "Польские RSS" %}</span></div>
     <nav class="news-filters" aria-label="{% translate "Темы новостей" %}">
@@ -19,13 +24,14 @@
       <div class="news-list">
         {% for item in news %}
           <a class="news-card" href="{{ item.url }}" target="_blank" rel="noopener noreferrer">
-            <span><small><span class="news-category">{{ item.category_label|ui_text }}</span> {{ item.source|ui_text }}{% if item.published %} · {{ item.published|ui_text }}{% endif %}</small><strong lang="pl">{{ item.title|ui_text }}</strong></span><span aria-hidden="true">↗</span>
+            <span><small><span class="news-category">{{ item.category_label|ui_text }}</span> {{ item.source|ui_text }}{% if item.published %} · {{ item.published|ui_text }}{% endif %}</small><strong lang="pl">{{ item.title|ui_text }}</strong></span><span class="news-card-external" aria-hidden="true">{% include "components/icon.html" with name="external" %}</span>
           </a>
         {% endfor %}
       </div>
       <p class="source-note">{% translate "Показываем только заголовок, дату и источник из опубликованных RSS. Полный материал открывается на сайте редакции." %}</p>
     {% else %}
-      <div class="card empty-state compact-empty"><span>📰</span><h3>{% translate "Лента временно недоступна" %}</h3><p class="muted">{% translate "Попробуй обновить страницу позже или открой учебные тексты." %}</p><a class="button" href="{% url 'reading-library' %}">{% translate "Читать учебные тексты" %}</a></div>
+      <div class="card empty-state compact-empty materials-empty"><span class="complete-icon" aria-hidden="true">{% include "components/icon.html" with name="news" %}</span><h3>{% translate "Лента временно недоступна" %}</h3><p class="muted">{% translate "Попробуй обновить страницу позже или открой учебные тексты." %}</p><a class="button" href="{% url 'reading-library' %}">{% translate "Читать учебные тексты" %}</a></div>
     {% endif %}
   </section>
+</div>
 {% endblock %}

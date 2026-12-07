@@ -2,12 +2,14 @@
 {% load i18n ui static %}
 {% block title %}{% translate "Недельный пробный модуль B1 · LingoFlow" %}{% endblock %}
 {% block body_class %}exam-page{% endblock %}
-{% block toolbar_title %}<h1 class="study-title">{% translate "Пробный мини‑модуль" %}</h1>{% endblock %}
 {% block content %}
 <div class="mock-shell" data-mock-root{% if not result and not error %} data-b1-listening data-namespace="mock:{{ mock_storage_namespace }}" data-listening-form="mock-form" data-listening-transcript="mock-listening-transcript"{% endif %} data-storage-namespace="{{ mock_storage_namespace }}" data-started-at="{{ attempt_started_at_ms }}" data-variant-id="{{ variant.id }}" data-duration-seconds="{{ duration_seconds }}"{% if result %} data-completed="true"{% endif %}{% if error %} data-error="true"{% endif %}>
-  <header class="mock-header">
-    <div><p class="eyebrow">{% translate "B1 · недельная тренировка ·" %} {{ variant.label|ui_text }}</p><p>{% translate "15 минут: 3 проверяемых блока + 2 блока самопроверки. Аудирование и чтение — по 2 вопроса, грамматика — 3. Письмо и речь не получают автоматического балла. Вариант меняется раз в неделю. Это тренировка LingoFlow, не официальный тест и не прогноз результата." %}</p></div>
-     </header>
+  {% url 'b1-exam-prep' as exam_url %}
+  {% translate "Подготовка к B1" as exam_label %}
+  {% translate "B1 · недельная тренировка ·" as page_eyebrow %}
+  {% translate "Пробный мини‑модуль" as page_title %}
+  {% translate "15 минут: 3 проверяемых блока + 2 блока самопроверки. Аудирование и чтение — по 2 вопроса, грамматика — 3. Письмо и речь не получают автоматического балла. Вариант меняется раз в неделю. Это тренировка LingoFlow, не официальный тест и не прогноз результата." as page_description %}
+  {% include "partials/practice_screen_header.html" with title=page_title eyebrow=page_eyebrow level=variant.label description=page_description icon="checklist" back_url=exam_url back_label=exam_label only %}
 
   {% if error %}<div class="form-message error" role="alert">{{ error|ui_text }} <a href="{% url 'b1-weekly-mock' %}?restart=1">{% translate "Начать заново" %}</a></div>{% endif %}
 
