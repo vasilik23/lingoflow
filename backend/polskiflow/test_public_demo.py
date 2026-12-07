@@ -5,7 +5,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 from django.core import signing
-from django.test import Client, TestCase
+from django.test import Client, TestCase, override_settings
 from django.utils.translation import override
 from polskiflow.learning.templatetags.ui import ui_text
 
@@ -36,6 +36,26 @@ class PublicDemoTests(TestCase):
         plan.assert_not_called()
         self.assertEqual(self.client.head('/').status_code, 200)
         self.assertEqual(self.client.post('/').status_code, 405)
+
+    @override_settings(SPANISH_CAFE_PILOT_OPEN_TO_LEARNERS=True)
+    def test_start_keeps_both_course_demos_and_account_entry_points(self):
+        for language, names in (
+            ('ru', ('Польский', 'Испанский')),
+            ('pl', ('Polski', 'Hiszpański')),
+            ('en', ('Polish', 'Spanish')),
+        ):
+            with self.subTest(language=language):
+                self.client.cookies['django_language'] = language
+                page = self.client.get('/start/')
+                for code, name, url, levels in zip(
+                    ('pl', 'es'), names, ('/demo/', '/demo/es/'), ('A1–C2', 'A1–A2')
+                ):
+                    self.assertContains(page, f'id="entry-course-{code}">{name}</h2>')
+                    self.assertContains(page, f'class="entry-level">{levels}</span>')
+                    self.assertContains(page, f'class="compact-button entry-course-link" href="{url}"')
+                self.assertContains(page, 'href="/login/"', count=1)
+                self.assertContains(page, 'href="/register/"', count=1)
+                self.assertContains(page, 'href="/demo/?level=B1&amp;mission=meeting"')
 
     def test_intro_shows_real_course_question_and_explanation_in_shared_components(self):
         lesson = load_demo_lesson('A2')
@@ -193,17 +213,11 @@ class PublicDemoTests(TestCase):
         with self.settings(SPANISH_CAFE_PILOT_OPEN_TO_LEARNERS=False):
             self.assertNotContains(self.client.get("/login/", {"next": target}), 'href="/demo/es/"')
 
-    def test_start_keeps_both_course_choices_and_the_polish_b1_mission(self):
-        with self.settings(SPANISH_CAFE_PILOT_OPEN_TO_LEARNERS=True):
-            page = self.client.get("/start/")
-            self.assertContains(page, "Польский · A1–C2")
-            self.assertContains(page, "Испанский · A1–A2")
-            self.assertContains(page, 'href="/demo/?level=B1&amp;mission=meeting"')
-            self.assertContains(page, "Попробовать польский · A1")
+    def test_start_keeps_polish_only_fallback(self):
         with self.settings(SPANISH_CAFE_PILOT_OPEN_TO_LEARNERS=False):
             page = self.client.get("/start/")
             self.assertContains(page, "Польский для жизни в Польше")
-            self.assertNotContains(page, "Испанский · A1–A2")
+            self.assertNotContains(page, 'href="/demo/es/"')
 
 
 class PublicMeetingMissionTests(TestCase):

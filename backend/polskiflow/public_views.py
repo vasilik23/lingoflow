@@ -18,7 +18,7 @@ COURSE_INTRO = {
     "ru": {
         "heading": "Польский и испанский для реальных ситуаций",
         "hint": "Выбери язык и попробуй урок без регистрации.",
-        "pl": "Польский · A1–C2", "es": "Испанский · A1–A2",
+        "pl": "Польский", "es": "Испанский",
         "pl_trial": "Попробовать польский · A1", "es_trial": "Попробовать испанский · A1",
         "pl_body": "Начни с основ или потренируй польский для жизни в Польше.",
         "es_body": "Послушай диалог и потренируй фразы для повседневных ситуаций.",
@@ -28,7 +28,7 @@ COURSE_INTRO = {
     "pl": {
         "heading": "Polski i hiszpański w codziennych sytuacjach",
         "hint": "Wybierz język i wypróbuj lekcję bez rejestracji.",
-        "pl": "Polski · A1–C2", "es": "Hiszpański · A1–A2",
+        "pl": "Polski", "es": "Hiszpański",
         "pl_trial": "Wypróbuj polski · A1", "es_trial": "Wypróbuj hiszpański · A1",
         "pl_body": "Zacznij od podstaw lub poćwicz polski przydatny w życiu w Polsce.",
         "es_body": "Posłuchaj dialogu i przećwicz zwroty przydatne na co dzień.",
@@ -38,7 +38,7 @@ COURSE_INTRO = {
     "en": {
         "heading": "Polish and Spanish for real-life situations",
         "hint": "Choose a language and try a lesson without signing up.",
-        "pl": "Polish · A1–C2", "es": "Spanish · A1–A2",
+        "pl": "Polish", "es": "Spanish",
         "pl_trial": "Try Polish · A1", "es_trial": "Try Spanish · A1",
         "pl_body": "Start with the basics or practise Polish for everyday life in Poland.",
         "es_body": "Listen to a dialogue and practise phrases for everyday situations.",
@@ -57,7 +57,20 @@ def _private(response):
 def public_intro(request):
     sample = load_demo_lesson('A2')
     spanish_open = settings.SPANISH_CAFE_PILOT_OPEN_TO_LEARNERS
-    course_intro = COURSE_INTRO[interface_language()] if spanish_open else None
+    course_intro = None
+    if spanish_open:
+        copy = COURSE_INTRO[interface_language()]
+        course_intro = {
+            **copy,
+            "courses": [
+                {"code": code, "name": copy[code], "level": level, "route": route,
+                 "description": copy[f"{code}_body"], "action": copy[f"{code}_trial"]}
+                for code, level, route in (
+                    ("pl", "A1–C2", "public-demo"),
+                    ("es", "A1–A2", "spanish-guest-demo"),
+                )
+            ],
+        }
     return _private(render(request, 'public_intro.html', {
         'sample': sample,
         'mission': meeting_mission_copy(request),

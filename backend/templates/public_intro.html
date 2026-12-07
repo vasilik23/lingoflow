@@ -2,25 +2,32 @@
 {% load i18n %}
 {% block title %}LingoFlow · {% translate "Познакомься с обучением" %}{% endblock %}
 {% block body_class %}public-page{% endblock %}
+{% block guest_theme_control %}{% endblock %}
 {% block content %}
-<div class="public-shell">
-  {% include "partials/public_heading.html" %}
+<div class="public-shell public-entry">
+  {% include "partials/public_heading.html" with entry_heading=True %}
   {% if course_intro %}
-  <section class="hero">
-    <h1>{{ course_intro.heading }}</h1>
-    <p>{{ course_intro.hint }}</p>
-    <div class="public-example-grid">
-      <article class="card">
-        <h2>{{ course_intro.pl }}</h2>
-        <p>{{ course_intro.pl_body }}</p>
-        <a class="compact-button" href="{% url 'public-demo' %}">{{ course_intro.pl_trial }}</a>
-        <p><a href="{% url 'public-demo' %}?level=B1&amp;mission=meeting">{{ mission.title }} · B1</a></p>
+  <section class="entry-intro" aria-labelledby="entry-title">
+    <h1 id="entry-title">{{ course_intro.heading }}</h1>
+    <p class="muted">{{ course_intro.hint }}</p>
+    <div class="entry-course-grid">
+      {% for course in course_intro.courses %}
+      <article class="card entry-course-card entry-course-{{ course.code }}" aria-labelledby="entry-course-{{ course.code }}">
+        <div class="entry-course-heading">
+          <span class="entry-course-icon" aria-hidden="true">{{ course.code|upper }}</span>
+          <div>
+            <h2 id="entry-course-{{ course.code }}">{{ course.name }}</h2>
+            <span class="entry-level">{{ course.level }}</span>
+          </div>
+        </div>
+        <p>{{ course.description }}</p>
+        <a class="compact-button entry-course-link" href="{% url course.route %}"><span>{{ course.action }}</span>{% include 'components/icon.html' with name='arrow' %}</a>
       </article>
-      <article class="card">
-        <h2>{{ course_intro.es }}</h2>
-        <p>{{ course_intro.es_body }}</p>
-        <a class="compact-button" href="{% url 'spanish-guest-demo' %}">{{ course_intro.es_trial }}</a>
-      </article>
+      {% endfor %}
+    </div>
+    <div class="entry-quick-links">
+      <a class="compact-button secondary" href="{% url 'public-demo' %}?level=B1&amp;mission=meeting">{{ mission.title }} · B1</a>
+      <a class="compact-button secondary" href="{% url 'register' %}">{% translate "Создать аккаунт" %}</a>
     </div>
   </section>
   {% else %}
@@ -50,13 +57,13 @@
     </div>
   </section>
   {% endif %}
-  <section class="card"><h2>{% translate "Как проходит обучение" %}</h2>
+  <section class="card entry-steps-card"><h2>{% translate "Как проходит обучение" %}</h2>
     <ol class="public-steps">
       <li><strong>{% translate "Выбери старт" %}</strong><p>{% if course_intro %}{{ course_intro.steps }}{% else %}{% translate "Выбери уровень самостоятельно или пройди необязательную короткую проверку после регистрации." %}{% endif %}</p></li>
       <li><strong>{% translate "Задай ритм" %}</strong><p>{% translate "Цель 10, 15 или 30 минут помогает подобрать задания по длительности материалов." %}</p></li>
       <li><strong>{% translate "Учись и возвращайся" %}</strong><p>{% translate "Проходи уроки, читай тексты и повторяй словарь. В аккаунте сохраняются результаты и место продолжения." %}</p></li>
     </ol>
-    <a class="compact-button" href="{% url 'register' %}">{% translate "Создать аккаунт" %}</a>
+    {% if not course_intro %}<a class="compact-button" href="{% url 'register' %}">{% translate "Создать аккаунт" %}</a>{% endif %}
   </section>
   <p class="muted">{% translate "Уровни A1–C2 — ориентиры курса. Приложение не выдаёт сертификаты CEFR." %}</p>
   <footer class="public-heading"><a href="{% url 'privacy' %}">{% translate "Приватность" %}</a><a href="{% url 'public-demo' %}">{% translate "Пробное задание" %}</a></footer>

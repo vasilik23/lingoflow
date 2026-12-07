@@ -253,13 +253,13 @@ class Scope2TemplateAndViewFixesTests(TestCase):
         for path in paths:
             with self.subTest(mode="guest", path=path):
                 guest = self.client.get(path)
-                self.assertContains(guest, '<header class="public-heading">')
+                self.assertContains(guest, '<header class="public-heading')
                 self.assertContains(guest, 'href="/login/"')
         self.sign_in()
         for path in paths:
             with self.subTest(mode="signed_in", path=path):
                 signed_in = self.client.get(path)
-                self.assertNotContains(signed_in, '<header class="public-heading">')
+                self.assertNotContains(signed_in, '<header class="public-heading')
                 self.assertContains(signed_in, 'class="app-toolbar"')
 
     def test_speaking_timer_on_interaction_page_uses_aria_live_off(self):

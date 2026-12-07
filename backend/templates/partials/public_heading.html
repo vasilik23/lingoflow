@@ -1,7 +1,8 @@
 {% load i18n %}
 {% if not request.supabase_user %}
-<header class="public-heading">
+<header class="public-heading{% if entry_heading %} public-entry-heading{% endif %}">
   <a class="brand" href="{% url 'public-intro' %}"><span class="brand-mark">L</span> LingoFlow</a>
+  {% if entry_heading %}<a class="compact-button secondary entry-login-link" href="{% url 'login' %}">{% translate "Войти" %}</a>{% endif %}
   <div class="public-heading-actions">
     <form method="post" action="{% url 'set-language' %}" class="public-languages" aria-label="{% translate 'Язык интерфейса' %}">
       {% csrf_token %}<input type="hidden" name="next" value="{% if language_next %}{{ language_next }}{% else %}{{ request.get_full_path }}{% endif %}">
@@ -18,7 +19,7 @@
         <option value="dark">{% translate "Тёмная тема" %}</option>
       </select>
     </label>
-    <a href="{% url 'login' %}">{% translate "Войти" %}</a>
+    {% if not entry_heading %}<a href="{% url 'login' %}">{% translate "Войти" %}</a>{% endif %}
   </div>
 </header>
 {% endif %}
