@@ -27,8 +27,9 @@ function makeEventTarget(extra = {}) {
   };
 }
 
-// 1. Phrase builder fires CSRF-protected POST on correct check only, once, and ignores fetch rejection.
-{
+// 1. Phrase builder retries after a failed POST and deduplicates pending and saved completions.
+testPhraseBuilder();
+async function testPhraseBuilder() {
   const calls = [];
   const selected = { children: [], append(el) { el.parentElement = selected; this.children.push(el); } };
   const choices = {
@@ -64,7 +65,8 @@ function makeEventTarget(extra = {}) {
   vm.runInNewContext(builderCode, {
     fetch(url, opts) {
       calls.push({ url, opts });
-      return Promise.reject(new Error("offline"));
+      if (calls.length === 1) return Promise.reject(new Error("offline"));
+      return Promise.resolve({ ok: calls.length > 2 });
     },
     document: {
       cookie: "csrftoken=cookie-token-123",
@@ -93,9 +95,18 @@ function makeEventTarget(extra = {}) {
   assert.equal(calls[0].opts.credentials, "same-origin");
   assert.equal(calls[0].opts.headers["X-CSRFToken"], "cookie-token-123");
 
-  // Second click does not duplicate POST.
+  assert.equal(calls[0].opts.keepalive, true);
   check.dispatch("click");
   assert.equal(calls.length, 1);
+  await new Promise(resolve => setImmediate(resolve));
+  check.dispatch("click");
+  assert.equal(calls.length, 2);
+  await new Promise(resolve => setImmediate(resolve));
+  check.dispatch("click");
+  assert.equal(calls.length, 3);
+  await new Promise(resolve => setImmediate(resolve));
+  check.dispatch("click");
+  assert.equal(calls.length, 3);
 }
 
 // 2. Listening gap fires POST on correct answer using hidden csrfmiddlewaretoken input, not on wrong.

@@ -6,16 +6,29 @@
     return match ? decodeURIComponent(match[1]) : '';
   }
 
-  function reportComplete(root) {
+  async function reportComplete(root) {
     const url = root.dataset.completeUrl;
-    if (!url || root.dataset.completeReported === '1' || typeof fetch !== 'function') return;
-    root.dataset.completeReported = '1';
+    if (!url || root.dataset.completeReported || typeof fetch !== 'function') return;
+    const token = csrfToken();
+    if (!token) return;
+
+    root.dataset.completeReported = 'pending';
     try {
-      const headers = { 'X-Requested-With': 'XMLHttpRequest' };
-      const token = csrfToken();
-      if (token) headers['X-CSRFToken'] = token;
-      Promise.resolve(fetch(url, { method: 'POST', credentials: 'same-origin', headers })).catch(() => {});
-    } catch (_) {}
+      const response = await fetch(url, {
+        method: 'POST',
+        credentials: 'same-origin',
+        keepalive: true,
+        redirect: 'error',
+        headers: { 'X-Requested-With': 'XMLHttpRequest', 'X-CSRFToken': token },
+      });
+      if (response.ok) {
+        root.dataset.completeReported = '1';
+        return;
+      }
+    } catch {
+      // Let the learner retry by checking or replaying the exercise.
+    }
+    delete root.dataset.completeReported;
   }
 
   function wire(root) {

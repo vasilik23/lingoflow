@@ -561,11 +561,14 @@ def _spanish_vocab_toggle(request, lesson, index):
     key = _store_key(request)
     remote = _remote_rows(request, key)
     vkey = vocab_storage_key(lesson.id, index)
-    current_due, _, _ = _vocab_effective_state(vkey, vocab_local, remote)
+    saved_value = request.POST.get("saved")
+    if saved_value not in {"0", "1"}:
+        return HttpResponseBadRequest()
+    current_due, reviewed, _ = _vocab_effective_state(vkey, vocab_local, remote)
     today = timezone.localdate()
     is_ajax = request.headers.get("X-Requested-With") == "XMLHttpRequest"
 
-    if current_due is not None:
+    if saved_value == "0":
         if key:
             if remote is None or unsave_study_phrase(*key, vkey) is None:
                 return (
@@ -582,10 +585,10 @@ def _spanish_vocab_toggle(request, lesson, index):
                     JsonResponse({"ok": False, "error": ui_copy()["sync_error"]}, status=503)
                     if is_ajax else HttpResponse(ui_copy()["sync_error"], status=503)
                 )
-            due = saved.due_on
+            due, reviewed = saved.due_on, saved.last_reviewed_on
         else:
-            due = today + timedelta(days=1)
-        vocab_local[vkey] = LocalVocab(due)
+            due = current_due or today + timedelta(days=1)
+        vocab_local[vkey] = LocalVocab(due, reviewed)
         saved_now = True
 
     response = (

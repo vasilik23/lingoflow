@@ -256,9 +256,11 @@ class SpanishInteractiveProgressTests(TestCase):
         self.assertEqual(self.client.get(reverse("spanish-vocab-review", args=["cafe", 99])).status_code, 404)
 
         with patch("polskiflow.spanish_pilot.timezone.localdate", return_value=DAY):
-            saved = self.client.post(toggle_url, {"next": "https://evil.example/phish"})
+            saved = self.client.post(toggle_url, {"saved": "1", "next": "https://evil.example/phish"})
             self.assertRedirects(saved, f"{cafe_url}?ref=1", fetch_redirect_response=False)
             self.assertTrue(any(k.startswith(VOCAB_COOKIE) for k in saved.cookies))
+
+            self.assertEqual(self.client.post(toggle_url, {"saved": "1"}).status_code, 302)
 
             # Reference details opens after toggle and shows saved state; lesson count stays 0 / 13!
             ref_page = self.client.get(f"{cafe_url}?ref=1")
@@ -309,7 +311,7 @@ class SpanishInteractiveProgressTests(TestCase):
 
         # Toggle again unsaves the phrase and removes it from review queue.
         with patch("polskiflow.spanish_pilot.timezone.localdate", return_value=today):
-            unsaved = self.client.post(toggle_url, {"next": f"{cafe_url}?phase=write"})
+            unsaved = self.client.post(toggle_url, {"saved": "0", "next": f"{cafe_url}?phase=write"})
             self.assertRedirects(unsaved, f"{cafe_url}?phase=write&ref=1", fetch_redirect_response=False)
             practice_after = self.client.get(reverse("practice-hub"))
             self.assertEqual(practice_after.context["study_state"]["due_lessons"], [])
@@ -347,7 +349,7 @@ class SpanishInteractiveProgressTests(TestCase):
             patch("polskiflow.study_review_store.unsave_study_phrase", side_effect=fake_unsave) as unsave_mock,
             patch("polskiflow.study_review_store.complete_study_review", side_effect=fake_review) as review_mock,
         ):
-            self.assertEqual(self.client.post(toggle_url).status_code, 302)
+            self.assertEqual(self.client.post(toggle_url, {"saved": "1"}).status_code, 302)
             save_mock.assert_called_once_with("es", OWNER, "es", vkey, DAY)
 
             # New browser sees synced vocab review on due day.
@@ -360,13 +362,13 @@ class SpanishInteractiveProgressTests(TestCase):
                 review_mock.assert_called_once_with("es", OWNER, "es", vkey, due_day, rating="recalled")
 
             # Unsave clears remote schedule via PATCH helper.
-            self.assertEqual(fresh.post(toggle_url).status_code, 302)
+            self.assertEqual(fresh.post(toggle_url, {"saved": "0"}).status_code, 302)
             unsave_mock.assert_called_once_with("es", OWNER, "es", vkey)
             self.assertEqual(fresh.get(reverse("practice-hub")).context["study_state"]["upcoming_lessons"], [])
 
         # Outage fails closed with 503 without mutating local state.
         with patch("polskiflow.study_review_store.load_study_rows", return_value=None):
-            failed = self.client.post(toggle_url)
+            failed = self.client.post(toggle_url, {"saved": "1"})
             self.assertEqual(failed.status_code, 503)
 
     @override_settings(SUPABASE_URL="https://study.invalid/", SUPABASE_ANON_KEY="publishable")

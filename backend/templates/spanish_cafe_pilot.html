@@ -172,7 +172,7 @@
                 <form method="post" action="{% url 'spanish-vocab-toggle' lesson.id item.index %}">
                   {% csrf_token %}
                   <input type="hidden" name="next" value="{{ request.get_full_path }}">
-                  <button type="submit" class="compact-button secondary" aria-pressed="{% if item.saved %}true{% else %}false{% endif %}" data-vocab-toggle="{{ item.index }}">{% if item.saved %}✓ {{ ui.vocab_saved }}{% else %}{{ ui.vocab_save }}{% endif %}</button>
+                  <button type="submit" class="compact-button secondary" aria-pressed="{% if item.saved %}true{% else %}false{% endif %}" data-vocab-toggle="{{ item.index }}" name="saved" value="{% if item.saved %}0{% else %}1{% endif %}">{% if item.saved %}✓ {{ ui.vocab_saved }}{% else %}{{ ui.vocab_save }}{% endif %}</button>
                 </form>
               </div>
             {% endfor %}
