@@ -2280,3 +2280,36 @@ section.run-review > h2, .run-review-source > h2 { font-size: 1.1rem; }
   margin: 0; background: var(--surface); color: var(--text); border-color: var(--control-border);
 }
 .auth-entry-footer .language-settings button:hover { background: var(--surface-soft); border-color: var(--primary); }
+
+/* A shared lesson frame for the guest exercises. */
+.trial-shell { gap: .85rem; }
+.trial-lesson { min-width: 0; gap: .85rem; padding: clamp(.85rem, 3.5vw, 1.6rem); }
+.trial-lesson-header {
+  display: grid; grid-template-columns: auto minmax(0, 1fr);
+  gap: clamp(.55rem, 2vw, .9rem); align-items: start;
+}
+.trial-course-icon {
+  display: grid; place-items: center; width: 2.65rem; min-height: 2.65rem; border-radius: .85rem;
+  background: var(--primary-soft); color: var(--text); font-size: .79rem; font-weight: 850;
+  letter-spacing: .04em;
+}
+.trial-course-es { background: var(--warning-soft); }
+.trial-lesson-header .eyebrow { margin: 0 0 .25rem; }
+.trial-lesson-header h1 { margin: 0; font-size: clamp(1.35rem, 5vw, 2rem); overflow-wrap: break-word; }
+.trial-lesson-description { margin: .45rem 0 0; font-size: .9rem; line-height: 1.5; }
+.trial-lesson > :is(h2, p), .trial-lesson .public-theory { margin: 0; }
+.trial-lesson .public-demo-steps { gap: .25rem; margin: 0; }
+.trial-lesson .public-demo-steps li {
+  border: 0; border-radius: .65rem; background: var(--surface-soft);
+  padding: .5rem .3rem; text-align: center; overflow-wrap: break-word;
+}
+.trial-lesson .public-demo-steps li[aria-current="step"] { background: var(--primary-soft); }
+.trial-lesson .public-demo-form fieldset { margin-bottom: .65rem; }
+.trial-lesson .public-demo-form legend { max-width: 100%; overflow-wrap: break-word; }
+.trial-lesson .public-demo-form .placement-option { min-height: 44px; cursor: pointer; }
+.trial-lesson .public-demo-form .placement-option > span { min-width: 0; overflow-wrap: break-word; }
+.trial-lesson .public-demo-form button[type="submit"] { margin-top: 0; }
+.trial-primary { justify-self: stretch; gap: .45rem; }
+.trial-primary .ui-icon, .trial-lesson-back .ui-icon { width: 1rem; height: 1rem; flex-shrink: 0; }
+.trial-secondary { justify-self: start; }
+.trial-lesson-back > a { gap: .3rem; }

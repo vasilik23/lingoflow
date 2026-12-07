@@ -1,0 +1,8 @@
+<header class="trial-lesson-header" aria-labelledby="trial-lesson-title">
+  <span class="trial-course-icon trial-course-{{ course|lower }}" aria-hidden="true">{{ course }}</span>
+  <div>
+    <p class="eyebrow">{{ badge }}</p>
+    <h1 id="trial-lesson-title">{{ title }}</h1>
+    {% if description %}<p class="muted trial-lesson-description">{{ description }}</p>{% endif %}
+  </div>
+</header>

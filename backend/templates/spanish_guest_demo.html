@@ -2,13 +2,12 @@
 {% load static %}
 {% block title %}{{ labels.title }} · LingoFlow{% endblock %}
 {% block body_class %}public-page{% endblock %}
+{% block guest_theme_control %}{% endblock %}
 {% block content %}
-<div class="public-shell">
-  {% include "partials/public_heading.html" %}
-  <section class="card onboarding-form spanish-demo" aria-labelledby="spanish-demo-title">
-    <p class="eyebrow">{{ ui.lesson_title }}</p>
-    <h1 id="spanish-demo-title">{{ labels.title }}</h1>
-    <p>{{ ui.guest }}</p>
+<div class="public-shell trial-shell">
+  {% include "partials/public_heading.html" with entry_heading=True %}
+  <section class="card onboarding-form trial-lesson spanish-demo" aria-labelledby="trial-lesson-title">
+    {% include "partials/public_trial_header.html" with course="ES" badge=ui.lesson_title title=labels.title description=ui.guest %}
     {% if result == "correct" %}<p class="study-feedback study-feedback-correct" role="status" tabindex="-1" autofocus>{{ ui.guest_done }} {{ answer_feedback }}</p>{% endif %}
     {% if result == "wrong" %}<p class="study-feedback study-feedback-retry" role="status" tabindex="-1" autofocus>{{ ui.guest_wrong }}</p>{% endif %}
     {% if result != "correct" %}
@@ -30,6 +29,7 @@
       {% endif %}
     </div>
   </section>
+  {% include "partials/public_trial_back.html" %}
 </div>
 {% endblock %}
 {% block scripts %}

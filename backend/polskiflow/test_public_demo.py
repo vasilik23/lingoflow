@@ -57,6 +57,22 @@ class PublicDemoTests(TestCase):
                 self.assertContains(page, 'href="/register/"', count=1)
                 self.assertContains(page, 'href="/demo/?level=B1&amp;mission=meeting"')
 
+    @override_settings(SPANISH_CAFE_PILOT_OPEN_TO_LEARNERS=True)
+    def test_guest_trial_frame_keeps_one_theme_control_and_a_start_link(self):
+        for path, course in (
+            ('/demo/?level=A1', 'pl'),
+            ('/demo/?level=A2&step=exercise', 'pl'),
+            ('/demo/?level=B1&mission=meeting', 'pl'),
+            ('/demo/es/', 'es'),
+        ):
+            with self.subTest(path=path):
+                page = self.client.get(path)
+                self.assertTemplateUsed(page, 'partials/public_trial_header.html')
+                self.assertContains(page, f'class="trial-course-icon trial-course-{course}"')
+                self.assertContains(page, 'id="trial-lesson-title"', count=1)
+                self.assertContains(page, 'data-theme-select aria-label=', count=1)
+                self.assertContains(page, 'class="compact-button secondary" href="/start/"')
+
     def test_intro_shows_real_course_question_and_explanation_in_shared_components(self):
         lesson = load_demo_lesson('A2')
         page = self.client.get('/start/')
