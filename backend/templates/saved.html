@@ -2,21 +2,68 @@
 {% load i18n ui %}
 {% block title %}{% translate "Сохранённое · LingoFlow" %}{% endblock %}
 {% block content %}
-  <header class="content-header saved-header"><div><p class="eyebrow">{% translate "Личная подборка" %}</p><h1>{% translate "Сохранённое" %}</h1><p class="muted">{% translate "Уроки и тексты, к которым хочется вернуться. Подборка синхронизируется между устройствами." %}</p></div><a class="compact-button" href="{% url 'global-search' %}">{% translate "Найти материалы" %}</a></header>
+<div class="materials-screen">
+  {% url 'learning-space' as overview_url %}
+  {% url 'global-search' as search_url %}
+  {% translate "Сохранённое" as page_title %}
+  {% translate "Мои материалы" as overview_label %}
+  {% translate "Найти материалы" as search_label %}
+  {% include "partials/practice_screen_header.html" with title=page_title icon="bookmark" back_url=overview_url back_label=overview_label secondary_url=search_url secondary_label=search_label only %}
   {% include "partials/personal_learning_nav.html" %}
-  {% if not saved_available %}<p class="save-error" role="alert">{% translate "Сохранённые материалы временно недоступны. Попробуй обновить страницу позже." %}</p>{% endif %}
-  <section class="saved-section" aria-labelledby="saved-lessons-title">
-    <div class="section-heading"><div><p class="eyebrow">{% translate "Курс" %}</p><h2 id="saved-lessons-title">{% translate "Уроки" %}</h2></div><span>{{ saved_lessons|length|ui_text }}</span></div>
-    <div class="saved-grid">
-      {% for lesson in saved_lessons %}<article class="card saved-card"><a href="{% url 'lesson' lesson.id %}"><span class="saved-card-icon">{{ lesson.emoji|ui_text }}</span><small>{{ lesson.topic.course.level|ui_text }} · {{ lesson.topic.title|ui_text }} · ~{{ lesson.minutes|ui_text }} {% translate "мин" %}</small><h3>{{ lesson.plan_title|ui_text }}</h3><p>{{ lesson.description|ui_text }}</p></a><form method="post" action="{% url 'toggle-lesson-bookmark' lesson.id %}">{% csrf_token %}<input type="hidden" name="saved" value="0"><input type="hidden" name="next" value="{% url 'saved-learning' %}"><button class="bookmark-button is-saved" type="submit">{% translate "★ Убрать" %}</button></form></article>
-      {% empty %}<div class="card empty-state"><span>☆</span><h3>{% translate "Уроков пока нет" %}</h3><p>{% translate "Сохраняй интересные уроки из курса, поиска или прямо во время занятия." %}</p><a class="compact-button" href="{% url 'course' %}">{% translate "Открыть курс" %}</a></div>{% endfor %}
-    </div>
-  </section>
-  <section class="saved-section" aria-labelledby="saved-readings-title">
-    <div class="section-heading"><div><p class="eyebrow">{% translate "Чтение" %}</p><h2 id="saved-readings-title">{% translate "Тексты" %}</h2></div><span>{{ saved_readings|length|ui_text }}</span></div>
-    <div class="saved-grid">
-      {% for text in saved_readings %}<article class="card saved-card"><a href="{% url 'reader' text.id %}"><span class="saved-card-icon">{{ text.emoji|ui_text }}</span><small>{{ text.level|ui_text }} {% translate "· чтение · ~" %}{{ text.minutes|ui_text }} {% translate "мин" %}</small><h3>{{ text.title|ui_text }}</h3><p>{{ text.description|ui_text }}</p></a><form method="post" action="{% url 'toggle-reading-bookmark' text.id %}">{% csrf_token %}<input type="hidden" name="saved" value="0"><input type="hidden" name="next" value="{{ request.get_full_path }}"><button class="bookmark-button is-saved" type="submit">{% translate "★ Убрать" %}</button></form></article>
-      {% empty %}<div class="card empty-state"><span>▤</span><h3>{% translate "Текстов пока нет" %}</h3><p>{% translate "Добавляй тексты в сохранённое во время чтения." %}</p><a class="compact-button" href="{% url 'reading-library' %}">{% translate "Открыть библиотеку" %}</a></div>{% endfor %}
-    </div>
-  </section>
+  {% if not saved_available %}<p class="data-notice" role="alert">{% translate "Сохранённые материалы временно недоступны. Попробуй обновить страницу позже." %}</p>{% endif %}
+  {% if saved_lessons and saved_readings %}
+    <nav class="materials-jump" aria-label="{% translate 'Сохранённое' %}">
+      <a class="compact-button secondary" href="#saved-lessons-title">{% include "components/icon.html" with name="book" %}{% translate "Уроки" %} <span class="materials-count">{{ saved_lessons|length|ui_text }}</span></a>
+      <a class="compact-button secondary" href="#saved-readings-title">{% include "components/icon.html" with name="reading" %}{% translate "Тексты" %} <span class="materials-count">{{ saved_readings|length|ui_text }}</span></a>
+    </nav>
+  {% endif %}
+  {% if saved_lessons %}
+    <section class="saved-section" aria-labelledby="saved-lessons-title">
+      <div class="section-heading"><h2 id="saved-lessons-title" tabindex="-1">{% translate "Уроки" %} <span class="materials-count">{{ saved_lessons|length|ui_text }}</span></h2></div>
+      <div class="saved-grid">
+        {% for lesson in saved_lessons %}
+          <article class="card materials-card">
+            <a class="materials-row" href="{% url 'lesson' lesson.id %}">
+              <span class="materials-icon">{% include "components/icon.html" with name="book" %}</span>
+              <span><small>{{ lesson.topic.course.level|ui_text }} · {{ lesson.topic.title|ui_text }} · {{ lesson.minutes|ui_text }} {% translate "мин" %}</small><strong>{{ lesson.plan_title|ui_text }}</strong></span>
+              {% include "components/icon.html" with name="chevron" %}
+            </a>
+            <form method="post" action="{% url 'toggle-lesson-bookmark' lesson.id %}">
+              {% csrf_token %}<input type="hidden" name="saved" value="0"><input type="hidden" name="next" value="{% url 'saved-learning' %}">
+              <button class="compact-button secondary materials-remove" type="submit" aria-label="{% translate 'Удалить' %}: {{ lesson.plan_title|ui_text }}">{% include "components/icon.html" with name="bookmark" %}{% translate "Удалить" %}</button>
+            </form>
+          </article>
+        {% endfor %}
+      </div>
+    </section>
+  {% endif %}
+  {% if saved_readings %}
+    <section class="saved-section" aria-labelledby="saved-readings-title">
+      <div class="section-heading"><h2 id="saved-readings-title" tabindex="-1">{% translate "Тексты" %} <span class="materials-count">{{ saved_readings|length|ui_text }}</span></h2></div>
+      <div class="saved-grid">
+        {% for text in saved_readings %}
+          <article class="card materials-card">
+            <a class="materials-row" href="{% url 'reader' text.id %}">
+              <span class="materials-icon">{% include "components/icon.html" with name="reading" %}</span>
+              <span><small>{{ text.level|ui_text }} · {{ text.minutes|ui_text }} {% translate "мин" %}</small><strong>{{ text.title|ui_text }}</strong></span>
+              {% include "components/icon.html" with name="chevron" %}
+            </a>
+            <form method="post" action="{% url 'toggle-reading-bookmark' text.id %}">
+              {% csrf_token %}<input type="hidden" name="saved" value="0"><input type="hidden" name="next" value="{{ request.get_full_path }}">
+              <button class="compact-button secondary materials-remove" type="submit" aria-label="{% translate 'Удалить' %}: {{ text.title|ui_text }}">{% include "components/icon.html" with name="bookmark" %}{% translate "Удалить" %}</button>
+            </form>
+          </article>
+        {% endfor %}
+      </div>
+    </section>
+  {% endif %}
+  {% if saved_available and not saved_lessons and not saved_readings %}
+    <section class="card empty-state materials-empty">
+      <span class="complete-icon">{% include "components/icon.html" with name="bookmark" %}</span>
+      <h2>{% translate "Сохранённых записей пока нет." %}</h2>
+      <p>{% translate "Уроки и тексты, к которым хочется вернуться. Подборка синхронизируется между устройствами." %}</p>
+      <div class="materials-actions"><a class="compact-button" href="{% url 'course' %}">{% translate "Открыть курс" %}</a><a class="compact-button secondary" href="{% url 'reading-library' %}">{% translate "Открыть библиотеку" %}</a></div>
+    </section>
+  {% endif %}
+</div>
 {% endblock %}
