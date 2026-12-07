@@ -128,6 +128,10 @@ DATABASE_ROUTERS = ["polskiflow.learning.router.SupabaseSchemaRouter"]
 SUPABASE_URL = os.environ.get("SUPABASE_URL", "")
 SUPABASE_ANON_KEY = os.environ.get("SUPABASE_ANON_KEY", "")
 SUPABASE_JWT_SECRET = os.environ.get("SUPABASE_JWT_SECRET", "")
+SUPABASE_JWKS_ENABLED = os.environ.get("SUPABASE_JWKS_ENABLED", "true").lower() == "true"
+SUPABASE_JWKS_CACHE_TTL = int(os.environ.get("SUPABASE_JWKS_CACHE_TTL", "3600"))
+SUPABASE_JWKS_TIMEOUT = float(os.environ.get("SUPABASE_JWKS_TIMEOUT", "3"))
+TODAY_SNAPSHOT_RPC_ENABLED = os.environ.get("TODAY_SNAPSHOT_RPC_ENABLED", "true").lower() == "true"
 SUPABASE_AUTH_USER_CACHE_TTL = int(os.environ.get("SUPABASE_AUTH_USER_CACHE_TTL", "60"))
 SUPABASE_AUTH_TIMEOUT = float(os.environ.get("SUPABASE_AUTH_TIMEOUT", "5"))
 # Enable only after the compatible Supabase migration has been verified.
