@@ -59,6 +59,20 @@ class SavedLearningViewsTests(TestCase):
         self.assertContains(response, "Zapisany tekst")
         self.assertContains(response, 'href="/lesson/saved-lesson/"')
         self.assertContains(response, 'href="/reading/saved-reading/"')
+        self.assertContains(response, 'href="#saved-lessons-title"')
+        self.assertContains(response, 'href="#saved-readings-title"')
+
+    @patch("polskiflow.saved_views.load_reading_bookmarks", return_value=set())
+    @patch("polskiflow.saved_views.load_lesson_bookmarks", return_value=set())
+    def test_saved_page_has_one_empty_state_and_no_empty_sections(self, lessons, _readings):
+        page = self.client.get("/saved/")
+        self.assertContains(page, "Сохранённых записей пока нет.", count=1)
+        self.assertNotContains(page, 'class="saved-section"')
+        lessons.return_value = None
+        unavailable = self.client.get("/saved/")
+        self.assertContains(unavailable, 'role="alert"')
+        self.assertNotContains(unavailable, "Сохранённых записей пока нет.")
+
 
     @patch("polskiflow.saved_views.set_lesson_bookmark", return_value=True)
     def test_toggle_uses_owner_and_rejects_external_redirect(self, save):

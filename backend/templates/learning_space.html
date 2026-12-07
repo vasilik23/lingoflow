@@ -1,16 +1,20 @@
 {% extends "base.html" %}
-{% load i18n ui %}
+{% load i18n %}
 {% block title %}{% translate "Мои материалы · LingoFlow" %}{% endblock %}
 {% block content %}
-  <header class="content-header learning-space-header">
-    <div><p class="eyebrow">{% translate "Личное пространство" %}</p><h1>{% translate "Мои материалы" %}</h1><p class="muted">{% translate "Всё, что ты сохранил, собрал или отметил во время занятий — в одном месте." %}</p></div>
-    <a class="compact-button" href="{% url 'global-search' %}">{% translate "Найти материал" %}</a>
-  </header>
-  {% include "partials/personal_learning_nav.html" %}
-  <section class="learning-space-grid" aria-label="{% translate "Разделы личных материалов" %}">
-    <a class="card learning-space-card" href="{% url 'saved-learning' %}"><span aria-hidden="true">★</span><div><p class="eyebrow">{% translate "Быстрый доступ" %}</p><h2>{% translate "Сохранённое" %}</h2><p>{% translate "Отмеченные уроки и тексты, к которым хочется вернуться." %}</p></div><strong>{% translate "Открыть →" %}</strong></a>
-    <a class="card learning-space-card" href="{% url 'collections' %}"><span aria-hidden="true">▦</span><div><p class="eyebrow">{% translate "Личные маршруты" %}</p><h2>{% translate "Подборки" %}</h2><p>{% translate "Тематические списки материалов с прогрессом и продолжением." %}</p></div><strong>{% translate "Открыть →" %}</strong></a>
-    <a class="card learning-space-card" href="{% url 'lesson-notes' %}"><span aria-hidden="true">✎</span><div><p class="eyebrow">{% translate "База знаний" %}</p><h2>{% translate "Заметки" %}</h2><p>{% translate "Твои правила, примеры и вопросы, записанные внутри уроков." %}</p></div><strong>{% translate "Открыть →" %}</strong></a>
-    <a class="card learning-space-card" href="{% url 'mistake-notebook' %}"><span aria-hidden="true">↻</span><div><p class="eyebrow">{% translate "Закрепление" %}</p><h2>{% translate "Работа над ошибками" %}</h2><p>{% translate "Задания, которые стоит повторить до уверенного ответа." %}</p></div><strong>{% translate "Открыть →" %}</strong></a>
+<div class="materials-screen">
+  {% url 'learn-hub' as learn_url %}
+  {% url 'global-search' as search_url %}
+  {% translate "Мои материалы" as page_title %}
+  {% translate "Учиться" as learn_label %}
+  {% translate "Найти материал" as search_label %}
+  {% include "partials/practice_screen_header.html" with title=page_title icon="bookmark" back_url=learn_url back_label=learn_label secondary_url=search_url secondary_label=search_label only %}
+  <section class="learning-space-grid" aria-label="{% translate 'Разделы личных материалов' %}">
+    <a class="card materials-row" href="{% url 'saved-learning' %}"><span class="materials-icon">{% include "components/icon.html" with name="bookmark" %}</span><span><strong>{% translate "Сохранённое" %}</strong><small>{% translate "Отмеченные уроки и тексты, к которым хочется вернуться." %}</small></span>{% include "components/icon.html" with name="chevron" %}</a>
+    <a class="card materials-row" href="{% url 'dictionary' %}"><span class="materials-icon">{% include "components/icon.html" with name="words" %}</span><span><strong>{% translate "Личный словарь" %}</strong><small>{% translate "Слова, которые встретились тебе во время чтения." %}</small></span>{% include "components/icon.html" with name="chevron" %}</a>
+    <a class="card materials-row" href="{% url 'collections' %}"><span class="materials-icon">{% include "components/icon.html" with name="book" %}</span><span><strong>{% translate "Подборки" %}</strong><small>{% translate "Тематические списки материалов с прогрессом и продолжением." %}</small></span>{% include "components/icon.html" with name="chevron" %}</a>
+    <a class="card materials-row" href="{% url 'lesson-notes' %}"><span class="materials-icon">{% include "components/icon.html" with name="write" %}</span><span><strong>{% translate "Заметки" %}</strong><small>{% translate "Твои правила, примеры и вопросы, записанные внутри уроков." %}</small></span>{% include "components/icon.html" with name="chevron" %}</a>
+    <a class="card materials-row" href="{% url 'mistake-notebook' %}"><span class="materials-icon">{% include "components/icon.html" with name="repeat" %}</span><span><strong>{% translate "Работа над ошибками" %}</strong><small>{% translate "Задания, которые стоит повторить до уверенного ответа." %}</small></span>{% include "components/icon.html" with name="chevron" %}</a>
   </section>
+</div>
 {% endblock %}

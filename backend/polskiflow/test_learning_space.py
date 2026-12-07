@@ -21,10 +21,10 @@ class LearningSpaceTests(TestCase):
         response = self.client.get("/my-learning/")
 
         self.assertContains(response, "Мои материалы")
-        self.assertContains(response, 'class="card learning-space-card"', count=4)
-        for href in ("/saved/", "/collections/", "/notes/", "/mistakes/"):
+        self.assertContains(response, 'class="card materials-row"', count=5)
+        for href in ("/saved/", "/collections/", "/notes/", "/mistakes/", "/dictionary/"):
             self.assertContains(response, f'href="{href}"')
-        self.assertContains(response, 'aria-current="page"')
+        self.assertContains(response, 'class="practice-screen-header"')
 
     def test_learning_space_requires_authentication(self):
         self.client.cookies.clear()

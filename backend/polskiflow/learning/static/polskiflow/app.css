@@ -901,11 +901,6 @@ button:disabled { cursor: not-allowed; }
 @media (max-width: 760px) { .collections-grid { grid-template-columns: 1fr; } .collection-card header { flex-direction: column; } }
 .saved-section { margin-top: 1.5rem; }
 .saved-grid { display: grid; gap: 1rem; }
-.saved-card { display: grid; gap: .85rem; align-content: start; }
-.saved-card > a { display: grid; gap: .35rem; color: inherit; text-decoration: none; }
-.saved-card h3, .saved-card p { margin: 0; }
-.saved-card p, .saved-card small { color: var(--muted); }
-.saved-card-icon { font-size: 1.75rem; }
 .search-lesson-result { display: grid; grid-template-columns: minmax(0, 1fr); gap: .8rem; }
 .search-lesson-result > a { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: .8rem; align-items: start; color: inherit; text-decoration: none; }
 .onboarding-page .page-shell { max-width: 68rem; }
@@ -2578,3 +2573,48 @@ section.run-review > h2, .run-review-source > h2 { font-size: 1.1rem; }
 }
 .mistake-focus-list .compact-button { width: 100%; justify-content: space-between; text-align: start; }
 .mistake-focus-list .compact-button > span { min-width: 0; }
+
+/* Saved materials intentionally use quiet rows instead of large decorative tiles. */
+.materials-screen { min-width: 0; overflow-wrap: anywhere; }
+.materials-screen :is(.personal-learning-nav, .learning-section-nav) { margin-top: .75rem; }
+.materials-row {
+  display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center;
+  gap: .65rem; min-width: 0; min-height: var(--button-height); color: var(--text); text-decoration: none;
+}
+.materials-row:hover strong { color: var(--primary-dark); text-decoration: underline; text-underline-offset: .15em; }
+.materials-row strong, .materials-row small { display: block; }
+.materials-row strong { margin-block: .1rem; line-height: 1.28; }
+.materials-row small { color: var(--muted); line-height: 1.4; }
+.materials-row > .ui-icon { width: 1rem; height: 1rem; color: var(--primary-dark); }
+.materials-icon {
+  display: grid; place-items: center; width: 2.4rem; height: 2.4rem;
+  border-radius: var(--radius-control); background: var(--primary-soft); color: var(--primary-dark);
+}
+.materials-icon .ui-icon { width: 1.12rem; height: 1.12rem; }
+.materials-card { display: grid; gap: .55rem; padding: .8rem; }
+.materials-card form { justify-self: end; }
+.materials-actions, .materials-jump { display: flex; flex-wrap: wrap; gap: .45rem; }
+.materials-actions { margin-bottom: .85rem; }
+.materials-empty .materials-actions { justify-content: center; margin-bottom: 0; }
+.materials-screen :is(.compact-button, .word-delete) { white-space: normal; gap: .35rem; }
+.materials-screen :is(.compact-button, .word-delete, .complete-icon) .ui-icon { flex: none; width: 1.05rem; height: 1.05rem; }
+.materials-count {
+  display: inline-block; padding: .17em .46em; border-radius: 999px;
+  background: var(--surface-soft); color: var(--muted);
+  font-size: .75rem; font-variant-numeric: tabular-nums; vertical-align: middle;
+}
+.materials-screen .section-heading h2 { margin: 0; scroll-margin-top: 1rem; }
+.materials-screen .materials-search { padding: .85rem; margin-bottom: .65rem; }
+.materials-search .dictionary-filters { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) auto; align-items: end; gap: .55rem; margin: 0; }
+.materials-search .dictionary-filter-grid, .materials-search .catalog-filter-actions { grid-area: auto; }
+.materials-search .catalog-search-field { min-width: 0; grid-area: auto; }
+.materials-search :is(input, select) { min-width: 0; max-width: 100%; }
+.materials-search .catalog-filter-actions { display: flex; flex-wrap: wrap; gap: .4rem; }
+.materials-screen .dictionary-word { grid-template-columns: minmax(0, 1fr) auto; gap: .65rem; }
+.materials-screen .dictionary-word small { font-family: inherit; }
+@media (max-width: 740px) {
+  .materials-search .dictionary-filters { grid-template-columns: minmax(0, 1fr) auto; }
+  .materials-search .catalog-search-field { grid-column: 1 / -1; }
+  .materials-search .catalog-filter-actions:has(a) { grid-column: 1 / -1; }
+  .materials-search .dictionary-filter-grid:has(+ .catalog-filter-actions a) { grid-column: 1 / -1; }
+}

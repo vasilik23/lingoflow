@@ -631,6 +631,12 @@ class ReadingViewsTests(TestCase):
         self.assertContains(upcoming, "jutro")
         self.assertNotContains(upcoming, ">dziś<")
 
+    @patch("polskiflow.reading_views.load_personal_words", return_value=None)
+    def test_dictionary_does_not_call_unavailable_data_empty(self, _load_words):
+        page = self.client.get("/dictionary/")
+        self.assertContains(page, 'role="alert"')
+        self.assertNotContains(page, "Словарь пока пуст")
+
     @patch("polskiflow.reading_views.load_personal_words")
     def test_dictionary_validates_filters_and_caps_query(self, load_words):
         load_words.return_value = []
@@ -655,7 +661,8 @@ class ReadingViewsTests(TestCase):
         response = self.client.get("/dictionary/?q=missing")
 
         self.assertContains(response, "Ничего не найдено")
-        self.assertContains(response, "▶ Тренировать")
+        self.assertContains(response, 'role="search"')
+        self.assertContains(response, 'href="/dictionary/practice/"')
         self.assertNotContains(response, "Словарь пока пуст")
 
     def test_unknown_text_returns_404(self):
@@ -884,7 +891,7 @@ class ReadingViewsTests(TestCase):
     ):
         word = {**self._practice_words()[0], "id": "00000000-0000-0000-0000-000000000001"}
         load_words.return_value = [word]
-        self.assertContains(self.client.get("/dictionary/"), "▶ Тренировать")
+        self.assertContains(self.client.get("/dictionary/"), 'href="/dictionary/practice/"')
         start = self.client.get("/dictionary/practice/")
         step = "/dictionary/practice/step/"
         initial = start.context["review_state"]
