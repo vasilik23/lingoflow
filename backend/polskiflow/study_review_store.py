@@ -98,6 +98,36 @@ def save_study_phrase(
     return _action(access_token, user_id, language, lesson_id, "save", today)
 
 
+def unsave_study_phrase(
+    access_token: str | None, user_id: str, language: str, lesson_id: str
+) -> bool | None:
+    """Clear a saved review schedule using the existing owner-scoped UPDATE grant."""
+    if not _configured(access_token, user_id, language) or not _valid_lesson(lesson_id):
+        return None
+    query = urlencode({
+        "user_id": f"eq.{user_id}",
+        "study_language": f"eq.{language}",
+        "lesson_id": f"eq.{lesson_id}",
+    })
+    rows = _request(
+        f"{_TABLE}?{query}",
+        access_token,
+        {"due_on": None, "last_reviewed_on": None},
+        method="PATCH",
+        extra_headers={"Prefer": "return=representation"},
+    )
+    if rows is None or len(rows) > 1:
+        return None
+    if len(rows) == 1:
+        try:
+            row = _parse_row(rows[0], user_id, language)
+        except ValueError:
+            return None
+        if row.lesson_id != lesson_id or row.due_on is not None or row.last_reviewed_on is not None:
+            return None
+    return True
+
+
 def complete_study_review(
     access_token: str | None, user_id: str, language: str, lesson_id: str, today: date,
     *, rating: str | None = None,
@@ -182,7 +212,7 @@ def _read_date(row, key):
     return date.fromisoformat(value)
 
 
-def _request(path, access_token, payload=None):
+def _request(path, access_token, payload=None, *, method=None, extra_headers=None):
     headers = {
         "apikey": settings.SUPABASE_ANON_KEY,
         "Authorization": f"Bearer {access_token}",
@@ -190,11 +220,13 @@ def _request(path, access_token, payload=None):
     }
     if payload is not None:
         headers["Content-Type"] = "application/json"
+    if extra_headers:
+        headers.update(extra_headers)
     request = Request(
         f"{settings.SUPABASE_URL.rstrip('/')}/rest/v1/{path}",
         data=json.dumps(payload).encode() if payload is not None else None,
         headers=headers,
-        method="POST" if payload is not None else "GET",
+        method=method or ("POST" if payload is not None else "GET"),
     )
     try:
         with urlopen(request, timeout=settings.SUPABASE_AUTH_TIMEOUT) as response:

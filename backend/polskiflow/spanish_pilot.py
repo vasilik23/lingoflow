@@ -4,17 +4,18 @@ import json
 import re
 from dataclasses import dataclass
 from datetime import date, timedelta
-from urllib.parse import urlencode
+from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 
 from django.conf import settings
-from django.http import Http404, HttpResponseBadRequest
+from django.http import Http404, HttpResponse, HttpResponseBadRequest, JsonResponse
 from django.shortcuts import redirect, render
 from django.urls import reverse
 from django.utils import timezone
 from django.utils.crypto import constant_time_compare, salted_hmac
 from django.utils.formats import date_format
+from django.utils.http import url_has_allowed_host_and_scheme
 from django.views.decorators.cache import never_cache
-from django.views.decorators.http import require_http_methods
+from django.views.decorators.http import require_POST, require_http_methods
 
 from polskiflow.auth_views import require_browser_user
 from polskiflow.spanish_lessons import BY_ID, CAFE, LESSONS, answer_feedback, progress_summary, ui_copy
@@ -29,6 +30,8 @@ COOKIE_SALT = "lingoflow.es.cafe.review.v1"
 COOKIE_MAX_AGE = 60 * 60 * 24 * 30
 PROGRESS_COOKIE = "lingoflow_es_study"
 PROGRESS_SALT = "lingoflow.es.study.v1"
+VOCAB_COOKIE = "lingoflow_es_vocab"
+VOCAB_SALT = "lingoflow.es.vocab.v1"
 STEPS = frozenset({"start", "retry", "retry-again", "write", "done", "review"})
 RESUME_STEPS = frozenset({"retry", "retry-again", "write"})
 
@@ -40,6 +43,97 @@ class LocalStudy:
     due_on: date | None = None
     passed_question: str = ""
     last_reviewed_on: date | None = None
+
+
+@dataclass(frozen=True)
+class LocalVocab:
+    due_on: date | None = None
+    last_reviewed_on: date | None = None
+
+
+def vocab_storage_key(lesson_id, index):
+    return f"vocab-{lesson_id}-{index}"
+
+
+def _vocab_cookie_name(owner_key):
+    return f"{VOCAB_COOKIE}_{owner_key[:24]}"
+
+
+def _valid_vocab_keys():
+    return {
+        vocab_storage_key(lesson.id, idx)
+        for lesson in LESSONS
+        for idx in range(len(lesson.vocab.get("ru", ())))
+    }
+
+
+def _vocab_entry(lesson, index):
+    items = lesson.localized().get("vocab", ())
+    if not isinstance(index, int) or index < 0 or index >= len(items):
+        return None
+    return items[index]
+
+
+def _read_vocab_local(request, owner_key):
+    raw = request.get_signed_cookie(
+        _vocab_cookie_name(owner_key), default="", salt=VOCAB_SALT, max_age=COOKIE_MAX_AGE
+    )
+    try:
+        payload = json.loads(raw)
+    except (ValueError, TypeError):
+        return {}
+    if not isinstance(payload, dict):
+        return {}
+    owner = payload.get("owner")
+    if not isinstance(owner, str) or not constant_time_compare(owner, owner_key):
+        return {}
+    items = payload.get("items")
+    if not isinstance(items, dict):
+        return {}
+    valid = _valid_vocab_keys()
+    known = {}
+    for key, values in items.items():
+        if key not in valid or not isinstance(values, list) or not (1 <= len(values) <= 2):
+            continue
+        due = _parse_day(values[0])
+        reviewed = _parse_day(values[1]) if len(values) == 2 else None
+        if due is None:
+            continue
+        if reviewed is not None and reviewed >= due:
+            reviewed = None
+        known[key] = LocalVocab(due, reviewed)
+    return known
+
+
+def _write_vocab_local(response, owner_key, rows):
+    items = {}
+    for key, row in sorted(rows.items()):
+        if row.due_on is None:
+            continue
+        items[key] = (
+            [row.due_on.isoformat(), row.last_reviewed_on.isoformat()]
+            if row.last_reviewed_on else [row.due_on.isoformat()]
+        )
+    payload = {"owner": owner_key, "items": items}
+    response.set_signed_cookie(
+        _vocab_cookie_name(owner_key),
+        json.dumps(payload, separators=(",", ":")),
+        salt=VOCAB_SALT,
+        max_age=COOKIE_MAX_AGE,
+        path="/",
+        secure=settings.AUTH_COOKIE_SECURE,
+        httponly=True,
+        samesite="Lax",
+    )
+    return response
+
+
+def _vocab_effective_state(vkey, vocab_local, remote):
+    if remote is not None and vkey in remote:
+        account = remote[vkey]
+        return account.due_on, account.last_reviewed_on, bool(account.due_on)
+    browser = vocab_local.get(vkey, LocalVocab())
+    return browser.due_on, browser.last_reviewed_on, False
 
 
 def _owner_key(request):
@@ -218,6 +312,46 @@ def spanish_study_state(request):
     next_lesson = _first_pending(candidates)
     completed_count = sum(1 for lesson in lessons if lesson["completed"])
     total_lessons = len(lessons)
+    vocab_local = _read_vocab_local(request, owner_key)
+    vocab_due = []
+    vocab_upcoming = []
+    for lesson in LESSONS:
+        lesson_labels = lesson.localized()
+        for index, (phrase_es, meaning) in enumerate(lesson_labels["vocab"]):
+            vkey = vocab_storage_key(lesson.id, index)
+            v_due, _, _ = _vocab_effective_state(vkey, vocab_local, account_rows)
+            if v_due is None:
+                continue
+            ready = v_due <= today
+            v_item = {
+                "id": vkey,
+                "lesson_id": lesson.id,
+                "vocab_index": index,
+                "is_vocab": True,
+                "level": lesson.level,
+                "title": phrase_es,
+                "meaning": meaning,
+                "lesson_title": lesson_labels["title"],
+                "phrase": phrase_es,
+                "review_url": reverse("spanish-vocab-review", kwargs={"lesson_id": lesson.id, "index": index}),
+                "due": v_due,
+                "review_ready": ready,
+            }
+            if ready:
+                vocab_due.append(v_item)
+            else:
+                vocab_upcoming.append(v_item)
+    from polskiflow.spanish_interactive import completed_interactive_keys, next_interactive_recommendation
+    interactive_done = completed_interactive_keys(request, account_rows)
+    next_interactive = next_interactive_recommendation(interactive_done)
+    due_all = sorted(
+        [*(lesson for lesson in lessons if lesson["review_ready"]), *vocab_due],
+        key=lambda item: item["due"],
+    )
+    upcoming_all = sorted(
+        [*(lesson for lesson in lessons if lesson["due"] and not lesson["review_ready"]), *vocab_upcoming],
+        key=lambda item: item["due"],
+    )
     return {
         "lessons": lessons,
         "lesson_groups": by_level,
@@ -237,9 +371,10 @@ def spanish_study_state(request):
         "progress_summary": progress_summary(completed_count, total_lessons),
         "unavailable": bool(key and account_rows is None),
         "next_lesson": next_lesson,
+        "next_interactive": next_interactive,
         "phrases_to_save": [lesson for lesson in lessons if lesson["completed"] and not lesson["due"]],
-        "due_lessons": sorted((lesson for lesson in lessons if lesson["review_ready"]), key=lambda item: item["due"]),
-        "upcoming_lessons": sorted((lesson for lesson in lessons if lesson["due"] and not lesson["review_ready"]), key=lambda item: item["due"]),
+        "due_lessons": due_all,
+        "upcoming_lessons": upcoming_all,
     }
 
 
@@ -379,7 +514,158 @@ def _spanish_mission(request, lesson):
     return _render(
         request, lesson, phase, due, owner_key,
         account=bool(account and account.due_on), passed_question=browser.passed_question,
-        practice_review=practice_review,
+        practice_review=practice_review, remote=remote,
+    )
+
+
+def _safe_vocab_return_url(request, lesson):
+    candidate = request.POST.get("next", "")
+    if (
+        candidate
+        and candidate.startswith("/")
+        and not candidate.startswith("//")
+        and url_has_allowed_host_and_scheme(candidate, {request.get_host()}, require_https=request.is_secure())
+    ):
+        parts = urlsplit(candidate)
+        params = [(k, v) for k, v in parse_qsl(parts.query, keep_blank_values=True) if k != "ref"]
+        params.append(("ref", "1"))
+        return urlunsplit(("", "", parts.path, urlencode(params), ""))
+    return f"{_url(lesson)}?ref=1"
+
+
+@never_cache
+@require_POST
+def spanish_vocab_toggle(request, lesson_id, index):
+    if not _enabled() or lesson_id not in BY_ID:
+        raise Http404
+    lesson = BY_ID[lesson_id]
+    if _vocab_entry(lesson, index) is None:
+        raise Http404
+    response = _spanish_vocab_toggle(request, lesson, index)
+    response["X-Robots-Tag"] = "noindex, nofollow"
+    return response
+
+
+@require_browser_user
+def _spanish_vocab_toggle(request, lesson, index):
+    from polskiflow.study_review_store import save_study_phrase, unsave_study_phrase
+
+    if (
+        not settings.SPANISH_CAFE_PILOT_OPEN_TO_LEARNERS
+        and str(request.supabase_user.id) not in settings.SPANISH_CAFE_PILOT_USERS
+    ):
+        raise Http404
+
+    owner_key = _owner_key(request)
+    vocab_local = _read_vocab_local(request, owner_key)
+    key = _store_key(request)
+    remote = _remote_rows(request, key)
+    vkey = vocab_storage_key(lesson.id, index)
+    saved_value = request.POST.get("saved")
+    if saved_value not in {"0", "1"}:
+        return HttpResponseBadRequest()
+    current_due, reviewed, _ = _vocab_effective_state(vkey, vocab_local, remote)
+    today = timezone.localdate()
+    is_ajax = request.headers.get("X-Requested-With") == "XMLHttpRequest"
+
+    if saved_value == "0":
+        if key:
+            if remote is None or unsave_study_phrase(*key, vkey) is None:
+                return (
+                    JsonResponse({"ok": False, "error": ui_copy()["sync_error"]}, status=503)
+                    if is_ajax else HttpResponse(ui_copy()["sync_error"], status=503)
+                )
+        vocab_local.pop(vkey, None)
+        saved_now = False
+    else:
+        if key:
+            saved = save_study_phrase(*key, vkey, today) if remote is not None else None
+            if not saved or not saved.due_on:
+                return (
+                    JsonResponse({"ok": False, "error": ui_copy()["sync_error"]}, status=503)
+                    if is_ajax else HttpResponse(ui_copy()["sync_error"], status=503)
+                )
+            due, reviewed = saved.due_on, saved.last_reviewed_on
+        else:
+            due = current_due or today + timedelta(days=1)
+        vocab_local[vkey] = LocalVocab(due, reviewed)
+        saved_now = True
+
+    response = (
+        JsonResponse({"ok": True, "lesson_id": lesson.id, "index": index, "saved": saved_now})
+        if is_ajax else redirect(_safe_vocab_return_url(request, lesson))
+    )
+    return _write_vocab_local(response, owner_key, vocab_local)
+
+
+@never_cache
+@require_http_methods(["GET", "POST"])
+def spanish_vocab_review(request, lesson_id, index):
+    if not _enabled() or lesson_id not in BY_ID:
+        raise Http404
+    lesson = BY_ID[lesson_id]
+    if _vocab_entry(lesson, index) is None:
+        raise Http404
+    response = _spanish_vocab_review(request, lesson, index)
+    response["X-Robots-Tag"] = "noindex, nofollow"
+    return response
+
+
+@require_browser_user
+def _spanish_vocab_review(request, lesson, index):
+    from polskiflow.study_review_store import complete_study_review
+
+    if (
+        not settings.SPANISH_CAFE_PILOT_OPEN_TO_LEARNERS
+        and str(request.supabase_user.id) not in settings.SPANISH_CAFE_PILOT_USERS
+    ):
+        raise Http404
+
+    entry = _vocab_entry(lesson, index)
+    if entry is None:
+        raise Http404
+    phrase_es, meaning = entry
+
+    owner_key = _owner_key(request)
+    vocab_local = _read_vocab_local(request, owner_key)
+    key = _store_key(request)
+    remote = _remote_rows(request, key)
+    vkey = vocab_storage_key(lesson.id, index)
+    due, last_reviewed_on, in_account = _vocab_effective_state(vkey, vocab_local, remote)
+    today = timezone.localdate()
+
+    if request.method == "POST":
+        action = request.POST.get("action")
+        rating = {"review_hard": "hard", "review_recalled": "recalled"}.get(action)
+        is_review = action == "reviewed" or (rating is not None and settings.SPANISH_SPACED_REVIEW_ENABLED)
+        if is_review and due is not None and due <= today:
+            saved = None
+            if remote is not None:
+                saved = (
+                    complete_study_review(*key, vkey, today, rating=rating)
+                    if rating else complete_study_review(*key, vkey, today)
+                )
+            if key and (not saved or not saved.due_on or saved.due_on <= today):
+                return _render(
+                    request, lesson, "done", due, owner_key, account=True,
+                    practice_review=True, sync_error=True, status=503,
+                    remote=remote, is_vocab_review=True,
+                    vocab_phrase_es=phrase_es, vocab_meaning=meaning,
+                )
+            next_due = (
+                saved.due_on if saved
+                else today + timedelta(days=_next_review_days(rating, due, last_reviewed_on))
+            )
+            reviewed = saved.last_reviewed_on if saved else today
+            vocab_local[vkey] = LocalVocab(next_due, reviewed)
+            return _write_vocab_local(redirect("practice-hub"), owner_key, vocab_local)
+        return HttpResponseBadRequest(ui_copy()["sync_error"])
+
+    phase = "done" if due is not None else "review"
+    return _render(
+        request, lesson, phase, due, owner_key,
+        account=in_account, practice_review=True, remote=remote,
+        is_vocab_review=True, vocab_phrase_es=phrase_es, vocab_meaning=meaning,
     )
 
 
@@ -402,17 +688,32 @@ def _completion_followup(request, lesson):
 def _render(
     request, lesson, phase, due, owner_key, *,
     account=False, passed_question="", practice_review=False, sync_error=False, status=200,
+    remote=None, is_vocab_review=False, vocab_phrase_es="", vocab_meaning="",
 ):
     labels = lesson.localized()
+    ui = ui_copy(lesson)
     question_key = "retry" if phase == "retry-again" else phase
     question_index = {"start": 0, "retry": 1}.get(question_key)
     review_ready = due is not None and due <= timezone.localdate()
     followup = (
         _completion_followup(request, lesson)
         if phase == "done" and not practice_review and not review_ready and not sync_error
+        and not is_vocab_review
         and settings.SPANISH_CAFE_PILOT_OPEN_TO_LEARNERS and active_code(request.supabase_user) == "es"
         else None
     )
+    vocab_items = []
+    if not is_vocab_review and labels.get("vocab"):
+        vocab_local = _read_vocab_local(request, owner_key)
+        vocab_items = [
+            {
+                "index": idx,
+                "phrase_es": phrase_es,
+                "meaning": meaning,
+                "saved": _vocab_effective_state(vocab_storage_key(lesson.id, idx), vocab_local, remote)[0] is not None,
+            }
+            for idx, (phrase_es, meaning) in enumerate(labels["vocab"])
+        ]
     return render(request, "spanish_cafe_pilot.html", {
         "phase": phase,
         "answer_feedback": answer_feedback(lesson, passed_question) if phase == "write" else "",
@@ -422,7 +723,7 @@ def _render(
         "phrase_builder": phrase_builder_context(lesson.id) if phase == "write" else None,
         "listening_gap": listening_gap_context(lesson) if phase == "write" else None,
         "roleplay": roleplay_context(lesson.id) if phase == "write" else None,
-        "ui": ui_copy(lesson),
+        "ui": ui,
         "question_key": question_key,
         "question": labels[f"{question_key}_question"] if question_index is not None else "",
         "choices": lesson.choice_groups[question_index] if question_index is not None else (),
@@ -437,6 +738,12 @@ def _render(
         "draft_key": f"lingoflow.es.{owner_key[:24]}.{lesson.id}",
         "review_in_account": account,
         "sync_error": sync_error,
+        "vocab_items": vocab_items,
+        "vocab_reference_open": request.GET.get("ref") == "1",
+        "is_vocab_review": is_vocab_review,
+        "vocab_phrase_es": vocab_phrase_es,
+        "vocab_meaning": vocab_meaning,
+        "vocab_recall": ui["vocab_recall"].format(meaning=vocab_meaning) if is_vocab_review else "",
     }, status=status)
 
 

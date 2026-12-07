@@ -1,5 +1,7 @@
 """Small, optional text roleplays for selected Spanish missions."""
 
+from django.urls import reverse
+
 from polskiflow.spanish_lessons import interface_language
 
 
@@ -165,4 +167,5 @@ def roleplay_context(lesson_id):
         **UI.get(language, UI["ru"]),
         "goal": goal,
         "flow": {"nodes": scenario["nodes"], "results": {"success": success, "miss": miss}},
+        "complete_url": reverse("spanish-interactive-complete", kwargs={"lesson_id": lesson_id, "kind": "roleplay"}),
     }

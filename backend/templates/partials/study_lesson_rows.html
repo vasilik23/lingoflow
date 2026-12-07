@@ -12,7 +12,11 @@
           </span>
           <span class="task-arrow" aria-hidden="true">{% include 'components/icon.html' with name='chevron' %}</span>
         </a>
-        {% if lesson.interactive_shortcut %}
+        {% if lesson.interactive_shortcuts %}
+          {% for shortcut in lesson.interactive_shortcuts %}
+            <a class="compact-button secondary study-lesson-practice" href="{{ shortcut.url }}" aria-describedby="study-lesson-{{ lesson.id }}">{{ shortcut.title }}</a>
+          {% endfor %}
+        {% elif lesson.interactive_shortcut %}
           <a class="compact-button secondary study-lesson-practice" href="{{ lesson.interactive_shortcut.url }}" aria-describedby="study-lesson-{{ lesson.id }}">{{ lesson.interactive_shortcut.title }}</a>
         {% endif %}
       </li>
