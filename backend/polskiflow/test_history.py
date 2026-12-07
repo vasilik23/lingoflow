@@ -170,11 +170,13 @@ class LearningHistoryViewTests(TestCase):
         self.assertContains(response, "Первые слова")
         self.assertContains(response, "7 / 8")
         self.assertContains(response, "Старее")
-        self.assertContains(response, 'href="#weekly-review-title"')
-        self.assertContains(response, 'href="#b1-run-history"')
+        self.assertContains(response, 'id="weekly-review-title"')
+        self.assertContains(response, 'data-history-panel="week">')
+        self.assertContains(response, 'data-history-panel="journal" open>')
+        self.assertContains(response, 'data-history-panel="exam">')
         self.assertContains(response, 'id="b1-run-history" tabindex="-1"')
-        self.assertLess(response.content.index(b'class="history-list"'),
-                        response.content.index(b'id="history-progress-overview"'))
+        self.assertLess(response.content.index(b'id="history-progress-overview"'),
+                        response.content.index(b'class="history-list"'))
         load.assert_called_once_with("access", "user-1", page=1, days=30)
 
     @patch("polskiflow.history_views.load_dashboard_progress", return_value=DashboardProgress("Learner", "A1", 0, frozenset(), True))
@@ -184,6 +186,24 @@ class LearningHistoryViewTests(TestCase):
         response = self.client.get("/history/?period=invalid&page=nope")
         self.assertContains(response, "Пока нет завершённых занятий")
         load.assert_called_once_with("access", "user-1", page=1, days=30)
+
+    @patch("polskiflow.history_views.load_dashboard_progress", return_value=DashboardProgress("Learner", "B1", 0, frozenset(), True))
+    @patch("polskiflow.history_views.load_completion_history", return_value=CompletionHistoryPage((), True, False, False, 1))
+    @patch("polskiflow.history_views.load_b1_run_attempts", return_value=[])
+    @patch("polskiflow.history_views.load_writing_attempts", return_value=[])
+    def test_exam_links_open_only_the_exam_panel_and_keep_the_period(self, writing, runs, history, _progress):
+        initial = self.client.get("/history/")
+        for name in ("journal", "stats", "week", "exam"):
+            self.assertContains(initial, f'data-history-panel="{name}">')
+        response = self.client.get("/history/?view=exam&period=7")
+        self.assertContains(response, 'data-history-panel="exam" open>')
+        self.assertContains(response, 'data-history-panel="journal">')
+        self.assertContains(response, 'href="?view=exam&amp;period=7#b1-run-history" aria-current="page"')
+        self.assertContains(response, 'id="b1-writing-history"')
+        runs.assert_called_with("access", "user-1", days=7)
+        writing.assert_called_with("access", "user-1", days=7)
+        history.assert_called_with("access", "user-1", page=1, days=7)
+        self.assertEqual(response.headers["Cache-Control"], "private, no-store")
 
     def test_history_requires_authentication(self):
         self.client.cookies.clear()

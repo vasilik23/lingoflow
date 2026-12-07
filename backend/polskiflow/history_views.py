@@ -29,6 +29,10 @@ def learning_history(request: HttpRequest) -> HttpResponse:
         page_number = int(request.GET.get("page", "1"))
     except (TypeError, ValueError):
         page_number = 1
+    view = request.GET.get("view", "")
+    open_panel = view if view in {"journal", "exam"} else ""
+    if not open_panel and ("period" in request.GET or "page" in request.GET):
+        open_panel = "journal"
     page = load_completion_history(
         request.supabase_access_token,
         request.supabase_user.id,
@@ -66,6 +70,7 @@ def learning_history(request: HttpRequest) -> HttpResponse:
         "history_available": page.available,
         "history_page": page,
         "selected_period": period,
+        "history_open_panel": open_panel,
         "insights": build_learning_insights(dashboard, lesson_tasks),
         "weekly_review": build_weekly_review(dashboard, lesson_tasks),
         "b2_listening_results": load_listening_results(request.supabase_access_token, request.supabase_user.id),
