@@ -2660,3 +2660,22 @@ section.run-review > h2, .run-review-source > h2 { font-size: 1.1rem; }
 .global-search-screen .bookmark-icon-button .ui-icon { width: 1rem; height: 1rem; }
 .global-search-screen .bookmark-icon-button.is-saved .ui-icon { fill: currentColor; }
 .global-search-screen .search-suggestions a { display: inline-flex; align-items: center; min-height: var(--button-height); }
+
+/* Keep the lesson journal and the useful jump links above the longer analytics. */
+.history-screen .history-jumps { margin: .65rem 0 .85rem; }
+.history-screen .history-journal { margin-bottom: 1.5rem; }
+.history-screen .history-heading { margin-top: 0; }
+.history-screen :is(#history-journal-title, #history-progress-overview, #weekly-review-title, #b1-run-history, #b1-writing-history) {
+  scroll-margin-top: 5.5rem;
+}
+.history-screen .history-periods { flex-wrap: wrap; overflow: visible; margin-bottom: .75rem; }
+.history-screen .history-list { gap: .45rem; }
+.history-screen .history-item { padding: .7rem; gap: .55rem; overflow-wrap: anywhere; }
+.history-screen .history-icon { width: 2rem; height: 2rem; }
+.history-screen .history-icon .ui-icon { width: 1rem; height: 1rem; }
+.history-screen .history-score { max-width: 7rem; text-align: end; font-variant-numeric: tabular-nums; }
+.history-screen .history-score small { white-space: normal; }
+@media (max-width: 375px) {
+  .history-screen .history-item { grid-template-columns: auto minmax(0, 1fr); align-items: start; }
+  .history-screen .history-score { grid-column: 2; max-width: none; text-align: start; }
+}

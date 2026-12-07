@@ -139,7 +139,8 @@ class LearningHistoryViewTests(TestCase):
         load.return_value = CompletionHistoryPage(({"lesson_id": "dictionary-practice", "plan_date": "2026-10-07"},), True, True, False, 2)
         response = self.client.get("/history/?period=90&page=2")
         self.assertContains(response, 'class="history-pagination"')
-        self.assertContains(response, '?period=90&page=1')
+        self.assertContains(response, '?period=90&amp;page=1#history-journal-title')
+        self.assertContains(response, 'href="?period=90#history-journal-title" aria-current="page"')
         self.assertNotContains(response, "Старее →")
 
     @patch("polskiflow.history_views.load_dashboard_progress")
@@ -169,6 +170,11 @@ class LearningHistoryViewTests(TestCase):
         self.assertContains(response, "Первые слова")
         self.assertContains(response, "7 / 8")
         self.assertContains(response, "Старее")
+        self.assertContains(response, 'href="#weekly-review-title"')
+        self.assertContains(response, 'href="#b1-run-history"')
+        self.assertContains(response, 'id="b1-run-history" tabindex="-1"')
+        self.assertLess(response.content.index(b'class="history-list"'),
+                        response.content.index(b'id="history-progress-overview"'))
         load.assert_called_once_with("access", "user-1", page=1, days=30)
 
     @patch("polskiflow.history_views.load_dashboard_progress", return_value=DashboardProgress("Learner", "A1", 0, frozenset(), True))
