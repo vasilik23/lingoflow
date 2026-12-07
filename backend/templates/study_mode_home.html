@@ -45,7 +45,10 @@
   {% elif surface == "practice" %}
     {% if study_state.due_lessons %}
       <section aria-labelledby="study-due-title">
-        <h2 id="study-due-title">{{ study_mode.copy.review }} · {{ study_state.due_lessons|length }}</h2>
+        <div class="section-heading study-due-heading">
+          <h2 id="study-due-title">{{ study_mode.copy.review }} · {{ study_state.due_lessons|length }}</h2>
+          {% if interactive %}<a class="compact-button secondary" href="#spanish-interactive">{{ interactive.back }}</a>{% endif %}
+        </div>
         <ul class="task-list study-rows">
           {% for lesson in study_state.due_lessons %}
           <li>
@@ -58,27 +61,12 @@
           {% endfor %}
         </ul>
       </section>
-    {% elif study_state.upcoming_lessons %}
-      <p class="muted">{{ study_mode.copy.review_waiting }}</p>
-    {% elif not study_state.unavailable %}
-      <section class="card study-review-empty practice-review-note" aria-labelledby="practice-review-note-title">
-        <div class="practice-review-heading">
-          <span class="task-icon practice-tile-icon" aria-hidden="true">{% include 'components/icon.html' with name='repeat' %}</span>
-          <h2 id="practice-review-note-title">{{ study_mode.copy.review }}</h2>
-        </div>
-        {% if study_state.phrases_to_save %}
-          <p class="muted">{{ study_mode.copy.choose_first_phrase }}</p>
-          <a class="compact-button" href="#study-save-title">{{ study_mode.copy.save_from_finished }}</a>
-        {% else %}
-          <p class="muted">{{ study_mode.copy.review_empty }}</p>
-          {% if study_state.next_lesson %}<a class="compact-button" href="{{ study_state.next_lesson.continue_url|default:study_state.next_lesson.url }}">{% if study_state.next_lesson.progress_started %}{{ study_mode.copy.continue }}{% else %}{{ study_mode.copy.start }}{% endif %}</a>{% endif %}
-        {% endif %}
-      </section>
     {% endif %}
     {% if interactive %}{% include "partials/spanish_interactive_catalog.html" %}{% endif %}
     {% if study_state.upcoming_lessons %}
       <section aria-labelledby="study-upcoming-title">
         <h2 id="study-upcoming-title">{{ study_mode.copy.review_on }}</h2>
+        {% if not study_state.due_lessons %}<p class="muted">{{ study_mode.copy.review_waiting }}</p>{% endif %}
         <ul class="task-list study-rows">
           {% for lesson in study_state.upcoming_lessons %}
           <li>
@@ -100,6 +88,21 @@
           {% endif %}
         </div>
       {% endif %}
+    {% endif %}
+    {% if not study_state.due_lessons and not study_state.upcoming_lessons and not study_state.unavailable %}
+      <section class="card study-review-empty practice-review-note" aria-labelledby="practice-review-note-title">
+        <div class="practice-review-heading">
+          <span class="task-icon practice-tile-icon" aria-hidden="true">{% include 'components/icon.html' with name='repeat' %}</span>
+          <h2 id="practice-review-note-title">{{ study_mode.copy.review }}</h2>
+        </div>
+        {% if study_state.phrases_to_save %}
+          <p class="muted">{{ study_mode.copy.choose_first_phrase }}</p>
+          <a class="compact-button" href="#study-save-title">{{ study_mode.copy.save_from_finished }}</a>
+        {% else %}
+          <p class="muted">{{ study_mode.copy.review_empty }}</p>
+          {% if study_state.next_lesson %}<a class="compact-button" href="{{ study_state.next_lesson.continue_url|default:study_state.next_lesson.url }}">{% if study_state.next_lesson.progress_started %}{{ study_mode.copy.continue }}{% else %}{{ study_mode.copy.start }}{% endif %}</a>{% endif %}
+        {% endif %}
+      </section>
     {% endif %}
     {% if study_state.phrases_to_save and not study_state.unavailable %}
       <section aria-labelledby="study-save-title">
