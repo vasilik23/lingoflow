@@ -2375,9 +2375,31 @@ section.run-review > h2, .run-review-source > h2 { font-size: 1.1rem; }
 .exam-utility-body { padding: .85rem; border-top: 1px solid var(--line); }
 .exam-utility .exam-source-note { margin-bottom: 0; }
 .exam-results-panel { margin-top: 1.25rem; }
-.exam-preference { margin-top: 1rem; scroll-margin-top: 1rem; box-shadow: none; }
-.exam-preference h2 { margin-bottom: .6rem; font-size: 1rem; }
-.exam-preference button { max-width: 100%; }
+.exam-preference { margin: .55rem 0 .85rem; scroll-margin-top: 5rem; }
+.exam-preference .exam-preference-switch {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center;
+  gap: .65rem; width: 100%; margin: 0; min-height: var(--button-height);
+  padding: .5rem .75rem; border: 1px solid var(--control-border); border-radius: var(--radius-control);
+  background: var(--surface); color: var(--text); text-align: start;
+  white-space: normal; overflow-wrap: anywhere;
+}
+.exam-preference .exam-preference-switch:hover { border-color: var(--primary); background: var(--surface-soft); }
+.exam-preference-track {
+  display: flex; align-items: center; inline-size: 2.45rem; block-size: 1.4rem;
+  padding-inline: .19rem; border: 1px solid var(--control-border); border-radius: 999px;
+  background: var(--surface-soft);
+}
+.exam-preference-track::after {
+  content: ""; inline-size: .95rem; block-size: .95rem;
+  border-radius: 50%; background: var(--muted);
+}
+.exam-preference-switch[aria-checked="true"] .exam-preference-track { background: var(--action); border-color: var(--action); }
+.exam-preference-switch[aria-checked="true"] .exam-preference-track::after { margin-inline-start: auto; background: var(--on-action); }
+.exam-preference .error { margin-block: .45rem 0; }
+@media (forced-colors: active) {
+  .exam-preference-track { border-color: ButtonText; }
+  .exam-preference-track::after, .exam-preference-switch[aria-checked="true"] .exam-preference-track::after { background: ButtonText; forced-color-adjust: none; }
+}
 @media (min-width: 850px) {
   .exam-page .b1-entry-action { grid-template-columns: auto minmax(0, 1fr); }
   .exam-page .b1-entry-direction { grid-column: 2; justify-self: end; }

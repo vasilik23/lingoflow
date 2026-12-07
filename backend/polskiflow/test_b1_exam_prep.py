@@ -180,12 +180,28 @@ class B1ExamPrepViewTests(TestCase):
         self.assertContains(response, 'id="exam-results-title"')
         self.assertContains(response, 'class="compact-button secondary-link exam-history-action" href="/history/#b1-run-history"')
         self.assertContains(response, 'id="exam-preference"')
+        self.assertContains(response, 'role="switch" aria-checked="true" name="polish_exam_goal" value="off"')
+        self.assertLess(response.content.index(b'id="exam-preference"'),
+                        response.content.index(b'class="b1-entry-grid"'))
+        self.assertLess(response.content.index(b'id="exam-preference"'),
+                        response.content.index(b'id="exam-results-title"'))
+        self.assertNotContains(response, 'id="exam-preference-title"')
         self.assertNotContains(response, 'class="exam-daily-list"')
         self.assertNotContains(response, 'class="b1-skill-grid"')
         self.assertContains(response, 'href="/exam/b1/mock/"')
         self.assertContains(response, 'письмо и речь не получают автоматического балла')
         invalid = self.client.get("/exam/b1/?mode=exam")
         self.assertEqual(invalid.context["b1_mode"], "")
+
+    def test_exam_preference_shows_off_state_and_save_error(self):
+        with patch("polskiflow.auth.authenticate_access_token", return_value=SupabaseUser(
+            "user-123", "learner@example.com", polish_exam_goal=False,
+        )):
+            response = self.client.get("/exam/b1/?exam_goal_error=1")
+        self.assertContains(response, 'role="switch" aria-checked="false" name="polish_exam_goal" value="on"')
+        self.assertContains(response, 'name="csrfmiddlewaretoken"')
+        self.assertContains(response, "Не удалось сохранить настройки.")
+        self.assertContains(response, "Рекомендации B1 в плане на сегодня")
 
     @patch("polskiflow.auth_views.load_b1_mock_attempts", return_value=[])
     @patch("polskiflow.auth_views.load_dashboard_progress")
