@@ -2610,6 +2610,12 @@ section.run-review > h2, .run-review-source > h2 { font-size: 1.1rem; }
 .listening-level-switcher .compact-button.secondary { border-color: transparent; background: transparent; }
 .listening-level-switcher .compact-button.secondary:hover { border-color: var(--primary); background: var(--primary-soft); }
 
+.level-exercise-options { margin-block: 0 .85rem; }
+.level-exercise-options .listening-level-switcher {
+  display: flex; padding: .5rem .7rem; margin: 0;
+  border: 0; border-top: 1px solid var(--line); border-radius: 0; background: transparent;
+}
+
 .level-fallback-notice {
   margin: 0 0 1rem; padding: .75rem 1rem;
   border: 1px solid var(--line); border-left: 3px solid var(--primary);

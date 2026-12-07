@@ -1,0 +1,7 @@
+{% load i18n %}
+{% get_current_language as exercise_ui_language %}
+<summary>
+  {% include "components/icon.html" with name="checklist" %}
+  <strong>{% if exercise_ui_language == "pl" %}Inne ćwiczenia{% elif exercise_ui_language == "en" %}Other exercises{% else %}Другие упражнения{% endif %}</strong>
+  {% include "components/icon.html" with name="chevron" %}
+</summary>
