@@ -22,7 +22,7 @@ from polskiflow.spanish_lessons import BY_ID, CAFE, LESSONS, answer_feedback, pr
 from polskiflow.spanish_listening_gap import listening_gap_context
 from polskiflow.spanish_phrase_builder import phrase_builder_context
 from polskiflow.spanish_roleplay import roleplay_context
-from polskiflow.study_mode import active_code
+from polskiflow.study_mode import active_code, learn_level_url
 
 COOKIE_NAME = "lingoflow_es_cafe_review"
 COOKIE_PATH = "/pilot/es/a1/cafe/"
@@ -715,6 +715,7 @@ def _render(
             for idx, (phrase_es, meaning) in enumerate(labels["vocab"])
         ]
     return render(request, "spanish_cafe_pilot.html", {
+        "study_learn_url": learn_level_url(lesson.level),
         "phase": phase,
         "answer_feedback": answer_feedback(lesson, passed_question) if phase == "write" else "",
         "open_to_learners": settings.SPANISH_CAFE_PILOT_OPEN_TO_LEARNERS,

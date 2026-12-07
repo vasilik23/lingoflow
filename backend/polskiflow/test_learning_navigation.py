@@ -114,7 +114,12 @@ class LearningNavigationTests(TestCase):
                     self.assertEqual(response.redirect_chain, [(reverse(destination), 302)])
                 else:
                     self.assertEqual(response.redirect_chain, [])
-                    self.assertContains(response, f'href="{reverse(destination)}"', count=1)
+                    lesson_url = reverse(destination)
+                    content = response.content.decode()
+                    recommendation, catalogue = content.split('<section class="spanish-learn-catalog"', 1)
+                    self.assertIn(f'href="{lesson_url}" aria-describedby="spanish-learn-next-title" data-spanish-learn-next', recommendation)
+                    self.assertEqual(catalogue.count(f'href="{lesson_url}"'), 1)
+                    self.assertNotIn(f'href="{lesson_url}"', menu)
                     self.assertNotContains(response, 'class="learning-section-nav"')
         self.assertRedirects(self.client.get(picker), switcher)
 
