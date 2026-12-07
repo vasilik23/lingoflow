@@ -174,7 +174,8 @@
           wordDialog.append(wordPanel);
           if (!wordDialog.open) wordDialog.showModal();
         } else {
-          wordPanel.scrollIntoView({behavior: 'smooth', block: 'nearest'});
+          if (window.LingoFlowScroll) window.LingoFlowScroll.reveal(wordPanel);
+          else wordPanel.scrollIntoView({behavior: 'instant', block: 'nearest'});
         }
       }
     }));

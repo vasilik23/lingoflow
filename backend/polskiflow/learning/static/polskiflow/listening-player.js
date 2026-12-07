@@ -49,6 +49,7 @@
       const target = levels.find(section => '#' + section.id === window.location.hash);
       levels.forEach(section => { section.hidden = section !== (target || initial); });
       sync();
+      if (target) requestAnimationFrame(() => window.LingoFlowScroll?.reveal(target, {position: 'anchor'}));
     };
     selected.form.classList.add('listening-enhanced');
     document.querySelectorAll('.listening-format-link a, [data-listening-switch]').forEach(link => {

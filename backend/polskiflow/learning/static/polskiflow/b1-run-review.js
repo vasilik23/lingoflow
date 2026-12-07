@@ -31,8 +31,9 @@
       if (!focusTarget.hasAttribute('tabindex') && focusTarget.tagName !== 'SUMMARY') {
         focusTarget.setAttribute('tabindex', '-1');
       }
-      target.scrollIntoView({block: 'start'});
       focusTarget.focus({preventScroll: true});
+      if (globalThis.LingoFlowScroll) globalThis.LingoFlowScroll.reveal(target, {position: 'start'});
+      else target.scrollIntoView({block: 'start', behavior: 'instant'});
     }));
   });
 })();

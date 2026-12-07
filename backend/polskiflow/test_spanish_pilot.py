@@ -101,7 +101,7 @@ class SpanishCafePilotTests(TestCase):
         )
 
     def test_mission_wrong_retry_write_save_refresh_and_review_tomorrow(self):
-        feedback_focus = '<p role="status" tabindex="-1" autofocus>'
+        feedback_focus = '<p role="status" tabindex="-1" data-scroll-feedback>'
         review_link = '<a class="complete-next" href="?phase=done">'
         self.assertNotContains(self.get(), feedback_focus)
         self.assertNotContains(self.get(), review_link)

@@ -9,7 +9,7 @@
   <section class="card onboarding-form trial-lesson" aria-labelledby="trial-lesson-title">
     {% include "partials/public_trial_header.html" with course="PL" badge="B1" title=mission.title %}
     {% if feedback %}
-      <p role="status"{% if request.method == 'POST' %} tabindex="-1" autofocus{% endif %}><strong>{{ feedback }}</strong></p>
+      <p role="status"{% if request.method == 'POST' %} tabindex="-1" data-scroll-feedback{% endif %}><strong>{{ feedback }}</strong></p>
       {% if step == 1 %}<p>{{ mission.rule }}</p>{% endif %}
     {% endif %}
     {% if step < 3 %}

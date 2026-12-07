@@ -65,6 +65,7 @@
         reader.textContent = answer;
         reportComplete(root);
       }
+      globalThis.LingoFlowScroll?.reveal(status);
     });
 
     clearVerdict();
