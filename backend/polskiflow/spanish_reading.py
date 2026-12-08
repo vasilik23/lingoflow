@@ -925,6 +925,182 @@ READINGS: tuple[SpanishReading, ...] = (
             ),
         ),
     ),
+    SpanishReading(
+        id="b1-alquiler-compartido",
+        level="B1",
+        read_minutes=4,
+        title_es="Compartir piso en otra ciudad",
+        titles={
+            "ru": "Совместная аренда в другом городе",
+            "pl": "Wspólne mieszkanie w innym mieście",
+            "en": "Sharing a flat in another city",
+        },
+        summaries={
+            "ru": "Как договориться о бюджете, правилах и тишине с соседями по квартире.",
+            "pl": "Jak ustalić budżet, zasady i ciszę nocną ze współlokatorami.",
+            "en": "Agreeing on rent splits, house rules, and quiet hours with flatmates.",
+        },
+        paragraphs=(
+            "Cuando Sofía se mudó a Valencia por un nuevo trabajo, decidió compartir piso durante el primer año para ahorrar dinero y conocer gente. Antes de elegir habitación, visitó cuatro apartamentos y preguntó siempre cuánto se pagaba de luz, agua e internet.",
+            "Al principio le preocupaba que los horarios distintos provocaran discusiones, pero sus dos compañeros propusieron fijar normas sencillas desde el primer día: repartir la limpieza por semanas, avisar antes de invitar a varias personas y respetar el silencio a partir de las once.",
+            "Seis meses después, Sofía asegura que la convivencia funciona mucho mejor de lo que esperaba. Aunque echa de menos tener la cocina solo para ella, agradece contar con un ambiente tranquilo y poder compartir gastos inesperados sin agobios.",
+        ),
+        glossary=(
+            ("compartir piso", "снимать квартиру совместно", "wynajmować mieszkanie wspólnie", "to share a flat"),
+            ("ahorrar dinero", "экономить деньги", "oszczędzać pieniądze", "to save money"),
+            ("fijar normas", "установить правила", "ustalić zasady", "to set rules"),
+            ("repartir la limpieza", "распределить уборку", "podzielić sprzątanie", "to split the cleaning"),
+            ("la convivencia", "совместное проживание", "wspólne mieszkanie / współżycie", "living together"),
+            ("echar de menos", "скучать по / не хватать", "tęsknić za", "to miss"),
+        ),
+        questions=(
+            ReadingQuestion(
+                id="q1",
+                prompt={
+                    "ru": "Почему София решила снимать квартиру с соседями в первый год?",
+                    "pl": "Dlaczego Sofía zdecydowała się na wspólne mieszkanie przez pierwszy rok?",
+                    "en": "Why did Sofía decide to share a flat during her first year?",
+                },
+                options=(
+                    "Para ahorrar dinero y conocer gente",
+                    "Porque su empresa prohibía vivir sola",
+                    "Para estar más lejos de su nuevo trabajo",
+                ),
+                correct=0,
+                explanation={
+                    "ru": "В первом абзаце: «para ahorrar dinero y conocer gente» — чтобы сэкономить и познакомиться с людьми.",
+                    "pl": "W pierwszym akapicie: «para ahorrar dinero y conocer gente» — żeby zaoszczędzić i poznać ludzi.",
+                    "en": "In the first paragraph: to save money and meet people.",
+                },
+            ),
+            ReadingQuestion(
+                id="q2",
+                prompt={
+                    "ru": "О каком правиле договорились соседи с первого дня?",
+                    "pl": "Jaką zasadę współlokatorzy ustalili od pierwszego dnia?",
+                    "en": "What rule did the flatmates agree on from day one?",
+                },
+                options=(
+                    "No cocinar nunca entre semana",
+                    "Repartir la limpieza por semanas y respetar el silencio desde las once",
+                    "Cambiar de habitación cada mes",
+                ),
+                correct=1,
+                explanation={
+                    "ru": "Во втором абзаце: распределить уборку по неделям, предупреждать о гостях и соблюдать тишину после 23:00.",
+                    "pl": "W drugim akapicie: podział sprzątania tygodniowo, uprzedzanie o gościach i cisza od 23:00.",
+                    "en": "In the second paragraph: rotating cleaning weekly, giving notice before guests, and quiet hours after 11 p.m.",
+                },
+            ),
+            ReadingQuestion(
+                id="q3",
+                prompt={
+                    "ru": "Как София оценивает совместное проживание через полгода?",
+                    "pl": "Jak Sofía ocenia wspólne mieszkanie po pół roku?",
+                    "en": "How does Sofía feel about the arrangement six months later?",
+                },
+                options=(
+                    "Funciona mucho mejor de lo que esperaba, aunque echa de menos tener la cocina sola",
+                    "Quiere mudarse inmediatamente por las discusiones diarias",
+                    "Lamenta no haber alquilado un apartamento más caro",
+                ),
+                correct=0,
+                explanation={
+                    "ru": "В третьем абзаце: всё складывается гораздо лучше ожидаемого, хотя иногда ей не хватает собственной кухни.",
+                    "pl": "W trzecim akapicie: wszystko układa się dużo lepiej niż się spodziewała, choć czasem brakuje jej własnej kuchni.",
+                    "en": "In the third paragraph: it works much better than expected, though she misses having the kitchen to herself.",
+                },
+            ),
+        ),
+    ),
+    SpanishReading(
+        id="b1-habitos-digitales",
+        level="B1",
+        read_minutes=4,
+        title_es="Descansar de las pantallas",
+        titles={
+            "ru": "Отдых от экранов",
+            "pl": "Odpoczynek od ekranów",
+            "en": "Taking a break from screens",
+        },
+        summaries={
+            "ru": "Почему уведомления мешают концентрации и какие простые привычки помогают вернуть внимание.",
+            "pl": "Dlaczego powiadomienia rozpraszają uwagę i jakie proste nawyki pomagają odzyskać skupienie.",
+            "en": "Why notifications drain focus and simple habits that help reclaim attention.",
+        },
+        paragraphs=(
+            "Cada vez más personas reconocen que miran el teléfono móvil sin darse cuenta docenas de veces al día. Entre mensajes laborales, noticias y redes sociales, resulta difícil concentrarse en una sola tarea durante más de veinte minutos seguidos.",
+            "Para recuperar la atención, muchos usuarios han probado medidas sencillas: desactivar las notificaciones que no son urgentes, dejar el móvil fuera del dormitorio por la noche y fijar dos momentos concretos del día para revisar el correo electrónico.",
+            "Quienes mantienen estos hábitos durante varias semanas notan que duermen mejor y terminan el trabajo con menos cansancio mental. No se trata de abandonar la tecnología, sino de decidir cuándo la usamos en lugar de reaccionar a cada aviso.",
+        ),
+        glossary=(
+            ("sin darse cuenta", "сам того не замечая", "nie zdając sobie sprawy", "without realizing it"),
+            ("las notificaciones", "уведомления", "powiadomienia", "notifications"),
+            ("desactivar", "отключить", "wyłączyć", "to turn off / disable"),
+            ("el dormitorio", "спальня", "sypialnia", "bedroom"),
+            ("el cansancio mental", "умственная усталость", "zmęczenie psychiczne", "mental fatigue"),
+            ("en lugar de", "вместо того чтобы", "zamiast", "instead of"),
+        ),
+        questions=(
+            ReadingQuestion(
+                id="q1",
+                prompt={
+                    "ru": "Что мешает многим концентрироваться на одной задаче?",
+                    "pl": "Co utrudnia wielu osobom skupienie się na jednym zadaniu?",
+                    "en": "What makes it hard for many people to focus on one task?",
+                },
+                options=(
+                    "La falta de conexión a internet en casa",
+                    "Mirar el móvil constantemente entre mensajes, noticias y redes sociales",
+                    "Trabajar siempre en papel sin ordenador",
+                ),
+                correct=1,
+                explanation={
+                    "ru": "В первом абзаце: постоянная проверка телефона, рабочие сообщения, новости и соцсети.",
+                    "pl": "W pierwszym akapicie: ciągłe sprawdzanie telefonu, wiadomości z pracy, newsy i media społecznościowe.",
+                    "en": "In the first paragraph: constantly checking the phone amid work messages, news, and social media.",
+                },
+            ),
+            ReadingQuestion(
+                id="q2",
+                prompt={
+                    "ru": "Какую меру упоминают в тексте для возвращения внимания?",
+                    "pl": "Jakie działanie wymieniono w tekście, aby odzyskać skupienie?",
+                    "en": "Which measure is mentioned for regaining focus?",
+                },
+                options=(
+                    "Comprar un teléfono más grande",
+                    "Desactivar notificaciones no urgentes y dejar el móvil fuera del dormitorio",
+                    "Revisar el correo cada cinco minutos",
+                ),
+                correct=1,
+                explanation={
+                    "ru": "Во втором абзаце: отключить несрочные уведомления, оставлять телефон вне спальни и проверять почту в два фиксированных времени.",
+                    "pl": "W drugim akapicie: wyłączenie niepilnych powiadomień, zostawienie telefonu poza sypialnią i sprawdzanie poczty o stałych porach.",
+                    "en": "In the second paragraph: turning off non-urgent notifications and keeping the phone out of the bedroom.",
+                },
+            ),
+            ReadingQuestion(
+                id="q3",
+                prompt={
+                    "ru": "В чём главная мысль последнего абзаца?",
+                    "pl": "Jaka jest główna myśl ostatniego akapitu?",
+                    "en": "What is the main point of the final paragraph?",
+                },
+                options=(
+                    "Hay que abandonar la tecnología por completo",
+                    "Se trata de decidir cuándo usar la tecnología en lugar de reaccionar a cada aviso",
+                    "Los hábitos digitales solo funcionan durante vacaciones",
+                ),
+                correct=1,
+                explanation={
+                    "ru": "Речь не об отказе от технологий, а об осознанном выборе момента, когда ими пользоваться.",
+                    "pl": "Nie chodzi o rezygnację z technologii, lecz o świadome decydowanie, kiedy z niej korzystamy.",
+                    "en": "It is not about abandoning technology, but choosing when to use it instead of reacting to every alert.",
+                },
+            ),
+        ),
+    ),
 )
 
 BY_ID: dict[str, SpanishReading] = {item.id: item for item in READINGS}

@@ -27,7 +27,14 @@ class SpanishB1AndLevelProgressTests(TestCase):
             self.assertNotContains(b1, 'data-spanish-learn-shelf="A1"')
             self.assertEqual(b1.context["learn_next"]["level"], "B1")
             self.assertContains(b1, 'href="/learn/es/reading/?level=B1"')
-            for lesson_id in ("b1-job-interview", "b1-service-complaint", "b1-remote-work-debate"):
+            for lesson_id in (
+                "b1-job-interview",
+                "b1-service-complaint",
+                "b1-remote-work-debate",
+                "b1-rental-contract",
+                "b1-project-deadline",
+                "b1-travel-insurance",
+            ):
                 with self.subTest(lesson_id=lesson_id):
                     lesson = BY_ID[lesson_id]
                     self.assertEqual(lesson.level, "B1")
@@ -37,9 +44,11 @@ class SpanishB1AndLevelProgressTests(TestCase):
 
             res_b1 = self.client.get("/learn/es/reading/?level=B1")
             self.assertEqual(res_b1.status_code, 200)
-            self.assertEqual(len(res_b1.context["readings"]), 2)
+            self.assertEqual(len(res_b1.context["readings"]), 4)
             self.assertContains(res_b1, "Cambiar de sector a los treinta")
             self.assertContains(res_b1, "Moverse en bicicleta por la ciudad")
+            self.assertContains(res_b1, "Compartir piso en otra ciudad")
+            self.assertContains(res_b1, "Descansar de las pantallas")
 
             selected_text = res_b1.context["readings"][0]["url"]
             text_page = self.client.get(selected_text)

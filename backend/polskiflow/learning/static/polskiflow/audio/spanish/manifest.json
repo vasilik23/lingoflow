@@ -309,6 +309,54 @@
           "sha256": "b14406d960c473c41f59c572201277ad296e06773406cd61410da9512e17d78e"
         }
       }
+    },
+    "b1-rental-contract": {
+      "lines": [
+        "Antes de firmar el contrato, me gustaría aclarar si los gastos de comunidad están incluidos en el alquiler.",
+        "La comunidad sí está incluida, pero el agua y la luz se pagan aparte cada mes."
+      ],
+      "clips": {
+        "normal": {
+          "file": "b1-rental-contract-normal.mp3",
+          "sha256": "5ba6599c91f0e87920e5a1ac11592848db47065c85ba795344f4c564b226e77b"
+        },
+        "slow": {
+          "file": "b1-rental-contract-slow.mp3",
+          "sha256": "ee57632d82151831f5152a33d7c5c9a0c8a9a26ef4fd37ca80906762fcc1cfab"
+        }
+      }
+    },
+    "b1-project-deadline": {
+      "lines": [
+        "Necesito que revises el informe antes del jueves para que podamos enviarlo al cliente a tiempo.",
+        "Sin problema; si recibo los datos hoy, te mandaré la versión revisada mañana por la tarde."
+      ],
+      "clips": {
+        "normal": {
+          "file": "b1-project-deadline-normal.mp3",
+          "sha256": "7c417548ab0b7785799a9df9b863a2430e0ee3a21da58fe864fbb0a0f17740f6"
+        },
+        "slow": {
+          "file": "b1-project-deadline-slow.mp3",
+          "sha256": "9698f844a020c7c7a9d4db6677698a96ba6ac792c1b7a257d46f61b2325d2ad7"
+        }
+      }
+    },
+    "b1-travel-insurance": {
+      "lines": [
+        "Mientras caminaba hacia la estación, me robaron la mochila con el pasaporte y el cargador.",
+        "Lo siento mucho; primero haga la denuncia en comisaría y guarde una copia para el seguro."
+      ],
+      "clips": {
+        "normal": {
+          "file": "b1-travel-insurance-normal.mp3",
+          "sha256": "d6a0fc83117dd9a77ecda239ef74cc605d7cc8e1dcd639f682b3ff91273651ad"
+        },
+        "slow": {
+          "file": "b1-travel-insurance-slow.mp3",
+          "sha256": "11f2a9a2b975bf4b50ed66a001fbe00cae65a6a60d7f66967a43b0d7898c739a"
+        }
+      }
     }
   },
   "phrases": {
@@ -594,6 +642,51 @@
         "slow": {
           "file": "b1-remote-work-debate-phrase-slow.mp3",
           "sha256": "5d3288a57a9ffb5b2b5979c7e4640f0b39ea98e62b394e62ac38167460e137d0"
+        }
+      }
+    },
+    "b1-rental-contract": {
+      "lines": [
+        "Me gustaría aclarar si los gastos están incluidos."
+      ],
+      "clips": {
+        "normal": {
+          "file": "b1-rental-contract-phrase-normal.mp3",
+          "sha256": "605ed38cc3d91cee7b33983234ee9ba182d5c53435e209d4c0f47a4cd4546a0a"
+        },
+        "slow": {
+          "file": "b1-rental-contract-phrase-slow.mp3",
+          "sha256": "2e0459bad07948ff5cff3dd873103a6a45fb2d2687335ade6139c3f990459dd3"
+        }
+      }
+    },
+    "b1-project-deadline": {
+      "lines": [
+        "Necesito que revises el informe antes del jueves."
+      ],
+      "clips": {
+        "normal": {
+          "file": "b1-project-deadline-phrase-normal.mp3",
+          "sha256": "8025b1ebf3a147ffcaf247a17fe0b23e78892805d1e496a98b06d602688c9fb3"
+        },
+        "slow": {
+          "file": "b1-project-deadline-phrase-slow.mp3",
+          "sha256": "8897b12b30a8f61878e062e2543aecade6d82bcfbf0f4d362f21f34251a87c8f"
+        }
+      }
+    },
+    "b1-travel-insurance": {
+      "lines": [
+        "Guarde una copia de la denuncia para el seguro."
+      ],
+      "clips": {
+        "normal": {
+          "file": "b1-travel-insurance-phrase-normal.mp3",
+          "sha256": "0981ec9fb1dfe43d5425323da9c21b3c24f0425dc2c4ea5456100a1ee35e1a20"
+        },
+        "slow": {
+          "file": "b1-travel-insurance-phrase-slow.mp3",
+          "sha256": "fe69a7ac213f55dae9c8b850217d59973990ac4850949c6473b68c4e67aeb841"
         }
       }
     }

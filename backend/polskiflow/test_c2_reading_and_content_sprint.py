@@ -81,7 +81,7 @@ class FlashcardAudioAndSpanishA2DepthTests(TestCase):
 
     @override_settings(STUDY_LANGUAGE_SWITCH_ENABLED=True, SPANISH_CAFE_PILOT_OPEN_TO_LEARNERS=True)
     def test_expanded_spanish_a2_reading_library_has_eight_texts(self):
-        self.assertEqual(len(READINGS), 10)
+        self.assertEqual(len(READINGS), 12)
         for reading_id in ("a2-consulta-medica", "a2-trabajo-remoto", "a2-cena-amigos", "a2-curso-cocina"):
             with self.subTest(reading_id=reading_id):
                 self.assertIn(reading_id, BY_ID)
