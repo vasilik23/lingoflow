@@ -36,6 +36,29 @@ class SpanishPracticeNavigationTests(TestCase):
                 self.client.post(path + "?phase=write", {"action": "finish"})
                 self.client.post(path + "?phase=done", {"action": "save"})
 
+    def test_due_review_gets_one_primary_action_and_other_phrases_are_disclosed(self):
+        self.save(self.cafe, self.intro)
+        with patch("polskiflow.spanish_pilot.timezone.localdate", return_value=DUE):
+            response = self.client.get(self.practice)
+        self.assertContains(response, f'href="{self.cafe}?phase=review" data-spanish-review-start', count=1)
+        self.assertContains(response, f'href="{self.intro}?phase=review"', count=1)
+        self.assertContains(response, '<details class="exercise-support spanish-practice-disclosure">')
+        self.assertContains(response, "Остальные фразы · 1")
+        self.assertNotContains(response, "Запланированные повторения")
+
+    def test_when_only_future_reviews_exist_drills_are_one_tap_away(self):
+        self.save(self.cafe)
+        with patch("polskiflow.spanish_pilot.timezone.localdate", return_value=SAVED):
+            response = self.client.get(self.practice, {"view": "reviews", "interactive_level": "B1"})
+            self.assertContains(response, 'href="?view=exercises&amp;interactive_level=B1" data-spanish-practice-other')
+            self.assertContains(response, 'datetime="2026-12-05"')
+            self.assertContains(response, "Запланированные повторения · 1")
+            self.assertContains(response, f'href="{self.cafe}?phase=review"', count=1)
+            drills = self.client.get(self.practice, {"view": "exercises", "interactive_level": "B1"})
+            self.assertEqual(drills.context["interactive"]["quick_start"]["level"], "B1")
+            self.assertLess(drills.content.index(b"data-study-quick-exercise"), drills.content.index(b"data-interactive-progress"))
+        self.assertNotContains(response, "data-spanish-review-start")
+
     def test_from_practice_review_returns_to_updated_queue(self):
         self.save(self.cafe, self.intro)
         with patch("polskiflow.spanish_pilot.timezone.localdate", return_value=DUE):

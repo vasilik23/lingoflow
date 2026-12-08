@@ -40,3 +40,42 @@
 .learning-section-nav.spanish-learn-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .study-overview.practice-design > .practice-section-nav { margin: 0; }
 .spanish-reading-shell > .spanish-learn-tabs { margin-block-end: .75rem; }
+
+.spanish-practice-focus {
+  display: grid;
+  gap: .75rem;
+  min-width: 0;
+  padding: clamp(.85rem, 3vw, 1.15rem);
+}
+.spanish-practice-focus-heading {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  gap: .6rem;
+  overflow-wrap: anywhere;
+}
+.spanish-practice-focus-heading :is(h2, p) { margin: 0; }
+.spanish-practice-focus-heading h2 { font-size: clamp(1.05rem, 3vw, 1.25rem); }
+.spanish-practice-focus-heading .muted { font-size: .85rem; }
+.spanish-practice-focus .compact-button { justify-self: start; max-width: 100%; }
+.spanish-practice-catalog-heading {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: .25rem .65rem;
+}
+.spanish-practice-catalog-heading :is(h2, p) { margin: 0; }
+.spanish-practice-catalog-heading h2 { font-size: 1.05rem; }
+.spanish-practice-catalog-heading small { font-size: .82rem; color: var(--muted); }
+.spanish-practice-catalog-heading p { font-size: .82rem; }
+.spanish-practice-disclosure .study-rows { margin: 0; padding: 0 .65rem .65rem; }
+.study-interactive-catalog .study-interactive-group > summary {
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  column-gap: .45rem;
+}
+.study-interactive-catalog .study-interactive-group .practice-group-direction { width: 1.15rem; }
+.spanish-practice-disclosure .task-copy { min-width: 0; overflow-wrap: anywhere; }
+@media (max-width: 560px) {
+  .spanish-practice-focus .compact-button { justify-self: stretch; }
+}

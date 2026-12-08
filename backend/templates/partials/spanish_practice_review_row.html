@@ -1,0 +1,12 @@
+<li>
+  <a class="task-card study-row" href="{{ lesson.review_url }}">
+    <span class="task-icon practice-tile-icon" aria-hidden="true">{% include 'components/icon.html' with name='repeat' %}</span>
+    <span class="task-copy">
+      <strong{% if lesson.is_vocab %} lang="es"{% endif %}>{{ lesson.title }}</strong>
+      {% if lesson.is_vocab or lesson.level or scheduled %}
+        <small>{% if lesson.is_vocab %}{{ lesson.meaning }} · {% endif %}{{ lesson.level }}{% if scheduled %}{% if lesson.level %} · {% endif %}<time datetime="{{ lesson.due|date:'Y-m-d' }}">{{ lesson.due|date:"SHORT_DATE_FORMAT" }}</time>{% endif %}</small>
+      {% endif %}
+    </span>
+    <span class="task-arrow" aria-hidden="true">{% include 'components/icon.html' with name='chevron' %}</span>
+  </a>
+</li>
