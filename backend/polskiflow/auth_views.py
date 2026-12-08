@@ -875,6 +875,24 @@ def home(request: HttpRequest) -> HttpResponse:
         "en": "Activity over the last 7 days",
     }
     locale_code = (get_language() or "ru").split("-", 1)[0]
+    level_tasks = [item for item in catalog if item.get("level") == dashboard.level]
+    level_total = len(level_tasks)
+    level_completed = sum(1 for item in level_tasks if item["id"] in dashboard.all_completed_lesson_ids)
+    level_progress = (
+        {
+            "level": dashboard.level,
+            "completed": level_completed,
+            "total": level_total,
+            "percent": round((level_completed / level_total) * 100),
+            "label": {
+                "ru": f"Уровень {dashboard.level} · {level_completed} из {level_total}",
+                "pl": f"Poziom {dashboard.level} · {level_completed} z {level_total}",
+                "en": f"Level {dashboard.level} · {level_completed} of {level_total}",
+            }.get(locale_code, f"Уровень {dashboard.level} · {level_completed} из {level_total}"),
+        }
+        if dashboard.available and level_total
+        else None
+    )
     return _no_store(render(
         request,
         "home.html",
@@ -883,6 +901,7 @@ def home(request: HttpRequest) -> HttpResponse:
             "dashboard": dashboard,
             "recent_7_days": recent_7_days,
             "streak_strip_label": streak_strip_labels.get(locale_code, streak_strip_labels["ru"]),
+            "level_progress": level_progress,
             "tasks": lesson_tasks,
             "daily_start_task": next((task for task in lesson_tasks if not task["completed"]), lesson_tasks[0] if lesson_tasks else None),
             "completed_count": completed_count,

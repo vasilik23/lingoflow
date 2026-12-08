@@ -173,6 +173,33 @@ SCENARIOS = {
                    "No appointment was booked yet. Try asking: quería pedir cita."),
         },
     },
+    "b1-job-interview": {
+        "nodes": {
+            "start": turn("Gracias por venir. ¿Qué experiencia traes para este puesto?",
+                          ("He trabajado cuatro años en atención al cliente y busco un equipo donde pueda coordinar proyectos.", "fit"),
+                          ("La verdad es que no he leído bien la oferta todavía.", "unprepared")),
+            "fit": turn("Muy interesante. ¿Por qué te gustaría trabajar en nuestra empresa?",
+                        ("Porque valoráis la formación continua y puedo aportar organización al equipo.", "hired"),
+                        ("Solo porque está cerca de mi casa.", "weak")),
+            "unprepared": turn("Entiendo. ¿Puedes contarme al menos en qué proyectos has trabajado antes?",
+                               ("Sí, he coordinado proyectos de soporte durante cuatro años y me interesa crecer aquí.", "hired"),
+                               ("Prefiero no hablar de trabajos anteriores.", "leave")),
+            "hired": ending("Muchas gracias, tu perfil encaja muy bien. Te llamaremos esta semana para la segunda fase.", True),
+            "weak": ending("Gracias por tu tiempo. Seguimos valorando otras candidaturas.", False),
+            "leave": ending("De acuerdo, damos por terminada la entrevista. ¡Buen día!", False),
+        },
+        "copy": {
+            "ru": ("Пройди мини-собеседование: расскажи о своём опыте и объясни, чем ты полезен команде.",
+                   "Тебя пригласили на следующий этап собеседования!",
+                   "Мотивация пока звучит неубедительно. Расскажи о своём опыте и пользе для команды."),
+            "pl": ("Przejdź mini-rozmowę kwalifikacyjną: opowiedz o doświadczeniu i swojej motywacji.",
+                   "Zaproszono cię do drugiego etapu rekrutacji!",
+                   "Motywacja brzmi jeszcze słabo. Opowiedz o doświadczeniu i wartości dla zespołu."),
+            "en": ("Complete a short job interview: present your experience and explain how you can help the team.",
+                   "You made it to the second interview stage!",
+                   "Your motivation sounded unclear. Highlight your experience and what you bring to the team."),
+        },
+    },
 }
 UI = {
     "ru": {"title": "Разыграй диалог", "reply": "Что ответишь?", "you": "Ты", "partner": "Собеседник",

@@ -261,6 +261,54 @@
           "sha256": "cd1f222be137389281b12264452db47c46f2eebac568cc1c9c22bf7f663bf078"
         }
       }
+    },
+    "b1-job-interview": {
+      "lines": [
+        "Cuéntame un poco sobre tu experiencia previa y por qué te interesa este puesto.",
+        "He trabajado cuatro años en atención al cliente y busco un equipo donde pueda coordinar proyectos."
+      ],
+      "clips": {
+        "normal": {
+          "file": "b1-job-interview-normal.mp3",
+          "sha256": "4b09aed56c73555e842cde87455fd0ab381636b17042fe57925e4011f448ce48"
+        },
+        "slow": {
+          "file": "b1-job-interview-slow.mp3",
+          "sha256": "98494ebdb24ff654e0ade422d2dd11b89a8b651a4b6f084424250cf7d2f2eba2"
+        }
+      }
+    },
+    "b1-service-complaint": {
+      "lines": [
+        "Llamo porque hice un pedido hace diez días y todavía no ha llegado a mi domicilio.",
+        "Disculpe las molestias. Voy a abrir una incidencia y le enviaremos el reembolso si no llega antes del viernes."
+      ],
+      "clips": {
+        "normal": {
+          "file": "b1-service-complaint-normal.mp3",
+          "sha256": "9e6a9f85f3f154fed06431f40cb7d3ffcb722292a16277b50c763c92d70ec793"
+        },
+        "slow": {
+          "file": "b1-service-complaint-slow.mp3",
+          "sha256": "9fa2bc10c8db0d7d3851a8aeafd40d63d163ab54caad6a14c6ff0e5d3816fa27"
+        }
+      }
+    },
+    "b1-remote-work-debate": {
+      "lines": [
+        "En mi opinión, el teletrabajo mejora la conciliación, aunque a veces cuesta desconectar.",
+        "Estoy de acuerdo en parte; por eso prefiero un modelo híbrido de dos días en la oficina."
+      ],
+      "clips": {
+        "normal": {
+          "file": "b1-remote-work-debate-normal.mp3",
+          "sha256": "235d92a5f5c789d7a2cf1270aee88407f41e4a891518a974b681b629a9e9eca8"
+        },
+        "slow": {
+          "file": "b1-remote-work-debate-slow.mp3",
+          "sha256": "b14406d960c473c41f59c572201277ad296e06773406cd61410da9512e17d78e"
+        }
+      }
     }
   },
   "phrases": {
@@ -501,6 +549,51 @@
         "slow": {
           "file": "a2-restaurant-allergy-phrase-slow.mp3",
           "sha256": "424837910cfb6dd297aff204db57cf3bcf3ffcf54009b9f368c6a86c56f08b6e"
+        }
+      }
+    },
+    "b1-job-interview": {
+      "lines": [
+        "Busco un equipo donde pueda coordinar proyectos."
+      ],
+      "clips": {
+        "normal": {
+          "file": "b1-job-interview-phrase-normal.mp3",
+          "sha256": "d75ab8cdea9fa9505d3e34bc902b1fc52a39c2e3adbe2c4b046d308c97276fcd"
+        },
+        "slow": {
+          "file": "b1-job-interview-phrase-slow.mp3",
+          "sha256": "d930aafea568781fd2c7a8545db59e8e99386fac1092f31907a060703e38fa4e"
+        }
+      }
+    },
+    "b1-service-complaint": {
+      "lines": [
+        "Todavía no ha llegado a mi domicilio."
+      ],
+      "clips": {
+        "normal": {
+          "file": "b1-service-complaint-phrase-normal.mp3",
+          "sha256": "45011a16f007be863d2b8c96784fdf548873e4d6f6b006df38a95404daa880e2"
+        },
+        "slow": {
+          "file": "b1-service-complaint-phrase-slow.mp3",
+          "sha256": "e9ec49b07bc5c74783f0d877feaa88190593dc4aa3f514f6d15a5293b614cb6f"
+        }
+      }
+    },
+    "b1-remote-work-debate": {
+      "lines": [
+        "Prefiero un modelo híbrido de dos días."
+      ],
+      "clips": {
+        "normal": {
+          "file": "b1-remote-work-debate-phrase-normal.mp3",
+          "sha256": "ab578edd4db2c283043c0fe98212533210171d69ad58445cba548b37d3c4af3b"
+        },
+        "slow": {
+          "file": "b1-remote-work-debate-phrase-slow.mp3",
+          "sha256": "5d3288a57a9ffb5b2b5979c7e4640f0b39ea98e62b394e62ac38167460e137d0"
         }
       }
     }

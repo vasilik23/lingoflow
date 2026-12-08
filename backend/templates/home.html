@@ -39,6 +39,12 @@
             </span>
           </div>
         {% endif %}
+        {% if level_progress %}
+          <div class="today-level-progress" data-level-progress>
+            <span class="today-level-progress-label" id="today-level-progress-label">{{ level_progress.label }}</span>
+            <progress aria-labelledby="today-level-progress-label" max="{{ level_progress.total }}" value="{{ level_progress.completed }}"></progress>
+          </div>
+        {% endif %}
       </div>
       <div class="daily-actions">
       {% if dashboard.available and tasks and completed_count == tasks|length %}
