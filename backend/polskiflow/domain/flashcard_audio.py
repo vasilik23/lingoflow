@@ -4,7 +4,7 @@ from functools import lru_cache
 from hashlib import sha256
 from pathlib import Path
 
-from django.templatetags.static import static
+from polskiflow.audio_cdn import audio_static_url
 
 MANIFEST = Path(__file__).with_suffix(".json")
 
@@ -23,4 +23,4 @@ def flashcard_audio_url(polish_text: str | None) -> str | None:
     clip = manifest().get(digest)
     if not clip or clip.get("transcript_sha256") != digest:
         return None
-    return static(clip["path"]) + "?v=" + clip["sha256"][:12]
+    return audio_static_url(clip["path"], version=clip["sha256"][:12])

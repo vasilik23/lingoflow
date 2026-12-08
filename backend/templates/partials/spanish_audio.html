@@ -1,12 +1,12 @@
-{% load static %}
+{% load static ui %}
 <div data-spanish-audio data-unavailable="{{ ui.audio_unavailable }}">
   <audio preload="none" playsinline hidden data-spanish-player></audio>
   {% with lesson_base='polskiflow/audio/spanish/'|add:lesson.id %}
   {% with audio_base=lesson_base|add:audio_suffix %}
   {% with normal=audio_base|add:'-normal.mp3' slow=audio_base|add:'-slow.mp3' %}
   <div class="study-audio" data-spanish-audio-controls hidden>
-    <button class="compact-button secondary" type="button" data-spanish-rate="1" data-spanish-src="{% static normal %}?shell={{ pwa_shell_version }}" aria-pressed="false">{% include 'components/icon.html' with name='audio' %}<span>{{ audio_button }}</span></button>
-    <button class="compact-button secondary" type="button" data-spanish-rate="0.72" data-spanish-src="{% static slow %}?shell={{ pwa_shell_version }}" aria-pressed="false">{% include 'components/icon.html' with name='clock' %}<span>{{ ui.audio_slow }}</span></button>
+    <button class="compact-button secondary" type="button" data-spanish-rate="1" data-spanish-src="{% audio_static normal %}?shell={{ pwa_shell_version }}" aria-pressed="false">{% include 'components/icon.html' with name='audio' %}<span>{{ audio_button }}</span></button>
+    <button class="compact-button secondary" type="button" data-spanish-rate="0.72" data-spanish-src="{% audio_static slow %}?shell={{ pwa_shell_version }}" aria-pressed="false">{% include 'components/icon.html' with name='clock' %}<span>{{ ui.audio_slow }}</span></button>
     {% if audio_label %}<p class="muted">{{ audio_label }}</p>{% endif %}
   </div>
   {% endwith %}
