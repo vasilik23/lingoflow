@@ -58,6 +58,15 @@
   {% elif not due and not lesson and exercise %}
     <a class="compact-button secondary-link study-today-back" href="{{ lessons_url }}">{{ copy.back_to_lessons }} {% include 'components/icon.html' with name='chevron' %}</a>
   {% endif %}
+  {% if study_state.adaptive_recommendation %}
+    <aside class="adaptive-plan-banner" data-study-adaptive-plan data-adaptive-kind="{{ study_state.adaptive_recommendation.kind }}" aria-label="{{ study_state.adaptive_recommendation.badge }}">
+      <div class="adaptive-plan-copy">
+        <span class="adaptive-plan-badge">{{ study_state.adaptive_recommendation.badge }}</span>
+        <p class="adaptive-plan-reason">{{ study_state.adaptive_recommendation.reason }}</p>
+      </div>
+      <a class="compact-button secondary" href="{{ study_state.adaptive_recommendation.url }}">{{ study_state.adaptive_recommendation.cta }}</a>
+    </aside>
+  {% endif %}
   {% if study_state.progress_summary or not due and study_state.upcoming_lessons %}
     <footer class="study-today-meta">
       {% if study_state.progress_summary %}

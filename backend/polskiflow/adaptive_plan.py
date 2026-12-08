@@ -162,3 +162,82 @@ def build_adaptive_recommendation(
         }
 
     return None
+
+
+def build_spanish_adaptive_recommendation(
+    *,
+    unavailable: bool = False,
+    due_lessons=(),
+    next_lesson: dict | None = None,
+    next_interactive: dict | None = None,
+    completed_lesson_count: int = 0,
+    unread_reading: dict | None = None,
+    locale: str = "ru",
+) -> dict | None:
+    """Return a concise adaptive next-step recommendation for Spanish Today without duplicating the primary CTA."""
+    if unavailable:
+        return None
+    lang = locale if locale in {"ru", "pl", "en"} else "ru"
+
+    has_pending_interactive = bool(next_interactive and not next_interactive.get("all_completed"))
+
+    # 1. When learner already completed at least one lesson (or has due reviews on primary CTA),
+    # suggest an interactive drill to lock in active recall.
+    if has_pending_interactive and (completed_lesson_count >= 1 or bool(due_lessons)):
+        title = f"{next_interactive['exercise_title']}: {next_interactive['lesson_title']}"
+        level = next_interactive.get("level") or ""
+        copy = {
+            "ru": (
+                f"Адаптация плана · практика{f' {level}' if level else ''}",
+                f"Закрепи пройденный материал на практике: «{title}».",
+                "Открыть упражнение",
+            ),
+            "pl": (
+                f"Adaptacja planu · praktyka{f' {level}' if level else ''}",
+                f"Utrwal materiał w praktyce: „{title}”.",
+                "Otwórz ćwiczenie",
+            ),
+            "en": (
+                f"Adaptive plan · practice{f' {level}' if level else ''}",
+                f"Reinforce what you studied with an interactive drill: “{title}”.",
+                "Open exercise",
+            ),
+        }[lang]
+        return {
+            "kind": "interactive",
+            "badge": copy[0],
+            "reason": copy[1],
+            "cta": copy[2],
+            "url": next_interactive["url"],
+        }
+
+    # 2. Otherwise suggest an unread reading text matching the learner's active Spanish level.
+    if unread_reading:
+        level = unread_reading.get("level") or ""
+        title = unread_reading.get("title") or unread_reading.get("title_es") or ""
+        copy = {
+            "ru": (
+                f"Адаптация плана · чтение{f' {level}' if level else ''}",
+                f"Добавь живой контекст: короткий текст «{title}» со словарём и проверкой.",
+                "Читать текст",
+            ),
+            "pl": (
+                f"Adaptacja planu · czytanie{f' {level}' if level else ''}",
+                f"Dodaj żywy kontekst: krótki tekst „{title}” ze słowniczkiem i quizem.",
+                "Czytaj tekst",
+            ),
+            "en": (
+                f"Adaptive plan · reading{f' {level}' if level else ''}",
+                f"Build real-world context with “{title}” (glossary & comprehension check).",
+                "Read text",
+            ),
+        }[lang]
+        return {
+            "kind": "reading",
+            "badge": copy[0],
+            "reason": copy[1],
+            "cta": copy[2],
+            "url": unread_reading["url"],
+        }
+
+    return None
