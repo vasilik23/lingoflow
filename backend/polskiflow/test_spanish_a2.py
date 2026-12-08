@@ -35,9 +35,11 @@ class SpanishA2Tests(TestCase):
 
     def test_learn_offers_both_levels_without_prerequisites(self):
         learn = self.client.get(reverse("learn-hub"))
-        self.assertContains(learn, 'data-spanish-learn-level="A1">')
+        self.assertContains(learn, 'data-spanish-learn-level="A1" aria-current="page">')
         self.assertContains(learn, 'data-spanish-learn-level="A2">')
-        self.assertContains(learn, 'id="study-level-A2"')
+        self.assertNotContains(learn, 'id="study-level-A2"')
+        catalogue_a2 = self.client.get(reverse("learn-hub"), {"level": "A2"})
+        self.assertContains(catalogue_a2, 'id="study-level-A2"')
         self.assertContains(learn, 'data-spanish-learn-next', count=1)
         self.assertContains(learn, 'Начать урок')
         self.assertEqual(len(learn.context["study_state"]["lesson_groups"]["A1"]), 5)
@@ -45,7 +47,7 @@ class SpanishA2Tests(TestCase):
         self.assertEqual(learn.context["study_state"]["next_lesson"]["id"], "cafe")
         for study_id in A2:
             path = reverse(BY_ID[study_id].route)
-            self.assertContains(learn, f'href="{path}"')
+            self.assertContains(catalogue_a2, f'href="{path}"')
             screen = self.client.get(path)
             self.assertContains(screen, "Испанский A2")
             self.assertContains(screen, 'href="/learn/?level=A2#study-level-A2"')
@@ -55,11 +57,12 @@ class SpanishA2Tests(TestCase):
         self.client.cookies[ACCESS_COOKIE] = "pl"
         self.assertNotContains(self.client.get(reverse("learn-hub"), follow=True), 'id="study-level-A2"')
 
-    def test_explicit_level_opens_only_its_shelf_without_changing_recommendation(self):
+    def test_explicit_level_shows_only_its_shelf_and_recommendation(self):
         for level, other in (("A1", "A2"), ("A2", "A1")):
             learn = self.client.get(reverse("learn-hub"), {"level": level})
-            self.assertContains(learn, f'data-spanish-learn-level="{level}" open>')
-            self.assertContains(learn, f'data-spanish-learn-level="{other}">')
+            self.assertContains(learn, f'data-spanish-learn-shelf="{level}" open>')
+            self.assertNotContains(learn, f'data-spanish-learn-shelf="{other}"')
+            self.assertEqual(learn.context["learn_next"]["level"], level)
             self.assertEqual(learn.context["study_state"]["next_lesson"]["id"], "cafe")
             self.assertEqual(learn.context["learn_level"], level)
         self.assertEqual(self.client.get(reverse("learn-hub"), {"level": "C2"}).context["learn_level"], "")
@@ -145,10 +148,11 @@ class SpanishA2Tests(TestCase):
                 with self.subTest(locale=locale):
                     self.client.cookies["django_language"] = locale
                     learn = self.client.get(reverse("learn-hub"))
-                    self.assertContains(learn, a1)
                     self.assertContains(learn, a2)
-                    self.assertContains(learn, '<progress aria-labelledby="study-progress-A1" max="5" value="0"></progress>', html=True)
                     self.assertContains(learn, '<progress aria-labelledby="study-progress-A2" max="11" value="1"></progress>', html=True)
+                    level_a1 = self.client.get(reverse("learn-hub"), {"level": "A1"})
+                    self.assertContains(level_a1, a1)
+                    self.assertContains(level_a1, '<progress aria-labelledby="study-progress-A1" max="5" value="0"></progress>', html=True)
         with patch("polskiflow.study_review_store.load_study_rows", return_value=None):
             learn = self.client.get(reverse("learn-hub"))
             self.assertNotContains(learn, "study-progress-summary")
@@ -170,32 +174,30 @@ class SpanishA2Tests(TestCase):
             with self.subTest(locale=locale):
                 self.client.cookies["django_language"] = locale
                 learn = self.client.get(learn_url)
-                self.assertContains(
-                    learn, f'<a class="compact-button secondary" href="{target}?phase=write" '
-                    f'data-study-resume-level="A2">{label}</a>', html=True,
-                )
-                self.assertNotContains(learn, 'data-study-resume-level="A1"')
+                self.assertContains(learn, label.rsplit(" A2", 1)[0])
+                self.assertContains(learn, 'data-spanish-learn-level="A2" aria-current="page">')
+                self.assertContains(learn, 'data-spanish-learn-next', count=1)
                 self.assertContains(learn, f'href="{target}?phase=write" aria-describedby="spanish-learn-next-title" data-spanish-learn-next')
                 self.assertEqual(learn.context["study_state"]["next_lesson"]["id"], mission.id)
         self.assertRedirects(self.client.post(target + "?phase=write", {"action": "finish"}), target + "?phase=done")
         first_a2 = reverse(BY_ID[A2[0]].route)
         learn = self.client.get(learn_url)
-        self.assertContains(learn, f'href="{first_a2}" data-study-resume-level="A2"')
+        self.assertContains(learn, f'href="{first_a2}" aria-describedby="spanish-learn-next-title" data-spanish-learn-next')
 
     @override_settings(STUDY_ACCOUNT_SYNC_ENABLED=True, SUPABASE_URL="https://project.invalid",
                        SUPABASE_ANON_KEY="test-key")
     def test_fully_completed_level_has_no_continue_link(self):
         rows = {lesson_id: StudyRow(lesson_id, completed_on=DAY) for lesson_id in A2}
         with patch("polskiflow.study_review_store.load_study_rows", return_value=rows):
-            learn = self.client.get(reverse("learn-hub"))
+            learn = self.client.get(reverse("learn-hub"), {"level": "A2"})
             self.assertContains(learn, "Пройдено 11 из 11 уроков")
-            self.assertNotContains(learn, "data-study-resume-level")
+            self.assertNotContains(learn, "data-spanish-learn-next")
 
     def test_registration_from_shared_a2_lesson_suggests_spanish(self):
         destination = reverse(BY_ID[A2[0]].route)
         query = urlencode({"next": destination})
         response = Client().get(reverse("register") + "?" + query)
-        self.assertContains(response, '<option value="es" selected>Испанский · A1–A2</option>', html=True)
+        self.assertContains(response, '<option value="es" selected>Испанский · A1–B1</option>', html=True)
 
     @override_settings(STUDY_ACCOUNT_SYNC_ENABLED=True, SUPABASE_URL="https://project.invalid",
                        SUPABASE_ANON_KEY="test-key")

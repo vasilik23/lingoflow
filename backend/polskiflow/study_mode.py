@@ -156,11 +156,19 @@ class StudyModeMiddleware:
             interactive = None
             spanish_reading = None
             learn_level = ""
+            learn_section = None
+            learn_next = None
+            practice_view = ""
             if active_code(user) == "es":
                 from polskiflow.spanish_pilot import spanish_study_state
                 state = spanish_study_state(request)
                 if SURFACES[route] == "practice":
                     from polskiflow.spanish_interactive import completed_interactive_keys, interactive_catalog
+                    practice_view = request.GET.get("view", "")
+                    if practice_view not in {"exercises", "reviews"}:
+                        has_reviews = any(state.get(key) for key in ("due_lessons", "upcoming_lessons", "phrases_to_save"))
+                        filtered = "interactive" in request.GET or "interactive_level" in request.GET
+                        practice_view = "reviews" if has_reviews and not filtered else "exercises"
                     remote_rows = getattr(request, "_es_study_rows", None)
                     interactive = interactive_catalog(
                         request.GET.get("interactive", ""),
@@ -174,8 +182,15 @@ class StudyModeMiddleware:
                     remote_rows = getattr(request, "_es_study_rows", None)
                     spanish_reading = learn_reading_summary(request, remote=remote_rows)
                     requested = request.GET.get("level", "").strip().upper()
-                    if any(section["level"] == requested for section in state["level_sections"]):
-                        learn_level = requested
+                    sections = {section["level"]: section for section in state["level_sections"]}
+                    learn_level = requested if requested in sections else ""
+                    suggested = state["next_lesson"]
+                    default_level = suggested["level"] if suggested else next(iter(sections), "")
+                    learn_section = sections.get(learn_level or default_level)
+                    if learn_section:
+                        learn_next = learn_section["resume"] or next(
+                            (row for row in learn_section["lessons"] if not row["completed"]), None,
+                        )
             else:
                 course = preference_context(request)["selected"]
                 url = reverse(course["route"])
@@ -188,6 +203,9 @@ class StudyModeMiddleware:
                 "interactive": interactive,
                 "spanish_reading": spanish_reading,
                 "learn_level": learn_level,
+                "learn_section": learn_section,
+                "learn_next": learn_next,
+                "practice_view": practice_view,
             }))
         if route in POLISH_BROWSER_ROUTES:
             return_to = request.get_full_path() if safe_read and route in POLISH_RETURN_ROUTES else ""

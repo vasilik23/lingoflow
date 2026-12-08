@@ -1167,6 +1167,7 @@ def spanish_reading_library(request):
         selected_level = ""
     copy = _copy()
     done_ids = completed_reading_ids(request)
+    level_suffix = f"?level={selected_level}" if selected_level else ""
     items = []
     for reading in READINGS:
         if selected_level and reading.level != selected_level:
@@ -1175,7 +1176,7 @@ def spanish_reading_library(request):
         items.append({
             **loc,
             "completed": reading.id in done_ids,
-            "url": reverse("spanish-reading-detail", kwargs={"reading_id": reading.id}),
+            "url": reverse("spanish-reading-detail", kwargs={"reading_id": reading.id}) + level_suffix,
         })
     return render(request, "spanish_reading_library.html", {
         "copy": copy,
@@ -1185,7 +1186,7 @@ def spanish_reading_library(request):
         "completed_count": len(done_ids),
         "total_count": len(READINGS),
         "progress_label": copy["progress"].format(completed=len(done_ids), total=len(READINGS)),
-        "back_url": reverse("learn-hub"),
+        "back_url": reverse("learn-hub") + level_suffix,
         "navigation_section_override": "learn",
     })
 
@@ -1255,8 +1256,13 @@ def spanish_reading_detail(request, reading_id):
                     finish_study_lesson(*key, storage_key, today)
                 completed = True
 
-    index = next(i for i, item in enumerate(READINGS) if item.id == reading.id)
-    next_reading = READINGS[index + 1] if index + 1 < len(READINGS) else None
+    selected_level = request.GET.get("level", "").strip().upper()
+    if selected_level != reading.level:
+        selected_level = ""
+    level_suffix = f"?level={selected_level}" if selected_level else ""
+    catalogue = [item for item in READINGS if not selected_level or item.level == selected_level]
+    index = next(i for i, item in enumerate(catalogue) if item.id == reading.id)
+    next_reading = catalogue[index + 1] if index + 1 < len(catalogue) else None
     next_reading_data = None
     if next_reading:
         next_loc = next_reading.localized()
@@ -1264,7 +1270,7 @@ def spanish_reading_detail(request, reading_id):
             "title": next_loc["title"],
             "title_es": next_loc["title_es"],
             "level": next_reading.level,
-            "url": reverse("spanish-reading-detail", kwargs={"reading_id": next_reading.id}),
+            "url": reverse("spanish-reading-detail", kwargs={"reading_id": next_reading.id}) + level_suffix,
         }
 
     score_banner = ""
@@ -1285,8 +1291,8 @@ def spanish_reading_detail(request, reading_id):
         "selected_answers": selected_answers,
         "results": results,
         "next_reading": next_reading_data,
-        "library_url": reverse("spanish-reading-library"),
-        "learn_url": reverse("learn-hub"),
+        "library_url": reverse("spanish-reading-library") + level_suffix,
+        "learn_url": reverse("learn-hub") + level_suffix,
         "navigation_section_override": "learn",
     })
     if local_done_to_write is not None:

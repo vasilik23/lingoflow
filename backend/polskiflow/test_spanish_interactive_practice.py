@@ -68,15 +68,15 @@ class SpanishInteractivePracticeTests(TestCase):
         path = reverse("practice-hub")
         for locale, all_label in (("ru", "Все уровни"), ("pl", "Wszystkie poziomy"), ("en", "All levels")):
             self.client.cookies["django_language"] = locale
-            for level in ("A1", "A2"):
+            for level in ("A1", "A2", "B1"):
                 with self.subTest(locale=locale, level=level):
                     page = self.client.get(path, {"interactive_level": level})
                     self.assertContains(page, f'aria-current="true">{level}</a>')
-                    self.assertContains(page, f'href="{path}#spanish-interactive">{all_label}</a>')
+                    self.assertContains(page, f'href="{path}?view=exercises#spanish-interactive">{all_label}</a>')
                     for lesson_id, lesson in BY_ID.items():
                         url = reverse("spanish-interactive-practice", args=[lesson_id])
                         self.assertContains(page, url, count=int(lesson.level == level) + int(page.context["interactive"]["quick_start"]["lesson_id"] == lesson_id))
-                    self.assertContains(page, 'class="card study-interactive-group" open', count=3)
+                    self.assertNotContains(page, 'class="card study-interactive-group" open')
             all_levels = self.client.get(path, {"interactive_level": "B9", "interactive": "unknown"})
             self.assertContains(all_levels, f'aria-current="true">{all_label}</a>')
             self.assertContains(all_levels, 'href="/practice/es/interactive/', count=len(BY_ID) + 1)
@@ -89,8 +89,8 @@ class SpanishInteractivePracticeTests(TestCase):
         quick = page.context["interactive"]["quick_start"]
         self.assertEqual(quick["lesson_id"], "cafe")
         self.assertContains(page, f'href="{quick["url"]}" data-study-quick-exercise')
-        self.assertLess(page.content.index(b'data-study-quick-exercise'),
-                        page.content.index(b'id="practice-review-note-title"'))
+        self.assertNotContains(page, 'id="practice-review-note-title"')
+        self.assertContains(self.client.get(path, {"view": "reviews"}), 'id="practice-review-note-title"')
         self.client.post(reverse("spanish-interactive-complete", args=["cafe", "phrase_builder"]))
         page = self.client.get(path)
         self.assertNotEqual(page.context["interactive"]["quick_start"]["lesson_id"], "cafe")
@@ -152,10 +152,13 @@ class SpanishInteractivePracticeTests(TestCase):
                 self.assertContains(page, position)
 
     def test_learn_lists_a_separate_practice_shortcut_for_every_spanish_lesson(self):
-        learn = self.client.get(reverse("learn-hub"))
-        self.assertContains(learn, "study-lesson-practice", count=len(BY_ID))
+        levels = {lesson.level for lesson in BY_ID.values()}
+        pages = {level: self.client.get(reverse("learn-hub"), {"level": level}) for level in levels}
+        for level, learn in pages.items():
+            self.assertContains(learn, "study-lesson-practice", count=sum(item.level == level for item in BY_ID.values()))
         for lesson_id, lesson in BY_ID.items():
             with self.subTest(lesson_id=lesson_id):
+                learn = pages[lesson.level]
                 title_id = f"study-lesson-{lesson_id}"
                 route = reverse("spanish-interactive-practice", args=[lesson_id])
                 self.assertContains(learn, f'id="{title_id}"')
@@ -222,10 +225,15 @@ class SpanishInteractivePracticeTests(TestCase):
             "cafe": StudyRow("cafe", completed_on=date(2026, 12, 1), due_on=date(2026, 12, 2)),
         }) as load:
             practice = self.client.get(reverse("practice-hub"))
-            html = practice.content.decode()
-            self.assertLess(html.index('id="study-due-title"'), html.index('id="spanish-interactive"'))
-            self.assertContains(practice, 'href="#spanish-interactive"')
-            self.assertLess(html.index('id="study-due-title"'), html.index('data-study-quick-exercise'))
+            self.assertContains(practice, 'id="study-due-title"')
+            self.assertContains(practice, 'href="?view=reviews" aria-current="page"')
+            self.assertNotContains(practice, 'id="spanish-interactive"')
+            exercise_tab = self.client.get(reverse("practice-hub"), {"view": "exercises", "interactive_level": "B1"})
+            self.assertContains(exercise_tab, 'id="spanish-interactive"')
+            self.assertContains(exercise_tab, 'href="?view=reviews&amp;interactive_level=B1"')
+            self.assertNotContains(exercise_tab, 'id="study-due-title"')
+            self.assertTrue(all(exercise["level"] == "B1" for group in exercise_tab.context["interactive"]["groups"]
+                                for exercise in group["exercises"]))
             load.reset_mock()
             self.assertEqual(self.client.get(reverse("spanish-interactive-practice", args=["cafe"])).status_code, 200)
             load.assert_not_called()

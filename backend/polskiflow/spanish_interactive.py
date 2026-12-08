@@ -186,7 +186,7 @@ def _lesson_kinds(lesson):
 
 def _practice_url(*, group="", level=""):
     query = urlencode({key: value for key, value in (("interactive", group), ("interactive_level", level)) if value})
-    suffix = f"?{query}" if query else ""
+    suffix = f"?{query}" if query else "?view=exercises"
     return f'{reverse("practice-hub")}{suffix}#spanish-interactive'
 
 
@@ -295,7 +295,7 @@ def interactive_catalog(open_group="", selected_level="", completed_keys=None):
     if not any(group["key"] == open_group for group in groups):
         open_group = ""
     for group in groups:
-        group["open"] = group["key"] == open_group or bool(selected_level and not open_group)
+        group["open"] = group["key"] == open_group
     lesson_order = {lesson.id: index for index, lesson in enumerate(LESSONS)}
     quick_start = min(
         (
@@ -312,6 +312,7 @@ def interactive_catalog(open_group="", selected_level="", completed_keys=None):
         "quick_start": quick_start,
         "groups": groups,
         "filters": filters,
+        "selected_level": selected_level,
         "completed_count": completed_count,
         "total_count": total_count,
         "progress_label": copy["progress"].format(completed=completed_count, total=total_count),

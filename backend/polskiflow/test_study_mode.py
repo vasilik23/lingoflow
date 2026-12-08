@@ -62,8 +62,8 @@ class StudyModeTests(TestCase):
             self.assertNotContains(result, 'href="/history/"')
             self.assertContains(self.client.get(reverse("learn-hub")), reverse("spanish-cafe-pilot"))
             practice = self.client.get(reverse("practice-hub"))
-            self.assertContains(practice, "Пока нечего повторять")
-            self.assertNotContains(practice, 'class="practice-section-nav"')
+            self.assertContains(practice, 'id="spanish-interactive"')
+            self.assertContains(practice, 'class="practice-section-nav"')
             self.assertNotContains(practice, 'href="/exam/b1/"')
             protected_link = self.client.get(reverse("course"))
             self.assertContains(protected_link, "Это материал польского курса")
@@ -103,7 +103,7 @@ class StudyModeTests(TestCase):
         ):
             with self.subTest(language=language):
                 self.client.cookies["django_language"] = language
-                response = self.client.get(reverse("practice-hub"))
+                response = self.client.get(reverse("practice-hub"), {"view": "reviews"})
                 self.assertContains(response, message)
                 self.assertContains(response, reverse("spanish-cafe-pilot"))
                 self.assertNotContains(response, 'name="answer"')
