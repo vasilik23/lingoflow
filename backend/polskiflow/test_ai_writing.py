@@ -276,3 +276,16 @@ class AIWritingTests(SimpleTestCase):
         value["errors"][0]["correction"] = "na lekcji"
         load_response()
         self.assertEqual(self.post(text=draft).status_code, 200)
+
+    @patch("polskiflow.ai_writing.urlopen")
+    def test_candidate_4_prompt_combines_locative_distinction_and_false_positive_guard(self, transport):
+        body = {"choices": [{"finish_reason": "stop", "message": {"content": json.dumps(feedback())}}]}
+        transport.return_value.__enter__.return_value = BytesIO(json.dumps(body).encode())
+        review_writing(self.assignment, "Mam problem", "en")
+        data = json.loads(transport.call_args.args[0].data)
+        prompt = data["messages"][0]["content"]
+        self.assertIn("objectively ungrammatical", prompt)
+        self.assertIn("polite infinitive requests", prompt)
+        self.assertIn("Locative after prepositions", prompt)
+        self.assertIn("unrelated grammatical analogies", prompt)
+        self.assertIn("never mix Latin and Cyrillic letters", prompt)
