@@ -11,24 +11,26 @@ from polskiflow.learning.models import Flashcard, Lesson
 
 
 class FlashcardAndExtraListeningAudioTests(TestCase):
-    def test_all_a1_flashcards_have_valid_piper_audio_clips(self):
+    def test_all_a1_and_a2_flashcards_have_valid_piper_audio_clips(self):
         root = Path(__file__).parent / "learning/static"
         clips = manifest()
-        self.assertGreaterEqual(len(clips), 160)
+        self.assertGreaterEqual(len(clips), 250)
 
-        a1_lessons = list(Lesson.objects.filter(topic__course__level="A1", is_active=True))
-        a1_words = sorted(
-            set(
-                Flashcard.objects.filter(
-                    lesson_links__lesson__in=a1_lessons, is_active=True
-                ).values_list("polish", flat=True)
+        for level in ("A1", "A2"):
+            lessons = list(Lesson.objects.filter(topic__course__level=level, is_active=True))
+            words = sorted(
+                set(
+                    Flashcard.objects.filter(
+                        lesson_links__lesson__in=lessons, is_active=True
+                    ).values_list("polish", flat=True)
+                )
             )
-        )
-        for word in a1_words:
-            with self.subTest(word=word):
-                url = flashcard_audio_url(word)
-                self.assertIsNotNone(url)
-                self.assertIn(".m4a?v=", url)
+            self.assertGreater(len(words), 0)
+            for word in words:
+                with self.subTest(level=level, word=word):
+                    url = flashcard_audio_url(word)
+                    self.assertIsNotNone(url)
+                    self.assertIn(".m4a?v=", url)
 
         for clip in clips.values():
             data = (root / clip["path"]).read_bytes()
