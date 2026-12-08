@@ -276,3 +276,15 @@ class AIWritingTests(SimpleTestCase):
         value["errors"][0]["correction"] = "na lekcji"
         load_response()
         self.assertEqual(self.post(text=draft).status_code, 200)
+
+    @override_settings(GROQ_WRITING_MODEL="llama-3.3-70b-versatile")
+    @patch("polskiflow.ai_writing.urlopen")
+    def test_non_reasoning_model_uses_json_object_without_reasoning_effort(self, transport):
+        body = {"choices": [{"finish_reason": "stop", "message": {"content": json.dumps(feedback())}}]}
+        transport.return_value.__enter__.return_value = BytesIO(json.dumps(body).encode())
+        reviewed = review_writing(self.assignment, "Mam problem", "pl")
+        self.assertEqual(reviewed["score"], 12)
+        sent = json.loads(transport.call_args.args[0].data.decode())
+        self.assertEqual(sent["model"], "llama-3.3-70b-versatile")
+        self.assertNotIn("reasoning_effort", sent)
+        self.assertEqual(sent["response_format"], {"type": "json_object"})
