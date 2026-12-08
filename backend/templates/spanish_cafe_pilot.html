@@ -1,10 +1,10 @@
 {% extends "server_translated_base.html" %}
 {% load static i18n %}
 {% block title %}{% if phase == "review" or practice_review %}{{ ui.review_title }}{% else %}{{ labels.title }}{% endif %} · LingoFlow{% endblock %}
-{% block toolbar_title %}{% if phase == "review" or practice_review or review_ready %}<span>LingoFlow</span>{% else %}<h1 id="cafe-title">{{ labels.title }}</h1>{% endif %}{% endblock %}
-{% block page_styles %}{% if phase == "done" and review_ready %}<link rel="stylesheet" href="{% static 'polskiflow/spanish-review.css' %}?shell={{ pwa_shell_version }}">{% endif %}{% endblock %}
+{% block toolbar_title %}{% if phase == "review" or practice_review or review_ready or compact_lesson_start %}<span>LingoFlow</span>{% else %}<h1 id="cafe-title">{{ labels.title }}</h1>{% endif %}{% endblock %}
+{% block page_styles %}{% if phase == "done" and review_ready %}<link rel="stylesheet" href="{% static 'polskiflow/spanish-review.css' %}?shell={{ pwa_shell_version }}">{% elif compact_lesson_start %}<link rel="stylesheet" href="{% static 'polskiflow/spanish-lesson-start.css' %}?shell={{ pwa_shell_version }}">{% endif %}{% endblock %}
 {% block content %}
-<div class="lesson-shell spanish-lesson lesson-session{% if phase == "review" or practice_review or review_ready %} review-screen spanish-review-screen{% endif %}">
+<div class="lesson-shell spanish-lesson lesson-session{% if phase == "review" or practice_review or review_ready %} review-screen spanish-review-screen{% elif compact_lesson_start %} spanish-lesson-start{% endif %}">
   {% if phase == "review" or practice_review or review_ready %}
     {% if practice_review %}
       {% url 'practice-hub' as review_back_url %}
@@ -17,6 +17,8 @@
       {% translate "Вернуться к польскому" as review_back_label %}
     {% endif %}
     {% include "partials/practice_screen_header.html" with title=ui.review_title title_id="cafe-title" eyebrow=lesson.level icon="repeat" back_url=review_back_url back_label=review_back_label only %}
+  {% elif compact_lesson_start %}
+    {% include "partials/practice_screen_header.html" with title=labels.title title_id="cafe-title" eyebrow=ui.lesson_title icon="speak" back_url=study_learn_url back_label=ui.back only %}
   {% else %}
   <header class="lesson-header">
     <a class="back-button" href="{% if practice_review %}{% url 'practice-hub' %}{% elif study_mode.selected.code == 'es' %}{{ study_learn_url }}{% else %}{% url 'home' %}{% endif %}" aria-label="{% if practice_review %}{{ ui.to_practice }}{% elif study_mode.selected.code == 'es' %}{{ ui.back }}{% else %}{% translate 'Вернуться к польскому' %}{% endif %}">{% include 'components/icon.html' with name='back' %}</a>
@@ -31,7 +33,7 @@
     {% if sync_error %}<p role="alert" class="form-error">{{ ui.sync_error }}</p>{% endif %}
 
     {% if phase == "start" %}
-      {% if due %}
+      {% if due and not compact_lesson_start %}
         <a class="complete-next" href="?phase=done">
           <span class="complete-next-copy">
             <strong>{{ ui.review_title }}</strong>
@@ -160,6 +162,9 @@
         {% endif %}
       {% endif %}
       {% if due and not review_in_account %}<p class="muted">{{ ui.local_only }}</p>{% endif %}
+    {% endif %}
+    {% if compact_lesson_start and due %}
+      <a class="compact-button secondary-link spanish-lesson-scheduled" href="?phase=done">{{ ui.review_title }} · {{ due_label }}</a>
     {% endif %}
     {% if phase != "review" and not practice_review and not review_ready %}
       {% if labels.grammar_note or vocab_items %}

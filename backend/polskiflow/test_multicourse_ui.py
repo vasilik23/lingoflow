@@ -31,9 +31,11 @@ class MulticourseUITests(TestCase):
 
     def test_spanish_reuses_course_badge_and_audio_control_row(self):
         self.sign_in("es")
-        for name in ("home", "learn-hub", "practice-hub", "profile", "spanish-a2-reschedule"):
+        for name in ("home", "learn-hub", "practice-hub", "profile"):
             self.assertContains(self.client.get(reverse(name)), 'class="pill study-course-badge"', count=1)
         lesson = self.client.get(reverse("spanish-cafe-pilot"))
+        self.assertContains(lesson, '<p class="eyebrow">Испанский A1</p>', html=True)
+        self.assertNotContains(lesson, 'class="pill study-course-badge"')
         self.assertContains(lesson, 'class="study-audio" data-spanish-audio-controls hidden')
         self.assertContains(lesson, 'data-spanish-rate="0.72"')
 

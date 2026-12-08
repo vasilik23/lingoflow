@@ -33,6 +33,22 @@ class SpanishA2Tests(TestCase):
         self.addCleanup(session.stop)
         self.client.cookies[ACCESS_COOKIE] = "es"
 
+    def test_signed_in_spanish_lesson_starts_with_one_compact_header(self):
+        for lesson_id in ("cafe", "a2-order-mixup", "b1-job-interview", "b2-budget-negotiation"):
+            with self.subTest(lesson_id=lesson_id):
+                lesson = BY_ID[lesson_id]
+                path = reverse(lesson.route)
+                start = self.client.get(path)
+                self.assertContains(start, "spanish-lesson-start.css")
+                self.assertContains(start, 'id="cafe-title"', count=1)
+                self.assertContains(start, 'id="lesson-step-label"', count=1)
+                self.assertContains(start, 'name="answer"')
+                self.assertContains(start, 'data-spanish-rate="0.72"')
+                self.assertContains(start, f'href="/learn/?level={lesson.level}#study-level-{lesson.level}"')
+                self.assertNotContains(start, "Сначала послушай. Если нужно, открой текст диалога.")
+
+        self.assertNotContains(Client().get(reverse("spanish-guest-demo")), "spanish-lesson-start.css")
+
     def test_learn_offers_both_levels_without_prerequisites(self):
         learn = self.client.get(reverse("learn-hub"))
         self.assertContains(learn, 'data-spanish-learn-shelf="A1">')
