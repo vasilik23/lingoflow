@@ -60,6 +60,7 @@
 
 | Статус | Выполнено | Подтверждение |
 | --- | --- | --- |
+| Done · четвёртый кандидат ИИ-письма отклонён (8 декабря) | На защищённом Preview (`a38ef13`) оба контроля вернули HTTP 503 (`class-error/RU`: `kind=conflicting_edits`; `class-correct/RU`: `kind=http status=400`); подтверждён потолок связки `openai/gpt-oss-120b (medium)` | [Отчёт 8 декабря](ai-writing-candidate-4-2026-12-08.md); draft [PR #593](https://github.com/vasilik23/lingoflow/pull/593) закрыт, Production не менялся |
 | Done · третий кандидат ИИ-письма отклонён (8 декабря) | На защищённом Preview (`1461c80`, `2/2` HTTP 200) устранены ложные правки (`0` правок на чистом контроле и отсутствие правки `Proszę przesłać materiały.`), но на `class-error/RU` вновь воспроизведена неверная форма `na lekcję` вместо `na lekcji` | [Отчёт 8 декабря](ai-writing-candidate-3-2026-12-08.md); draft [PR #591](https://github.com/vasilik23/lingoflow/pull/591) закрыт, Production не менялся |
 | Done · второй кандидат промпта отклонён | Верный падеж `na lekcji`, но ложная правка корректной просьбы; парный контроль вернул HTTP 503 от провайдера | [Один успешный ответ и один сбой](ai-writing-context-candidate-2026-11-22.md); PR #432 закрыт, Production не менялся |
 | Done · первый кандидат промпта отклонён | На защищённом Preview воспроизведена неверная правка `na lekcja` → `na lekcję`; прогон остановлен после одного запроса | [Результат](ai-writing-candidate-result-2026-11-17.md); PR #430 закрыт, Production не менялся |
