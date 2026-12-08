@@ -9,6 +9,7 @@ EXERCISES = {
     "introductions": (("Eva", "Ana", "Lola"), 1),
     "a2-weekend-plans": (("parque", "teatro", "cine"), 2),
     "a2-hotel-luggage": (("equipaje", "dinero", "abrigo"), 0),
+    "a2-restaurant-allergy": (("mariscos", "frutos", "lácteos"), 1),
 }
 COPY = {
     "ru": {

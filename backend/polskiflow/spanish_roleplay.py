@@ -146,6 +146,33 @@ SCENARIOS = {
                    "The order hasn't changed. Try explaining the mix-up and asking for the soup."),
         },
     },
+    "a2-doctor-appointment": {
+        "nodes": {
+            "start": turn("Centro de salud, buenos días. ¿En qué puedo ayudarle?",
+                          ("Buenos días, quería pedir cita con el médico de cabecera.", "slot"),
+                          ("Buenos días, ¿a qué hora cierran hoy?", "hours")),
+            "slot": turn("Tenemos hueco mañana a las diez y media. ¿Le viene bien?",
+                         ("Sí, perfecto. Me viene muy bien a las diez y media.", "booked"),
+                         ("No puedo esa semana, ya llamaré otro día.", "cancelled")),
+            "hours": turn("Cerramos a las ocho. ¿Necesita pedir cita con algún médico?",
+                          ("Sí, por favor. Quería cita para mañana por la mañana.", "booked"),
+                          ("No, solo preguntaba el horario. Gracias.", "leave")),
+            "booked": ending("Estupendo, queda reservada su cita para mañana a las diez y media.", True),
+            "cancelled": ending("De acuerdo. Llame cuando quiera para buscar otro hueco.", False),
+            "leave": ending("De nada. Que tenga un buen día.", False),
+        },
+        "copy": {
+            "ru": ("Позвони в поликлинику и запишись на приём к врачу на завтрашнее утро.",
+                   "Запись подтверждена: завтра в 10:30.",
+                   "Приём пока не назначен. Попроси записаться: quería pedir cita."),
+            "pl": ("Zadzwoń do przychodni i umów wizytę u lekarza na jutro rano.",
+                   "Wizyta została umówiona na jutro na 10:30.",
+                   "Nie umówiłeś jeszcze wizyty. Poproś o termin: quería pedir cita."),
+            "en": ("Call the clinic and book a doctor's appointment for tomorrow morning.",
+                   "Your appointment is confirmed for tomorrow at 10:30.",
+                   "No appointment was booked yet. Try asking: quería pedir cita."),
+        },
+    },
 }
 UI = {
     "ru": {"title": "Разыграй диалог", "reply": "Что ответишь?", "you": "Ты", "partner": "Собеседник",

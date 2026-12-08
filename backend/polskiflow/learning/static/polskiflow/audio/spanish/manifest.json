@@ -213,6 +213,54 @@
           "sha256": "303be142a62c2e5a39df15f3298dec9aa994c9d201aabfd94ab2766cbcba761a"
         }
       }
+    },
+    "a2-doctor-appointment": {
+      "lines": [
+        "Buenos días, quería pedir cita con el médico de cabecera para esta semana.",
+        "Tenemos hueco mañana a las diez y media. ¿Le viene bien esa hora?"
+      ],
+      "clips": {
+        "normal": {
+          "file": "a2-doctor-appointment-normal.mp3",
+          "sha256": "da4630bd1956120a87f46fe0f2fd1240178e3eaf04dfd14d334e89ed9645379b"
+        },
+        "slow": {
+          "file": "a2-doctor-appointment-slow.mp3",
+          "sha256": "52350c7b36a987421ad03beccb1e5a61ec3af8b2aa3e3e12622f4f01a3c6884c"
+        }
+      }
+    },
+    "a2-apartment-repair": {
+      "lines": [
+        "Hola, Marta. Desde anoche no funciona la calefacción en el salón.",
+        "Qué faena. Mañana por la mañana envío al técnico entre las nueve y las once."
+      ],
+      "clips": {
+        "normal": {
+          "file": "a2-apartment-repair-normal.mp3",
+          "sha256": "497df6488e58dbed86c1a358aae43294524264e1318f47055f55f82a4cd2fb40"
+        },
+        "slow": {
+          "file": "a2-apartment-repair-slow.mp3",
+          "sha256": "06e163b696c6dae3b0d422c65fb12ad8421e385d9313439f2835d8eb599c0944"
+        }
+      }
+    },
+    "a2-restaurant-allergy": {
+      "lines": [
+        "Perdone, ¿esta salsa lleva frutos secos? Soy alérgico a las nueces.",
+        "Sí, lleva almendras. Si quiere, podemos preparar el plato sin salsa."
+      ],
+      "clips": {
+        "normal": {
+          "file": "a2-restaurant-allergy-normal.mp3",
+          "sha256": "507be3978ef7887f149f40ffce6ed889d677a8b819c26e57bf27b0917a930f82"
+        },
+        "slow": {
+          "file": "a2-restaurant-allergy-slow.mp3",
+          "sha256": "cd1f222be137389281b12264452db47c46f2eebac568cc1c9c22bf7f663bf078"
+        }
+      }
     }
   },
   "phrases": {
@@ -408,6 +456,51 @@
         "slow": {
           "file": "a2-train-cancelled-phrase-slow.mp3",
           "sha256": "0ec033e8a8470158e59caeabf1948da3b26b8a8ac46348204e72368f436f949d"
+        }
+      }
+    },
+    "a2-doctor-appointment": {
+      "lines": [
+        "Quería pedir cita con el médico."
+      ],
+      "clips": {
+        "normal": {
+          "file": "a2-doctor-appointment-phrase-normal.mp3",
+          "sha256": "82dfdef61c03ebf418300ada8a6dca15dfe110ab9e53c1bc29dee727a595c618"
+        },
+        "slow": {
+          "file": "a2-doctor-appointment-phrase-slow.mp3",
+          "sha256": "771d1db9409afaa52c3e6851041dcbcaab09cf2c60e4c39e24b74600fd6613f4"
+        }
+      }
+    },
+    "a2-apartment-repair": {
+      "lines": [
+        "No funciona la calefacción en el salón."
+      ],
+      "clips": {
+        "normal": {
+          "file": "a2-apartment-repair-phrase-normal.mp3",
+          "sha256": "05171acc7c92bf619c71a5b1c3a412aa12db9f9de7a27803d79c8725184aa347"
+        },
+        "slow": {
+          "file": "a2-apartment-repair-phrase-slow.mp3",
+          "sha256": "a193f778a434ab5fdd8b4423ecadb30b4d12dfc6e033c269e95a8bc4d2003e6a"
+        }
+      }
+    },
+    "a2-restaurant-allergy": {
+      "lines": [
+        "Soy alérgico a los frutos secos."
+      ],
+      "clips": {
+        "normal": {
+          "file": "a2-restaurant-allergy-phrase-normal.mp3",
+          "sha256": "f52611ee39c69bf8d9df46adf010d148888af7dcf4440dcd8489d20b3923e1e5"
+        },
+        "slow": {
+          "file": "a2-restaurant-allergy-phrase-slow.mp3",
+          "sha256": "424837910cfb6dd297aff204db57cf3bcf3ffcf54009b9f368c6a86c56f08b6e"
         }
       }
     }
