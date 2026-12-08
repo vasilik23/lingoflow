@@ -114,3 +114,49 @@ class AdaptivePlanTests(TestCase):
                     self.assertEqual(res.status_code, 200)
                     self.assertContains(res, 'data-adaptive-plan data-adaptive-kind="weak_lesson"')
                     self.assertContains(res, expected)
+
+
+    def test_spanish_adaptive_plan_suggests_reading_then_interactive(self):
+        from polskiflow.adaptive_plan import build_spanish_adaptive_recommendation
+
+        rec_read = build_spanish_adaptive_recommendation(
+            completed_lesson_count=0,
+            next_interactive={"all_completed": False, "exercise_title": "Собери фразу", "lesson_title": "Кафе", "level": "A1", "url": "/practice/es/cafe/"},
+            unread_reading={"id": "a1-cafe", "level": "A1", "title": "Утро в кафе", "url": "/learn/es/reading/a1-cafe/?level=A1"},
+            locale="ru",
+        )
+        self.assertIsNotNone(rec_read)
+        self.assertEqual(rec_read["kind"], "reading")
+        self.assertIn("Адаптация плана · чтение A1", rec_read["badge"])
+
+        rec_int = build_spanish_adaptive_recommendation(
+            completed_lesson_count=1,
+            next_interactive={"all_completed": False, "exercise_title": "Build phrase", "lesson_title": "Cafe", "level": "A1", "url": "/practice/es/cafe/"},
+            unread_reading={"id": "a1-cafe", "level": "A1", "title": "Morning cafe", "url": "/learn/es/reading/a1-cafe/?level=A1"},
+            locale="en",
+        )
+        self.assertIsNotNone(rec_int)
+        self.assertEqual(rec_int["kind"], "interactive")
+        self.assertIn("Adaptive plan · practice A1", rec_int["badge"])
+
+    def test_spanish_today_renders_adaptive_plan_banner_across_locales(self):
+        from django.test import override_settings
+
+        user = SupabaseUser("u-es-ra05", "es-ra05@example.com", study_language="es")
+        self.client.cookies[ACCESS_COOKIE] = "token-es-ra05"
+        with override_settings(
+            STUDY_LANGUAGE_SWITCH_ENABLED=True,
+            SPANISH_CAFE_PILOT_OPEN_TO_LEARNERS=True,
+            STUDY_ACCOUNT_SYNC_ENABLED=False,
+        ), patch("polskiflow.auth.authenticate_access_token", return_value=user):
+            for locale, expected in (
+                ("ru", "Адаптация плана · чтение A1"),
+                ("pl", "Adaptacja planu · czytanie A1"),
+                ("en", "Adaptive plan · reading A1"),
+            ):
+                with self.subTest(locale=locale):
+                    self.client.cookies["django_language"] = locale
+                    res = self.client.get(reverse("home"))
+                    self.assertEqual(res.status_code, 200)
+                    self.assertContains(res, 'data-study-adaptive-plan data-adaptive-kind="reading"')
+                    self.assertContains(res, expected)

@@ -350,6 +350,10 @@ def spanish_study_state(request):
             else:
                 vocab_upcoming.append(v_item)
     from polskiflow.spanish_interactive import completed_interactive_keys, next_interactive_recommendation
+    from polskiflow.spanish_lessons import interface_language
+    from polskiflow.spanish_reading import READINGS, completed_reading_ids
+    from polskiflow.adaptive_plan import build_spanish_adaptive_recommendation
+
     interactive_done = completed_interactive_keys(request, account_rows)
     next_interactive = next_interactive_recommendation(interactive_done, level=preferred_level)
     due_all = sorted(
@@ -359,6 +363,36 @@ def spanish_study_state(request):
     upcoming_all = sorted(
         [*(lesson for lesson in lessons if lesson["due"] and not lesson["review_ready"]), *vocab_upcoming],
         key=lambda item: item["due"],
+    )
+    unavailable = bool(key and account_rows is None)
+    read_done = set() if unavailable else completed_reading_ids(request, account_rows)
+    target_level = preferred_level or (next_lesson["level"] if next_lesson else "")
+    unread_candidates = [
+        item for item in READINGS
+        if item.id not in read_done and (not target_level or item.level == target_level)
+    ] or [item for item in READINGS if item.id not in read_done]
+    lang_code = interface_language()
+    unread_reading = None
+    if unread_candidates:
+        pick = unread_candidates[0]
+        reading_url = reverse("spanish-reading-detail", args=[pick.id])
+        if target_level:
+            reading_url = f"{reading_url}?level={target_level}"
+        unread_reading = {
+            "id": pick.id,
+            "level": pick.level,
+            "title": pick.titles.get(lang_code, pick.title_es),
+            "title_es": pick.title_es,
+            "url": reading_url,
+        }
+    adaptive_recommendation = build_spanish_adaptive_recommendation(
+        unavailable=unavailable,
+        due_lessons=due_all,
+        next_lesson=next_lesson,
+        next_interactive=next_interactive,
+        completed_lesson_count=completed_count,
+        unread_reading=unread_reading,
+        locale=lang_code,
     )
     return {
         "lessons": lessons,
@@ -378,9 +412,10 @@ def spanish_study_state(request):
         "completed_count": completed_count,
         "total_lessons": total_lessons,
         "progress_summary": progress_summary(completed_count, total_lessons),
-        "unavailable": bool(key and account_rows is None),
+        "unavailable": unavailable,
         "next_lesson": next_lesson,
         "next_interactive": next_interactive,
+        "adaptive_recommendation": adaptive_recommendation,
         "phrases_to_save": [lesson for lesson in lessons if lesson["completed"] and not lesson["due"]],
         "due_lessons": due_all,
         "upcoming_lessons": upcoming_all,
