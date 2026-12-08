@@ -128,18 +128,39 @@ class StudyModeTests(TestCase):
         self.user_from_token.return_value = ES_USER
         lesson = {"title": "Следующая тема", "level": "A2", "continue_url": "/learn/es/a2/yesterday/?phase=write",
                   "progress_started": True, "url": "/learn/es/a2/yesterday/"}
-        for due in ([], [{"id": "cafe"}]):
+        oldest = {"id": "cafe", "review_url": reverse("spanish-cafe-pilot") + "?phase=review"}
+        newest = {"id": "other", "review_url": reverse("spanish-vocab-review", kwargs={"lesson_id": "cafe", "index": 1})}
+        for due in ([], [oldest, newest]):
             with self.subTest(due=bool(due)), patch("polskiflow.spanish_pilot.spanish_study_state", return_value={
                 "due_lessons": due, "next_lesson": lesson,
             }):
                 page = self.client.get(reverse("home"))
-                self.assertContains(page, 'aria-describedby="study-review-today-title"', count=int(bool(due)))
-                self.assertContains(page, 'class="today-lesson-alternative"', count=int(bool(due)))
+                self.assertContains(page, 'data-study-today-primary', count=1)
+                self.assertContains(page, 'data-study-today-alternative', count=int(bool(due)))
                 if due:
                     body = page.content.decode()
                     self.assertLess(body.index('id="study-review-today-title"'), body.index('id="study-next-title"'))
-                action = "compact-button secondary" if due else "compact-button"
-                self.assertContains(page, f'class="{action}" href="{lesson["continue_url"]}" aria-describedby="study-next-title"')
+                    self.assertContains(page, f'data-study-today-primary href="{oldest["review_url"]}"')
+                    self.assertContains(page, f'data-study-today-alternative href="{lesson["continue_url"]}"')
+                    self.assertNotContains(page, f'href="{newest["review_url"]}"')
+                else:
+                    self.assertContains(page, f'data-study-today-primary href="{lesson["continue_url"]}"')
+
+    def test_spanish_today_keeps_partial_progress_out_of_recommendations(self):
+        self.signed_in()
+        self.user_from_token.return_value = ES_USER
+        with patch("polskiflow.spanish_pilot.spanish_study_state", return_value={
+            "unavailable": True,
+            "progress_summary": "Пройдено 0 из 13 уроков",
+            "next_lesson": {"title": "Урок не следует предлагать", "continue_url": "/learn/es/a1/cafe/"},
+            "due_lessons": [{"review_url": "/learn/es/a1/cafe/?phase=review"}],
+        }):
+            page = self.client.get(reverse("home"))
+        self.assertContains(page, "Прогресс пока не загрузился.")
+        self.assertContains(page, f'data-study-today-primary href="{reverse("learn-hub")}"')
+        self.assertNotContains(page, "Пройдено 0 из 13 уроков")
+        self.assertNotContains(page, "Урок не следует предлагать")
+        self.assertNotContains(page, "?phase=review")
 
     def test_old_polish_link_rejects_an_external_return_target(self):
         self.signed_in()
