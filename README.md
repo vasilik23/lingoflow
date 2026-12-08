@@ -65,7 +65,7 @@ node ops/release-check.mjs backend/.venv/bin/python
 | --- | --- | --- | --- |
 | P1 · следующий шаг | Мобильная beta v1.0 | Завершить сборки Android APK/AAB и iOS TestFlight (нужна интерактивная подпись Apple) и пройти приёмку на физических устройствах | [Мобильная beta](docs/mobile-beta.md), [iOS Simulator](docs/ios-simulator-build-2026-11-09.md), [H-09](docs/human-checklist.md#h-09-мобильный-build) |
 | P1 | Домен, SMTP, R2-аудио и keepalive ($0/мес + домен) | Подключить свой домен (~$8–11/год), настроить бесплатный Resend/Brevo SMTP (снять критичный лимит 2 письма/час Supabase Auth), вынести 43+ МБ аудио в Cloudflare R2 и добавить Worker Cron keepalive (убрать холодный старт 2.5s) | [Аудит 8 декабря](docs/product-audit-2026-12-08.md), [H-12](docs/human-checklist.md#h-12-собственный-домен) |
-| P1 | Качество ИИ-письма · AILIVE-27-03 | Кандидаты #1–#4 показали потолок `openai/gpt-oss-120b (medium)` (неверный падеж / конфликтующие правки / HTTP 400); в кандидате #5 проверить альтернативную модель Groq или `reasoning_effort=high` с запретом ложных правок из #3 | [Baseline 17 ноября](docs/ai-writing-quality-followup-2026-11-17.md), [разбор 4-го кандидата](docs/ai-writing-candidate-4-2026-12-08.md) |
+| P1 | Качество ИИ-письма · AILIVE-27-03 | Кандидат #5 (`openai/gpt-oss-120b`, `high`) подтвердил лингвистический потолок модели (`forbidden_edit` на `class-locative`), кандидат #6 (`llama-3.3-70b-versatile`) получил `HTTP 404` от Groq; требуется выбор доступной сильной модели/провайдера (остаток квоты 2/10) | [Baseline 17 ноября](docs/ai-writing-quality-followup-2026-11-17.md), [разбор 5-го и 6-го кандидатов](docs/ai-writing-candidates-5-6-2026-12-08.md) |
 
 ### Позже · после стабилизации и запуска мобильной beta
 
