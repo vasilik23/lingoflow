@@ -1,0 +1,171 @@
+from datetime import date
+from unittest.mock import patch
+
+from django.test import TestCase, override_settings
+
+from polskiflow.auth import ACCESS_COOKIE, SupabaseUser
+from polskiflow.progress_store import DashboardProgress
+from polskiflow.spanish_reading import READINGS, reading_storage_key
+from polskiflow.study_review_store import StudyRow
+
+
+def _es_user():
+    return SupabaseUser(id="user-es-1", email="es@example.com", study_language="es")
+
+
+def _pl_user():
+    return SupabaseUser(id="user-pl-1", email="pl@example.com", study_language="pl")
+
+
+@override_settings(
+    STUDY_LANGUAGE_SWITCH_ENABLED=True,
+    SPANISH_CAFE_PILOT_OPEN_TO_LEARNERS=True,
+    STUDY_ACCOUNT_SYNC_ENABLED=True,
+    SUPABASE_URL="https://example.supabase.co",
+    SUPABASE_ANON_KEY="anon-key",
+)
+class SpanishReadingTests(TestCase):
+    def _login(self, user):
+        self.client.cookies[ACCESS_COOKIE] = "token-123"
+        return patch("polskiflow.auth.authenticate_access_token", return_value=user)
+
+    def test_library_lists_four_readings_and_filters_by_level(self):
+        with self._login(_es_user()), patch("polskiflow.study_review_store.load_study_rows", return_value={}):
+            res = self.client.get("/learn/es/reading/")
+            self.assertEqual(res.status_code, 200)
+            self.assertEqual(len(res.context["readings"]), len(READINGS))
+            self.assertContains(res, "En el mercado del barrio")
+            self.assertContains(res, "Cambiar de piso")
+
+            res_a1 = self.client.get("/learn/es/reading/?level=A1")
+            self.assertEqual(res_a1.status_code, 200)
+            self.assertEqual(len(res_a1.context["readings"]), 2)
+            self.assertTrue(all(item["level"] == "A1" for item in res_a1.context["readings"]))
+
+            res_a2 = self.client.get("/learn/es/reading/?level=A2")
+            self.assertEqual(res_a2.status_code, 200)
+            self.assertEqual(len(res_a2.context["readings"]), 2)
+            self.assertTrue(all(item["level"] == "A2" for item in res_a2.context["readings"]))
+
+    def test_library_redirects_polish_mode_and_404_on_unknown_reading(self):
+        with self._login(_pl_user()):
+            res = self.client.get("/learn/es/reading/")
+            self.assertEqual(res.status_code, 302)
+            self.assertEqual(res["Location"], "/learn/")
+
+        with self._login(_es_user()), patch("polskiflow.study_review_store.load_study_rows", return_value={}):
+            res = self.client.get("/learn/es/reading/does-not-exist/")
+            self.assertEqual(res.status_code, 404)
+
+    def test_reading_detail_localizes_in_ru_pl_en(self):
+        for lang, expected in (
+            ("ru", "Проверка понимания"),
+            ("pl", "Sprawdzenie zrozumienia"),
+            ("en", "Comprehension check"),
+        ):
+            with self.subTest(lang=lang):
+                self.client.cookies["django_language"] = lang
+                with self._login(_es_user()), patch("polskiflow.study_review_store.load_study_rows", return_value={}):
+                    res = self.client.get("/learn/es/reading/a1-mercado/")
+                    self.assertEqual(res.status_code, 200)
+                    self.assertContains(res, expected)
+                    self.assertContains(res, "data-es-speech-player")
+
+    def test_reading_quiz_post_persists_completion_and_keeps_lesson_count_isolated(self):
+        storage_key = reading_storage_key("a1-mercado")
+        with (
+            self._login(_es_user()),
+            patch("polskiflow.study_review_store.load_study_rows", return_value={}),
+            patch(
+                "polskiflow.study_review_store.finish_study_lesson",
+                return_value=StudyRow(lesson_id=storage_key, completed_on=date(2026, 12, 8)),
+            ) as finish_mock,
+        ):
+            res = self.client.post(
+                "/learn/es/reading/a1-mercado/",
+                {"q_q1": "0", "q_q2": "1", "q_q3": "1"},
+            )
+            self.assertEqual(res.status_code, 200)
+            self.assertTrue(res.context["passed"])
+            self.assertTrue(res.context["completed"])
+            self.assertContains(res, "data-reading-completed")
+            finish_mock.assert_called_once()
+            self.assertEqual(finish_mock.call_args.args[3], storage_key)
+
+        # Remote reading row must not inflate the 13 Spanish lessons count on /learn/
+        remote_rows = {storage_key: StudyRow(lesson_id=storage_key, completed_on=date(2026, 12, 8))}
+        with self._login(_es_user()), patch("polskiflow.study_review_store.load_study_rows", return_value=remote_rows):
+            learn_res = self.client.get("/learn/")
+            self.assertEqual(learn_res.status_code, 200)
+            self.assertContains(learn_res, "data-spanish-reading-entry")
+            self.assertContains(learn_res, 'href="/learn/es/reading/"')
+            self.assertEqual(learn_res.context["spanish_reading"]["completed"], 1)
+            self.assertEqual(learn_res.context["study_state"]["completed_count"], 0)
+
+
+class TodayStreakAndIntroQuizTests(TestCase):
+    def test_today_renders_7_day_streak_strip_when_dashboard_available(self):
+        user = _pl_user()
+        self.client.cookies[ACCESS_COOKIE] = "token-pl"
+        dashboard = DashboardProgress(
+            display_name="Anna",
+            level="A1",
+            streak_days=4,
+            completed_lesson_ids=frozenset(),
+            available=True,
+            recent_daily_completion_counts=(0,) * 21 + (0, 1, 0, 2, 1, 1, 1),
+        )
+        with (
+            patch("polskiflow.auth.authenticate_access_token", return_value=user),
+            patch("polskiflow.auth_views.load_today_snapshot", return_value=None),
+            patch("polskiflow.auth_views.load_dashboard_progress", return_value=dashboard),
+            patch("polskiflow.auth_views.load_personal_words", return_value=[]),
+            patch("polskiflow.auth_views.load_latest_lesson_draft", return_value=None),
+            patch("polskiflow.auth_views.load_mistakes", return_value=[]),
+        ):
+            res = self.client.get("/")
+            self.assertEqual(res.status_code, 200)
+            self.assertContains(res, "data-today-streak")
+            self.assertEqual(res.content.decode().count('class="today-streak-dot '), 5)
+            self.assertEqual(res.content.decode().count('class="today-streak-dot"'), 2)
+            self.assertContains(res, "<strong>4</strong>")
+
+    def test_today_hides_streak_strip_when_dashboard_unavailable(self):
+        user = _pl_user()
+        self.client.cookies[ACCESS_COOKIE] = "token-pl"
+        dashboard = DashboardProgress(
+            display_name="Anna",
+            level="A1",
+            streak_days=0,
+            completed_lesson_ids=frozenset(),
+            available=False,
+        )
+        with (
+            patch("polskiflow.auth.authenticate_access_token", return_value=user),
+            patch("polskiflow.auth_views.load_today_snapshot", return_value=None),
+            patch("polskiflow.auth_views.load_dashboard_progress", return_value=dashboard),
+            patch("polskiflow.auth_views.load_personal_words", return_value=[]),
+            patch("polskiflow.auth_views.load_latest_lesson_draft", return_value=None),
+            patch("polskiflow.auth_views.load_mistakes", return_value=[]),
+        ):
+            res = self.client.get("/")
+            self.assertEqual(res.status_code, 200)
+            self.assertNotContains(res, "data-today-streak")
+
+    def test_start_renders_interactive_mini_quiz_in_all_locales(self):
+        for lang, title in (
+            ("ru", "Попробуй один вопрос прямо сейчас"),
+            ("pl", "Wypróbuj jedno pytanie od razu"),
+            ("en", "Try one question right now"),
+        ):
+            with self.subTest(lang=lang):
+                self.client.cookies["django_language"] = lang
+                res = self.client.get("/start/")
+                self.assertEqual(res.status_code, 200)
+                self.assertEqual(res["Cache-Control"], "private, no-store")
+                self.assertContains(res, "data-intro-quiz")
+                self.assertContains(res, title)
+                self.assertContains(res, 'class="intro-quiz-option"', count=3)
+                self.assertContains(res, 'data-correct="true"', count=1)
+                self.assertNotContains(res, 'name="answer"')
+                self.assertContains(res, "public-example-selected", count=1)

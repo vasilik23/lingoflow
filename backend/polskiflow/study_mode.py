@@ -154,6 +154,7 @@ class StudyModeMiddleware:
         safe_read = request.method in {"GET", "HEAD"}
         if route in SURFACES and safe_read:
             interactive = None
+            spanish_reading = None
             learn_level = ""
             if active_code(user) == "es":
                 from polskiflow.spanish_pilot import spanish_study_state
@@ -168,7 +169,10 @@ class StudyModeMiddleware:
                     )
                 elif SURFACES[route] == "learn":
                     from polskiflow.spanish_interactive import attach_learn_shortcuts
+                    from polskiflow.spanish_reading import learn_reading_summary
                     attach_learn_shortcuts(state["lessons"])
+                    remote_rows = getattr(request, "_es_study_rows", None)
+                    spanish_reading = learn_reading_summary(request, remote=remote_rows)
                     requested = request.GET.get("level", "").strip().upper()
                     if any(section["level"] == requested for section in state["level_sections"]):
                         learn_level = requested
@@ -182,6 +186,7 @@ class StudyModeMiddleware:
                 "surface": SURFACES[route],
                 "study_state": state,
                 "interactive": interactive,
+                "spanish_reading": spanish_reading,
                 "learn_level": learn_level,
             }))
         if route in POLISH_BROWSER_ROUTES:
