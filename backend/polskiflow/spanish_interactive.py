@@ -319,13 +319,14 @@ def interactive_catalog(open_group="", selected_level="", completed_keys=None):
     }
 
 
-def next_interactive_recommendation(completed_keys=None):
+def next_interactive_recommendation(completed_keys=None, *, level=""):
     if not settings.SPANISH_CAFE_PILOT_OPEN_TO_LEARNERS:
         return None
     completed_set = set(completed_keys or ())
     all_exercises = [
         (lesson, key, icon, exercise)
         for lesson in LESSONS
+        if not level or level == lesson.level
         for key, icon, build in KINDS
         if (exercise := build(lesson))
     ]

@@ -313,6 +313,10 @@ def spanish_study_state(request):
             if pending:
                 candidates = pending
                 break
+    from polskiflow.spanish_level import spanish_level_preference
+    preferred_level = spanish_level_preference(request)
+    if preferred_level:
+        candidates = [lesson for lesson in unfinished if lesson["level"] == preferred_level]
     next_lesson = _first_pending(candidates)
     completed_count = sum(1 for lesson in lessons if lesson["completed"])
     total_lessons = len(lessons)
@@ -347,7 +351,7 @@ def spanish_study_state(request):
                 vocab_upcoming.append(v_item)
     from polskiflow.spanish_interactive import completed_interactive_keys, next_interactive_recommendation
     interactive_done = completed_interactive_keys(request, account_rows)
-    next_interactive = next_interactive_recommendation(interactive_done)
+    next_interactive = next_interactive_recommendation(interactive_done, level=preferred_level)
     due_all = sorted(
         [*(lesson for lesson in lessons if lesson["review_ready"]), *vocab_due],
         key=lambda item: item["due"],
@@ -359,6 +363,7 @@ def spanish_study_state(request):
     return {
         "lessons": lessons,
         "lesson_groups": by_level,
+        "preferred_level": preferred_level,
         "level_sections": [
             {
                 "level": level,
@@ -678,7 +683,10 @@ def _completion_followup(request, lesson):
     if state["unavailable"]:
         return None
     groups = state["lesson_groups"]
-    for level in ("A1", "A2") if lesson.level == "A1" else ("A2",):
+    levels = (state["preferred_level"],) if state["preferred_level"] else (
+        ("A1", "A2") if lesson.level == "A1" else (lesson.level,)
+    )
+    for level in levels:
         pending = [
             item for item in groups.get(level, ())
             if item["id"] != lesson.id and not item["completed"]

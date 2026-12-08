@@ -20,10 +20,10 @@ class SpanishB1AndLevelProgressTests(TestCase):
         with patch("polskiflow.auth.authenticate_access_token", return_value=user):
             learn = self.client.get(reverse("learn-hub"))
             self.assertEqual(learn.status_code, 200)
-            self.assertContains(learn, 'data-spanish-learn-level="B1"')
+            self.assertNotContains(learn, 'data-spanish-learn-shelf="B1"')
 
             b1 = self.client.get(reverse("learn-hub"), {"level": "B1"})
-            self.assertContains(b1, 'data-spanish-learn-level="B1" aria-current="page"')
+            self.assertContains(b1, 'data-spanish-learn-shelf="B1"')
             self.assertNotContains(b1, 'data-spanish-learn-shelf="A1"')
             self.assertEqual(b1.context["learn_next"]["level"], "B1")
             self.assertContains(b1, 'href="/learn/es/reading/?level=B1"')
@@ -67,7 +67,7 @@ class SpanishB1AndLevelProgressTests(TestCase):
             self.assertEqual(today.context["study_state"]["next_lesson"]["id"], "b1-job-interview")
             learn = self.client.get(reverse("learn-hub"))
             self.assertEqual(learn.context["learn_next"]["id"], "b1-job-interview")
-            self.assertContains(learn, 'data-spanish-learn-level="B1" aria-current="page"')
+            self.assertContains(learn, 'data-spanish-learn-shelf="B1"')
 
     def test_polish_today_renders_level_progress_bar_in_all_locales(self):
         user = SupabaseUser("u-pl-prog", "pl@example.com", study_language="pl")

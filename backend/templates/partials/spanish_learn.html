@@ -1,10 +1,6 @@
 {% load i18n %}
 {% if spanish_reading %}{% include "partials/spanish_learn_navigation.html" with active="course" explicit_level=learn_level %}{% endif %}
-<nav class="learning-section-nav spanish-level-tabs" aria-label="{% translate 'Уровни курса' %}">
-  {% for level in study_state.level_sections %}
-    <a href="?level={{ level.level }}" data-spanish-learn-level="{{ level.level }}"{% if level.level == learn_section.level %} aria-current="page"{% endif %}>{{ level.level }}</a>
-  {% endfor %}
-</nav>
+
 {% if not study_state.unavailable %}
   {% with lesson=learn_next %}
     {% if lesson %}
@@ -24,7 +20,7 @@
       </section>
     {% elif not study_state.next_lesson %}
       <section class="card spanish-learn-focus" aria-labelledby="spanish-learn-done-title">
-        <h2 id="spanish-learn-done-title">{{ study_mode.copy.all_done }}</h2>
+        <h2 id="spanish-learn-done-title">{% if study_state.preferred_level %}{{ study_mode.copy.level_done }}{% else %}{{ study_mode.copy.all_done }}{% endif %}</h2>
         <a class="compact-button secondary" href="{% url 'practice-hub' %}">{{ study_mode.copy.practice }}</a>
       </section>
     {% endif %}

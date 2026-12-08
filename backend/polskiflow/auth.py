@@ -27,6 +27,7 @@ from polskiflow.auth_cache import (
     set_cached_user,
 )
 from polskiflow.jwks import verify_jwks_jwt
+from polskiflow.spanish_level import SPANISH_LEVEL_METADATA, SPANISH_LEVELS, clear_spanish_level_receipt
 from polskiflow.progress_store import request_read_scope
 from polskiflow.supabase_http import DEFAULT_SSL_CONTEXT, supabase_urlopen as urlopen
 
@@ -44,6 +45,7 @@ class SupabaseUser:
     email: str | None
     study_language: str = "pl"
     polish_exam_goal: bool = False
+    spanish_level: str = ""
 
 
 @dataclass(frozen=True)
@@ -195,6 +197,7 @@ def _validate_jwt_claims(payload: dict, supabase_url: str) -> SupabaseUser | Non
         email=email if isinstance(email, str) else None,
         study_language=_study_language_metadata(payload),
         polish_exam_goal=_polish_exam_goal_metadata(payload),
+        spanish_level=_spanish_level_metadata(payload),
     )
 
 
@@ -308,6 +311,7 @@ def authenticate_access_token(token: str) -> SupabaseUser | None:
         email=email if isinstance(email, str) else None,
         study_language=_study_language_metadata(payload),
         polish_exam_goal=_polish_exam_goal_metadata(payload),
+        spanish_level=_spanish_level_metadata(payload),
     )
     set_cached_user(
         supabase_url,
@@ -324,6 +328,28 @@ def _study_language_metadata(payload: dict) -> str:
     metadata = payload.get("user_metadata")
     value = metadata.get("lingoflow_study_language") if isinstance(metadata, dict) else None
     return value if isinstance(value, str) else "pl"
+
+
+def _spanish_level_metadata(payload: dict) -> str:
+    metadata = payload.get("user_metadata")
+    value = metadata.get(SPANISH_LEVEL_METADATA) if isinstance(metadata, dict) else None
+    return value if value in SPANISH_LEVELS else ""
+
+
+def update_spanish_level(access_token: str, level: str) -> None:
+    if level not in ("", *SPANISH_LEVELS):
+        raise ValueError("Invalid Spanish course level")
+    payload = _auth_request(
+        "/auth/v1/user", {"data": {SPANISH_LEVEL_METADATA: level}},
+        access_token=access_token, method="PUT",
+    )
+    metadata = payload.get("user_metadata")
+    if not isinstance(metadata, dict) or metadata.get(SPANISH_LEVEL_METADATA) != level:
+        raise SupabaseAuthError("Spanish level was not saved")
+    invalidate_cached_user(
+        settings.SUPABASE_URL, settings.SUPABASE_ANON_KEY, access_token,
+        mark_metadata_stale=True, ttl=_token_remaining_ttl(access_token),
+    )
 
 
 def _polish_exam_goal_metadata(payload: dict) -> bool:
@@ -485,6 +511,7 @@ def set_auth_cookies(response, session: SupabaseSession) -> None:
 def clear_auth_cookies(response) -> None:
     response.delete_cookie(ACCESS_COOKIE, path="/", samesite="Lax")
     response.delete_cookie(REFRESH_COOKIE, path="/", samesite="Lax")
+    clear_spanish_level_receipt(response)
 
 
 def _auth_request(
@@ -575,6 +602,7 @@ def _parse_session(payload: dict) -> SupabaseSession:
             email=email if isinstance(email, str) else None,
             study_language=_study_language_metadata(user_payload),
             polish_exam_goal=_polish_exam_goal_metadata(user_payload),
+            spanish_level=_spanish_level_metadata(user_payload),
         ),
     )
 

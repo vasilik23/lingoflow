@@ -35,8 +35,8 @@ class SpanishA2Tests(TestCase):
 
     def test_learn_offers_both_levels_without_prerequisites(self):
         learn = self.client.get(reverse("learn-hub"))
-        self.assertContains(learn, 'data-spanish-learn-level="A1" aria-current="page">')
-        self.assertContains(learn, 'data-spanish-learn-level="A2">')
+        self.assertContains(learn, 'data-spanish-learn-shelf="A1">')
+        self.assertNotContains(learn, 'data-spanish-learn-shelf="A2"')
         self.assertNotContains(learn, 'id="study-level-A2"')
         catalogue_a2 = self.client.get(reverse("learn-hub"), {"level": "A2"})
         self.assertContains(catalogue_a2, 'id="study-level-A2"')
@@ -75,7 +75,7 @@ class SpanishA2Tests(TestCase):
             learn = self.client.get(reverse("learn-hub"))
             self.assertContains(learn, 'id="spanish-learn-done-title"')
             self.assertContains(learn, 'href="/practice/">Практика')
-            self.assertContains(learn, 'data-spanish-learn-level="A2">')
+            self.assertNotContains(learn, 'data-spanish-learn-shelf="A2"')
             self.assertNotContains(learn, 'data-spanish-learn-next')
             self.assertNotContains(learn, 'data-study-resume-level')
 
@@ -157,7 +157,7 @@ class SpanishA2Tests(TestCase):
             learn = self.client.get(reverse("learn-hub"))
             self.assertNotContains(learn, "study-progress-summary")
             self.assertNotContains(learn, "<progress")
-            self.assertContains(learn, 'data-spanish-learn-level="A2">')
+            self.assertNotContains(learn, 'data-spanish-learn-shelf="A2"')
             self.assertNotContains(learn, 'data-spanish-learn-next')
             self.assertNotContains(learn, 'Все доступные уроки пройдены')
 
@@ -175,7 +175,7 @@ class SpanishA2Tests(TestCase):
                 self.client.cookies["django_language"] = locale
                 learn = self.client.get(learn_url)
                 self.assertContains(learn, label.rsplit(" A2", 1)[0])
-                self.assertContains(learn, 'data-spanish-learn-level="A2" aria-current="page">')
+                self.assertContains(learn, 'data-spanish-learn-shelf="A2">')
                 self.assertContains(learn, 'data-spanish-learn-next', count=1)
                 self.assertContains(learn, f'href="{target}?phase=write" aria-describedby="spanish-learn-next-title" data-spanish-learn-next')
                 self.assertEqual(learn.context["study_state"]["next_lesson"]["id"], mission.id)

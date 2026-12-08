@@ -28,7 +28,7 @@
       <div class="daily-copy">
         <p class="eyebrow">{{ exercise.eyebrow }}{% if exercise.level %} · {{ exercise.level }}{% endif %}</p>
         {% if exercise.all_completed %}
-          <h2 id="study-next-interactive-title">{{ copy.all_done }}</h2>
+          <h2 id="study-next-interactive-title">{% if study_state.preferred_level %}{{ copy.level_done }}{% else %}{{ copy.all_done }}{% endif %}</h2>
         {% else %}
           <h2 id="study-next-interactive-title">{{ exercise.exercise_title }}: {{ exercise.lesson_title }}</h2>
         {% endif %}
@@ -38,10 +38,10 @@
     {% if exercise.all_completed %}
       <p class="muted study-today-hint">{{ exercise.summary }}</p>
     {% else %}
-      <p class="muted study-today-hint">{{ copy.all_done }} {{ exercise.progress_label }}.</p>
+      <p class="muted study-today-hint">{% if study_state.preferred_level %}{{ copy.level_done }}{% else %}{{ copy.all_done }}{% endif %} {{ exercise.progress_label }}.</p>
     {% endif %}
   {% else %}
-    <h2>{{ copy.all_done }}</h2>
+    <h2>{% if study_state.preferred_level %}{{ copy.level_done }}{% else %}{{ copy.all_done }}{% endif %}</h2>
     <a class="primary-button" data-study-today-primary href="{{ lessons_url }}">{{ copy.back_to_lessons }} {% include 'components/icon.html' with name='arrow' %}</a>
   {% endif %}
 </section>
