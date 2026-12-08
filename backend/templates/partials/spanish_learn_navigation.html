@@ -7,6 +7,6 @@
     {% include 'components/icon.html' with name='reading' %}<span>{% translate "Чтение" %}</span>
   </a>
   <a href="{% url 'spanish-diagnostic' %}"{% if active == "diagnostic" %} aria-current="page"{% endif %} data-spanish-diagnostic-entry>
-    {% include 'components/icon.html' with name='target' %}<span>{% translate "Диагностика" %}</span>
+    {% include 'components/icon.html' with name='target' %}<span>{% translate "Карта навыков" %}</span>
   </a>
 </nav>
