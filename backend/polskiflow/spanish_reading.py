@@ -1101,18 +1101,194 @@ READINGS: tuple[SpanishReading, ...] = (
             ),
         ),
     ),
+    SpanishReading(
+        id="b2-etica-algoritmos",
+        level="B2",
+        read_minutes=5,
+        title_es="Algoritmos y decisiones cotidianas",
+        titles={
+            "ru": "Алгоритмы и повседневные решения",
+            "pl": "Algorytmy a codzienne decyzje",
+            "en": "Algorithms and everyday decisions",
+        },
+        summaries={
+            "ru": "Почему автоматические рекомендации экономят время, но требуют прозрачности и человеческого контроля.",
+            "pl": "Dlaczego automatyczne rekomendacje oszczędzają czas, ale wymagają przejrzystości i ludzkiej kontroli.",
+            "en": "Why automated recommendations save time yet demand transparency and human oversight.",
+        },
+        paragraphs=(
+            "Desde la música que escuchamos hasta la evaluación de una solicitud de crédito, los sistemas automatizados influyen cada vez más en decisiones cotidianas. Sus defensores destacan que permiten procesar grandes volúmenes de datos con rapidez y reducir errores administrativos repetitivos.",
+            "Sin embargo, numerosos especialistas advierten de que ningún algoritmo es completamente neutral. Si los datos históricos con los que se entrena reflejan sesgos previos, el sistema puede reproducirlos a gran escala sin que los usuarios comprendan por qué han recibido una respuesta determinada.",
+            "Por ello, el debate actual no gira en torno a rechazar la automatización, sino a exigir criterios claros de transparencia. Resulta imprescindible que existan auditorías independientes y que cualquier persona pueda solicitar una revisión humana cuando una decisión afecte a sus derechos.",
+        ),
+        glossary=(
+            ("los sesgos previos", "прежние предубеждения / смещения", "wcześniejsze uprzedzenia", "prior biases"),
+            ("reproducir a gran escala", "воспроизводить в большом масштабе", "powielać na dużą skalę", "reproduce at scale"),
+            ("girar en torno a", "вращаться вокруг / касаться", "obracać się wokół", "revolve around"),
+            ("exigir transparencia", "требовать прозрачности", "wymagać przejrzystości", "demand transparency"),
+            ("auditorías independientes", "независимые аудиты", "niezależne audyty", "independent audits"),
+            ("una revisión humana", "пересмотр человеком", "weryfikacja przez człowieka", "a human review"),
+        ),
+        questions=(
+            ReadingQuestion(
+                id="q1",
+                prompt={
+                    "ru": "Какое преимущество автоматизированных систем выделяют их сторонники?",
+                    "pl": "Jaką zaletę systemów zautomatyzowanych podkreślają ich zwolennicy?",
+                    "en": "What advantage of automated systems do supporters highlight?",
+                },
+                options=(
+                    "Que eliminan la necesidad de cualquier dato histórico",
+                    "Que procesan grandes volúmenes de datos con rapidez y reducen errores repetitivos",
+                    "Que garantizan decisiones completamente neutrales siempre",
+                ),
+                correct=1,
+                explanation={
+                    "ru": "В первом абзаце: быстрая обработка больших объёмов данных и снижение повторяющихся административных ошибок.",
+                    "pl": "W pierwszym akapicie: szybkie przetwarzanie dużych zbiorów danych i ograniczenie powtarzalnych błędów.",
+                    "en": "In the first paragraph: processing large volumes of data quickly and reducing repetitive clerical errors.",
+                },
+            ),
+            ReadingQuestion(
+                id="q2",
+                prompt={
+                    "ru": "О каком риске предупреждают специалисты во втором абзаце?",
+                    "pl": "Przed jakim ryzykiem ostrzegają specjaliści w drugim akapicie?",
+                    "en": "What risk do specialists warn about in the second paragraph?",
+                },
+                options=(
+                    "De que el algoritmo reproduzca sesgos previos de los datos históricos a gran escala",
+                    "De que los sistemas sean demasiado lentos para recomendar música",
+                    "De que los usuarios entiendan demasiado bien el código fuente",
+                ),
+                correct=0,
+                explanation={
+                    "ru": "Если исторические данные содержат смещения, алгоритм может воспроизводить их в большом масштабе.",
+                    "pl": "Jeśli dane historyczne zawierają uprzedzenia, algorytm może je powielać na dużą skalę.",
+                    "en": "If historical training data contains biases, the system can reproduce them at scale.",
+                },
+            ),
+            ReadingQuestion(
+                id="q3",
+                prompt={
+                    "ru": "Что автор считает необходимым в заключительном абзаце?",
+                    "pl": "Co autor uznaje za niezbędne w ostatnim akapicie?",
+                    "en": "What does the author consider essential in the final paragraph?",
+                },
+                options=(
+                    "Prohibir toda automatización en bancos y empresas",
+                    "Auditorías independientes y el derecho a solicitar una revisión humana",
+                    "Ocultar los criterios de transparencia a los usuarios",
+                ),
+                correct=1,
+                explanation={
+                    "ru": "Необходимы независимые аудиты и возможность запросить пересмотр решения человеком.",
+                    "pl": "Niezbędne są niezależne audyty oraz prawo do poproszenia o weryfikację przez człowieka.",
+                    "en": "Independent audits and the right to request human review when rights are affected.",
+                },
+            ),
+        ),
+    ),
+    SpanishReading(
+        id="b2-vivienda-urbana",
+        level="B2",
+        read_minutes=5,
+        title_es="El reto del acceso a la vivienda",
+        titles={
+            "ru": "Проблема доступности жилья в городах",
+            "pl": "Wyzwanie dostępności mieszkań w miastach",
+            "en": "The challenge of urban housing affordability",
+        },
+        summaries={
+            "ru": "Как рост арендных ставок меняет городские районы и какие меры обсуждают муниципалитеты.",
+            "pl": "Jak rosnące czynsze zmieniają dzielnice miast i jakie rozwiązania rozważają samorządy.",
+            "en": "How rising rents reshape neighborhoods and what policy levers cities debate.",
+        },
+        paragraphs=(
+            "En varias capitales europeas, el precio del alquiler ha crecido en la última década mucho más deprisa que los salarios medios. Como consecuencia, numerosos jóvenes profesionales y familias se ven obligados a trasladarse a municipios periféricos, lo que alarga sus desplazamientos diarios.",
+            "Los economistas señalan que el fenómeno responde a varios factores simultáneos: la escasez de vivienda pública, la conversión de pisos residenciales en alojamientos turísticos y la concentración del empleo cualificado en pocos núcleos urbanos.",
+            "Aunque no existe una receta única, muchos urbanistas coinciden en que las soluciones duraderas requieren combinar medidas a corto y largo plazo: ampliar el parque de alquiler asequible, regular el uso turístico en barrios saturados y reforzar el transporte metropolitano.",
+        ),
+        glossary=(
+            ("los salarios medios", "средние зарплаты", "średnie wynagrodzenia", "average wages"),
+            ("verse obligado a", "быть вынужденным", "być zmuszonym do", "to be forced to"),
+            ("la escasez", "нехватка / дефицит", "niedobór / brak", "shortage / scarcity"),
+            ("alojamientos turísticos", "туристическое жильё", "zakwaterowanie turystyczne", "tourist rentals"),
+            ("una receta única", "универсальный рецепт", "jedna uniwersalna recepta", "a single silver bullet"),
+            ("el alquiler asequible", "доступная аренда", "przystępny najem", "affordable rental housing"),
+        ),
+        questions=(
+            ReadingQuestion(
+                id="q1",
+                prompt={
+                    "ru": "К какому последствию приводит опережающий рост цен на аренду?",
+                    "pl": "Do jakiej konsekwencji prowadzi szybszy wzrost czynszów niż płac?",
+                    "en": "What consequence follows from rents rising faster than wages?",
+                },
+                options=(
+                    "A que muchas personas se trasladen a la periferia y tengan desplazamientos más largos",
+                    "A que desaparezca el transporte público en el centro",
+                    "A que bajen los salarios en los municipios periféricos",
+                ),
+                correct=0,
+                explanation={
+                    "ru": "В первом абзаце: многие вынуждены переезжать на окраины, что удлиняет ежедневные поездки.",
+                    "pl": "W pierwszym akapicie: wiele osób przeprowadza się na przedmieścia, co wydłuża codzienne dojazdy.",
+                    "en": "In the first paragraph: many move to outer municipalities, lengthening daily commutes.",
+                },
+            ),
+            ReadingQuestion(
+                id="q2",
+                prompt={
+                    "ru": "Какие причины проблемы называют экономисты?",
+                    "pl": "Jakie przyczyny problemu wskazują ekonomiści?",
+                    "en": "What causes of the shortage do economists point to?",
+                },
+                options=(
+                    "Solo el aumento del teletrabajo en zonas rurales",
+                    "La escasez de vivienda pública, pisos turísticos y concentración del empleo urbano",
+                    "El exceso de vivienda pública vacía en el centro",
+                ),
+                correct=1,
+                explanation={
+                    "ru": "Во втором абзаце перечислены три фактора: нехватка муниципального жилья, туристическая аренда и концентрация рабочих мест.",
+                    "pl": "W drugim akapicie wymieniono trzy czynniki: brak mieszkań komunalnych, najem turystyczny i koncentrację pracy.",
+                    "en": "The second paragraph cites three factors: scarce public housing, tourist conversions, and concentrated urban jobs.",
+                },
+            ),
+            ReadingQuestion(
+                id="q3",
+                prompt={
+                    "ru": "В чём сходятся урбанисты в третьем абзаце?",
+                    "pl": "W czym zgadzają się urbaniści w trzecim akapicie?",
+                    "en": "What do urban planners agree on in the third paragraph?",
+                },
+                options=(
+                    "En que existe una receta única e inmediata",
+                    "En combinar alquiler asequible, regulación turística y mejor transporte metropolitano",
+                    "En eliminar los barrios periféricos por completo",
+                ),
+                correct=1,
+                explanation={
+                    "ru": "Устойчивое решение требует сочетания доступного арендного фонда, регулирования туристической аренды и развития пригородного транспорта.",
+                    "pl": "Trwałe rozwiązanie wymaga łączenia przystępnego najmu, regulacji najmu turystycznego i lepszego transportu.",
+                    "en": "Lasting solutions combine affordable rentals, regulating tourist units in saturated districts, and stronger metro transit.",
+                },
+            ),
+        ),
+    ),
 )
 
 BY_ID: dict[str, SpanishReading] = {item.id: item for item in READINGS}
-LEVELS: tuple[str, ...] = ("A1", "A2", "B1")
+LEVELS: tuple[str, ...] = ("A1", "A2", "B1", "B2")
 
 COPY = {
     "ru": {
-        "section_title": "Чтение A1–B1",
+        "section_title": "Чтение A1–B2",
         "section_summary": "Короткие тексты на испанском с озвучкой, словарём и проверкой понимания.",
         "open_library": "Открыть библиотеку чтения",
         "library_title": "Чтение на испанском",
-        "library_lead": "Читай короткие бытовые и рабочие тексты уровня A1–B1, слушай произношение и проверяй понимание.",
+        "library_lead": "Читай бытовые, рабочие и аналитические тексты уровня A1–B2, слушай произношение и проверяй понимание.",
         "back_to_learn": "К урокам испанского",
         "back_to_library": "Ко всем текстам",
         "all_levels": "Все уровни",
@@ -1142,11 +1318,11 @@ COPY = {
         "card_cta_done": "Перечитать",
     },
     "pl": {
-        "section_title": "Czytanie A1–B1",
+        "section_title": "Czytanie A1–B2",
         "section_summary": "Krótkie teksty po hiszpańsku z odsłuchem, słowniczkiem i sprawdzianem zrozumienia.",
         "open_library": "Otwórz bibliotekę czytania",
         "library_title": "Czytanie po hiszpańsku",
-        "library_lead": "Czytaj krótkie codzienne teksty na poziomie A1–B1, słuchaj wymowy i sprawdzaj zrozumienie.",
+        "library_lead": "Czytaj teksty codzienne i zawodowe na poziomie A1–B2, słuchaj wymowy i sprawdzaj zrozumienie.",
         "back_to_learn": "Wróć do lekcji hiszpańskiego",
         "back_to_library": "Wszystkie teksty",
         "all_levels": "Wszystkie poziomy",
@@ -1176,11 +1352,11 @@ COPY = {
         "card_cta_done": "Przeczytaj ponownie",
     },
     "en": {
-        "section_title": "Reading A1–B1",
+        "section_title": "Reading A1–B2",
         "section_summary": "Short Spanish texts with audio playback, glossary, and comprehension checks.",
         "open_library": "Open reading library",
         "library_title": "Spanish reading",
-        "library_lead": "Read short everyday A1–B1 texts, listen to pronunciation, and check your comprehension.",
+        "library_lead": "Read everyday, workplace, and analytical A1–B2 texts, listen to pronunciation, and check your comprehension.",
         "back_to_learn": "Back to Spanish lessons",
         "back_to_library": "All texts",
         "all_levels": "All levels",

@@ -226,6 +226,32 @@ SCENARIOS = {
                    "Key clauses remained unclear. Ask about monthly fees (gastos) and the deposit (fianza)."),
         },
     },
+    "b2-budget-negotiation": {
+        "nodes": {
+            "start": turn("El proveedor ha subido los costes un veinte por ciento este trimestre. ¿Cómo propones cubrir la diferencia?",
+                          ("Si hubiéramos cerrado el acuerdo en marzo, habríamos evitado la subida; aun así, propongo reasignar parte de las campañas secundarias.", "reallocate"),
+                          ("No hay nada que hacer, deberíamos cancelar todo el proyecto hoy mismo.", "cancel")),
+            "reallocate": turn("Es una salida razonable, pero ¿cómo garantizamos que no baje la calidad del lanzamiento?",
+                               ("Podemos hacerlo siempre que mantengamos intacto el presupuesto de pruebas y soporte.", "approved"),
+                               ("Recortaremos también todas las pruebas para ahorrar más.", "risky")),
+            "cancel": turn("Cancelar supondría perder seis meses de trabajo. ¿No podrías plantear un ajuste parcial del presupuesto?",
+                           ("Tienes razón: podemos reasignar recursos secundarios siempre que mantengamos la calidad del producto.", "approved"),
+                           ("Prefiero no tocar ninguna partida y parar el lanzamiento.", "risky")),
+            "approved": ending("De acuerdo, presento esta reasignación al comité hoy mismo. Muy buen planteamiento.", True),
+            "risky": ending("Esa opción pone en riesgo el lanzamiento. Conviene defender la calidad y buscar una reasignación equilibrada.", False),
+        },
+        "copy": {
+            "ru": ("Проведи переговоры о бюджете: предложи перераспределение ресурсов и защити качество запуска.",
+                   "Комитет одобрит твой сбалансированный план перераспределения!",
+                   "Решение выглядит рискованным. Предложи перераспределить ресурсы (reasignar recursos) при сохранении качества."),
+            "pl": ("Przeprowadź negocjacje budżetowe: zaproponuj przesunięcie środków i obroń jakość wdrożenia.",
+                   "Zarząd zaakceptuje twój wyważony plan przesunięcia budżetu!",
+                   "Ta opcja jest zbyt ryzykowna. Zaproponuj reasignar recursos przy utrzymaniu jakości."),
+            "en": ("Negotiate the quarterly budget: propose reallocating resources while protecting launch quality.",
+                   "Your balanced reallocation proposal is ready for committee approval!",
+                   "That option risks the launch. Propose reallocating secondary funds while maintaining quality."),
+        },
+    },
 }
 UI = {
     "ru": {"title": "Разыграй диалог", "reply": "Что ответишь?", "you": "Ты", "partner": "Собеседник",

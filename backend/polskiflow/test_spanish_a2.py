@@ -197,7 +197,7 @@ class SpanishA2Tests(TestCase):
         destination = reverse(BY_ID[A2[0]].route)
         query = urlencode({"next": destination})
         response = Client().get(reverse("register") + "?" + query)
-        self.assertContains(response, '<option value="es" selected>Испанский · A1–B1</option>', html=True)
+        self.assertContains(response, '<option value="es" selected>Испанский · A1–B2</option>', html=True)
 
     @override_settings(STUDY_ACCOUNT_SYNC_ENABLED=True, SUPABASE_URL="https://project.invalid",
                        SUPABASE_ANON_KEY="test-key")

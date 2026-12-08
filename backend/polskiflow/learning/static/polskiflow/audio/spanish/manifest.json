@@ -357,6 +357,54 @@
           "sha256": "11f2a9a2b975bf4b50ed66a001fbe00cae65a6a60d7f66967a43b0d7898c739a"
         }
       }
+    },
+    "b2-budget-negotiation": {
+      "lines": [
+        "Si hubiéramos previsto este retraso antes, habríamos reservado una partida adicional para el último trimestre.",
+        "Aun así, podemos reasignar recursos de campañas secundarias siempre que mantengamos la calidad del lanzamiento."
+      ],
+      "clips": {
+        "normal": {
+          "file": "b2-budget-negotiation-normal.mp3",
+          "sha256": "d55e5081a89d0aa6f669ee66b7d38032ede9c215e1075e2d14c575b3e6ebe9f4"
+        },
+        "slow": {
+          "file": "b2-budget-negotiation-slow.mp3",
+          "sha256": "d70ca6ae1adb61c805322982ea74bdb21700f3f0b45274aa3eaa27b6cca93b24"
+        }
+      }
+    },
+    "b2-policy-proposal": {
+      "lines": [
+        "Es imprescindible que reduzcamos los trámites internos, sin embargo conviene probar el cambio primero en un departamento piloto.",
+        "Totalmente de acuerdo; así evaluaremos el impacto real antes de extender la medida a toda la organización."
+      ],
+      "clips": {
+        "normal": {
+          "file": "b2-policy-proposal-normal.mp3",
+          "sha256": "f4bd8bc40b50d785f383fec6e2387973cffb027ed55cfbbaabc0eab8304107ff"
+        },
+        "slow": {
+          "file": "b2-policy-proposal-slow.mp3",
+          "sha256": "976f60f13b60a7821d0ad7b52be9d31c6cf5a70feb830720d5ed00de983964b3"
+        }
+      }
+    },
+    "b2-media-factcheck": {
+      "lines": [
+        "No creo que ese titular refleje los datos completos del estudio; habría que contrastar las fuentes originales.",
+        "Tienes razón, cada vez cuesta más distinguir un análisis riguroso de una opinión disfrazada de noticia."
+      ],
+      "clips": {
+        "normal": {
+          "file": "b2-media-factcheck-normal.mp3",
+          "sha256": "21e89b74fc856ef5dd6f3960db2b59e099a256b043ada53c8601184b35e09a8f"
+        },
+        "slow": {
+          "file": "b2-media-factcheck-slow.mp3",
+          "sha256": "fccbb0fa002ef3cdc24664fae68412222d929e922cff57a5640ba60cf920b4ce"
+        }
+      }
     }
   },
   "phrases": {
@@ -687,6 +735,51 @@
         "slow": {
           "file": "b1-travel-insurance-phrase-slow.mp3",
           "sha256": "fe69a7ac213f55dae9c8b850217d59973990ac4850949c6473b68c4e67aeb841"
+        }
+      }
+    },
+    "b2-budget-negotiation": {
+      "lines": [
+        "Podemos reasignar recursos siempre que mantengamos la calidad."
+      ],
+      "clips": {
+        "normal": {
+          "file": "b2-budget-negotiation-phrase-normal.mp3",
+          "sha256": "fd949b0dd06c7ee0c3e9d37b206e02357e575ac5f96d15e5c425f993ead55b5c"
+        },
+        "slow": {
+          "file": "b2-budget-negotiation-phrase-slow.mp3",
+          "sha256": "0f667b9dfce661a2a3aed111b9574e7f40c20805ced478ffdd1d14ff5f1d308f"
+        }
+      }
+    },
+    "b2-policy-proposal": {
+      "lines": [
+        "Es imprescindible que reduzcamos los trámites internos."
+      ],
+      "clips": {
+        "normal": {
+          "file": "b2-policy-proposal-phrase-normal.mp3",
+          "sha256": "186674706edde328741909782f5b1cd0c35e201f28cc1e3477ec1945f386f3ed"
+        },
+        "slow": {
+          "file": "b2-policy-proposal-phrase-slow.mp3",
+          "sha256": "6eb264595775bef3e6465e9c632df36e9ea4ae659e31c7d634d7052ac64eb290"
+        }
+      }
+    },
+    "b2-media-factcheck": {
+      "lines": [
+        "Conviene contrastar las fuentes originales del estudio."
+      ],
+      "clips": {
+        "normal": {
+          "file": "b2-media-factcheck-phrase-normal.mp3",
+          "sha256": "b831cc6da5ceba2c8fc37b97dbe275b7094cb323430cdd8d76b79f16dd365063"
+        },
+        "slow": {
+          "file": "b2-media-factcheck-phrase-slow.mp3",
+          "sha256": "c6fcf4e903cd2296aa3238d2e304514b91c1c001770f867ecd2c9f6d74a3baf0"
         }
       }
     }

@@ -50,6 +50,24 @@ class SpanishB1AndLevelProgressTests(TestCase):
             self.assertContains(res_b1, "Compartir piso en otra ciudad")
             self.assertContains(res_b1, "Descansar de las pantallas")
 
+            b2 = self.client.get(reverse("learn-hub"), {"level": "B2"})
+            self.assertContains(b2, 'data-spanish-learn-shelf="B2"')
+            self.assertEqual(b2.context["learn_next"]["level"], "B2")
+            self.assertContains(b2, 'href="/learn/es/reading/?level=B2"')
+            for lesson_id in ("b2-budget-negotiation", "b2-policy-proposal", "b2-media-factcheck"):
+                with self.subTest(lesson_id=lesson_id):
+                    lesson = BY_ID[lesson_id]
+                    self.assertEqual(lesson.level, "B2")
+                    res = self.client.get(reverse(lesson.route))
+                    self.assertEqual(res.status_code, 200)
+                    self.assertContains(res, f"{lesson_id}-normal.mp3")
+
+            res_b2 = self.client.get("/learn/es/reading/?level=B2")
+            self.assertEqual(res_b2.status_code, 200)
+            self.assertEqual(len(res_b2.context["readings"]), 2)
+            self.assertContains(res_b2, "Algoritmos y decisiones cotidianas")
+            self.assertContains(res_b2, "El reto del acceso a la vivienda")
+
             selected_text = res_b1.context["readings"][0]["url"]
             text_page = self.client.get(selected_text)
             self.assertContains(text_page, 'href="/learn/es/reading/?level=B1"')
@@ -72,7 +90,7 @@ class SpanishB1AndLevelProgressTests(TestCase):
                     path + "?phase=write",
                 )
             today = self.client.get(reverse("home"))
-            self.assertContains(today, "Испанский · A1–B1")
+            self.assertContains(today, "Испанский · A1–B2")
             self.assertEqual(today.context["study_state"]["next_lesson"]["id"], "b1-job-interview")
             learn = self.client.get(reverse("learn-hub"))
             self.assertEqual(learn.context["learn_next"]["id"], "b1-job-interview")
