@@ -1,16 +1,17 @@
 {% extends "base.html" %}
-{% load i18n ui %}
+{% load i18n ui static %}
 {% block title %}{% translate "Предварительная диагностика · LingoFlow" %}{% endblock %}
+{% block page_styles %}<link rel="stylesheet" href="{% static 'polskiflow/diagnostic-layout.css' %}?shell={{ pwa_shell_version }}">{% endblock %}
 {% block content %}
-<div class="exercise-screen">
+<div class="exercise-screen diagnostic-screen">
   {% url 'practice-hub' as practice_url %}
   {% url 'course' as course_url %}
   {% translate "Практика" as practice_label %}
-  {% translate "Карта навыков" as page_eyebrow %}
+  {% translate "Карта навыков" as self_label %}
   {% translate "Предварительная диагностика" as page_title %}
   {% translate "Оцени, что обычно можешь делать на польском. Это самооценка для выбора старта, а не тест уровня, экзамен или сертификат." as page_description %}
   {% translate "К курсу" as course_label %}
-  {% include "partials/practice_screen_header.html" with title=page_title eyebrow=page_eyebrow description=page_description icon="checklist" back_url=practice_url back_label=practice_label secondary_url=course_url secondary_label=course_label only %}
+  {% include "partials/practice_screen_header.html" with title=page_title description=page_description icon="checklist" back_url=practice_url back_label=practice_label secondary_url=course_url secondary_label=course_label only %}
 
   {% if result %}
     <section class="card diagnostic-result" aria-labelledby="diagnostic-result-title" aria-live="polite">
@@ -18,29 +19,6 @@
       <h2 id="diagnostic-result-title">{% translate "Начни с" %} {{ recommended_level|ui_text }}</h2>
       <p>{% translate "Рекомендация берёт более низкий из двух независимых ориентиров: самооценка" %} <strong>{{ result.level|ui_text }}</strong> {% translate "и короткая проверяемая проба" %} <strong>{{ checked_result.level|ui_text }}</strong>.</p>
       <p>{% translate "Удели больше внимания режимам:" %} <strong>{{ result.focus_modes|ui_items|join:", " }}</strong>.</p>
-      <p class="muted">{{ result.calculation|ui_text }}</p>
-      <div class="diagnostic-summary" aria-label="{% translate "Твоя карта навыков" %}">
-        {% for title, level, description in result.answers %}
-          <div><strong>{{ title|ui_text }}</strong><span>{{ level|ui_text }}</span><small>{{ description|ui_text }}</small></div>
-        {% endfor %}
-      </div>
-      <div class="diagnostic-checked-summary">
-        <h3>{% translate "Короткая проверяемая проба:" %} {{ checked_result.correct|ui_text }} {% translate "из" %} {{ checked_result.total|ui_text }}</h3>
-        <p class="muted">{{ checked_result.calculation|ui_text }}</p>
-        <div class="diagnostic-summary" aria-label="{% translate "Результат проверяемой пробы по режимам" %}">
-          {% for mode, correct, total in checked_result.mode_scores %}
-            <div><strong>{{ mode|ui_text }}</strong><span>{{ correct|ui_text }} {% translate "из" %} {{ total|ui_text }}</span><small>{% translate "верных ответов в короткой пробе" %}</small></div>
-          {% endfor %}
-        </div>
-        <ol class="diagnostic-answer-review">
-          {% for mode, prompt, is_correct, explanation in checked_result.answers %}
-            <li class="{% if is_correct %}is-correct{% else %}is-missing{% endif %}">
-              <strong>{{ mode|ui_text }} · {% if is_correct %}{% translate "верно" %}{% else %}{% translate "нужно повторить" %}{% endif %}</strong>
-              <span>{{ prompt|ui_text }}</span><small>{{ explanation|ui_text }}</small>
-            </li>
-          {% endfor %}
-        </ol>
-      </div>
       <div class="header-actions">
         <form method="post" action="{% url 'diagnostic' %}">
           {% csrf_token %}
@@ -52,26 +30,66 @@
         <a class="compact-button secondary-link" href="{% url 'diagnostic' %}">{% translate "Пройти заново" %}</a>
       </div>
       <p class="diagnostic-disclaimer">{% translate "Ответы не сохраняются. Рекомендованный уровень попадёт в профиль только после твоего подтверждения и не подтверждает владение уровнем CEFR." %}</p>
+      <details class="diagnostic-result-details">
+        <summary>{% translate "Твоя карта навыков" %}</summary>
+        <p class="muted">{{ result.calculation|ui_text }}</p>
+        <div class="diagnostic-summary" aria-label="{% translate "Твоя карта навыков" %}">
+          {% for title, level, description in result.answers %}
+            <div><strong>{{ title|ui_text }}</strong><span>{{ level|ui_text }}</span><small>{{ description|ui_text }}</small></div>
+          {% endfor %}
+        </div>
+      </details>
+      <details class="diagnostic-result-details">
+        <summary>{% translate "Короткая проверяемая проба:" %} {{ checked_result.correct|ui_text }} {% translate "из" %} {{ checked_result.total|ui_text }}</summary>
+        <div class="diagnostic-checked-summary">
+          <p class="muted">{{ checked_result.calculation|ui_text }}</p>
+          <div class="diagnostic-summary" aria-label="{% translate "Результат проверяемой пробы по режимам" %}">
+            {% for mode, correct, total in checked_result.mode_scores %}
+              <div><strong>{{ mode|ui_text }}</strong><span>{{ correct|ui_text }} {% translate "из" %} {{ total|ui_text }}</span><small>{% translate "верных ответов в короткой пробе" %}</small></div>
+            {% endfor %}
+          </div>
+          <ol class="diagnostic-answer-review">
+            {% for mode, prompt, is_correct, explanation in checked_result.answers %}
+              <li class="{% if is_correct %}is-correct{% else %}is-missing{% endif %}">
+                <strong>{{ mode|ui_text }} · {% if is_correct %}{% translate "верно" %}{% else %}{% translate "нужно повторить" %}{% endif %}</strong>
+                <span>{{ prompt|ui_text }}</span><small>{{ explanation|ui_text }}</small>
+              </li>
+            {% endfor %}
+          </ol>
+        </div>
+      </details>
     </section>
   {% else %}
-    <form class="diagnostic-form" method="post" action="{% url 'diagnostic' %}">
+    <form class="diagnostic-form" method="post" action="{% url 'diagnostic' %}" data-diagnostic-form>
       {% csrf_token %}
       {% if error %}<p class="error" role="alert"><strong>{% translate "Проверь ответы." %}</strong> {{ error|ui_text }}</p>{% endif %}
-      <p class="diagnostic-instruction" id="diagnostic-instruction">{% translate "Для каждого режима выбери самое высокое описание, которое уверенно подходит в большинстве ситуаций." %}</p>
-      {% for mode in mode_fields %}
-        <div class="card diagnostic-mode">
-          <label for="diagnostic-{{ mode.key }}"><strong>{{ mode.title|ui_text }}</strong><small>{{ mode.description|ui_text }}</small></label>
-          <select id="diagnostic-{{ mode.key }}" name="{{ mode.key }}" required aria-describedby="diagnostic-instruction">
-            <option value="">{% translate "Выбери описание" %}</option>
-            {% for value, label in mode.options %}
-              <option value="{{ value }}"{% if mode.selected == value %} selected{% endif %}>{{ label|ui_text }}</option>
-            {% endfor %}
-          </select>
-        </div>
-      {% endfor %}
-      <section class="diagnostic-checks" aria-labelledby="diagnostic-checks-title">
+      <div class="diagnostic-stage-switch" role="group" aria-label="{{ page_title }}" data-diagnostic-switch hidden>
+        <button type="button" class="compact-button" data-diagnostic-go="self" aria-controls="diagnostic-self-stage">
+          <span aria-hidden="true">1</span> {{ self_label }}
+        </button>
+        <button type="button" class="compact-button" data-diagnostic-go="checks" aria-controls="diagnostic-check-stage">
+          <span aria-hidden="true">2</span> {% translate "Короткая проверяемая проба" %}
+        </button>
+      </div>
+      <section id="diagnostic-self-stage" class="diagnostic-stage" data-diagnostic-stage="self" aria-labelledby="diagnostic-self-title">
+        <h2 id="diagnostic-self-title" data-diagnostic-heading tabindex="-1">{{ self_label }}</h2>
+        <p class="diagnostic-instruction" id="diagnostic-instruction">{% translate "Для каждого режима выбери самое высокое описание, которое уверенно подходит в большинстве ситуаций." %}</p>
+        {% for mode in mode_fields %}
+          <div class="card diagnostic-mode">
+            <label for="diagnostic-{{ mode.key }}"><strong>{{ mode.title|ui_text }}</strong><small>{{ mode.description|ui_text }}</small></label>
+            <select id="diagnostic-{{ mode.key }}" name="{{ mode.key }}" required aria-describedby="diagnostic-instruction">
+              <option value="">{% translate "Выбери описание" %}</option>
+              {% for value, label in mode.options %}
+                <option value="{{ value }}"{% if mode.selected == value %} selected{% endif %}>{{ label|ui_text }}</option>
+              {% endfor %}
+            </select>
+          </div>
+        {% endfor %}
+        <button class="primary-button" type="button" data-diagnostic-next hidden>{% translate "Продолжить" %} →</button>
+      </section>
+      <section id="diagnostic-check-stage" class="diagnostic-stage diagnostic-checks" data-diagnostic-stage="checks" aria-labelledby="diagnostic-checks-title">
         <p class="eyebrow">{% translate "Короткая проверяемая проба" %}</p>
-        <h2 id="diagnostic-checks-title">{% translate "Ответь на 8 вопросов" %}</h2>
+        <h2 id="diagnostic-checks-title" data-diagnostic-heading tabindex="-1">{% translate "Ответь на 8 вопросов" %}</h2>
         <p class="diagnostic-instruction">{% translate "Здесь есть однозначно проверяемые ответы по нескольким режимам. Они оцениваются отдельно от самооценки." %}</p>
         {% for task in check_tasks %}
           <fieldset class="card diagnostic-check">
@@ -81,10 +99,11 @@
             {% endfor %}
           </fieldset>
         {% endfor %}
+        <button class="primary-button diagnostic-submit" type="submit">{% translate "Получить предварительную рекомендацию" %}</button>
       </section>
-      <button class="diagnostic-submit" type="submit">{% translate "Получить предварительную рекомендацию" %}</button>
       <p class="diagnostic-disclaimer">{% translate "Ответы обрабатываются только для этого результата и не записываются в профиль. После результата можно отдельно подтвердить сохранение рекомендованного уровня." %}</p>
     </form>
+    <script src="{% static 'polskiflow/diagnostic-stages.js' %}?shell={{ pwa_shell_version }}" defer></script>
   {% endif %}
 </div>
 {% endblock %}
