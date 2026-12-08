@@ -27,11 +27,12 @@
   overflow-wrap: anywhere;
 }
 .spanish-review-due-card .review-reveal:not([open]) > summary {
-  background: var(--primary);
+  border-radius: var(--radius-control);
+  background: var(--action);
   color: var(--on-action);
 }
 .spanish-review-due-card .review-reveal:not([open]) > summary:hover {
-  background: var(--primary-hover, var(--primary));
+  background: var(--action-hover, var(--action));
 }
 .spanish-review-due-card .review-reveal:not([open]) .review-hide-label,
 .spanish-review-due-card .review-reveal[open] .review-show-label { display: none; }

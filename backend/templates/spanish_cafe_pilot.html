@@ -92,7 +92,7 @@
       {% endif %}
       {% if review_ready %}
         <p class="eyebrow">{{ ui.review_due }}</p>
-        <h2 class="review-recall" id="spanish-review-prompt" tabindex="-1" data-scroll-feedback>{% if is_vocab_review %}{{ vocab_recall }}{% else %}{{ labels.recall }}{% endif %}</h2>
+        <h2 class="review-recall" id="spanish-review-prompt">{% if is_vocab_review %}{{ vocab_recall }}{% else %}{{ labels.recall }}{% endif %}</h2>
         <details class="study-answer review-reveal"{% if spaced_review and sync_error %} open{% endif %}>
           <summary aria-describedby="spanish-review-prompt">
             <span class="review-show-label">{{ ui.show_answer }}</span>
