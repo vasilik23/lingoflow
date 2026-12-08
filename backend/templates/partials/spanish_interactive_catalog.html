@@ -1,18 +1,24 @@
 <section id="spanish-interactive" class="study-interactive-catalog" tabindex="-1" aria-labelledby="spanish-interactive-title">
-  <h2 id="spanish-interactive-title">{{ interactive.title }}</h2>
-  <p class="muted">{{ interactive.summary }}</p>
-  {% if not study_state.unavailable %}<p class="pill" data-interactive-progress>{{ interactive.progress_label }}</p>{% endif %}
-  {% if interactive.selected_level %}<p class="muted">{{ study_mode.copy.level_prefix }} {{ interactive.selected_level }}</p>{% endif %}
   {% if interactive.quick_start and not study_state.unavailable %}
-    <a class="complete-next study-quick-exercise" href="{{ interactive.quick_start.url }}" data-study-quick-exercise>
-      <span class="complete-next-icon" aria-hidden="true">{% include 'components/icon.html' with name=interactive.quick_start.icon %}</span>
-      <span class="complete-next-copy">
-        <small>{{ interactive.next }} · {{ interactive.quick_start.level }} · {{ interactive.quick_start.exercise_title }}</small>
-        <strong>{{ interactive.quick_start.title }}</strong>
-      </span>
-      <span aria-hidden="true">{% include 'components/icon.html' with name='chevron' %}</span>
-    </a>
+    <div class="card spanish-practice-focus">
+      <div class="spanish-practice-focus-heading">
+        <span class="task-icon practice-tile-icon" aria-hidden="true">{% include 'components/icon.html' with name=interactive.quick_start.icon %}</span>
+        <div>
+          <p class="eyebrow">{{ interactive.next }} · {{ interactive.quick_start.level }}</p>
+          <h2 id="spanish-practice-next-title">{{ interactive.quick_start.title }}</h2>
+          <p class="muted">{{ interactive.quick_start.exercise_title }}</p>
+        </div>
+      </div>
+      <a class="compact-button" href="{{ interactive.quick_start.url }}" data-study-quick-exercise aria-describedby="spanish-practice-next-title">
+        {{ interactive.today_cta }} {% include 'components/icon.html' with name='arrow' %}
+      </a>
+    </div>
   {% endif %}
+  <div class="spanish-practice-catalog-heading">
+    <h2 id="spanish-interactive-title">{{ interactive.title }}{% if interactive.selected_level %} <small>· {{ study_mode.copy.level_prefix }} {{ interactive.selected_level }}</small>{% endif %}</h2>
+    {% if not study_state.unavailable %}<p class="muted" data-interactive-progress>{{ interactive.progress_label }}</p>{% endif %}
+  </div>
+  {% if not interactive.quick_start or study_state.unavailable %}<p class="muted">{{ interactive.summary }}</p>{% endif %}
   {% for group in interactive.groups %}
     <details class="card study-interactive-group"{% if group.open %} open{% endif %}>
       <summary>
