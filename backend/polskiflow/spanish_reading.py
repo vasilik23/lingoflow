@@ -947,12 +947,14 @@ COPY = {
         "open_text": "Читать текст",
         "listen": "Слушать текст",
         "stop": "Остановить",
+        "playback_speed": "Скорость озвучки",
+        "result_title": "Результат",
+        "review_answers": "Разбор ответов",
         "speed_normal": "1×",
         "speed_slow": "0.85×",
         "speech_unavailable": "Озвучка браузера недоступна на этом устройстве.",
         "glossary_title": "Словарь к тексту",
         "quiz_title": "Проверка понимания",
-        "quiz_hint": "Выбери по одному ответу на каждый вопрос, чтобы закрепить текст.",
         "check_answers": "Проверить ответы",
         "retry": "Пройти ещё раз",
         "score_passed": "Отлично! Верно {correct} из {total}. Текст отмечен как прочитанный.",
@@ -979,12 +981,14 @@ COPY = {
         "open_text": "Czytaj tekst",
         "listen": "Posłuchaj tekstu",
         "stop": "Zatrzymaj",
+        "playback_speed": "Tempo odtwarzania",
+        "result_title": "Wynik",
+        "review_answers": "Omówienie odpowiedzi",
         "speed_normal": "1×",
         "speed_slow": "0.85×",
         "speech_unavailable": "Synteza mowy w przeglądarce jest niedostępna na tym urządzeniu.",
         "glossary_title": "Słowniczek do tekstu",
         "quiz_title": "Sprawdzenie zrozumienia",
-        "quiz_hint": "Wybierz po jednej odpowiedzi na każde pytanie, aby utrwalić tekst.",
         "check_answers": "Sprawdź odpowiedzi",
         "retry": "Spróbuj ponownie",
         "score_passed": "Świetnie! Poprawne odpowiedzi: {correct} z {total}. Tekst zapisany jako przeczytany.",
@@ -1011,12 +1015,14 @@ COPY = {
         "open_text": "Read text",
         "listen": "Listen to text",
         "stop": "Stop",
+        "playback_speed": "Playback speed",
+        "result_title": "Result",
+        "review_answers": "Answer review",
         "speed_normal": "1×",
         "speed_slow": "0.85×",
         "speech_unavailable": "Browser speech playback is unavailable on this device.",
         "glossary_title": "Text glossary",
         "quiz_title": "Comprehension check",
-        "quiz_hint": "Choose one answer for each question to reinforce the text.",
         "check_answers": "Check answers",
         "retry": "Try again",
         "score_passed": "Great job! {correct} of {total} correct. Marked as read.",
@@ -1283,6 +1289,10 @@ def spanish_reading_detail(request, reading_id):
             correct=correct_count, total=len(localized["questions"])
         )
 
+    localized["questions"] = [
+        {**question, "selected": selected_answers.get(question["id"])}
+        for question in localized["questions"]
+    ]
     response = render(request, "spanish_reading_detail.html", {
         "copy": copy,
         "reading": localized,
@@ -1291,7 +1301,7 @@ def spanish_reading_detail(request, reading_id):
         "missing_answers": missing_answers,
         "passed": passed,
         "score_banner": score_banner,
-        "selected_answers": selected_answers,
+        "retry_url": request.path + level_suffix,
         "results": results,
         "next_reading": next_reading_data,
         "library_url": reverse("spanish-reading-library") + level_suffix,

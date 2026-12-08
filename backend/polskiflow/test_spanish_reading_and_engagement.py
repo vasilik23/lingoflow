@@ -71,6 +71,42 @@ class SpanishReadingTests(TestCase):
                     self.assertContains(res, expected)
                     self.assertContains(res, "data-es-speech-player")
 
+    def test_reading_shows_text_first_and_partial_post_keeps_the_valid_selection(self):
+        path = "/learn/es/reading/a1-mercado/?level=A1"
+        with (
+            self._login(_es_user()),
+            patch("polskiflow.study_review_store.load_study_rows", return_value={}),
+            patch("polskiflow.study_review_store.finish_study_lesson") as finish_mock,
+        ):
+            initial = self.client.get(path)
+            initial_html = initial.content.decode()
+            self.assertLess(initial_html.index("data-es-speech-text"), initial_html.index("spanish-reading-form"))
+            self.assertNotContains(initial, "spanish-reading-reread")
+            self.assertNotContains(initial, " checked required>")
+
+            partial = self.client.post(path, {"q_q1": "0", "q_q2": "99"})
+            self.assertTrue(partial.context["missing_answers"])
+            self.assertContains(partial, 'name="q_q1" value="0" checked required')
+            self.assertContains(partial, " checked required>", count=1)
+            self.assertLess(partial.content.index(b'spanish-reading-form'), partial.content.index(b'data-es-speech-text'))
+            self.assertContains(partial, '<details class="exercise-support spanish-reading-reread">')
+            finish_mock.assert_not_called()
+
+    def test_failed_reading_prioritizes_retry_and_preserves_level_context(self):
+        path = "/learn/es/reading/a1-mercado/?level=A1"
+        with (
+            self._login(_es_user()),
+            patch("polskiflow.study_review_store.load_study_rows", return_value={}),
+            patch("polskiflow.study_review_store.finish_study_lesson") as finish_mock,
+        ):
+            res = self.client.post(path, {"q_q1": "1", "q_q2": "0", "q_q3": "0"})
+            self.assertFalse(res.context["passed"])
+            self.assertContains(res, f'class="compact-button" href="{path}"')
+            self.assertContains(res, '<details class="exercise-support spanish-reading-review">')
+            self.assertContains(res, 'href="/learn/es/reading/?level=A1"')
+            self.assertNotContains(res, res.context["next_reading"]["url"])
+            finish_mock.assert_not_called()
+
     def test_reading_quiz_post_persists_completion_and_keeps_lesson_count_isolated(self):
         storage_key = reading_storage_key("a1-mercado")
         with (
@@ -89,6 +125,8 @@ class SpanishReadingTests(TestCase):
             self.assertTrue(res.context["passed"])
             self.assertTrue(res.context["completed"])
             self.assertContains(res, "data-reading-completed")
+            self.assertContains(res, f'class="compact-button" href="{res.context["next_reading"]["url"]}"')
+            self.assertLess(res.content.index(b'data-reading-score'), res.content.index(b'data-es-speech-text'))
             finish_mock.assert_called_once()
             self.assertEqual(finish_mock.call_args.args[3], storage_key)
 
