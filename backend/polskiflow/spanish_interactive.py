@@ -38,7 +38,7 @@ COPY = {
         "level_filter": "Уровень упражнения", "all_levels": "Все уровни",
         "unavailable": "Для этого упражнения нужен включённый JavaScript.",
         "position": "Задание {number} из {total} в этой группе",
-        "next": "Следующее задание", "next_preview": "Далее: {title}",
+        "next": "Следующее задание",
         "completed_badge": "Выполнено",
         "progress": "Выполнено {completed} / {total}",
         "today_eyebrow": "Интерактивная практика",
@@ -53,7 +53,7 @@ COPY = {
         "level_filter": "Poziom ćwiczeń", "all_levels": "Wszystkie poziomy",
         "unavailable": "Do tego ćwiczenia potrzebna jest włączona obsługa JavaScript.",
         "position": "Ćwiczenie {number} z {total} w tej grupie",
-        "next": "Następne ćwiczenie", "next_preview": "Dalej: {title}",
+        "next": "Następne ćwiczenie",
         "completed_badge": "Ukończono",
         "progress": "Ukończono {completed} / {total}",
         "today_eyebrow": "Ćwiczenia interaktywne",
@@ -68,7 +68,7 @@ COPY = {
         "level_filter": "Exercise level", "all_levels": "All levels",
         "unavailable": "This exercise needs JavaScript to run.",
         "position": "Exercise {number} of {total} in this group",
-        "next": "Next exercise", "next_preview": "Up next: {title}",
+        "next": "Next exercise",
         "completed_badge": "Completed",
         "progress": "Completed {completed} / {total}",
         "today_eyebrow": "Interactive practice",
@@ -237,7 +237,7 @@ def _sequence_context(entries, index, level, copy, from_learn=False, kind=""):
             _exercise_url(next_lesson.id, level, from_learn=from_learn, kind=kind) if next_lesson else ""
         ),
         "exercise_next_preview": (
-            copy["next_preview"].format(title=next_lesson.localized()["title"]) if next_lesson else ""
+            next_lesson.localized()["title"] if next_lesson else ""
         ),
     }
 
@@ -394,7 +394,7 @@ def spanish_interactive_practice(request, lesson_id, kind=None):
             raise Http404
     from_learn = request.GET.get("from") == "learn"
     level = lesson.level if from_learn or request.GET.get("interactive_level") == lesson.level else ""
-    for key, _, build_context in KINDS:
+    for key, icon, build_context in KINDS:
         if target_kind and key != target_kind:
             continue
         exercise = build_context(lesson)
@@ -411,6 +411,9 @@ def spanish_interactive_practice(request, lesson_id, kind=None):
                 key: exercise,
                 "exercise_kind": key,
                 "exercise_title": exercise["title"],
+                "compact_drill_header": True,
+                "exercise_heading": f'{exercise["title"]} · {lesson.level}',
+                "exercise_icon": icon,
                 "exercise_copy": copy,
                 "exercise_back_url": back_url,
                 "full_lesson_url": reverse(lesson.route) + "?resume=1",

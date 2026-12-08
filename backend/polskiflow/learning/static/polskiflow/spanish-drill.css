@@ -1,0 +1,55 @@
+/* Standalone drills only: put the actual task ahead of lesson navigation. */
+.study-standalone-exercise .practice-screen-header { margin-block-end: .65rem; }
+.study-standalone-exercise .practice-screen-description { margin-block-start: .2rem; }
+.study-standalone-exercise .lesson-workspace { padding: clamp(.85rem, 3vw, 1.25rem); }
+.study-standalone-exercise .study-phrase-builder {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+.study-standalone-exercise .study-phrase-area { margin-block: .6rem; }
+.study-standalone-exercise .study-phrase-area > strong {
+  display: block;
+  font-size: .85rem;
+  color: var(--muted);
+}
+.study-standalone-exercise .study-phrase-parts { gap: .35rem; }
+.study-standalone-exercise .study-phrase-parts button { min-height: 44px; }
+.study-standalone-exercise .study-phrase-status:empty { min-height: 0; margin: 0; }
+.study-standalone-exercise .study-phrase-status[data-result] {
+  margin-block-start: .6rem;
+  padding: .55rem .65rem;
+  border-radius: var(--radius-control);
+  background: var(--surface-soft);
+}
+.study-standalone-exercise .study-audio { gap: .35rem; }
+.study-standalone-exercise .study-audio button:first-child { flex-basis: auto; }
+.study-standalone-exercise .study-dialogue-transcript {
+  padding-inline: .65rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-control);
+}
+.study-standalone-exercise .drill-navigation {
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-block-start: .75rem;
+  padding-block-start: .75rem;
+  border-top: 1px solid var(--line);
+}
+.study-standalone-exercise .drill-next { display: grid; min-width: 0; gap: .3rem; }
+.study-standalone-exercise .drill-next p { margin: 0; font-size: .8rem; }
+.study-standalone-exercise .lesson-workspace:not(:has(.study-phrase-status[data-result="correct"])) .drill-next .compact-button {
+  background: var(--surface);
+  color: var(--text);
+  border-color: var(--control-border);
+}
+.study-standalone-exercise .lesson-workspace:not(:has(.study-phrase-status[data-result="correct"])) .drill-next .compact-button:hover {
+  background: var(--surface-soft);
+  border-color: var(--primary);
+}
+@media (max-width: 560px) {
+  .study-standalone-exercise .drill-navigation { display: grid; }
+  .study-standalone-exercise .drill-navigation > .secondary-link { justify-self: start; }
+}

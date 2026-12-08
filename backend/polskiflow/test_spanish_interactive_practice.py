@@ -67,6 +67,21 @@ class SpanishInteractivePracticeTests(TestCase):
                 self.assertFalse(any(key.startswith(PROGRESS_COOKIE) for key in page.cookies))
                 self.assertIn("no-store", page.headers["Cache-Control"])
 
+    def test_drill_header_names_the_situation_without_repeating_the_format_heading(self):
+        for lesson_id, old_heading in (
+            ("cafe", "study-phrase-title"),
+            ("introductions", "study-gap-title"),
+            ("directions", "study-roleplay-title"),
+        ):
+            with self.subTest(lesson_id=lesson_id):
+                response = self.client.get(reverse("spanish-interactive-practice", args=[lesson_id]))
+                title = response.context["labels"]["title"]
+                self.assertContains(response, f'<h1 id="study-exercise-title">{title}</h1>', html=True)
+                self.assertNotContains(response, f'id="{old_heading}"')
+                self.assertContains(response, f'{response.context["exercise_title"]} · A1')
+                self.assertContains(response, "spanish-drill.css")
+                self.assertContains(response, "<noscript>")
+
     def test_level_filter_shows_only_matching_exercises_and_all_restores_full_catalog(self):
         path = reverse("practice-hub")
         for locale, level_label in (("ru", "Уровень:"), ("pl", "Poziom:"), ("en", "Level:")):
