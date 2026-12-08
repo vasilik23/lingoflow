@@ -173,3 +173,11 @@ def learning_language(value, source_language="pl"):
     if localized != value:
         return get_language() if get_language() in {"ru", "pl", "en"} else "ru"
     return source_language if source_language in {"ru", "pl", "en"} else "ru"
+
+
+@register.simple_tag
+def audio_static(static_path):
+    """Resolve a static audio path through AUDIO_BASE_URL when configured."""
+    from polskiflow.audio_cdn import audio_static_url
+
+    return audio_static_url(static_path)

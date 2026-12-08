@@ -2,8 +2,7 @@
 
 from dataclasses import dataclass
 
-from django.templatetags.static import static
-
+from polskiflow.audio_cdn import audio_static_url
 from polskiflow.domain.practice_listening_media import manifest as practice_manifest, practice_media
 
 
@@ -29,7 +28,7 @@ def _piper_media_urls(exercise_id: str, lines: tuple[str, ...]) -> dict[str, str
         return {}
     clips = practice_manifest()
     return {
-        part: static(path) + "?v=" + clips[f"{media_name}-{part}"]["sha256"][:12]
+        part: audio_static_url(path, version=clips[f"{media_name}-{part}"]["sha256"][:12])
         for part, path in paths.items()
     }
 

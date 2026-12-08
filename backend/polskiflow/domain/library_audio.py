@@ -4,7 +4,7 @@ from functools import lru_cache
 from hashlib import sha256
 from pathlib import Path
 
-from django.templatetags.static import static
+from polskiflow.audio_cdn import audio_static_url
 
 
 @lru_cache(maxsize=1)
@@ -16,4 +16,4 @@ def audio_url(identifier, transcript):
     clip = manifest().get(f'{identifier}-full')
     if not clip or clip['transcript_sha256'] != sha256(transcript.encode('utf-8')).hexdigest():
         return None
-    return static(clip['path']) + '?v=' + clip['sha256'][:12]
+    return audio_static_url(clip['path'], version=clip['sha256'][:12])

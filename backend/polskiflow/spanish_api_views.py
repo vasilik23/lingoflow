@@ -22,6 +22,7 @@ from polskiflow.spanish_interactive import (
     interactive_storage_key,
     normalize_kind,
 )
+from polskiflow.audio_cdn import audio_static_url
 from polskiflow.spanish_lessons import BY_ID, LESSONS
 from polskiflow.study_review_store import (
     StudyRow,
@@ -36,10 +37,10 @@ from polskiflow.study_review_store import (
 def _audio_urls(lesson_id: str) -> dict[str, str]:
     base = f"polskiflow/audio/spanish/{lesson_id}"
     return {
-        "dialogue_normal": static(f"{base}-normal.mp3"),
-        "dialogue_slow": static(f"{base}-slow.mp3"),
-        "phrase_normal": static(f"{base}-phrase-normal.mp3"),
-        "phrase_slow": static(f"{base}-phrase-slow.mp3"),
+        "dialogue_normal": audio_static_url(f"{base}-normal.mp3"),
+        "dialogue_slow": audio_static_url(f"{base}-slow.mp3"),
+        "phrase_normal": audio_static_url(f"{base}-phrase-normal.mp3"),
+        "phrase_slow": audio_static_url(f"{base}-phrase-slow.mp3"),
     }
 
 

@@ -1452,13 +1452,13 @@ def listening_practice(request: HttpRequest) -> HttpResponse:
         if dialogue_submitted
         else None
     )
-    from django.templatetags.static import static
+    from polskiflow.audio_cdn import audio_static_url
     from polskiflow.domain.practice_listening_media import manifest, practice_media
 
     def media_urls(name, content):
         paths = practice_media(name, content["lines"])
         return {
-            part: static(path) + "?v=" + manifest()[f"{name}-{part}"]["sha256"][:12]
+            part: audio_static_url(path, version=manifest()[f"{name}-{part}"]["sha256"][:12])
             for part, path in paths.items()
         } if paths else {}
 

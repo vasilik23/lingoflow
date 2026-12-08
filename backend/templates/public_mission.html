@@ -42,7 +42,7 @@
         <h2 id="mission-listening-title">{{ mission.listen_title }}</h2>
         <p id="mission-listening-question">{{ mission.listen_question }}</p>
         <audio controls preload="none" aria-labelledby="mission-listening-title" aria-describedby="mission-listening-question">
-          <source src="{% static 'polskiflow/audio/practice/dialogue-fragment-1.m4a' %}" type="audio/mp4">
+          <source src="{% audio_static 'polskiflow/audio/practice/dialogue-fragment-1.m4a' %}" type="audio/mp4">
         </audio>
         <fieldset hidden data-listening-check aria-labelledby="mission-listening-question"
                   data-correct="{{ mission.listen_correct }}" data-retry="{{ mission.listen_retry }}">
