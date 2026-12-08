@@ -65,7 +65,7 @@ node ops/release-check.mjs backend/.venv/bin/python
 | --- | --- | --- | --- |
 | P1 · следующий шаг | Мобильная beta v1.0 | Завершить сборки Android APK/AAB и iOS TestFlight (нужна интерактивная подпись Apple) и пройти приёмку на физических устройствах | [Мобильная beta](docs/mobile-beta.md), [iOS Simulator](docs/ios-simulator-build-2026-11-09.md), [H-09](docs/human-checklist.md#h-09-мобильный-build) |
 | P1 | Домен, SMTP, R2-аудио и keepalive ($0/мес + домен) | Подключить свой домен (~$8–11/год), настроить бесплатный Resend/Brevo SMTP (снять критичный лимит 2 письма/час Supabase Auth), вынести 43+ МБ аудио в Cloudflare R2 и добавить Worker Cron keepalive (убрать холодный старт 2.5s) | [Аудит 8 декабря](docs/product-audit-2026-12-08.md), [H-12](docs/human-checklist.md#h-12-собственный-домен) |
-| P1 | Качество ИИ-письма · AILIVE-27-03 | Устранить ложные грамматические правки и сбои провайдера, проверить новую гипотезу промпта на ошибочном и корректном контролях | [Baseline 17 ноября](docs/ai-writing-quality-followup-2026-11-17.md), [разбор второго кандидата](docs/ai-writing-context-candidate-2026-11-22.md) |
+| P1 | Качество ИИ-письма · AILIVE-27-03 | Кандидат #3 устранил ложные правки (2/2 HTTP 200, 0 ложных правок на чистом контроле), но воспроизвёл неверный падеж `na lekcję`; подготовить кандидата #4 с усилением управления/модели | [Baseline 17 ноября](docs/ai-writing-quality-followup-2026-11-17.md), [разбор третьего кандидата](docs/ai-writing-candidate-3-2026-12-08.md) |
 
 ### Позже · после стабилизации и запуска мобильной beta
 

@@ -1,0 +1,60 @@
+{
+  "dataset_version": 1,
+  "model": "openai/gpt-oss-120b",
+  "reasoning_effort": "medium",
+  "runs": [
+    {
+      "case_id": "class-error",
+      "language": "ru",
+      "trial": 0,
+      "checks_passed": false,
+      "issues": [
+        {
+          "kind": "required_edit_not_demonstrated",
+          "check": "class-locative"
+        },
+        {
+          "kind": "forbidden_edit",
+          "check": "class-locative"
+        }
+      ]
+    },
+    {
+      "case_id": "class-correct",
+      "language": "ru",
+      "trial": 0,
+      "checks_passed": true,
+      "issues": []
+    }
+  ],
+  "coverage": {
+    "covered": 2,
+    "expected": 24,
+    "missing": [
+      "class-error:pl",
+      "class-error:en",
+      "class-correct:pl",
+      "class-correct:en",
+      "participation-error:ru",
+      "participation-error:pl",
+      "participation-error:en",
+      "participation-correct:ru",
+      "participation-correct:pl",
+      "participation-correct:en",
+      "interest-error:ru",
+      "interest-error:pl",
+      "interest-error:en",
+      "interest-correct:ru",
+      "interest-correct:pl",
+      "interest-correct:en",
+      "request-error:ru",
+      "request-error:pl",
+      "request-error:en",
+      "request-correct:ru",
+      "request-correct:pl",
+      "request-correct:en"
+    ]
+  },
+  "status": "findings",
+  "quality_accepted": false
+}
