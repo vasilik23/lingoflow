@@ -68,7 +68,7 @@
 <script src="{% static 'polskiflow/b1-workspace.js' %}?shell={{ pwa_shell_version }}" defer></script>
 <script>
 (() => {
-  const ui = (typeof window !== "undefined" && window.PolskiFlowI18n?.t) || ((text, ...values) => Array.isArray(text) ? text.map((part, i) => part + (values[i] ?? "")).join("") : text);
+  const ui = (text, ...values) => (typeof window !== "undefined" && window.PolskiFlowI18n?.t) ? window.PolskiFlowI18n.t(text, ...values) : (Array.isArray(text) ? text.map((part, i) => part + (values[i] ?? "")).join("") : text);
 
   const root = document.querySelector('[data-simulation-root]');
   const prefix = `polskiflow-b1-simulation:${root.dataset.storageNamespace}:${root.dataset.variantId}:${root.dataset.timingMode}:`;
