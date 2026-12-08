@@ -44,7 +44,7 @@ class SpanishReadingTests(TestCase):
 
             res_a2 = self.client.get("/learn/es/reading/?level=A2")
             self.assertEqual(res_a2.status_code, 200)
-            self.assertEqual(len(res_a2.context["readings"]), 2)
+            self.assertEqual(len(res_a2.context["readings"]), 6)
             self.assertTrue(all(item["level"] == "A2" for item in res_a2.context["readings"]))
 
     def test_library_redirects_polish_mode_and_404_on_unknown_reading(self):

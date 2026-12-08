@@ -50,7 +50,7 @@ class C2ContentTests(TestCase):
                 self.assertEqual(reading.id, f"{prefix}-tekst")
                 self.assertEqual(reading.level, "C2")
                 self.assertEqual(reading.position, reading_position)
-                self.assertEqual(len(reading.paragraphs), 5)
+                self.assertEqual(len(reading.paragraphs), 6)
                 self.assertGreaterEqual(len(reading.glossary), 18)
                 self.assertEqual(reading.source_metadata["origin"], "original")
                 self.assertEqual(reading.source_metadata["created_for"], "PolskiFlow")
