@@ -2,7 +2,12 @@ from hashlib import sha256
 from pathlib import Path
 from django.test import SimpleTestCase
 from polskiflow.domain.practice_listening_media import practice_media, manifest
-from polskiflow.domain.native_listening import LISTENING_DIALOGUE, LISTENING_B1, LISTENING_B2
+from polskiflow.domain.native_listening import (
+    EXTRA_LISTENING_EXERCISES,
+    LISTENING_B1,
+    LISTENING_B2,
+    LISTENING_DIALOGUE,
+)
 
 
 class PracticeListeningMediaTests(SimpleTestCase):
@@ -19,7 +24,16 @@ class PracticeListeningMediaTests(SimpleTestCase):
                 self.assertEqual(sha256(data).hexdigest(), clip['sha256'])
                 self.assertIn(b'ftyp', data[:16])
                 self.assertGreater(clip['duration_seconds'], 1)
-        self.assertEqual(len(manifest()), 7)
+        for ex_id, content in EXTRA_LISTENING_EXERCISES:
+            with self.subTest(exercise=ex_id):
+                paths = practice_media(ex_id, content['lines'])
+                self.assertIsNotNone(paths)
+                clip = manifest()[f'{ex_id}-full']
+                data = (root / paths['full']).read_bytes()
+                self.assertEqual(sha256(data).hexdigest(), clip['sha256'])
+                self.assertIn(b'ftyp', data[:16])
+                self.assertGreater(clip['duration_seconds'], 1)
+        self.assertEqual(len(manifest()), 13)
 
     def test_changed_or_unknown_transcript_cannot_use_stale_audio(self):
         self.assertIsNone(practice_media('dialogue', ('Different text',)))
