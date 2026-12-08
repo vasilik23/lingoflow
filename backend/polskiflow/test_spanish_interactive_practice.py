@@ -23,6 +23,9 @@ EXERCISES = {
     "b1-rental-contract": "data-spanish-roleplay",
     "b1-project-deadline": "data-phrase-builder",
     "b1-travel-insurance": "data-listening-gap",
+    "b2-budget-negotiation": "data-spanish-roleplay",
+    "b2-policy-proposal": "data-phrase-builder",
+    "b2-media-factcheck": "data-listening-gap",
 }
 
 
@@ -160,8 +163,8 @@ class SpanishInteractivePracticeTests(TestCase):
     def test_next_caption_and_position_are_localized(self):
         route = reverse("spanish-interactive-practice", args=["cafe"])
         for locale, caption, position in (
-            ("pl", "Następne ćwiczenie", "Ćwiczenie 1 z 7 w tej grupie"),
-            ("en", "Next exercise", "Exercise 1 of 7 in this group"),
+            ("pl", "Następne ćwiczenie", "Ćwiczenie 1 z 8 w tej grupie"),
+            ("en", "Next exercise", "Exercise 1 of 8 in this group"),
         ):
             with self.subTest(locale=locale):
                 self.client.cookies["django_language"] = locale

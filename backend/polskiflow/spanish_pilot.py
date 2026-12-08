@@ -307,7 +307,7 @@ def spanish_study_state(request):
     unfinished = [lesson for lesson in lessons if not lesson["completed"]]
     # Stay with the highest explicitly started level while it has unfinished lessons.
     candidates = unfinished
-    for level in ("B1", "A2"):
+    for level in ("B2", "B1", "A2"):
         if any(item["progress_started"] for item in by_level.get(level, ())):
             pending = [item for item in unfinished if item["level"] == level]
             if pending:

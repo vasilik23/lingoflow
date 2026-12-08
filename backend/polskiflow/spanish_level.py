@@ -5,7 +5,7 @@ from hashlib import sha256
 from django.conf import settings
 from django.core import signing
 
-SPANISH_LEVELS = ("A1", "A2", "B1")
+SPANISH_LEVELS = ("A1", "A2", "B1", "B2")
 SPANISH_LEVEL_METADATA = "lingoflow_spanish_level"
 _COOKIE = "lingoflow_es_level_receipt"
 _SALT = "lingoflow.es-level-v1"

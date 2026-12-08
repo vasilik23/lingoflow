@@ -28,7 +28,7 @@ STUDY_LANGUAGES = (
         "pl": ("Hiszpański", "Krótkie lekcje sytuacyjne i powtórki zwrotów"),
         "en": ("Spanish", "Short scenario-based lessons and phrase reviews"),
     }, availability_flag="SPANISH_CAFE_PILOT_OPEN_TO_LEARNERS",
-       review_query="phase=review", level_range="A1–B1"),
+       review_query="phase=review", level_range="A1–B2"),
 )
 
 PAGE_COPY = {

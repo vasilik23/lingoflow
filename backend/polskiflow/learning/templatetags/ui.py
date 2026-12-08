@@ -16,7 +16,7 @@ register = template.Library()
 def navigation_section(route):
     if route == "home":
         return "today"
-    if isinstance(route, str) and (route.startswith("spanish-a2-") or route.startswith("spanish-b1-")):
+    if isinstance(route, str) and route.startswith(("spanish-a2-", "spanish-b1-", "spanish-b2-")):
         return "learn"
     if route in {
         "learn-hub", "study-languages", "spanish-cafe-pilot", "spanish-introductions-pilot",
