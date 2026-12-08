@@ -742,6 +742,10 @@ def _render(
     question_key = "retry" if phase == "retry-again" else phase
     question_index = {"start": 0, "retry": 1}.get(question_key)
     review_ready = due is not None and due <= timezone.localdate()
+    compact_lesson_start = (
+        phase == "start" and not review_ready and settings.SPANISH_CAFE_PILOT_OPEN_TO_LEARNERS
+        and active_code(request.supabase_user) == "es"
+    )
     followup = (
         _completion_followup(request, lesson)
         if phase == "done" and not practice_review and not review_ready and not sync_error
@@ -763,6 +767,7 @@ def _render(
         ]
     return render(request, "spanish_cafe_pilot.html", {
         "study_learn_url": learn_level_url(lesson.level),
+        "compact_lesson_start": compact_lesson_start,
         "phase": phase,
         "answer_feedback": answer_feedback(lesson, passed_question) if phase == "write" else "",
         "open_to_learners": settings.SPANISH_CAFE_PILOT_OPEN_TO_LEARNERS,

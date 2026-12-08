@@ -1,6 +1,10 @@
 {% if lesson.level != "A1" %}<p>{{ labels.dialogue_guide }}</p>{% endif %}
 <div class="study-dialogue">
-  {% include "partials/spanish_audio.html" with audio_suffix="" audio_button=ui.audio audio_label=ui.audio_label %}
+  {% if compact_lesson_start %}
+    {% include "partials/spanish_audio.html" with audio_suffix="" audio_button=ui.audio audio_label="" %}
+  {% else %}
+    {% include "partials/spanish_audio.html" with audio_suffix="" audio_button=ui.audio audio_label=ui.audio_label %}
+  {% endif %}
   <details class="study-dialogue-transcript">
     <summary>{{ ui.transcript }}</summary>
     <p lang="es" data-es-line><strong>{{ lesson.dialogue_es.0 }}</strong></p>

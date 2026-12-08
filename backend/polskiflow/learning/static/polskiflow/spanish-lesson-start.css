@@ -1,0 +1,45 @@
+/* Compact first step for the signed-in Spanish course. */
+.spanish-lesson-start > .practice-screen-header { margin-block-end: .65rem; }
+.spanish-lesson-start .lesson-workspace { padding: clamp(.85rem, 3vw, 1.25rem); }
+.spanish-lesson-start .lesson-step-panel {
+  gap: .3rem;
+  padding: 0;
+  margin-block-end: .7rem;
+  background: transparent;
+  border: 0;
+}
+.spanish-lesson-start .lesson-step-panel > .progress-label {
+  color: var(--muted);
+  font-size: .79rem;
+  text-align: start;
+}
+.spanish-lesson-start .spanish-question > legend {
+  margin-block-end: .4rem;
+  font-size: clamp(1.05rem, 3vw, 1.18rem);
+  line-height: 1.35;
+}
+.spanish-lesson-start .spanish-question > p { margin: .15rem 0 .45rem; line-height: 1.45; }
+.spanish-lesson-start .spanish-question > .study-dialogue { margin-block: 0 .65rem; }
+.spanish-lesson-start .study-dialogue .study-audio {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, auto);
+  gap: .35rem;
+}
+.spanish-lesson-start .study-audio > .compact-button {
+  min-height: 44px;
+  min-width: 0;
+  padding-inline: .55rem;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.spanish-lesson-start .study-audio > .compact-button .ui-icon { flex: 0 0 1rem; width: 1rem; }
+.spanish-lesson-start .study-dialogue-transcript {
+  padding-inline: .65rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-control);
+}
+.spanish-lesson-start .study-dialogue-transcript summary { overflow-wrap: anywhere; }
+.spanish-lesson-start .study-dialogue-transcript p { margin-block: .35rem .65rem; }
+.spanish-lesson-start .spanish-question .placement-option { min-height: 44px; margin-block-end: .35rem; }
+.spanish-lesson-start .spanish-lesson-scheduled { margin-block-start: .55rem; }
+.spanish-lesson-start .lesson-footer-actions:empty { display: none; }
