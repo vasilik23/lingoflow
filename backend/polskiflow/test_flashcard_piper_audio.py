@@ -11,12 +11,12 @@ from polskiflow.learning.models import Flashcard, Lesson
 
 
 class FlashcardAndExtraListeningAudioTests(TestCase):
-    def test_all_a1_a2_b1_and_b2_flashcards_have_valid_piper_audio_clips(self):
+    def test_all_a1_to_c2_flashcards_have_valid_piper_audio_clips(self):
         root = Path(__file__).parent / "learning/static"
         clips = manifest()
-        self.assertGreaterEqual(len(clips), 620)
+        self.assertGreaterEqual(len(clips), 900)
 
-        for level in ("A1", "A2", "B1", "B2"):
+        for level in ("A1", "A2", "B1", "B2", "C1", "C2"):
             lessons = list(Lesson.objects.filter(topic__course__level=level, is_active=True))
             words = sorted(
                 set(
