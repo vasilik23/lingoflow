@@ -14,7 +14,7 @@
   "created_at": "2026-12-08",
   "origin": "original",
   "created_for": "LingoFlow",
-  "level": "A1-A2",
+  "level": "A1-B1",
   "clips": {
     "006f7546ccfe19a123589b6b416d6620b83a720a78c1b406cea212e65ee67830": {
       "path": "polskiflow/audio/flashcards/a1-studiowa-006f7546.m4a",
@@ -114,6 +114,20 @@
       "sha256": "9c99c756ce5b88b50db2ac44840be307d24857ad95020eee941203b3d203d27e",
       "duration_seconds": 1.4164172335600906
     },
+    "06f0ca26b32a4bae9dcb869c14a518aa8e972a1263e7caaf1d1f8baf874e7533": {
+      "path": "polskiflow/audio/flashcards/b1-odpady-06f0ca26.m4a",
+      "text": "odpady",
+      "transcript_sha256": "06f0ca26b32a4bae9dcb869c14a518aa8e972a1263e7caaf1d1f8baf874e7533",
+      "sha256": "c310de982e09f7788eb4ca322c5eb853aa53520efa1388b08fc05c93c12a7c9c",
+      "duration_seconds": 0.7894784580498866
+    },
+    "0800a2959b5cbc053e8250ad7365502f479d8869deb5a5ca08d6a34df55605b7": {
+      "path": "polskiflow/audio/flashcards/b1-kwalifikacje-0800a295.m4a",
+      "text": "kwalifikacje",
+      "transcript_sha256": "0800a2959b5cbc053e8250ad7365502f479d8869deb5a5ca08d6a34df55605b7",
+      "sha256": "34cb45e5e8188aebe1d4cfa85b467d979eb4bcd18162e2dff80e8425792e57c7",
+      "duration_seconds": 1.5905668934240362
+    },
     "08406a4ae1d0fc13a3862685882e7b3e4e282f6d736b6c45c0c92bce00d52151": {
       "path": "polskiflow/audio/flashcards/a2-poprosi-o-pomoc-08406a4a.m4a",
       "text": "poprosić o pomoc",
@@ -149,6 +163,20 @@
       "sha256": "81fad3761e40c18a6f0db27d4f91e2d40bc18f0f677373e1f7f3704686f406e8",
       "duration_seconds": 0.6385487528344671
     },
+    "0cc15acc3a91e188a755c0c8b7a600c80aa021b918ab2fc6350dac78fffdd7ff": {
+      "path": "polskiflow/audio/flashcards/b1-emisja-0cc15acc.m4a",
+      "text": "emisja",
+      "transcript_sha256": "0cc15acc3a91e188a755c0c8b7a600c80aa021b918ab2fc6350dac78fffdd7ff",
+      "sha256": "089c685363eb1a62b65a4952fab3b30dc5f99375ad0a57b5158f31608bf5767c",
+      "duration_seconds": 0.7778684807256235
+    },
+    "0de1ca1cfd47403c1e474a80a6be17fb032c2339c029dce99174e8788c40d14f": {
+      "path": "polskiflow/audio/flashcards/b1-szkolenie-0de1ca1c.m4a",
+      "text": "szkolenie",
+      "transcript_sha256": "0de1ca1cfd47403c1e474a80a6be17fb032c2339c029dce99174e8788c40d14f",
+      "sha256": "83435f8d8e6a5045445693da93c05b9099ed4c403965053b6b987ea5e63413da",
+      "duration_seconds": 1.1145578231292517
+    },
     "0e75dd780bfd9f5363cc84637888ef9c77e648195f8bcabcc8b18367e71348e0": {
       "path": "polskiflow/audio/flashcards/a1-zna-0e75dd78.m4a",
       "text": "znać",
@@ -162,6 +190,13 @@
       "transcript_sha256": "0e8d090f302aca06cf0c695c043adbea800d14d0c657f821717b985446d47fa1",
       "sha256": "072c24594d235ad781e25107c982399fefe5e271b11243026fc5dd55044fb0f7",
       "duration_seconds": 0.44117913832199546
+    },
+    "0ec5db8f08d423ab1603957fd09ceb7cd10429894bbdf81deb554ffaf163444f": {
+      "path": "polskiflow/audio/flashcards/b1-wojew-dztwo-0ec5db8f.m4a",
+      "text": "województwo",
+      "transcript_sha256": "0ec5db8f08d423ab1603957fd09ceb7cd10429894bbdf81deb554ffaf163444f",
+      "sha256": "4d4dfd86ea9a48f6403aa25df91af48f35659dc23e53ef9365c5ba2e306afea5",
+      "duration_seconds": 1.3003174603174603
     },
     "0ff76387237f194094984cb4b60aa8974246534ed8f478230c1e2f8575e4180b": {
       "path": "polskiflow/audio/flashcards/a2-skutek-uboczny-0ff76387.m4a",
@@ -198,12 +233,26 @@
       "sha256": "0f31371fd5df61c8e379c5c3f6a91cbc21680d1d41b0780a5ed352d5992a7ca1",
       "duration_seconds": 0.34829931972789113
     },
+    "12fcfa0a890b641d369132eeeaa20ff4909e35dd34d5bbd7e02a7dd4158f7264": {
+      "path": "polskiflow/audio/flashcards/b1-uparty-12fcfa0a.m4a",
+      "text": "uparty",
+      "transcript_sha256": "12fcfa0a890b641d369132eeeaa20ff4909e35dd34d5bbd7e02a7dd4158f7264",
+      "sha256": "065c5497bccb49404df9d91de6dfb1054af61fd6ef40481e6a5a5a2e209d1c71",
+      "duration_seconds": 0.7894784580498866
+    },
     "134c06ead08da6acdcd8af0ff165d7bccd495f06807d04983a4e3b2ebbc9a25a": {
       "path": "polskiflow/audio/flashcards/a1-czu-si-134c06ea.m4a",
       "text": "czuć się",
       "transcript_sha256": "134c06ead08da6acdcd8af0ff165d7bccd495f06807d04983a4e3b2ebbc9a25a",
       "sha256": "8332e36051c21b5cd50ff462a253f91dc7ad94a77645f65213b76941f484bd04",
       "duration_seconds": 0.7430385487528345
+    },
+    "139de970cf8a13c2e312057ec99e97d3346227985500eb01a07d1cd8165f8c56": {
+      "path": "polskiflow/audio/flashcards/b1-zast-pczy-139de970.m4a",
+      "text": "zastępczy",
+      "transcript_sha256": "139de970cf8a13c2e312057ec99e97d3346227985500eb01a07d1cd8165f8c56",
+      "sha256": "1ad37599fdcaa13f4f789722f50f9e7a05073a78114583f58640b63ca1e5b762",
+      "duration_seconds": 1.1029478458049886
     },
     "14a70085ff7ce89d2421fae2a72cacbc40d623f4f32f57aec400a18b2a420911": {
       "path": "polskiflow/audio/flashcards/a2-odpoczynek-14a70085.m4a",
@@ -232,6 +281,13 @@
       "transcript_sha256": "15bff048eb32c78760029a47d1244579394b4c223e1569899c45b0f1bef06c27",
       "sha256": "ac0e2a7297274645a2131aa4fc5cac8d652a3136675d56217b35a958d879a58b",
       "duration_seconds": 0.5572789115646258
+    },
+    "163deedceba82820061c803a24c8284f07f808de875dc28a27585515d0688f61": {
+      "path": "polskiflow/audio/flashcards/b1-punkt-zwrotny-163deedc.m4a",
+      "text": "punkt zwrotny",
+      "transcript_sha256": "163deedceba82820061c803a24c8284f07f808de875dc28a27585515d0688f61",
+      "sha256": "39c8d3c7550c96f844c4d30329d100837b0b5405b5430c98731de9aa0b0ec374",
+      "duration_seconds": 1.172607709750567
     },
     "1684a0d65de364630a5cc71af5c7dccf13f67e8ad95749389d2238858613c45d": {
       "path": "polskiflow/audio/flashcards/a2-nudny-1684a0d6.m4a",
@@ -324,6 +380,13 @@
       "sha256": "7d47c3d8cd287fb529d09a6ff53bfebb45664de875a14fa29fed8702aea8950a",
       "duration_seconds": 0.8126984126984127
     },
+    "1e2d446704626c7cb73276f133f9f42a52a7d0bb5e75bd62b745f9a315251d89": {
+      "path": "polskiflow/audio/flashcards/b1-dost-pny-1e2d4467.m4a",
+      "text": "dostępny",
+      "transcript_sha256": "1e2d446704626c7cb73276f133f9f42a52a7d0bb5e75bd62b745f9a315251d89",
+      "sha256": "600e1dfa7b1583b5bf96b7a8a6663c797f52b9a57da26d958309b25244ecead4",
+      "duration_seconds": 0.6965986394557823
+    },
     "1ec9931421dc37f145b0001251339b4ef6a870f3c36372e5f611fbdc1b5a950c": {
       "path": "polskiflow/audio/flashcards/a1-minuta-1ec99314.m4a",
       "text": "minuta",
@@ -366,12 +429,26 @@
       "sha256": "0d9e93422856089d1cc047727a45cc37bab892f6866e9a387d6c4dfbf91290e4",
       "duration_seconds": 0.9287981859410431
     },
+    "1fae833636afcee53d026258de7377557342abb5c1d5aea7c703899509347e3a": {
+      "path": "polskiflow/audio/flashcards/b1-peron-1fae8336.m4a",
+      "text": "peron",
+      "transcript_sha256": "1fae833636afcee53d026258de7377557342abb5c1d5aea7c703899509347e3a",
+      "sha256": "37e48451592832ab90a172a1bbf4f5fde5bb8e737743984b4842eb44493cc9f5",
+      "duration_seconds": 0.5108390022675737
+    },
     "1fcaccfabcec780f1f0a98b6b16473ad8816edbd7cbf8e4167fa5541d62589ec": {
       "path": "polskiflow/audio/flashcards/a2-zareagowa-1fcaccfa.m4a",
       "text": "zareagować",
       "transcript_sha256": "1fcaccfabcec780f1f0a98b6b16473ad8816edbd7cbf8e4167fa5541d62589ec",
       "sha256": "e6fa9de69684d29d3cc2aace157c24f58a28fb6589a0fd34209559df8fd20048",
       "duration_seconds": 1.18421768707483
+    },
+    "2017ea4c8cd4cd2d5524a00a9eb6e67324359a65e704165be47653d3c886d9bd": {
+      "path": "polskiflow/audio/flashcards/b1-informacja-zwrotna-2017ea4c.m4a",
+      "text": "informacja zwrotna",
+      "transcript_sha256": "2017ea4c8cd4cd2d5524a00a9eb6e67324359a65e704165be47653d3c886d9bd",
+      "sha256": "c8617f2607051ca93e4cfb50ea0219089bfee892d8ff4d01cbdb51514f4a1b58",
+      "duration_seconds": 1.9040362811791383
     },
     "201a5f5cc1e3484ce349bdb631088044215d5466baf2cd64715108101b379055": {
       "path": "polskiflow/audio/flashcards/a1-ukraiski-201a5f5c.m4a",
@@ -386,6 +463,13 @@
       "transcript_sha256": "223051d37825ffebde3d7ab42dcaf1089c039ec1445600f37daf2abb7af0014a",
       "sha256": "3e7a24ca6e2ba10fab44fc150ac4034954bcef07b6cc7522d8f1c482122255d6",
       "duration_seconds": 0.7662585034013606
+    },
+    "22a9a3c89686876e6a639fceb6e642abd0ec434d002799ea3f3d95aeac68fdfa": {
+      "path": "polskiflow/audio/flashcards/b1-wolontariat-22a9a3c8.m4a",
+      "text": "wolontariat",
+      "transcript_sha256": "22a9a3c89686876e6a639fceb6e642abd0ec434d002799ea3f3d95aeac68fdfa",
+      "sha256": "a277021eb8a5590051c59a7c0eb2b026553a7df20e6524b6b21e18d25553fd55",
+      "duration_seconds": 1.1029478458049886
     },
     "22fa5393abbf9e083e670ed6c42267025285a856d3351443762908bac8ca23d4": {
       "path": "polskiflow/audio/flashcards/a2-uczulenie-22fa5393.m4a",
@@ -407,6 +491,13 @@
       "transcript_sha256": "2461df9e07b3920bcdf8de561a5aa1ecf669737241746f7a2eaa39d6907cd46c",
       "sha256": "82ece915d369bef91b215eea761cef4c672f9685227909b281d69cf3d6dd1d14",
       "duration_seconds": 0.9636281179138322
+    },
+    "24c3ab8f74bf8797dad41f1c63883e1522c166594df22053fa806b51cfa077fd": {
+      "path": "polskiflow/audio/flashcards/b1-tw-rca-24c3ab8f.m4a",
+      "text": "twórca",
+      "transcript_sha256": "24c3ab8f74bf8797dad41f1c63883e1522c166594df22053fa806b51cfa077fd",
+      "sha256": "bda421fa7b88cfead438c9515c0ba952a4731dc0e72458d339f40f0fa4bdf0ef",
+      "duration_seconds": 0.7778684807256235
     },
     "24f3c9302aa88e8f33d049f6977af74bab21ad7afffeb31ccce50f9adc70785c": {
       "path": "polskiflow/audio/flashcards/a2-numer-sprawy-24f3c930.m4a",
@@ -443,6 +534,13 @@
       "sha256": "e3a1996232bd21d8fda16ec3158b1e2537f06b0b245f5ddbcb218de6306558b1",
       "duration_seconds": 0.9404081632653061
     },
+    "268e507e9bdf32d8d98a9300ec61fef17de68c70e172c0c7be2b1d964a4df13e": {
+      "path": "polskiflow/audio/flashcards/b1-sp-jny-268e507e.m4a",
+      "text": "spójny",
+      "transcript_sha256": "268e507e9bdf32d8d98a9300ec61fef17de68c70e172c0c7be2b1d964a4df13e",
+      "sha256": "46aca443bdf274e948654f7b50f8d38c95a335baa11deb691a88ee11280995b5",
+      "duration_seconds": 0.6849886621315193
+    },
     "27b45a4c444a830e0ac2a47da0337ac46f36dbf5f18fd6b335572b8a4154a9b3": {
       "path": "polskiflow/audio/flashcards/a1-pasowa-27b45a4c.m4a",
       "text": "pasować",
@@ -464,6 +562,20 @@
       "sha256": "bed5a36b0151398436680e2f06b82c3ef4bf4cc7d15357da0d55a958b5929751",
       "duration_seconds": 0.8823582766439909
     },
+    "29cc99f25ef9c075c6bbd6cc6fa43d84f89c8ba0e6069abf44918069ee9d8306": {
+      "path": "polskiflow/audio/flashcards/b1-wyjecha-29cc99f2.m4a",
+      "text": "wyjechać",
+      "transcript_sha256": "29cc99f25ef9c075c6bbd6cc6fa43d84f89c8ba0e6069abf44918069ee9d8306",
+      "sha256": "e91e7d53a12c9c37c0a69ce4aec0a70d6524fc9fb913379ae2b8de470bc9fb2d",
+      "duration_seconds": 0.7430385487528345
+    },
+    "2a7af4a294cf0f4ee45d0389ffefae4193ba7d511bc5d854266e301f8fa028a5": {
+      "path": "polskiflow/audio/flashcards/b1-wywiera-wra-enie-2a7af4a2.m4a",
+      "text": "wywierać wrażenie",
+      "transcript_sha256": "2a7af4a294cf0f4ee45d0389ffefae4193ba7d511bc5d854266e301f8fa028a5",
+      "sha256": "7013da44ab464322003031369dccab7dccdf2f24f70043f57e4d7f39d654ea57",
+      "duration_seconds": 1.5673469387755101
+    },
     "2b833e4355d4dcd7f4eaff2df84c03d7a25d46eb843af066e3e8c2643f33762d": {
       "path": "polskiflow/audio/flashcards/a1-poradzi-sobie-2b833e43.m4a",
       "text": "poradzić sobie",
@@ -471,12 +583,26 @@
       "sha256": "d4e6a247170ea9dac906b5e3d2ea90fa0a7b57e16438e88cba09b37132bb10b2",
       "duration_seconds": 1.4396371882086167
     },
+    "2d2d79831a2f06df046b1213ddd84e33006655e0fa8e2b35016cca5f88167261": {
+      "path": "polskiflow/audio/flashcards/b1-przyjecha-2d2d7983.m4a",
+      "text": "przyjechać",
+      "transcript_sha256": "2d2d79831a2f06df046b1213ddd84e33006655e0fa8e2b35016cca5f88167261",
+      "sha256": "279e078d75e7df6f9847e5774fb0c74640e0943a85b33263a5ee4328a018dcc2",
+      "duration_seconds": 0.7082086167800453
+    },
     "2dab8d26c3ac83d95cb8559a5070e48a184ddb7a8ced5465c6d483238576d0fa": {
       "path": "polskiflow/audio/flashcards/a2-wynajmowa-2dab8d26.m4a",
       "text": "wynajmować",
       "transcript_sha256": "2dab8d26c3ac83d95cb8559a5070e48a184ddb7a8ced5465c6d483238576d0fa",
       "sha256": "824b756998a11218d40e47dd77be3c622c87d15ff66ecf284b108ccfb051d9e9",
       "duration_seconds": 1.2654875283446712
+    },
+    "2e7494f6cbe245a3fe10d2632678e19f935a290e625f332dae947bc86bf33b3f": {
+      "path": "polskiflow/audio/flashcards/b1-robi-post-py-2e7494f6.m4a",
+      "text": "robić postępy",
+      "transcript_sha256": "2e7494f6cbe245a3fe10d2632678e19f935a290e625f332dae947bc86bf33b3f",
+      "sha256": "7ca6b1925768e6cef91b964199c99e5f70e8b30f79903726880a864ebc4b60c0",
+      "duration_seconds": 1.3815873015873017
     },
     "2e926d0b98f4c0c147efbaffb0ae279985732fd90c5947f76a1d7d515535b9e3": {
       "path": "polskiflow/audio/flashcards/a2-administracja-2e926d0b.m4a",
@@ -492,12 +618,26 @@
       "sha256": "c04b392fd0cf7cfbd99457ca5b608a599eb054c1ced7214bc469b98b48078514",
       "duration_seconds": 0.5572789115646258
     },
+    "2f42f45a86e512353ed6a1faf3ff73118472edb223872601e1d343c48f275041": {
+      "path": "polskiflow/audio/flashcards/b1-twierdzi-2f42f45a.m4a",
+      "text": "twierdzić",
+      "transcript_sha256": "2f42f45a86e512353ed6a1faf3ff73118472edb223872601e1d343c48f275041",
+      "sha256": "9583e23ac0c43930066f583d7f1b29250288fc639ab4dcbed821de13e1eb30dc",
+      "duration_seconds": 0.8010884353741496
+    },
     "305ebb232ea760a816bd161a7eb40915c5b92ff99464f28f59c21d85e2a2d824": {
       "path": "polskiflow/audio/flashcards/a1-st-305ebb23.m4a",
       "text": "stół",
       "transcript_sha256": "305ebb232ea760a816bd161a7eb40915c5b92ff99464f28f59c21d85e2a2d824",
       "sha256": "e0f535f774bbe2778c53959c9744b4a4b9010e8ad9e3a9fd557d956375f7d579",
       "duration_seconds": 0.37151927437641724
+    },
+    "3061a168dbdd5cb19069d76667316389714e9afd352a34f5026c745c3039ad97": {
+      "path": "polskiflow/audio/flashcards/b1-doj-do-porozumienia-3061a168.m4a",
+      "text": "dojść do porozumienia",
+      "transcript_sha256": "3061a168dbdd5cb19069d76667316389714e9afd352a34f5026c745c3039ad97",
+      "sha256": "2866ebcbe32850252fa8d47d81ee8da54cc5b044a0de60f14a0b6814e569ae79",
+      "duration_seconds": 1.5325170068027212
     },
     "322fa637a76f4239db9836e29c727b13d9eb3a6993b7c27179f3516815b12782": {
       "path": "polskiflow/audio/flashcards/a2-zamierza-322fa637.m4a",
@@ -534,6 +674,20 @@
       "sha256": "9a50b3d508b90e47bba3edb7acd51cd44233cdec778c5c0ce65a170d102965b3",
       "duration_seconds": 2.0085260770975055
     },
+    "351d4f6a3fc9c47ebc74519957fd5c7f6276b673ee3c19d29e4c01404f8a881c": {
+      "path": "polskiflow/audio/flashcards/b1-przeprowadzi-si-351d4f6a.m4a",
+      "text": "przeprowadzić się",
+      "transcript_sha256": "351d4f6a3fc9c47ebc74519957fd5c7f6276b673ee3c19d29e4c01404f8a881c",
+      "sha256": "2c2df252ab553c6ca0fcc5a5ac6ed31abcb30e30022578dac8ce8755c6fe0b0a",
+      "duration_seconds": 1.3815873015873017
+    },
+    "35241abe8e724522c88505356c656f533f4a0b971fb67c9e7544458ce932408a": {
+      "path": "polskiflow/audio/flashcards/b1-korzy-35241abe.m4a",
+      "text": "korzyść",
+      "transcript_sha256": "35241abe8e724522c88505356c656f533f4a0b971fb67c9e7544458ce932408a",
+      "sha256": "825ba80cf987d2047980b25533505d6542dc88142583ab25d25d993f0b9a0069",
+      "duration_seconds": 0.7082086167800453
+    },
     "3534fe483de175f0534bc942a59efce4dba529772ed827a92b915c45070dbd7f": {
       "path": "polskiflow/audio/flashcards/a1-sklep-3534fe48.m4a",
       "text": "sklep",
@@ -562,6 +716,13 @@
       "sha256": "73f7f88a33b3068cd9830ad8752d85709a58190afc1461770ce05f63ab233ed2",
       "duration_seconds": 0.905578231292517
     },
+    "363d1a3302ec75ae9b625f92197fd92ecc3e239aab3ecae64c257b8f3de15c3c": {
+      "path": "polskiflow/audio/flashcards/b1-wspiera-363d1a33.m4a",
+      "text": "wspierać",
+      "transcript_sha256": "363d1a3302ec75ae9b625f92197fd92ecc3e239aab3ecae64c257b8f3de15c3c",
+      "sha256": "1c9fa9efed7f98b8b73612713aee15a8970cc53e73f1d39e2d129bd403622a56",
+      "duration_seconds": 1.0565079365079366
+    },
     "392bacf683dd4b36e3c6917994de24e2a8f1a35d1cd0ce66ede6607ba1889167": {
       "path": "polskiflow/audio/flashcards/a2-t-skni-za-392bacf6.m4a",
       "text": "tęsknić za",
@@ -575,6 +736,20 @@
       "transcript_sha256": "392d31ed5bcb53d67151e237d2047e67e64bdd5491620425ec4ea5a0558f757c",
       "sha256": "2880ab7ba9879fffc06267e0ee6e09edaf09c87918520e2e2b1df32e4d6c8ff0",
       "duration_seconds": 1.207437641723356
+    },
+    "39a63e038e22508896be9b485e0fa757b7b909e538779dcf31b2e5ddf624f126": {
+      "path": "polskiflow/audio/flashcards/b1-liczy-na-kogo-39a63e03.m4a",
+      "text": "liczyć na kogoś",
+      "transcript_sha256": "39a63e038e22508896be9b485e0fa757b7b909e538779dcf31b2e5ddf624f126",
+      "sha256": "314147cd666e7c2c69450d2ca9a8d076c984bd3015db526309584ab385d89d6a",
+      "duration_seconds": 1.7298866213151927
+    },
+    "39dcb2ec3daa0519f246f45628ed3aa92b46304f85703dca8dc643190f00fccc": {
+      "path": "polskiflow/audio/flashcards/b1-zrezygnowa-z-39dcb2ec.m4a",
+      "text": "zrezygnować z",
+      "transcript_sha256": "39dcb2ec3daa0519f246f45628ed3aa92b46304f85703dca8dc643190f00fccc",
+      "sha256": "6cb40dd2969039763461ce6df52d46143562cba035dd4a00da8325451114fcf9",
+      "duration_seconds": 1.4512471655328798
     },
     "39e95cb19612f293693b2b8d196b1eb60a2d1097e8dd88c435da3ef0e6221d63": {
       "path": "polskiflow/audio/flashcards/a2-t-cza-39e95cb1.m4a",
@@ -590,12 +765,33 @@
       "sha256": "600326a5ca4d3346fb2c0bcb90fac821d116463f7d4bff64d5ed4dc09c693680",
       "duration_seconds": 0.5108390022675737
     },
+    "3b045b006d2ab342fcf4dbca8f004c4266f43ade1e5051aaaa9b3addccf638ba": {
+      "path": "polskiflow/audio/flashcards/b1-wprowadza-zmian-3b045b00.m4a",
+      "text": "wprowadzać zmianę",
+      "transcript_sha256": "3b045b006d2ab342fcf4dbca8f004c4266f43ade1e5051aaaa9b3addccf638ba",
+      "sha256": "08e7e9b56f1e20ebe6e475affccc8792d3cb2f5f689449132616a6c9740cc241",
+      "duration_seconds": 1.3815873015873017
+    },
     "3bdcbbc53d07090d2b6d58f71f9cdd7b82cda73f97a444c85fd552ae2c11242d": {
       "path": "polskiflow/audio/flashcards/a1-poniedziaek-3bdcbbc5.m4a",
       "text": "poniedziałek",
       "transcript_sha256": "3bdcbbc53d07090d2b6d58f71f9cdd7b82cda73f97a444c85fd552ae2c11242d",
       "sha256": "1bf28272a108dc94e8fe962a6df4efe03159b1f1310549656fbfd30b8d9b8963",
       "duration_seconds": 1.3815873015873017
+    },
+    "3c2b03bac30c4b26a549b80345f7206fb3dff4d1cb3256139626a21cc55581f1": {
+      "path": "polskiflow/audio/flashcards/b1-odnie-si-do-3c2b03ba.m4a",
+      "text": "odnieść się do",
+      "transcript_sha256": "3c2b03bac30c4b26a549b80345f7206fb3dff4d1cb3256139626a21cc55581f1",
+      "sha256": "b7f8c8782c8127e8453f4003f60a0d9ea56ce1e3fa39c89381ac1efe1149271c",
+      "duration_seconds": 1.6253968253968254
+    },
+    "3cb50978e1405f4834161f483f19633a079c7258ad6545c2dd6dc8f932698ce3": {
+      "path": "polskiflow/audio/flashcards/b1-oszcz-dza-3cb50978.m4a",
+      "text": "oszczędzać",
+      "transcript_sha256": "3cb50978e1405f4834161f483f19633a079c7258ad6545c2dd6dc8f932698ce3",
+      "sha256": "a21f8e661f46c2235dbaabafac73580718c8b557fc06d0c1620a05fa666c8df1",
+      "duration_seconds": 1.3119274376417234
     },
     "3ccf61998240a4692c70d25c6219263a020b4cc7f8fc26704a57ef3d99bc097a": {
       "path": "polskiflow/audio/flashcards/a2-przymierzy-3ccf6199.m4a",
@@ -625,6 +821,20 @@
       "sha256": "60b4c154d7fa5a75a991efc72e150ec1d80b347d8d10dadad5f837c71c90f852",
       "duration_seconds": 0.301859410430839
     },
+    "3ece2768465c8059bb8a384eec0ccb47b12230e9f25189d20b77dbb5614009f8": {
+      "path": "polskiflow/audio/flashcards/b1-wymaganie-3ece2768.m4a",
+      "text": "wymaganie",
+      "transcript_sha256": "3ece2768465c8059bb8a384eec0ccb47b12230e9f25189d20b77dbb5614009f8",
+      "sha256": "fcc36cd4581d97134f9fe24b027cf302313d3aa4de05349e0d6ce1f0b8750831",
+      "duration_seconds": 1.1493877551020408
+    },
+    "3edd349aa07ba1b684b6811d0decb1565d6e8fe4bd45c54c9afdae9f128d8196": {
+      "path": "polskiflow/audio/flashcards/b1-wielow-tkowy-3edd349a.m4a",
+      "text": "wielowątkowy",
+      "transcript_sha256": "3edd349aa07ba1b684b6811d0decb1565d6e8fe4bd45c54c9afdae9f128d8196",
+      "sha256": "a278d51897d391b128061cc294c4c051774b4d4997494d1538e32d9ec2c360fa",
+      "duration_seconds": 1.18421768707483
+    },
     "3eebd18fc60bd7cfed1706e0023eeee001c202620b45d88c37095e8c87390b10": {
       "path": "polskiflow/audio/flashcards/a1-godzina-3eebd18f.m4a",
       "text": "godzina",
@@ -639,6 +849,13 @@
       "sha256": "11614b0054bb95f3356b217abf2583280da885a8cbb0d1107d3b5744b7118b34",
       "duration_seconds": 1.7066666666666668
     },
+    "40532e0b0f762b06ba74f9a65c6ef1079803d85dd45445293838908b0c22c36c": {
+      "path": "polskiflow/audio/flashcards/b1-chroni-40532e0b.m4a",
+      "text": "chronić",
+      "transcript_sha256": "40532e0b0f762b06ba74f9a65c6ef1079803d85dd45445293838908b0c22c36c",
+      "sha256": "00f3125c8cc87b7c206302f3f67d2fba84be1c1558d56391cfa102d996365a1b",
+      "duration_seconds": 0.7546485260770975
+    },
     "40de8ee72f0cc708743bf333e64b3f5a6647169a2a7b05bbd6ae86feab0ed269": {
       "path": "polskiflow/audio/flashcards/a2-wyja-ni-sytuacj-40de8ee7.m4a",
       "text": "wyjaśnić sytuację",
@@ -646,12 +863,26 @@
       "sha256": "40894c24055616fef8b5a30efe0dba8a62057c3e8c2d12a95286238794868fa1",
       "duration_seconds": 1.7647165532879818
     },
+    "41b7a04a3b9734190f22eca5e565bdb71b1c0672290f3c3c8c645121d1b1b74a": {
+      "path": "polskiflow/audio/flashcards/b1-rzemios-o-41b7a04a.m4a",
+      "text": "rzemiosło",
+      "transcript_sha256": "41b7a04a3b9734190f22eca5e565bdb71b1c0672290f3c3c8c645121d1b1b74a",
+      "sha256": "eb0a36057a9125e5693614e699158d6be2a6c624c27f99db472c3e7ecb6b2141",
+      "duration_seconds": 0.893968253968254
+    },
     "41eacac65d62f5cf7a0973b3669361199cabfbce7bdfaa5bd728c34e5c0413e2": {
       "path": "polskiflow/audio/flashcards/a2-wybrze-e-41eacac6.m4a",
       "text": "wybrzeże",
       "transcript_sha256": "41eacac65d62f5cf7a0973b3669361199cabfbce7bdfaa5bd728c34e5c0413e2",
       "sha256": "869b0e6cb36f5aa2b59e2c498449ba1a25ad3eacec385b6dbbdc032c87c5d5db",
       "duration_seconds": 0.9287981859410431
+    },
+    "42110bd4cfd664246de3854c3866a93fe965559f823c8d96ccbd175952087551": {
+      "path": "polskiflow/audio/flashcards/b1-w-przeciwie-stwie-do-42110bd4.m4a",
+      "text": "w przeciwieństwie do",
+      "transcript_sha256": "42110bd4cfd664246de3854c3866a93fe965559f823c8d96ccbd175952087551",
+      "sha256": "f74f042f64e8bc8d891fb19359e9c2b795f4a9c892a8e6579da6a9c49528663d",
+      "duration_seconds": 1.509297052154195
     },
     "4337d42591d6ff1cdb46728238a4761c0013ff4fa4e030e039afe74f4f7a684d": {
       "path": "polskiflow/audio/flashcards/a2-mieszkaniec-4337d425.m4a",
@@ -674,6 +905,13 @@
       "sha256": "07f572c5139fe34e15fc330cd7988e02f0d4014d56b53022c51a7d2c9ba5203b",
       "duration_seconds": 0.893968253968254
     },
+    "440a15a5a024fa695eea1441c8048e01dcd09bae15a6142a09541d2bff52bb99": {
+      "path": "polskiflow/audio/flashcards/b1-radzi-sobie-ze-stresem-440a15a5.m4a",
+      "text": "radzić sobie ze stresem",
+      "transcript_sha256": "440a15a5a024fa695eea1441c8048e01dcd09bae15a6142a09541d2bff52bb99",
+      "sha256": "f8859819df3549a3372ccde25089862e3f5d5d48f62b162ae3db34bc7cf31e48",
+      "duration_seconds": 2.2523356009070294
+    },
     "44df77896d7ad8e83ba7f6895d4859f4e2897c82f24f5f13adb966eda4f24de8": {
       "path": "polskiflow/audio/flashcards/a2-b-l-gard-a-44df7789.m4a",
       "text": "ból gardła",
@@ -681,12 +919,33 @@
       "sha256": "06c5feff7edd6b72bc330c0b8b6bb960a36f999966125bfd188e4b5aa44edc31",
       "duration_seconds": 1.0100680272108844
     },
+    "44fa82550672aadf65323dd24bf141ad77efb79d780a58008d4ac3b28427181c": {
+      "path": "polskiflow/audio/flashcards/b1-do-wiadczenie-zawodowe-44fa8255.m4a",
+      "text": "doświadczenie zawodowe",
+      "transcript_sha256": "44fa82550672aadf65323dd24bf141ad77efb79d780a58008d4ac3b28427181c",
+      "sha256": "f479a59ce8ca8a442f6428046b60343546ad4422bd1fa4f5fde0d6b69b9be3bf",
+      "duration_seconds": 1.555736961451247
+    },
     "45927f9688cb778c2bf5f01025678be11b8aff1bc7c272f4e12aea3f2c884a4d": {
       "path": "polskiflow/audio/flashcards/a1-pracowa-45927f96.m4a",
       "text": "pracować",
       "transcript_sha256": "45927f9688cb778c2bf5f01025678be11b8aff1bc7c272f4e12aea3f2c884a4d",
       "sha256": "4f301dc5565bf930315f3f12201342d36f3981850af2915696330d74fd0f43ab",
       "duration_seconds": 0.8243083900226758
+    },
+    "45d0f03afbdd08e00613c6d1bf0e6e0201ffcfc3eaf83f2e3cb31177397a9390": {
+      "path": "polskiflow/audio/flashcards/b1-skutek-45d0f03a.m4a",
+      "text": "skutek",
+      "transcript_sha256": "45d0f03afbdd08e00613c6d1bf0e6e0201ffcfc3eaf83f2e3cb31177397a9390",
+      "sha256": "837e55a51920267494fdd804860c850099674fdf27f62f1ac3856a87c4bc7c71",
+      "duration_seconds": 1.0100680272108844
+    },
+    "46451bdc5c3e1c544531aca32daf82686188a02b760c79d9551297d23c89888a": {
+      "path": "polskiflow/audio/flashcards/b1-omin-46451bdc.m4a",
+      "text": "ominąć",
+      "transcript_sha256": "46451bdc5c3e1c544531aca32daf82686188a02b760c79d9551297d23c89888a",
+      "sha256": "4ecab3e26a0f6c4373dde9bd95f22798180161068e69c20bec971dbe87b284e5",
+      "duration_seconds": 0.6617687074829932
     },
     "46f74e43f5fac5b026a0cc28310660068b7dcbf25c6893b5cd6ca16e0df66d12": {
       "path": "polskiflow/audio/flashcards/a2-ciep-a-woda-46f74e43.m4a",
@@ -707,6 +966,13 @@
       "text": "spędzić",
       "transcript_sha256": "47b90364f9624fb3ba4465680b7e5fcb1fb7c2a6008bf0f71b8672b5b9bed057",
       "sha256": "97f1e243e917327d700a5e2796cddbef7d3cbdc0a455186cc5b1699c1ae405a2",
+      "duration_seconds": 1.1377777777777778
+    },
+    "481aef7580468091d5f1e51e6ca4f5c8e82f852f1b067c827656cf98aeb2a0a5": {
+      "path": "polskiflow/audio/flashcards/b1-inicjatywa-481aef75.m4a",
+      "text": "inicjatywa",
+      "transcript_sha256": "481aef7580468091d5f1e51e6ca4f5c8e82f852f1b067c827656cf98aeb2a0a5",
+      "sha256": "7b07ac73683bc9229d7bd163c9605907549dd73daa0a66f17f0f139877f54c84",
       "duration_seconds": 1.1377777777777778
     },
     "487bb8bebe94e135671d0b9a7426cc919a1b5fe6bf19e866a5413d519fc8e0a8": {
@@ -737,6 +1003,13 @@
       "sha256": "74df55b5402a18f04d47a624c08f241a60fd537849c188a390a5040525549103",
       "duration_seconds": 0.8475283446712019
     },
+    "4de697f51214b308e98d066847ae2a7f508c94702775ed385a700a71d9c56cab": {
+      "path": "polskiflow/audio/flashcards/b1-stypendium-4de697f5.m4a",
+      "text": "stypendium",
+      "transcript_sha256": "4de697f51214b308e98d066847ae2a7f508c94702775ed385a700a71d9c56cab",
+      "sha256": "cf3a9274e412b189ccfedee176517704539a9f85cbf5ccb97a2bb718725f74d2",
+      "duration_seconds": 1.0681179138321995
+    },
     "5025c0c70bbfafb4d7313b4bb3aa3eb7caa21559b31eb04c394eb6f109b90af9": {
       "path": "polskiflow/audio/flashcards/a1-kaszle-5025c0c7.m4a",
       "text": "kaszleć",
@@ -744,12 +1017,26 @@
       "sha256": "0bd8d7f5d5eae027a00669990891968aa1676c3cacb0ef18098e5e330f3a7c5b",
       "duration_seconds": 0.7314285714285714
     },
+    "50785970c6dc93db8419c54848e4395145a6aef4a950d9573108cebcd49babb5": {
+      "path": "polskiflow/audio/flashcards/b1-wdro-y-50785970.m4a",
+      "text": "wdrożyć",
+      "transcript_sha256": "50785970c6dc93db8419c54848e4395145a6aef4a950d9573108cebcd49babb5",
+      "sha256": "0fe729562a775edf519f1a90c7e293121f68d4bb4d8cf63bafe8eb1ac13172d0",
+      "duration_seconds": 0.8591383219954648
+    },
     "5081971592ff0fd54a4a6c8714f2d08f676267e2d0ae5da16c0a69b1811887c6": {
       "path": "polskiflow/audio/flashcards/a1-szkoa-50819715.m4a",
       "text": "szkoła",
       "transcript_sha256": "5081971592ff0fd54a4a6c8714f2d08f676267e2d0ae5da16c0a69b1811887c6",
       "sha256": "75dd74917ed7fded3a860eefe5228c147c5a4917eb6b3011b8c5b4a0d902ca99",
       "duration_seconds": 0.6849886621315193
+    },
+    "50fdc4caff286bbe104ddbac9ab157eb2741166512aef9dc6984c63b9ca68292": {
+      "path": "polskiflow/audio/flashcards/b1-komentarz-50fdc4ca.m4a",
+      "text": "komentarz",
+      "transcript_sha256": "50fdc4caff286bbe104ddbac9ab157eb2741166512aef9dc6984c63b9ca68292",
+      "sha256": "cd7a10118c83dbaacbc7956037843d60dd15e2febdd3d6d821f08fe50f5bff8b",
+      "duration_seconds": 0.893968253968254
     },
     "52685f19d5f52d7d860c786b75cf06ccbe2369678ff9ca8e8dd1ba398b63d714": {
       "path": "polskiflow/audio/flashcards/a1-m-52685f19.m4a",
@@ -765,6 +1052,20 @@
       "sha256": "d23508fc483913cbd164aa32a0e0ec389193561db31d048b15dc7e2a2dd53d93",
       "duration_seconds": 0.6501587301587302
     },
+    "5346334f17c19826a9e3259be57505c4c0a7add8a27085e3f5beb901a3b084f6": {
+      "path": "polskiflow/audio/flashcards/b1-por-wna-r-d-a-5346334f.m4a",
+      "text": "porównać źródła",
+      "transcript_sha256": "5346334f17c19826a9e3259be57505c4c0a7add8a27085e3f5beb901a3b084f6",
+      "sha256": "fe0079d1c7ddb18af4f4b645267dca745b83075e3a9d0321122964964b1180c6",
+      "duration_seconds": 1.5905668934240362
+    },
+    "5361169bc7c3118dafd61622ab890cf680da32c1696cc915d05d44364116787c": {
+      "path": "polskiflow/audio/flashcards/b1-poruszaj-cy-5361169b.m4a",
+      "text": "poruszający",
+      "transcript_sha256": "5361169bc7c3118dafd61622ab890cf680da32c1696cc915d05d44364116787c",
+      "sha256": "c1c84829c580c21a021a9836eef6579ed245c7500f810d2db18698d0952c24ff",
+      "duration_seconds": 1.18421768707483
+    },
     "5431ca09bd5cca5559ed246cfa36d6f4993968a48c8f0f55956527a600aad147": {
       "path": "polskiflow/audio/flashcards/a2-zwolnienie-lekarskie-5431ca09.m4a",
       "text": "zwolnienie lekarskie",
@@ -778,6 +1079,13 @@
       "transcript_sha256": "5453ce0a465ad2e808113c2daa1d59804b1cdb7acb91ea57827c070d0989f825",
       "sha256": "a0ce748dae5a9fe3e047022a045a8dfaaf8fde12c58415cc9c5e6bf23263466d",
       "duration_seconds": 0.592108843537415
+    },
+    "54ea6450c11fc1edbfa5688f9062f4f71ac1868388070f790fc323319dd0233a": {
+      "path": "polskiflow/audio/flashcards/b1-regularnie-54ea6450.m4a",
+      "text": "regularnie",
+      "transcript_sha256": "54ea6450c11fc1edbfa5688f9062f4f71ac1868388070f790fc323319dd0233a",
+      "sha256": "d54bb32d19d1e7ee54b4b0193ed52f40b4e4539b811fa9860e35b3966ae6be1a",
+      "duration_seconds": 1.1145578231292517
     },
     "55fd46641ee9babb50d70c1eeb06ea5a16efc8a4f4c1f80098f9c2253c831570": {
       "path": "polskiflow/audio/flashcards/a2-syrop-55fd4664.m4a",
@@ -849,12 +1157,47 @@
       "sha256": "a48b189d462b689a578ddec189fb65fb8255686637ccaea5456c16b070d327a9",
       "duration_seconds": 1.5209070294784581
     },
+    "5b92132215bfa30f522af21e92e0cb093a3b02ba4429e5c410c495e7f0b6777b": {
+      "path": "polskiflow/audio/flashcards/b1-przesiadka-5b921322.m4a",
+      "text": "przesiadka",
+      "transcript_sha256": "5b92132215bfa30f522af21e92e0cb093a3b02ba4429e5c410c495e7f0b6777b",
+      "sha256": "1d6ba9bba7cc345649a21049b7b9f126d502897b0147c4b9b5bc24140b27ca69",
+      "duration_seconds": 1.0797278911564625
+    },
     "5bef0816ef19145c2a15f7681e91b2cf02cfa5e6a4dc805232a32535b5be38de": {
       "path": "polskiflow/audio/flashcards/a1-plac-5bef0816.m4a",
       "text": "plac",
       "transcript_sha256": "5bef0816ef19145c2a15f7681e91b2cf02cfa5e6a4dc805232a32535b5be38de",
       "sha256": "ccc9b8ed3ad3916cb2b634d3a49b8b32c24aad6aadc400f4c4c4abe24c6daca4",
       "duration_seconds": 0.47600907029478456
+    },
+    "5c29b1d85b1fab4c2d3784a12c43da9f37bd761b92e26c42f33fda27ac073cb8": {
+      "path": "polskiflow/audio/flashcards/b1-utkn-5c29b1d8.m4a",
+      "text": "utknąć",
+      "transcript_sha256": "5c29b1d85b1fab4c2d3784a12c43da9f37bd761b92e26c42f33fda27ac073cb8",
+      "sha256": "ff6b317662ae02f4ee0d70fe86ee76e27cfed22c374fee0d0f29d86e96590e70",
+      "duration_seconds": 0.8359183673469388
+    },
+    "5d8efdc6d3bdd339e30f9c378b3ddf7cf1781fdb42a29162d1642222479f5acf": {
+      "path": "polskiflow/audio/flashcards/b1-pocz-tkowo-5d8efdc6.m4a",
+      "text": "początkowo",
+      "transcript_sha256": "5d8efdc6d3bdd339e30f9c378b3ddf7cf1781fdb42a29162d1642222479f5acf",
+      "sha256": "839a5e67c7c41056e8f318edaeedac459cba05f50d47202680dd4cae2e0907e8",
+      "duration_seconds": 0.9752380952380952
+    },
+    "5dab82a97e5d1bab690e83ba6c8a5fb1ada54729197aded97167884237c3a8ed": {
+      "path": "polskiflow/audio/flashcards/b1-zdoby-do-wiadczenie-5dab82a9.m4a",
+      "text": "zdobyć doświadczenie",
+      "transcript_sha256": "5dab82a97e5d1bab690e83ba6c8a5fb1ada54729197aded97167884237c3a8ed",
+      "sha256": "dca540bea8ed0b377bf7779a61792d51d5f535a0b587f7a381d21f9f6f50ba7b",
+      "duration_seconds": 1.7647165532879818
+    },
+    "5dd7d206c0bf3993fc7bd725e9caf6e5deebbb228ac511bb36e298b3da68b653": {
+      "path": "polskiflow/audio/flashcards/b1-po-czenie-5dd7d206.m4a",
+      "text": "połączenie",
+      "transcript_sha256": "5dd7d206c0bf3993fc7bd725e9caf6e5deebbb228ac511bb36e298b3da68b653",
+      "sha256": "499f2c5071ce8b96b1326f8613d7e6f84c4143253fb47c220d1aaccd54459d43",
+      "duration_seconds": 0.9287981859410431
     },
     "5e16f94c348ae74ae7c02329183f57bcf84f2df706b6d5d1b94af60c47586272": {
       "path": "polskiflow/audio/flashcards/a2-czynsz-5e16f94c.m4a",
@@ -891,6 +1234,20 @@
       "sha256": "a4df01c9252feae912db0c792233aab1a0d879840ab6b4a1df0a9650e5b6a27d",
       "duration_seconds": 1.1145578231292517
     },
+    "625d51a2591704dde8540fcf39507e598a8dba435318c45b3342022ffe4e3b46": {
+      "path": "polskiflow/audio/flashcards/b1-przem-cza-si-625d51a2.m4a",
+      "text": "przemęczać się",
+      "transcript_sha256": "625d51a2591704dde8540fcf39507e598a8dba435318c45b3342022ffe4e3b46",
+      "sha256": "2c1cbe8c83a45415bc71ebca031aa152acf428f1cf112eb893f242d458e006e9",
+      "duration_seconds": 1.3351473922902495
+    },
+    "628212b4b9dcb908521294d38231e2dea9b9962e609e5838ab1a5879f74eb1b6": {
+      "path": "polskiflow/audio/flashcards/b1-op-nienie-628212b4.m4a",
+      "text": "opóźnienie",
+      "transcript_sha256": "628212b4b9dcb908521294d38231e2dea9b9962e609e5838ab1a5879f74eb1b6",
+      "sha256": "93c42593d24773531c1b11fb20836df05e65eba8f6412a0f0b91bc9276a22023",
+      "duration_seconds": 1.0448979591836736
+    },
     "63edce56f35bd49655e419a504944415726f814b1cec2d411941d3aed4cde5c5": {
       "path": "polskiflow/audio/flashcards/a1-ona-63edce56.m4a",
       "text": "żona",
@@ -926,6 +1283,20 @@
       "sha256": "c99fdc07e2a1f404cd8a6b54b6a067f13741235616fe751fd810a7d95722a54e",
       "duration_seconds": 0.8823582766439909
     },
+    "672181a3d92ae72ec36f202be7fd3c9fd279e7e09c688db0f5c8a574b6e16d8e": {
+      "path": "polskiflow/audio/flashcards/b1-wprowadza-w-b-d-672181a3.m4a",
+      "text": "wprowadzać w błąd",
+      "transcript_sha256": "672181a3d92ae72ec36f202be7fd3c9fd279e7e09c688db0f5c8a574b6e16d8e",
+      "sha256": "b23db5bbb220f3ac98eb24eb4b758255e035a869451e6f543d68771157be5c73",
+      "duration_seconds": 1.4628571428571429
+    },
+    "67ab36e1598d6bdd547707a4402449dd78983ae48b592c505cb7b1646e8aa622": {
+      "path": "polskiflow/audio/flashcards/b1-p-j-na-kompromis-67ab36e1.m4a",
+      "text": "pójść na kompromis",
+      "transcript_sha256": "67ab36e1598d6bdd547707a4402449dd78983ae48b592c505cb7b1646e8aa622",
+      "sha256": "a3e3e965597461177e1dca7d8f3e3b98837e5626ccbdd0e6c9a64da05a46ebdb",
+      "duration_seconds": 1.8692063492063493
+    },
     "6868867644d86483103401e21359743dcb8f57887f3e56e569d8e2ae79fd8591": {
       "path": "polskiflow/audio/flashcards/a1-buka-68688676.m4a",
       "text": "bułka",
@@ -954,6 +1325,13 @@
       "sha256": "54f60a6906653aa1c44a95dc0a447afa61627d43bfe5acdf42b35859904ddee6",
       "duration_seconds": 1.0216780045351475
     },
+    "6995df935fe28f4a47a09af912f3234270a24a67d178243c1cfd649274bc5f27": {
+      "path": "polskiflow/audio/flashcards/b1-zar-wno-6995df93.m4a",
+      "text": "zarówno",
+      "transcript_sha256": "6995df935fe28f4a47a09af912f3234270a24a67d178243c1cfd649274bc5f27",
+      "sha256": "3d72320545f86f3fb0478374b1cf8d2ec746c97a8e7626163a40ac0e794a9e2d",
+      "duration_seconds": 0.7662585034013606
+    },
     "6a07b2b7bc679087fa2ab44f0735102c7e0d25abf9e40e7da58a06ef4bd47efb": {
       "path": "polskiflow/audio/flashcards/a1-koczy-6a07b2b7.m4a",
       "text": "kończyć",
@@ -975,12 +1353,26 @@
       "sha256": "7adba71278a0a983f257c0d027577f7a6412be9426334c926a52f5647268b210",
       "duration_seconds": 0.9868480725623583
     },
+    "6b04734f2c08c7ec31e8e63149f6a656584b4763c3f55f80005cd3e3473f707e": {
+      "path": "polskiflow/audio/flashcards/b1-utrzyma-nawyk-6b04734f.m4a",
+      "text": "utrzymać nawyk",
+      "transcript_sha256": "6b04734f2c08c7ec31e8e63149f6a656584b4763c3f55f80005cd3e3473f707e",
+      "sha256": "7f91033a269a6c73b030e9bfc6b6b740185a3f7321f18e5e3fb748d57fcebda8",
+      "duration_seconds": 1.3931972789115645
+    },
     "6be445ab50a777c5fe309e5d15bdadd8d0b2c4f928ca4f2b3eafdcf18c8965c2": {
       "path": "polskiflow/audio/flashcards/a2-poleca-6be445ab.m4a",
       "text": "polecać",
       "transcript_sha256": "6be445ab50a777c5fe309e5d15bdadd8d0b2c4f928ca4f2b3eafdcf18c8965c2",
       "sha256": "6de05356fd5c23dcd711c929a0d6e718789cafaf04d9eaf3dbc2e0a6a2a9f9ba",
       "duration_seconds": 0.8010884353741496
+    },
+    "6d0a809e5b2aebabd091484702e95c4073e034b5f42d6d26db61453254ed2bd6": {
+      "path": "polskiflow/audio/flashcards/b1-potrzeba-6d0a809e.m4a",
+      "text": "potrzeba",
+      "transcript_sha256": "6d0a809e5b2aebabd091484702e95c4073e034b5f42d6d26db61453254ed2bd6",
+      "sha256": "ac1b09ddb640e2366365219dd4c3c904ef90436bf3e97e338af80fcb9e403f41",
+      "duration_seconds": 0.8823582766439909
     },
     "6d0e00e2b4c5d0848b8a459832f426b113fa1affd9beff8645b58d17e44c533b": {
       "path": "polskiflow/audio/flashcards/a1-i-do-pracy-6d0e00e2.m4a",
@@ -996,6 +1388,13 @@
       "sha256": "7036f7a5bd8a690f13f5a60044bd0da26bbc4fe272f7818135e40173785d9232",
       "duration_seconds": 1.1145578231292517
     },
+    "6e120bc5e5aa56101a0d0ead2a0413a4a19a2c9227896fbb3c2969996977f09f": {
+      "path": "polskiflow/audio/flashcards/b1-z-czasem-6e120bc5.m4a",
+      "text": "z czasem",
+      "transcript_sha256": "6e120bc5e5aa56101a0d0ead2a0413a4a19a2c9227896fbb3c2969996977f09f",
+      "sha256": "0027d55d0af7c69873ad8fa22c15c65b383e2a53c895b8ef1c1b2da57da4b291",
+      "duration_seconds": 0.905578231292517
+    },
     "6e5039c8db2eea8791045454b76ce67cc2b988d7a57879a2f7e327e7c5176bde": {
       "path": "polskiflow/audio/flashcards/a1-sypialnia-6e5039c8.m4a",
       "text": "sypialnia",
@@ -1009,6 +1408,27 @@
       "transcript_sha256": "6e5d3164fec575afac5af476863ad8860f69efd3bcd12776ccb233f2d02ef08c",
       "sha256": "9b07bf9fd5aec8fb05762d6141a79d05e990985c907988604f3e171cd49b9c37",
       "duration_seconds": 0.4527891156462585
+    },
+    "6e8a8f4c050e07a7c739ba1981d3eb4d39f020f4bd3cc950bfa4bad4305d1bab": {
+      "path": "polskiflow/audio/flashcards/b1-wra-liwy-6e8a8f4c.m4a",
+      "text": "wrażliwy",
+      "transcript_sha256": "6e8a8f4c050e07a7c739ba1981d3eb4d39f020f4bd3cc950bfa4bad4305d1bab",
+      "sha256": "53b7b6dfa651ce0dc568328dcacca151153be1e39dc6ea824a79b75c151e3504",
+      "duration_seconds": 0.8243083900226758
+    },
+    "6ef50d5e450ce79cb99b858f87a75ca900f984a8bb5ff4e688697071f849b08f": {
+      "path": "polskiflow/audio/flashcards/b1-formalny-6ef50d5e.m4a",
+      "text": "formalny",
+      "transcript_sha256": "6ef50d5e450ce79cb99b858f87a75ca900f984a8bb5ff4e688697071f849b08f",
+      "sha256": "adebdc6705379657a51a492ec491e48fbc6161a3b654af2b75ab66d99bf03904",
+      "duration_seconds": 0.7778684807256235
+    },
+    "6f4a93294a5ba36157d6772003780a59a187499527c8d5d6103682bbe383a9f6": {
+      "path": "polskiflow/audio/flashcards/b1-wst-p-6f4a9329.m4a",
+      "text": "wstęp",
+      "transcript_sha256": "6f4a93294a5ba36157d6772003780a59a187499527c8d5d6103682bbe383a9f6",
+      "sha256": "5f14545579fda2d2962a015dd3d6d082c8f257c3732e25ac18c3c725f4cb5f7a",
+      "duration_seconds": 0.7082086167800453
     },
     "6ff40be2d946703238217e2b48c587bbb307c6b5f7f918de66244934796913d3": {
       "path": "polskiflow/audio/flashcards/a2-zesp-6ff40be2.m4a",
@@ -1066,6 +1486,13 @@
       "sha256": "834502dd644ea6dd060d35bb1be97153d385e493eefed0ad56dc79ed93f07916",
       "duration_seconds": 0.9520181405895691
     },
+    "75197f33a5f2659923270374f654f65a6660ec1983dd6f873d15653132431962": {
+      "path": "polskiflow/audio/flashcards/b1-obowi-zki-75197f33.m4a",
+      "text": "obowiązki",
+      "transcript_sha256": "75197f33a5f2659923270374f654f65a6660ec1983dd6f873d15653132431962",
+      "sha256": "4ccb90305d64ac3f904e586b036d23968a3feb1ab6174fdf9d7cfac0c9b1e2d3",
+      "duration_seconds": 0.9752380952380952
+    },
     "7556c0b1497251299b59b6ae25eab2130b211aafb1dcc316957e9c760a78ce49": {
       "path": "polskiflow/audio/flashcards/a1-mc-7556c0b1.m4a",
       "text": "móc",
@@ -1073,12 +1500,26 @@
       "sha256": "2419532600e55764eb63eebe41c7dc29c329f584e742fab140f2b603715949e7",
       "duration_seconds": 0.2786394557823129
     },
+    "75b541cb4d48cab02e4f81bcec42334e4f558bcfb9e9d1671552ba443b1f3403": {
+      "path": "polskiflow/audio/flashcards/b1-ocena-75b541cb.m4a",
+      "text": "ocena",
+      "transcript_sha256": "75b541cb4d48cab02e4f81bcec42334e4f558bcfb9e9d1671552ba443b1f3403",
+      "sha256": "501e20d5691239f5b3d139b72f1f15c22a5551df7bbbc852244b4d2af8651b08",
+      "duration_seconds": 0.5108390022675737
+    },
     "779d425fd0a7b9085729469eba1721770912dc6bd7ff196341de5122d2cc6ab9": {
       "path": "polskiflow/audio/flashcards/a2-rozmiar-779d425f.m4a",
       "text": "rozmiar",
       "transcript_sha256": "779d425fd0a7b9085729469eba1721770912dc6bd7ff196341de5122d2cc6ab9",
       "sha256": "a03de00e2ebea6160378763061840da8cac8fcbd02cc6eec0f9150c9657e9932",
       "duration_seconds": 0.8243083900226758
+    },
+    "77e818842bb8498091bb8f18a2e6a9519805d64331c37dd4ca68f8c5bc9ca946": {
+      "path": "polskiflow/audio/flashcards/b1-kierunek-studi-w-77e81884.m4a",
+      "text": "kierunek studiów",
+      "transcript_sha256": "77e818842bb8498091bb8f18a2e6a9519805d64331c37dd4ca68f8c5bc9ca946",
+      "sha256": "b1debc9e200b30fab8ffc4d394274bf65c78b56effd6936cf1f57f91114986a7",
+      "duration_seconds": 1.6253968253968254
     },
     "77f483db7154de773bfa9f262c565178c8cc8ea4e0071c337e616d72165054e7": {
       "path": "polskiflow/audio/flashcards/a1-gotowa-77f483db.m4a",
@@ -1115,12 +1556,40 @@
       "sha256": "defc6d49794a8c43d1cb277ae37c58575a0119229420bb4cad295f48ff1eb31b",
       "duration_seconds": 1.3351473922902495
     },
+    "7b06d40dbe074b0cc1db96e651a2df647190387592dd46dc0eeb0ecda948504c": {
+      "path": "polskiflow/audio/flashcards/b1-yciowe-do-wiadczenie-7b06d40d.m4a",
+      "text": "życiowe doświadczenie",
+      "transcript_sha256": "7b06d40dbe074b0cc1db96e651a2df647190387592dd46dc0eeb0ecda948504c",
+      "sha256": "4906c70baad6b4f6caaff9b390102f53a0cb9ab90e6aea572306b1b9c87dd50c",
+      "duration_seconds": 1.6834467120181407
+    },
+    "7b51ebfeaa89b475bb4ee3e1b3537835dd202594c6243dd7f6a6475ec1a60c92": {
+      "path": "polskiflow/audio/flashcards/b1-okaza-si-7b51ebfe.m4a",
+      "text": "okazać się",
+      "transcript_sha256": "7b51ebfeaa89b475bb4ee3e1b3537835dd202594c6243dd7f6a6475ec1a60c92",
+      "sha256": "64e3213bc57ba439868d0688f148507a9cfc08c264b928f591bd1af653b4b321",
+      "duration_seconds": 1.242267573696145
+    },
     "7b6698e1d5601efab4c7d624f8641b80ca70113dc45b6354f27655eb8b07d6f6": {
       "path": "polskiflow/audio/flashcards/a1-do-widzenia-7b6698e1.m4a",
       "text": "do widzenia",
       "transcript_sha256": "7b6698e1d5601efab4c7d624f8641b80ca70113dc45b6354f27655eb8b07d6f6",
       "sha256": "010ada3b9c363a69130fd2722c212c7f7a9b37269424818452ac009a36c6c7a9",
       "duration_seconds": 1.0448979591836736
+    },
+    "7b90a67fd7dc6736611b9d10a8db34b60290f24e18fca817e00e7c7270b489ce": {
+      "path": "polskiflow/audio/flashcards/b1-tryb-ycia-7b90a67f.m4a",
+      "text": "tryb życia",
+      "transcript_sha256": "7b90a67fd7dc6736611b9d10a8db34b60290f24e18fca817e00e7c7270b489ce",
+      "sha256": "17b68d87737a709859a56d1768a29abe586580cab09d8eb8b3a8194eab37e0a7",
+      "duration_seconds": 1.1145578231292517
+    },
+    "7bd2b072e2a680edc8d71e16ccaab2a672dcf74ea14af799850083b9e3eb47c3": {
+      "path": "polskiflow/audio/flashcards/b1-uczestniczy-7bd2b072.m4a",
+      "text": "uczestniczyć",
+      "transcript_sha256": "7bd2b072e2a680edc8d71e16ccaab2a672dcf74ea14af799850083b9e3eb47c3",
+      "sha256": "7ba32ffbb2001a1f97bac0b2eb6976932ffa1d32d9464cd0696b4dfb0b912ea6",
+      "duration_seconds": 1.18421768707483
     },
     "7c73565a7e7a71003eddb171d4503cde44ccaed4845b9a7e4940c7aaa71058f9": {
       "path": "polskiflow/audio/flashcards/a2-pogodzi-si-7c73565a.m4a",
@@ -1143,6 +1612,13 @@
       "sha256": "c053cbf6dde413477bcb1058922ef34254053604c5bacdb7bf1e0a2190494288",
       "duration_seconds": 1.1261678004535147
     },
+    "7e394aed3ee16ba5a7ae7d8e7d3367be3b40f3dce21ea37050964466f631cc95": {
+      "path": "polskiflow/audio/flashcards/b1-gatunek-7e394aed.m4a",
+      "text": "gatunek",
+      "transcript_sha256": "7e394aed3ee16ba5a7ae7d8e7d3367be3b40f3dce21ea37050964466f631cc95",
+      "sha256": "e27ee0e823cf0a7f783a228b5671549e5e70611939572b7b9b72d29f2d255f3a",
+      "duration_seconds": 0.9171882086167801
+    },
     "7e6e9877fff0dbcc576df15fd6e6de65a95d6dce6ced8fc47c4cf9dba3484195": {
       "path": "polskiflow/audio/flashcards/a1-dom-7e6e9877.m4a",
       "text": "dom",
@@ -1156,6 +1632,13 @@
       "transcript_sha256": "7eab5c413c968728cb51fd1f3a64deeeed00f3c0564f08b139d06f3e0aea0197",
       "sha256": "29cf2fac8ef8ae928c96d423937e02bef849cdbdf95ef5e36b1e4b2d87eb4ba4",
       "duration_seconds": 0.8010884353741496
+    },
+    "7f277ee383601caa5e852269286b2a7de1db5b0ff07d2365d130fa35d173680c": {
+      "path": "polskiflow/audio/flashcards/b1-zaprzeczy-7f277ee3.m4a",
+      "text": "zaprzeczyć",
+      "transcript_sha256": "7f277ee383601caa5e852269286b2a7de1db5b0ff07d2365d130fa35d173680c",
+      "sha256": "8b7ebf1aaca1720d022680a60ef669943aecc679d811c7ecc87dc647606d8572",
+      "duration_seconds": 0.8707482993197279
     },
     "7f2829e63a227d9e598562cf6f1ac0954e715f1cdd36b70f135a7a98fd8118e9": {
       "path": "polskiflow/audio/flashcards/a2-upa-7f2829e6.m4a",
@@ -1171,6 +1654,20 @@
       "sha256": "d23c390f43866cbc18ba30944146e99bdc85da6512d10fc97579e73bbb5b1f75",
       "duration_seconds": 0.40634920634920635
     },
+    "80582a6dfbfffacba9f2c152e014637776115ce8a9c150f58ee6ecf89271a174": {
+      "path": "polskiflow/audio/flashcards/b1-samopoczucie-80582a6d.m4a",
+      "text": "samopoczucie",
+      "transcript_sha256": "80582a6dfbfffacba9f2c152e014637776115ce8a9c150f58ee6ecf89271a174",
+      "sha256": "88894c9e0a53b983710bc1f644551608357047704958e5612d8f481472c6240c",
+      "duration_seconds": 1.3235374149659864
+    },
+    "808a108fbfed9725dd5175c2f235b623b4829830eca55298fd012980a00fa255": {
+      "path": "polskiflow/audio/flashcards/b1-wykaza-inicjatyw-808a108f.m4a",
+      "text": "wykazać inicjatywę",
+      "transcript_sha256": "808a108fbfed9725dd5175c2f235b623b4829830eca55298fd012980a00fa255",
+      "sha256": "c1a7004e84485fa89d4beaf1ff2ba363f6948bf8f24356edb6a147fdc3b1d245",
+      "duration_seconds": 1.7647165532879818
+    },
     "80cdad7e095c059606075e95ca632575adae1e439a64752201b9df3e0195fc77": {
       "path": "polskiflow/audio/flashcards/a1-pochodzi-80cdad7e.m4a",
       "text": "pochodzić",
@@ -1184,6 +1681,13 @@
       "transcript_sha256": "812bb3e650fedb47cceda7bc4d885486601bf4e392dfffec0f3f09ca05afc14c",
       "sha256": "8204ffd70272aebeab85424770e28084718eb5b9bea4a22ab3a6910aa4f9276b",
       "duration_seconds": 1.5325170068027212
+    },
+    "82457b6d0b0ab382773bdd1c276e49d49f971b81c282875895341aa1122b8d17": {
+      "path": "polskiflow/audio/flashcards/b1-samodzielnie-82457b6d.m4a",
+      "text": "samodzielnie",
+      "transcript_sha256": "82457b6d0b0ab382773bdd1c276e49d49f971b81c282875895341aa1122b8d17",
+      "sha256": "97d0216bb29ef1f7c244c57cf1c5c43f6466da46a7067d8ecec444d22c7f4c3d",
+      "duration_seconds": 1.1493877551020408
     },
     "82a151e1ce6f9049025aa2bbeea8e0498f4f1f876417914affb5e23f00b2e42d": {
       "path": "polskiflow/audio/flashcards/a1-niemcy-82a151e1.m4a",
@@ -1262,6 +1766,13 @@
       "sha256": "82020f00d399460caaa8adac61d30edff6017473bf31733ac529b94df52a390f",
       "duration_seconds": 1.0332879818594105
     },
+    "84369dc8aa43e371afdc090b881c2211c296fa6b3dc2f5ec7768d042b817270b": {
+      "path": "polskiflow/audio/flashcards/b1-spo-eczno-84369dc8.m4a",
+      "text": "społeczność",
+      "transcript_sha256": "84369dc8aa43e371afdc090b881c2211c296fa6b3dc2f5ec7768d042b817270b",
+      "sha256": "c6bdb9e373bc31dc9157eb4af33102b6868923824773e4cc06c13b2c22a4d456",
+      "duration_seconds": 1.1261678004535147
+    },
     "8453ca1346457f5e6ab37d97ad0573af787f0bf624cfc3bdfdb2b43bb25ab2fa": {
       "path": "polskiflow/audio/flashcards/a1-czas-wolny-8453ca13.m4a",
       "text": "czas wolny",
@@ -1275,6 +1786,27 @@
       "transcript_sha256": "845aec4e06342d611133a42d174bb5ba006b01e40f95999d2f8856e73143df47",
       "sha256": "f7c09878403ffd62a72f22d8ececc226934c9a9f1c231c792110132b56745f19",
       "duration_seconds": 0.8010884353741496
+    },
+    "85cec207285fb0cde80434c7959912f069d80097e2a23f404ed9b37db03d0eba": {
+      "path": "polskiflow/audio/flashcards/b1-scenografia-85cec207.m4a",
+      "text": "scenografia",
+      "transcript_sha256": "85cec207285fb0cde80434c7959912f069d80097e2a23f404ed9b37db03d0eba",
+      "sha256": "5e17a6acc20aca29e1b968e323203982ac4a6f2fa022ea7a0a1d63ec0c8945c4",
+      "duration_seconds": 1.230657596371882
+    },
+    "868972363a532c2e583b8973a3e782ba61360f1f018b00e3da552d9ae8e08fb6": {
+      "path": "polskiflow/audio/flashcards/b1-podj-decyzj-86897236.m4a",
+      "text": "podjąć decyzję",
+      "transcript_sha256": "868972363a532c2e583b8973a3e782ba61360f1f018b00e3da552d9ae8e08fb6",
+      "sha256": "ec9821f645391dce490eea442a1d34a57a69c3540d4968f67f85c1ef8ceb8325",
+      "duration_seconds": 1.4512471655328798
+    },
+    "868e539fac435cdb9991bae38811ae8c792a3f98501852f891642b40d5792fe1": {
+      "path": "polskiflow/audio/flashcards/b1-ograniczy-868e539f.m4a",
+      "text": "ograniczyć",
+      "transcript_sha256": "868e539fac435cdb9991bae38811ae8c792a3f98501852f891642b40d5792fe1",
+      "sha256": "d1b06c6f1fbd5027dc41e9cf8cd44dbac90778121aa1a7a4a514a57cc5b34797",
+      "duration_seconds": 1.253877551020408
     },
     "870d0b43ae70c02d0ca7b49c020892c849605ea3838ad63a47a0b1f94b26d6f3": {
       "path": "polskiflow/audio/flashcards/a2-zwrot-870d0b43.m4a",
@@ -1290,6 +1822,13 @@
       "sha256": "91c1e65e786ff6f744f276353e164f1ebc0930f77073901108afe6d49a8b6455",
       "duration_seconds": 0.8823582766439909
     },
+    "879fa0cd92e45ba69be35085ec72558b72ac109f002d93bc51384c57f515fa82": {
+      "path": "polskiflow/audio/flashcards/b1-pow-d-879fa0cd.m4a",
+      "text": "powódź",
+      "transcript_sha256": "879fa0cd92e45ba69be35085ec72558b72ac109f002d93bc51384c57f515fa82",
+      "sha256": "4da3fbd3d3cf3a02f3b2b01e3c5cbfedfbf44618416f41c00172604f0bbf4656",
+      "duration_seconds": 0.5804988662131519
+    },
     "8849533e3756f694047daf326e19f0c5579353e2afd2cde94b2f086213ad8b20": {
       "path": "polskiflow/audio/flashcards/a2-reklamacja-8849533e.m4a",
       "text": "reklamacja",
@@ -1303,6 +1842,20 @@
       "transcript_sha256": "8870c317eaa5a75a04bd0f1aa67f7f9e7c59a839044dc501adeb94dc5831f139",
       "sha256": "24f0d82b9a27c5ea31f8c863a9f2c4481581274b7db54320abb06bf063998734",
       "duration_seconds": 0.8243083900226758
+    },
+    "88e0060293b0a8dfedddcea590fcf001502053274eae56e23c68f809a62133b1": {
+      "path": "polskiflow/audio/flashcards/b1-publiczno-88e00602.m4a",
+      "text": "publiczność",
+      "transcript_sha256": "88e0060293b0a8dfedddcea590fcf001502053274eae56e23c68f809a62133b1",
+      "sha256": "769d6fdb601038727c1bd75e53466eed6147f995fd4426a1a4352335f00c4910",
+      "duration_seconds": 1.1145578231292517
+    },
+    "89358c8c449049ec28a96eb0b34b2cfdbb5a72691639f72a055a5f0fbbc94d3c": {
+      "path": "polskiflow/audio/flashcards/b1-dorasta-89358c8c.m4a",
+      "text": "dorastać",
+      "transcript_sha256": "89358c8c449049ec28a96eb0b34b2cfdbb5a72691639f72a055a5f0fbbc94d3c",
+      "sha256": "d5f6643c33561097a6eede52f7d2e2eda03be10777e946c66d9399b36946e937",
+      "duration_seconds": 0.8823582766439909
     },
     "897efc29391ae67e2fed39a5bc3eded067145fd7978fd1beb8b26a91b68c251d": {
       "path": "polskiflow/audio/flashcards/a1-biuro-897efc29.m4a",
@@ -1346,12 +1899,26 @@
       "sha256": "44ae2d25277b5f96210ca3ac834255a3e95631b369f39294d4e551c8a82e2cc4",
       "duration_seconds": 0.22058956916099773
     },
+    "8df763a55c0ee13b277714ccdab16403cbff27a110a735a114262910b6011ec9": {
+      "path": "polskiflow/audio/flashcards/b1-cierpliwy-8df763a5.m4a",
+      "text": "cierpliwy",
+      "transcript_sha256": "8df763a55c0ee13b277714ccdab16403cbff27a110a735a114262910b6011ec9",
+      "sha256": "cbc6d9754e631963c30373e06579a09104ba5117dac80eaa29c9f61ca2a63684",
+      "duration_seconds": 0.8010884353741496
+    },
     "8e0551b99dc2d2ccf828d15a397a5f276acee99095e24e9f504691e9acc2aa25": {
       "path": "polskiflow/audio/flashcards/a1-musie-8e0551b9.m4a",
       "text": "musieć",
       "transcript_sha256": "8e0551b99dc2d2ccf828d15a397a5f276acee99095e24e9f504691e9acc2aa25",
       "sha256": "1fa35b55822d8b9c28045994be7e40756f4c2d58953d0df706d8b69f84fe5935",
       "duration_seconds": 0.592108843537415
+    },
+    "8ebc55f6585a79db7253c7285e81bfcebbe92f1471f4ed7aa131caa968a0a50c": {
+      "path": "polskiflow/audio/flashcards/b1-rozpocz-karier-8ebc55f6.m4a",
+      "text": "rozpocząć karierę",
+      "transcript_sha256": "8ebc55f6585a79db7253c7285e81bfcebbe92f1471f4ed7aa131caa968a0a50c",
+      "sha256": "c6693293cd0d297bc4a0899f0e58ffcbd3536646749834b3b1d7c3a15fe09b21",
+      "duration_seconds": 1.8575963718820863
     },
     "8faac9a708e71c90958128e54f74e444dae8f01a45728e4a0f85e0c46826025c": {
       "path": "polskiflow/audio/flashcards/a1-rano-8faac9a7.m4a",
@@ -1360,12 +1927,33 @@
       "sha256": "039c70bdcdcc63fa6c61664874c1226dc16e57df6710f25a6f525f69764caa10",
       "duration_seconds": 0.313469387755102
     },
+    "90fd3db00c524cf2d9d3ece9b5435c0956e5165c2a24bb0b42d2ec44165d772d": {
+      "path": "polskiflow/audio/flashcards/b1-dogada-si-90fd3db0.m4a",
+      "text": "dogadać się",
+      "transcript_sha256": "90fd3db00c524cf2d9d3ece9b5435c0956e5165c2a24bb0b42d2ec44165d772d",
+      "sha256": "9d859e081017de2e1815294d6c4045e6289d5cfd912aabcfc8c0a8512b79315c",
+      "duration_seconds": 1.3119274376417234
+    },
+    "9180c714e0a28d19d15f1e7e99f1d977fef9fa4ca82fbe6ea5c6ceed3abb4f0d": {
+      "path": "polskiflow/audio/flashcards/b1-opinia-9180c714.m4a",
+      "text": "opinia",
+      "transcript_sha256": "9180c714e0a28d19d15f1e7e99f1d977fef9fa4ca82fbe6ea5c6ceed3abb4f0d",
+      "sha256": "6bc868ae0727fc0137fbc52958664a2f96edc2275ce4ff43a589281b3d89e091",
+      "duration_seconds": 0.7430385487528345
+    },
     "91a4109b969e02aa8ba5016bb08bf4dd08d7f7bd3dd9cbedee70490e43f73914": {
       "path": "polskiflow/audio/flashcards/a1-wraca-91a4109b.m4a",
       "text": "wracać",
       "transcript_sha256": "91a4109b969e02aa8ba5016bb08bf4dd08d7f7bd3dd9cbedee70490e43f73914",
       "sha256": "367f45b3c1bd188de54d2cca8b2f6e3856451c7d0359cd88fec8c302fbcffa1f",
       "duration_seconds": 0.5572789115646258
+    },
+    "9203f989f8a8670813852537076c2e4b67d4415a2282a11ea04e20bf425ff220": {
+      "path": "polskiflow/audio/flashcards/b1-od-ywia-si-9203f989.m4a",
+      "text": "odżywiać się",
+      "transcript_sha256": "9203f989f8a8670813852537076c2e4b67d4415a2282a11ea04e20bf425ff220",
+      "sha256": "7d9080a87d977398016dc794f759d1c70108821968a131633c5c9a064632c6d5",
+      "duration_seconds": 1.230657596371882
     },
     "929ae7c27cace7302bea4dd9203358912e3e0bca68fcb715ec6f0efac9c27c90": {
       "path": "polskiflow/audio/flashcards/a1-miasto-929ae7c2.m4a",
@@ -1402,6 +1990,13 @@
       "sha256": "d12f3ce624f2885237778a8dbccd1c0d8368dd8e8d7ed3ede93b43776b2b1a78",
       "duration_seconds": 0.905578231292517
     },
+    "9529329cb9d08e47d61be8729e60688d8b328ce06e2110a82641f6a6e30d8314": {
+      "path": "polskiflow/audio/flashcards/b1-ust-pi-9529329c.m4a",
+      "text": "ustąpić",
+      "transcript_sha256": "9529329cb9d08e47d61be8729e60688d8b328ce06e2110a82641f6a6e30d8314",
+      "sha256": "ed214ac28bf310760e47a917a77dc7a54de1733b0ee3ef7bb278d76df3da69be",
+      "duration_seconds": 1.0797278911564625
+    },
     "953c4d56d441d1675838c58f3c6c40b56ebbb4052f21b2dc08273e3c5c349f7f": {
       "path": "polskiflow/audio/flashcards/a1-niemiec-953c4d56.m4a",
       "text": "Niemiec",
@@ -1415,6 +2010,13 @@
       "transcript_sha256": "95bf10f019f3c186e77c35cf5bd09ba20af65d7d9d214aedfd958f8a785b10bb",
       "sha256": "3ee05aca9f374a89d9cb1a9184c9c2a3254e9baa79b71f684ce87ccc9a3baaf0",
       "duration_seconds": 0.626938775510204
+    },
+    "97a2c1338b868cb7aa2882c9de3b783a31e19e95d7e40cb3658e7fc4031c8a93": {
+      "path": "polskiflow/audio/flashcards/b1-przekona-97a2c133.m4a",
+      "text": "przekonać",
+      "transcript_sha256": "97a2c1338b868cb7aa2882c9de3b783a31e19e95d7e40cb3658e7fc4031c8a93",
+      "sha256": "0cd5ded70601be956d41a7ea47d3be1d36824a053ac9485e55233554e9134a3e",
+      "duration_seconds": 1.0216780045351475
     },
     "97e53e0e1a0a797f62a19d3e3503c0738afd0395b13d17a93ce9ebb396e27243": {
       "path": "polskiflow/audio/flashcards/a2-wczoraj-97e53e0e.m4a",
@@ -1437,6 +2039,20 @@
       "sha256": "61985df17f565fe9e971fcedd248fffceaf6874aa8b02473d89a5c1a4a9b2948",
       "duration_seconds": 1.207437641723356
     },
+    "99f1609cf5fe09caf49a6c6cc2557f672d658760257edbab08c0b577482dd9b0": {
+      "path": "polskiflow/audio/flashcards/b1-prze-cz-99f1609c.m4a",
+      "text": "przełęcz",
+      "transcript_sha256": "99f1609cf5fe09caf49a6c6cc2557f672d658760257edbab08c0b577482dd9b0",
+      "sha256": "ad9c7ab6e7a8ce850f9b5ba972b78e76d2afcd0c1f7b26b9f01650538b021ac4",
+      "duration_seconds": 0.8823582766439909
+    },
+    "9c426334f1a63959011b55ac4ce84cde4e6c966090cdd29c0f268bfc7409f539": {
+      "path": "polskiflow/audio/flashcards/b1-natomiast-9c426334.m4a",
+      "text": "natomiast",
+      "transcript_sha256": "9c426334f1a63959011b55ac4ce84cde4e6c966090cdd29c0f268bfc7409f539",
+      "sha256": "b5b980ad69429ca67e09d8ba4feb128856ec4fdf55855bd87fab74b1f8fcd974",
+      "duration_seconds": 1.0332879818594105
+    },
     "9cc9d9beef21e6aa783447110f56cdb5baddb623cc8cf319ba65e4a97ae807d6": {
       "path": "polskiflow/audio/flashcards/a1-jedzi-9cc9d9be.m4a",
       "text": "jeździć",
@@ -1451,6 +2067,13 @@
       "sha256": "112a4b4d96d64fc6b54a576dd419ef4064928f4d1deff299cb7e3d5b5e5a6552",
       "duration_seconds": 0.5456689342403628
     },
+    "9d12ca5e80b1a2d26ecf37df01a8a1d648200df91d8ec64c5db2e6a92909de80": {
+      "path": "polskiflow/audio/flashcards/b1-kszta-cenie-9d12ca5e.m4a",
+      "text": "kształcenie",
+      "transcript_sha256": "9d12ca5e80b1a2d26ecf37df01a8a1d648200df91d8ec64c5db2e6a92909de80",
+      "sha256": "12ebbd99f4b214d696232ea6ddcaa17a84b1390a5026fee4bcc41f93779bf732",
+      "duration_seconds": 1.1145578231292517
+    },
     "9db7f5e749908a3bf6606a123c0f2b72ace1487cf207318b2616d1586fe9e503": {
       "path": "polskiflow/audio/flashcards/a1-chleb-9db7f5e7.m4a",
       "text": "chleb",
@@ -1464,6 +2087,20 @@
       "transcript_sha256": "9dd95963d12296324a4a1ac45ddb4e47b0ecf5aa5943bc7f7db607e1f5422c9d",
       "sha256": "b6c570bd09f2214f2d08806f6f4030adec4bc930f3288ce8343415add23bac4f",
       "duration_seconds": 0.47600907029478456
+    },
+    "9ea0598fcd72357dc80191791282970867948d82e3ccc3795603dc23b06c8947": {
+      "path": "polskiflow/audio/flashcards/b1-relacjonowa-9ea0598f.m4a",
+      "text": "relacjonować",
+      "transcript_sha256": "9ea0598fcd72357dc80191791282970867948d82e3ccc3795603dc23b06c8947",
+      "sha256": "1880218331bcf981540877a53bea9cdf1504d56fea3557dcfb27890991a65a5d",
+      "duration_seconds": 1.1145578231292517
+    },
+    "9ec0bdc585c29edae56472286b5d8a301dcead4a22544ea57fd22ca2e4870bcd": {
+      "path": "polskiflow/audio/flashcards/b1-odpowiedzialno-9ec0bdc5.m4a",
+      "text": "odpowiedzialność",
+      "transcript_sha256": "9ec0bdc585c29edae56472286b5d8a301dcead4a22544ea57fd22ca2e4870bcd",
+      "sha256": "cfa1e73bf3d530a9032f0d552a6657aea3e9d5545d7b215edbb9d58e21fe34b1",
+      "duration_seconds": 1.4628571428571429
     },
     "a0503d24040d7e1ee9cd882c7c3db97ca67089638979bdf46353b7b370be353c": {
       "path": "polskiflow/audio/flashcards/a2-pojecha-a0503d24.m4a",
@@ -1493,12 +2130,40 @@
       "sha256": "ee2ceda8ceaf49225ce0986a3c12617f071d25a93b8822f88f2ce34c3c0e1162",
       "duration_seconds": 0.8126984126984127
     },
+    "a1823de548e1b1f1db2689c7b6e8ad17ba4aad4eb22e5cad7d9438f1c95a1410": {
+      "path": "polskiflow/audio/flashcards/b1-rozw-j-zawodowy-a1823de5.m4a",
+      "text": "rozwój zawodowy",
+      "transcript_sha256": "a1823de548e1b1f1db2689c7b6e8ad17ba4aad4eb22e5cad7d9438f1c95a1410",
+      "sha256": "c36da67b0001c7e74a3dc187f6bb65a89fcedd826f63f8710b9731ca4b3d7c05",
+      "duration_seconds": 1.3583673469387756
+    },
     "a1a4b13d1012619ddbf88d02789e4938a2b04357408e38d5606d3ae9ca8df779": {
       "path": "polskiflow/audio/flashcards/a1-mio-mi-a1a4b13d.m4a",
       "text": "miło mi",
       "transcript_sha256": "a1a4b13d1012619ddbf88d02789e4938a2b04357408e38d5606d3ae9ca8df779",
       "sha256": "9bfd0615aa9f47d57e7694818113b7513271f68b7c878f2fa363210546033db9",
       "duration_seconds": 0.6385487528344671
+    },
+    "a1a92b58d06fecaa7f9e950c622653478215040faf76aa44d8e5cf76ac356a4c": {
+      "path": "polskiflow/audio/flashcards/b1-osi-gn-cel-a1a92b58.m4a",
+      "text": "osiągnąć cel",
+      "transcript_sha256": "a1a92b58d06fecaa7f9e950c622653478215040faf76aa44d8e5cf76ac356a4c",
+      "sha256": "cc9a212be63304ee9d9cd25b8f2bb7200e5ef16b56b1adb1920c4c14233e96dc",
+      "duration_seconds": 1.6718367346938776
+    },
+    "a2043c825f2d0e212ffcb639ddfff46b0dfbe74252fe974d2d0ffea8c457a076": {
+      "path": "polskiflow/audio/flashcards/b1-zaj-cia-praktyczne-a2043c82.m4a",
+      "text": "zajęcia praktyczne",
+      "transcript_sha256": "a2043c825f2d0e212ffcb639ddfff46b0dfbe74252fe974d2d0ffea8c457a076",
+      "sha256": "560c9cd42b5d914627ed2263671ab90881485980801fa0103fbe00720d953100",
+      "duration_seconds": 1.497687074829932
+    },
+    "a280fa1482060a40a51705b04b28f87eb18c3b6e9873df47fc24f3bd91ceffe2": {
+      "path": "polskiflow/audio/flashcards/b1-r-d-o-informacji-a280fa14.m4a",
+      "text": "źródło informacji",
+      "transcript_sha256": "a280fa1482060a40a51705b04b28f87eb18c3b6e9873df47fc24f3bd91ceffe2",
+      "sha256": "fae98cde64ba936495a3b3b79aa58bebb627a5b19b4b1411ff5c30ef63c73f84",
+      "duration_seconds": 2.414875283446712
     },
     "a3322b43cbd5ddd1ee9b7869bc2cc2da32d25d4a2b11e9fa8a7e0f1f4c36e1e1": {
       "path": "polskiflow/audio/flashcards/a1-polka-a3322b43.m4a",
@@ -1507,6 +2172,34 @@
       "sha256": "425219f2ac8a497d84a7074cbf8672bc77c6d3ae02b00c91bee47ad227719644",
       "duration_seconds": 0.6617687074829932
     },
+    "a38249a2715f6afee869ec5ab0380efc8a1638196fa2cc91757f732db41d3094": {
+      "path": "polskiflow/audio/flashcards/b1-uko-czy-studia-a38249a2.m4a",
+      "text": "ukończyć studia",
+      "transcript_sha256": "a38249a2715f6afee869ec5ab0380efc8a1638196fa2cc91757f732db41d3094",
+      "sha256": "9f0a370a4a6a50ba2c7ee56c8b4c12a2df6b250f1fd51d5a6e614d1a2ab1a1fb",
+      "duration_seconds": 1.787936507936508
+    },
+    "a40b00db676ea731a77171c49fae7a9594d2df2e53f669095a0d03582f0ef096": {
+      "path": "polskiflow/audio/flashcards/b1-rekrutacja-a40b00db.m4a",
+      "text": "rekrutacja",
+      "transcript_sha256": "a40b00db676ea731a77171c49fae7a9594d2df2e53f669095a0d03582f0ef096",
+      "sha256": "afd55f04b0abfd1e443fb32ddf81f13f7538ba2417f7c1bc49dfba846d11797e",
+      "duration_seconds": 1.1145578231292517
+    },
+    "a46a0808854648f0cd0cad256c40a249c4f6f203014d8de414291b2e983ed2b9": {
+      "path": "polskiflow/audio/flashcards/b1-wyk-ad-a46a0808.m4a",
+      "text": "wykład",
+      "transcript_sha256": "a46a0808854648f0cd0cad256c40a249c4f6f203014d8de414291b2e983ed2b9",
+      "sha256": "cf922b4deff6832c45e8b2b16b84c40d2c5e918480ad963d9fc554d8920b5aa0",
+      "duration_seconds": 0.8359183673469388
+    },
+    "a4d2def24789193d285a5868f383068c1b05ce789fd4034fd2055e29302bd87f": {
+      "path": "polskiflow/audio/flashcards/b1-rozwija-umiej-tno-ci-a4d2def2.m4a",
+      "text": "rozwijać umiejętności",
+      "transcript_sha256": "a4d2def24789193d285a5868f383068c1b05ce789fd4034fd2055e29302bd87f",
+      "sha256": "a13907e5eb07aa0cf15511ee53b84a64f2d9504abe9885c7e0df8a5324f37f3a",
+      "duration_seconds": 1.7763265306122449
+    },
     "a5e117145a0ac01248197a61111d2e42227bed60599b93c40c99b373034e6686": {
       "path": "polskiflow/audio/flashcards/a2-re-yser-a5e11714.m4a",
       "text": "reżyser",
@@ -1514,12 +2207,26 @@
       "sha256": "e9bea155ccafa2b24d4da8168c98624c2ea7e53b29d91d85d51858aa9646c8bf",
       "duration_seconds": 1.0913378684807256
     },
+    "a65f54074b7f3b80ae3b66053a61703c34087e07beb5fdc8cd0785905cd6f940": {
+      "path": "polskiflow/audio/flashcards/b1-sk-ania-do-refleksji-a65f5407.m4a",
+      "text": "skłaniać do refleksji",
+      "transcript_sha256": "a65f54074b7f3b80ae3b66053a61703c34087e07beb5fdc8cd0785905cd6f940",
+      "sha256": "b452e85ffc4b3f7fcc152ed8e543d66275ae4f5c39163bf4e75f183839f556cc",
+      "duration_seconds": 1.8808163265306121
+    },
     "a69be4e58c1b9dc79b05251791abdb8b2974fed7bd0f0a05eb7c39614df5316d": {
       "path": "polskiflow/audio/flashcards/a1-muzyka-a69be4e5.m4a",
       "text": "muzyka",
       "transcript_sha256": "a69be4e58c1b9dc79b05251791abdb8b2974fed7bd0f0a05eb7c39614df5316d",
       "sha256": "7a49c408655c037bb61e310327e602e6c881e373e5c113821d454235cfc7db3c",
       "duration_seconds": 0.7198185941043084
+    },
+    "a703c2de17e4793f87cad62de4565592f8cf70ee7fab2636819a8b1002aa4f09": {
+      "path": "polskiflow/audio/flashcards/b1-dziedzictwo-a703c2de.m4a",
+      "text": "dziedzictwo",
+      "transcript_sha256": "a703c2de17e4793f87cad62de4565592f8cf70ee7fab2636819a8b1002aa4f09",
+      "sha256": "b01c59fd2ae4f78683c5720747a4b8cb9409ec23b3c3b01c87b47ccf3c6ed228",
+      "duration_seconds": 1.0681179138321995
     },
     "a733f4bc47241b9768de87d2f0d3085235e904c08cf24574283e07b36eaa4dec": {
       "path": "polskiflow/audio/flashcards/a2-odbywa-si-a733f4bc.m4a",
@@ -1535,11 +2242,25 @@
       "sha256": "2a599180d1091facd3fcbc5192884d381811e3fdf67f03f5953818ed29a24677",
       "duration_seconds": 1.474467120181406
     },
+    "aaaba26e8f7253a3c202604816d5d6ceb3b5af64abfb5cce4cb1072593d7a9af": {
+      "path": "polskiflow/audio/flashcards/b1-systematyczny-aaaba26e.m4a",
+      "text": "systematyczny",
+      "transcript_sha256": "aaaba26e8f7253a3c202604816d5d6ceb3b5af64abfb5cce4cb1072593d7a9af",
+      "sha256": "c76cbabc25ea6322a6dc68b1a97226b6d26a92d459f5a1b31e4aa30c96de1275",
+      "duration_seconds": 1.3815873015873017
+    },
     "ab02d5d03d1aa5331d470d5a4c31c84f821a88f794448971354f639606c01e7c": {
       "path": "polskiflow/audio/flashcards/a2-zabytek-ab02d5d0.m4a",
       "text": "zabytek",
       "transcript_sha256": "ab02d5d03d1aa5331d470d5a4c31c84f821a88f794448971354f639606c01e7c",
       "sha256": "186b42e38787a672be8c6690cfb755c60f2ae66d3481194869ed9af92dbbbe63",
+      "duration_seconds": 1.0448979591836736
+    },
+    "aba47e7af30fb0e67b65fae5945452ed35a12e4c50877c2dded0587866d484dd": {
+      "path": "polskiflow/audio/flashcards/b1-kryterium-aba47e7a.m4a",
+      "text": "kryterium",
+      "transcript_sha256": "aba47e7af30fb0e67b65fae5945452ed35a12e4c50877c2dded0587866d484dd",
+      "sha256": "23a32f386fad22b686aacdbde5a024a1810dbdf576fcd485293d741b8e409458",
       "duration_seconds": 1.0448979591836736
     },
     "ac21542a753c171664d5c61a1199de4e8c60ecae9faf02be233909a13cce2989": {
@@ -1605,6 +2326,13 @@
       "sha256": "92b7592d9b8a13be0c15c1f343746953f6684f55f72ca9c6d1e9117d76eb6fef",
       "duration_seconds": 0.893968253968254
     },
+    "b24addb6f7416e29d4b6e94fe923584cfb688c4159368e9871c1597f74b10738": {
+      "path": "polskiflow/audio/flashcards/b1-susza-b24addb6.m4a",
+      "text": "susza",
+      "transcript_sha256": "b24addb6f7416e29d4b6e94fe923584cfb688c4159368e9871c1597f74b10738",
+      "sha256": "3819e5d5e70df974ec4cab79bc0e2d634c8631ccb4003fd7899b95beb3375589",
+      "duration_seconds": 0.615328798185941
+    },
     "b24b0b46f7c5e45ce7f0f14989fa51fdbe55cd73d067e6bdedca58e1115028f4": {
       "path": "polskiflow/audio/flashcards/a1-sucha-b24b0b46.m4a",
       "text": "słuchać",
@@ -1633,6 +2361,20 @@
       "sha256": "776abfe8567d897b50e63118f007cbc283df6cc236944970320c631b3d65c14d",
       "duration_seconds": 1.0332879818594105
     },
+    "b33ca03d8093b104fb8996a843c7d25c707dcfc898d6d7b333cb5f53010a2955": {
+      "path": "polskiflow/audio/flashcards/b1-przekonuj-cy-b33ca03d.m4a",
+      "text": "przekonujący",
+      "transcript_sha256": "b33ca03d8093b104fb8996a843c7d25c707dcfc898d6d7b333cb5f53010a2955",
+      "sha256": "af84f5089e41cfeef722c66bf770afdd9585b2603971be771bb34f97ef2cd2a0",
+      "duration_seconds": 1.253877551020408
+    },
+    "b340b78a8e46e20490074ff098e07c5ddca7ca662921206216a256fadd5998a3": {
+      "path": "polskiflow/audio/flashcards/b1-podkre-la-b340b78a.m4a",
+      "text": "podkreślać",
+      "transcript_sha256": "b340b78a8e46e20490074ff098e07c5ddca7ca662921206216a256fadd5998a3",
+      "sha256": "c480d7ef9b9f6d3b3f4a97ebebc99249bab6060db28996524cda65a4337173eb",
+      "duration_seconds": 1.0332879818594105
+    },
     "b41698666094caa837c7487f52a4199aa4b166fc126f9efc7ad7045f8a86aa9b": {
       "path": "polskiflow/audio/flashcards/a1-potrzebowa-b4169866.m4a",
       "text": "potrzebować",
@@ -1654,12 +2396,40 @@
       "sha256": "53cd49613624c75f52d34294ebe728837850214d70c6e1af8ae14d4d95da3e41",
       "duration_seconds": 1.1609977324263039
     },
+    "b6323ea681d2aabb17a47d89956bece464ddf182d533145103d15f7907862c5c": {
+      "path": "polskiflow/audio/flashcards/b1-zaproponowa-b6323ea6.m4a",
+      "text": "zaproponować",
+      "transcript_sha256": "b6323ea681d2aabb17a47d89956bece464ddf182d533145103d15f7907862c5c",
+      "sha256": "6a71c99d487bc943afdeb489ff0359d941e6f721f8849290c21d0b4b988f035d",
+      "duration_seconds": 1.4628571428571429
+    },
+    "b68de784d2ad0185d42463815a396bb8ac7e71eeb28f51e32e5cd097ca35cc81": {
+      "path": "polskiflow/audio/flashcards/b1-odbiorca-b68de784.m4a",
+      "text": "odbiorca",
+      "transcript_sha256": "b68de784d2ad0185d42463815a396bb8ac7e71eeb28f51e32e5cd097ca35cc81",
+      "sha256": "52c70d07b15860a33d66c5260bfad3f6e0875c595f290cebf48074069ab9d665",
+      "duration_seconds": 1.0797278911564625
+    },
     "b692fc3c407f612248971c02eb7fc2b482038cbec2925012a91adb17cf6c7513": {
       "path": "polskiflow/audio/flashcards/a1-brzuch-b692fc3c.m4a",
       "text": "brzuch",
       "transcript_sha256": "b692fc3c407f612248971c02eb7fc2b482038cbec2925012a91adb17cf6c7513",
       "sha256": "57c3f3dd5c95b94b5386af07b1cff4e82801a3a4e29e69f614f22270f9efc221",
       "duration_seconds": 0.25541950113378686
+    },
+    "b6bf7cd2514522a25af81ed871f8307eba710e88930e9dcd6e9a6717505a70a4": {
+      "path": "polskiflow/audio/flashcards/b1-udost-pni-b6bf7cd2.m4a",
+      "text": "udostępnić",
+      "transcript_sha256": "b6bf7cd2514522a25af81ed871f8307eba710e88930e9dcd6e9a6717505a70a4",
+      "sha256": "c06e4f63194c9a011310e1200d51678b303edf206be331d14412e4c84dd98755",
+      "duration_seconds": 1.3815873015873017
+    },
+    "b74f83c9353b55cd27a6083e8a136486e5be81e8d2f9e83576c931d2400ceaa1": {
+      "path": "polskiflow/audio/flashcards/b1-argument-b74f83c9.m4a",
+      "text": "argument",
+      "transcript_sha256": "b74f83c9353b55cd27a6083e8a136486e5be81e8d2f9e83576c931d2400ceaa1",
+      "sha256": "bac51af8a78e4c91030b3748cf5633eb78cfae14e98f42ae0114378b48c28468",
+      "duration_seconds": 1.0100680272108844
     },
     "b78682d647fa938cf6772c5d8b59d62606c9c54f60b4e92697f891bf90091317": {
       "path": "polskiflow/audio/flashcards/a2-bohater-b78682d6.m4a",
@@ -1696,6 +2466,13 @@
       "sha256": "3c1bee5d2627fca72d9118ac3a363bb8a3f74e37067ad1ea942018c3f7f78885",
       "duration_seconds": 0.7778684807256235
     },
+    "b8fa51fdbddc00b702d2e8711c360ad93bec986db0e4756ceb0981bd5bdde0f2": {
+      "path": "polskiflow/audio/flashcards/b1-wp-yn-na-b8fa51fd.m4a",
+      "text": "wpłynąć na",
+      "transcript_sha256": "b8fa51fdbddc00b702d2e8711c360ad93bec986db0e4756ceb0981bd5bdde0f2",
+      "sha256": "3d8045716baa4cd8cc89e870728df9766ef9b69435a4bed79ad7c3207b892ebd",
+      "duration_seconds": 1.2190476190476192
+    },
     "b9fde321c9c48b5e0711d751fd728e5d84db74ff8f9be6541b65169d6195c787": {
       "path": "polskiflow/audio/flashcards/a2-rozczarowany-b9fde321.m4a",
       "text": "rozczarowany",
@@ -1703,12 +2480,26 @@
       "sha256": "d691d76b7fbabb81a794c8cc4aebdbe6db4f4847c3583eed8be25ea7c0a26681",
       "duration_seconds": 1.18421768707483
     },
+    "ba0681ccf35762cc102a6d63653c12c5e1c42abf9b843d2bd6bdd865ec1df544": {
+      "path": "polskiflow/audio/flashcards/b1-aktywno-fizyczna-ba0681cc.m4a",
+      "text": "aktywność fizyczna",
+      "transcript_sha256": "ba0681ccf35762cc102a6d63653c12c5e1c42abf9b843d2bd6bdd865ec1df544",
+      "sha256": "8fb9faad9840e844bf1c6d0653439ae9122008478a555191b1aa0dfc76b016db",
+      "duration_seconds": 1.7763265306122449
+    },
     "bb0078061290ea89a527ef1125a961c822080b410e53621a709b1c238aca9bae": {
       "path": "polskiflow/audio/flashcards/a2-dawkowanie-bb007806.m4a",
       "text": "dawkowanie",
       "transcript_sha256": "bb0078061290ea89a527ef1125a961c822080b410e53621a709b1c238aca9bae",
       "sha256": "181d8d915324c530bd34526978ef393476472017a135756a36f2b1f4a378d2ea",
       "duration_seconds": 1.253877551020408
+    },
+    "bc08e71df5c9e40fc69830dce3f18fe42ee9e84b9b3863c3d573488f858c76b3": {
+      "path": "polskiflow/audio/flashcards/b1-zaliczy-przedmiot-bc08e71d.m4a",
+      "text": "zaliczyć przedmiot",
+      "transcript_sha256": "bc08e71df5c9e40fc69830dce3f18fe42ee9e84b9b3863c3d573488f858c76b3",
+      "sha256": "1bc5d31b394865be72774c18344a0827246d20f6de26faa1e1689da9655cc110",
+      "duration_seconds": 1.5789569160997732
     },
     "bc2a20412b853853d7b585b77ad81b0d2c99127b880b21dd04ddca6686b99305": {
       "path": "polskiflow/audio/flashcards/a1-czyta-bc2a2041.m4a",
@@ -1752,6 +2543,13 @@
       "sha256": "a3332a8979f0b246c95838b73fe11f6c86ceaa9359d761976c7995a21c75fb5a",
       "duration_seconds": 0.6617687074829932
     },
+    "bda7362d9448975c29c99267b60f1646bb3bd1fb3231b02713db8f03d2f70153": {
+      "path": "polskiflow/audio/flashcards/b1-odwo-any-bda7362d.m4a",
+      "text": "odwołany",
+      "transcript_sha256": "bda7362d9448975c29c99267b60f1646bb3bd1fb3231b02713db8f03d2f70153",
+      "sha256": "acb9b5ea8a2c44249bc24f4c8ce0f90e5898f56913e6c8aec0a00487cc1e0959",
+      "duration_seconds": 0.9287981859410431
+    },
     "be636c6c3a24c4e9ad4a3e8de616751afc42786a01078c0760c31bb15cb13212": {
       "path": "polskiflow/audio/flashcards/a2-porozumie-si-be636c6c.m4a",
       "text": "porozumieć się",
@@ -1766,12 +2564,33 @@
       "sha256": "e4bbb7ed43703483417fcb4259b48507ff2d77d5444b6069b0fb470704a47e76",
       "duration_seconds": 0.25541950113378686
     },
+    "bf706f5f894640fa417bb4caf6739a6210c05b6164faf05c27d1074a6afca83c": {
+      "path": "polskiflow/audio/flashcards/b1-nawyk-bf706f5f.m4a",
+      "text": "nawyk",
+      "transcript_sha256": "bf706f5f894640fa417bb4caf6739a6210c05b6164faf05c27d1074a6afca83c",
+      "sha256": "9bc66fa8dbe851485f5f9025e6e0b848a5ae61c62465d63279ff5573aa6cf06c",
+      "duration_seconds": 0.5108390022675737
+    },
+    "bf74e8a547ad1a2ed6bb04aa002930a339187ffb1bc76857d6c12bf79f5f5296": {
+      "path": "polskiflow/audio/flashcards/b1-nag-wek-bf74e8a5.m4a",
+      "text": "nagłówek",
+      "transcript_sha256": "bf74e8a547ad1a2ed6bb04aa002930a339187ffb1bc76857d6c12bf79f5f5296",
+      "sha256": "4a886e4b2d4f59f88700b5f10f47f0cfc3a407c52d08c205df7e14263fe4f988",
+      "duration_seconds": 0.9984580498866213
+    },
     "bf99f7b4f9da1e65c8728867f59c3a722f0f4e6c5c7fbf39026afab275cdd018": {
       "path": "polskiflow/audio/flashcards/a1-brat-bf99f7b4.m4a",
       "text": "brat",
       "transcript_sha256": "bf99f7b4f9da1e65c8728867f59c3a722f0f4e6c5c7fbf39026afab275cdd018",
       "sha256": "7aa593b17c83b1669a8a9e6d1230e69e19ca728e3d0fb43e130e2485dea1beec",
       "duration_seconds": 0.4876190476190476
+    },
+    "c0155a36120200aa453ad6c753c771069acb5f0b2cd4b62d25db9cb948e63d8d": {
+      "path": "polskiflow/audio/flashcards/b1-stanowisko-c0155a36.m4a",
+      "text": "stanowisko",
+      "transcript_sha256": "c0155a36120200aa453ad6c753c771069acb5f0b2cd4b62d25db9cb948e63d8d",
+      "sha256": "ce7d3d2baa761fd04344b9c49950e2b7efd80109fd4b0bb5d30d3058436dee22",
+      "duration_seconds": 1.3119274376417234
     },
     "c09f6b4c06a1b792342214a744e12852aaba37da3f05d92ffa57e10f8c7a7764": {
       "path": "polskiflow/audio/flashcards/a1-naprzeciwko-c09f6b4c.m4a",
@@ -1786,6 +2605,13 @@
       "transcript_sha256": "c16974f4266ee0f66bb47142c270d45fb6e91fd93861d60fbe074f8486ce78a1",
       "sha256": "2397289434d381e9ae0eb83c0c1e7a2fc0db7b5e6c2f19b255df74b9e4f16b62",
       "duration_seconds": 1.6950566893424037
+    },
+    "c1d6853b285aa05892085c1d2802188b39fd40edc68ecca9ae6bd95b3e945626": {
+      "path": "polskiflow/audio/flashcards/b1-stre-ci-c1d6853b.m4a",
+      "text": "streścić",
+      "transcript_sha256": "c1d6853b285aa05892085c1d2802188b39fd40edc68ecca9ae6bd95b3e945626",
+      "sha256": "e8c5952a851e6d75c7b51b7dcf2d73eb5d3ada16197a3f14711831bf85c9c35d",
+      "duration_seconds": 0.7314285714285714
     },
     "c395e963c01cb02080d0fd12e3dc384e73e1fce328a7bd11b03f26c76d2aecde": {
       "path": "polskiflow/audio/flashcards/a2-podsumowa-c395e963.m4a",
@@ -1815,6 +2641,13 @@
       "sha256": "5f72f7a71250d419c1947fe032eb6121d68fbb323a1f1645ed60daff4af28f75",
       "duration_seconds": 0.37151927437641724
     },
+    "c5adb1dfa1bce8484aa6c301337b6fa5f2930ff856a701182e5201647ec663db": {
+      "path": "polskiflow/audio/flashcards/b1-niezapomniane-wra-enie-c5adb1df.m4a",
+      "text": "niezapomniane wrażenie",
+      "transcript_sha256": "c5adb1dfa1bce8484aa6c301337b6fa5f2930ff856a701182e5201647ec663db",
+      "sha256": "f2c1adf0292ef51a48f93031bc2ed8e8814446dfbc723377892e428dfbebc668",
+      "duration_seconds": 1.7298866213151927
+    },
     "c5cf78470b99f4246bf2b86deb2e348085a12968f41db134d6040f0612b4d223": {
       "path": "polskiflow/audio/flashcards/a1-wtorek-c5cf7847.m4a",
       "text": "wtorek",
@@ -1829,12 +2662,26 @@
       "sha256": "5281831383d9d8a2920d25a772c1774ed2dc90215625f59ed0a22ff96c867790",
       "duration_seconds": 1.0216780045351475
     },
+    "c649f10d70ba5cb3cff59d388297264a71646d0f255a34a7bd434213bd0e58e2": {
+      "path": "polskiflow/audio/flashcards/b1-graniczy-c649f10d.m4a",
+      "text": "graniczyć",
+      "transcript_sha256": "c649f10d70ba5cb3cff59d388297264a71646d0f255a34a7bd434213bd0e58e2",
+      "sha256": "4eb857d2ac92ff8d6bce57a4d5bd58e6b4cb5751bf6b80d939e3bc2d326cf494",
+      "duration_seconds": 1.0448979591836736
+    },
     "c697d2981bf416569a16cfbcdec1542b5398f3cc77d2b905819aa99c46ecf6f6": {
       "path": "polskiflow/audio/flashcards/a2-region-c697d298.m4a",
       "text": "region",
       "transcript_sha256": "c697d2981bf416569a16cfbcdec1542b5398f3cc77d2b905819aa99c46ecf6f6",
       "sha256": "8010dc95b04b0fad9324da0aa0e4c975971076fd8b78749d5537a82c7f4717e7",
       "duration_seconds": 0.4876190476190476
+    },
+    "c7d0fc8e85174ac97767ccff8656e72e9d4aee8c8e5823836bc7ee3f10ae2dee": {
+      "path": "polskiflow/audio/flashcards/b1-akapit-c7d0fc8e.m4a",
+      "text": "akapit",
+      "transcript_sha256": "c7d0fc8e85174ac97767ccff8656e72e9d4aee8c8e5823836bc7ee3f10ae2dee",
+      "sha256": "7f4bea75284556460eb76db9c285cd2d2a6d0a81e68ea53024cb6eea432c0944",
+      "duration_seconds": 0.8823582766439909
     },
     "c917d0fa5faee5f60dc7a052131c651eddd59a7d798689b9e89817946b1aec8a": {
       "path": "polskiflow/audio/flashcards/a1-przechodzi-c917d0fa.m4a",
@@ -1863,6 +2710,20 @@
       "transcript_sha256": "cb56eb137c83822cb16e05b8f58428501e453697b7474d4f6c005fc73e0bb464",
       "sha256": "bb3fb68923bd255624058163967b17d45da51652d7201ae467711222a188455c",
       "duration_seconds": 0.8707482993197279
+    },
+    "cb626aa871617bc8d263ce24591c0c0e4b3d19d56da97f57bef87a473ab3ad38": {
+      "path": "polskiflow/audio/flashcards/b1-podwy-ka-cb626aa8.m4a",
+      "text": "podwyżka",
+      "transcript_sha256": "cb626aa871617bc8d263ce24591c0c0e4b3d19d56da97f57bef87a473ab3ad38",
+      "sha256": "7a1e19bae5b470bf798f42f547523596992fc3956382e51b29825fca845b1e55",
+      "duration_seconds": 0.8591383219954648
+    },
+    "cc7fe532bec8edaf410d07d0ce17c62354810b0697ccdbe818846859f31fc3c5": {
+      "path": "polskiflow/audio/flashcards/b1-wiarygodny-cc7fe532.m4a",
+      "text": "wiarygodny",
+      "transcript_sha256": "cc7fe532bec8edaf410d07d0ce17c62354810b0697ccdbe818846859f31fc3c5",
+      "sha256": "c2af48c8b455393128d0f8a8ded6c187eaaea3fdcf64b68d524b322c8ed909ca",
+      "duration_seconds": 1.0216780045351475
     },
     "ccb711f092ac8ef1805b5045fab7e8a6189cb97ad04565e21b5fbcfc9e542e42": {
       "path": "polskiflow/audio/flashcards/a1-mama-ccb711f0.m4a",
@@ -1898,6 +2759,20 @@
       "transcript_sha256": "cfb84809e1e6b02ad7626256a9726fc8db4011fed6d0f0166d955425a20412d0",
       "sha256": "55049f0a1467410a58e164203a1ef98fdcf930d7980f0fb2230c6e887b9976cc",
       "duration_seconds": 1.5325170068027212
+    },
+    "cfce86887ebeb4c51307757c6ce2b784d93460d73bf1ade9c0309d4923250e51": {
+      "path": "polskiflow/audio/flashcards/b1-publikacja-cfce8688.m4a",
+      "text": "publikacja",
+      "transcript_sha256": "cfce86887ebeb4c51307757c6ce2b784d93460d73bf1ade9c0309d4923250e51",
+      "sha256": "6e141763521904a8ec74fe53934152e4a910baec0c82f23f9e3c2d677f749f18",
+      "duration_seconds": 1.0797278911564625
+    },
+    "cff405f07eb72311b529e3af4af3d3282ad6d13c72cfd81d126f4e5d1b9926c6": {
+      "path": "polskiflow/audio/flashcards/b1-gwara-cff405f0.m4a",
+      "text": "gwara",
+      "transcript_sha256": "cff405f07eb72311b529e3af4af3d3282ad6d13c72cfd81d126f4e5d1b9926c6",
+      "sha256": "567f3d25cf2f5d4e9d0d77892534f0eb73461762bd491a4ba4d8b12b3666bc99",
+      "duration_seconds": 0.6617687074829932
     },
     "d0607f7ad2628b2af9158dfba06ce87166e66b15bf68f8f358f9aa27ccb7c321": {
       "path": "polskiflow/audio/flashcards/a1-film-d0607f7a.m4a",
@@ -1948,6 +2823,13 @@
       "sha256": "fddc3505e61e92a9456101b6a6d1942cb73aaf397d35fcaa827bed63b81d80e3",
       "duration_seconds": 0.9636281179138322
     },
+    "d46456c58fafe742968582e051b528fd195d1f51e414309102508c59e656c875": {
+      "path": "polskiflow/audio/flashcards/b1-ekranizacja-d46456c5.m4a",
+      "text": "ekranizacja",
+      "transcript_sha256": "d46456c58fafe742968582e051b528fd195d1f51e414309102508c59e656c875",
+      "sha256": "59449349cf85effa0350640136bdbaa1f00bbec7bd349ca46d18548b570c954b",
+      "duration_seconds": 1.6021768707482993
+    },
     "d4a6262841fd2cdc644dc4c85c5036e404022b90ef9ac95adcc5b6c1253e9420": {
       "path": "polskiflow/audio/flashcards/a2-zg-asza-d4a62628.m4a",
       "text": "zgłaszać",
@@ -1976,6 +2858,20 @@
       "sha256": "d6dfa5546f6cba7d532475fda4651e7ff69e9a43960a08a0adcb23b0a7322b91",
       "duration_seconds": 1.4628571428571429
     },
+    "d70a3efc72415d547dca739788c8a1bc3d4a1bae89be72f9d6c9784f427fa46e": {
+      "path": "polskiflow/audio/flashcards/b1-wyr-nia-si-d70a3efc.m4a",
+      "text": "wyróżniać się",
+      "transcript_sha256": "d70a3efc72415d547dca739788c8a1bc3d4a1bae89be72f9d6c9784f427fa46e",
+      "sha256": "9d225519608d51ba53d5e2fe36e8560dd91bebce0ae9d04d42b8352710ee7360",
+      "duration_seconds": 1.3583673469387756
+    },
+    "d76cc2201140fa1d585855c248b07ab103241f2da7f3cdf43d7d4d619f8219e7": {
+      "path": "polskiflow/audio/flashcards/b1-wesprze-d76cc220.m4a",
+      "text": "wesprzeć",
+      "transcript_sha256": "d76cc2201140fa1d585855c248b07ab103241f2da7f3cdf43d7d4d619f8219e7",
+      "sha256": "7253318060e24acf55a7725c50255fbd147ffdac9ea6b16e5236ea23b92f2656",
+      "duration_seconds": 0.893968253968254
+    },
     "d795c49f944ec2faf6e83f80c6572459e1ecffd3914f374bfc544d2e32b19354": {
       "path": "polskiflow/audio/flashcards/a2-rozwi-zywa-d795c49f.m4a",
       "text": "rozwiązywać",
@@ -1983,12 +2879,26 @@
       "sha256": "bde718800b86068d7f4222e3a4580c6afbad4ebfa3906a82559404ca9a3a8de0",
       "duration_seconds": 1.0216780045351475
     },
+    "d7aa6a89136bfcf5d79427ecd1826eb098364bd6106aea8ef3ce172b804de364": {
+      "path": "polskiflow/audio/flashcards/b1-poprawi-d7aa6a89.m4a",
+      "text": "poprawić",
+      "transcript_sha256": "d7aa6a89136bfcf5d79427ecd1826eb098364bd6106aea8ef3ce172b804de364",
+      "sha256": "5716bd1b7a0d4be3ec62b20a6e8ab1284877f764476fd05e0584c1299058c4f1",
+      "duration_seconds": 0.9520181405895691
+    },
     "d8f68e6d6f27aa5f2a00218c08b6d350656aacd5d925e27250c103dd55cc883b": {
       "path": "polskiflow/audio/flashcards/a1-chory-d8f68e6d.m4a",
       "text": "chory",
       "transcript_sha256": "d8f68e6d6f27aa5f2a00218c08b6d350656aacd5d925e27250c103dd55cc883b",
       "sha256": "807f28477b801f12403e7636eb827a02e8e8679253a80212610cc72efbe5cc10",
       "duration_seconds": 0.37151927437641724
+    },
+    "d8fb9868aff3927c5375590b583bf2306d889dbaf5353ac7f5ca01dd7cd9f088": {
+      "path": "polskiflow/audio/flashcards/b1-charakter-d8fb9868.m4a",
+      "text": "charakter",
+      "transcript_sha256": "d8fb9868aff3927c5375590b583bf2306d889dbaf5353ac7f5ca01dd7cd9f088",
+      "sha256": "3b6eca72e4869b7c716cfcd08c8ff14de3b352edcb83c5f6438c785ecbcc3ad7",
+      "duration_seconds": 1.3003174603174603
     },
     "d9bbe80370493b95f155c26f3537d8de029ade986e67750e44fe5bf96cd645c0": {
       "path": "polskiflow/audio/flashcards/a1-warzywa-d9bbe803.m4a",
@@ -2018,12 +2928,33 @@
       "sha256": "6e9219bbddb0d0a703485f60384dd72db10a384052bb92f6b3f3325f7b3a38ab",
       "duration_seconds": 0.592108843537415
     },
+    "db163977c05a009fef9cb53c72435c7ecde2debd3890a26ef40ea05cb4445fd7": {
+      "path": "polskiflow/audio/flashcards/b1-przyk-ad-db163977.m4a",
+      "text": "przykład",
+      "transcript_sha256": "db163977c05a009fef9cb53c72435c7ecde2debd3890a26ef40ea05cb4445fd7",
+      "sha256": "68ecc741a4f88bb4b6dc3fe03e8b8de2ebe5c569c4bbff7c35be2fe8cd38a142",
+      "duration_seconds": 0.7778684807256235
+    },
     "db56f4fcf549d2888496e3f320fc6f583e4c857e7c8b9380ce3808bdb9cc35a0": {
       "path": "polskiflow/audio/flashcards/a2-napisa-db56f4fc.m4a",
       "text": "napisać",
       "transcript_sha256": "db56f4fcf549d2888496e3f320fc6f583e4c857e7c8b9380ce3808bdb9cc35a0",
       "sha256": "c3c80875a1317398badb57d3a81575189e57d77f42fa569498b82e3ee80a7ccb",
       "duration_seconds": 0.9868480725623583
+    },
+    "db81f3e312dae6fd83a97670faa9187fdb5b53997e8e371084ace6ade4554512": {
+      "path": "polskiflow/audio/flashcards/b1-regeneracja-db81f3e3.m4a",
+      "text": "regeneracja",
+      "transcript_sha256": "db81f3e312dae6fd83a97670faa9187fdb5b53997e8e371084ace6ade4554512",
+      "sha256": "6bf6d9c2dd5482d732125d45cfdad20c38afadffb9c7e84b856463dda2bd538b",
+      "duration_seconds": 1.3815873015873017
+    },
+    "dddba9caf0d85b3dde020c276541b0ac3b0679d93363c776d985bf3196b08b8b": {
+      "path": "polskiflow/audio/flashcards/b1-rozwi-zanie-dddba9ca.m4a",
+      "text": "rozwiązanie",
+      "transcript_sha256": "dddba9caf0d85b3dde020c276541b0ac3b0679d93363c776d985bf3196b08b8b",
+      "sha256": "1d4db08b096cc7817d745cf8136a3e613094a823daddbc594fc90212fa71fa2f",
+      "duration_seconds": 0.9171882086167801
     },
     "df3dfa385f3fc506713bba22aca718ea8cdf6b5904461ff254634e2835ebaff2": {
       "path": "polskiflow/audio/flashcards/a2-umowa-df3dfa38.m4a",
@@ -2046,6 +2977,13 @@
       "sha256": "7de1d6efe0d8fb7bf35b8079a0f854d52a1ffcbdfe011d6c9338d29124d9b439",
       "duration_seconds": 0.626938775510204
     },
+    "e0de0672076e7bc1f742b39db371de413afc87c97df506cc15bf1d05a2fc5c45": {
+      "path": "polskiflow/audio/flashcards/b1-zachowa-e0de0672.m4a",
+      "text": "zachować",
+      "transcript_sha256": "e0de0672076e7bc1f742b39db371de413afc87c97df506cc15bf1d05a2fc5c45",
+      "sha256": "787b88404e4d79e0cb9d7d441a0e08b3b484f61efaed27993c74057bd3fb05e0",
+      "duration_seconds": 0.9520181405895691
+    },
     "e254718ea61c438da682b26d5407c76bfb18d0dca19e9a466c15af53d3e4e0d4": {
       "path": "polskiflow/audio/flashcards/a1-z-polski-e254718e.m4a",
       "text": "z Polski",
@@ -2059,6 +2997,13 @@
       "transcript_sha256": "e2557b02ec7172c3b55bfd23ad7ffd426327f1a78bb34491c873e677b3846f59",
       "sha256": "1600bc109512b281e750e9873904048f41ffe09b1558deb6266e38f35f4b16ba",
       "duration_seconds": 0.8591383219954648
+    },
+    "e258407eec951c99e198b11e23af075fe26e258a820c8865eb9262c0d1277c64": {
+      "path": "polskiflow/audio/flashcards/b1-wysypia-si-e258407e.m4a",
+      "text": "wysypiać się",
+      "transcript_sha256": "e258407eec951c99e198b11e23af075fe26e258a820c8865eb9262c0d1277c64",
+      "sha256": "1b2e9ef80290842d449e25b6d1f0d39884d98c573c0e5bb28e3706c9db35775c",
+      "duration_seconds": 1.253877551020408
     },
     "e2ea356826a3276383fca63b9c665c80b4f5b7663e3e4efc0a3f24043b3bc23c": {
       "path": "polskiflow/audio/flashcards/a1-prosto-e2ea3568.m4a",
@@ -2081,12 +3026,33 @@
       "sha256": "9a1851e37f94f96f06b8489d05180dfc71376c40ca4194ecb1a9f777cf64f1f4",
       "duration_seconds": 1.6486167800453515
     },
+    "e451675be123de1ae1d275d67d6a593f62cf8a3a576c8d41bed5c65c231ad22f": {
+      "path": "polskiflow/audio/flashcards/b1-wa-ne-wydarzenie-e451675b.m4a",
+      "text": "ważne wydarzenie",
+      "transcript_sha256": "e451675be123de1ae1d275d67d6a593f62cf8a3a576c8d41bed5c65c231ad22f",
+      "sha256": "0e4d9508cda6728e43f84590b386fd5d8a69db34dc2ac6953ce7f3841913c478",
+      "duration_seconds": 1.7414965986394557
+    },
+    "e54806738adf5d9e31baa74fb978f254145f99a766e5b449221ab76ba653010c": {
+      "path": "polskiflow/audio/flashcards/b1-wed-ug-e5480673.m4a",
+      "text": "według",
+      "transcript_sha256": "e54806738adf5d9e31baa74fb978f254145f99a766e5b449221ab76ba653010c",
+      "sha256": "675067c7619ee2f9cbef2ab770825a1f6cdb5061f3a57d49ce07a1f6ce82954c",
+      "duration_seconds": 0.7546485260770975
+    },
     "e5753b68c4c3072f8bfdc536876c6f526f829ae20398fbaf7f9b0df00a4b7702": {
       "path": "polskiflow/audio/flashcards/a2-wsparcie-e5753b68.m4a",
       "text": "wsparcie",
       "transcript_sha256": "e5753b68c4c3072f8bfdc536876c6f526f829ae20398fbaf7f9b0df00a4b7702",
       "sha256": "bf365874610441f0eb040d2317be5c983db4cc3d38be499cb53139f2c88afdf6",
       "duration_seconds": 0.9636281179138322
+    },
+    "e624028a533cb2fcf906d429225b2bd858ef3c2fc026ebcad7c874151c1e16dc": {
+      "path": "polskiflow/audio/flashcards/b1-r-ni-si-od-e624028a.m4a",
+      "text": "różnić się od",
+      "transcript_sha256": "e624028a533cb2fcf906d429225b2bd858ef3c2fc026ebcad7c874151c1e16dc",
+      "sha256": "fc61cd2e189fed09e442aa339f7e04b854d4b2acf09913343f496c7bcbaec984",
+      "duration_seconds": 1.6021768707482993
     },
     "e637e3e8de4a32d0afa786f377e5e8f398536870238ba68c3b3578f052f86911": {
       "path": "polskiflow/audio/flashcards/a2-uzasadni-opini-e637e3e8.m4a",
@@ -2095,6 +3061,13 @@
       "sha256": "73481447613c5c2e522b7c930c9af9c487e80a27d72f6059d2100abc13624432",
       "duration_seconds": 1.6486167800453515
     },
+    "e6eedbb3cf7c371e4dd2709d35266f2610e0eb6da26776e31c232eb887cff344": {
+      "path": "polskiflow/audio/flashcards/b1-zwrot-koszt-w-e6eedbb3.m4a",
+      "text": "zwrot kosztów",
+      "transcript_sha256": "e6eedbb3cf7c371e4dd2709d35266f2610e0eb6da26776e31c232eb887cff344",
+      "sha256": "26ac7cf1f3f89a6ed86cefa0c3f9eceff5ebb7940834347f5d4b00ee88b1c30e",
+      "duration_seconds": 1.230657596371882
+    },
     "e723bb7ff0c6faa28809e1a03649969465cbb3786853503f1de55b2261ae1132": {
       "path": "polskiflow/audio/flashcards/a1-ko-e723bb7f.m4a",
       "text": "łóżko",
@@ -2102,12 +3075,26 @@
       "sha256": "54bd25dd89f5ff077e09bb190c99cbc774951147427743bc2f629e9414e94935",
       "duration_seconds": 0.603718820861678
     },
+    "e7657d6eb8306e9570f8530c59de1c1451472baa91d8c8abc637c44d8c6186a7": {
+      "path": "polskiflow/audio/flashcards/b1-przedstawienie-e7657d6e.m4a",
+      "text": "przedstawienie",
+      "transcript_sha256": "e7657d6eb8306e9570f8530c59de1c1451472baa91d8c8abc637c44d8c6186a7",
+      "sha256": "17238c555a7e4a366e11476f719a1650af0114329119484a3e13a25373c31c4e",
+      "duration_seconds": 1.0797278911564625
+    },
     "e8d1b9844031606684bcd5c10d762904e92f32309d3bfb85da9c1d3452374626": {
       "path": "polskiflow/audio/flashcards/a1-azienka-e8d1b984.m4a",
       "text": "łazienka",
       "transcript_sha256": "e8d1b9844031606684bcd5c10d762904e92f32309d3bfb85da9c1d3452374626",
       "sha256": "2ffea13b358b7d8a9a02cd69ed1c08773a1d31510794dd3a776f7f9f48a71eb2",
       "duration_seconds": 1.0913378684807256
+    },
+    "e910c860a57e5fdce6036094ff88077670a2343121beb2f844007d5d4462a948": {
+      "path": "polskiflow/audio/flashcards/b1-cel-e910c860.m4a",
+      "text": "cel",
+      "transcript_sha256": "e910c860a57e5fdce6036094ff88077670a2343121beb2f844007d5d4462a948",
+      "sha256": "20c5ff62140307baa3f560359ccbd1a4561b665d6d0d14acb44b0d85c12a5aec",
+      "duration_seconds": 0.18575963718820862
     },
     "ea7d3a2a9a6f569189a029f40b6e8101f831ed28cf1a92260dea725139625a4d": {
       "path": "polskiflow/audio/flashcards/a1-przedstawi-si-ea7d3a2a.m4a",
@@ -2129,6 +3116,13 @@
       "transcript_sha256": "eab9daeb9f717761af996767e158574b52da583fa5459975f204878a014b8df4",
       "sha256": "207c7f5e2e01d526888f30b6efbafe431da63a3559292c01814ddc2fa4c7e1be",
       "duration_seconds": 0.7314285714285714
+    },
+    "ebf340b0bd4eb1a2215c6b9882e6b7da7ef71e1502b62216ca4500e00a33c656": {
+      "path": "polskiflow/audio/flashcards/b1-zu-ycie-ebf340b0.m4a",
+      "text": "zużycie",
+      "transcript_sha256": "ebf340b0bd4eb1a2215c6b9882e6b7da7ef71e1502b62216ca4500e00a33c656",
+      "sha256": "a9c7a9afa4594e11834afd34c808f8313452af90835a35e6dd5b3e2cfc3bc1fc",
+      "duration_seconds": 0.8707482993197279
     },
     "ec1b587dc3f6591703ba136c140c6ebf16bce353b65b4709ad928b5c4d0e12f7": {
       "path": "polskiflow/audio/flashcards/a1-zaatwi-ec1b587d.m4a",
@@ -2172,6 +3166,13 @@
       "sha256": "74c654ebbbab7c7bf212d9bc168a15bc543ed442b2f881c56180b1eb1d5a5a77",
       "duration_seconds": 0.7198185941043084
     },
+    "eda8313b93829fad7a045bbe94645456f238edbe200cef7be33fffd50f2d0de6": {
+      "path": "polskiflow/audio/flashcards/b1-rozmowa-kwalifikacyjna-eda8313b.m4a",
+      "text": "rozmowa kwalifikacyjna",
+      "transcript_sha256": "eda8313b93829fad7a045bbe94645456f238edbe200cef7be33fffd50f2d0de6",
+      "sha256": "333d1b1e6c503ba2e4013a5c1d207b969a5c51e6779aa5da282ef97a7687fdac",
+      "duration_seconds": 1.9504761904761905
+    },
     "edc7edd07ccd81a094bfc9458acfe50b3e6ee6d4bc8167db031fd1a69defa030": {
       "path": "polskiflow/audio/flashcards/a2-wa-ny-edc7edd0.m4a",
       "text": "ważny",
@@ -2207,6 +3208,13 @@
       "sha256": "05d2e2f77b4b0d3b420ba1d46d0a3c85f4b8a23278673c0cbac5cff88b43e9c2",
       "duration_seconds": 0.18575963718820862
     },
+    "f0fcea664b456adfa5c8f29e25fd52aaf929b95a4fd7c66a22121cc956cc9325": {
+      "path": "polskiflow/audio/flashcards/b1-nieporozumienie-f0fcea66.m4a",
+      "text": "nieporozumienie",
+      "transcript_sha256": "f0fcea664b456adfa5c8f29e25fd52aaf929b95a4fd7c66a22121cc956cc9325",
+      "sha256": "364397cdfd85b595febb9cd0ab81b6c61e95e3fc4671ab386882eafd9b9696e4",
+      "duration_seconds": 1.4164172335600906
+    },
     "f11d235de6a3f6b283c4400c9425a5e9697f3067d5b64442934ea61b0d702e4d": {
       "path": "polskiflow/audio/flashcards/a1-drzwi-f11d235d.m4a",
       "text": "drzwi",
@@ -2235,6 +3243,13 @@
       "sha256": "ae902667fc7c2d4ad80a83044ebe4f659115c536bdd5defcf1c652a610652d67",
       "duration_seconds": 1.0797278911564625
     },
+    "f27a1074f846c69f2958f58415ebef776598c1c8fa626bef8fcf3ef9cfd5e2f2": {
+      "path": "polskiflow/audio/flashcards/b1-szanowa-czyje-granice-f27a1074.m4a",
+      "text": "szanować czyjeś granice",
+      "transcript_sha256": "f27a1074f846c69f2958f58415ebef776598c1c8fa626bef8fcf3ef9cfd5e2f2",
+      "sha256": "3759c8ac1bc10a6c88e511debe9dec62941b7508f59de9fa8bc1eef2d6c60feb",
+      "duration_seconds": 1.8343764172335602
+    },
     "f2b8f16d02b1ee911bc23b9085c907aebcd92ed2a96112d7295466af9ee6e702": {
       "path": "polskiflow/audio/flashcards/a2-za-atwi-spraw-f2b8f16d.m4a",
       "text": "załatwić sprawę",
@@ -2255,6 +3270,20 @@
       "transcript_sha256": "f3cb26788d90f63ced47ba693aeff7e9d240fa39d070f53ab393e101ba943fbd",
       "sha256": "30fdf68aee8c1e271ef0ccc7c43f7a7ccd83e415af114da4ef33c123b2915420",
       "duration_seconds": 0.7198185941043084
+    },
+    "f3f32fe03a69573f702fa4d80bbcd91228d0647db0fbc0f2fefe2a162788ccf4": {
+      "path": "polskiflow/audio/flashcards/b1-wynika-z-f3f32fe0.m4a",
+      "text": "wynikać z",
+      "transcript_sha256": "f3f32fe03a69573f702fa4d80bbcd91228d0647db0fbc0f2fefe2a162788ccf4",
+      "sha256": "e69b3781c4eb64a0dcbf516bf50a431ce67c38fc240e05d2990a445f9a4ea1f7",
+      "duration_seconds": 1.787936507936508
+    },
+    "f4923be5a4d87c58c69ae2b49fcd6b81baf29c95f8833dc84c7287dad8a2a661": {
+      "path": "polskiflow/audio/flashcards/b1-wsp-praca-f4923be5.m4a",
+      "text": "współpraca",
+      "transcript_sha256": "f4923be5a4d87c58c69ae2b49fcd6b81baf29c95f8833dc84c7287dad8a2a661",
+      "sha256": "d9cd729e6498d46923224b6ea26bf3ed6cdcd6a179c59a7899f35a2e5d321fc7",
+      "duration_seconds": 1.253877551020408
     },
     "f4e6960687f52aefb2ad8d9177b06b1bdf40e8528acb5d34c184f8ebb2717436": {
       "path": "polskiflow/audio/flashcards/a2-urz-d-f4e69606.m4a",
@@ -2298,6 +3327,13 @@
       "sha256": "aa93cd9667886f9ddf5302dc5d7e14c2848ec19c5365c61e3d0796d9432839c8",
       "duration_seconds": 1.0565079365079366
     },
+    "f7fcebc9880fbb3c80c89263a410cee1f90ce6bdc10649a2a20d690304c68cd4": {
+      "path": "polskiflow/audio/flashcards/b1-pog-bia-wiedz-f7fcebc9.m4a",
+      "text": "pogłębiać wiedzę",
+      "transcript_sha256": "f7fcebc9880fbb3c80c89263a410cee1f90ce6bdc10649a2a20d690304c68cd4",
+      "sha256": "23c79651a16ffbfe50271f7fecc78ae7106a1cc0ac0b7da3b1258642f26f145f",
+      "duration_seconds": 1.7066666666666668
+    },
     "f89e30bd01300622e5879b81a3946bef4f2d133c0e58bffe92dd7c64f6951888": {
       "path": "polskiflow/audio/flashcards/a2-rubryka-f89e30bd.m4a",
       "text": "rubryka",
@@ -2311,6 +3347,20 @@
       "transcript_sha256": "f9b4a63c21bdd8d82a59005f6e289d671770a7d20f9d3d7521241080dc3fd28c",
       "sha256": "3b08c8a1d7157efff23d50aa465ccde1b4d623fcddcfecfe72c897f527658d97",
       "duration_seconds": 0.9171882086167801
+    },
+    "f9cb1caa119e7703d2e2190e96abfb4e320b8ca12a3472d0a114cf9c0d6ff682": {
+      "path": "polskiflow/audio/flashcards/b1-g-wna-my-l-f9cb1caa.m4a",
+      "text": "główna myśl",
+      "transcript_sha256": "f9cb1caa119e7703d2e2190e96abfb4e320b8ca12a3472d0a114cf9c0d6ff682",
+      "sha256": "b3dd4bb9786b42c885560a54ce747fdbdf348593571e2e0711f96f9126838230",
+      "duration_seconds": 0.8359183673469388
+    },
+    "fa882155c518d30e8fd84fc0f9b3eb493b9295554eb879e3f93d9b4e6f86f77f": {
+      "path": "polskiflow/audio/flashcards/b1-odnawialny-fa882155.m4a",
+      "text": "odnawialny",
+      "transcript_sha256": "fa882155c518d30e8fd84fc0f9b3eb493b9295554eb879e3f93d9b4e6f86f77f",
+      "sha256": "c46ff5b62cd49d8f27942454a909f255158ce92d9f3823e810647b06395cfc6c",
+      "duration_seconds": 0.9636281179138322
     },
     "fbc5e2a3f2b89015e25f28eaeece8be5997d51d7a165e96ab926d1c2e88a7c0b": {
       "path": "polskiflow/audio/flashcards/a2-prognoza-pogody-fbc5e2a3.m4a",
@@ -2326,12 +3376,33 @@
       "sha256": "b1979398e6a01489da7502eae581239e466736a8242f3ab51fceaecfa116ddd5",
       "duration_seconds": 1.172607709750567
     },
+    "fc07d5167c58dcb3f44f82e918ce12bebf6ffe879678863899a085dec0e08f59": {
+      "path": "polskiflow/audio/flashcards/b1-przejecha-fc07d516.m4a",
+      "text": "przejechać",
+      "transcript_sha256": "fc07d5167c58dcb3f44f82e918ce12bebf6ffe879678863899a085dec0e08f59",
+      "sha256": "49d7bc83a0fd5234abb134ede05a6d5e819de341bad16e678cbb8adab200bc35",
+      "duration_seconds": 0.7546485260770975
+    },
     "fccf611a1f19c87f1b34a015c4ebc66e98f4619ef0518cdc3bfdd85c8cf2c55e": {
       "path": "polskiflow/audio/flashcards/a2-przygotowa-fccf611a.m4a",
       "text": "przygotować",
       "transcript_sha256": "fccf611a1f19c87f1b34a015c4ebc66e98f4619ef0518cdc3bfdd85c8cf2c55e",
       "sha256": "ab5de683d3ecf8446ebc39125f804e33acba39cdd0157d2a458aef831923fcd2",
       "duration_seconds": 0.9636281179138322
+    },
+    "fd9bcfcefc34a5e865202ef6de9b2f851851bfe3cfb94c017686596a7dd3fd8a": {
+      "path": "polskiflow/audio/flashcards/b1-ponownie-wykorzysta-fd9bcfce.m4a",
+      "text": "ponownie wykorzystać",
+      "transcript_sha256": "fd9bcfcefc34a5e865202ef6de9b2f851851bfe3cfb94c017686596a7dd3fd8a",
+      "sha256": "69a360c335129a478146346cb62cf0a851bb359f19fc166a2cfefc611606d66f",
+      "duration_seconds": 1.7647165532879818
+    },
+    "fdd064a20955e4cae6ab09cae85269e2a40a71b2651aa108da02513657c0a436": {
+      "path": "polskiflow/audio/flashcards/b1-wspomina-fdd064a2.m4a",
+      "text": "wspominać",
+      "transcript_sha256": "fdd064a20955e4cae6ab09cae85269e2a40a71b2651aa108da02513657c0a436",
+      "sha256": "3bf21fc26cff44527eb001df598e8f256f2f6760ec93371004640beeec36941c",
+      "duration_seconds": 1.0913378684807256
     },
     "fe7464bc17ff005b8b229542f86311f0dfb609bd940efda88d539484f42f87d3": {
       "path": "polskiflow/audio/flashcards/a1-apteka-fe7464bc.m4a",
@@ -2353,6 +3424,13 @@
       "transcript_sha256": "ffb7ec1e6d0aec5afd3cb8d6763a586de5c9b05eddd9746c0d2330259a363b3e",
       "sha256": "a69d325855d6a6b53e92084e9a42bd1a7b297235c9901fb69da7299760705145",
       "duration_seconds": 0.603718820861678
+    },
+    "ffe7f3e7e7d8cc2d6f57191c43b6ca929031549613f16eb0c52960c226d4d30a": {
+      "path": "polskiflow/audio/flashcards/b1-uzasadni-ffe7f3e7.m4a",
+      "text": "uzasadnić",
+      "transcript_sha256": "ffe7f3e7e7d8cc2d6f57191c43b6ca929031549613f16eb0c52960c226d4d30a",
+      "sha256": "65a26650ccdf00af30d9ca7a76bfdb57f30879a71c14586053cfa6aa879ce3b7",
+      "duration_seconds": 1.0332879818594105
     }
   }
 }
