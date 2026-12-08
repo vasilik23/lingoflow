@@ -63,7 +63,7 @@
 <script src="{% static 'polskiflow/lesson-partial.js' %}?shell={{ pwa_shell_version }}" defer></script>
 <script>
   (function () {
-  const ui = (typeof window !== "undefined" && window.PolskiFlowI18n?.t) || ((text, ...values) => Array.isArray(text) ? text.map((part, i) => part + (values[i] ?? "")).join("") : text);
+  const ui = (text, ...values) => (typeof window !== "undefined" && window.PolskiFlowI18n?.t) ? window.PolskiFlowI18n.t(text, ...values) : (Array.isArray(text) ? text.map((part, i) => part + (values[i] ?? "")).join("") : text);
 
     function initBuilder(root) {
       const form = root.querySelector?.("[data-sentence-builder]");

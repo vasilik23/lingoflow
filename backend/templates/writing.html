@@ -97,7 +97,7 @@
   <script src="{% static 'polskiflow/ai-writing.js' %}?shell={{ pwa_shell_version }}" defer></script>
   <script>
     (function () {
-  const ui = (typeof window !== "undefined" && window.PolskiFlowI18n?.t) || ((text, ...values) => Array.isArray(text) ? text.map((part, i) => part + (values[i] ?? "")).join("") : text);
+  const ui = (text, ...values) => (typeof window !== "undefined" && window.PolskiFlowI18n?.t) ? window.PolskiFlowI18n.t(text, ...values) : (Array.isArray(text) ? text.map((part, i) => part + (values[i] ?? "")).join("") : text);
 
       const select = document.querySelector("#writing-prompt");
       const panels = Array.from(document.querySelectorAll("[data-writing-prompt]"));
