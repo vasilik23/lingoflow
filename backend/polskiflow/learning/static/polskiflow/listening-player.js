@@ -3,7 +3,14 @@
   let active = null;
   const players = [];
   const unavailable = () => ui('Не удалось воспроизвести аудио. Попробуй ещё раз.');
+  const stopSpeech = () => {
+    try {
+      window.PolskiFlowAudioSession?.stopSpeech?.();
+      window.speechSynthesis?.cancel?.();
+    } catch (_) {}
+  };
   const cancel = message => {
+    stopSpeech();
     if (!active) return;
     const attempt = active;
     active = null;
@@ -26,6 +33,7 @@
         section.querySelectorAll('input[type="radio"]').forEach(input => { input.disabled = section.hidden; });
         if (section.hidden) {
           if (active && section.contains(active.audio)) cancel(ui('Воспроизведение остановлено'));
+          stopSpeech();
           section.querySelectorAll('audio').forEach(audio => audio.pause());
         }
       });
@@ -120,8 +128,50 @@
       });
     });
   }
+  document.querySelectorAll('[data-speech-player]').forEach(player => {
+    const linesEl = document.getElementById(player.dataset.linesId || '');
+    const status = player.querySelector('[data-speech-status]');
+    const playBtn = player.querySelector('[data-speech-play]');
+    const stopBtn = player.querySelector('[data-speech-stop]');
+    const rate = player.querySelector('[data-speech-rate]');
+    if (!linesEl || !playBtn || !stopBtn) return;
+    let lines = [];
+    try { lines = JSON.parse(linesEl.textContent || '[]'); } catch (_) { lines = []; }
+    if (!lines.length || typeof window.speechSynthesis === 'undefined' || typeof window.SpeechSynthesisUtterance === 'undefined') return;
+    player.hidden = false;
+    players.push({status, stop: stopBtn});
+    playBtn.addEventListener('click', () => {
+      cancel(ui('Воспроизведение остановлено'));
+      const utterance = new window.SpeechSynthesisUtterance(lines.join(' '));
+      utterance.lang = 'pl-PL';
+      utterance.rate = Number(rate?.value || 1);
+      stopBtn.disabled = false;
+      if (status) status.textContent = ui('Аудио загружается…');
+      utterance.onstart = () => { if (status) status.textContent = ui('Воспроизведение: ') + ui('весь диалог'); };
+      utterance.onend = () => {
+        if (status) status.textContent = ui('Готово к воспроизведению');
+        stopBtn.disabled = true;
+      };
+      utterance.onerror = () => {
+        if (status) status.textContent = unavailable();
+        stopBtn.disabled = true;
+      };
+      try {
+        window.PolskiFlowAudioSession?.prepareSpeech?.(utterance);
+        window.speechSynthesis.speak(utterance);
+      } catch (_) {
+        if (status) status.textContent = unavailable();
+        stopBtn.disabled = true;
+      }
+    });
+    stopBtn.addEventListener('click', () => {
+      stopSpeech();
+      if (status) status.textContent = ui('Воспроизведение остановлено');
+      stopBtn.disabled = true;
+    });
+  });
   window.addEventListener('pagehide', () => {
     cancel(ui('Готово к воспроизведению'));
-    players.forEach(({status, stop}) => { status.textContent = ui('Готово к воспроизведению'); stop.disabled = true; });
+    players.forEach(({status, stop}) => { if (status) status.textContent = ui('Готово к воспроизведению'); if (stop) stop.disabled = true; });
   });
 })();
