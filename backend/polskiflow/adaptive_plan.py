@@ -18,6 +18,8 @@ def _latest_weak_lesson(recent_completion_results, lesson_map):
         plan_date = row.get("plan_date") or ""
         if not lesson_id or lesson_id not in lesson_map or total <= 0 or known is None:
             continue
+        if not lesson_map[lesson_id].get("title"):
+            continue
         prev = latest_by_lesson.get(lesson_id)
         if prev is None or plan_date >= prev["plan_date"]:
             latest_by_lesson[lesson_id] = {
