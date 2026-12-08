@@ -138,6 +138,27 @@ class DiagnosticViewTests(TestCase):
         self.auth_patch.start()
         self.addCleanup(self.auth_patch.stop)
 
+    def test_both_parts_remain_in_the_same_form_without_javascript(self):
+        page = self.client.get("/diagnostic/")
+        self.assertContains(page, 'data-diagnostic-switch hidden')
+        self.assertContains(page, 'data-diagnostic-next hidden')
+        self.assertContains(page, 'data-diagnostic-stage="self" aria-labelledby=')
+        self.assertContains(page, 'data-diagnostic-stage="checks" aria-labelledby=')
+        self.assertContains(page, 'diagnostic-stages.js')
+        html = page.content.decode()
+        first, second = html.index('data-diagnostic-stage="self"'), html.index('data-diagnostic-stage="checks"')
+        self.assertLess(first, html.index('name="mediation"'))
+        self.assertLess(html.index('name="mediation"'), second)
+        self.assertLess(second, html.index('name="check_8"'))
+
+    def test_recommendation_actions_come_before_collapsed_breakdown(self):
+        page = self.client.post("/diagnostic/", diagnostic_post())
+        self.assertContains(page, 'class="diagnostic-result-details"', count=2)
+        self.assertNotContains(page, 'class="diagnostic-result-details" open')
+        html = page.content.decode()
+        self.assertLess(html.index('value="apply-level"'), html.index('class="diagnostic-result-details"'))
+        self.assertContains(page, "Твоя карта навыков")
+
     def test_page_is_discoverable_from_practice_hub_and_describes_limitations(self):
         practice = self.client.get("/practice/")
         page = self.client.get("/diagnostic/")

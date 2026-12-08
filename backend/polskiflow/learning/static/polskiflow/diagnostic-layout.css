@@ -1,0 +1,108 @@
+.diagnostic-screen .diagnostic-stage-switch {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .35rem;
+  padding: .3rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-control);
+  background: var(--surface-soft);
+}
+.diagnostic-screen .diagnostic-stage-switch > button {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: .4rem;
+  width: 100%;
+  margin: 0;
+  min-width: 0;
+  min-height: 44px;
+  padding: .35rem .45rem;
+  border-radius: var(--radius-control);
+  text-align: start;
+  line-height: 1.25;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.diagnostic-stage-switch > button > span {
+  flex: none;
+  border-radius: 50%;
+  min-inline-size: 1.5rem;
+  padding: .2rem;
+  text-align: center;
+  background: var(--surface-soft);
+  color: var(--primary-dark);
+}
+.diagnostic-stage-switch > button[aria-current="step"] {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+  color: var(--primary-dark);
+}
+.diagnostic-screen .diagnostic-stage {
+  display: grid;
+  gap: .65rem;
+  min-width: 0;
+}
+.diagnostic-screen :is(.diagnostic-stage, .diagnostic-stage-switch, [data-diagnostic-next])[hidden] {
+  display: none;
+}
+.diagnostic-stage :is(h2, .diagnostic-instruction) {
+  margin: 0;
+}
+.diagnostic-stage h2 {
+  font-size: clamp(1.15rem, 3.6vw, 1.5rem);
+}
+.diagnostic-stage .diagnostic-mode {
+  gap: .5rem 1rem;
+  padding: .7rem;
+}
+.diagnostic-stage .diagnostic-mode select {
+  min-height: 44px;
+  min-width: 0;
+  padding-block: .4rem;
+}
+.diagnostic-stage .diagnostic-check {
+  padding: .65rem .7rem;
+  gap: .3rem;
+}
+.diagnostic-stage .diagnostic-check label {
+  min-height: 44px;
+}
+.diagnostic-stage .diagnostic-check legend {
+  margin-bottom: .3rem;
+}
+.diagnostic-stage :is([data-diagnostic-next], .diagnostic-submit) {
+  margin: 0;
+  min-height: 44px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.diagnostic-screen .diagnostic-result-details {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-control);
+  background: var(--surface-soft);
+  padding-inline: .7rem;
+}
+.diagnostic-result-details > summary {
+  min-height: 44px;
+  align-content: center;
+  padding-block: .35rem;
+  cursor: pointer;
+  font-weight: 650;
+}
+.diagnostic-result-details[open] {
+  padding-block-end: .65rem;
+}
+.diagnostic-result-details .diagnostic-checked-summary {
+  border-top: 0;
+}
+.diagnostic-screen :is(.diagnostic-result-details, .diagnostic-stage, .diagnostic-mode label) {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 420px) {
+  .diagnostic-screen .practice-screen-header {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+  .diagnostic-screen .practice-screen-icon {
+    display: none;
+  }
+}
