@@ -1,0 +1,70 @@
+{% load i18n %}
+{% url 'learn-hub' as lessons_url %}
+{% url 'practice-hub' as practice_url %}
+{% with copy=study_mode.copy lesson=study_state.next_lesson due=study_state.due_lessons.0 exercise=study_state.next_interactive %}
+<section class="card study-today-card today-focus-card">
+  {% if study_state.unavailable %}
+    <p role="status" class="data-notice">{{ copy.learn_progress_unavailable }}</p>
+    <a class="primary-button" data-study-today-primary href="{{ lessons_url }}">{{ copy.back_to_lessons }} {% include 'components/icon.html' with name='arrow' %}</a>
+  {% elif due %}
+    <div class="study-feature-heading">
+      <span class="task-icon" aria-hidden="true">{% include 'components/icon.html' with name='repeat' %}</span>
+      <div class="daily-copy"><h2 id="study-review-today-title">{{ copy.review_today }}</h2></div>
+    </div>
+    <a class="primary-button" data-study-today-primary href="{{ due.review_url|default:practice_url }}" aria-describedby="study-review-today-title">{{ copy.review }} · {{ study_state.due_lessons|length }} {% include 'components/icon.html' with name='arrow' %}</a>
+  {% elif lesson %}
+    <div class="study-feature-heading">
+      <span class="task-icon" aria-hidden="true">{% include 'components/icon.html' with name='speak' %}</span>
+      <div class="daily-copy">
+        <p class="eyebrow">{{ copy.next_lesson }}{% if lesson.level %} · {{ lesson.level }}{% endif %}</p>
+        <h2 id="study-next-title">{{ lesson.title }}</h2>
+      </div>
+    </div>
+    <a class="primary-button" data-study-today-primary href="{{ lesson.continue_url|default:lesson.url }}" aria-describedby="study-next-title">{% if lesson.progress_started %}{{ copy.continue }}{% else %}{{ copy.start }}{% endif %} {% include 'components/icon.html' with name='arrow' %}</a>
+    {% if lesson.summary %}<p class="muted study-today-hint">{{ lesson.summary }}</p>{% endif %}
+  {% elif exercise %}
+    <div class="study-feature-heading">
+      <span class="task-icon" aria-hidden="true">{% include 'components/icon.html' with name=exercise.icon %}</span>
+      <div class="daily-copy">
+        <p class="eyebrow">{{ exercise.eyebrow }}{% if exercise.level %} · {{ exercise.level }}{% endif %}</p>
+        {% if exercise.all_completed %}
+          <h2 id="study-next-interactive-title">{{ copy.all_done }}</h2>
+        {% else %}
+          <h2 id="study-next-interactive-title">{{ exercise.exercise_title }}: {{ exercise.lesson_title }}</h2>
+        {% endif %}
+      </div>
+    </div>
+    <a class="primary-button" data-study-today-primary href="{{ exercise.url }}" aria-describedby="study-next-interactive-title" data-today-interactive-cta>{{ exercise.cta }} {% include 'components/icon.html' with name='arrow' %}</a>
+    {% if exercise.all_completed %}
+      <p class="muted study-today-hint">{{ exercise.summary }}</p>
+    {% else %}
+      <p class="muted study-today-hint">{{ copy.all_done }} {{ exercise.progress_label }}.</p>
+    {% endif %}
+  {% else %}
+    <h2>{{ copy.all_done }}</h2>
+    <a class="primary-button" data-study-today-primary href="{{ lessons_url }}">{{ copy.back_to_lessons }} {% include 'components/icon.html' with name='arrow' %}</a>
+  {% endif %}
+</section>
+{% if not study_state.unavailable %}
+  {% if due and lesson %}
+    <a class="study-today-secondary" data-study-today-alternative href="{{ lesson.continue_url|default:lesson.url }}">
+      <span class="task-icon" aria-hidden="true">{% include 'components/icon.html' with name='book' %}</span>
+      <span>
+        <small>{{ copy.next_lesson }}{% if lesson.level %} · {{ lesson.level }}{% endif %}</small>
+        <strong id="study-next-title">{{ lesson.title }}</strong>
+      </span>
+      {% include 'components/icon.html' with name='chevron' %}
+    </a>
+  {% elif not due and not lesson and exercise %}
+    <a class="compact-button secondary-link study-today-back" href="{{ lessons_url }}">{{ copy.back_to_lessons }} {% include 'components/icon.html' with name='chevron' %}</a>
+  {% endif %}
+  {% if study_state.progress_summary or not due and study_state.upcoming_lessons %}
+    <footer class="study-today-meta">
+      {% if study_state.progress_summary %}<p class="study-progress-summary">{{ study_state.progress_summary }}</p>{% endif %}
+      {% if not due and study_state.upcoming_lessons %}
+        <p>{{ copy.review_on }}: <time datetime="{{ study_state.upcoming_lessons.0.due|date:'Y-m-d' }}">{{ study_state.upcoming_lessons.0.due|date:"SHORT_DATE_FORMAT" }}</time></p>
+      {% endif %}
+    </footer>
+  {% endif %}
+{% endif %}
+{% endwith %}
