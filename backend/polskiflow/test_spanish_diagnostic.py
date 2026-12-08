@@ -1,0 +1,67 @@
+from unittest.mock import patch
+
+from django.test import TestCase, override_settings
+from django.urls import reverse
+
+from polskiflow.auth import ACCESS_COOKIE, SupabaseUser
+from polskiflow.spanish_diagnostic import QUESTIONS, evaluate_spanish_diagnostic
+
+
+@override_settings(
+    STUDY_LANGUAGE_SWITCH_ENABLED=True,
+    SPANISH_CAFE_PILOT_OPEN_TO_LEARNERS=True,
+    STUDY_ACCOUNT_SYNC_ENABLED=False,
+)
+class SpanishDiagnosticTests(TestCase):
+    def test_evaluation_recommends_a1_a2_b1_and_b2_accurately(self):
+        all_wrong = {q.id: (q.correct + 1) % 3 for q in QUESTIONS}
+        self.assertEqual(evaluate_spanish_diagnostic(all_wrong)["recommended_level"], "A1")
+
+        a1_only = {**all_wrong, "q1": QUESTIONS[0].correct, "q2": QUESTIONS[1].correct}
+        self.assertEqual(evaluate_spanish_diagnostic(a1_only)["recommended_level"], "A2")
+
+        up_to_a2 = {**a1_only, "q3": QUESTIONS[2].correct, "q4": QUESTIONS[3].correct}
+        self.assertEqual(evaluate_spanish_diagnostic(up_to_a2)["recommended_level"], "B1")
+
+        all_right = {q.id: q.correct for q in QUESTIONS}
+        res_b2 = evaluate_spanish_diagnostic(all_right)
+        self.assertEqual(res_b2["recommended_level"], "B2")
+        self.assertEqual(res_b2["score"], 8)
+
+    def test_polish_user_redirects_to_polish_diagnostic(self):
+        user = SupabaseUser("u-pl-diag", "pl@example.com", study_language="pl")
+        self.client.cookies[ACCESS_COOKIE] = "token-pl"
+        with patch("polskiflow.auth.authenticate_access_token", return_value=user):
+            res = self.client.get(reverse("spanish-diagnostic"))
+            self.assertRedirects(res, reverse("diagnostic"), fetch_redirect_response=False)
+
+    def test_spanish_diagnostic_get_post_and_nav_link_across_locales(self):
+        user = SupabaseUser("u-es-diag", "es@example.com", study_language="es")
+        self.client.cookies[ACCESS_COOKIE] = "token-es"
+        with patch("polskiflow.auth.authenticate_access_token", return_value=user):
+            learn = self.client.get(reverse("learn-hub"))
+            self.assertContains(learn, 'data-spanish-diagnostic-entry')
+
+            for locale, heading in (
+                ("ru", "Диагностика испанского"),
+                ("pl", "Diagnostyka hiszpańskiego"),
+                ("en", "Spanish level check"),
+            ):
+                with self.subTest(locale=locale):
+                    self.client.cookies["django_language"] = locale
+                    page = self.client.get(reverse("spanish-diagnostic"))
+                    self.assertEqual(page.status_code, 200)
+                    self.assertContains(page, heading)
+                    self.assertContains(page, "data-spanish-diagnostic-form")
+
+            # Incomplete submission shows notice
+            inc = self.client.post(reverse("spanish-diagnostic"), {"q1": str(QUESTIONS[0].correct)})
+            self.assertEqual(inc.status_code, 200)
+            self.assertContains(inc, "data-spanish-diagnostic-form")
+
+            # Complete submission recommends B2
+            payload = {q.id: str(q.correct) for q in QUESTIONS}
+            done = self.client.post(reverse("spanish-diagnostic"), payload)
+            self.assertEqual(done.status_code, 200)
+            self.assertContains(done, 'data-recommended-level="B2"')
+            self.assertContains(done, f'href="{reverse("learn-hub")}?level=B2"')
