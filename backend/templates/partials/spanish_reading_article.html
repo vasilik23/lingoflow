@@ -1,0 +1,41 @@
+<section class="card spanish-reading-article" aria-labelledby="spanish-reading-title">
+  <div class="spanish-reading-card-meta">
+    <p class="spanish-reading-subtitle">{{ reading.title }}</p>
+    <span class="lesson-session-meta">{% include 'components/icon.html' with name='clock' %} ~{{ reading.read_minutes }} {{ copy.minutes }}</span>
+    {% if completed %}<span class="pill is-done" data-reading-completed>{{ copy.completed_badge }}</span>{% endif %}
+  </div>
+
+  <div class="spanish-reading-audio" data-es-speech-player data-unavailable="{{ copy.speech_unavailable }}" data-play-label="{{ copy.listen }}" data-stop-label="{{ copy.stop }}" hidden>
+    <button type="button" class="compact-button secondary" data-es-speech-toggle>
+      {% include 'components/icon.html' with name='audio' %}
+      <span data-es-speech-label>{{ copy.listen }}</span>
+    </button>
+    <div class="spanish-reading-rate" role="group" aria-label="{{ copy.playback_speed }}">
+      <button type="button" class="compact-button secondary" data-es-speech-rate="1" aria-pressed="true">{{ copy.speed_normal }}</button>
+      <button type="button" class="compact-button secondary" data-es-speech-rate="0.85" aria-pressed="false">{{ copy.speed_slow }}</button>
+    </div>
+    <p class="muted" data-es-speech-status role="status" hidden></p>
+  </div>
+
+  <div class="spanish-reading-body" lang="es" data-es-speech-text>
+    {% for paragraph in reading.paragraphs %}
+      <p>{{ paragraph }}</p>
+    {% endfor %}
+  </div>
+
+  <details class="exercise-support spanish-reading-glossary">
+    <summary>
+      {% include 'components/icon.html' with name='words' %}
+      <strong>{{ copy.glossary_title }} · {{ reading.glossary|length }}</strong>
+      {% include 'components/icon.html' with name='chevron' %}
+    </summary>
+    <dl class="spanish-glossary-list">
+      {% for entry in reading.glossary %}
+        <div class="spanish-glossary-row">
+          <dt lang="es">{{ entry.term }}</dt>
+          <dd>{{ entry.translation }}</dd>
+        </div>
+      {% endfor %}
+    </dl>
+  </details>
+</section>
