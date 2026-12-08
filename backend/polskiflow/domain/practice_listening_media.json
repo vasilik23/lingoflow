@@ -51,6 +51,42 @@
       "transcript_sha256": "3f0513a0ed67ada5c14a55e9b844f5e637b2b19df790fb0fd961a29e8c92c919",
       "sha256": "43039239d0e885411565ed0ed0ab163b7e651e06922ac0fca3846ccc8989c171",
       "duration_seconds": 31.544308390022675
+    },
+    "a1-bakery-order-full": {
+      "path": "polskiflow/audio/practice/a1-bakery-order-full.m4a",
+      "transcript_sha256": "7c807675d34e07245a87a881108af324ebcd5b7b7f9bb0f66c78b95d7f948222",
+      "sha256": "e1d50dd1d71c5ac5a75b4f7ececfc799d707450f68be65891d4f0e0b7dfe1904",
+      "duration_seconds": 17.507845804988662
+    },
+    "a2-dentist-reschedule-full": {
+      "path": "polskiflow/audio/practice/a2-dentist-reschedule-full.m4a",
+      "transcript_sha256": "6f6b2dd3a9001466a9a0151f8426a16a64332b5cebadcc5a09f61efa7407be6a",
+      "sha256": "ed009bd6841fc533fb2b26894a540f64a990a734a4e2999591b619cb98f2e4c2",
+      "duration_seconds": 26.377868480725624
+    },
+    "b1-library-membership-full": {
+      "path": "polskiflow/audio/practice/b1-library-membership-full.m4a",
+      "transcript_sha256": "7ede5f568d1b93579a2d3325c5a9a1faf20a43ff99aedc4d9f8ef99c5dc01e16",
+      "sha256": "0d513f6866a669fb91a60c09ac5b28cf5b5eac832bf30a3d89990c2fb59d69c6",
+      "duration_seconds": 26.865487528344673
+    },
+    "b2-urban-trees-consultation-full": {
+      "path": "polskiflow/audio/practice/b2-urban-trees-consultation-full.m4a",
+      "transcript_sha256": "d53eca3ca7eb842d1706a4e87a78e3135cbc2313a8d31f4358e87a8149ac3dc1",
+      "sha256": "6ecaa09b52d8b2ff2f537a2c686c8ba9cdd848ecaa51db056638534c253b2acb",
+      "duration_seconds": 32.15963718820862
+    },
+    "c1-energy-transition-debate-full": {
+      "path": "polskiflow/audio/practice/c1-energy-transition-debate-full.m4a",
+      "transcript_sha256": "daa89705f5f0d6cd62bb2e4fd6c25fada7fb28f2cde80cd4c74588021df395ad",
+      "sha256": "0acd49ac27157812090003ff0a94189ab2d04da0c0cb862fb46d64e1e798f75d",
+      "duration_seconds": 41.40117913832199
+    },
+    "c2-editorial-ethics-panel-full": {
+      "path": "polskiflow/audio/practice/c2-editorial-ethics-panel-full.m4a",
+      "transcript_sha256": "3b47bc76867e8bc8b65aa1f8ed8125ead2312ff7f0964191a3d981b90e942615",
+      "sha256": "9e2943350c5390f4fd9f013031bbbacfab7f3f2abc39c0d3a2f496358600e49b",
+      "duration_seconds": 38.67283446712018
     }
   }
 }

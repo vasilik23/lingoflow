@@ -117,7 +117,26 @@
       render();
     }
 
-    function speakPolishWord(text) {
+    let activeCardAudio = null;
+
+    function speakPolishWord(text, audioUrl) {
+      if (activeCardAudio) {
+        try { activeCardAudio.pause(); activeCardAudio.currentTime = 0; } catch (e) {}
+        activeCardAudio = null;
+      }
+      if (audioUrl && typeof window !== "undefined" && typeof window.Audio === "function") {
+        try {
+          const audio = new window.Audio(audioUrl);
+          activeCardAudio = audio;
+          const playPromise = audio.play();
+          if (playPromise && typeof playPromise.catch === "function") {
+            playPromise.catch(function () { speakPolishWord(text, ""); });
+          }
+          return;
+        } catch (error) {
+          // Fall back to Web Speech below.
+        }
+      }
       if (!text || typeof window === "undefined" || !("speechSynthesis" in window) || !window.SpeechSynthesisUtterance) return;
       try {
         window.speechSynthesis.cancel();
@@ -135,18 +154,19 @@
       if (!card || card.dataset.audioReady) return;
       card.dataset.audioReady = "true";
       const word = card.getAttribute("data-word") || "";
+      const audioUrl = card.getAttribute("data-audio-url") || "";
       const button = card.querySelector("[data-flashcard-speak]");
       if (button) {
-        if (!("speechSynthesis" in window)) {
+        if (!audioUrl && !("speechSynthesis" in window)) {
           button.hidden = true;
         } else {
-          button.addEventListener("click", function () { speakPolishWord(word); });
+          button.addEventListener("click", function () { speakPolishWord(word, audioUrl); });
         }
       }
-      if (isSwap && card.getAttribute("data-revealed") === "true" && word) {
+      if (isSwap && card.getAttribute("data-revealed") === "true" && (word || audioUrl)) {
         let muted = false;
         try { muted = window.localStorage.getItem("lingoflow-flashcard-autoplay") === "off"; } catch (error) {}
-        if (!muted) speakPolishWord(word);
+        if (!muted) speakPolishWord(word, audioUrl);
       }
     }
 

@@ -1457,7 +1457,11 @@ def listening_practice(request: HttpRequest) -> HttpResponse:
         for q in LISTENING_C1["questions"]
     )
     c1_submitted = submitted and any(c1_answers.values())
-    c1_listening = {**LISTENING_C1, "questions": c1_questions, "media": {}}
+    c1_listening = {
+        **LISTENING_C1,
+        "questions": c1_questions,
+        "media": media_urls("c1-energy-transition-debate", LISTENING_C1),
+    }
 
     c2_answers = {q["id"]: request.POST.get(q["id"], "") for q in LISTENING_C2["questions"]}
     c2_questions = tuple(
@@ -1465,7 +1469,11 @@ def listening_practice(request: HttpRequest) -> HttpResponse:
         for q in LISTENING_C2["questions"]
     )
     c2_submitted = submitted and any(c2_answers.values())
-    c2_listening = {**LISTENING_C2, "questions": c2_questions, "media": {}}
+    c2_listening = {
+        **LISTENING_C2,
+        "questions": c2_questions,
+        "media": media_urls("c2-editorial-ethics-panel", LISTENING_C2),
+    }
 
     word_submitted = submitted and any(answers.values())
     active_section = request.POST.get("active_section", "")

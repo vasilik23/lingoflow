@@ -11,6 +11,12 @@ _MEDIA_KEYS = {
     "travel-dialogue": "dialogue",
     "neighbourhood-message": "b1",
     "hybrid-work-message": "b2",
+    "a1-bakery-order": "a1-bakery-order",
+    "a2-dentist-reschedule": "a2-dentist-reschedule",
+    "b1-library-membership": "b1-library-membership",
+    "b2-urban-trees-consultation": "b2-urban-trees-consultation",
+    "c1-energy-transition-debate": "c1-energy-transition-debate",
+    "c2-editorial-ethics-panel": "c2-editorial-ethics-panel",
 }
 
 

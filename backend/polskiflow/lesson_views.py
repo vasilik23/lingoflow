@@ -247,13 +247,17 @@ def _flashcard_context(
     score: int,
     revealed: bool,
 ) -> dict:
+    from polskiflow.domain.flashcard_audio import flashcard_audio_url
+
     cards = _lesson_flashcards(lesson_id, lesson_kind)
     if not cards:
         raise Http404
+    card = cards[index]
     return {
         "lesson_id": lesson_id,
         "lesson_kind": lesson_kind,
-        "card": cards[index],
+        "card": card,
+        "card_audio_url": flashcard_audio_url(card.get("polish")),
         "index": index,
         "score": score,
         "revealed": revealed,
