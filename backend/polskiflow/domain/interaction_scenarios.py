@@ -412,6 +412,47 @@ SPEAKING_SCENARIOS = (
         ),
     ),
     SpeakingScenario(
+        id="b2-hybrid-work-argument",
+        level="B2",
+        title="Argumentacja w sprawie pracy hybrydowej",
+        situation="W firmie trwa dyskusja, czy po pilotażu utrzymać dwa dni w biurze, czy przejść na pełną pracę zdalną.",
+        task="Przedstaw swoje stanowisko, podaj dwa konkretne argumenty, odnieś się do obawy drugiej strony i zaproponuj rozwiązanie dla zespołu.",
+        preparation_seconds=45,
+        response_seconds=180,
+        outline=("przedstaw tezę", "podaj dwa argumenty i kontrargument", "zaproponuj praktyczne rozwiązanie"),
+        checklist=(
+            "Я ясно сформулировал позицию и подкрепил её двумя аргументами.",
+            "Я учёл аргумент другой стороны без обесценивания.",
+            "Использованы связки уровня B2 (wprawdzie, jednak, biorąc to pod uwagę).",
+            "Речь связна и выдержана в профессиональном регистре.",
+        ),
+        sample_answer=(
+            "Wprawdzie pełna praca zdalna oszczędza czas na dojazdy, jednak dwa stałe dni w biurze ułatwiają planowanie "
+            "złożonych projektów i szybsze wdrażanie nowych osób. Z drugiej strony rozumiem obawy osób mieszkających daleko "
+            "od siedziby. Biorąc to pod uwagę, proponuję jeden wspólny dzień zespołowy w tygodniu oraz elastyczne spotkania projektowe."
+        ),
+    ),
+    SpeakingScenario(
+        id="b2-service-complaint-escalation",
+        level="B2",
+        title="Rzeczowa reklamacja usługi",
+        situation="Zamówiona usługa remontowa została wykonana z opóźnieniem i z widoczną usterką, a wykonawca proponuje jedynie drobny rabat.",
+        task="Opisz spokojnie problem i jego skutki, uzasadnij, dlaczego sam rabat nie wystarcza, i przedstaw konkretne oczekiwania wraz z terminem.",
+        preparation_seconds=45,
+        response_seconds=180,
+        outline=("opisz stan faktyczny", "wyjaśnij, czemu rabat nie wystarcza", "określ oczekiwanie i termin"),
+        checklist=(
+            "Я изложил факты спокойно и без эмоциональных обвинений.",
+            "Я обосновал, почему частичная скидка не решает проблему.",
+            "Ожидаемый результат и конкретный срок названы однозначно.",
+        ),
+        sample_answer=(
+            "Dzień dobry, doceniam propozycję rabatu, jednak usterka wpływa na codzienne korzystanie z pomieszczenia "
+            "i wymaga poprawki technicznej, a nie wyłącznie obniżenia ceny. Umowa przewidywała zakończenie prac do piątku, "
+            "dlatego oczekuję usunięcia usterki najpóźniej do końca przyszłego tygodnia albo pisemnego potwierdzenia nowego terminu."
+        ),
+    ),
+    SpeakingScenario(
         id="c1-stakeholder-mediation",
         level="C1",
         title="Mediacja interesów w sporze publicznym",
