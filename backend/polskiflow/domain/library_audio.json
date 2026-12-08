@@ -11,7 +11,7 @@
     "codec": "AAC",
     "bitrate": 64000
   },
-  "created_at": "2026-12-04",
+  "created_at": "2026-12-08",
   "origin": "original",
   "created_for": "LingoFlow",
   "verification": "exact transcript input; independent pronunciation review pending",
@@ -264,63 +264,63 @@
     },
     "reading-c21-tekst-full": {
       "path": "polskiflow/audio/library/reading-c21-tekst-full.m4a",
-      "transcript_sha256": "247826e0cc621ed5002a400d0af4b2de3984931419536755dd93a3f0b7d6b098",
-      "sha256": "e13987f7bb57e843ab87075806104c5ba7fbe7697d644a8d88f25a5858e36178",
-      "duration_seconds": 77.32244897959184
+      "transcript_sha256": "184e6434386f8b7fa8dac64d89b6475121592c6f2302152b3148c832a6c70bf4",
+      "sha256": "1343c27822ddd7939160a6d6445caefcb71b2fbc3e96a86486d7a2b52a008356",
+      "duration_seconds": 112.65160997732427
     },
     "reading-c210-tekst-full": {
       "path": "polskiflow/audio/library/reading-c210-tekst-full.m4a",
-      "transcript_sha256": "e64f3782884a2ac94fd716bc3cf60d415b758a91f378d966aefc554af02efa2d",
-      "sha256": "426ff4e1d0bf7ab700b5dce9cce15c516fc45774516cded91784af7cf5e5c671",
-      "duration_seconds": 104.96580498866213
+      "transcript_sha256": "322c9227ced153398f9a330856253a9f23cbbc5b91f808cf380075bcfdf04c0a",
+      "sha256": "c55a0cb085d364d62c1279e8422274338426325a11524037683856fc1544d360",
+      "duration_seconds": 137.2995918367347
     },
     "reading-c22-tekst-full": {
       "path": "polskiflow/audio/library/reading-c22-tekst-full.m4a",
-      "transcript_sha256": "390af91b8f4df72e0ec3b9172bbdeb51024c62fcc810d91e021b907a38fbfa56",
-      "sha256": "f4ae03daecda63aadd1e5cdafdc4c0bce5041e9e3cb24c29cbbb0db54856272c",
-      "duration_seconds": 88.82793650793651
+      "transcript_sha256": "40e968544d9f9443004a91af222ff191666d58f345e39caf7b108e346027e909",
+      "sha256": "4c15969e2886bcf73df4d89749d7003a97fd498c3a8bc5ae7f25453093ebadb0",
+      "duration_seconds": 115.69342403628117
     },
     "reading-c23-tekst-full": {
       "path": "polskiflow/audio/library/reading-c23-tekst-full.m4a",
-      "transcript_sha256": "de4a14dae4824c3e9db95e35839e4405ddee28b46b043c3f2e542ba57d80cc73",
-      "sha256": "0c0e6d23bbc470f43609826773798fdd0c4915389a60245cbf56651b5236e14f",
-      "duration_seconds": 86.14603174603175
+      "transcript_sha256": "dac6c92a33e05302214856e51feb8c0f18aa5dedcbcd3e0e2b4161156b49b027",
+      "sha256": "5f8933106717f34cf5a54a8a85b398644a7e6ce439624ba5cf0aae440c9b4324",
+      "duration_seconds": 112.26848072562358
     },
     "reading-c24-tekst-full": {
       "path": "polskiflow/audio/library/reading-c24-tekst-full.m4a",
-      "transcript_sha256": "9bc538ccb385c531bd4ed8148d1baf2c28e4fe47f6c9d4a303b32e8f899338ae",
-      "sha256": "9d924ad1b7a3c27db2ebfd9d3c0306afc47bed66dd1f73c21dc57508acdd7c43",
-      "duration_seconds": 93.0075283446712
+      "transcript_sha256": "9f7ff7620df4aec39b7f7598840acc82f139656b6ad11729746d1594b69b41ac",
+      "sha256": "e165c4324f0b08c8cf42cf31e39f9403736c7003120eb77779aef3eaf8c38838",
+      "duration_seconds": 123.77396825396825
     },
     "reading-c25-tekst-full": {
       "path": "polskiflow/audio/library/reading-c25-tekst-full.m4a",
-      "transcript_sha256": "d48b42ef3a457f1f77c84a78b98542a26a54720b4791127ed5b1306b7a550f62",
-      "sha256": "55ec6cef2f758a830f1cb17b49f53a2530359cdcfe7ccc6443e6036c95af0afa",
-      "duration_seconds": 95.97968253968254
+      "transcript_sha256": "9c0af3ca8ae2a2b64e50bc3facffce8d38e0e9d783140d7336046f1df4efdba3",
+      "sha256": "00ee4b32d14e483b482f8898f362faafd279642b932b1f557d875cc5c106e323",
+      "duration_seconds": 125.35292517006803
     },
     "reading-c26-tekst-full": {
       "path": "polskiflow/audio/library/reading-c26-tekst-full.m4a",
-      "transcript_sha256": "6e49e134ed39848cbb5d10d14ae2f0b0873a1f56c1074beeecf2f0978c458852",
-      "sha256": "137c72517de9b453b418fa9b9f6bfd32d991bd5a04e8bcfc5ccbd40b7f9f9698",
-      "duration_seconds": 93.97115646258503
+      "transcript_sha256": "7bd54ea094d8a08c450ad71b936d1d4ed4326fe4c9db81ca5d2e62224905413d",
+      "sha256": "0e5f4f95bb15686cc8b955061428f016b6120cf84701d71cb154c909562a068a",
+      "duration_seconds": 121.39392290249432
     },
     "reading-c27-tekst-full": {
       "path": "polskiflow/audio/library/reading-c27-tekst-full.m4a",
-      "transcript_sha256": "3406fd10e2939cc3d12a1801a323b198b70caad98590087d241f70d3716a04a8",
-      "sha256": "d7d0c8d10170ef1c6b38cda0d4d36ac2bad3bac769e3af444a3e85e915c5b75f",
-      "duration_seconds": 97.65151927437641
+      "transcript_sha256": "a6d09115fdc2a16facd05beb73b9dd93d0fb3a8b254db937af7bd72070802c78",
+      "sha256": "ee53cd766ef3500c16ada0661bff25254a2c90877f012ca7e3270acbbd805d49",
+      "duration_seconds": 128.60371882086167
     },
     "reading-c28-tekst-full": {
       "path": "polskiflow/audio/library/reading-c28-tekst-full.m4a",
-      "transcript_sha256": "eee328162e109a99acde6867893e27e8ae85ec9ea741b94dfa4b16cea23ff341",
-      "sha256": "4094d2900ce486727275840a1fbbb4b17e703510257f6539fa3d4287c00178f4",
-      "duration_seconds": 92.82176870748299
+      "transcript_sha256": "4a02d023b29df5fdda83648cb205f81a546e260fe3434b19cd7238c4e4a922f1",
+      "sha256": "421c8cc05a1dcaadb54262e20928accee8133ed8bc34097876486c3309d563a0",
+      "duration_seconds": 122.61297052154195
     },
     "reading-c29-tekst-full": {
       "path": "polskiflow/audio/library/reading-c29-tekst-full.m4a",
-      "transcript_sha256": "594502546a186261ccfc9683c87f5f5e232a7e909f4f6b2b04b4cbde7f1c9cc6",
-      "sha256": "0afcd91bd181027360a64bd8f811163f4b791ad760dfa8b41a7595373114e348",
-      "duration_seconds": 85.28689342403628
+      "transcript_sha256": "d3c80cbab44079eadec789877b65a4345dac64cfdbd739d51881a8c1746cf427",
+      "sha256": "ee9e202a75e4d09d1fd32d9dafcd4f5edbfd5f7ab3ad7f0faded4729ad764d75",
+      "duration_seconds": 114.32344671201814
     },
     "reading-droga-do-muzeum-full": {
       "path": "polskiflow/audio/library/reading-droga-do-muzeum-full.m4a",

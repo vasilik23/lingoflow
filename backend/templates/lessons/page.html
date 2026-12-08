@@ -117,8 +117,45 @@
       render();
     }
 
+    function speakPolishWord(text) {
+      if (!text || typeof window === "undefined" || !("speechSynthesis" in window) || !window.SpeechSynthesisUtterance) return;
+      try {
+        window.speechSynthesis.cancel();
+        const utterance = new SpeechSynthesisUtterance(text);
+        utterance.lang = "pl-PL";
+        utterance.rate = 0.95;
+        window.speechSynthesis.speak(utterance);
+      } catch (error) {
+        // Speech synthesis is optional progressive enhancement.
+      }
+    }
+
+    function initFlashcardAudio(root, isSwap) {
+      const card = root.querySelector?.("[data-flashcard-audio]");
+      if (!card || card.dataset.audioReady) return;
+      card.dataset.audioReady = "true";
+      const word = card.getAttribute("data-word") || "";
+      const button = card.querySelector("[data-flashcard-speak]");
+      if (button) {
+        if (!("speechSynthesis" in window)) {
+          button.hidden = true;
+        } else {
+          button.addEventListener("click", function () { speakPolishWord(word); });
+        }
+      }
+      if (isSwap && card.getAttribute("data-revealed") === "true" && word) {
+        let muted = false;
+        try { muted = window.localStorage.getItem("lingoflow-flashcard-autoplay") === "off"; } catch (error) {}
+        if (!muted) speakPolishWord(word);
+      }
+    }
+
     initBuilder(document);
-    document.addEventListener("htmx:afterSwap", function (event) { initBuilder(event.target); });
+    initFlashcardAudio(document, false);
+    document.addEventListener("htmx:afterSwap", function (event) {
+      initBuilder(event.target);
+      initFlashcardAudio(event.target, true);
+    });
   }());
 </script>
 {% endblock %}

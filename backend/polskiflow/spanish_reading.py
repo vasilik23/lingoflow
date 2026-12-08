@@ -409,6 +409,346 @@ READINGS: tuple[SpanishReading, ...] = (
             ),
         ),
     ),
+    SpanishReading(
+        id="a2-consulta-medica",
+        level="A2",
+        read_minutes=3,
+        title_es="Una visita al centro de salud",
+        titles={
+            "ru": "Визит в поликлинику",
+            "pl": "Wizyta w przychodni",
+            "en": "A visit to the health clinic",
+        },
+        summaries={
+            "ru": "Приём у врача: описание симптомов, рекомендации по лечению и получение рецепта.",
+            "pl": "Wizyta u lekarza: opis objawów, zalecenia i odbiór recepty.",
+            "en": "A doctor's appointment: describing symptoms, treatment advice, and getting a prescription.",
+        },
+        paragraphs=(
+            "Desde el lunes por la noche, Elena tenía dolor de cabeza, tos seca y un poco de fiebre. Como el miércoles seguía cansada, pidió cita por teléfono en el centro de salud de su barrio. Le dieron hora para las once menos cuarto.",
+            "En la consulta, el médico le preguntó cuándo habían empezado los síntomas y si tenía alguna alergia a medicamentos. Después le tomó la temperatura y le revisó la garganta. Le explicó que era un resfriado fuerte, pero que no necesitaba antibióticos.",
+            "Al final le dio una receta para un jarabe y le recomendó beber mucha agua caliente y descansar al menos dos días en casa. Elena pasó por la farmacia de al lado antes de volver a su piso.",
+        ),
+        glossary=(
+            ("pedir cita", "записаться на приём", "umówić wizytę", "make an appointment"),
+            ("tos seca", "сухой кашель", "suchy kaszel", "dry cough"),
+            ("tomar la temperatura", "измерить температуру", "zmierzyć temperaturę", "take one's temperature"),
+            ("un resfriado fuerte", "сильная простуда", "silne przeziębienie", "a bad cold"),
+            ("una receta", "рецепт (от врача)", "recepta", "a prescription"),
+            ("un jarabe", "сироп (от кашля)", "syrop", "a syrup"),
+        ),
+        questions=(
+            ReadingQuestion(
+                id="q1",
+                prompt={
+                    "ru": "Как Елена записалась к врачу?",
+                    "pl": "Jak Elena umówiła wizytę u lekarza?",
+                    "en": "How did Elena book her appointment?",
+                },
+                options=(
+                    "Por correo electrónico",
+                    "Por teléfono",
+                    "En persona el lunes",
+                ),
+                correct=1,
+                explanation={
+                    "ru": "В первом абзаце: «pidió cita por teléfono» — она записалась по телефону.",
+                    "pl": "W pierwszym akapicie: «pidió cita por teléfono» — umówiła się telefonicznie.",
+                    "en": "In the first paragraph: «pidió cita por teléfono» — she booked by phone.",
+                },
+            ),
+            ReadingQuestion(
+                id="q2",
+                prompt={
+                    "ru": "Что сказал врач о лечении?",
+                    "pl": "Co lekarz powiedział o leczeniu?",
+                    "en": "What did the doctor say about treatment?",
+                },
+                options=(
+                    "Que necesita antibióticos una semana",
+                    "Que no necesita antibióticos, solo jarabe y descanso",
+                    "Que debe ir al hospital esa noche",
+                ),
+                correct=1,
+                explanation={
+                    "ru": "Врач объяснил, что антибиотики не нужны — достаточно сиропа, тёплого питья и двух дней отдыха.",
+                    "pl": "Lekarz wyjaśnił, że antybiotyki nie są potrzebne — wystarczy syrop, ciepła woda i odpoczynek.",
+                    "en": "The doctor explained she did not need antibiotics, just cough syrup, warm water, and rest.",
+                },
+            ),
+            ReadingQuestion(
+                id="q3",
+                prompt={
+                    "ru": "Куда Елена зашла перед возвращением домой?",
+                    "pl": "Dokąd Elena wstąpiła przed powrotem do domu?",
+                    "en": "Where did Elena stop before going home?",
+                },
+                options=(
+                    "Por la farmacia de al lado",
+                    "Por la oficina",
+                    "Por el supermercado",
+                ),
+                correct=0,
+                explanation={
+                    "ru": "«Pasó por la farmacia de al lado antes de volver a su piso» — зашла в соседнюю аптеку.",
+                    "pl": "«Pasó por la farmacia de al lado antes de volver a su piso» — wstąpiła do apteki obok.",
+                    "en": "«Pasó por la farmacia de al lado antes de volver a su piso» — she stopped at the pharmacy next door.",
+                },
+            ),
+        ),
+    ),
+    SpanishReading(
+        id="a2-trabajo-remoto",
+        level="A2",
+        read_minutes=3,
+        title_es="Trabajar desde casa los lunes",
+        titles={
+            "ru": "Удалённая работа по понедельникам",
+            "pl": "Praca zdalna w poniedziałki",
+            "en": "Working from home on Mondays",
+        },
+        summaries={
+            "ru": "Утренний созвон с командой, распределение задач на неделю и короткая прогулка в обед.",
+            "pl": "Poranne spotkanie z zespołem, podział zadań na tydzień i krótki spacer w przerwie.",
+            "en": "A morning team call, dividing tasks for the week, and a short walk at lunchtime.",
+        },
+        paragraphs=(
+            "En la empresa de Mateo el equipo puede teletrabajar dos días por semana. A él le gusta trabajar desde casa los lunes porque ahorra casi una hora de transporte y empieza la semana con más calma.",
+            "A las nueve en punto se conecta a la videollamada con sus compañeros de Barcelona y Bilbao. Durante quince minutos revisan las tareas urgentes y deciden quién prepara la presentación para el cliente del jueves. Después, Mateo silencia las notificaciones del chat para concentrarse.",
+            "A la una hace una pausa de media hora, calienta la comida y sale a caminar diez minutos por el parque cercano. Dice que ese pequeño descanso le ayuda a terminar la tarde con energía.",
+        ),
+        glossary=(
+            ("teletrabajar", "работать удалённо", "pracować zdalnie", "work remotely"),
+            ("ahorrar tiempo", "экономить время", "oszczędzać czas", "save time"),
+            ("la videollamada", "видеозвонок / созвон", "wideorozmowa", "video call"),
+            ("tareas urgentes", "срочные задачи", "pilne zadania", "urgent tasks"),
+            ("silenciar notificaciones", "отключить уведомления", "wyciszyć powiadomienia", "mute notifications"),
+            ("hacer una pausa", "сделать перерыв", "zrobić przerwę", "take a break"),
+        ),
+        questions=(
+            ReadingQuestion(
+                id="q1",
+                prompt={
+                    "ru": "Почему Матео любит работать из дома по понедельникам?",
+                    "pl": "Dlaczego Mateo lubi pracować z domu w poniedziałki?",
+                    "en": "Why does Mateo like working from home on Mondays?",
+                },
+                options=(
+                    "Porque ahorra casi una hora de transporte",
+                    "Porque los lunes no tiene reuniones",
+                    "Porque la oficina está cerrada",
+                ),
+                correct=0,
+                explanation={
+                    "ru": "«Ahorra casi una hora de transporte y empieza la semana con más calma» — экономит почти час на дороге.",
+                    "pl": "«Ahorra casi una hora de transporte» — oszczędza prawie godzinę na dojazdach.",
+                    "en": "«Ahorra casi una hora de transporte» — he saves nearly an hour of commuting.",
+                },
+            ),
+            ReadingQuestion(
+                id="q2",
+                prompt={
+                    "ru": "Что он делает после утреннего созвона, чтобы сосредоточиться?",
+                    "pl": "Co robi po porannej wideorozmowie, żeby się skupić?",
+                    "en": "What does he do after the morning call to focus?",
+                },
+                options=(
+                    "Apaga el ordenador",
+                    "Silencia las notificaciones del chat",
+                    "Llama por teléfono al cliente",
+                ),
+                correct=1,
+                explanation={
+                    "ru": "«Silencia las notificaciones del chat para concentrarse» — отключает уведомления в чате.",
+                    "pl": "«Silencia las notificaciones del chat para concentrarse» — wycisza powiadomienia na czacie.",
+                    "en": "«Silencia las notificaciones del chat para concentrarse» — he mutes chat notifications.",
+                },
+            ),
+            ReadingQuestion(
+                id="q3",
+                prompt={
+                    "ru": "Что Матео делает в обеденный перерыв?",
+                    "pl": "Co Mateo robi w przerwie obiadowej?",
+                    "en": "What does Mateo do during his lunch break?",
+                },
+                options=(
+                    "Come en casa y camina diez minutos por el parque",
+                    "Va al gimnasio durante una hora",
+                    "Se reúne con sus compañeros en la oficina",
+                ),
+                correct=0,
+                explanation={
+                    "ru": "Он разогревает обед и выходит на десятиминутную прогулку в ближайший парк.",
+                    "pl": "Odgrzewa obiad i wychodzi na dziesięciominutowy spacer do pobliskiego parku.",
+                    "en": "He heats up lunch and walks for ten minutes in the nearby park.",
+                },
+            ),
+        ),
+    ),
+    SpanishReading(
+        id="a2-cena-amigos",
+        level="A2",
+        read_minutes=3,
+        title_es="Una cena improvisada en Sevilla",
+        titles={
+            "ru": "Импровизированный ужин в Севилье",
+            "pl": "Spontaniczna kolacja w Sewilli",
+            "en": "An impromptu dinner in Seville",
+        },
+        summaries={
+            "ru": "Встреча друзей в центре города, бронирование столика и заказ тапас на компанию.",
+            "pl": "Spotkanie znajomych w centrum miasta, rezerwacja stolika i zamawianie tapas.",
+            "en": "Meeting friends downtown, reserving a table, and ordering tapas to share.",
+        },
+        paragraphs=(
+            "El jueves por la tarde, Javier recibió un mensaje de sus amigos de la universidad: estaban de paso por Sevilla y querían verse para cenar. Como era casi las ocho, Javier llamó a un bar de tapas cerca de la catedral para preguntar si quedaba una mesa libre para cuatro personas.",
+            "El camarero les reservó una mesa en la terraza a las nueve y media. Cuando llegaron, pidieron salmorejo, tortilla de patatas, pimientos asados y una jarra de agua fría. Todo estaba recién hecho y compartieron los platos en el centro de la mesa.",
+            "Hablaron durante dos horas sobre sus nuevos trabajos y planes de verano. Al pedir la cuenta, dividieron el total entre los cuatro y quedaron en repetir el encuentro en otoño.",
+        ),
+        glossary=(
+            ("estar de paso", "быть проездом", "być przejazdem", "be passing through"),
+            ("quedar libre", "оставаться свободным", "zostać wolnym", "remain available"),
+            ("recién hecho", "свежеприготовленный", "świeżo zrobiony", "freshly made"),
+            ("compartir platos", "делить блюда на всех", "dzielić się daniami", "share dishes"),
+            ("pedir la cuenta", "попросить счёт", "poprosić o rachunek", "ask for the bill"),
+            ("dividir el total", "разделить сумму", "podzielić rachunek", "split the total"),
+        ),
+        questions=(
+            ReadingQuestion(
+                id="q1",
+                prompt={
+                    "ru": "Для скольких человек Хавьер забронировал столик?",
+                    "pl": "Dla ilu osób Javier zarezerwował stolik?",
+                    "en": "For how many people did Javier reserve a table?",
+                },
+                options=("Para dos personas", "Para cuatro personas", "Para seis personas"),
+                correct=1,
+                explanation={
+                    "ru": "Он спросил о столике «para cuatro personas» — на четверых.",
+                    "pl": "Zapytał o stolik «para cuatro personas» — dla czterech osób.",
+                    "en": "He asked for a table «para cuatro personas» — for four people.",
+                },
+            ),
+            ReadingQuestion(
+                id="q2",
+                prompt={
+                    "ru": "Где им накрыли столик?",
+                    "pl": "Gdzie dostali stolik?",
+                    "en": "Where was their table?",
+                },
+                options=("En la terraza", "En la barra interior", "En el segundo piso"),
+                correct=0,
+                explanation={
+                    "ru": "«El camarero les reservó una mesa en la terraza» — на террасе.",
+                    "pl": "«El camarero les reservó una mesa en la terraza» — na tarasie.",
+                    "en": "«El camarero les reservó una mesa en la terraza» — on the terrace.",
+                },
+            ),
+            ReadingQuestion(
+                id="q3",
+                prompt={
+                    "ru": "Как друзья оплатили ужин?",
+                    "pl": "Jak znajomi zapłacili za kolację?",
+                    "en": "How did the friends pay for dinner?",
+                },
+                options=(
+                    "Javier pagó todo",
+                    "Dividieron el total entre los cuatro",
+                    "Cada uno pagó solo su bebida",
+                ),
+                correct=1,
+                explanation={
+                    "ru": "«Dividieron el total entre los cuatro» — разделили счёт поровну на четверых.",
+                    "pl": "«Dividieron el total entre los cuatro» — podzielili rachunek na cztery osoby.",
+                    "en": "«Dividieron el total entre los cuatro» — they split the total four ways.",
+                },
+            ),
+        ),
+    ),
+    SpanishReading(
+        id="a2-curso-cocina",
+        level="A2",
+        read_minutes=3,
+        title_es="Apuntarse a un taller de cocina",
+        titles={
+            "ru": "Запись на кулинарный мастер-класс",
+            "pl": "Zapisy na warsztaty kulinarne",
+            "en": "Signing up for a cooking workshop",
+        },
+        summaries={
+            "ru": "Выбор вечернего курса, уточнение расписания и ингредиентов, первое занятие в группе.",
+            "pl": "Wybór wieczornego kursu, ustalenie grafiku i składników oraz pierwsze zajęcia w grupie.",
+            "en": "Choosing an evening class, checking the schedule and ingredients, and the first group session.",
+        },
+        paragraphs=(
+            "Este mes, Clara quería aprender a preparar platos mediterráneos sencillos y decidió apuntarse a un taller de cocina en el centro cultural. Antes de pagar la matrícula, escribió a la escuela para preguntar si los ingredientes estaban incluidos en el precio.",
+            "Le contestaron que el taller cuesta cuarenta euros, dura tres sábados seguidos e incluye todos los productos y un cuaderno con recetas. Solo tenía que llevar un delantal propio y un recipiente para llevarse a casa lo que cocinara.",
+            "En la primera clase había ocho alumnos de distintas edades. Prepararon gazpacho andaluz y berenjenas al horno. Clara lo pasó tan bien que ya está pensando en inscribirse en el taller de repostería del próximo mes.",
+        ),
+        glossary=(
+            ("apuntarse a", "записаться на", "zapisać się na", "sign up for"),
+            ("la matrícula", "регистрационный взнос / запись", "opłata wpisowa", "enrollment / fee"),
+            ("tres sábados seguidos", "три субботы подряд", "trzy soboty z rzędu", "three Saturdays in a row"),
+            ("un delantal", "фартук", "fartuch", "an apron"),
+            ("un recipiente", "контейнер / ёмкость", "pojemnik", "a container"),
+            ("repostería", "выпечка / кондитерское дело", "cukiernictwo / wypieki", "baking / pastry"),
+        ),
+        questions=(
+            ReadingQuestion(
+                id="q1",
+                prompt={
+                    "ru": "Что Кларе нужно было принести с собой на занятие?",
+                    "pl": "Co Clara musiała przynieść ze sobą na zajęcia?",
+                    "en": "What did Clara need to bring to class?",
+                },
+                options=(
+                    "Todas las verduras y el aceite",
+                    "Un delantal propio y un recipiente",
+                    "Solo un cuaderno vacío",
+                ),
+                correct=1,
+                explanation={
+                    "ru": "Продукты включены, а с собой нужно было принести свой фартук и контейнер («un delantal propio y un recipiente»).",
+                    "pl": "Składniki były w cenie, a zabrać należało własny fartuch i pojemnik.",
+                    "en": "Ingredients were included; she only had to bring her own apron and a container.",
+                },
+            ),
+            ReadingQuestion(
+                id="q2",
+                prompt={
+                    "ru": "Сколько длится кулинарный мастер-класс?",
+                    "pl": "Ile trwają warsztaty kulinarne?",
+                    "en": "How long does the cooking workshop last?",
+                },
+                options=("Un solo domingo", "Tres sábados seguidos", "Dos meses completos"),
+                correct=1,
+                explanation={
+                    "ru": "«Dura tres sábados seguidos» — три субботы подряд.",
+                    "pl": "«Dura tres sábados seguidos» — trzy soboty z rzędu.",
+                    "en": "«Dura tres sábados seguidos» — three Saturdays in a row.",
+                },
+            ),
+            ReadingQuestion(
+                id="q3",
+                prompt={
+                    "ru": "Что они приготовили на первом занятии?",
+                    "pl": "Co przygotowali na pierwszych zajęciach?",
+                    "en": "What did they cook in the first class?",
+                },
+                options=(
+                    "Paella de marisco y flan",
+                    "Gazpacho andaluz y berenjenas al horno",
+                    "Tortilla de patatas y pan",
+                ),
+                correct=1,
+                explanation={
+                    "ru": "В последнем абзаце: «Prepararon gazpacho andaluz y berenjenas al horno».",
+                    "pl": "W ostatnim akapicie: «Prepararon gazpacho andaluz y berenjenas al horno».",
+                    "en": "In the last paragraph: «Prepararon gazpacho andaluz y berenjenas al horno».",
+                },
+            ),
+        ),
+    ),
 )
 
 BY_ID: dict[str, SpanishReading] = {item.id: item for item in READINGS}

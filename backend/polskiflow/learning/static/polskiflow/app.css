@@ -2878,3 +2878,10 @@ section.run-review > h2, .run-review-source > h2 { font-size: 1.1rem; }
 .spanish-reading-result-item.is-correct { border-left: 3px solid var(--primary); }
 .spanish-reading-result-item.is-wrong { border-left: 3px solid var(--danger); }
 .spanish-reading-promo { margin-top: .85rem; }
+
+/* Flashcard audio controls */
+.flashcard-audio-bar {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem;
+}
+.flashcard-audio-bar .eyebrow { margin: 0; }
+.flashcard-speak-btn { padding-block: .35rem; min-height: 36px; font-size: .84rem; }

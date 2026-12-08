@@ -1,8 +1,11 @@
 {% load i18n ui %}
 {% get_current_language as study_ui_language %}
 {% include "partials/lesson_step_progress.html" with tracker_value=index|add:1 tracker_total=total tracker_kind="card" %}
-<div class="card lesson-card">
-  <p class="eyebrow">{% if lesson_kind == "review" %}{% if LANGUAGE_CODE == 'en' %}Review{% else %}Powtórka{% endif %}{% else %}{% if LANGUAGE_CODE == 'en' %}Words of the day{% else %}Słówka dnia{% endif %}{% endif %}</p>
+<div class="card lesson-card" data-flashcard-audio data-word="{{ card.polish }}" data-revealed="{% if revealed %}true{% else %}false{% endif %}">
+  <div class="flashcard-audio-bar">
+    <p class="eyebrow">{% if lesson_kind == "review" %}{% if LANGUAGE_CODE == 'en' %}Review{% else %}Powtórka{% endif %}{% else %}{% if LANGUAGE_CODE == 'en' %}Words of the day{% else %}Słówka dnia{% endif %}{% endif %}</p>
+    <button type="button" class="compact-button secondary flashcard-speak-btn" data-flashcard-speak aria-label="{% translate "▶ Прослушать" %} {{ card.polish }}">{% include 'components/icon.html' with name='audio' %}<span>{% translate "▶ Прослушать" %}</span></button>
+  </div>
   <h2 class="word" lang="pl">{{ card.polish|ui_text }}</h2>
   {% if revealed %}<p class="translation" lang="{{ card.translation|learning_language:study_ui_language }}">{{ card.translation|learning_markup }}</p><p class="example" lang="{{ card.example|learning_language }}">{{ card.example|learning_markup }}</p>{% else %}<p class="muted">{% translate "Сначала вспомни значение, затем открой перевод." %}</p>{% endif %}
 </div>
