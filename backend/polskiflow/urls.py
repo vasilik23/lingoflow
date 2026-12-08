@@ -16,6 +16,7 @@ from polskiflow.placement_views import placement_check
 from polskiflow.public_views import public_intro, public_demo
 from polskiflow.spanish_interactive import spanish_interactive_complete, spanish_interactive_practice
 from polskiflow.spanish_pilot import spanish_cafe_pilot, spanish_guest_demo, spanish_vocab_review, spanish_vocab_toggle
+from polskiflow.spanish_reading import spanish_reading_detail, spanish_reading_library
 from polskiflow.feedback_views import feedback, help_center
 from polskiflow.ai_speaking_views import ai_speech_transcribe, ai_speech_review
 from polskiflow.ai_writing_views import ai_writing_review
@@ -94,6 +95,8 @@ urlpatterns = [
     path("learn/es/a2/hotel-luggage/", spanish_cafe_pilot, {"lesson_id": "a2-hotel-luggage"}, name="spanish-a2-hotel-luggage"),
     path("learn/es/a2/exchange-size/", spanish_cafe_pilot, {"lesson_id": "a2-exchange-size"}, name="spanish-a2-exchange-size"),
     path("learn/es/a2/train-cancelled/", spanish_cafe_pilot, {"lesson_id": "a2-train-cancelled"}, name="spanish-a2-train-cancelled"),
+    path("learn/es/reading/", spanish_reading_library, name="spanish-reading-library"),
+    path("learn/es/reading/<slug:reading_id>/", spanish_reading_detail, name="spanish-reading-detail"),
     path("demo/es/", spanish_guest_demo, name="spanish-guest-demo"),
     path("search/", global_search, name="global-search"),
     path("saved/", saved_learning, name="saved-learning"),

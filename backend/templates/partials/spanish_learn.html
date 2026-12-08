@@ -50,3 +50,16 @@
     </details>
   {% endfor %}
 </section>
+{% if spanish_reading %}
+<section class="card study-today-card spanish-reading-promo" aria-labelledby="spanish-reading-promo-title" data-spanish-reading-entry>
+  <div class="study-feature-heading">
+    <span class="task-icon" aria-hidden="true">{% include 'components/icon.html' with name='book' %}</span>
+    <div class="daily-copy">
+      <p class="eyebrow">{{ spanish_reading.progress }}</p>
+      <h2 id="spanish-reading-promo-title">{{ spanish_reading.title }}</h2>
+      <p class="muted">{{ spanish_reading.summary }}</p>
+    </div>
+  </div>
+  <a class="compact-button secondary" href="{{ spanish_reading.url }}">{{ spanish_reading.cta }} {% include 'components/icon.html' with name='arrow' %}</a>
+</section>
+{% endif %}

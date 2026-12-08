@@ -47,6 +47,48 @@ COURSE_INTRO = {
     },
 }
 
+INTRO_MINI_QUIZ = {
+    "ru": {
+        "eyebrow": "Быстрая проверка · A1",
+        "title": "Попробуй один вопрос прямо сейчас",
+        "prompt": "Вы в кофейне в Варшаве. Как вежливо заказать кофе с молоком?",
+        "options": (
+            ("Poproszę kawę z mlekiem.", True),
+            ("Daj mi kawę teraz.", False),
+            ("Mam na imię kawa.", False),
+        ),
+        "correct_feedback": "Верно! «Poproszę…» — естественная и вежливая форма заказа в польском.",
+        "wrong_feedback": "Почти! Для вежливого заказа используется «Poproszę kawę z mlekiem.»",
+        "cta": "Продолжить в полном пробном уроке",
+    },
+    "pl": {
+        "eyebrow": "Szybkie sprawdzenie · A1",
+        "title": "Wypróbuj jedno pytanie od razu",
+        "prompt": "Jesteś w kawiarni w Warszawie. Jak uprzejmie zamówić kawę z mlekiem?",
+        "options": (
+            ("Poproszę kawę z mlekiem.", True),
+            ("Daj mi kawę teraz.", False),
+            ("Mam na imię kawa.", False),
+        ),
+        "correct_feedback": "Dobrze! «Poproszę…» to naturalny i uprzejmy sposób zamawiania.",
+        "wrong_feedback": "Prawie! Do uprzejmego zamówienia użyj zwrotu «Poproszę kawę z mlekiem.»",
+        "cta": "Kontynuuj w pełnej lekcji próbnej",
+    },
+    "en": {
+        "eyebrow": "Quick check · A1",
+        "title": "Try one question right now",
+        "prompt": "You're at a café in Warsaw. How do you politely order a coffee with milk?",
+        "options": (
+            ("Poproszę kawę z mlekiem.", True),
+            ("Daj mi kawę teraz.", False),
+            ("Mam na imię kawa.", False),
+        ),
+        "correct_feedback": "Correct! «Poproszę…» is the natural, polite way to order in Polish.",
+        "wrong_feedback": "Almost! The polite way to order is «Poproszę kawę z mlekiem.»",
+        "cta": "Continue in the full trial lesson",
+    },
+}
+
 
 def _private(response):
     response['Cache-Control'] = 'private, no-store'
@@ -75,6 +117,7 @@ def public_intro(request):
         'sample': sample,
         'mission': meeting_mission_copy(request),
         'course_intro': course_intro,
+        'intro_quiz': INTRO_MINI_QUIZ.get(interface_language(), INTRO_MINI_QUIZ["ru"]),
     }))
 
 

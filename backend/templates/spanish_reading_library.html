@@ -1,0 +1,38 @@
+{% extends "server_translated_base.html" %}
+{% block title %}{{ copy.library_title }} · LingoFlow{% endblock %}
+{% block body_class %}exercise-screen exercise-screen-es{% endblock %}
+{% block content %}
+<div class="lesson-shell spanish-lesson spanish-reading-shell">
+  {% include "partials/practice_screen_header.html" with title=copy.library_title title_id="spanish-reading-library-title" eyebrow="ES · A1–A2" icon="book" back_url=back_url back_label=copy.back_to_learn %}
+  <p class="muted spanish-reading-lead">{{ copy.library_lead }}</p>
+
+  <div class="spanish-reading-toolbar">
+    <p class="muted study-progress-summary" id="spanish-reading-progress">{{ progress_label }}</p>
+    <nav class="level-filter-pills" aria-label="{{ copy.level_filter }}">
+      <a class="pill{% if not selected_level %} is-active{% endif %}" href="{% url 'spanish-reading-library' %}">{{ copy.all_levels }}</a>
+      {% for level in levels %}
+        <a class="pill{% if selected_level == level %} is-active{% endif %}" href="{% url 'spanish-reading-library' %}?level={{ level }}">{{ level }}</a>
+      {% endfor %}
+    </nav>
+  </div>
+
+  <section class="spanish-reading-grid" aria-labelledby="spanish-reading-library-title">
+    {% for item in readings %}
+      <article class="card spanish-reading-card{% if item.completed %} is-completed{% endif %}" data-spanish-reading-card="{{ item.id }}">
+        <div class="spanish-reading-card-meta">
+          <span class="pill">{{ item.level }}</span>
+          <span class="muted">~{{ item.read_minutes }} {{ copy.minutes }}</span>
+          {% if item.completed %}<span class="pill is-done">{{ copy.completed_badge }}</span>{% endif %}
+        </div>
+        <h2 lang="es">{{ item.title_es }}</h2>
+        <p class="spanish-reading-subtitle">{{ item.title }}</p>
+        <p class="muted">{{ item.summary }}</p>
+        <a class="compact-button{% if item.completed %} secondary{% endif %}" href="{{ item.url }}">
+          {% if item.completed %}{{ copy.card_cta_done }}{% else %}{{ copy.open_text }}{% endif %}
+          {% include 'components/icon.html' with name='arrow' %}
+        </a>
+      </article>
+    {% endfor %}
+  </section>
+</div>
+{% endblock %}

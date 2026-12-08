@@ -38,6 +38,20 @@
     <p><a href="{% url 'public-demo' %}">{% translate "Попробовать без регистрации" %} · A1</a></p>
   </section>
   {% endif %}
+  {% if intro_quiz %}
+  <section class="card intro-mini-quiz" aria-labelledby="intro-mini-quiz-title" data-intro-quiz data-correct-msg="{{ intro_quiz.correct_feedback }}" data-wrong-msg="{{ intro_quiz.wrong_feedback }}">
+    <p class="eyebrow">{{ intro_quiz.eyebrow }}</p>
+    <h2 id="intro-mini-quiz-title">{{ intro_quiz.title }}</h2>
+    <p class="intro-mini-quiz-prompt">{{ intro_quiz.prompt }}</p>
+    <div class="intro-mini-quiz-options" role="group" aria-labelledby="intro-mini-quiz-title">
+      {% for text, is_correct in intro_quiz.options %}
+        <button type="button" class="intro-quiz-option" data-intro-choice data-correct="{% if is_correct %}true{% else %}false{% endif %}" lang="pl">{{ text }}</button>
+      {% endfor %}
+    </div>
+    <p class="intro-mini-quiz-feedback" data-intro-feedback role="status" hidden></p>
+    <a class="compact-button secondary intro-mini-quiz-cta" data-intro-cta href="{% url 'public-demo' %}" hidden>{{ intro_quiz.cta }} {% include 'components/icon.html' with name='arrow' %}</a>
+  </section>
+  {% endif %}
   {% if sample %}
   <section class="public-product-example" aria-labelledby="product-example-title">
     <h2 id="product-example-title">{% translate "Так выглядит обучение" %}</h2>
@@ -68,4 +82,39 @@
   <p class="muted">{% translate "Уровни A1–C2 — ориентиры курса. Приложение не выдаёт сертификаты CEFR." %}</p>
   <footer class="public-heading"><a href="{% url 'privacy' %}">{% translate "Приватность" %}</a><a href="{% url 'public-demo' %}">{% translate "Пробное задание" %}</a></footer>
 </div>
+{% endblock %}
+{% block scripts %}
+{{ block.super }}
+<script>
+(function () {
+  var quiz = document.querySelector("[data-intro-quiz]");
+  if (!quiz) return;
+  var buttons = quiz.querySelectorAll("[data-intro-choice]");
+  var feedback = quiz.querySelector("[data-intro-feedback]");
+  var cta = quiz.querySelector("[data-intro-cta]");
+  buttons.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var correct = btn.getAttribute("data-correct") === "true";
+      buttons.forEach(function (item) {
+        item.classList.remove("is-correct", "is-wrong");
+        item.setAttribute("aria-pressed", item === btn ? "true" : "false");
+        if (item.getAttribute("data-correct") === "true" && !correct) {
+          item.classList.add("is-correct");
+        }
+      });
+      btn.classList.add(correct ? "is-correct" : "is-wrong");
+      if (feedback) {
+        feedback.textContent = correct
+          ? quiz.getAttribute("data-correct-msg")
+          : quiz.getAttribute("data-wrong-msg");
+        feedback.className = "intro-mini-quiz-feedback " + (correct ? "save-success" : "data-notice");
+        feedback.hidden = false;
+      }
+      if (cta) {
+        cta.hidden = false;
+      }
+    });
+  });
+})();
+</script>
 {% endblock %}

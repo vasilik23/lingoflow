@@ -1,0 +1,167 @@
+{% extends "server_translated_base.html" %}
+{% block title %}{{ reading.title_es }} · {{ copy.library_title }} · LingoFlow{% endblock %}
+{% block body_class %}exercise-screen exercise-screen-es{% endblock %}
+{% block content %}
+<div class="lesson-shell spanish-lesson spanish-reading-shell">
+  {% include "partials/practice_screen_header.html" with title=reading.title_es title_id="spanish-reading-title" eyebrow=reading.level icon="book" back_url=library_url back_label=copy.back_to_library %}
+
+  <section class="card spanish-reading-article" aria-labelledby="spanish-reading-title">
+    <div class="spanish-reading-card-meta">
+      <span class="pill">{{ reading.level }}</span>
+      <span class="muted">~{{ reading.read_minutes }} {{ copy.minutes }}</span>
+      {% if completed %}<span class="pill is-done" data-reading-completed>{{ copy.completed_badge }}</span>{% endif %}
+    </div>
+    <p class="muted">{{ reading.title }}</p>
+
+    <div class="spanish-reading-audio" data-es-speech-player data-unavailable="{{ copy.speech_unavailable }}" data-play-label="{{ copy.listen }}" data-stop-label="{{ copy.stop }}">
+      <button type="button" class="compact-button secondary" data-es-speech-toggle>
+        {% include 'components/icon.html' with name='audio' %}
+        <span data-es-speech-label>{{ copy.listen }}</span>
+      </button>
+      <div class="spanish-reading-rate" role="group" aria-label="Speed">
+        <button type="button" class="pill is-active" data-es-speech-rate="1">{{ copy.speed_normal }}</button>
+        <button type="button" class="pill" data-es-speech-rate="0.85">{{ copy.speed_slow }}</button>
+      </div>
+      <p class="muted" data-es-speech-status role="status" hidden></p>
+    </div>
+
+    <div class="spanish-reading-body" lang="es" data-es-speech-text>
+      {% for paragraph in reading.paragraphs %}
+        <p>{{ paragraph }}</p>
+      {% endfor %}
+    </div>
+
+    <details class="exercise-support spanish-reading-glossary">
+      <summary>
+        <span>{{ copy.glossary_title }} ({{ reading.glossary|length }})</span>
+        {% include 'components/icon.html' with name='chevron' %}
+      </summary>
+      <dl class="spanish-glossary-list">
+        {% for entry in reading.glossary %}
+          <div class="spanish-glossary-row">
+            <dt lang="es">{{ entry.term }}</dt>
+            <dd>{{ entry.translation }}</dd>
+          </div>
+        {% endfor %}
+      </dl>
+    </details>
+  </section>
+
+  <section class="card spanish-reading-quiz" aria-labelledby="spanish-reading-quiz-title">
+    <h2 id="spanish-reading-quiz-title">{{ copy.quiz_title }}</h2>
+    <p class="muted">{{ copy.quiz_hint }}</p>
+
+    {% if missing_answers %}
+      <p class="data-notice" role="status">{{ copy.missing_answers }}</p>
+    {% elif score_banner %}
+      <p class="{% if passed %}save-success{% else %}data-notice{% endif %}" role="status" data-reading-score>{{ score_banner }}</p>
+    {% endif %}
+
+    {% if results %}
+      <div class="spanish-reading-results">
+        {% for item in results %}
+          <article class="spanish-reading-result-item {% if item.is_correct %}is-correct{% else %}is-wrong{% endif %}">
+            <p class="spanish-reading-q-prompt"><strong>{{ forloop.counter }}. {{ item.prompt }}</strong></p>
+            <p class="spanish-reading-q-verdict">
+              {% if item.is_correct %}
+                <span class="pill is-done">{{ copy.correct_label }}</span>
+              {% else %}
+                <span>{{ copy.wrong_label }} <strong lang="es">{{ item.correct_text }}</strong></span>
+              {% endif %}
+            </p>
+            <p class="muted">{{ item.explanation }}</p>
+          </article>
+        {% endfor %}
+      </div>
+      <div class="study-actions">
+        {% if next_reading %}
+          <a class="compact-button" href="{{ next_reading.url }}">{{ copy.next_reading }} · {{ next_reading.level }} {% include 'components/icon.html' with name='arrow' %}</a>
+        {% endif %}
+        <a class="compact-button secondary" href="{{ request.path }}">{{ copy.retry }}</a>
+        <a class="compact-button secondary" href="{{ library_url }}">{{ copy.back_to_library }}</a>
+      </div>
+    {% else %}
+      <form method="post" class="spanish-reading-form">
+        {% csrf_token %}
+        {% for q in reading.questions %}
+          <fieldset class="spanish-reading-question">
+            <legend>{{ forloop.counter }}. {{ q.prompt }}</legend>
+            <div class="spanish-reading-options">
+              {% for option in q.options %}
+                <label class="spanish-reading-option">
+                  <input type="radio" name="q_{{ q.id }}" value="{{ forloop.counter0 }}"{% if selected_answers|default:"" %}{% endif %} required>
+                  <span lang="es">{{ option }}</span>
+                </label>
+              {% endfor %}
+            </div>
+          </fieldset>
+        {% endfor %}
+        <div class="study-actions">
+          <button type="submit" class="compact-button">{{ copy.check_answers }}</button>
+          <a class="compact-button secondary" href="{{ library_url }}">{{ copy.back_to_library }}</a>
+        </div>
+      </form>
+    {% endif %}
+  </section>
+</div>
+{% endblock %}
+{% block scripts %}
+{{ block.super }}
+<script>
+(function () {
+  var root = document.querySelector("[data-es-speech-player]");
+  if (!root) return;
+  var toggle = root.querySelector("[data-es-speech-toggle]");
+  var label = root.querySelector("[data-es-speech-label]");
+  var status = root.querySelector("[data-es-speech-status]");
+  var textBox = document.querySelector("[data-es-speech-text]");
+  var rateButtons = root.querySelectorAll("[data-es-speech-rate]");
+  var rate = 1;
+  var speaking = false;
+
+  rateButtons.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      rate = parseFloat(btn.getAttribute("data-es-speech-rate")) || 1;
+      rateButtons.forEach(function (b) { b.classList.toggle("is-active", b === btn); });
+    });
+  });
+
+  function setSpeaking(active) {
+    speaking = active;
+    if (label) {
+      label.textContent = active ? root.getAttribute("data-stop-label") : root.getAttribute("data-play-label");
+    }
+  }
+
+  if (toggle) {
+    toggle.addEventListener("click", function () {
+      if (!("speechSynthesis" in window)) {
+        if (status) {
+          status.textContent = root.getAttribute("data-unavailable") || "";
+          status.hidden = false;
+        }
+        return;
+      }
+      if (speaking) {
+        window.speechSynthesis.cancel();
+        setSpeaking(false);
+        return;
+      }
+      var text = textBox ? textBox.textContent.replace(/\s+/g, " ").trim() : "";
+      if (!text) return;
+      window.speechSynthesis.cancel();
+      var utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = "es-ES";
+      utterance.rate = rate;
+      utterance.onend = function () { setSpeaking(false); };
+      utterance.onerror = function () { setSpeaking(false); };
+      setSpeaking(true);
+      window.speechSynthesis.speak(utterance);
+    });
+  }
+  window.addEventListener("beforeunload", function () {
+    if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+  });
+})();
+</script>
+{% endblock %}

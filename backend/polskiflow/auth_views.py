@@ -862,12 +862,27 @@ def home(request: HttpRequest) -> HttpResponse:
         except (TypeError, ValueError):
             step = 1
         resume_lesson = {**draft_lesson, "step": step}
+    raw_recent = dashboard.recent_daily_completion_counts[-7:]
+    if len(raw_recent) < 7:
+        raw_recent = (0,) * (7 - len(raw_recent)) + tuple(raw_recent)
+    recent_7_days = tuple(
+        {"count": count, "active": count > 0, "is_today": idx == 6}
+        for idx, count in enumerate(raw_recent)
+    )
+    streak_strip_labels = {
+        "ru": "Активность за последние 7 дней",
+        "pl": "Aktywność z ostatnich 7 dni",
+        "en": "Activity over the last 7 days",
+    }
+    locale_code = (get_language() or "ru").split("-", 1)[0]
     return _no_store(render(
         request,
         "home.html",
         {
             "user": request.supabase_user,
             "dashboard": dashboard,
+            "recent_7_days": recent_7_days,
+            "streak_strip_label": streak_strip_labels.get(locale_code, streak_strip_labels["ru"]),
             "tasks": lesson_tasks,
             "daily_start_task": next((task for task in lesson_tasks if not task["completed"]), lesson_tasks[0] if lesson_tasks else None),
             "completed_count": completed_count,

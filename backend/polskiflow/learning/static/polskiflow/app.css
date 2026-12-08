@@ -2776,3 +2776,105 @@ section.run-review > h2, .run-review-source > h2 { font-size: 1.1rem; }
 .course-design .topic-card { scroll-margin-block-start: .5rem; }
 .course-design .topic-action { margin: 0 0 .7rem; }
 .course-design .topic-complete-status { margin: 0 0 .7rem; }
+
+/* Today 7-day streak strip & completion celebration */
+.today-streak-strip {
+  display: inline-flex; flex-wrap: wrap; align-items: center; gap: .55rem;
+  margin-top: .45rem; padding: .35rem .65rem;
+  border: 1px solid var(--line); border-radius: 999px;
+  background: var(--surface-soft); font-size: .82rem; color: var(--muted);
+}
+.today-streak-count strong { color: var(--text); font-variant-numeric: tabular-nums; }
+.today-streak-dots { display: inline-flex; align-items: center; gap: .28rem; }
+.today-streak-dot {
+  width: .52rem; height: .52rem; border-radius: 999px;
+  background: var(--line); display: inline-block;
+}
+.today-streak-dot.is-active { background: var(--primary); }
+.today-streak-dot.is-today { outline: 2px solid var(--primary); outline-offset: 1px; }
+.daily-card[data-plan-complete="true"] { border-color: var(--primary); }
+
+/* Live mini-question on /start/ */
+.intro-mini-quiz { display: grid; gap: .65rem; margin-block: 1rem; }
+.intro-mini-quiz h2 { margin: 0; }
+.intro-mini-quiz-prompt { margin: 0; font-weight: 550; }
+.intro-mini-quiz-options {
+  display: grid; gap: .45rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+}
+.intro-quiz-option {
+  min-height: 44px; padding: .6rem .85rem; text-align: start;
+  border: 1px solid var(--line); border-radius: var(--radius-control);
+  background: var(--surface-soft); color: var(--text);
+  font: inherit; cursor: pointer; transition: border-color .15s ease, background .15s ease;
+}
+.intro-quiz-option:hover { border-color: var(--primary); }
+.intro-quiz-option.is-correct {
+  border-color: var(--primary); background: var(--primary-soft); font-weight: 600;
+}
+.intro-quiz-option.is-wrong {
+  border-color: var(--danger); opacity: .88;
+}
+.intro-mini-quiz-feedback { margin: 0; }
+.intro-mini-quiz-cta { justify-self: start; }
+
+/* Spanish A1-A2 reading library & reader */
+.spanish-reading-shell { display: grid; gap: .9rem; }
+.spanish-reading-lead { margin: 0; }
+.spanish-reading-toolbar {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .55rem;
+}
+.level-filter-pills { display: inline-flex; flex-wrap: wrap; gap: .35rem; }
+.level-filter-pills .pill { text-decoration: none; color: var(--text); }
+.level-filter-pills .pill.is-active {
+  background: var(--primary); color: var(--on-action); border-color: var(--primary);
+}
+.spanish-reading-grid {
+  display: grid; gap: .75rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+}
+.spanish-reading-card { display: grid; gap: .5rem; align-content: start; }
+.spanish-reading-card h2 { margin: 0; font-size: 1.1rem; }
+.spanish-reading-subtitle { margin: 0; font-weight: 550; font-size: .92rem; }
+.spanish-reading-card-meta { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem; }
+.spanish-reading-card-meta .pill.is-done {
+  background: var(--primary-soft); color: var(--primary-dark); font-weight: 600;
+}
+.spanish-reading-article { display: grid; gap: .8rem; }
+.spanish-reading-audio {
+  display: flex; flex-wrap: wrap; align-items: center; gap: .55rem;
+  padding: .55rem .7rem; border: 1px solid var(--line); border-radius: var(--radius-control);
+  background: var(--surface-soft);
+}
+.spanish-reading-rate { display: inline-flex; gap: .3rem; }
+.spanish-reading-rate .pill { cursor: pointer; border: 1px solid var(--line); background: var(--surface); color: var(--text); }
+.spanish-reading-rate .pill.is-active { background: var(--primary); color: var(--on-action); border-color: var(--primary); }
+.spanish-reading-body { display: grid; gap: .75rem; font-size: 1.03rem; line-height: 1.65; }
+.spanish-reading-body p { margin: 0; }
+.spanish-glossary-list { display: grid; gap: .4rem; margin: .55rem 0 0; padding: 0; }
+.spanish-glossary-row {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: .5rem;
+  padding: .4rem 0; border-top: 1px solid var(--line);
+}
+.spanish-glossary-row dt { font-weight: 600; }
+.spanish-glossary-row dd { margin: 0; color: var(--muted); }
+.spanish-reading-quiz { display: grid; gap: .75rem; }
+.spanish-reading-form { display: grid; gap: .8rem; }
+.spanish-reading-question {
+  margin: 0; padding: .75rem; border: 1px solid var(--line); border-radius: var(--radius-control);
+}
+.spanish-reading-question legend { font-weight: 600; padding-inline: .25rem; }
+.spanish-reading-options { display: grid; gap: .4rem; margin-top: .45rem; }
+.spanish-reading-option {
+  display: flex; align-items: center; gap: .55rem; min-height: 44px;
+  padding: .45rem .65rem; border: 1px solid var(--line); border-radius: var(--radius-control);
+  background: var(--surface-soft); cursor: pointer;
+}
+.spanish-reading-results { display: grid; gap: .6rem; }
+.spanish-reading-result-item {
+  padding: .75rem; border: 1px solid var(--line); border-radius: var(--radius-control);
+  background: var(--surface-soft);
+}
+.spanish-reading-result-item.is-correct { border-left: 3px solid var(--primary); }
+.spanish-reading-result-item.is-wrong { border-left: 3px solid var(--danger); }
+.spanish-reading-promo { margin-top: .85rem; }
