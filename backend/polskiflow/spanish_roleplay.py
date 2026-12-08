@@ -200,6 +200,32 @@ SCENARIOS = {
                    "Your motivation sounded unclear. Highlight your experience and what you bring to the team."),
         },
     },
+    "b1-rental-contract": {
+        "nodes": {
+            "start": turn("Aquí tiene el borrador del contrato de alquiler. ¿Tiene alguna duda antes de firmar?",
+                          ("Sí, me gustaría aclarar si los gastos de comunidad están incluidos en el alquiler.", "fees"),
+                          ("No, firmo ahora mismo sin leer nada.", "rushed")),
+            "fees": turn("La comunidad está incluida, pero el agua y la luz se pagan aparte. ¿Quiere revisar también la cláusula de la fianza?",
+                         ("Sí, por favor. ¿Cuándo se devuelve la fianza al terminar el contrato?", "agreed"),
+                         ("Da igual, no me importa cuándo se devuelva.", "careless")),
+            "rushed": turn("Le recomiendo revisar al menos los gastos mensuales y la fianza antes de firmar.",
+                           ("Tiene razón. ¿Los gastos de comunidad están incluidos y el agua se paga aparte?", "agreed"),
+                           ("Prefiero no perder tiempo con los detalles.", "careless")),
+            "agreed": ending("Perfecto, todo queda reflejado por escrito y la fianza se devuelve en treinta días tras entregar las llaves.", True),
+            "careless": ending("Sin aclarar los gastos ni la fianza puede haber malentendidos después. Conviene preguntarlo antes de firmar.", False),
+        },
+        "copy": {
+            "ru": ("Обсуди договор аренды перед подписанием: уточни коммунальные расходы и условия возврата залога.",
+                   "Условия согласованы и зафиксированы в договоре!",
+                   "Важные пункты остались без ответа. Уточни коммунальные расходы (gastos) и залог (fianza)."),
+            "pl": ("Omów umowę najmu przed podpisaniem: dopytaj o opłaty administracyjne i zwrot kaucji.",
+                   "Warunki zostały wyjaśnione i zapisane w umowie!",
+                   "Ważne punkty pozostały niejasne. Zapytaj o opłaty (gastos) i kaucję (fianza)."),
+            "en": ("Review the rental contract before signing: clarify building fees and the deposit return terms.",
+                   "All terms are clarified and recorded in the lease!",
+                   "Key clauses remained unclear. Ask about monthly fees (gastos) and the deposit (fianza)."),
+        },
+    },
 }
 UI = {
     "ru": {"title": "Разыграй диалог", "reply": "Что ответишь?", "you": "Ты", "partner": "Собеседник",

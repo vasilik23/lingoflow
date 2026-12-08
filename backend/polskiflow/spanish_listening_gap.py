@@ -11,6 +11,7 @@ EXERCISES = {
     "a2-hotel-luggage": (("equipaje", "dinero", "abrigo"), 0),
     "a2-restaurant-allergy": (("mariscos", "frutos", "lácteos"), 1),
     "b1-remote-work-debate": (("presencial", "híbrido", "nocturno"), 1),
+    "b1-travel-insurance": (("factura", "denuncia", "maleta"), 1),
 }
 COPY = {
     "ru": {
