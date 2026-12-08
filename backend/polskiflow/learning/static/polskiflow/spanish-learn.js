@@ -1,15 +1,25 @@
-/* Old lesson links still point to a level fragment without an explicit query. */
+/* Translate old fragment-only links to their server-rendered sections. */
 (() => {
-  function revealLevel() {
-    const target = document.querySelectorAll(".spanish-learn-level-body");
-    const level = Array.from(target).find(entry => "#" + entry.id === window.location.hash);
-    if (!level) return;
-    const shelf = level.closest("details[data-spanish-learn-level]");
-    if (shelf.open) return;
-    shelf.open = true;
-    requestAnimationFrame(() => window.LingoFlowScroll?.reveal(level, {position: "anchor"}));
+  function revealSection() {
+    const url = new URL(window.location.href);
+    const level = Array.from(document.querySelectorAll("a[data-spanish-learn-level]"))
+      .find(link => "#study-level-" + link.dataset.spanishLearnLevel === url.hash);
+    if (level) {
+      const shelf = document.querySelector("details[data-spanish-learn-shelf]");
+      if (shelf?.dataset.spanishLearnShelf !== level.dataset.spanishLearnLevel) {
+        url.searchParams.set("level", level.dataset.spanishLearnLevel);
+        window.location.replace(url.href);
+      } else if (!shelf.open) {
+        shelf.open = true;
+        requestAnimationFrame(() => window.LingoFlowScroll?.reveal(
+          shelf.querySelector(".spanish-learn-level-body"), {position: "anchor"},
+        ));
+      }
+    } else if (url.hash === "#spanish-interactive" && !document.getElementById("spanish-interactive")) {
+      url.searchParams.set("view", "exercises");
+      window.location.replace(url.href);
+    }
   }
-
-  window.addEventListener("hashchange", revealLevel);
-  revealLevel();
+  window.addEventListener("hashchange", revealSection);
+  revealSection();
 })();

@@ -1,6 +1,12 @@
 {% load i18n %}
+{% if spanish_reading %}{% include "partials/spanish_learn_navigation.html" with active="course" explicit_level=learn_level %}{% endif %}
+<nav class="learning-section-nav spanish-level-tabs" aria-label="{% translate 'Уровни курса' %}">
+  {% for level in study_state.level_sections %}
+    <a href="?level={{ level.level }}" data-spanish-learn-level="{{ level.level }}"{% if level.level == learn_section.level %} aria-current="page"{% endif %}>{{ level.level }}</a>
+  {% endfor %}
+</nav>
 {% if not study_state.unavailable %}
-  {% with lesson=study_state.next_lesson %}
+  {% with lesson=learn_next %}
     {% if lesson %}
       <section class="card study-today-card spanish-learn-focus" aria-labelledby="spanish-learn-next-title">
         <div class="study-feature-heading">
@@ -16,7 +22,7 @@
           {% include 'components/icon.html' with name='arrow' %}
         </a>
       </section>
-    {% else %}
+    {% elif not study_state.next_lesson %}
       <section class="card spanish-learn-focus" aria-labelledby="spanish-learn-done-title">
         <h2 id="spanish-learn-done-title">{{ study_mode.copy.all_done }}</h2>
         <a class="compact-button secondary" href="{% url 'practice-hub' %}">{{ study_mode.copy.practice }}</a>
@@ -25,9 +31,9 @@
   {% endwith %}
 {% endif %}
 <section class="spanish-learn-catalog" aria-labelledby="learn-level-picker-title">
-  <h2 id="learn-level-picker-title">{% translate "Уровни курса" %}</h2>
-  {% for section in study_state.level_sections %}
-    <details class="exercise-support spanish-learn-level" name="spanish-learn-levels" data-spanish-learn-level="{{ section.level }}"{% if learn_level == section.level %} open{% endif %}>
+  <h2 class="visually-hidden" id="learn-level-picker-title">{% translate "Уровни курса" %}</h2>
+  {% with section=learn_section %}
+    <details class="exercise-support spanish-learn-level" data-spanish-learn-shelf="{{ section.level }}"{% if learn_level == section.level %} open{% endif %}>
       <summary>
         <span class="task-icon" aria-hidden="true">{% include 'components/icon.html' with name='book' %}</span>
         <span class="spanish-learn-level-copy">
@@ -41,25 +47,9 @@
           <div class="learn-level-progress">
             <progress aria-labelledby="study-progress-{{ section.level }}" max="{{ section.lesson_count }}" value="{{ section.completed_count }}"></progress>
           </div>
-          {% if section.resume %}
-            <a class="compact-button secondary" href="{{ section.resume.continue_url }}" data-study-resume-level="{{ section.level }}">{{ study_mode.copy.continue_level }} {{ section.level }}</a>
-          {% endif %}
         {% endif %}
         {% include "partials/study_lesson_rows.html" with lessons=section.lessons %}
       </div>
     </details>
-  {% endfor %}
+  {% endwith %}
 </section>
-{% if spanish_reading %}
-<section class="card study-today-card spanish-reading-promo" aria-labelledby="spanish-reading-promo-title" data-spanish-reading-entry>
-  <div class="study-feature-heading">
-    <span class="task-icon" aria-hidden="true">{% include 'components/icon.html' with name='book' %}</span>
-    <div class="daily-copy">
-      <p class="eyebrow">{{ spanish_reading.progress }}</p>
-      <h2 id="spanish-reading-promo-title">{{ spanish_reading.title }}</h2>
-      <p class="muted">{{ spanish_reading.summary }}</p>
-    </div>
-  </div>
-  <a class="compact-button secondary" href="{{ spanish_reading.url }}">{{ spanish_reading.cta }} {% include 'components/icon.html' with name='arrow' %}</a>
-</section>
-{% endif %}

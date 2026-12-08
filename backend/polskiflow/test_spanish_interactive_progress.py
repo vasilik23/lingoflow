@@ -199,7 +199,7 @@ class SpanishInteractiveProgressTests(TestCase):
             self.client.post(reverse("spanish-interactive-complete", args=[lesson_id, kind]))
         today_all_done = self.client.get(reverse("home"))
         self.assertTrue(today_all_done.context["study_state"]["next_interactive"]["all_completed"])
-        self.assertContains(today_all_done, 'href="/practice/#spanish-interactive"')
+        self.assertContains(today_all_done, 'href="/practice/?view=exercises#spanish-interactive"')
 
     def test_kind_route_resolves_explicitly_and_supports_multiple_exercises_per_lesson(self):
         # Every existing exercise resolves via both legacy /<lesson_id>/ and /<lesson_id>/<kind>/.

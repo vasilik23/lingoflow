@@ -22,6 +22,11 @@ class SpanishB1AndLevelProgressTests(TestCase):
             self.assertEqual(learn.status_code, 200)
             self.assertContains(learn, 'data-spanish-learn-level="B1"')
 
+            b1 = self.client.get(reverse("learn-hub"), {"level": "B1"})
+            self.assertContains(b1, 'data-spanish-learn-level="B1" aria-current="page"')
+            self.assertNotContains(b1, 'data-spanish-learn-shelf="A1"')
+            self.assertEqual(b1.context["learn_next"]["level"], "B1")
+            self.assertContains(b1, 'href="/learn/es/reading/?level=B1"')
             for lesson_id in ("b1-job-interview", "b1-service-complaint", "b1-remote-work-debate"):
                 with self.subTest(lesson_id=lesson_id):
                     lesson = BY_ID[lesson_id]
@@ -36,9 +41,33 @@ class SpanishB1AndLevelProgressTests(TestCase):
             self.assertContains(res_b1, "Cambiar de sector a los treinta")
             self.assertContains(res_b1, "Moverse en bicicleta por la ciudad")
 
+            selected_text = res_b1.context["readings"][0]["url"]
+            text_page = self.client.get(selected_text)
+            self.assertContains(text_page, 'href="/learn/es/reading/?level=B1"')
+            self.assertTrue(text_page.context["next_reading"]["url"].endswith("?level=B1"))
+            self.assertContains(res_b1, 'href="/learn/?level=B1"')
+
             today_es = self.client.get(reverse("home"))
             self.assertEqual(today_es.status_code, 200)
             self.assertContains(today_es, "data-study-level-progress")
+
+    def test_started_b1_takes_precedence_over_unfinished_a2(self):
+        user = SupabaseUser("u-es-b1", "b1@example.com", study_language="es")
+        self.client.cookies[ACCESS_COOKIE] = "es-b1"
+        with patch("polskiflow.auth.authenticate_access_token", return_value=user):
+            for lesson_id in ("a2-reschedule", "b1-job-interview"):
+                lesson = BY_ID[lesson_id]
+                path = reverse(lesson.route)
+                self.assertRedirects(
+                    self.client.post(path, {"action": "start", "answer": lesson.correct_answers[0]}),
+                    path + "?phase=write",
+                )
+            today = self.client.get(reverse("home"))
+            self.assertContains(today, "Испанский · A1–B1")
+            self.assertEqual(today.context["study_state"]["next_lesson"]["id"], "b1-job-interview")
+            learn = self.client.get(reverse("learn-hub"))
+            self.assertEqual(learn.context["learn_next"]["id"], "b1-job-interview")
+            self.assertContains(learn, 'data-spanish-learn-level="B1" aria-current="page"')
 
     def test_polish_today_renders_level_progress_bar_in_all_locales(self):
         user = SupabaseUser("u-pl-prog", "pl@example.com", study_language="pl")

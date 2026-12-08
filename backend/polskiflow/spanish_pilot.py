@@ -305,10 +305,14 @@ def spanish_study_state(request):
         lessons.append(item)
         by_level.setdefault(lesson.level, []).append(item)
     unfinished = [lesson for lesson in lessons if not lesson["completed"]]
-    # Once learners choose A2, recommend another A2 lesson without requiring A1.
-    started_a2 = any(item["progress_started"] for item in by_level.get("A2", ()))
-    pending_a2 = [item for item in unfinished if item["level"] == "A2"]
-    candidates = pending_a2 if started_a2 and pending_a2 else unfinished
+    # Stay with the highest explicitly started level while it has unfinished lessons.
+    candidates = unfinished
+    for level in ("B1", "A2"):
+        if any(item["progress_started"] for item in by_level.get(level, ())):
+            pending = [item for item in unfinished if item["level"] == level]
+            if pending:
+                candidates = pending
+                break
     next_lesson = _first_pending(candidates)
     completed_count = sum(1 for lesson in lessons if lesson["completed"])
     total_lessons = len(lessons)

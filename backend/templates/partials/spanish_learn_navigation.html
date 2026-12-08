@@ -1,0 +1,9 @@
+{% load i18n %}
+<nav class="learning-section-nav spanish-learn-tabs" aria-label="{% translate 'Учиться' %}">
+  <a href="{% url 'learn-hub' %}{% if explicit_level %}?level={{ explicit_level }}{% endif %}"{% if active == "course" %} aria-current="page"{% endif %}>
+    {% include 'components/icon.html' with name='book' %}<span>{% translate "Курс" %}</span>
+  </a>
+  <a href="{% url 'spanish-reading-library' %}{% if explicit_level %}?level={{ explicit_level }}{% endif %}"{% if active == "reading" %} aria-current="page"{% endif %} data-spanish-reading-entry>
+    {% include 'components/icon.html' with name='reading' %}<span>{% translate "Чтение" %}</span>
+  </a>
+</nav>

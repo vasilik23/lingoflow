@@ -1,9 +1,11 @@
-{% extends "server_translated_base.html" %}
+{% extends "server_translated_base.html" %}{% load static %}
 {% block title %}{{ copy.library_title }} · LingoFlow{% endblock %}
 {% block body_class %}exercise-screen exercise-screen-es{% endblock %}
+{% block page_styles %}<link rel="stylesheet" href="{% static 'polskiflow/spanish-learn.css' %}?shell={{ pwa_shell_version }}">{% endblock %}
 {% block content %}
 <div class="lesson-shell spanish-lesson spanish-reading-shell">
   {% include "partials/practice_screen_header.html" with title=copy.library_title title_id="spanish-reading-library-title" eyebrow="ES · A1–B1" icon="book" back_url=back_url back_label=copy.back_to_learn %}
+  {% include "partials/spanish_learn_navigation.html" with active="reading" explicit_level=selected_level %}
   <p class="muted spanish-reading-lead">{{ copy.library_lead }}</p>
 
   <div class="spanish-reading-toolbar">

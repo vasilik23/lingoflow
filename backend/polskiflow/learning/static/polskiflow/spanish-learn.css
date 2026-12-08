@@ -36,3 +36,8 @@
   .spanish-learn-level-body .study-row { grid-template-columns: auto minmax(0, 1fr); }
   .spanish-learn-level-body .study-row > .task-arrow { display: none; }
 }
+
+.learning-section-nav.spanish-learn-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.learning-section-nav.spanish-level-tabs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.study-overview.practice-design > .practice-section-nav { margin: 0; }
+.spanish-reading-shell > .spanish-learn-tabs { margin-block-end: .75rem; }
