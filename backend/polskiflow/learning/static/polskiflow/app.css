@@ -2925,3 +2925,35 @@ section.run-review > h2, .run-review-source > h2 { font-size: 1.1rem; }
 .today-level-progress progress::-moz-progress-bar {
   background: var(--primary); border-radius: 999px;
 }
+
+
+/* RA-05 Adaptive plan banner on Today */
+.adaptive-plan-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-top: 0.75rem;
+  padding: 0.75rem 0.9rem;
+  border-radius: 0.75rem;
+  border: 1px solid var(--border);
+  background: var(--surface-subtle, rgba(127, 127, 127, 0.06));
+}
+.adaptive-plan-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  min-width: 0;
+  flex: 1 1 14rem;
+}
+.adaptive-plan-badge {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--accent, currentColor);
+}
+.adaptive-plan-reason {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--muted);
+}

@@ -75,6 +75,15 @@
       {% endif %}
       </div>
       {% if recommended_focus %}<p class="muted daily-review-focus" id="daily-review-focus">{% translate "Что повторить" %} · {{ recommended_focus.title|ui_text }} · {{ recommended_focus.count|ui_text }}</p>{% endif %}
+      {% if adaptive_recommendation %}
+        <aside class="adaptive-plan-banner" data-adaptive-plan data-adaptive-kind="{{ adaptive_recommendation.kind }}" aria-label="{{ adaptive_recommendation.badge }}">
+          <div class="adaptive-plan-copy">
+            <span class="adaptive-plan-badge">{{ adaptive_recommendation.badge }}</span>
+            <p class="adaptive-plan-reason">{{ adaptive_recommendation.reason }}</p>
+          </div>
+          <a class="compact-button secondary" href="{{ adaptive_recommendation.url }}">{{ adaptive_recommendation.cta }}</a>
+        </aside>
+      {% endif %}
       <section class="daily-tasks-panel" id="daily-tasks" aria-labelledby="daily-tasks-title">
         <h3 class="visually-hidden" id="daily-tasks-title">{% translate "Задания на сегодня" %}</h3>
         {% if tasks %}

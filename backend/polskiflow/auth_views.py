@@ -894,6 +894,16 @@ def home(request: HttpRequest) -> HttpResponse:
         if dashboard.available and level_total
         else None
     )
+    from polskiflow.adaptive_plan import build_adaptive_recommendation
+
+    adaptive_recommendation = build_adaptive_recommendation(
+        dashboard=dashboard,
+        lesson_map=lesson_map,
+        mistake_count=mistake_count,
+        recommended_focus=recommended_focus,
+        due_words=due_words,
+        locale=locale_code,
+    )
     return _no_store(render(
         request,
         "home.html",
@@ -903,6 +913,7 @@ def home(request: HttpRequest) -> HttpResponse:
             "recent_7_days": recent_7_days,
             "streak_strip_label": streak_strip_labels.get(locale_code, streak_strip_labels["ru"]),
             "level_progress": level_progress,
+            "adaptive_recommendation": adaptive_recommendation,
             "tasks": lesson_tasks,
             "daily_start_task": next((task for task in lesson_tasks if not task["completed"]), lesson_tasks[0] if lesson_tasks else None),
             "completed_count": completed_count,
