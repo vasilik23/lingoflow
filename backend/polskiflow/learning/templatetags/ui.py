@@ -21,7 +21,7 @@ def navigation_section(route):
     if route in {
         "learn-hub", "study-languages", "spanish-cafe-pilot", "spanish-introductions-pilot",
         "spanish-directions-pilot", "spanish-shopping-pilot", "spanish-time-transport-pilot",
-        "spanish-reading-library", "spanish-reading-detail",
+        "spanish-reading-library", "spanish-reading-detail", "spanish-diagnostic",
         "course", "topic-journey",
         "lesson", "reading-library", "reader", "news-library", "dictionary", "global-search",
         "learning-space", "saved-learning", "lesson-notes", "collections", "collection-action",

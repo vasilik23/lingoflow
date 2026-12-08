@@ -16,6 +16,7 @@ from polskiflow.placement_views import placement_check
 from polskiflow.public_views import public_intro, public_demo
 from polskiflow.spanish_interactive import spanish_interactive_complete, spanish_interactive_practice
 from polskiflow.spanish_pilot import spanish_cafe_pilot, spanish_guest_demo, spanish_vocab_review, spanish_vocab_toggle
+from polskiflow.spanish_diagnostic import spanish_diagnostic
 from polskiflow.spanish_reading import spanish_reading_detail, spanish_reading_library
 from polskiflow.feedback_views import feedback, help_center
 from polskiflow.ai_speaking_views import ai_speech_transcribe, ai_speech_review
@@ -109,6 +110,7 @@ urlpatterns = [
     path("learn/es/b2/media-factcheck/", spanish_cafe_pilot, {"lesson_id": "b2-media-factcheck"}, name="spanish-b2-media-factcheck"),
     path("learn/es/reading/", spanish_reading_library, name="spanish-reading-library"),
     path("learn/es/reading/<slug:reading_id>/", spanish_reading_detail, name="spanish-reading-detail"),
+    path("learn/es/diagnostic/", spanish_diagnostic, name="spanish-diagnostic"),
     path("demo/es/", spanish_guest_demo, name="spanish-guest-demo"),
     path("search/", global_search, name="global-search"),
     path("saved/", saved_learning, name="saved-learning"),

@@ -1,0 +1,318 @@
+"""Short A1-B2 Spanish placement diagnostic (8 questions, stateless, localized RU/PL/EN)."""
+
+from dataclasses import dataclass
+
+from django.http import HttpRequest, HttpResponse
+from django.shortcuts import redirect, render
+from django.urls import reverse
+from django.views.decorators.cache import never_cache
+from django.views.decorators.http import require_http_methods
+
+from polskiflow.spanish_lessons import interface_language
+
+
+@dataclass(frozen=True)
+class DiagnosticQuestion:
+    id: str
+    level: str
+    prompt: dict[str, str]
+    sentence: str
+    options: tuple[str, ...]
+    correct: int
+    explanation: dict[str, str]
+
+
+QUESTIONS: tuple[DiagnosticQuestion, ...] = (
+    DiagnosticQuestion(
+        id="q1",
+        level="A1",
+        prompt={
+            "ru": "Выбери верный глагол для местоположения:",
+            "pl": "Wybierz właściwy czasownik określający położenie:",
+            "en": "Choose the right verb for location:",
+        },
+        sentence="Perdone, ¿dónde ___ la estación de tren?",
+        options=("es", "está", "son"),
+        correct=1,
+        explanation={
+            "ru": "Для местоположения мест и предметов в испанском используется глагол estar: ¿dónde está…?",
+            "pl": "Do określenia położenia miejsc używamy czasownika estar: ¿dónde está…?",
+            "en": "Use estar for the physical location of places: ¿dónde está…?",
+        },
+    ),
+    DiagnosticQuestion(
+        id="q2",
+        level="A1",
+        prompt={
+            "ru": "Как вежливо заказать кофе в кафе?",
+            "pl": "Jak uprzejmie zamówić kawę w kawiarni?",
+            "en": "How do you politely order coffee in a cafe?",
+        },
+        sentence="Buenos días, ___ un café con leche, por favor.",
+        options=("quisiera", "hablo", "tengo frío"),
+        correct=0,
+        explanation={
+            "ru": "Quisiera («я бы хотел/а») — вежливая базовая форма заказа.",
+            "pl": "Quisiera („chciałbym/chciałabym”) to uprzejma forma zamówienia.",
+            "en": "Quisiera ('I would like') is a polite everyday way to order.",
+        },
+    ),
+    DiagnosticQuestion(
+        id="q3",
+        level="A2",
+        prompt={
+            "ru": "Выбери правильную форму прошедшего времени (вчера):",
+            "pl": "Wybierz właściwą formę czasu przeszłego (wczoraj):",
+            "en": "Choose the correct past tense form (yesterday):",
+        },
+        sentence="Ayer ___ al médico porque tenía fiebre.",
+        options=("voy", "fui", "iré"),
+        correct=1,
+        explanation={
+            "ru": "Завершённое действие в конкретный момент в прошлом (ayer) требует pretérito indefinido: fui.",
+            "pl": "Zakończona czynność w konkretnym momencie przeszłości (ayer) wymaga pretérito indefinido: fui.",
+            "en": "A completed action at a specific past time (ayer) takes preterite: fui.",
+        },
+    ),
+    DiagnosticQuestion(
+        id="q4",
+        level="A2",
+        prompt={
+            "ru": "Выбери конструкцию для планов на завтра:",
+            "pl": "Wybierz konstrukcję wyrażającą plany na jutro:",
+            "en": "Choose the structure for tomorrow's plans:",
+        },
+        sentence="Mañana ___ a visitar a mis padres en Valencia.",
+        options=("voy", "estoy", "hago"),
+        correct=0,
+        explanation={
+            "ru": "Ближайшие планы выражаются конструкцией ir a + инфинитив: voy a visitar.",
+            "pl": "Najbliższe plany wyraża konstrukcja ir a + bezokolicznik: voy a visitar.",
+            "en": "Near-future plans use ir a + infinitive: voy a visitar.",
+        },
+    ),
+    DiagnosticQuestion(
+        id="q5",
+        level="B1",
+        prompt={
+            "ru": "Выбери верный контраст прошедших времён (фон + событие):",
+            "pl": "Wybierz właściwy kontrast czasów przeszłych (tło + nagłe zdarzenie):",
+            "en": "Choose the right past-tense contrast (background + sudden event):",
+        },
+        sentence="Mientras ___ hacia la estación, me llamó Ana.",
+        options=("caminaba", "caminé", "camino"),
+        correct=0,
+        explanation={
+            "ru": "Длительный фон после mientras передаётся через pretérito imperfecto: mientras caminaba.",
+            "pl": "Tło po mientras wyraża się przez pretérito imperfecto: mientras caminaba.",
+            "en": "Ongoing background after mientras takes imperfect: mientras caminaba.",
+        },
+    ),
+    DiagnosticQuestion(
+        id="q6",
+        level="B1",
+        prompt={
+            "ru": "Выбери форму глагола после necesito que:",
+            "pl": "Wybierz formę czasownika po necesito que:",
+            "en": "Choose the verb form after necesito que:",
+        },
+        sentence="Necesito que ___ el informe antes del jueves.",
+        options=("revisas", "revises", "revisaste"),
+        correct=1,
+        explanation={
+            "ru": "После глаголов просьбы/необходимости с другим субъектом (necesito que…) ставится presente de subjuntivo: revises.",
+            "pl": "Po necesito que z innym podmiotem używamy presente de subjuntivo: revises.",
+            "en": "Necesito que with a different subject triggers present subjunctive: revises.",
+        },
+    ),
+    DiagnosticQuestion(
+        id="q7",
+        level="B2",
+        prompt={
+            "ru": "Выбери форму глагола при отрицании мнения (no creo que):",
+            "pl": "Wybierz formę czasownika przy zaprzeczeniu opinii (no creo que):",
+            "en": "Choose the verb form after negated opinion (no creo que):",
+        },
+        sentence="No creo que ese titular ___ los datos completos del estudio.",
+        options=("refleja", "refleje", "reflejó"),
+        correct=1,
+        explanation={
+            "ru": "Отрицание мнения (no creo que) всегда требует subjuntivo: refleje.",
+            "pl": "Zaprzeczenie opinii (no creo que) zawsze wymaga subjuntivo: refleje.",
+            "en": "Negated opinion verbs (no creo que) always trigger subjunctive: refleje.",
+        },
+    ),
+    DiagnosticQuestion(
+        id="q8",
+        level="B2",
+        prompt={
+            "ru": "Выбери форму для нереального условия в прошлом:",
+            "pl": "Wybierz formę dla nierzeczywistego warunku w przeszłości:",
+            "en": "Choose the form for a past unreal conditional:",
+        },
+        sentence="Si hubiéramos previsto el retraso, ___ una partida adicional.",
+        options=("reservamos", "habríamos reservado", "reservaremos"),
+        correct=1,
+        explanation={
+            "ru": "Нереальное условие в прошлом сочетает si + pluscuamperfecto de subjuntivo и condicional compuesto: habríamos reservado.",
+            "pl": "Warunek nierzeczywisty w przeszłości łączy si + pluscuamperfecto de subjuntivo z condicional compuesto: habríamos reservado.",
+            "en": "Past unreal conditionals pair si + pluperfect subjunctive with conditional perfect: habríamos reservado.",
+        },
+    ),
+)
+
+
+COPY = {
+    "ru": {
+        "title": "Диагностика испанского",
+        "eyebrow": "ES · A1–B2",
+        "lead": "Ответь на 8 коротких вопросов, чтобы подобрать комфортный стартовый уровень (A1–B2).",
+        "submit": "Определить уровень",
+        "retry": "Пройти ещё раз",
+        "result_title": "Рекомендуемый уровень: {level}",
+        "score_line": "Верных ответов: {score} из {total}",
+        "open_level": "Открыть уровень {level}",
+        "disclaimer": "Это учебный ориентир курса LingoFlow, а не официальный экзамен или сертификат CEFR.",
+        "missing": "Ответь на все 8 вопросов, чтобы получить рекомендацию уровня.",
+        "correct_label": "Верно",
+        "wrong_label": "Правильный ответ:",
+        "back": "К урокам испанского",
+    },
+    "pl": {
+        "title": "Diagnostyka hiszpańskiego",
+        "eyebrow": "ES · A1–B2",
+        "lead": "Odpowiedz na 8 krótkich pytań, aby dobrać wygodny poziom startowy (A1–B2).",
+        "submit": "Sprawdź poziom",
+        "retry": "Rozwiąż ponownie",
+        "result_title": "Rekomendowany poziom: {level}",
+        "score_line": "Poprawne odpowiedzi: {score} z {total}",
+        "open_level": "Otwórz poziom {level}",
+        "disclaimer": "To orientacyjna wskazówka kursu LingoFlow, a nie oficjalny certyfikat CEFR.",
+        "missing": "Odpowiedz na wszystkie 8 pytań, aby otrzymać rekomendację poziomu.",
+        "correct_label": "Dobrze",
+        "wrong_label": "Poprawna odpowiedź:",
+        "back": "Do lekcji hiszpańskiego",
+    },
+    "en": {
+        "title": "Spanish level check",
+        "eyebrow": "ES · A1–B2",
+        "lead": "Answer 8 short questions to find the most comfortable starting level (A1–B2).",
+        "submit": "Check my level",
+        "retry": "Take again",
+        "result_title": "Recommended level: {level}",
+        "score_line": "Correct answers: {score} of {total}",
+        "open_level": "Open level {level}",
+        "disclaimer": "This is a LingoFlow study estimate, not an official CEFR exam or certificate.",
+        "missing": "Answer all 8 questions to get a level recommendation.",
+        "correct_label": "Correct",
+        "wrong_label": "Correct answer:",
+        "back": "Back to Spanish lessons",
+    },
+}
+
+
+def evaluate_spanish_diagnostic(answers: dict[str, int]) -> dict:
+    """Evaluate 8 answers and return total score, per-level counts, and recommended level."""
+    by_level = {"A1": 0, "A2": 0, "B1": 0, "B2": 0}
+    total_correct = 0
+    details = []
+    for q in QUESTIONS:
+        chosen = answers.get(q.id)
+        is_correct = chosen == q.correct
+        if is_correct:
+            by_level[q.level] += 1
+            total_correct += 1
+        details.append({
+            "question": q,
+            "chosen": chosen,
+            "is_correct": is_correct,
+            "correct_text": q.options[q.correct],
+        })
+
+    if by_level["A1"] < 2:
+        recommended = "A1"
+    elif by_level["A2"] < 2:
+        recommended = "A2"
+    elif by_level["B1"] < 2:
+        recommended = "B1"
+    elif by_level["B2"] >= 1:
+        recommended = "B2"
+    else:
+        recommended = "B1"
+
+    return {
+        "score": total_correct,
+        "total": len(QUESTIONS),
+        "by_level": by_level,
+        "recommended_level": recommended,
+        "details": details,
+    }
+
+
+@never_cache
+@require_http_methods(["GET", "POST"])
+def spanish_diagnostic(request: HttpRequest) -> HttpResponse:
+    if request.supabase_user is None:
+        return redirect("login")
+    if getattr(request.supabase_user, "study_language", "pl") != "es":
+        return redirect("diagnostic")
+    lang = interface_language()
+    copy = COPY.get(lang, COPY["ru"])
+
+    selected: dict[str, int] = {}
+    result = None
+    missing_error = False
+
+    if request.method == "POST":
+        for q in QUESTIONS:
+            raw = request.POST.get(q.id)
+            if raw is not None and raw.isdigit():
+                idx = int(raw)
+                if 0 <= idx < len(q.options):
+                    selected[q.id] = idx
+        if len(selected) < len(QUESTIONS):
+            missing_error = True
+        else:
+            raw_result = evaluate_spanish_diagnostic(selected)
+            rec = raw_result["recommended_level"]
+            result = {
+                **raw_result,
+                "title": copy["result_title"].format(level=rec),
+                "score_line": copy["score_line"].format(score=raw_result["score"], total=raw_result["total"]),
+                "open_level_label": copy["open_level"].format(level=rec),
+                "open_level_url": f"{reverse('learn-hub')}?level={rec}",
+                "details": [
+                    {
+                        "id": d["question"].id,
+                        "level": d["question"].level,
+                        "sentence": d["question"].sentence,
+                        "is_correct": d["is_correct"],
+                        "correct_text": d["correct_text"],
+                        "explanation": d["question"].explanation.get(lang, d["question"].explanation["ru"]),
+                    }
+                    for d in raw_result["details"]
+                ],
+            }
+
+    questions = [
+        {
+            "id": q.id,
+            "level": q.level,
+            "prompt": q.prompt.get(lang, q.prompt["ru"]),
+            "sentence": q.sentence,
+            "options": list(enumerate(q.options)),
+            "selected": selected.get(q.id),
+        }
+        for q in QUESTIONS
+    ]
+    return render(
+        request,
+        "spanish_diagnostic.html",
+        {
+            "copy": copy,
+            "questions": questions,
+            "result": result,
+            "missing_error": missing_error,
+            "back_url": reverse("learn-hub"),
+        },
+    )

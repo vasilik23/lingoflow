@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{{ copy.title }} · LingoFlow{% endblock %}
+{% block toolbar_title %}<h1>{{ copy.title }}</h1>{% endblock %}
+{% block content %}
+<div class="learning-shell spanish-diagnostic-shell">
+  {% include "partials/spanish_learn_navigation.html" with active="diagnostic" %}
+  {% include "partials/practice_screen_header.html" with title=copy.title title_id="spanish-diagnostic-title" eyebrow=copy.eyebrow icon="target" back_url=back_url back_label=copy.back %}
+  <p class="muted">{{ copy.lead }}</p>
+
+  {% if missing_error %}
+    <p class="data-notice" role="status">{{ copy.missing }}</p>
+  {% endif %}
+
+  {% if result %}
+    <section class="card spanish-diagnostic-result" data-spanish-diagnostic-result data-recommended-level="{{ result.recommended_level }}" aria-labelledby="spanish-diagnostic-result-title">
+      <h2 id="spanish-diagnostic-result-title">{{ result.title }}</h2>
+      <p>{{ result.score_line }}</p>
+      <p class="muted">{{ copy.disclaimer }}</p>
+      <div class="study-actions">
+        <a class="primary-button" href="{{ result.open_level_url }}">{{ result.open_level_label }} {% include 'components/icon.html' with name='arrow' %}</a>
+        <a class="compact-button secondary" href="{% url 'spanish-diagnostic' %}">{{ copy.retry }}</a>
+      </div>
+      <ol class="diagnostic-review-list">
+        {% for item in result.details %}
+          <li>
+            <strong>{{ item.level }} · <span lang="es">{{ item.sentence }}</span></strong>
+            <p class="{% if item.is_correct %}save-success{% else %}data-notice{% endif %}">
+              {% if item.is_correct %}{{ copy.correct_label }}{% else %}{{ copy.wrong_label }} <span lang="es">{{ item.correct_text }}</span>{% endif %}
+            </p>
+            <p class="muted">{{ item.explanation }}</p>
+          </li>
+        {% endfor %}
+      </ol>
+    </section>
+  {% else %}
+    <form method="post" class="card spanish-diagnostic-form" data-spanish-diagnostic-form>
+      {% csrf_token %}
+      {% for q in questions %}
+        <fieldset class="diagnostic-question">
+          <legend>{{ forloop.counter }}. <span class="pill">{{ q.level }}</span> {{ q.prompt }}</legend>
+          <p class="diagnostic-sentence" lang="es">{{ q.sentence }}</p>
+          <div class="diagnostic-options">
+            {% for idx, opt in q.options %}
+              <label class="diagnostic-option">
+                <input type="radio" name="{{ q.id }}" value="{{ idx }}"{% if q.selected == idx %} checked{% endif %} required>
+                <span lang="es">{{ opt }}</span>
+              </label>
+            {% endfor %}
+          </div>
+        </fieldset>
+      {% endfor %}
+      <p class="muted">{{ copy.disclaimer }}</p>
+      <button type="submit" class="primary-button">{{ copy.submit }}</button>
+    </form>
+  {% endif %}
+</div>
+{% endblock %}
