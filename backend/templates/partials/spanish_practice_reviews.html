@@ -53,6 +53,15 @@
           {% include "partials/spanish_practice_review_row.html" with scheduled=True %}
         {% endfor %}
       </ul>
+      {% if not due %}
+        <div class="spanish-practice-disclosure-actions">
+          {% if study_state.next_lesson %}
+            <a class="compact-button secondary" href="{{ study_state.next_lesson.continue_url|default:study_state.next_lesson.url }}">{% if study_state.next_lesson.progress_started %}{{ copy.continue }}{% else %}{{ copy.start }}{% endif %}</a>
+          {% else %}
+            <a class="compact-button secondary" href="{% url 'learn-hub' %}">{{ copy.back_to_lessons }}</a>
+          {% endif %}
+        </div>
+      {% endif %}
     </details>
   {% endif %}
     {% if not due and not upcoming and not study_state.phrases_to_save and not study_state.unavailable %}

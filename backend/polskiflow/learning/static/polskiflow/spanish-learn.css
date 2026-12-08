@@ -75,6 +75,7 @@
   column-gap: .45rem;
 }
 .study-interactive-catalog .study-interactive-group .practice-group-direction { width: 1.15rem; }
+.spanish-practice-disclosure-actions { padding: 0 .65rem .65rem; }
 .spanish-practice-disclosure .task-copy { min-width: 0; overflow-wrap: anywhere; }
 @media (max-width: 560px) {
   .spanish-practice-focus .compact-button { justify-self: stretch; }
