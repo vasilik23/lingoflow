@@ -1,0 +1,58 @@
+/* A spaced-review card should ask for recall before any rating is visible. */
+.spanish-review-screen:has(.spanish-review-due-card) {
+  width: min(100%, 34rem);
+}
+.spanish-review-screen:has(.spanish-review-due-card) > .practice-screen-header {
+  margin-block-end: .65rem;
+}
+.spanish-review-screen .spanish-review-due-card {
+  padding: clamp(.85rem, 3vw, 1.25rem);
+}
+.spanish-review-due-card > .eyebrow { margin: 0 0 .25rem; }
+.spanish-review-due-card > .review-recall {
+  margin: 0 0 .8rem;
+  font-size: clamp(1.13rem, 4vw, 1.45rem);
+  line-height: 1.45;
+}
+.spanish-review-due-card .review-reveal {
+  margin: 0;
+  padding: 0;
+  background: var(--surface);
+  border-radius: var(--radius-control);
+}
+.spanish-review-due-card .review-reveal > summary {
+  min-height: 44px;
+  padding: .5rem .75rem;
+  border-radius: inherit;
+  overflow-wrap: anywhere;
+}
+.spanish-review-due-card .review-reveal:not([open]) > summary {
+  background: var(--primary);
+  color: var(--on-action);
+}
+.spanish-review-due-card .review-reveal:not([open]) > summary:hover {
+  background: var(--primary-hover, var(--primary));
+}
+.spanish-review-due-card .review-reveal:not([open]) .review-hide-label,
+.spanish-review-due-card .review-reveal[open] .review-show-label { display: none; }
+.spanish-review-answer {
+  padding: .65rem .75rem .75rem;
+  border-block-start: 1px solid var(--line);
+  background: var(--surface-soft);
+  border-radius: 0 0 var(--radius-control) var(--radius-control);
+}
+.spanish-review-due-card .spanish-review-answer .review-revealed-phrase {
+  padding: 0;
+  border: 0;
+}
+.spanish-review-answer .study-audio button:first-child { flex-basis: auto; }
+.spanish-review-answer .study-audio button { min-height: 44px; }
+.spanish-review-rating-label { margin: .65rem 0 .35rem; font-size: .85rem; font-weight: 650; }
+.spanish-review-answer .review-rating {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 7.15rem), 1fr));
+  gap: .35rem;
+  margin: 0;
+}
+.spanish-review-answer .review-rating button { min-height: 44px; padding-inline: .5rem; }
+.spanish-review-due-card > .muted:last-child { margin: .75rem 0 0; font-size: .82rem; }
+.spanish-review-due-card > form { margin-block-start: .7rem; }

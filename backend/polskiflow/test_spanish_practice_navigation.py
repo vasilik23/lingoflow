@@ -130,6 +130,22 @@ class SpanishPracticeNavigationTests(TestCase):
             self.assertRedirects(self.client.post(done_url, {"action": "reviewed"}), done_url)
 
     @override_settings(SPANISH_SPACED_REVIEW_ENABLED=True)
+    def test_due_review_keeps_the_ratings_under_the_answer_disclosure(self):
+        self.save(self.cafe)
+        with patch("polskiflow.spanish_pilot.timezone.localdate", return_value=DUE):
+            response = self.client.get(self.cafe + "?phase=review")
+        self.assertContains(response, "spanish-review.css")
+        self.assertContains(response, 'id="spanish-review-prompt"', count=1)
+        self.assertContains(response, 'aria-labelledby="spanish-review-rating-label"')
+        html = response.content.decode()
+        disclosure = html.split('<details class="study-answer review-reveal">', 1)[1].split("</details>", 1)[0]
+        self.assertIn('value="review_hard"', disclosure)
+        self.assertIn('value="review_recalled"', disclosure)
+        self.assertIn('aria-describedby="spanish-review-prompt"', disclosure)
+        self.assertContains(response, 'aria-label="К практике"', count=1)
+        self.assertNotContains(response, 'class="study-actions lesson-footer-actions"')
+
+    @override_settings(SPANISH_SPACED_REVIEW_ENABLED=True)
     def test_ratings_follow_intervals_in_browser_and_keep_legacy_due_date(self):
         self.save(self.cafe)
         path = self.cafe + "?phase=review"
