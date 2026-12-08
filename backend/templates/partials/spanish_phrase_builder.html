@@ -1,7 +1,7 @@
-<section class="study-phrase-builder" aria-labelledby="study-phrase-title" data-phrase-builder hidden
+<section class="study-phrase-builder" aria-labelledby="{% if compact_drill_header %}study-exercise-title{% else %}study-phrase-title{% endif %}" data-phrase-builder hidden
          {% if phrase_builder.complete_url %}data-complete-url="{{ phrase_builder.complete_url }}"{% endif %}
          data-phrase-correct="{{ phrase_builder.correct }}" data-phrase-wrong="{{ phrase_builder.wrong }}">
-  <h2 id="study-phrase-title">{{ phrase_builder.title }}</h2>
+  {% if not compact_drill_header %}<h2 id="study-phrase-title">{{ phrase_builder.title }}</h2>{% endif %}
   <p>{{ labels.recall }}</p>
   <p class="muted" id="study-phrase-instructions">{{ phrase_builder.instructions }}</p>
   <div class="study-phrase-area">
@@ -18,7 +18,7 @@
     </div>
   </div>
   <div class="study-phrase-parts">
-    <button type="button" class="compact-button secondary" data-phrase-check disabled>{{ phrase_builder.check }}</button>
+    <button type="button" class="compact-button{% if not compact_drill_header %} secondary{% endif %}" data-phrase-check disabled>{{ phrase_builder.check }}</button>
     <button type="button" class="compact-button secondary" data-phrase-reset disabled>{{ phrase_builder.reset }}</button>
     {% if not standalone_exercise %}<a class="compact-button secondary" href="#cafe-draft">{{ phrase_builder.skip }}</a>{% endif %}
   </div>

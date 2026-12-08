@@ -1,7 +1,7 @@
-<section class="study-phrase-builder" aria-labelledby="study-roleplay-title" data-spanish-roleplay hidden
+<section class="study-phrase-builder" aria-labelledby="{% if compact_drill_header %}study-exercise-title{% else %}study-roleplay-title{% endif %}" data-spanish-roleplay hidden
          {% if roleplay.complete_url %}data-complete-url="{{ roleplay.complete_url }}"{% endif %}
          data-roleplay-you="{{ roleplay.you }}" data-roleplay-partner="{{ roleplay.partner }}">
-  <h2 id="study-roleplay-title">{{ roleplay.title }}</h2>
+  {% if not compact_drill_header %}<h2 id="study-roleplay-title">{{ roleplay.title }}</h2>{% endif %}
   <p>{{ roleplay.goal }}</p>
   {{ roleplay.flow|json_script:"study-roleplay-data" }}
   <ol class="study-roleplay-turns" data-roleplay-turns></ol>

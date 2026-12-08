@@ -1,31 +1,26 @@
 {% extends "server_translated_base.html" %}
 {% load static %}
-{% block title %}{{ exercise_title }} · {{ labels.title }} · LingoFlow{% endblock %}
+{% block title %}{{ labels.title }} · {{ exercise_title }} · LingoFlow{% endblock %}
+{% block page_styles %}<link rel="stylesheet" href="{% static 'polskiflow/spanish-drill.css' %}?shell={{ pwa_shell_version }}">{% endblock %}
 {% block body_class %}exercise-screen exercise-screen-es{% endblock %}
 {% block content %}
 <div class="lesson-shell spanish-lesson study-standalone-exercise">
-  {% if listening_gap %}
-    {% include "partials/practice_screen_header.html" with title=labels.title title_id="study-exercise-title" eyebrow=lesson.level icon="audio" back_url=exercise_back_url back_label=exercise_back_label %}
-  {% elif roleplay %}
-    {% include "partials/practice_screen_header.html" with title=labels.title title_id="study-exercise-title" eyebrow=lesson.level icon="speak" back_url=exercise_back_url back_label=exercise_back_label %}
-  {% else %}
-    {% include "partials/practice_screen_header.html" with title=labels.title title_id="study-exercise-title" eyebrow=lesson.level icon="words" back_url=exercise_back_url back_label=exercise_back_label %}
-  {% endif %}
+  {% include "partials/practice_screen_header.html" with title=labels.title title_id="study-exercise-title" eyebrow=exercise_heading description=exercise_position icon=exercise_icon back_url=exercise_back_url back_label=exercise_back_label only %}
   <section class="card lesson-workspace" aria-labelledby="study-exercise-title">
-    <p class="muted" id="exercise-position">{{ exercise_position }}</p>
     {% if phrase_builder %}{% include "partials/spanish_phrase_builder.html" %}{% endif %}
     {% if listening_gap %}{% include "partials/spanish_listening_gap.html" %}{% endif %}
     {% if roleplay %}{% include "partials/spanish_roleplay.html" %}{% endif %}
     <noscript><p class="data-notice">{{ exercise_copy.unavailable }}</p></noscript>
-    {% if exercise_next_url %}
-      <p class="muted" id="exercise-next-preview">{{ exercise_next_preview }}</p>
-    {% endif %}
-    <div class="study-actions">
+    <div class="study-actions drill-navigation">
       {% if exercise_next_url %}
-        <a class="compact-button" href="{{ exercise_next_url }}" aria-describedby="exercise-next-preview">{{ exercise_copy.next }}</a>
+        <div class="drill-next">
+          <a class="compact-button" href="{{ exercise_next_url }}" aria-describedby="exercise-next-preview">{{ exercise_copy.next }} {% include 'components/icon.html' with name='arrow' %}</a>
+          <p class="muted" id="exercise-next-preview">{{ exercise_next_preview }}</p>
+        </div>
+      {% else %}
+        <div class="drill-next"><a class="compact-button" href="{{ exercise_back_url }}">{{ exercise_back_label }}</a></div>
       {% endif %}
-      <a class="compact-button secondary" href="{{ full_lesson_url }}">{% include 'components/icon.html' with name='book' %}{{ exercise_copy.full_lesson }}</a>
-      <a class="compact-button{% if exercise_next_url %} secondary{% endif %}" href="{{ exercise_back_url }}">{{ exercise_back_label }}</a>
+      <a class="compact-button secondary-link" href="{{ full_lesson_url }}">{% include 'components/icon.html' with name='book' %}{{ exercise_copy.full_lesson }}</a>
     </div>
   </section>
 </div>
