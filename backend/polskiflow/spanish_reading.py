@@ -749,18 +749,194 @@ READINGS: tuple[SpanishReading, ...] = (
             ),
         ),
     ),
+    SpanishReading(
+        id="b1-cambio-profesional",
+        level="B1",
+        read_minutes=4,
+        title_es="Cambiar de sector a los treinta",
+        titles={
+            "ru": "Смена профессии в тридцать лет",
+            "pl": "Zmiana branży po trzydziestce",
+            "en": "Switching careers at thirty",
+        },
+        summaries={
+            "ru": "История переобучения, сомнения перед сменой сферы и первые шаги на новой работе.",
+            "pl": "Historia przebranżowienia, wątpliwości przed zmianą sektora i pierwsze kroki w nowej pracy.",
+            "en": "A story of retraining, doubts before switching fields, and first steps in a new role.",
+        },
+        paragraphs=(
+            "Durante siete años, Alberto trabajó en una agencia de viajes organizando rutas para grupos internacionales. Aunque le gustaba el trato con la gente, sentía que su trabajo se había vuelto demasiado rutinario y que apenas aprendía habilidades nuevas. Después de pensarlo varios meses, decidió formarse en análisis de datos.",
+            "Al principio le costó compaginar las clases nocturnas con su jornada laboral. Sin embargo, comprobó que su experiencia previa tratando con clientes y resolviendo imprevistos le servía más de lo que esperaba. Cuando presentó su proyecto final, una empresa tecnológica le ofreció unas prácticas remuneradas.",
+            "Hoy lleva medio año en su nuevo puesto y reconoce que el cambio le dio miedo, pero mereció la pena. A quienes dudan en dar ese paso, suele aconsejarles que prueben primero con un curso corto antes de dejar su empleo actual.",
+        ),
+        glossary=(
+            ("el trato con la gente", "общение с людьми", "kontakt z ludźmi", "dealing with people"),
+            ("volverse rutinario", "стать рутинным", "stać się rutynowym", "become routine"),
+            ("compaginar", "совмещать", "godzić / łączyć", "juggle / balance"),
+            ("prácticas remuneradas", "оплачиваемая стажировка", "płatny staż", "paid internship"),
+            ("merecer la pena", "стоить того", "być wartym zachodu", "be worth it"),
+            ("dar ese paso", "сделать этот шаг", "zrobić ten krok", "take that step"),
+        ),
+        questions=(
+            ReadingQuestion(
+                id="q1",
+                prompt={
+                    "ru": "Почему Альберто решил сменить профессию?",
+                    "pl": "Dlaczego Alberto postanowił zmienić branżę?",
+                    "en": "Why did Alberto decide to switch careers?",
+                },
+                options=(
+                    "Porque su trabajo se había vuelto rutinario y aprendía poco",
+                    "Porque cerró la agencia de viajes donde trabajaba",
+                    "Porque quería mudarse a otro país inmediatamente",
+                ),
+                correct=0,
+                explanation={
+                    "ru": "В первом абзаце: работа стала слишком рутинной и он почти не осваивал новых навыков.",
+                    "pl": "W pierwszym akapicie: praca stała się zbyt rutynowa i nie uczył się nowych umiejętności.",
+                    "en": "In the first paragraph: his job had become too routine and he was barely learning new skills.",
+                },
+            ),
+            ReadingQuestion(
+                id="q2",
+                prompt={
+                    "ru": "Как ему помог прошлый опыт в агентстве?",
+                    "pl": "Jak pomogło mu wcześniejsze doświadczenie w agencji?",
+                    "en": "How did his previous agency experience help him?",
+                },
+                options=(
+                    "Le permitió evitar el proyecto final del curso",
+                    "Le sirvió para tratar con clientes y resolver imprevistos",
+                    "Le dio un puesto directivo desde el primer día",
+                ),
+                correct=1,
+                explanation={
+                    "ru": "Опыт общения с клиентами и решения неожиданных проблем оказался очень полезным.",
+                    "pl": "Doświadczenie w kontakcie z klientami i rozwiązywaniu niespodzianek okazało się bardzo przydatne.",
+                    "en": "His experience dealing with clients and handling unexpected issues proved very useful.",
+                },
+            ),
+            ReadingQuestion(
+                id="q3",
+                prompt={
+                    "ru": "Что Альберто советует тем, кто сомневается?",
+                    "pl": "Co Alberto radzi osobom, które się wahają?",
+                    "en": "What does Alberto advise people who hesitate?",
+                },
+                options=(
+                    "Dejar el empleo actual sin avisar",
+                    "Probar primero con un curso corto antes de dejar el trabajo",
+                    "Esperar diez años antes de estudiar algo nuevo",
+                ),
+                correct=1,
+                explanation={
+                    "ru": "Он советует сначала попробовать короткий курс, прежде чем уходить с текущей работы.",
+                    "pl": "Radzi najpierw spróbować krótkiego kursu przed rezygnacją z obecnej pracy.",
+                    "en": "He advises trying a short course first before leaving one’s current job.",
+                },
+            ),
+        ),
+    ),
+    SpanishReading(
+        id="b1-ciudad-sostenible",
+        level="B1",
+        read_minutes=4,
+        title_es="Moverse en bicicleta por la ciudad",
+        titles={
+            "ru": "На велосипеде по городу",
+            "pl": "Rowerem po mieście",
+            "en": "Getting around the city by bike",
+        },
+        summaries={
+            "ru": "Аргументы за и против велодорожек, безопасность и изменение городских привычек.",
+            "pl": "Argumenty za i przeciw ścieżkom rowerowym, bezpieczeństwo i zmiana miejskich nawyków.",
+            "en": "Pros and cons of bike lanes, safety, and shifting urban commuting habits.",
+        },
+        paragraphs=(
+            "En los últimos años, muchas ciudades españolas han ampliado su red de carriles bici y han puesto en marcha servicios públicos de alquiler. Para quienes viven a menos de cinco kilómetros del trabajo, la bicicleta suele ser más rápida y económica que el coche en hora punta.",
+            "No obstante, el debate sigue abierto. Algunos conductores se quejan de que reducir un carril aumenta los atascos, mientras que varios ciclistas reclaman intersecciones mejor señalizadas y aparcamientos seguros cerca de las estaciones de metro y tren.",
+            "Los expertos en movilidad coinciden en que ningún medio de transporte sustituye por completo a los demás. La clave está en combinar transporte público fiable, aceras amplias y carriles seguros para que cada vecino pueda elegir la opción más práctica según el día.",
+        ),
+        glossary=(
+            ("el carril bici", "велодорожка", "ścieżka rowerowa", "bike lane"),
+            ("poner en marcha", "запустить (проект / сервис)", "uruchomić", "launch / roll out"),
+            ("en hora punta", "в час пик", "w godzinach szczytu", "at rush hour"),
+            ("los atascos", "пробки на дорогах", "korki drogowe", "traffic jams"),
+            ("reclamar", "требовать / добиваться", "domagać się", "demand / call for"),
+            ("coincidir en que", "сходиться во мнении, что", "zgadzać się, że", "agree that"),
+        ),
+        questions=(
+            ReadingQuestion(
+                id="q1",
+                prompt={
+                    "ru": "Для кого велосипед чаще всего быстрее машины в час пик?",
+                    "pl": "Dla kogo rower bywa szybszy niż samochód w godzinach szczytu?",
+                    "en": "For whom is cycling often faster than driving at rush hour?",
+                },
+                options=(
+                    "Para quienes viven a menos de cinco kilómetros del trabajo",
+                    "Solo para quienes viven fuera de la ciudad",
+                    "Únicamente los domingos por la mañana",
+                ),
+                correct=0,
+                explanation={
+                    "ru": "В первом абзаце: для тех, кто живёт менее чем в пяти километрах от работы.",
+                    "pl": "W pierwszym akapicie: dla osób mieszkających mniej niż pięć kilometrów od pracy.",
+                    "en": "In the first paragraph: for people living less than five kilometers from work.",
+                },
+            ),
+            ReadingQuestion(
+                id="q2",
+                prompt={
+                    "ru": "Чего требуют велосипедисты в тексте?",
+                    "pl": "Czego domagają się rowerzyści w tekście?",
+                    "en": "What are cyclists calling for in the text?",
+                },
+                options=(
+                    "Prohibir el transporte público en el centro",
+                    "Intersecciones mejor señalizadas y aparcamientos seguros",
+                    "Carriles exclusivos en las autopistas",
+                ),
+                correct=1,
+                explanation={
+                    "ru": "«Reclaman intersecciones mejor señalizadas y aparcamientos seguros cerca de las estaciones».",
+                    "pl": "«Reclaman intersecciones mejor señalizadas y aparcamientos seguros» — lepiej oznakowanych skrzyżowań i bezpiecznych parkingów.",
+                    "en": "They call for better-marked intersections and secure bike parking near stations.",
+                },
+            ),
+            ReadingQuestion(
+                id="q3",
+                prompt={
+                    "ru": "В чём сходятся эксперты по мобильности?",
+                    "pl": "W czym zgadzają się eksperci ds. mobilności?",
+                    "en": "What do mobility experts agree on?",
+                },
+                options=(
+                    "En que la bicicleta sustituirá por completo al metro",
+                    "En que conviene combinar transporte público, aceras amplias y carriles seguros",
+                    "En que es mejor eliminar todos los carriles bici",
+                ),
+                correct=1,
+                explanation={
+                    "ru": "Ключ — в сочетании надёжного общественного транспорта, широких тротуаров и безопасных велодорожек.",
+                    "pl": "Kluczem jest łączenie sprawnego transportu publicznego, szerokich chodników i bezpiecznych ścieżek.",
+                    "en": "The key is combining reliable public transit, wide sidewalks, and safe bike lanes.",
+                },
+            ),
+        ),
+    ),
 )
 
 BY_ID: dict[str, SpanishReading] = {item.id: item for item in READINGS}
-LEVELS: tuple[str, ...] = ("A1", "A2")
+LEVELS: tuple[str, ...] = ("A1", "A2", "B1")
 
 COPY = {
     "ru": {
-        "section_title": "Чтение A1–A2",
+        "section_title": "Чтение A1–B1",
         "section_summary": "Короткие тексты на испанском с озвучкой, словарём и проверкой понимания.",
         "open_library": "Открыть библиотеку чтения",
         "library_title": "Чтение на испанском",
-        "library_lead": "Читай короткие бытовые тексты уровня A1–A2, слушай произношение и проверяй понимание.",
+        "library_lead": "Читай короткие бытовые и рабочие тексты уровня A1–B1, слушай произношение и проверяй понимание.",
         "back_to_learn": "К урокам испанского",
         "back_to_library": "Ко всем текстам",
         "all_levels": "Все уровни",
@@ -788,11 +964,11 @@ COPY = {
         "card_cta_done": "Перечитать",
     },
     "pl": {
-        "section_title": "Czytanie A1–A2",
+        "section_title": "Czytanie A1–B1",
         "section_summary": "Krótkie teksty po hiszpańsku z odsłuchem, słowniczkiem i sprawdzianem zrozumienia.",
         "open_library": "Otwórz bibliotekę czytania",
         "library_title": "Czytanie po hiszpańsku",
-        "library_lead": "Czytaj krótkie codzienne teksty na poziomie A1–A2, słuchaj wymowy i sprawdzaj zrozumienie.",
+        "library_lead": "Czytaj krótkie codzienne teksty na poziomie A1–B1, słuchaj wymowy i sprawdzaj zrozumienie.",
         "back_to_learn": "Wróć do lekcji hiszpańskiego",
         "back_to_library": "Wszystkie teksty",
         "all_levels": "Wszystkie poziomy",
@@ -820,11 +996,11 @@ COPY = {
         "card_cta_done": "Przeczytaj ponownie",
     },
     "en": {
-        "section_title": "Reading A1–A2",
+        "section_title": "Reading A1–B1",
         "section_summary": "Short Spanish texts with audio playback, glossary, and comprehension checks.",
         "open_library": "Open reading library",
         "library_title": "Spanish reading",
-        "library_lead": "Read short everyday A1–A2 texts, listen to pronunciation, and check your comprehension.",
+        "library_lead": "Read short everyday A1–B1 texts, listen to pronunciation, and check your comprehension.",
         "back_to_learn": "Back to Spanish lessons",
         "back_to_library": "All texts",
         "all_levels": "All levels",

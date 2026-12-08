@@ -60,7 +60,14 @@
   {% endif %}
   {% if study_state.progress_summary or not due and study_state.upcoming_lessons %}
     <footer class="study-today-meta">
-      {% if study_state.progress_summary %}<p class="study-progress-summary">{{ study_state.progress_summary }}</p>{% endif %}
+      {% if study_state.progress_summary %}
+        <div class="today-level-progress" data-study-level-progress>
+          <p class="study-progress-summary" id="study-today-progress-label">{{ study_state.progress_summary }}</p>
+          {% if study_state.total_lessons %}
+            <progress aria-labelledby="study-today-progress-label" max="{{ study_state.total_lessons }}" value="{{ study_state.completed_count }}"></progress>
+          {% endif %}
+        </div>
+      {% endif %}
       {% if not due and study_state.upcoming_lessons %}
         <p>{{ copy.review_on }}: <time datetime="{{ study_state.upcoming_lessons.0.due|date:'Y-m-d' }}">{{ study_state.upcoming_lessons.0.due|date:"SHORT_DATE_FORMAT" }}</time></p>
       {% endif %}

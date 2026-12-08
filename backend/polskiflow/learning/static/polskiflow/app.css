@@ -2886,3 +2886,24 @@ section.run-review > h2, .run-review-source > h2 { font-size: 1.1rem; }
 .flashcard-audio-bar .eyebrow { margin: 0; }
 .flashcard-speak-btn { padding-block: .35rem; min-height: 36px; font-size: .84rem; }
 .listening-piper-audio { width: 100%; max-width: 28rem; margin-block: .35rem; }
+
+/* Level progress bar on Today */
+.today-level-progress {
+  display: grid; gap: .3rem; margin-top: .5rem; max-width: 18rem;
+}
+.today-level-progress-label {
+  font-size: .82rem; color: var(--muted); font-variant-numeric: tabular-nums;
+}
+.today-level-progress progress {
+  width: 100%; height: .45rem; border: 0; border-radius: 999px;
+  overflow: hidden; accent-color: var(--primary); background: var(--line);
+}
+.today-level-progress progress::-webkit-progress-bar {
+  background: var(--line); border-radius: 999px;
+}
+.today-level-progress progress::-webkit-progress-value {
+  background: var(--primary); border-radius: 999px;
+}
+.today-level-progress progress::-moz-progress-bar {
+  background: var(--primary); border-radius: 999px;
+}

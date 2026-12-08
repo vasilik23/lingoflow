@@ -10,6 +10,7 @@ EXERCISES = {
     "a2-weekend-plans": (("parque", "teatro", "cine"), 2),
     "a2-hotel-luggage": (("equipaje", "dinero", "abrigo"), 0),
     "a2-restaurant-allergy": (("mariscos", "frutos", "lácteos"), 1),
+    "b1-remote-work-debate": (("presencial", "híbrido", "nocturno"), 1),
 }
 COPY = {
     "ru": {

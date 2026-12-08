@@ -141,9 +141,9 @@ class ApiV1ParityTests(TestCase):
         ov = self.client.get("/api/v1/study/es/", **self._auth_headers())
         self.assertEqual(ov.status_code, 200)
         ov_data = ov.json()["data"]
-        self.assertEqual(ov_data["lesson_count"], 16)
+        self.assertEqual(ov_data["lesson_count"], 19)
         self.assertEqual(ov_data["completed_lesson_count"], 1)
-        self.assertEqual(ov_data["interactive_count"], 16)
+        self.assertEqual(ov_data["interactive_count"], 19)
         self.assertEqual(ov_data["interactive_completed_count"], 1)
 
         lesson = self.client.get("/api/v1/study/es/lessons/cafe/", **self._auth_headers())
