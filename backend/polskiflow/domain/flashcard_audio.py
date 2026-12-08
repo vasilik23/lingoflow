@@ -1,4 +1,4 @@
-"""Generated Piper A1-B1 flashcard audio clips matched by exact Polish text hash."""
+"""Generated Piper A1-B2 flashcard audio clips matched by exact Polish text hash."""
 import json
 from functools import lru_cache
 from hashlib import sha256
