@@ -1,0 +1,130 @@
+.exam-writing-shell .exam-writing-sets {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-block-end: 0;
+}
+.exam-writing-shell .exam-writing-sets a {
+  display: grid;
+  align-content: center;
+  gap: .1rem;
+  padding: .35rem .2rem;
+  text-align: center;
+  line-height: 1.25;
+}
+.exam-writing-shell .exam-writing {
+  margin-block-start: .7rem;
+  padding: clamp(.55rem, 2.5vw, 1rem);
+}
+.exam-writing-shell .exam-writing-bar {
+  gap: .35rem .6rem;
+  padding: .45rem .6rem;
+}
+.exam-writing-bar [data-exam-clock] {
+  margin-inline-end: auto;
+  font-variant-numeric: tabular-nums;
+  color: var(--primary);
+}
+.exam-writing-shell :is([data-exam-status], [data-exam-history-status]):empty {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  margin: 0;
+}
+.exam-writing-shell .exam-writing-details {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-control);
+  background: var(--surface-soft);
+  padding-inline: .65rem;
+  font-size: .88rem;
+}
+.exam-writing-details > summary {
+  cursor: pointer;
+  min-height: 44px;
+  align-content: center;
+  padding-block: .3rem;
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+.exam-writing-details[open] {
+  padding-block-end: .6rem;
+}
+.exam-writing-details > p {
+  margin-block: .45rem;
+}
+.exam-writing-details > p:last-child {
+  margin-block-end: 0;
+}
+.exam-writing-shell .exam-writing > .exam-writing-details {
+  margin-block-start: .65rem;
+}
+.exam-writing-shell [data-exam-task] {
+  margin-block: .65rem 0;
+  padding: clamp(.65rem, 2.5vw, 1.25rem);
+}
+.exam-writing-task-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: .3rem .6rem;
+}
+.exam-writing-task-heading h2 {
+  flex: 1 1 min(58%, 10rem);
+  min-width: 0;
+  margin: 0;
+  font-size: clamp(1.05rem, 4vw, 1.3rem);
+  overflow-wrap: anywhere;
+  scroll-margin-block-start: calc(var(--exam-sticky-height, 4rem) + .5rem);
+}
+.exam-writing-target {
+  flex: 0 0 auto;
+  padding: .15rem .5rem;
+  border-radius: var(--radius-control);
+  background: var(--primary-soft);
+  color: var(--primary-dark);
+  font-size: .82rem;
+  font-weight: 650;
+}
+.exam-writing-shell .exam-writing [data-exam-draft] {
+  scroll-margin-block-start: calc(var(--exam-sticky-height, 4rem) + .5rem);
+}
+.exam-writing-shell [data-exam-task] p[lang="pl"] {
+  margin-block: .4rem .65rem;
+}
+.exam-writing-shell [data-exam-task] > label {
+  display: block;
+  margin-block-start: .65rem;
+}
+@media (max-width: 420px) {
+  .exam-writing-shell .practice-screen-header {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+  .exam-writing-shell .practice-screen-icon {
+    display: none;
+  }
+}
+.exam-writing-set-label {
+  margin: 0 0 .25rem;
+  color: var(--muted);
+  font-size: .85rem;
+  font-weight: 650;
+}
+.exam-writing-shell .exam-writing-sets a {
+  border-radius: var(--radius-control);
+}
+.exam-writing-shell .exam-writing-bar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+.exam-writing-shell .exam-writing-bar button {
+  min-width: 0;
+  max-width: 100%;
+  padding-inline: .62rem;
+  white-space: normal;
+  justify-self: end;
+}
+.exam-writing-shell noscript p {
+  margin: .55rem 0 0;
+  color: var(--muted);
+  font-size: .85rem;
+}

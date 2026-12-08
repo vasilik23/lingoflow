@@ -90,9 +90,11 @@
   function save() {
     try { localStorage.setItem(key, JSON.stringify(data)); }
     catch (_) { storageAvailable = false; }
-    root.querySelector('[data-exam-storage]').textContent = storageAvailable
-      ? ui('Тексты и таймер хранятся в этом браузере. В аккаунт отправляется только сводка завершённой попытки, без текстов.')
-      : ui('Сохранение в браузере недоступно. Перед уходом скопируй оба текста; refresh потеряет попытку.');
+    const storageNotice = root.querySelector('[data-exam-storage]');
+    if (!storageAvailable && storageNotice.hidden) {
+      storageNotice.hidden = false;
+      storageNotice.textContent = ui('Сохранение в браузере недоступно. Перед уходом скопируй оба текста; refresh потеряет попытку.');
+    }
   }
   const words = text => (text.trim().match(/\S+/gu) || []).length;
   function historyRender() {
@@ -213,6 +215,7 @@
   if (activeRedirect()) return;
   if (data[set]) replaceDrafts(data[set].texts);
   save(); render(); tick();
+  start.disabled = false;
   syncHistory();
   historyRetry?.addEventListener('click', syncHistory);
   start.addEventListener('click', () => {
@@ -223,7 +226,13 @@
     data[set] = {status: 'running', deadline: startedAt + 75 * 60000, texts: ['', ''], timedOut: false, startedAt, attemptId: window.crypto?.randomUUID?.()};
     replaceDrafts(['', '']);
     status.textContent = ui('Попытка идёт. Напиши оба текста одного комплекта.');
-    save(); render(); tick(); editors[0].focus();
+    save(); render(); tick();
+    const prompt = root.querySelector('[data-exam-prompt]');
+    if (prompt && window.LingoFlowScroll) {
+      window.LingoFlowScroll.reveal(prompt, {focus: true, position: 'anchor'});
+    } else {
+      (prompt || editors[0]).focus();
+    }
   });
   editors.forEach(editor => editor.addEventListener('input', () => {
     if (data[set]?.status !== 'running') return;

@@ -34,6 +34,18 @@ class ExamWritingViewTests(TestCase):
                 self.assertEqual(token['assignment']['target_words'], task['words'])
                 self.assertNotIn('minimum_words', token['assignment'])
 
+    def test_compact_layout_keeps_all_sets_rules_and_writing_prompts(self):
+        page = self.client.get('/writing/exam/b1/?set=2')
+        self.assertContains(page, 'b1-writing-layout.css')
+        for number in ('1', '2', '3'):
+            self.assertContains(page, f'href="?set={number}"', count=1)
+        self.assertContains(page, 'href="?set=2" aria-current="page"')
+        self.assertContains(page, 'data-exam-prompt tabindex="-1"', count=2)
+        self.assertContains(page, 'class="exam-writing-details"', count=3)
+        self.assertNotContains(page, 'class="exam-writing-details" open')
+        self.assertContains(page, 'Официальный образец')
+        self.assertContains(page, 'role="alert" data-exam-storage hidden')
+
     def test_unknown_set_falls_back_without_affecting_practice(self):
         page = self.client.get('/writing/exam/b1/?set=unknown')
         self.assertEqual(page.context['selected_set']['id'], '1')

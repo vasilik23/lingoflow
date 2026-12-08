@@ -1,27 +1,58 @@
 {% extends "base.html" %}{% load i18n ui static %}
 {% block title %}{% translate "Экзаменационное письмо B1" %} · LingoFlow{% endblock %}
 {% block body_class %}exam-page{% endblock %}
+{% block page_styles %}<link rel="stylesheet" href="{% static 'polskiflow/b1-writing-layout.css' %}?shell={{ pwa_shell_version }}">{% endblock %}
 {% block content %}
 {% get_current_language as study_ui_language %}
-<div class="mock-shell">
+<div class="mock-shell exam-writing-shell">
   {% url 'writing-practice' as writing_base_url %}
   {% translate "Письменная практика" as writing_label %}
-  {% translate "Экзаменационное письмо B1" as page_title %}
+  {% translate "Письмо" as writing_title %}
   {% translate "Выбери один комплект и напиши оба текста за общие 75 минут. Задания оригинальные, LingoFlow; формат и объёмы сверены с официальным образцом для взрослых B1." as page_description %}
   {% with back_target=writing_base_url|add:"?level=B1" %}
-    {% include "partials/practice_screen_header.html" with title=page_title eyebrow="B1" description=page_description icon="write" back_url=back_target back_label=writing_label only %}
+    {% include "partials/practice_screen_header.html" with title=writing_title|add:" B1" icon="write" back_url=back_target back_label=writing_label only %}
   {% endwith %}
-  <p><a class="b1-inline-link" href="{{ writing_source }}#page=22" target="_blank" rel="noopener noreferrer"><span>{% translate "Официальный образец" %}</span>{% include "components/icon.html" with name="external" %}</a></p>
-  <nav class="course-levels exam-writing-sets" aria-label="{% translate "Выбор комплекта" %}">{% for set in writing_sets %}<a href="?set={{ set.id }}"{% if set.id == selected_set.id %} aria-current="page"{% endif %}><strong>{% translate "Комплект" %} {{ set.id }}</strong><small>{% for task in set.tasks %}{{ task.words }}{% if not forloop.last %} + {% endif %}{% endfor %} {% translate "слов" %}</small></a>{% endfor %}</nav>
+  <p class="exam-writing-set-label" id="exam-writing-set-label">{% translate "Выбор комплекта" %}</p>
+  <nav class="course-levels exam-writing-sets" aria-labelledby="exam-writing-set-label">
+    {% for set in writing_sets %}
+      <a href="?set={{ set.id }}"{% if set.id == selected_set.id %} aria-current="page"{% endif %}>
+        <strong><span class="visually-hidden">{% translate "Комплект" %} </span>{{ set.id }}</strong>
+        <small>{% for task in set.tasks %}{{ task.words }}{% if not forloop.last %} + {% endif %}{% endfor %}<span class="visually-hidden"> {% translate "слов" %}</span></small>
+      </a>
+    {% endfor %}
+  </nav>
   <section class="card exam-writing" data-exam-writing data-owner="{{ request.supabase_user.id }}" data-set="{{ selected_set.id }}" data-history-url="{% url 'b1-writing-history-save' %}">
-  <div class="exam-writing-bar"><strong>{% translate "Комплект" %} {{ selected_set.id }} · <span data-exam-clock>75:00</span></strong><button type="button" data-exam-start>{% translate "Начать 75 минут" %}</button><button type="button" class="secondary" data-exam-finish hidden>{% translate "Завершить" %}</button></div>
-  <p role="status" aria-live="polite" data-exam-status>{% translate "Таймер начнётся по кнопке. Во время попытки смена комплекта недоступна; refresh и возвращение из фона не останавливают время." %}</p>
-  <p class="muted" data-exam-storage>{% translate "Тексты и таймер хранятся в этом браузере. В аккаунт отправляется только сводка завершённой попытки, без текстов." %}</p>
-  <p role="status" aria-live="polite" data-exam-history-status></p><button type="button" class="secondary" data-exam-history-retry hidden>{% translate "Повторить сохранение сводки" %}</button>
+  <div class="exam-writing-bar">
+    <strong role="timer" aria-live="off" data-exam-clock>75:00</strong>
+    <button type="button" class="primary-button" data-exam-start disabled>{% translate "Начать 75 минут" %}</button>
+    <button type="button" class="secondary" data-exam-finish hidden>{% translate "Завершить" %}</button>
+  </div>
+  <p role="status" aria-live="polite" data-exam-status></p>
+  <p class="form-message warning" role="alert" data-exam-storage hidden></p>
+  <p role="status" aria-live="polite" data-exam-history-status></p>
+  <button type="button" class="secondary" data-exam-history-retry hidden>{% translate "Повторить сохранение сводки" %}</button>
   <noscript><p>{% translate "Для таймера и сохранения черновиков нужен JavaScript." %}</p></noscript>
-  {% for task in exam_tasks %}<article class="writing-prompt" data-exam-task data-target="{{ task.words }}">
-  <h2>{% translate "Задание" %} {% if forloop.first %}a{% else %}b{% endif %} · <span lang="pl">{{ task.genre }}</span></h2>
-  <p lang="pl">{{ task.prompt }}</p>{% if request.LANGUAGE_CODE != 'pl' %}<section><h2>{% translate "Пояснение задания" %}</h2><p lang="{{ task.support|learning_language:study_ui_language }}">{{ task.support|learning_markup }}</p></section>{% endif %}<p><strong>{{ task.words }} {% translate "слов" %}</strong> · {% translate "Счётчик помогает следить за объёмом, но не оценивает качество текста." %}</p>
+  <details class="exam-writing-details">
+    <summary>{% translate "Правила" %}</summary>
+    <p>{{ page_description }}</p>
+    <p>{% translate "Таймер начнётся по кнопке. Во время попытки смена комплекта недоступна; refresh и возвращение из фона не останавливают время." %}</p>
+    <p>{% translate "Тексты и таймер хранятся в этом браузере. В аккаунт отправляется только сводка завершённой попытки, без текстов." %}</p>
+    <p>{% translate "Счётчик помогает следить за объёмом, но не оценивает качество текста." %}</p>
+    <p><a class="b1-inline-link" href="{{ writing_source }}#page=22" target="_blank" rel="noopener noreferrer"><span>{% translate "Официальный образец" %}</span>{% include "components/icon.html" with name="external" %}</a></p>
+  </details>
+  {% for task in exam_tasks %}
+  <article class="writing-prompt" data-exam-task data-target="{{ task.words }}" aria-labelledby="{{ task.editor }}-prompt">
+  <header class="exam-writing-task-heading">
+    <h2 id="{{ task.editor }}-prompt" data-exam-prompt tabindex="-1">{% translate "Задание" %} {% if forloop.first %}a{% else %}b{% endif %} · <span lang="pl">{{ task.genre }}</span></h2>
+    <span class="exam-writing-target">{{ task.words }} {% translate "слов" %}</span>
+  </header>
+  <p lang="pl">{{ task.prompt }}</p>
+  {% if request.LANGUAGE_CODE != 'pl' %}
+  <details class="exam-writing-details">
+    <summary>{% translate "Пояснение задания" %}</summary>
+    <p lang="{{ task.support|learning_language:study_ui_language }}">{{ task.support|learning_markup }}</p>
+  </details>
+  {% endif %}
   <label for="{{ task.editor }}">{% translate "Твой черновик" %}</label><textarea id="{{ task.editor }}" data-exam-draft maxlength="20000" rows="8" disabled></textarea>
   <p data-exam-count aria-live="polite">0 / {{ task.words }} {% translate "слов" %}</p>
   <div data-exam-review hidden>{% include "partials/ai_writing_review.html" with ai_token=task.ai_token ai_editor=task.editor %}</div>
