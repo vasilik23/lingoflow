@@ -4,7 +4,7 @@
  */
 export default {
   async scheduled(_controller, env, _ctx) {
-    const target = (env.KEEPALIVE_URL || "https://polish-learn.vercel.app/health/").trim();
+    const target = (env.KEEPALIVE_URL || "https://lingoflow-learn.vercel.app/health/").trim();
     const started = Date.now();
     const abort = new AbortController();
     const timer = setTimeout(() => abort.abort(), 8000);

@@ -6,4 +6,4 @@ compatibility_date = "2026-12-01"
 crons = ["*/5 * * * *"]
 
 [vars]
-KEEPALIVE_URL = "https://polish-learn.vercel.app/health/"
+KEEPALIVE_URL = "https://lingoflow-learn.vercel.app/health/"
