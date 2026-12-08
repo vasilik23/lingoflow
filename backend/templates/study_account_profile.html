@@ -13,4 +13,20 @@
     </div>
   </header>
   {% include "partials/study_course_setting.html" with level=study_mode.selected.level_range %}
+  {% if spanish_levels %}
+    <form method="post" class="card study-preference-form" id="spanish-level-setting" aria-labelledby="spanish-level-title">
+      {% csrf_token %}
+      <input type="hidden" name="form_action" value="spanish_level">
+      <h2 id="spanish-level-title">{% translate "Уровень курса" %}</h2>
+      {% if spanish_level_saved %}<p role="status" class="form-message success">{{ study_mode.copy.level_saved }}</p>{% endif %}
+      {% if spanish_level_error %}<p role="alert" class="form-message error">{% if spanish_level_error == "invalid" %}{{ study_mode.copy.level_invalid }}{% else %}{{ study_mode.copy.level_error }}{% endif %}</p>{% endif %}
+      <label for="profile-spanish-level" class="visually-hidden">{% translate "Уровень курса" %}</label>
+      <select id="profile-spanish-level" name="spanish_level" aria-describedby="spanish-level-help">
+        <option value=""{% if not spanish_level %} selected{% endif %}>{{ study_mode.copy.level_auto }}</option>
+        {% for level in spanish_levels %}<option value="{{ level }}"{% if spanish_level == level %} selected{% endif %}>{{ level }}</option>{% endfor %}
+      </select>
+      <p class="muted" id="spanish-level-help">{{ study_mode.copy.level_hint }}</p>
+      <button type="submit">{% translate "Сохранить профиль" %}</button>
+    </form>
+  {% endif %}
 {% endblock %}

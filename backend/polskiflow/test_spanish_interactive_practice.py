@@ -43,7 +43,7 @@ class SpanishInteractivePracticeTests(TestCase):
         practice = self.client.get(reverse("practice-hub"))
         self.assertContains(practice, "Интерактивные упражнения")
         self.assertContains(practice, 'class="card study-interactive-group"', count=3)
-        self.assertContains(practice, 'class="practice-level-selector"')
+        self.assertNotContains(practice, 'class="practice-level-selector"')
         self.assertContains(practice, 'class="practice-group-direction"', count=3)
         for lesson_id, marker in EXERCISES.items():
             with self.subTest(lesson_id=lesson_id):
@@ -66,19 +66,19 @@ class SpanishInteractivePracticeTests(TestCase):
 
     def test_level_filter_shows_only_matching_exercises_and_all_restores_full_catalog(self):
         path = reverse("practice-hub")
-        for locale, all_label in (("ru", "Все уровни"), ("pl", "Wszystkie poziomy"), ("en", "All levels")):
+        for locale, level_label in (("ru", "Уровень:"), ("pl", "Poziom:"), ("en", "Level:")):
             self.client.cookies["django_language"] = locale
             for level in ("A1", "A2", "B1"):
                 with self.subTest(locale=locale, level=level):
                     page = self.client.get(path, {"interactive_level": level})
-                    self.assertContains(page, f'aria-current="true">{level}</a>')
-                    self.assertContains(page, f'href="{path}?view=exercises#spanish-interactive">{all_label}</a>')
+                    self.assertContains(page, f"{level_label} {level}")
+                    self.assertNotContains(page, "practice-level-selector")
                     for lesson_id, lesson in BY_ID.items():
                         url = reverse("spanish-interactive-practice", args=[lesson_id])
                         self.assertContains(page, url, count=int(lesson.level == level) + int(page.context["interactive"]["quick_start"]["lesson_id"] == lesson_id))
                     self.assertNotContains(page, 'class="card study-interactive-group" open')
             all_levels = self.client.get(path, {"interactive_level": "B9", "interactive": "unknown"})
-            self.assertContains(all_levels, f'aria-current="true">{all_label}</a>')
+            self.assertEqual(all_levels.context["interactive"]["selected_level"], "")
             self.assertContains(all_levels, 'href="/practice/es/interactive/', count=len(BY_ID) + 1)
             self.assertNotContains(all_levels, 'class="card study-interactive-group" open')
             self.assertNotContains(all_levels, 'interactive_level=B9')
@@ -115,7 +115,7 @@ class SpanishInteractivePracticeTests(TestCase):
         back = f"{path}?interactive=listening_gap&interactive_level=A2"
         self.assertContains(exercise, f'{back.replace("&", "&amp;")}#spanish-interactive')
         filtered = self.client.get(back)
-        self.assertContains(filtered, 'aria-current="true">A2</a>')
+        self.assertEqual(filtered.context["interactive"]["selected_level"], "A2")
         self.assertContains(filtered, 'class="card study-interactive-group" open', count=1)
         self.assertNotContains(filtered, "/practice/es/interactive/introductions/")
         self.assertNotContains(self.client.get(route, {"interactive_level": "A1"}), "interactive_level=A1")

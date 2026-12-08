@@ -12,6 +12,10 @@ from polskiflow.study_languages import study_languages_context
 
 PREFERENCE_COPY = {
     "ru": {
+        "level_error": "Не удалось сохранить уровень. Попробуй ещё раз.",
+        "level_auto": "Без фиксированного уровня", "level_hint": "Уровень применяется к урокам, чтению и тренажёрам. Повторения доступны для всех уровней.",
+        "level_saved": "Уровень сохранён.", "level_invalid": "Выбери A1, A2, B1 или вариант без фиксированного уровня.",
+        "level_done": "Этот уровень пройден.", "level_prefix": "Уровень:",
         "heading": "Язык обучения", "save": "Сохранить выбор",
         "hint": "Смена курса не меняет язык меню и не удаляет прогресс.",
         "invalid": "Выбери доступный язык.", "error": "Не удалось сохранить выбор. Попробуй ещё раз.",
@@ -32,6 +36,10 @@ PREFERENCE_COPY = {
         "open_polish": "Переключиться на польский", "stay": "Остаться в текущем курсе",
     },
     "pl": {
+        "level_error": "Nie udało się zapisać poziomu. Spróbuj ponownie.",
+        "level_auto": "Bez stałego poziomu", "level_hint": "Poziom dotyczy lekcji, czytania i ćwiczeń. Powtórki obejmują wszystkie poziomy.",
+        "level_saved": "Poziom zapisany.", "level_invalid": "Wybierz A1, A2, B1 lub opcję bez stałego poziomu.",
+        "level_done": "Ten poziom jest ukończony.", "level_prefix": "Poziom:",
         "heading": "Język nauki", "save": "Zapisz wybór",
         "hint": "Zmiana kursu nie zmienia języka menu ani nie usuwa postępów.",
         "invalid": "Wybierz dostępny język.", "error": "Nie udało się zapisać wyboru. Spróbuj ponownie.",
@@ -52,6 +60,10 @@ PREFERENCE_COPY = {
         "open_polish": "Przełącz na polski", "stay": "Zostań w bieżącym kursie",
     },
     "en": {
+        "level_error": "Could not save your level. Try again.",
+        "level_auto": "No fixed level", "level_hint": "The level applies to lessons, reading and drills. Reviews include all levels.",
+        "level_saved": "Level saved.", "level_invalid": "Choose A1, A2, B1 or no fixed level.",
+        "level_done": "This level is complete.", "level_prefix": "Level:",
         "heading": "Study language", "save": "Save choice",
         "hint": "Switching courses does not change the menu language or remove progress.",
         "invalid": "Choose an available language.", "error": "Could not save your choice. Try again.",
@@ -172,7 +184,7 @@ class StudyModeMiddleware:
                     remote_rows = getattr(request, "_es_study_rows", None)
                     interactive = interactive_catalog(
                         request.GET.get("interactive", ""),
-                        request.GET.get("interactive_level", ""),
+                        state.get("preferred_level") or request.GET.get("interactive_level", ""),
                         completed_keys=completed_interactive_keys(request, remote_rows),
                     )
                 elif SURFACES[route] == "learn":
@@ -183,7 +195,7 @@ class StudyModeMiddleware:
                     spanish_reading = learn_reading_summary(request, remote=remote_rows)
                     requested = request.GET.get("level", "").strip().upper()
                     sections = {section["level"]: section for section in state["level_sections"]}
-                    learn_level = requested if requested in sections else ""
+                    learn_level = state.get("preferred_level") or (requested if requested in sections else "")
                     suggested = state["next_lesson"]
                     default_level = suggested["level"] if suggested else next(iter(sections), "")
                     learn_section = sections.get(learn_level or default_level)

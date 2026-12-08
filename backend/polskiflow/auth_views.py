@@ -35,6 +35,7 @@ from polskiflow.auth import (
     resend_signup_confirmation,
     update_password,
     update_study_language,
+    update_spanish_level,
     update_polish_exam_goal,
 )
 from polskiflow.b1_mock_store import load_b1_mock_attempts
@@ -1148,14 +1149,41 @@ def onboarding(request: HttpRequest) -> HttpResponse:
 @require_http_methods(["GET", "POST"])
 def profile(request: HttpRequest, section: str = "profile") -> HttpResponse:
     if section == "profile" and study_mode.active_code(request.supabase_user) != "pl":
+        from polskiflow.spanish_level import SPANISH_LEVELS, set_spanish_level_receipt, spanish_level_preference
+
+        is_spanish = study_mode.active_code(request.supabase_user) == "es"
         study_state = None
-        if study_mode.active_code(request.supabase_user) == "es":
+        level = spanish_level_preference(request) if is_spanish else ""
+        error = ""
+        status = 200
+        if request.method == "POST":
+            if not is_spanish or request.POST.get("form_action") != "spanish_level":
+                return _no_store(HttpResponse(status=409))
+            level = request.POST.get("spanish_level")
+            if level not in ("", *SPANISH_LEVELS):
+                error, status = "invalid", 400
+            else:
+                try:
+                    update_spanish_level(request.supabase_access_token, level)
+                except SupabaseAuthError:
+                    error, status = "error", 503
+                else:
+                    response = redirect(reverse("profile") + "?spanish_level_saved=1#spanish-level-setting")
+                    set_spanish_level_receipt(response, request, level)
+                    return _no_store(response)
+        if is_spanish:
             from polskiflow.spanish_pilot import spanish_study_state
             study_state = spanish_study_state(request)
         return _no_store(render(request, "study_account_profile.html", {
             "study_choice": study_mode.preference_context(request),
             "study_state": study_state,
-        }, status=409 if request.method == "POST" else 200))
+            "spanish_levels": SPANISH_LEVELS if is_spanish else (),
+            "spanish_level": level,
+            "spanish_level_error": error,
+            "spanish_level_saved": request.method == "GET" and request.GET.get("spanish_level_saved") == "1",
+        }, status=status))
+    if section == "profile" and request.method == "POST" and request.POST.get("form_action") == "spanish_level":
+        return _no_store(HttpResponse(status=409))
     if section == "settings" and request.method == "POST":
         settings_action = request.POST.get("form_action")
         if settings_action == "restore_practice_topics":

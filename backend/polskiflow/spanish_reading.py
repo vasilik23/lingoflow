@@ -1162,7 +1162,9 @@ def spanish_reading_library(request):
         raise Http404
     if active_code(request.supabase_user) != "es":
         return redirect("learn-hub")
-    selected_level = request.GET.get("level", "").strip().upper()
+    from polskiflow.spanish_level import spanish_level_preference
+    preferred_level = spanish_level_preference(request)
+    selected_level = preferred_level or request.GET.get("level", "").strip().upper()
     if selected_level not in LEVELS:
         selected_level = ""
     copy = _copy()
@@ -1182,6 +1184,7 @@ def spanish_reading_library(request):
         "copy": copy,
         "levels": LEVELS,
         "selected_level": selected_level,
+        "preferred_level": preferred_level,
         "readings": items,
         "completed_count": len(done_ids),
         "total_count": len(READINGS),
