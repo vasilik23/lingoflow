@@ -201,7 +201,7 @@ LOGGING = {
 # Explicit opt-in pilot. Configure the key only in server environment variables.
 GROQ_API_KEY = os.environ.get("GROQ_API_KEY", "")
 GROQ_WRITING_ENABLED = os.environ.get("GROQ_WRITING_ENABLED", "false").lower() == "true"
-GROQ_WRITING_MODEL = os.environ.get("GROQ_WRITING_MODEL", "openai/gpt-oss-120b")
+GROQ_WRITING_MODEL = os.environ.get("GROQ_WRITING_MODEL", "qwen/qwen3.8-27b")
 AUDIO_BASE_URL = os.environ.get("AUDIO_BASE_URL", "").strip().rstrip("/")
 
 # Disabled until the owner verifies provider data controls and live quality.

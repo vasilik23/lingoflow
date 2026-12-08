@@ -276,3 +276,17 @@ class AIWritingTests(SimpleTestCase):
         value["errors"][0]["correction"] = "na lekcji"
         load_response()
         self.assertEqual(self.post(text=draft).status_code, 200)
+
+    @override_settings(GROQ_WRITING_MODEL="qwen/qwen3.8-27b")
+    @patch("polskiflow.ai_writing.urlopen")
+    def test_qwen_model_uses_hidden_reasoning_and_json_object(self, transport):
+        body = {"choices": [{"finish_reason": "stop", "message": {"content": json.dumps(feedback())}}]}
+        transport.return_value.__enter__.return_value = BytesIO(json.dumps(body).encode())
+        reviewed = review_writing(self.assignment, "Mam problem", "pl")
+        self.assertEqual(reviewed["score"], 12)
+        sent = json.loads(transport.call_args.args[0].data.decode())
+        self.assertEqual(sent["model"], "qwen/qwen3.8-27b")
+        self.assertNotIn("reasoning_effort", sent)
+        self.assertEqual(sent["reasoning_format"], "hidden")
+        self.assertEqual(sent["max_completion_tokens"], 6000)
+        self.assertEqual(sent["response_format"], {"type": "json_object"})
