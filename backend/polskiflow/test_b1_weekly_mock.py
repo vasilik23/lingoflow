@@ -132,6 +132,23 @@ class B1WeeklyMockViewTests(TestCase):
         for instruction in response.context["instructions"].values():
             self.assertContains(response, f'<p lang="pl">{instruction["polish"]}</p>', html=True)
 
+    def test_compact_layout_preserves_links_and_controls_without_js(self):
+        response = self.client.get("/exam/b1/mock/")
+        self.assertContains(response, "b1-weekly-layout.css")
+        self.assertContains(response, 'class="mock-shell weekly-mock-active"')
+        self.assertContains(response, '<span data-exam-total>7</span>', html=True)
+        for module in ("listening", "reading", "grammar", "writing", "speaking"):
+            anchor = f"mock-{module}-title"
+            self.assertContains(response, f'href="#{anchor}"', count=1)
+            self.assertContains(response, f'id="{anchor}" data-weekly-section', count=1)
+        for number, question in enumerate(response.context["questions"], start=1):
+            self.assertContains(response, f'<a href="#exam-question-{question.id}">{number}</a>', html=True)
+        self.assertContains(response, 'aria-label="Остановить прослушивание"')
+        self.assertNotContains(response, '<details class="weekly-mock-disclosure" open')
+        html = response.content.decode()
+        self.assertLess(html.index("data-run-play"), html.index('id="exam-question-l1"'))
+        self.assertContains(response, "Это тренировка LingoFlow, не официальный тест")
+
     def test_get_shows_five_modules_but_hides_answers_and_transcript(self):
         response = self.client.get("/exam/b1/mock/")
 

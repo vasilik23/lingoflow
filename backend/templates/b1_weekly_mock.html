@@ -2,14 +2,19 @@
 {% load i18n ui static %}
 {% block title %}{% translate "Недельный пробный модуль B1 · LingoFlow" %}{% endblock %}
 {% block body_class %}exam-page{% endblock %}
+{% block page_styles %}<link rel="stylesheet" href="{% static 'polskiflow/b1-weekly-layout.css' %}?shell={{ pwa_shell_version }}">{% endblock %}
 {% block content %}
-<div class="mock-shell" data-mock-root{% if not result and not error %} data-b1-listening data-namespace="mock:{{ mock_storage_namespace }}" data-listening-form="mock-form" data-listening-transcript="mock-listening-transcript"{% endif %} data-storage-namespace="{{ mock_storage_namespace }}" data-started-at="{{ attempt_started_at_ms }}" data-variant-id="{{ variant.id }}" data-duration-seconds="{{ duration_seconds }}"{% if result %} data-completed="true"{% endif %}{% if error %} data-error="true"{% endif %}>
+<div class="mock-shell{% if not result and not error %} weekly-mock-active{% endif %}" data-mock-root{% if not result and not error %} data-b1-listening data-namespace="mock:{{ mock_storage_namespace }}" data-listening-form="mock-form" data-listening-transcript="mock-listening-transcript"{% endif %} data-storage-namespace="{{ mock_storage_namespace }}" data-started-at="{{ attempt_started_at_ms }}" data-variant-id="{{ variant.id }}" data-duration-seconds="{{ duration_seconds }}"{% if result %} data-completed="true"{% endif %}{% if error %} data-error="true"{% endif %}>
   {% url 'b1-exam-prep' as exam_url %}
   {% translate "Подготовка к B1" as exam_label %}
   {% translate "B1 · недельная тренировка ·" as page_eyebrow %}
   {% translate "Пробный мини‑модуль" as page_title %}
   {% translate "15 минут: 3 проверяемых блока + 2 блока самопроверки. Аудирование и чтение — по 2 вопроса, грамматика — 3. Письмо и речь не получают автоматического балла. Вариант меняется раз в неделю. Это тренировка LingoFlow, не официальный тест и не прогноз результата." as page_description %}
+  {% if result or error %}
   {% include "partials/practice_screen_header.html" with title=page_title eyebrow=page_eyebrow level=variant.label description=page_description icon="checklist" back_url=exam_url back_label=exam_label only %}
+  {% else %}
+    {% include "partials/practice_screen_header.html" with title=page_title eyebrow="B1 ·" level=variant.label icon="checklist" back_url=exam_url back_label=exam_label only %}
+  {% endif %}
 
   {% if error %}<div class="form-message error" role="alert">{{ error|ui_text }} <a href="{% url 'b1-weekly-mock' %}?restart=1">{% translate "Начать заново" %}</a></div>{% endif %}
 
@@ -34,32 +39,69 @@
     {% if saved %}<p class="form-message success" role="status">{% translate "Агрегированный результат сохранён. Ответы, письмо и запись речи не сохранялись." %}</p>{% else %}<p class="form-message warning" role="status">{% translate "Результат показан, но история сейчас недоступна. Ответы не потеряны для текущего разбора." %}</p>{% endif %}
   {% endif %}
 
-  <form method="post" class="mock-form" id="mock-form">{% if not result and not error %}<div class="exam-workspace-bar" data-exam-workspace><strong>B1 · {% translate "Пробный мини‑модуль" %}</strong><span><span data-exam-answered>0</span>/<span data-exam-total>0</span> {% translate "отвечено" %}</span><strong id="mock-timer" role="timer" aria-live="off">15:00</strong></div><p class="visually-hidden" id="mock-timer-status" role="status" aria-live="polite" aria-atomic="true"></p><details class="exam-question-navigation"><summary>{% translate "Без ответа" %}: <span data-exam-missing-count>—</span></summary><nav data-exam-missing aria-label="{% translate 'Вопросы без ответа' %}"></nav></details>{% include 'partials/b1_finish_dialog.html' %}{% endif %}
+  <form method="post" class="mock-form" id="mock-form">
+    {% if not result and not error %}
+      <div class="exam-workspace-bar" data-exam-workspace>
+        <span><strong><span data-exam-answered>0</span>/<span data-exam-total>{{ questions|length }}</span></strong> {% translate "отвечено" %}</span>
+        <strong id="mock-timer" role="timer" aria-live="off">15:00</strong>
+      </div>
+      <p class="visually-hidden" id="mock-timer-status" role="status" aria-live="polite" aria-atomic="true"></p>
+      <div class="weekly-mock-tools">
+        <details class="weekly-mock-disclosure">
+          <summary>{% translate "Обзор" %}</summary>
+          <nav aria-label="{% translate 'Обзор' %}">
+            <a href="#mock-listening-title">{% translate "Аудирование" %}</a>
+            <a href="#mock-reading-title">{% translate "Чтение" %}</a>
+            <a href="#mock-grammar-title">{% translate "Грамматика" %}</a>
+            <a href="#mock-writing-title">{% translate "Письмо" %}</a>
+            <a href="#mock-speaking-title">{% translate "Говорение" %}</a>
+          </nav>
+          <p>{{ page_description }}</p>
+        </details>
+        <details class="weekly-mock-disclosure exam-question-navigation">
+          <summary>{% translate "Без ответа" %}: <span data-exam-missing-count>{{ questions|length }}</span></summary>
+          <nav data-exam-missing aria-label="{% translate 'Вопросы без ответа' %}">
+            {% for question in questions %}<a href="#exam-question-{{ question.id }}">{{ forloop.counter }}</a>{% endfor %}
+          </nav>
+        </details>
+      </div>
+      {% include 'partials/b1_finish_dialog.html' %}
+    {% endif %}
     {% csrf_token %}<input type="hidden" name="attempt_token" value="{{ attempt_token }}">
 
     <section class="card mock-section" aria-labelledby="mock-listening-title">
-      <div class="mock-section-heading"><span>1</span><div><p class="eyebrow">Rozumienie ze słuchu</p><h2 id="mock-listening-title">{% translate "Аудирование" %}</h2></div></div>
-      {% if not result %}{% include "partials/b1_exam_instruction.html" with instruction=instructions.listening %}{% endif %}
-      {% if not result %}{% include "partials/b1_listening_controls.html" %}{% else %}<p lang="pl" class="mock-source-text">{{ listening_transcript|ui_text }}</p>{% endif %}
+      <div class="mock-section-heading"><span>1</span><div><p class="eyebrow">Rozumienie ze słuchu</p><h2 id="mock-listening-title" data-weekly-section tabindex="-1">{% translate "Аудирование" %}</h2></div></div>
+      {% if not result %}
+        {% if error %}
+          {% include "partials/b1_exam_instruction.html" with instruction=instructions.listening %}
+          {% include "partials/b1_listening_controls.html" %}
+        {% else %}
+          {% include "partials/b1_listening_controls.html" with compact_audio=True %}
+        {% endif %}
+      {% endif %}
+      {% if result %}<p lang="pl" class="mock-source-text">{{ listening_transcript|ui_text }}</p>{% endif %}
       {% for question in questions %}{% if question.module == "listening" %}{% include "partials/b1_mock_question.html" %}{% endif %}{% endfor %}
+      {% if not result and not error %}
+        {% include "partials/b1_exam_instruction.html" with instruction=instructions.listening collapsible_instruction=True show_audio_rules=True %}
+      {% endif %}
     </section>
 
     <section class="card mock-section" aria-labelledby="mock-reading-title">
-      <div class="mock-section-heading"><span>2</span><div><p class="eyebrow">Rozumienie tekstów pisanych</p><h2 id="mock-reading-title">{% translate "Чтение" %}</h2></div></div>
-      {% if not result %}{% include "partials/b1_exam_instruction.html" with instruction=instructions.reading %}{% endif %}
+      <div class="mock-section-heading"><span>2</span><div><p class="eyebrow">Rozumienie tekstów pisanych</p><h2 id="mock-reading-title" data-weekly-section tabindex="-1">{% translate "Чтение" %}</h2></div></div>
+      {% if not result %}{% include "partials/b1_exam_instruction.html" with instruction=instructions.reading collapsible_instruction=True %}{% endif %}
       <p lang="pl" class="mock-source-text">{{ reading_text|ui_text }}</p>
       {% for question in questions %}{% if question.module == "reading" %}{% include "partials/b1_mock_question.html" %}{% endif %}{% endfor %}
     </section>
 
     <section class="card mock-section" aria-labelledby="mock-grammar-title">
-      <div class="mock-section-heading"><span>3</span><div><p class="eyebrow">Poprawność gramatyczna</p><h2 id="mock-grammar-title">{% translate "Грамматика" %}</h2></div></div>
-      {% if not result %}{% include "partials/b1_exam_instruction.html" with instruction=instructions.grammar %}{% endif %}
+      <div class="mock-section-heading"><span>3</span><div><p class="eyebrow">Poprawność gramatyczna</p><h2 id="mock-grammar-title" data-weekly-section tabindex="-1">{% translate "Грамматика" %}</h2></div></div>
+      {% if not result %}{% include "partials/b1_exam_instruction.html" with instruction=instructions.grammar collapsible_instruction=True %}{% endif %}
       {% for question in questions %}{% if question.module == "grammar" %}{% include "partials/b1_mock_question.html" %}{% endif %}{% endfor %}
     </section>
 
     <section class="mock-self-grid">
-      <article class="card mock-section"><div class="mock-section-heading"><span>4</span><div><p class="eyebrow">Pisanie</p><h2>{% translate "Письмо" %}</h2></div></div>{% if not result %}{% include "partials/b1_exam_instruction.html" with instruction=instructions.writing %}{% endif %}<p lang="pl"><strong>{{ variant.writing_prompt|ui_text }}</strong></p>{% if not result %}<label for="mock-writing">{% translate "Локальный черновик" %}</label><textarea id="mock-writing" rows="8" aria-describedby="mock-writing-note"></textarea><button class="compact-button" type="button" id="mock-clear-writing">{% translate "Удалить текст черновика" %}</button><p class="muted" id="mock-draft-status" role="status"></p>{% endif %}<p class="muted" id="mock-writing-note">{% translate "Черновик восстанавливается после перезагрузки в этой вкладке и удаляется после завершения. Текст не отправляется на сервер и не оценивается автоматически." %}</p></article>
-      <article class="card mock-section"><div class="mock-section-heading"><span>5</span><div><p class="eyebrow">Mówienie</p><h2>{% translate "Говорение" %}</h2></div></div>{% if not result %}{% include "partials/b1_exam_instruction.html" with instruction=instructions.speaking %}{% endif %}<p lang="pl"><strong>{{ variant.speaking_prompt|ui_text }}</strong></p></article>
+      <article class="card mock-section"><div class="mock-section-heading"><span>4</span><div><p class="eyebrow">Pisanie</p><h2 id="mock-writing-title" data-weekly-section tabindex="-1">{% translate "Письмо" %}</h2></div></div>{% if not result %}{% include "partials/b1_exam_instruction.html" with instruction=instructions.writing collapsible_instruction=True %}{% endif %}<p lang="pl"><strong>{{ variant.writing_prompt|ui_text }}</strong></p>{% if not result %}<label for="mock-writing">{% translate "Локальный черновик" %}</label><textarea id="mock-writing" rows="8" aria-describedby="mock-writing-note"></textarea><button class="compact-button" type="button" id="mock-clear-writing">{% translate "Удалить текст черновика" %}</button><p class="muted" id="mock-draft-status" role="status"></p>{% endif %}<p class="muted" id="mock-writing-note">{% translate "Черновик восстанавливается после перезагрузки в этой вкладке и удаляется после завершения. Текст не отправляется на сервер и не оценивается автоматически." %}</p></article>
+      <article class="card mock-section"><div class="mock-section-heading"><span>5</span><div><p class="eyebrow">Mówienie</p><h2 id="mock-speaking-title" data-weekly-section tabindex="-1">{% translate "Говорение" %}</h2></div></div>{% if not result %}{% include "partials/b1_exam_instruction.html" with instruction=instructions.speaking collapsible_instruction=True %}{% endif %}<p lang="pl"><strong>{{ variant.speaking_prompt|ui_text }}</strong></p></article>
     </section>
 
     {% if not result and not error %}<button class="primary-button mock-submit" type="submit" formnovalidate>{% translate "Завершить и проверить" %}</button>{% endif %}

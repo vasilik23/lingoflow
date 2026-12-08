@@ -1,10 +1,18 @@
 {% load i18n ui %}
 {% get_current_language as study_ui_language %}
+{% if collapsible_instruction and not error %}
+<details class="weekly-mock-disclosure">
+  <summary>{% if show_audio_rules %}{% translate "Правила" %}{% else %}{% translate "Пояснение задания" %}{% endif %}</summary>
+{% endif %}
 <div class="mock-instructions">
   <h3 lang="pl">Polecenie</h3>
   <p lang="pl">{{ instruction.polish|ui_text }}</p>
   <section lang="{{ instruction.russian|learning_language:study_ui_language }}">
-    <h2 lang="{{ study_ui_language }}">{% translate "Пояснение задания" %}</h2>
+    {% if not collapsible_instruction or error %}<h2 lang="{{ study_ui_language }}">{% translate "Пояснение задания" %}</h2>{% endif %}
     <p lang="{{ instruction.russian|learning_language:study_ui_language }}">{{ instruction.russian|learning_markup }}</p>
   </section>
 </div>
+{% if collapsible_instruction and not error %}
+  {% if show_audio_rules %}{% include "partials/b1_listening_notes.html" %}{% endif %}
+</details>
+{% endif %}

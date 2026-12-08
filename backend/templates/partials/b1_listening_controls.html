@@ -1,11 +1,11 @@
 {% load i18n %}
-<div class="speaking-controls">
+{% translate "Остановить прослушивание" as stop_label %}
+<div class="speaking-controls{% if compact_audio %} weekly-mock-audio{% endif %}">
   <button type="button" class="compact-button" data-run-play{% if error %} disabled{% endif %}>{% translate "Прослушать · осталось 2 из 2" %}</button>
-  <button type="button" class="compact-button secondary" data-run-audio-stop disabled>{% translate "Остановить прослушивание" %}</button>
+  <button type="button" class="compact-button secondary" data-run-audio-stop disabled{% if compact_audio %} aria-label="{{ stop_label }}" title="{{ stop_label }}"{% endif %}>{% if compact_audio %}{% include "components/icon.html" with name="stop" %}{% else %}{{ stop_label }}{% endif %}</button>
 </div>
 {% if synthetic_audio_url %}
 <audio data-run-audio preload="none" playsinline src="{{ synthetic_audio_url }}" aria-label="{% translate "Аудиозапись задания" %}"></audio>
-<p class="muted">{% translate "Нейросетевая польская озвучка Piper. Это учебный аудиофайл, не запись диктора." %} · Apache-2.0</p>
-{% else %}<p class="muted">{% translate "Системный польский голос устройства, не проверенная запись диктора." %}</p>{% endif %}
-<p class="muted">{% translate "Учебное правило: два прослушивания и пауза 30 секунд между ними; начатое прослушивание считается использованным даже при остановке. Счётчик хранится в текущей вкладке. Это не защита от обхода и не официальный экзаменационный режим." %}</p>
+{% endif %}
+{% if not compact_audio %}{% include "partials/b1_listening_notes.html" %}{% endif %}
 <p class="muted" data-run-audio-status role="status">{% translate "Прочитай вопросы перед прослушиванием." %}</p>
