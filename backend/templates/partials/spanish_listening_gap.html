@@ -1,8 +1,8 @@
-<section class="study-phrase-builder" aria-labelledby="study-gap-title" data-listening-gap hidden
+<section class="study-phrase-builder" aria-labelledby="{% if compact_drill_header %}study-exercise-title{% else %}study-gap-title{% endif %}" data-listening-gap hidden
          {% if listening_gap.complete_url %}data-complete-url="{{ listening_gap.complete_url }}"{% endif %}
          data-gap-answer="{{ listening_gap.answer_index }}" data-gap-correct="{{ listening_gap.correct }}"
          data-gap-wrong="{{ listening_gap.wrong }}" data-gap-blank="{{ listening_gap.blank }}">
-  <h2 id="study-gap-title">{{ listening_gap.title }}</h2>
+  {% if not compact_drill_header %}<h2 id="study-gap-title">{{ listening_gap.title }}</h2>{% endif %}
   <p>{{ listening_gap.instructions }}</p>
   {% include "partials/spanish_audio.html" with audio_suffix="-phrase" audio_button=ui.audio_phrase %}
   <p lang="es" class="study-phrase-selection study-gap-line">{{ listening_gap.before }}<span lang="{{ listening_gap.lang }}" class="visually-hidden" data-gap-reader>{{ listening_gap.blank }}</span><strong aria-hidden="true" data-gap-word>____</strong>{{ listening_gap.after }}</p>
@@ -16,7 +16,7 @@
     {% endfor %}
   </fieldset>
   <div class="study-phrase-parts">
-    <button type="button" class="compact-button secondary" data-gap-check disabled>{{ listening_gap.check }}</button>
+    <button type="button" class="compact-button{% if not compact_drill_header %} secondary{% endif %}" data-gap-check disabled>{{ listening_gap.check }}</button>
     {% if not standalone_exercise %}<a class="compact-button secondary" href="#cafe-draft">{{ listening_gap.skip }}</a>{% endif %}
   </div>
   <p class="study-phrase-status" role="status" data-gap-status></p>
