@@ -80,9 +80,10 @@ class FlashcardAudioAndSpanishA2DepthTests(TestCase):
             self.assertContains(res, 'data-revealed="false"')
 
     @override_settings(STUDY_LANGUAGE_SWITCH_ENABLED=True, SPANISH_CAFE_PILOT_OPEN_TO_LEARNERS=True)
-    def test_expanded_spanish_a2_reading_library_has_eight_texts(self):
-        self.assertEqual(len(READINGS), 16)
-        for reading_id in ("a2-consulta-medica", "a2-trabajo-remoto", "a2-cena-amigos", "a2-curso-cocina"):
+    def test_expanded_spanish_a2_reading_library_has_seven_a2_texts(self):
+        self.assertEqual(len(READINGS), 17)
+        self.assertEqual(sum(reading.level == "A2" for reading in READINGS), 7)
+        for reading_id in ("a2-consulta-medica", "a2-trabajo-remoto", "a2-cena-amigos", "a2-curso-cocina", "a2-recoger-paquete"):
             with self.subTest(reading_id=reading_id):
                 self.assertIn(reading_id, BY_ID)
                 item = BY_ID[reading_id]
