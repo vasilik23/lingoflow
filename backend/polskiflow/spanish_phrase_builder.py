@@ -14,6 +14,7 @@ EXERCISES = {
     "b1-service-complaint": (("Todavía", "no ha llegado", "a mi", "domicilio."), (2, 3, 0, 1)),
     "b1-project-deadline": (("Necesito que", "revises", "el informe", "antes del jueves."), (2, 0, 3, 1)),
     "b2-policy-proposal": (("Es imprescindible", "que reduzcamos", "los trámites", "internos."), (2, 0, 3, 1)),
+    "b2-customer-escalation": (("Nos comprometemos", "a aplicar", "un descuento", "en la factura."), (2, 0, 3, 1)),
 }
 COPY = {
     "ru": {

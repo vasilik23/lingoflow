@@ -405,6 +405,54 @@
           "sha256": "fccbb0fa002ef3cdc24664fae68412222d929e922cff57a5640ba60cf920b4ce"
         }
       }
+    },
+    "b2-team-conflict": {
+      "lines": [
+        "Por mucho que discutamos quién tuvo la culpa, lo prioritario es definir responsabilidades claras a fin de que no vuelva a ocurrir.",
+        "Coincido contigo; si documentamos cada entrega por escrito, evitaremos malentendidos en los próximos sprints."
+      ],
+      "clips": {
+        "normal": {
+          "file": "b2-team-conflict-normal.mp3",
+          "sha256": "868581a54e7d17169cc038baa5265d14b1ec95392a919c8f0d7f4affa46264ca"
+        },
+        "slow": {
+          "file": "b2-team-conflict-slow.mp3",
+          "sha256": "ecaea3827daa5e82133e5736e749eca8fa71020bae11d9dcc7b8b771c93c7382"
+        }
+      }
+    },
+    "b2-customer-escalation": {
+      "lines": [
+        "A pesar de que el fallo técnico ya esté resuelto, el cliente exige una compensación por las horas sin servicio.",
+        "Es comprensible; nos comprometemos a aplicar un descuento en la próxima factura y a enviar un informe técnico detallado."
+      ],
+      "clips": {
+        "normal": {
+          "file": "b2-customer-escalation-normal.mp3",
+          "sha256": "0e3aedd76b35477ccdbafb90bbe5a328dae2d508123633d75ecfc6c3e517c379"
+        },
+        "slow": {
+          "file": "b2-customer-escalation-slow.mp3",
+          "sha256": "8a87be60e25a0e5c091891087950b69038402cc4cc6d5305a156f76f6acf8406"
+        }
+      }
+    },
+    "b2-sustainability-report": {
+      "lines": [
+        "En cuanto publiquemos el informe anual, veremos si las medidas de ahorro energético han reducido realmente el consumo.",
+        "Los datos preliminares son alentadores, de modo que podremos ampliar el plan a las oficinas regionales el próximo año."
+      ],
+      "clips": {
+        "normal": {
+          "file": "b2-sustainability-report-normal.mp3",
+          "sha256": "83fc1a805e0e3262f1ae605f8a7ddd62b977fde7089da176f34a75a8ecc379fe"
+        },
+        "slow": {
+          "file": "b2-sustainability-report-slow.mp3",
+          "sha256": "e79ef5a87ff60cdf751a88a7269fa86a64e79976a20f6c5663c5c4ec57bf367f"
+        }
+      }
     }
   },
   "phrases": {
@@ -780,6 +828,51 @@
         "slow": {
           "file": "b2-media-factcheck-phrase-slow.mp3",
           "sha256": "c6fcf4e903cd2296aa3238d2e304514b91c1c001770f867ecd2c9f6d74a3baf0"
+        }
+      }
+    },
+    "b2-team-conflict": {
+      "lines": [
+        "Conviene definir responsabilidades a fin de que no vuelva a ocurrir."
+      ],
+      "clips": {
+        "normal": {
+          "file": "b2-team-conflict-phrase-normal.mp3",
+          "sha256": "87b20124ad7660affd7f3cd4e2d0b7b299b35d691e7c3bdb5a32dd628824cd55"
+        },
+        "slow": {
+          "file": "b2-team-conflict-phrase-slow.mp3",
+          "sha256": "d28d5ac9cd27f78a07c8fbbb89b0e68e0842d8d7e2ceca25eff3debf42066884"
+        }
+      }
+    },
+    "b2-customer-escalation": {
+      "lines": [
+        "Nos comprometemos a aplicar un descuento en la factura."
+      ],
+      "clips": {
+        "normal": {
+          "file": "b2-customer-escalation-phrase-normal.mp3",
+          "sha256": "1ea4c36f73f1e6e26469da73e3dc28c6cf98acfe9b467d318ef92c88ee70aa18"
+        },
+        "slow": {
+          "file": "b2-customer-escalation-phrase-slow.mp3",
+          "sha256": "0b81afda7be98d5ec190cf5aac07cb780f54dc0355a8abcac2e7fff97d78ee76"
+        }
+      }
+    },
+    "b2-sustainability-report": {
+      "lines": [
+        "Podremos ampliar el plan a las oficinas regionales."
+      ],
+      "clips": {
+        "normal": {
+          "file": "b2-sustainability-report-phrase-normal.mp3",
+          "sha256": "757362c69cf85fb6136f01e1cc91d0bd405282a884a4f2e8f5e582f7d0b11019"
+        },
+        "slow": {
+          "file": "b2-sustainability-report-phrase-slow.mp3",
+          "sha256": "45eebf271c61d186f2dcbc4d4f695a3f5155ae19e9f7e5ac46a2f33bf99749ac"
         }
       }
     }

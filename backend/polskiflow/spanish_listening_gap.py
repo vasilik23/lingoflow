@@ -13,6 +13,7 @@ EXERCISES = {
     "b1-remote-work-debate": (("presencial", "híbrido", "nocturno"), 1),
     "b1-travel-insurance": (("factura", "denuncia", "maleta"), 1),
     "b2-media-factcheck": (("copias", "fuentes", "pruebas"), 1),
+    "b2-sustainability-report": (("locales", "regionales", "centrales"), 1),
 }
 COPY = {
     "ru": {
