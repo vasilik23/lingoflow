@@ -1,0 +1,52 @@
+{% extends "server_translated_base.html" %}
+{% load i18n %}
+{% block title %}{{ copy.title }} · LingoFlow{% endblock %}
+{% block body_class %}exercise-screen exercise-screen-es{% endblock %}
+{% block content %}
+<div class="lesson-shell spanish-lesson spanish-mistakes-shell">
+  {% include "partials/practice_screen_header.html" with title=copy.title icon="target" back_url=practice_url back_label=copy.back %}
+
+  {% if feedback %}
+    <section class="card spanish-mistake-feedback {% if feedback.is_correct %}is-correct{% else %}is-wrong{% endif %}" role="status" data-es-mistake-feedback>
+      <p class="{% if feedback.is_correct %}save-success{% else %}data-notice{% endif %}">{{ feedback.message }}</p>
+      {% if not feedback.is_correct %}
+        <p><strong>{{ copy.correct_answer }}</strong> <span lang="es">{{ feedback.correct_text }}</span></p>
+      {% endif %}
+      <p class="muted">{{ feedback.explanation }}</p>
+    </section>
+  {% endif %}
+
+  {% if current %}
+    <section class="card spanish-reading-quiz" data-es-mistake-card>
+      <div class="spanish-reading-card-meta">
+        <span class="pill">{{ current.level }}</span>
+        <span class="muted">{{ copy.remaining }}: {{ items|length }}</span>
+        <a class="muted" href="{{ current.reading_url }}">{{ copy.open_reading }}</a>
+      </div>
+      <form method="post" action="{{ request.path }}" class="spanish-reading-form">
+        {% csrf_token %}
+        <input type="hidden" name="mistake_key" value="{{ current.key }}">
+        <fieldset class="spanish-reading-question">
+          <legend>{{ current.prompt }}</legend>
+          <div class="spanish-reading-options">
+            {% for option in current.options %}
+              <label class="spanish-reading-option">
+                <input type="radio" name="choice" value="{{ forloop.counter0 }}" required>
+                <span lang="es">{{ option }}</span>
+              </label>
+            {% endfor %}
+          </div>
+        </fieldset>
+        <div class="study-actions">
+          <button type="submit" class="compact-button">{{ copy.check }}</button>
+        </div>
+      </form>
+    </section>
+  {% else %}
+    <section class="card empty-state" data-es-mistakes-empty>
+      <h2>{{ copy.empty_title }}</h2>
+      <a class="compact-button" href="{{ reading_url }}">{{ copy.empty_cta }} {% include 'components/icon.html' with name='arrow' %}</a>
+    </section>
+  {% endif %}
+</div>
+{% endblock %}
