@@ -1,0 +1,25 @@
+.spanish-lesson-result > .practice-screen-header { margin-block-end: .65rem; }
+.spanish-lesson-result .lesson-workspace { padding: clamp(.85rem, 3vw, 1.25rem); }
+.spanish-lesson-result .lesson-result-heading { margin-block-end: .65rem; }
+.spanish-lesson-result .lesson-workspace > .complete-next {
+  margin-block: 0 .75rem;
+  min-height: 44px;
+}
+.spanish-lesson-result .complete-next-copy { min-width: 0; overflow-wrap: anywhere; }
+.spanish-lesson-result .lesson-result-phrase { overflow-wrap: anywhere; }
+.spanish-lesson-result .spanish-lesson-result-scheduled {
+  padding: .65rem .75rem;
+  border: 0;
+  border-radius: var(--radius-control);
+  background: var(--primary-soft);
+}
+.spanish-lesson-result-scheduled > :last-child { margin-block-end: 0; }
+.spanish-lesson-result-outcome { color: var(--muted); margin: .55rem 0 0; }
+@media (max-width: 420px) {
+  .spanish-lesson-result > .practice-screen-header { grid-template-columns: auto minmax(0, 1fr); }
+  .spanish-lesson-result .practice-screen-icon { display: none; }
+  .spanish-lesson-result .lesson-workspace > .complete-next {
+    grid-template-columns: minmax(0, 1fr) auto; gap: .55rem; padding: .65rem .75rem;
+  }
+  .spanish-lesson-result .complete-next-icon { display: none; }
+}

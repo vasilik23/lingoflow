@@ -1,10 +1,10 @@
 {% extends "server_translated_base.html" %}
 {% load static i18n %}
 {% block title %}{% if phase == "review" or practice_review %}{{ ui.review_title }}{% else %}{{ labels.title }}{% endif %} · LingoFlow{% endblock %}
-{% block toolbar_title %}{% if phase == "review" or practice_review or review_ready or compact_lesson_start or compact_writing %}<span>LingoFlow</span>{% else %}<h1 id="cafe-title">{{ labels.title }}</h1>{% endif %}{% endblock %}
-{% block page_styles %}{% if phase == "done" and review_ready %}<link rel="stylesheet" href="{% static 'polskiflow/spanish-review.css' %}?shell={{ pwa_shell_version }}">{% elif compact_lesson_start %}<link rel="stylesheet" href="{% static 'polskiflow/spanish-lesson-start.css' %}?shell={{ pwa_shell_version }}">{% elif compact_writing %}<link rel="stylesheet" href="{% static 'polskiflow/spanish-writing-step.css' %}?shell={{ pwa_shell_version }}">{% endif %}{% endblock %}
+{% block toolbar_title %}{% if phase == "review" or practice_review or review_ready or compact_lesson_start or compact_writing or compact_completion %}<span>LingoFlow</span>{% else %}<h1 id="cafe-title">{{ labels.title }}</h1>{% endif %}{% endblock %}
+{% block page_styles %}{% if phase == "done" and review_ready %}<link rel="stylesheet" href="{% static 'polskiflow/spanish-review.css' %}?shell={{ pwa_shell_version }}">{% elif compact_lesson_start %}<link rel="stylesheet" href="{% static 'polskiflow/spanish-lesson-start.css' %}?shell={{ pwa_shell_version }}">{% elif compact_writing %}<link rel="stylesheet" href="{% static 'polskiflow/spanish-writing-step.css' %}?shell={{ pwa_shell_version }}">{% elif compact_completion %}<link rel="stylesheet" href="{% static 'polskiflow/spanish-lesson-result.css' %}?shell={{ pwa_shell_version }}">{% endif %}{% endblock %}
 {% block content %}
-<div class="lesson-shell spanish-lesson lesson-session{% if phase == "review" or practice_review or review_ready %} review-screen spanish-review-screen{% elif compact_lesson_start %} spanish-lesson-start{% elif compact_writing %} spanish-writing-step{% endif %}">
+<div class="lesson-shell spanish-lesson lesson-session{% if phase == "review" or practice_review or review_ready %} review-screen spanish-review-screen{% elif compact_lesson_start %} spanish-lesson-start{% elif compact_writing %} spanish-writing-step{% elif compact_completion %} spanish-lesson-result{% endif %}">
   {% if phase == "review" or practice_review or review_ready %}
     {% if practice_review %}
       {% url 'practice-hub' as review_back_url %}
@@ -17,6 +17,8 @@
       {% translate "Вернуться к польскому" as review_back_label %}
     {% endif %}
     {% include "partials/practice_screen_header.html" with title=ui.review_title title_id="cafe-title" eyebrow=lesson.level icon="repeat" back_url=review_back_url back_label=review_back_label only %}
+  {% elif compact_completion %}
+    {% include "partials/practice_screen_header.html" with title=labels.title title_id="cafe-title" eyebrow=ui.lesson_title icon="book" back_url=study_learn_url back_label=ui.back only %}
   {% elif compact_lesson_start or compact_writing %}
     {% include "partials/practice_screen_header.html" with title=labels.title title_id="cafe-title" eyebrow=ui.lesson_title icon="speak" back_url=study_learn_url back_label=ui.back only %}
   {% else %}
@@ -105,7 +107,7 @@
       </form>
     {% else %}
       {% if not practice_review %}
-        {% include "partials/lesson_step_progress.html" with tracker_label=ui.step_done tracker_value=3 tracker_total=3 %}
+        {% if not compact_completion %}{% include "partials/lesson_step_progress.html" with tracker_label=ui.step_done tracker_value=3 tracker_total=3 %}{% endif %}
         <span data-spanish-finish-draft="{{ draft_key }}" hidden></span>
       {% endif %}
       {% if review_ready %}
@@ -140,7 +142,7 @@
         {% if not practice_review %}
           <header class="lesson-result-heading">
             <span class="complete-icon" aria-hidden="true">{% include 'components/icon.html' with name='check' %}</span>
-            <h2{% if not due %} tabindex="-1" data-scroll-feedback{% endif %}>{{ labels.result }}</h2>
+            <h2{% if not due %} tabindex="-1" data-scroll-feedback{% endif %}>{% if compact_completion %}{% translate "Урок завершён" %}{% else %}{{ labels.result }}{% endif %}</h2>
           </header>
         {% endif %}
         {% if completion_followup.continue_url %}
@@ -162,7 +164,13 @@
             <span aria-hidden="true">{% include 'components/icon.html' with name='chevron' %}</span>
           </a>
         {% endif %}
-        {% if due %}
+        {% if compact_completion %}<p class="spanish-lesson-result-outcome">{{ labels.result }}</p>{% endif %}
+        {% if due and compact_completion %}
+          <div class="lesson-result-phrase spanish-lesson-result-scheduled">
+            <p role="status" class="muted">{{ ui.saved_date }} <strong>{{ due_label }}</strong></p>
+            <p lang="es"><strong>{{ lesson.phrase }}</strong></p>
+          </div>
+        {% elif due %}
           <p role="status">{{ ui.saved_date }} {{ due_label }}</p>
           <p lang="es">{% if is_vocab_review %}{{ vocab_phrase_es }}{% else %}{{ lesson.phrase }}{% endif %}</p>
           {% if is_vocab_review and vocab_meaning %}<p class="muted">{{ vocab_meaning }}</p>{% endif %}
@@ -209,6 +217,7 @@
       </details>
       {% endif %}
     {% endif %}
+    {% if not compact_completion %}
     {% if not practice_review or not review_ready %}
     <div class="study-actions lesson-footer-actions">
       {% if practice_review %}
@@ -227,6 +236,7 @@
       {% endif %}
       {% if due and phase != "start" and phase != "done" %}<a class="compact-button secondary" href="?phase=done">{{ ui.review_title }}</a>{% endif %}
     </div>
+    {% endif %}
     {% endif %}
   </section>
 </div>
