@@ -1295,6 +1295,7 @@ COPY = {
         "level_filter": "Уровень чтения",
         "minutes": "мин",
         "completed_badge": "Прочитано",
+        "completed_texts": "Прочитанные тексты",
         "progress": "Прочитано {completed} из {total}",
         "open_text": "Читать текст",
         "listen": "Слушать текст",
@@ -1330,6 +1331,7 @@ COPY = {
         "level_filter": "Poziom czytania",
         "minutes": "min",
         "completed_badge": "Przeczytano",
+        "completed_texts": "Przeczytane teksty",
         "progress": "Przeczytano {completed} z {total}",
         "open_text": "Czytaj tekst",
         "listen": "Posłuchaj tekstu",
@@ -1365,6 +1367,7 @@ COPY = {
         "level_filter": "Reading level",
         "minutes": "min",
         "completed_badge": "Read",
+        "completed_texts": "Completed texts",
         "progress": "Read {completed} of {total}",
         "open_text": "Read text",
         "listen": "Listen to text",
@@ -1541,13 +1544,17 @@ def spanish_reading_library(request):
             "completed": reading.id in done_ids,
             "url": reverse("spanish-reading-detail", kwargs={"reading_id": reading.id}) + level_suffix,
         })
-    visible_completed = sum(item["completed"] for item in items)
+    unread_items = [item for item in items if not item["completed"]]
+    completed_items = [item for item in items if item["completed"]]
+    visible_completed = len(completed_items)
     return render(request, "spanish_reading_library.html", {
         "copy": copy,
         "levels": LEVELS,
         "selected_level": selected_level,
         "preferred_level": preferred_level,
         "readings": items,
+        "unread_items": unread_items,
+        "completed_items": completed_items,
         "completed_count": visible_completed,
         "total_count": len(items),
         "progress_label": copy["progress"].format(completed=visible_completed, total=len(items)),

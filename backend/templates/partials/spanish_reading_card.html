@@ -1,0 +1,15 @@
+<article class="card spanish-reading-card{% if item.completed %} is-completed{% endif %}" data-spanish-reading-card="{{ item.id }}">
+  <a class="spanish-reading-card-link" href="{{ item.url }}" aria-labelledby="reading-title-{{ item.id }}" aria-describedby="reading-meta-{{ item.id }} reading-summary-{{ item.id }}">
+    <div class="spanish-reading-card-copy">
+      <div class="spanish-reading-card-meta" id="reading-meta-{{ item.id }}">
+        <span class="pill">{{ item.level }}</span>
+        <span class="muted">~{{ item.read_minutes }} {{ copy.minutes }}</span>
+        {% if item.completed %}<span class="pill is-done">{{ copy.completed_badge }}</span>{% endif %}
+      </div>
+      <h2 lang="es" id="reading-title-{{ item.id }}">{{ item.title_es }}</h2>
+      <p class="spanish-reading-subtitle">{{ item.title }}</p>
+      <p class="muted spanish-reading-card-summary" id="reading-summary-{{ item.id }}">{{ item.summary }}</p>
+    </div>
+    <span class="spanish-reading-card-arrow" aria-hidden="true">{% include 'components/icon.html' with name='chevron' %}</span>
+  </a>
+</article>

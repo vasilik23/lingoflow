@@ -71,6 +71,29 @@ class SpanishReadingTests(TestCase):
                     suffix = f"?level={level}" if level else ""
                     self.assertContains(detail, f'href="/learn/es/reading/{suffix}"')
 
+    def test_library_prioritizes_unread_and_keeps_completed_texts_reachable(self):
+        a1 = [reading.id for reading in READINGS if reading.level == "A1"]
+        rows = {}
+        with self._login(_es_user()), patch("polskiflow.study_review_store.load_study_rows", return_value=rows):
+            first_visit = self.client.get("/learn/es/reading/?level=A1")
+            self.assertNotContains(first_visit, "data-spanish-reading-completed")
+            for reading_id in a1:
+                key = reading_storage_key(reading_id)
+                rows[key] = StudyRow(lesson_id=key, completed_on=date(2026, 12, 8))
+                response = self.client.get("/learn/es/reading/?level=A1")
+                completed = [item["id"] for item in response.context["completed_items"]]
+                self.assertIn(reading_id, completed)
+                if len(rows) < len(a1):
+                    self.assertContains(response, "data-spanish-reading-completed>")
+                    self.assertLess(
+                        response.content.index(f'data-spanish-reading-card="{a1[-1]}"'.encode()),
+                        response.content.index(b"data-spanish-reading-completed"),
+                    )
+                else:
+                    self.assertContains(response, "data-spanish-reading-completed open>")
+                    self.assertFalse(response.context["unread_items"])
+                self.assertContains(response, f'href="/learn/es/reading/{reading_id}/?level=A1"')
+
     def test_library_redirects_polish_mode_and_404_on_unknown_reading(self):
         with self._login(_pl_user()):
             res = self.client.get("/learn/es/reading/")

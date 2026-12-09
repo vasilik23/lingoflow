@@ -22,3 +22,16 @@
   .spanish-reading-library > .practice-screen-header { grid-template-columns: auto minmax(0, 1fr); }
   .spanish-reading-library .practice-screen-icon { display: none; }
 }
+.spanish-reading-completed-summary {
+  display: flex; align-items: center; justify-content: space-between;
+  min-height: 44px; gap: .55rem; padding: .35rem .85rem;
+  border: 1px solid var(--border); border-radius: .85rem;
+  background: var(--surface-soft); color: var(--text); font-weight: 650;
+  list-style: none; cursor: pointer; overflow-wrap: anywhere;
+}
+.spanish-reading-completed-summary::-webkit-details-marker { display: none; }
+.spanish-reading-completed-summary:focus-visible { outline-offset: -3px; }
+.spanish-reading-completed-chevron { display: inline-flex; flex: none; color: var(--primary-dark); }
+.spanish-reading-completed-chevron .ui-icon { width: 1.05rem; height: 1.05rem; }
+.spanish-reading-completed[open] .spanish-reading-completed-chevron { transform: rotate(90deg); }
+.spanish-reading-completed > .spanish-reading-grid { margin-block-start: .55rem; }
