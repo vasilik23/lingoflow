@@ -33,5 +33,5 @@ class HomeDurationProgressTests(TestCase):
         self.assertEqual(page.context['plan_estimated_minutes'],10)
         self.assertEqual(page.context['plan_minutes'],15)
         self.assertContains(page,'aria-valuenow="20"')
-        self.assertContains(page,'не время по таймеру')
+        self.assertContains(page,'~2 из 10 мин')
         self.assertContains(page,'class="task-complete">✓')

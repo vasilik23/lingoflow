@@ -6,7 +6,6 @@
 {% block content %}
   {% include "partials/practice_section_nav.html" with active="exam" %}
   <header class="b1-entry-header">
-    <p class="muted">{% translate "Выбери занятие по времени и цели: короткий план, один навык или пятичастный прогон." %}</p>
     <p class="exam-date-note">{% include 'components/icon.html' with name='clock' %}<span>{{ exam_prep.countdown.label|ui_text }}{% if exam_prep.countdown.available %} · {{ exam_prep.countdown.starts_on|date:"d.m.Y" }}–{{ exam_prep.countdown.ends_on|date:"d.m.Y" }}{% endif %}</span></p>
   </header>
   <form class="exam-preference" id="exam-preference" method="post" action="{% url 'practice-hub' %}">
@@ -36,7 +35,6 @@
       <span class="b1-entry-direction" aria-hidden="true">{% include 'components/icon.html' with name='chevron' %}</span>
     </a>
   </nav>
-  <p class="muted b1-entry-note">{% translate "Это учебная подготовка LingoFlow. Объём прогона отличается от официального экзамена; письмо и речь не получают автоматического балла прогона." %}</p>
   {% if b1_mode == 'today' %}
   <section class="exam-today" aria-labelledby="exam-today-title">
     <div class="section-heading exam-section-heading">
@@ -58,7 +56,6 @@
   {% if b1_mode == 'skill' %}
   <section aria-labelledby="exam-skills-title" class="b1-skill-section">
     <h2 id="exam-skills-title" tabindex="-1">{% translate "Тренировать навык" %}</h2>
-    <p class="muted">{% translate "Практика без экзаменационного таймера. Выбери то, что хочешь закрепить." %}</p>
     <div class="b1-skill-grid">
       {% for module in exam_prep.modules %}<a class="card b1-skill-link" href="{{ module.href }}"><h3>{{ module.title|ui_text }}</h3><span>{{ module.action|ui_text }} →</span></a>{% endfor %}
     </div>
@@ -135,7 +132,11 @@
         </article>
       {% endfor %}
     </div>
-    <p class="exam-results-note">{% if has_mock_result %}{% translate "Для аудирования, чтения и грамматики показана последняя завершённая мини‑попытка и изменение относительно предыдущей; обычные уроки не смешиваются с ней. Рекомендация в ежедневном плане использует средний балл по 3–5 последним попыткам; до трёх попыток мини‑модуль не меняет приоритет. Выборка мала: 2–3 вопроса на навык, поэтому уверенность в выводах низкая. Процент и изменение не доказывают устойчивое владение навыком." %}{% else %}{% translate "Процент считается только по сохранённым заданиям чтения и грамматики B1." %}{% endif %} {% translate "Для письма и говорения числовая динамика не создаётся. Результат не подтверждает уровень CEFR и не заменяет официальный пробный экзамен." %}</p>
+    <details class="exercise-support">
+      <summary>{% translate "Правила" %}</summary>
+      <p class="muted b1-entry-note">{% translate "Это учебная подготовка LingoFlow. Объём прогона отличается от официального экзамена; письмо и речь не получают автоматического балла прогона." %}</p>
+      <p class="exam-results-note">{% if has_mock_result %}{% translate "Для аудирования, чтения и грамматики показана последняя завершённая мини‑попытка и изменение относительно предыдущей; обычные уроки не смешиваются с ней. Рекомендация в ежедневном плане использует средний балл по 3–5 последним попыткам; до трёх попыток мини‑модуль не меняет приоритет. Выборка мала: 2–3 вопроса на навык, поэтому уверенность в выводах низкая. Процент и изменение не доказывают устойчивое владение навыком." %}{% else %}{% translate "Процент считается только по сохранённым заданиям чтения и грамматики B1." %}{% endif %} {% translate "Для письма и говорения числовая динамика не создаётся. Результат не подтверждает уровень CEFR и не заменяет официальный пробный экзамен." %}</p>
+    </details>
   </section>
 
   </div>

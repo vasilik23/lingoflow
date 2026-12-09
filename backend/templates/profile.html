@@ -7,7 +7,6 @@
   <header class="profile-header{% if study_mode %} profile-header-course{% endif %}">
     <div class="profile-avatar" aria-hidden="true">{{ dashboard.display_name|first|upper|default:"U" }}</div>
     <div>
-      <p class="eyebrow">{% translate "Твой профиль" %}</p>
       <h2>{{ dashboard.display_name }}</h2>
       <p class="muted">{{ email }}</p>
     </div>
@@ -16,7 +15,7 @@
   {% include "partials/study_course_setting.html" with level=dashboard.level %}
 
   <section class="profile-settings" aria-labelledby="settings-title">
-    <div class="section-heading"><div><p class="eyebrow">{% translate "Персонализация" %}</p><h2 id="settings-title">{% translate "Настройки обучения" %}</h2></div></div>
+    <div class="section-heading"><div><h2 id="settings-title">{% translate "Настройки обучения" %}</h2></div></div>
     <form class="card profile-form" method="post">
       {% csrf_token %}
       <input type="hidden" name="form_action" value="profile">
@@ -26,24 +25,21 @@
       <div class="profile-form-fields">
         <label>
           <span>{% translate "Имя" %}</span>
-          <input name="display_name" type="text" value="{{ profile_form.display_name }}" maxlength="80" autocomplete="name" required aria-describedby="display-name-help">
-          <small id="display-name-help">{% translate "Будет отображаться в профиле и приветствии." %}</small>
+          <input name="display_name" type="text" value="{{ profile_form.display_name }}" maxlength="80" autocomplete="name" required>
         </label>
         <label>
           <span>{% translate "Цель на день" %}</span>
-          <select name="daily_goal_minutes" aria-describedby="daily-goal-help">
+          <select name="daily_goal_minutes">
             {% for goal in daily_goal_minutes_options %}<option value="{{ goal }}"{% if profile_form.daily_goal_minutes == goal|stringformat:"s" %} selected{% endif %}>{{ goal|ui_text }} {% translate "минут" %}</option>{% endfor %}
           </select>
-          <small id="daily-goal-help">{% translate "Количество заданий подбирается по длительности уроков." %}</small>
         </label>
         <label>
           <span>{% translate "Уровень курса" %}</span>
-          <select id="profile-course-level" name="level" aria-describedby="level-help">
+          <select id="profile-course-level" name="level">
             {% for level in profile_levels %}
               <option value="{{ level }}"{% if profile_form.level == level %} selected{% endif %}>{{ level|ui_text }}</option>
             {% endfor %}
           </select>
-          <small id="level-help">{% translate "Определяет материалы в плане на день, курсе и библиотеке." %}</small>
         </label>
       </div>
       <div class="profile-form-actions">

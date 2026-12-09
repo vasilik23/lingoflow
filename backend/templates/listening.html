@@ -54,7 +54,7 @@
       </div>
       <noscript><p class="muted">{% translate "Для воспроизведения нужен JavaScript; полный текст доступен ниже." %}</p></noscript>
       <details class="audio-transcript">
-        <summary>{% translate "Показать транскрипт — текстовую альтернативу" %}</summary>
+        <summary>{% translate "Транскрипт" %}</summary>
         {% for line in dialogue.lines %}<p lang="pl">{{ line|ui_text }}</p>{% endfor %}
       </details>
       {% if dialogue_submitted %}<section class="listening-result" aria-live="polite"><strong>{{ dialogue_score|ui_text }} / {{ dialogue.questions|length|ui_text }}</strong><span>{% translate "Ответы по диалогу" %}</span></section>{% endif %}
@@ -67,7 +67,6 @@
           {% if dialogue_submitted %}<p class="listening-feedback {% if question.is_correct %}is-correct{% else %}is-wrong{% endif %}">{% if question.is_correct %}{% translate "Верно." %}{% else %}{% translate "Правильный ответ:" %} <strong>{{ question.answer|ui_text }}</strong>.{% endif %} {{ question.explanation|ui_text }}</p>{% endif %}
         </fieldset>
       {% endfor %}
-      <p class="muted listening-audio-note">{% translate "Нейросетевая польская озвучка Piper. Это учебный аудиофайл, не запись диктора." %}</p>
     </section>
     <section class="card listening-dialogue" data-listening-level id="b1-listening" tabindex="-1" aria-labelledby="b1-listening-title">
       <header class="listening-level-summary"><h2 id="b1-listening-title"><span class="level-badge">{{ b1_listening.level|ui_text }}</span><span class="listening-heading-text" lang="pl">{{ b1_listening.title|ui_text }}</span></h2></header>
@@ -96,7 +95,6 @@
           {% if b1_submitted %}<p class="listening-feedback {% if question.is_correct %}is-correct{% else %}is-wrong{% endif %}">{% if question.is_correct %}{% translate "Верно." %}{% else %}{% translate "Правильный ответ:" %} <strong>{{ question.answer|ui_text }}</strong>.{% endif %} {{ question.explanation|ui_text }}</p>{% endif %}
         </fieldset>
       {% endfor %}
-      <p class="muted listening-audio-note">{% translate "Нейросетевая польская озвучка Piper. Это учебный аудиофайл, не запись диктора." %}</p>
     </section>
     <section class="card listening-dialogue" data-listening-level id="b2-listening" tabindex="-1" aria-labelledby="b2-listening-title">
       <header class="listening-level-summary"><h2 id="b2-listening-title"><span class="level-badge">{{ b2_listening.level|ui_text }}</span><span class="listening-heading-text" lang="pl">{{ b2_listening.title|ui_text }}</span></h2></header>
@@ -129,13 +127,11 @@
           {% if b2_submitted %}<p class="listening-feedback {% if question.is_correct %}is-correct{% else %}is-wrong{% endif %}">{% if question.is_correct %}{% translate "Верно." %}{% else %}{% translate "Правильный ответ:" %} <strong>{{ question.answer|ui_text }}</strong>.{% endif %} {{ question.explanation|ui_text }}</p>{% endif %}
         </fieldset>
       {% endfor %}
-      <p class="muted listening-audio-note">{% translate "Нейросетевая польская озвучка Piper. Это учебный аудиофайл, не запись диктора." %}</p>
     </section>
     <section class="card listening-dialogue" data-listening-level id="c1-listening" tabindex="-1" aria-labelledby="c1-listening-title">
       <header class="listening-level-summary"><h2 id="c1-listening-title"><span class="level-badge">{{ c1_listening.level|ui_text }}</span><span class="listening-heading-text">{{ c1_listening.title|ui_text }}</span></h2></header>
       {% if c1_listening.media.full %}
       <audio class="listening-piper-audio" controls preload="none" data-piper-listening-audio src="{{ c1_listening.media.full }}"></audio>
-      <p class="muted listening-audio-note">{% translate "Нейросетевая польская озвучка Piper. Это учебный аудиофайл, не запись диктора." %}</p>
       {% endif %}
       {{ c1_listening.lines|json_script:"c1-listening-lines" }}
       <div class="listening-dialogue-player" data-speech-player data-lines-id="c1-listening-lines" hidden>
@@ -146,7 +142,7 @@
         </div>
       </div>
       <details class="audio-transcript">
-        <summary>{% translate "Текстовая альтернатива записи" %}</summary>
+        <summary>{% translate "Транскрипт" %}</summary>
         {% for line in c1_listening.lines %}<p lang="pl">{{ line }}</p>{% endfor %}
       </details>
       {% for question in c1_listening.questions %}
@@ -163,7 +159,6 @@
       <header class="listening-level-summary"><h2 id="c2-listening-title"><span class="level-badge">{{ c2_listening.level|ui_text }}</span><span class="listening-heading-text">{{ c2_listening.title|ui_text }}</span></h2></header>
       {% if c2_listening.media.full %}
       <audio class="listening-piper-audio" controls preload="none" data-piper-listening-audio src="{{ c2_listening.media.full }}"></audio>
-      <p class="muted listening-audio-note">{% translate "Нейросетевая польская озвучка Piper. Это учебный аудиофайл, не запись диктора." %}</p>
       {% endif %}
       {{ c2_listening.lines|json_script:"c2-listening-lines" }}
       <div class="listening-dialogue-player" data-speech-player data-lines-id="c2-listening-lines" hidden>
@@ -174,7 +169,7 @@
         </div>
       </div>
       <details class="audio-transcript">
-        <summary>{% translate "Текстовая альтернатива записи" %}</summary>
+        <summary>{% translate "Транскрипт" %}</summary>
         {% for line in c2_listening.lines %}<p lang="pl">{{ line }}</p>{% endfor %}
       </details>
       {% for question in c2_listening.questions %}
@@ -212,10 +207,11 @@
     </section>
     <button class="primary-button" data-listening-check type="submit">{% translate "Проверить ответы" %}</button>
   </form>
-  <aside class="card audio-attribution" aria-labelledby="audio-sources-title">
-    <h2 id="audio-sources-title">{% translate "Источники записей" %}</h2>
+  <details class="exercise-support audio-attribution">
+    <summary id="audio-sources-title">{% translate "Источники записей" %}</summary>
+    <p class="muted listening-audio-note">{% translate "Нейросетевая польская озвучка Piper. Это учебный аудиофайл, не запись диктора." %}</p>
     <p>{% translate "Произношения" %} <a href="https://commons.wikimedia.org/wiki/File:Pl-t%C4%99cza.ogg" rel="external noopener">tęcza — Wyksztalcioch</a>, <a href="https://commons.wikimedia.org/wiki/File:Pl-wr%C3%B3bel.ogg" rel="external noopener">wróbel — tsca</a> {% translate "и" %} <a href="https://commons.wikimedia.org/wiki/File:Pl-mysz.ogg" rel="external noopener">mysz — Tsca</a>{% translate ". Собственные записи авторов, переданы в public domain; локальные копии не изменены." %}</p>
-  </aside>
+  </details>
 {% endblock %}
 {% block scripts %}
   <script src="{% static 'polskiflow/listening-player.js' %}?shell={{ pwa_shell_version }}" defer></script>

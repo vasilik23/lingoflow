@@ -8,7 +8,7 @@
 
   <section aria-labelledby="achievements-title">
     <div class="section-heading">
-      <div><p class="eyebrow">{% translate "Мотивация" %}</p><h2 id="achievements-title">{% translate "Достижения" %}</h2></div>
+      <div><h2 id="achievements-title">{% translate "Достижения" %}</h2></div>
       <strong>{{ unlocked_achievements|ui_text }} / {{ achievements|length|ui_text }}</strong>
     </div>
     <div class="achievement-grid">
@@ -28,17 +28,16 @@
   </section>
 
   <section aria-labelledby="monthly-title">
-    <div class="section-heading"><div><p class="eyebrow">{% translate "Последние 30 дней" %}</p><h2 id="monthly-title">{% translate "Месячный обзор" %}</h2></div></div>
+    <div class="section-heading"><div><h2 id="monthly-title">{% translate "Месячный обзор" %}</h2></div></div>
     <div class="profile-stats weekly-stats">
       <article class="card profile-stat"><span aria-hidden="true">{% include "components/icon.html" with name="check" %}</span><strong>{{ dashboard.monthly_completed_count|ui_text }}</strong><small>{% translate "уникальных уроков" %}</small></article>
       <article class="card profile-stat"><span aria-hidden="true">{% include "components/icon.html" with name="calendar" %}</span><strong>{{ dashboard.monthly_active_days|ui_text }} / 30</strong><small>{% translate "активных дней" %}</small></article>
     </div>
-    <p class="muted">{% translate "Обзор помогает увидеть устойчивость занятий за более длинный период, не заменяя дневной план." %}</p>
   </section>
 
   <section aria-labelledby="weekly-title">
     <div class="section-heading">
-      <div><p class="eyebrow">{% translate "Последние 7 дней" %}</p><h2 id="weekly-title">{% translate "Недельная активность" %}</h2></div>
+      <div><h2 id="weekly-title">{% translate "Недельная активность" %}</h2></div>
     </div>
     <div class="profile-stats weekly-stats">
       <article class="card profile-stat weekly-stat">
@@ -70,5 +69,8 @@
       <h3>{{ daily_goal_insight.status_label|ui_text }}</h3>
       <p>{{ daily_goal_insight.recommendation|ui_text }}</p>
     </div>
-    <p class="profile-note">{% translate "Сравниваем историю завершений с текущей целью" %} {{ dashboard.daily_goal_minutes|ui_text }} {% translate "минут" %} {% translate "в день. Изменения цели за прошлые дни не сохраняются, поэтому это ориентир, а не оценка." %} {% translate "Используем длительность уроков, а не измеренное время занятий." %}</p>
+    <details class="exercise-support">
+      <summary>{% translate "Правила" %}</summary>
+      <p class="profile-note">{% translate "Сравниваем историю завершений с текущей целью" %} {{ dashboard.daily_goal_minutes|ui_text }} {% translate "минут" %} {% translate "в день. Изменения цели за прошлые дни не сохраняются, поэтому это ориентир, а не оценка." %} {% translate "Используем длительность уроков, а не измеренное время занятий." %}</p>
+    </details>
   </section>

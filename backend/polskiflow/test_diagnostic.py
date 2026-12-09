@@ -179,7 +179,7 @@ class DiagnosticViewTests(TestCase):
         self.assertContains(page, "Короткая проверяемая проба")
         self.assertContains(page, 'name="check_1"', count=3)
         self.assertContains(page, 'name="check_8"', count=3)
-        self.assertContains(page, "Они оцениваются отдельно от самооценки")
+        self.assertContains(page, "не тест уровня, экзамен или сертификат")
 
     def test_post_returns_transparent_preliminary_recommendation(self):
         response = self.client.post(

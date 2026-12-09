@@ -162,7 +162,6 @@
         <h2>{{ scenario.title|ui_text }}</h2>
         <p>{{ scenario.situation|ui_text }}</p>
         <p class="interaction-free-task"><strong>{% translate "Задание:" %}</strong> {{ scenario.task|ui_text }}</p>
-        <p class="muted">{% translate "Черновик остаётся только в этом браузере. Он не отправляется на сервер и не оценивается автоматически." %}</p>
         <label for="free-draft-{{ scenario.id }}">{% translate "Твой черновик" %}</label>
         <textarea id="free-draft-{{ scenario.id }}" rows="7" data-interaction-draft="{{ scenario.id }}" aria-describedby="free-status-{{ scenario.id }}"></textarea>
         <div class="writing-draft-meta" id="free-status-{{ scenario.id }}">
@@ -171,7 +170,6 @@
         </div>
         <fieldset class="interaction-self-check">
           <legend>{% translate "Жанровая самопроверка" %}</legend>
-          <p>{% translate "Отметь признаки вручную: это ориентир для перечитывания, а не проверка языка." %}</p>
           {% for criterion in scenario.checklist %}<label><input type="checkbox"> <span>{{ criterion|ui_text }}</span></label>{% endfor %}
         </fieldset>
         <button class="secondary compact-button interaction-draft-reset" type="button" data-reset-interaction-draft>{% translate "Удалить черновик" %}</button>

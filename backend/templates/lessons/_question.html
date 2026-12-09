@@ -3,7 +3,7 @@
 {% translate "Правильный ответ:" as correct_label %}
 {% translate "Твой ответ:" as selected_label %}
 {% include "partials/lesson_step_progress.html" with tracker_value=index|add:1 tracker_total=total tracker_kind="question" %}
-<div class="card question-card"><p class="eyebrow">{% if sentence_builder %}{% translate "Составь предложение" %}{% else %}{% translate "Выбери ответ" %}{% endif %}</p><h2 lang="{{ question.prompt|learning_language:study_ui_language }}">{{ question.prompt|learning_markup }}</h2></div>
+<div class="card question-card">{% if sentence_builder %}<p class="eyebrow">{% translate "Составь предложение" %}</p>{% endif %}<h2 lang="{{ question.prompt|learning_language:study_ui_language }}">{{ question.prompt|learning_markup }}</h2></div>
 {% if sentence_builder %}
   {% if builder_answer == None %}
     <form class="sentence-builder" data-sentence-builder method="post" action="{% url 'lesson-step' lesson_id %}">
@@ -13,7 +13,6 @@
         {% for token in builder_tokens %}<button type="button" class="sentence-token" data-token-index="{{ forloop.counter0 }}" lang="{{ token|learning_language }}">{{ token }}</button>{% endfor %}
       </div>
       <div class="sentence-builder-controls"><button type="button" class="secondary" data-builder-reset disabled>{% translate "Сбросить" %}</button><button type="submit" data-builder-submit disabled>{% translate "Проверить" %}</button></div>
-      <p class="field-hint">{% translate "Добавленное слово можно нажать ещё раз, чтобы вернуть его." %}</p>
     </form>
   {% else %}
     <div class="sentence-builder-result {% if builder_correct %}correct{% else %}wrong{% endif %}" data-lesson-feedback tabindex="-1">
