@@ -1,6 +1,8 @@
 {% extends "server_translated_base.html" %}
+{% load static i18n %}
 {% block title %}{{ reading.title_es }} · {{ copy.library_title }} · LingoFlow{% endblock %}
 {% block body_class %}exercise-screen exercise-screen-es{% endblock %}
+{% block page_styles %}<link rel="stylesheet" href="{% static 'polskiflow/spanish-reader-navigation.css' %}?shell={{ pwa_shell_version }}">{% endblock %}
 {% block content %}
 <div class="lesson-shell spanish-lesson spanish-reading-shell spanish-reader">
   {% include "partials/practice_screen_header.html" with title=reading.title_es title_id="spanish-reading-title" eyebrow=reading.level icon="book" back_url=library_url back_label=copy.back_to_library %}
@@ -8,12 +10,19 @@
   {% if not submitted %}{% include "partials/spanish_reading_article.html" %}{% endif %}
 
   <section class="card spanish-reading-quiz" aria-labelledby="spanish-reading-quiz-title">
-    <h2 id="spanish-reading-quiz-title">{% if results %}{{ copy.result_title }}{% else %}{{ copy.quiz_title }}{% endif %}</h2>
+    <div class="spanish-reading-quiz-heading">
+      <h2 id="spanish-reading-quiz-title" tabindex="-1">{% if results %}{{ copy.result_title }}{% else %}{{ copy.quiz_title }}{% endif %}</h2>
+      {% if not submitted %}
+        <a class="compact-button secondary-link spanish-reader-jump" href="#spanish-reading-text">
+          {% include 'components/icon.html' with name='book' %}{% translate "Вернуться к тексту" %}
+        </a>
+      {% endif %}
+    </div>
 
     {% if missing_answers %}
-      <p class="data-notice" role="alert">{{ copy.missing_answers }}</p>
+      <p class="data-notice" role="alert" tabindex="-1" data-scroll-feedback>{{ copy.missing_answers }}</p>
     {% elif score_banner %}
-      <p class="{% if passed %}save-success{% else %}data-notice{% endif %}" role="status" data-reading-score>{{ score_banner }}</p>
+      <p class="{% if passed %}save-success{% else %}data-notice{% endif %}" role="status" data-reading-score tabindex="-1" data-scroll-feedback>{{ score_banner }}</p>
     {% endif %}
 
     {% if results %}

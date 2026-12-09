@@ -107,6 +107,12 @@ class SpanishReadingTests(TestCase):
             self.assertLess(initial_html.index("data-es-speech-text"), initial_html.index("spanish-reading-form"))
             self.assertNotContains(initial, "spanish-reading-reread")
             self.assertNotContains(initial, " checked required>")
+            self.assertContains(initial, "spanish-reader-navigation.css")
+            self.assertContains(initial, 'href="#spanish-reading-quiz-title"', count=1)
+            self.assertContains(initial, 'href="#spanish-reading-text"', count=1)
+            self.assertContains(initial, 'id="spanish-reading-quiz-title" tabindex="-1"', count=1)
+            self.assertContains(initial, 'id="spanish-reading-text" tabindex="-1"', count=1)
+            self.assertNotContains(initial, "data-scroll-feedback")
 
             partial = self.client.post(path, {"q_q1": "0", "q_q2": "99"})
             self.assertTrue(partial.context["missing_answers"])
@@ -114,6 +120,9 @@ class SpanishReadingTests(TestCase):
             self.assertContains(partial, " checked required>", count=1)
             self.assertLess(partial.content.index(b'spanish-reading-form'), partial.content.index(b'data-es-speech-text'))
             self.assertContains(partial, '<details class="exercise-support spanish-reading-reread">')
+            self.assertContains(partial, 'role="alert" tabindex="-1" data-scroll-feedback', count=1)
+            self.assertNotContains(partial, 'href="#spanish-reading-text"')
+            self.assertNotContains(partial, 'href="#spanish-reading-quiz-title"')
             finish_mock.assert_not_called()
 
     def test_failed_reading_prioritizes_retry_and_preserves_level_context(self):
@@ -149,6 +158,8 @@ class SpanishReadingTests(TestCase):
             self.assertTrue(res.context["passed"])
             self.assertTrue(res.context["completed"])
             self.assertContains(res, "data-reading-completed")
+            self.assertContains(res, 'data-reading-score tabindex="-1" data-scroll-feedback', count=1)
+            self.assertNotContains(res, 'href="#spanish-reading-quiz-title"')
             self.assertContains(res, f'class="compact-button" href="{res.context["next_reading"]["url"]}"')
             self.assertLess(res.content.index(b'data-reading-score'), res.content.index(b'data-es-speech-text'))
             finish_mock.assert_called_once()
