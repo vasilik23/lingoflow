@@ -38,28 +38,45 @@
           <a class="compact-button" href="{{ retry_url }}">{{ copy.retry }} {% include 'components/icon.html' with name='arrow' %}</a>
         {% endif %}
       </div>
-      <details class="exercise-support spanish-reading-review">
-        <summary>
-          {% include 'components/icon.html' with name='check' %}
-          <strong>{{ copy.review_answers }}</strong>
-          {% include 'components/icon.html' with name='chevron' %}
-        </summary>
-        <div class="spanish-reading-results">
-          {% for item in results %}
-            <article class="spanish-reading-result-item {% if item.is_correct %}is-correct{% else %}is-wrong{% endif %}">
-              <p><strong>{{ forloop.counter }}. {{ item.prompt }}</strong></p>
-              <p>
-                {% if item.is_correct %}
-                  <span class="pill is-done">{{ copy.correct_label }}</span>
-                {% else %}
-                  <span>{{ copy.wrong_label }} <strong lang="es">{{ item.correct_text }}</strong></span>
-                {% endif %}
-              </p>
-              <p class="muted">{{ item.explanation }}</p>
-            </article>
-          {% endfor %}
-        </div>
-      </details>
+      {% if incorrect_results %}
+        <details class="exercise-support spanish-reading-review spanish-reading-mistakes" open>
+          <summary>
+            {% include 'components/icon.html' with name='target' %}
+            <strong>{% translate "Ошибки" %} · {{ incorrect_results|length }}</strong>
+            {% include 'components/icon.html' with name='chevron' %}
+          </summary>
+          <div class="spanish-reading-results">
+            {% for item in incorrect_results %}
+              <article class="spanish-reading-result-item is-wrong" data-reading-mistake="{{ item.number }}">
+                <p><strong>{{ item.number }}. {{ item.prompt }}</strong></p>
+                <dl class="spanish-reading-answer-pair">
+                  <div><dt>{% translate "Твой ответ:" %}</dt><dd lang="es">{{ item.selected_text }}</dd></div>
+                  <div><dt>{{ copy.wrong_label }}</dt><dd lang="es">{{ item.correct_text }}</dd></div>
+                </dl>
+                <p class="muted">{{ item.explanation }}</p>
+              </article>
+            {% endfor %}
+          </div>
+        </details>
+      {% endif %}
+      {% if correct_results %}
+        <details class="exercise-support spanish-reading-review">
+          <summary>
+            {% include 'components/icon.html' with name='check' %}
+            <strong>{% if incorrect_results %}{{ copy.correct_answers }} · {{ correct_results|length }}{% else %}{{ copy.review_answers }}{% endif %}</strong>
+            {% include 'components/icon.html' with name='chevron' %}
+          </summary>
+          <div class="spanish-reading-results">
+            {% for item in correct_results %}
+              <article class="spanish-reading-result-item is-correct" data-reading-correct="{{ item.number }}">
+                <p><strong>{{ item.number }}. {{ item.prompt }}</strong></p>
+                <p><span class="pill is-done">{{ copy.correct_label }}</span></p>
+                <p class="muted">{{ item.explanation }}</p>
+              </article>
+            {% endfor %}
+          </div>
+        </details>
+      {% endif %}
     {% else %}
       <form method="post" class="spanish-reading-form">
         {% csrf_token %}
