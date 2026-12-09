@@ -290,3 +290,8 @@ class AIWritingTests(SimpleTestCase):
         self.assertEqual(sent["reasoning_format"], "hidden")
         self.assertEqual(sent["max_completion_tokens"], 6000)
         self.assertEqual(sent["response_format"], {"type": "json_object"})
+        system_prompt = sent["messages"][0]["content"]
+        self.assertIn("miejscownik, never Genitive/dopełniacz", system_prompt)
+        self.assertIn("criteria.grammar.feedback agrees with errors[].explanation", system_prompt)
+        self.assertIn("Do not count or state an exact word count in feedback", system_prompt)
+        self.assertIn("po czasowniku", system_prompt)
