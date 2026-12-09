@@ -32,6 +32,13 @@
         </a>
       </nav>
     {% endif %}
+    {% if study_state.mistake_count %}
+      <a class="study-today-secondary" data-spanish-practice-mistakes href="{{ study_state.mistakes_url }}">
+        <span class="task-icon" aria-hidden="true">{% include 'components/icon.html' with name='target' %}</span>
+        <span><strong>{{ study_state.mistakes_label }} · {{ study_state.mistake_count }}</strong></span>
+        {% include 'components/icon.html' with name='chevron' %}
+      </a>
+    {% endif %}
     {% if interactive and practice_view == "exercises" %}
       {% include "partials/spanish_interactive_catalog.html" %}
     {% else %}

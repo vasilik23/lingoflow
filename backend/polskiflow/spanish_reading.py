@@ -1899,6 +1899,7 @@ def spanish_reading_detail(request, reading_id):
     selected_answers: dict[str, int] = {}
     results: list[dict] = []
     local_done_to_write = None
+    updated_mistakes: list[str] | None = None
 
     if request.method == "POST":
         submitted = True
@@ -1926,6 +1927,11 @@ def spanish_reading_detail(request, reading_id):
                     "is_correct": is_correct,
                     "correct_text": question["options"][question["correct"]],
                 })
+            from polskiflow.spanish_mistakes import apply_reading_quiz_results, load_spanish_mistakes
+
+            updated_mistakes = apply_reading_quiz_results(
+                load_spanish_mistakes(request), reading.id, results
+            )
             passed = correct_count >= max(1, len(localized["questions"]) - 1)
             if passed:
                 storage_key = reading_storage_key(reading.id)
@@ -1999,4 +2005,8 @@ def spanish_reading_detail(request, reading_id):
     })
     if local_done_to_write is not None:
         _write_local(response, *local_done_to_write)
+    if updated_mistakes is not None:
+        from polskiflow.spanish_mistakes import write_spanish_mistakes
+
+        write_spanish_mistakes(response, request, updated_mistakes)
     return response

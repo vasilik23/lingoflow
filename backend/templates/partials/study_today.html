@@ -57,6 +57,13 @@
   {% elif not due and not lesson and exercise %}
     <a class="compact-button secondary-link study-today-back" href="{{ lessons_url }}">{{ copy.back_to_lessons }} {% include 'components/icon.html' with name='chevron' %}</a>
   {% endif %}
+  {% if study_state.mistake_count %}
+    <a class="study-today-secondary" data-study-mistakes href="{{ study_state.mistakes_url }}">
+      <span class="task-icon" aria-hidden="true">{% include 'components/icon.html' with name='target' %}</span>
+      <span><strong>{{ study_state.mistakes_label }} · {{ study_state.mistake_count }}</strong></span>
+      {% include 'components/icon.html' with name='chevron' %}
+    </a>
+  {% endif %}
   {% if study_state.adaptive_recommendation %}
     <aside class="adaptive-plan-banner" data-study-adaptive-plan data-adaptive-kind="{{ study_state.adaptive_recommendation.kind }}" aria-label="{{ study_state.adaptive_recommendation.badge }}">
       <div class="adaptive-plan-copy">
