@@ -2385,11 +2385,19 @@ def spanish_reading_detail(request, reading_id):
                     "is_correct": is_correct,
                     "correct_text": question["options"][question["correct"]],
                 })
-            from polskiflow.spanish_mistakes import apply_reading_quiz_results, load_spanish_mistakes
+            from polskiflow.spanish_mistakes import (
+                apply_reading_quiz_results,
+                load_spanish_mistakes,
+                mistake_key,
+                sync_mistake_changes,
+            )
 
             updated_mistakes = apply_reading_quiz_results(
                 load_spanish_mistakes(request), reading.id, results
             )
+            added = [mistake_key(reading.id, r["id"]) for r in results if not r["is_correct"]]
+            removed = [mistake_key(reading.id, r["id"]) for r in results if r["is_correct"]]
+            sync_mistake_changes(request, added=added, removed=removed)
             passed = correct_count >= max(1, len(localized["questions"]) - 1)
             if passed:
                 storage_key = reading_storage_key(reading.id)

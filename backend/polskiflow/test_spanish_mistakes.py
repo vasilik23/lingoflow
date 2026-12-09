@@ -106,3 +106,39 @@ class SpanishMistakesTests(TestCase):
         with self._login(_pl_user()):
             res = self.client.get(reverse("spanish-mistakes"))
             self.assertRedirects(res, "/practice/", fetch_redirect_response=False)
+
+    def test_mistakes_sync_to_supabase_study_lesson_state_across_devices(self):
+        from datetime import date
+        from polskiflow.spanish_mistakes import mistake_storage_id
+        from polskiflow.spanish_reading import READINGS
+        from polskiflow.study_review_store import StudyRow, _LESSON
+
+        for reading in READINGS:
+            for q in reading.questions:
+                sid = mistake_storage_id(reading.id, q.id)
+                self.assertRegex(sid, f"^{_LESSON.pattern}$")
+
+        reading = BY_ID["a1-mercado"]
+        q0 = reading.questions[0]
+        sid = mistake_storage_id(reading.id, q0.id)
+        synced_rows = {sid: StudyRow(lesson_id=sid, completed_on=date(2026, 12, 9), due_on=date(2026, 12, 9))}
+
+        # Fresh browser (no cookie) sees the mistake from Supabase study_lesson_state
+        with (
+            self._login(_es_user("sync-user")),
+            patch("polskiflow.study_review_store.load_study_rows", return_value=synced_rows),
+            patch("polskiflow.study_review_store.unsave_study_phrase", return_value=True) as mock_unsave,
+        ):
+            res = self.client.get(reverse("spanish-mistakes"))
+            self.assertEqual(res.status_code, 200)
+            self.assertContains(res, "data-es-mistake-card")
+            self.assertContains(res, q0.prompt["ru"])
+
+            fixed = self.client.post(reverse("spanish-mistakes"), {
+                "mistake_key": mistake_key(reading.id, q0.id),
+                "choice": str(q0.correct),
+            })
+            self.assertEqual(fixed.status_code, 200)
+            self.assertContains(fixed, "data-es-mistakes-empty")
+            mock_unsave.assert_called_once()
+            self.assertEqual(mock_unsave.call_args.args[-1], sid)
