@@ -165,8 +165,6 @@ QUESTIONS: tuple[DiagnosticQuestion, ...] = (
 COPY = {
     "ru": {
         "title": "Диагностика испанского",
-        "nav_reading": "Чтение",
-        "nav_diagnostic": "Уровень",
         "eyebrow": "ES · A1–B2",
         "lead": "8 вопросов, чтобы подобрать уровень курса.",
         "submit": "Определить уровень",
@@ -184,8 +182,6 @@ COPY = {
     },
     "pl": {
         "title": "Diagnostyka hiszpańskiego",
-        "nav_reading": "Czytanie",
-        "nav_diagnostic": "Poziom",
         "eyebrow": "ES · A1–B2",
         "lead": "8 pytań, aby dobrać poziom kursu.",
         "submit": "Sprawdź poziom",
@@ -203,8 +199,6 @@ COPY = {
     },
     "en": {
         "title": "Spanish level check",
-        "nav_reading": "Reading",
-        "nav_diagnostic": "Level check",
         "eyebrow": "ES · A1–B2",
         "lead": "8 questions to find your course level.",
         "submit": "Check my level",

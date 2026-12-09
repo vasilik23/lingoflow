@@ -1,5 +1,4 @@
 {% load i18n %}
-{% if spanish_reading %}{% include "partials/spanish_learn_navigation.html" with active="course" explicit_level=learn_level %}{% endif %}
 
 {% if not study_state.unavailable %}
   {% with lesson=learn_next %}

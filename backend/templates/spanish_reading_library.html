@@ -4,12 +4,12 @@
 {% block page_styles %}<link rel="stylesheet" href="{% static 'polskiflow/spanish-learn.css' %}?shell={{ pwa_shell_version }}">{% endblock %}
 {% block content %}
 <div class="lesson-shell spanish-lesson spanish-reading-shell">
+  {% include "partials/spanish_learn_navigation.html" with active="reading" explicit_level=selected_level %}
   {% if selected_level %}
   {% include "partials/practice_screen_header.html" with title=copy.library_title title_id="spanish-reading-library-title" eyebrow="ES · "|add:selected_level icon="book" back_url=back_url back_label=copy.back_to_learn %}
   {% else %}
   {% include "partials/practice_screen_header.html" with title=copy.library_title title_id="spanish-reading-library-title" eyebrow="ES · A1–B2" icon="book" back_url=back_url back_label=copy.back_to_learn %}
   {% endif %}
-  {% include "partials/spanish_learn_navigation.html" with active="reading" explicit_level=selected_level %}
   <p class="muted spanish-reading-lead">{{ copy.library_lead }}</p>
 
   <div class="spanish-reading-toolbar">

@@ -37,20 +37,6 @@
   .spanish-diagnostic-shell .practice-screen-header { grid-template-columns: auto minmax(0, 1fr); }
   .spanish-diagnostic-shell .practice-screen-icon { display: none; }
 }
-.spanish-diagnostic-shell .spanish-learn-tabs {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  margin-block-end: .65rem;
-}
-.spanish-diagnostic-shell .spanish-learn-tabs a {
-  justify-content: center; padding-inline: .35rem; min-height: 44px;
-}
 .spanish-diagnostic-shell .spanish-diagnostic-lead,
 .spanish-diagnostic-shell .spanish-diagnostic-error { font-size: .85rem; line-height: 1.4; }
 .diagnostic-question legend, .diagnostic-sentence { font-size: .92rem; line-height: 1.35; }
-@media (max-width: 420px) {
-  .spanish-diagnostic-shell .spanish-learn-tabs .ui-icon { display: none; }
-}
-.spanish-diagnostic-shell .spanish-learn-tabs a {
-  font-size: .8rem; line-height: 1.2;
-}
-.spanish-diagnostic-shell .spanish-learn-tabs a span { overflow-wrap: normal; }

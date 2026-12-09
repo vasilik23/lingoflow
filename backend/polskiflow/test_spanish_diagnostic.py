@@ -77,3 +77,37 @@ class SpanishDiagnosticTests(TestCase):
             self.assertContains(done, '<summary>Review answers</summary>')
             selected = self.client.get(f'{reverse("learn-hub")}?level=B2')
             self.assertEqual(selected.context["learn_level"], "B2")
+
+    def test_learn_tabs_share_short_labels_and_preserve_course_reading_level(self):
+        user = SupabaseUser("u-es-nav", "es@example.com", study_language="es")
+        self.client.cookies[ACCESS_COOKIE] = "token-es"
+        paths = {
+            "course": reverse("learn-hub"),
+            "reading": reverse("spanish-reading-library"),
+            "level": reverse("spanish-diagnostic"),
+        }
+        with patch("polskiflow.auth.authenticate_access_token", return_value=user):
+            for locale, reading_label, level_label in (
+                ("ru", "Чтение", "Уровень"),
+                ("pl", "Czytanie", "Poziom"),
+                ("en", "Reading", "Level check"),
+            ):
+                self.client.cookies["django_language"] = locale
+                for tab, path in paths.items():
+                    with self.subTest(locale=locale, tab=tab):
+                        query = {"level": "A2"} if tab != "level" else {}
+                        response = self.client.get(path, query)
+                        self.assertContains(response, "spanish-learn.css")
+                        nav = response.content.decode().split('class="learning-section-nav spanish-learn-tabs"', 1)[1]
+                        nav = nav.split("</nav>", 1)[0]
+                        self.assertEqual(nav.count("<a "), 3)
+                        suffix = "?level=A2" if tab != "level" else ""
+                        self.assertIn(f'href="{path}{suffix}" aria-current="page"', nav)
+                        self.assertEqual(nav.count('aria-current="page"'), 1)
+                        self.assertIn(f'<span>{reading_label}</span>', nav)
+                        self.assertIn(f'<span>{level_label}</span>', nav)
+                        for entry in ("course", "reading"):
+                            self.assertIn(f'href="{paths[entry]}{suffix}"', nav)
+        pl_user = SupabaseUser("u-pl-nav", "pl@example.com", study_language="pl")
+        with patch("polskiflow.auth.authenticate_access_token", return_value=pl_user):
+            self.assertNotContains(self.client.get(reverse("learn-hub"), follow=True), "spanish-learn-tabs")
