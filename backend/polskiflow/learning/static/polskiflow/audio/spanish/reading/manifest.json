@@ -1,0 +1,316 @@
+{
+  "voice": "es_ES-sharvard-medium",
+  "model_card": "https://huggingface.co/rhasspy/piper-voices/raw/9642c3d66c983be64ac78d7c95eaa30aee17f638/es/es_ES/sharvard/medium/MODEL_CARD",
+  "model_sha256": "234dc4cf0fdb53ccb76b9b2c4d7ef1330364762674c1b78c1b62d8608c528a54",
+  "dataset": "Spanish Harvard (Sharvard) Corpus",
+  "dataset_source": "https://datashare.ed.ac.uk/handle/10283/574",
+  "dataset_license": "CC BY 3.0",
+  "readings": {
+    "a1-mercado": {
+      "lines": [
+        "En el mercado del barrio",
+        "Todos los sábados por la mañana, Lucía va al mercado de su barrio. Lleva una bolsa grande de tela y una lista corta en el teléfono. Hoy necesita tomates maduros, naranjas dulces, queso fresco y una barra de pan.",
+        "Primero para en el puesto de fruta. El vendedor, Carlos, siempre sonríe y saluda con energía: «¡Buenos días! ¿Qué te pongo hoy?» Lucía pide un kilo de naranjas y medio kilo de tomates para la ensalada.",
+        "Después compra pan caliente en la panadería de la esquina. Todo cuesta nueve euros con cincuenta. Antes de volver a casa, toma un café con leche rápido en la barra y saluda a su vecina Marta."
+      ],
+      "clips": {
+        "normal": {
+          "file": "a1-mercado-normal.mp3",
+          "sha256": "1bf041ce328a8b7531c7b6e34fd4250d35ba8f8cfd2b209e667415a9d82fbb9d"
+        },
+        "slow": {
+          "file": "a1-mercado-slow.mp3",
+          "sha256": "d4dcc7a4cb96c16a6e762944aa5c313a686e3e803782b5fbb39cb14d15deb937"
+        }
+      }
+    },
+    "a1-mi-dia": {
+      "lines": [
+        "Un martes normal en Madrid",
+        "Me llamo David y vivo en Madrid desde hace seis meses. Los martes me levanto a las siete y media, me ducho y desayuno tostadas con aceite y café solo. A las ocho y cuarto salgo de casa y tomo el metro hasta el centro.",
+        "Trabajo en una oficina pequeña cerca del parque del Retiro. Por la mañana respondo correos y tengo una reunión corta con mi equipo. A las dos como el menú del día con mi compañera Ana en un restaurante sencillo.",
+        "Salgo del trabajo a las seis. Dos veces por semana voy a clase de español para practicar conversación. Cuando vuelvo a casa, preparo una cena ligera, leo diez páginas y me acuesto antes de las once."
+      ],
+      "clips": {
+        "normal": {
+          "file": "a1-mi-dia-normal.mp3",
+          "sha256": "6674399215213917b1348896c2e6a737e0a1a9326ede0c2300bc27ae37a2da14"
+        },
+        "slow": {
+          "file": "a1-mi-dia-slow.mp3",
+          "sha256": "0813e4983ad80dfd48458ec7b13b8a71b59b6d536c4eb386723f0e82486bacbc"
+        }
+      }
+    },
+    "a2-fin-de-semana": {
+      "lines": [
+        "Un fin de semana en Valencia",
+        "El viernes pasado cogimos el tren rápido a Valencia para desconectar del trabajo. El viaje duró menos de dos horas y, cuando llegamos, hacía sol y veinte grados. Dejamos las mochilas en un hostal cerca del centro y salimos a pasear sin prisa.",
+        "El sábado por la mañana visitamos el mercado central y probamos una horchata fría. Luego caminamos hasta la playa de la Malvarrosa. Aunque el agua estaba un poco fresca, mucha gente jugaba al voleibol o leía en la arena. Al mediodía comimos una paella riquísima en una terraza.",
+        "El domingo por la tarde tuvimos un pequeño imprevisto: nuestro tren de vuelta salió con cuarenta minutos de retraso por una avería en la vía. Por suerte, la cafetería de la estación estaba abierta y aprovechamos para repasar las fotos del viaje."
+      ],
+      "clips": {
+        "normal": {
+          "file": "a2-fin-de-semana-normal.mp3",
+          "sha256": "186ce6a714ebfcba9cab9a58a2b7f0aff10495b088da7edb6d0059f6abf28707"
+        },
+        "slow": {
+          "file": "a2-fin-de-semana-slow.mp3",
+          "sha256": "503fead67adc2d22cd28108cee062e0a0a18180fb0caf2f46d9b6f0723ffdcfd"
+        }
+      }
+    },
+    "a2-piso-nuevo": {
+      "lines": [
+        "Cambiar de piso",
+        "Después de dos años compartiendo piso cerca de la universidad, Sofía decidió buscar un estudio más tranquilo. Durante tres semanas vio varios anuncios, pero casi todos eran muy caros o estaban lejos del transporte público.",
+        "Ayer visitó un piso pequeño en un tercer piso con ascensor. Tiene mucha luz natural, una cocina equipada y un balcón que da a un patio interior silencioso. La propietaria le explicó que el agua y la comunidad están incluidas en el alquiler, pero la electricidad se paga aparte.",
+        "A Sofía le gustó mucho el barrio porque hay una biblioteca, una farmacia y una parada de autobús a cinco minutos andando. Esta tarde va a firmar el contrato y el próximo sábado recogerá las llaves para empezar la mudanza."
+      ],
+      "clips": {
+        "normal": {
+          "file": "a2-piso-nuevo-normal.mp3",
+          "sha256": "efe5b58f43ccc4bc60f7985c54dd7bce04ae706e838a0ef2dbb688a30bb37b37"
+        },
+        "slow": {
+          "file": "a2-piso-nuevo-slow.mp3",
+          "sha256": "aa40152530441e72f154a03c65fa5140e17a443f0457c2a06cfdafd3f97ab3df"
+        }
+      }
+    },
+    "a2-consulta-medica": {
+      "lines": [
+        "Una visita al centro de salud",
+        "Desde el lunes por la noche, Elena tenía dolor de cabeza, tos seca y un poco de fiebre. Como el miércoles seguía cansada, pidió cita por teléfono en el centro de salud de su barrio. Le dieron hora para las once menos cuarto.",
+        "En la consulta, el médico le preguntó cuándo habían empezado los síntomas y si tenía alguna alergia a medicamentos. Después le tomó la temperatura y le revisó la garganta. Le explicó que era un resfriado fuerte, pero que no necesitaba antibióticos.",
+        "Al final le dio una receta para un jarabe y le recomendó beber mucha agua caliente y descansar al menos dos días en casa. Elena pasó por la farmacia de al lado antes de volver a su piso."
+      ],
+      "clips": {
+        "normal": {
+          "file": "a2-consulta-medica-normal.mp3",
+          "sha256": "8b5eb4f53cbf125095d8529ecbd249e8cf9ae6e6ba2c138f900c1d91815f6729"
+        },
+        "slow": {
+          "file": "a2-consulta-medica-slow.mp3",
+          "sha256": "1eb5fef8c63f28067a5ff598874833aba04fe389360f8b9142b20cc9e0cf6546"
+        }
+      }
+    },
+    "a2-trabajo-remoto": {
+      "lines": [
+        "Trabajar desde casa los lunes",
+        "En la empresa de Mateo el equipo puede teletrabajar dos días por semana. A él le gusta trabajar desde casa los lunes porque ahorra casi una hora de transporte y empieza la semana con más calma.",
+        "A las nueve en punto se conecta a la videollamada con sus compañeros de Barcelona y Bilbao. Durante quince minutos revisan las tareas urgentes y deciden quién prepara la presentación para el cliente del jueves. Después, Mateo silencia las notificaciones del chat para concentrarse.",
+        "A la una hace una pausa de media hora, calienta la comida y sale a caminar diez minutos por el parque cercano. Dice que ese pequeño descanso le ayuda a terminar la tarde con energía."
+      ],
+      "clips": {
+        "normal": {
+          "file": "a2-trabajo-remoto-normal.mp3",
+          "sha256": "db57d46139bf374c557cd732091dcfeb7b46b91739d0b9f60805b4e47fbd24d6"
+        },
+        "slow": {
+          "file": "a2-trabajo-remoto-slow.mp3",
+          "sha256": "954b98b000c22f70ea21b5946ca17743a601948139c961f489f0dd4e5c3d9e88"
+        }
+      }
+    },
+    "a2-cena-amigos": {
+      "lines": [
+        "Una cena improvisada en Sevilla",
+        "El jueves por la tarde, Javier recibió un mensaje de sus amigos de la universidad: estaban de paso por Sevilla y querían verse para cenar. Como era casi las ocho, Javier llamó a un bar de tapas cerca de la catedral para preguntar si quedaba una mesa libre para cuatro personas.",
+        "El camarero les reservó una mesa en la terraza a las nueve y media. Cuando llegaron, pidieron salmorejo, tortilla de patatas, pimientos asados y una jarra de agua fría. Todo estaba recién hecho y compartieron los platos en el centro de la mesa.",
+        "Hablaron durante dos horas sobre sus nuevos trabajos y planes de verano. Al pedir la cuenta, dividieron el total entre los cuatro y quedaron en repetir el encuentro en otoño."
+      ],
+      "clips": {
+        "normal": {
+          "file": "a2-cena-amigos-normal.mp3",
+          "sha256": "c6434859943d6f7821f5b39d9cf6fa8e019728bb1839d730159d998b4f2b9cce"
+        },
+        "slow": {
+          "file": "a2-cena-amigos-slow.mp3",
+          "sha256": "2beab8de7f8677330dc6c4e3f670c3fb9236c74e8df08a6892f3369828f91b5e"
+        }
+      }
+    },
+    "a2-curso-cocina": {
+      "lines": [
+        "Apuntarse a un taller de cocina",
+        "Este mes, Clara quería aprender a preparar platos mediterráneos sencillos y decidió apuntarse a un taller de cocina en el centro cultural. Antes de pagar la matrícula, escribió a la escuela para preguntar si los ingredientes estaban incluidos en el precio.",
+        "Le contestaron que el taller cuesta cuarenta euros, dura tres sábados seguidos e incluye todos los productos y un cuaderno con recetas. Solo tenía que llevar un delantal propio y un recipiente para llevarse a casa lo que cocinara.",
+        "En la primera clase había ocho alumnos de distintas edades. Prepararon gazpacho andaluz y berenjenas al horno. Clara lo pasó tan bien que ya está pensando en inscribirse en el taller de repostería del próximo mes."
+      ],
+      "clips": {
+        "normal": {
+          "file": "a2-curso-cocina-normal.mp3",
+          "sha256": "8c0d11c4070336aa50f389b8ce004e47b7db5cade2688529cfc40956a6e23987"
+        },
+        "slow": {
+          "file": "a2-curso-cocina-slow.mp3",
+          "sha256": "13044633400faef80b12d1bcc790bcc4cf2370dd81080c786c514d74ea3b4f9b"
+        }
+      }
+    },
+    "a2-recoger-paquete": {
+      "lines": [
+        "Recoger un paquete en otra tienda",
+        "El jueves, a la hora de comer, Lucía recibió un mensaje: su paquete ya estaba listo para recoger. Normalmente lo recoge en la papelería de su calle, pero esta semana la papelería está cerrada. Esta vez el paquete llegó a una tienda que está enfrente de la estación.",
+        "Lucía pensaba ir a las dos, pero leyó el horario: la tienda abre de nueve a una y de cuatro a siete. El último día para recogerlo era el viernes. Como el viernes iba a estar fuera de la ciudad, fue el jueves a las cinco, al salir del trabajo.",
+        "En la tienda, el dependiente le pidió el código de recogida. Lucía le enseñó el mensaje en el móvil y salió con su paquete en menos de cinco minutos."
+      ],
+      "clips": {
+        "normal": {
+          "file": "a2-recoger-paquete-normal.mp3",
+          "sha256": "f6f58c3cf0da941b2be069cb77aee0ac33b3fc5e52234366731ad2ed5320d673"
+        },
+        "slow": {
+          "file": "a2-recoger-paquete-slow.mp3",
+          "sha256": "27a25b31ef18bcc109a451cc74a12610bc25b6ed3b8d11872c10cbfa30afd0e8"
+        }
+      }
+    },
+    "b1-cambio-profesional": {
+      "lines": [
+        "Cambiar de sector a los treinta",
+        "Durante siete años, Alberto trabajó en una agencia de viajes organizando rutas para grupos internacionales. Aunque le gustaba el trato con la gente, sentía que su trabajo se había vuelto demasiado rutinario y que apenas aprendía habilidades nuevas. Después de pensarlo varios meses, decidió formarse en análisis de datos.",
+        "Al principio le costó compaginar las clases nocturnas con su jornada laboral. Sin embargo, comprobó que su experiencia previa tratando con clientes y resolviendo imprevistos le servía más de lo que esperaba. Cuando presentó su proyecto final, una empresa tecnológica le ofreció unas prácticas remuneradas.",
+        "Hoy lleva medio año en su nuevo puesto y reconoce que el cambio le dio miedo, pero mereció la pena. A quienes dudan en dar ese paso, suele aconsejarles que prueben primero con un curso corto antes de dejar su empleo actual."
+      ],
+      "clips": {
+        "normal": {
+          "file": "b1-cambio-profesional-normal.mp3",
+          "sha256": "da47cd1464592e553efbda669792a2a0ffe9f72a7b1ec4336445354de6132cd8"
+        },
+        "slow": {
+          "file": "b1-cambio-profesional-slow.mp3",
+          "sha256": "078ab9435370abb1929d531de7c5743ba3ff2e1c9c78eaf2bbfcc654bc525574"
+        }
+      }
+    },
+    "b1-ciudad-sostenible": {
+      "lines": [
+        "Moverse en bicicleta por la ciudad",
+        "En los últimos años, muchas ciudades españolas han ampliado su red de carriles bici y han puesto en marcha servicios públicos de alquiler. Para quienes viven a menos de cinco kilómetros del trabajo, la bicicleta suele ser más rápida y económica que el coche en hora punta.",
+        "No obstante, el debate sigue abierto. Algunos conductores se quejan de que reducir un carril aumenta los atascos, mientras que varios ciclistas reclaman intersecciones mejor señalizadas y aparcamientos seguros cerca de las estaciones de metro y tren.",
+        "Los expertos en movilidad coinciden en que ningún medio de transporte sustituye por completo a los demás. La clave está en combinar transporte público fiable, aceras amplias y carriles seguros para que cada vecino pueda elegir la opción más práctica según el día."
+      ],
+      "clips": {
+        "normal": {
+          "file": "b1-ciudad-sostenible-normal.mp3",
+          "sha256": "946bbb59167e82f1f88837f7d3336f863dcd68acf21749b645860b259f6957bc"
+        },
+        "slow": {
+          "file": "b1-ciudad-sostenible-slow.mp3",
+          "sha256": "58f259f4b262a45eca698a922f05774fbf6f33b17e9bbdaa92029bddc636f5ac"
+        }
+      }
+    },
+    "b1-alquiler-compartido": {
+      "lines": [
+        "Compartir piso en otra ciudad",
+        "Cuando Sofía se mudó a Valencia por un nuevo trabajo, decidió compartir piso durante el primer año para ahorrar dinero y conocer gente. Antes de elegir habitación, visitó cuatro apartamentos y preguntó siempre cuánto se pagaba de luz, agua e internet.",
+        "Al principio le preocupaba que los horarios distintos provocaran discusiones, pero sus dos compañeros propusieron fijar normas sencillas desde el primer día: repartir la limpieza por semanas, avisar antes de invitar a varias personas y respetar el silencio a partir de las once.",
+        "Seis meses después, Sofía asegura que la convivencia funciona mucho mejor de lo que esperaba. Aunque echa de menos tener la cocina solo para ella, agradece contar con un ambiente tranquilo y poder compartir gastos inesperados sin agobios."
+      ],
+      "clips": {
+        "normal": {
+          "file": "b1-alquiler-compartido-normal.mp3",
+          "sha256": "aa1f862b250e25657ac1dee6c6a475a5b573a47c139724327f02c06e545936e6"
+        },
+        "slow": {
+          "file": "b1-alquiler-compartido-slow.mp3",
+          "sha256": "24fc0061351ce4390ac4ee3615b39d0a7a5735d02ef1e0e248f467e4255d720e"
+        }
+      }
+    },
+    "b1-habitos-digitales": {
+      "lines": [
+        "Descansar de las pantallas",
+        "Cada vez más personas reconocen que miran el teléfono móvil sin darse cuenta docenas de veces al día. Entre mensajes laborales, noticias y redes sociales, resulta difícil concentrarse en una sola tarea durante más de veinte minutos seguidos.",
+        "Para recuperar la atención, muchos usuarios han probado medidas sencillas: desactivar las notificaciones que no son urgentes, dejar el móvil fuera del dormitorio por la noche y fijar dos momentos concretos del día para revisar el correo electrónico.",
+        "Quienes mantienen estos hábitos durante varias semanas notan que duermen mejor y terminan el trabajo con menos cansancio mental. No se trata de abandonar la tecnología, sino de decidir cuándo la usamos en lugar de reaccionar a cada aviso."
+      ],
+      "clips": {
+        "normal": {
+          "file": "b1-habitos-digitales-normal.mp3",
+          "sha256": "2d15e0b521b8e9aa73e195186255bb761939293d908f876a56375b97e73158c9"
+        },
+        "slow": {
+          "file": "b1-habitos-digitales-slow.mp3",
+          "sha256": "b1d63a6c783a7170e2e8a79d122adbdc5921d269ad1bb4edbac73e1131f9a5cf"
+        }
+      }
+    },
+    "b2-etica-algoritmos": {
+      "lines": [
+        "Algoritmos y decisiones cotidianas",
+        "Desde la música que escuchamos hasta la evaluación de una solicitud de crédito, los sistemas automatizados influyen cada vez más en decisiones cotidianas. Sus defensores destacan que permiten procesar grandes volúmenes de datos con rapidez y reducir errores administrativos repetitivos.",
+        "Sin embargo, numerosos especialistas advierten de que ningún algoritmo es completamente neutral. Si los datos históricos con los que se entrena reflejan sesgos previos, el sistema puede reproducirlos a gran escala sin que los usuarios comprendan por qué han recibido una respuesta determinada.",
+        "Por ello, el debate actual no gira en torno a rechazar la automatización, sino a exigir criterios claros de transparencia. Resulta imprescindible que existan auditorías independientes y que cualquier persona pueda solicitar una revisión humana cuando una decisión afecte a sus derechos."
+      ],
+      "clips": {
+        "normal": {
+          "file": "b2-etica-algoritmos-normal.mp3",
+          "sha256": "cdf644828edd015de83b517ade62e9af5cf3edec66d16f58fd97f81f1fcd6a6b"
+        },
+        "slow": {
+          "file": "b2-etica-algoritmos-slow.mp3",
+          "sha256": "934902395d4df9259386fa4fdd0f7ed97a8348aaa7121db11d1b8115de7411d5"
+        }
+      }
+    },
+    "b2-vivienda-urbana": {
+      "lines": [
+        "El reto del acceso a la vivienda",
+        "En varias capitales europeas, el precio del alquiler ha crecido en la última década mucho más deprisa que los salarios medios. Como consecuencia, numerosos jóvenes profesionales y familias se ven obligados a trasladarse a municipios periféricos, lo que alarga sus desplazamientos diarios.",
+        "Los economistas señalan que el fenómeno responde a varios factores simultáneos: la escasez de vivienda pública, la conversión de pisos residenciales en alojamientos turísticos y la concentración del empleo cualificado en pocos núcleos urbanos.",
+        "Aunque no existe una receta única, muchos urbanistas coinciden en que las soluciones duraderas requieren combinar medidas a corto y largo plazo: ampliar el parque de alquiler asequible, regular el uso turístico en barrios saturados y reforzar el transporte metropolitano."
+      ],
+      "clips": {
+        "normal": {
+          "file": "b2-vivienda-urbana-normal.mp3",
+          "sha256": "7b82a7f193a7dc3c0cffca3d5caef7fb91021d45052be6ff9aa4aaf14484cd8c"
+        },
+        "slow": {
+          "file": "b2-vivienda-urbana-slow.mp3",
+          "sha256": "bffaed0358638f75d0dfa5af6b15485877dc8ab67a903cd7a3c0b04c199bab98"
+        }
+      }
+    },
+    "b2-trabajo-intergeneracional": {
+      "lines": [
+        "Equipos de varias generaciones",
+        "En muchas empresas conviven hoy profesionales de cuatro generaciones distintas, con expectativas muy diversas sobre el horario, la comunicación y el liderazgo. Mientras algunos valoran las reuniones presenciales y las decisiones jerárquicas, otros prefieren mensajes breves y autonomía en la gestión del tiempo.",
+        "Los estudios de organización laboral muestran que los roces rara vez se deben a la edad en sí, sino a normas implícitas que nadie ha explicado. Cuando se acuerdan canales claros para asuntos urgentes y se promueve la mentoría inversa, la diversidad de edades mejora la calidad de las decisiones.",
+        "En última instancia, un equipo eficaz no intenta que todos trabajen de idéntica manera, sino que aprovecha la memoria institucional de los veteranos junto con la agilidad tecnológica de quienes acaban de incorporarse."
+      ],
+      "clips": {
+        "normal": {
+          "file": "b2-trabajo-intergeneracional-normal.mp3",
+          "sha256": "30e39297578786ad95bddf2d2b42dd466af918a6abf7b43db622b7d8e3f02f9a"
+        },
+        "slow": {
+          "file": "b2-trabajo-intergeneracional-slow.mp3",
+          "sha256": "8779085f9b7ed508f5147fa668339ded0809bd03dade76628d481148c4674b93"
+        }
+      }
+    },
+    "b2-energia-renovable": {
+      "lines": [
+        "Transición energética en los barrios",
+        "En varios barrios españoles están surgiendo comunidades energéticas locales que instalan paneles solares compartidos en tejados de colegios, mercados o bloques de viviendas. Gracias a este modelo, los vecinos pueden consumir electricidad limpia producida a pocos metros de su casa y reducir la factura mensual.",
+        "No obstante, poner en marcha una iniciativa de este tipo exige superar obstáculos administrativos y financieros. Muchas asociaciones vecinales señalan que los permisos de conexión a la red tardan meses y que la inversión inicial resulta difícil de asumir sin subvenciones públicas.",
+        "A pesar de estas trabas, los expertos en energía sostienen que el autoconsumo compartido desempeñará un papel decisivo en la próxima década, siempre que se simplifiquen los trámites y se garantice el acceso a familias con menos recursos."
+      ],
+      "clips": {
+        "normal": {
+          "file": "b2-energia-renovable-normal.mp3",
+          "sha256": "33bd32787c21e4204d3607ae872f5479c9fd8deae4f3f6e0d7e7edb7bb26de4a"
+        },
+        "slow": {
+          "file": "b2-energia-renovable-slow.mp3",
+          "sha256": "d9921c08aeaa39fa9a248224f49713f59ffcdf768ddb7c6da69cf887249c1ba1"
+        }
+      }
+    }
+  }
+}

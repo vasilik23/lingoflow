@@ -192,7 +192,7 @@
     {% for item in listening_items %}
       <fieldset class="card listening-card">
         <legend>{% translate "Запись" %} {{ forloop.counter|ui_text }}</legend>
-        <audio controls preload="metadata"><source src="{% static item.audio %}" type="audio/ogg">{% translate "Браузер не поддерживает аудио OGG." %}</audio>
+        <audio controls preload="metadata"><source src="{% audio_static item.audio %}" type="audio/ogg">{% translate "Браузер не поддерживает аудио OGG." %}</audio>
         <details class="audio-transcript">
           <summary>{% translate "Текстовая альтернатива записи" %} {{ forloop.counter|ui_text }}</summary>
           <p><span lang="pl">{{ item.answer|ui_text }}</span>. {{ item.hint|ui_text }}</p>

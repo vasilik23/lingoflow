@@ -12,7 +12,7 @@
     {% endif %}
   </div>
 
-  <div class="spanish-reading-audio" data-es-speech-player data-unavailable="{{ copy.speech_unavailable }}" data-play-label="{{ copy.listen }}" data-stop-label="{{ copy.stop }}" hidden>
+  <div class="spanish-reading-audio" data-es-speech-player data-unavailable="{{ copy.speech_unavailable }}" data-play-label="{{ copy.listen }}" data-stop-label="{{ copy.stop }}"{% if reading_audio %} data-es-audio-normal="{{ reading_audio.normal }}" data-es-audio-slow="{{ reading_audio.slow }}"{% else %} hidden{% endif %}>
     <button type="button" class="compact-button secondary" data-es-speech-toggle>
       {% include 'components/icon.html' with name='audio' %}
       <span data-es-speech-label>{{ copy.listen }}</span>

@@ -74,6 +74,11 @@ class AudioCdnAndKeepaliveTests(TestCase):
                 listening,
                 "https://audio.example.com/polskiflow/audio/practice/dialogue-full.m4a?v=",
             )
+            self.assertContains(
+                listening,
+                "https://audio.example.com/polskiflow/audio/tecza.ogg",
+            )
+            self.assertNotContains(listening, "/static/polskiflow/audio/")
 
         user = SupabaseUser("u-cdn-es", "cdn@example.com", study_language="es")
         self.client.cookies[ACCESS_COOKIE] = "token-cdn"
@@ -83,6 +88,16 @@ class AudioCdnAndKeepaliveTests(TestCase):
             self.assertContains(
                 res,
                 'data-spanish-src="https://audio.example.com/polskiflow/audio/spanish/cafe-normal.mp3?shell=',
+            )
+            reading = self.client.get(reverse("spanish-reading-detail", kwargs={"reading_id": "a1-mercado"}))
+            self.assertEqual(reading.status_code, 200)
+            self.assertContains(
+                reading,
+                'data-es-audio-normal="https://audio.example.com/polskiflow/audio/spanish/reading/a1-mercado-normal.mp3?v=',
+            )
+            self.assertContains(
+                reading,
+                'data-es-audio-slow="https://audio.example.com/polskiflow/audio/spanish/reading/a1-mercado-slow.mp3?v=',
             )
 
     def test_keepalive_worker_files_exist(self):
