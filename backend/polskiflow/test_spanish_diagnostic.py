@@ -53,11 +53,19 @@ class SpanishDiagnosticTests(TestCase):
                     self.assertEqual(page.status_code, 200)
                     self.assertContains(page, heading)
                     self.assertContains(page, "data-spanish-diagnostic-form")
+                    self.assertContains(page, "spanish-diagnostic.css")
+                    self.assertContains(page, 'type="radio"', count=24)
 
             # Incomplete submission shows notice
             inc = self.client.post(reverse("spanish-diagnostic"), {"q1": str(QUESTIONS[0].correct)})
             self.assertEqual(inc.status_code, 200)
             self.assertContains(inc, "data-spanish-diagnostic-form")
+            self.assertContains(inc, 'href="#diagnostic-q2-0"')
+            self.assertContains(inc, f'name="q1" value="{QUESTIONS[0].correct}" checked')
+            for invalid in ("²", "9", "2" * 4301):
+                malformed = self.client.post(reverse("spanish-diagnostic"), {"q1": invalid})
+                self.assertContains(malformed, 'href="#diagnostic-q1-0"')
+                self.assertNotContains(malformed, "data-spanish-diagnostic-result")
 
             # Complete submission recommends B2
             payload = {q.id: str(q.correct) for q in QUESTIONS}
@@ -65,3 +73,7 @@ class SpanishDiagnosticTests(TestCase):
             self.assertEqual(done.status_code, 200)
             self.assertContains(done, 'data-recommended-level="B2"')
             self.assertContains(done, f'href="{reverse("learn-hub")}?level=B2"')
+            self.assertContains(done, '<details class="study-answer spanish-diagnostic-review">')
+            self.assertContains(done, '<summary>Review answers</summary>')
+            selected = self.client.get(f'{reverse("learn-hub")}?level=B2')
+            self.assertEqual(selected.context["learn_level"], "B2")
