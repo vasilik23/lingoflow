@@ -134,8 +134,13 @@
   var disclosure = root.closest("details");
   var speech = window.speechSynthesis;
   var Utterance = window.SpeechSynthesisUtterance;
+  var audioNormal = root.getAttribute("data-es-audio-normal") || "";
+  var audioSlow = root.getAttribute("data-es-audio-slow") || "";
+  var hasRecordedAudio = Boolean(audioNormal && audioSlow);
+  var hasSpeech = Boolean(speech && typeof speech.speak === "function" && typeof Utterance === "function");
   var rate = 1;
   var activeUtterance = null;
+  var activeAudio = null;
 
   function showUnavailable() {
     status.hidden = false;
@@ -143,9 +148,9 @@
   }
 
   root.hidden = false;
-  if (!speech || typeof speech.speak !== "function" || typeof Utterance !== "function") {
-    toggle.hidden = true;
-    rateGroup.hidden = true;
+  if (!hasRecordedAudio && !hasSpeech) {
+    if (toggle) toggle.hidden = true;
+    if (rateGroup) rateGroup.hidden = true;
     showUnavailable();
     return;
   }
@@ -177,22 +182,31 @@
   }
 
   function cancelSpeech() {
+    if (!hasSpeech) return;
     try { speech.cancel(); } catch (_) { /* A browser may disable its speech service. */ }
   }
 
   function stop() {
-    if (!activeUtterance) return;
-    activeUtterance = null;
+    if (activeAudio) {
+      activeAudio.onended = null;
+      activeAudio.onerror = null;
+      activeAudio.pause();
+      activeAudio.currentTime = 0;
+      activeAudio = null;
+    }
+    if (activeUtterance) {
+      activeUtterance = null;
+      cancelSpeech();
+    }
     setSpeaking(false);
-    cancelSpeech();
   }
 
-  toggle.addEventListener("click", function () {
-    if (activeUtterance) {
-      stop();
+  function playSpeechFallback() {
+    if (!hasSpeech) {
+      setSpeaking(false);
+      showUnavailable();
       return;
     }
-    status.hidden = true;
     var text = textBox ? textBox.textContent.replace(/\s+/g, " ").trim() : "";
     if (!text) return;
     cancelSpeech();
@@ -217,7 +231,43 @@
       stop();
       showUnavailable();
     }
-  });
+  }
+
+  if (toggle) {
+    toggle.addEventListener("click", function () {
+      if (activeAudio || activeUtterance) {
+        stop();
+        return;
+      }
+      status.hidden = true;
+      if (hasRecordedAudio) {
+        var src = rate < 1 ? audioSlow : audioNormal;
+        var audio = new Audio(src);
+        activeAudio = audio;
+        setSpeaking(true);
+        audio.onended = function () {
+          if (activeAudio !== audio) return;
+          activeAudio = null;
+          setSpeaking(false);
+        };
+        audio.onerror = function () {
+          if (activeAudio !== audio) return;
+          activeAudio = null;
+          playSpeechFallback();
+        };
+        var playPromise = audio.play();
+        if (playPromise && typeof playPromise.catch === "function") {
+          playPromise.catch(function () {
+            if (activeAudio !== audio) return;
+            activeAudio = null;
+            playSpeechFallback();
+          });
+        }
+        return;
+      }
+      playSpeechFallback();
+    });
+  }
   if (disclosure) disclosure.addEventListener("toggle", function () {
     if (!disclosure.open) stop();
   });

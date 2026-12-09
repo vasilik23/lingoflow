@@ -109,7 +109,7 @@ def public_intro(request):
                  "description": copy[f"{code}_body"], "action": copy[f"{code}_trial"]}
                 for code, level, route in (
                     ("pl", "A1–C2", "public-demo"),
-                    ("es", "A1–A2", "spanish-guest-demo"),
+                    ("es", "A1–B2", "spanish-guest-demo"),
                 )
             ],
         }

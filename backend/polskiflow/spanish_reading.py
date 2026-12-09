@@ -2,7 +2,9 @@
 
 from dataclasses import dataclass
 from datetime import date
+from functools import lru_cache
 import json
+from pathlib import Path
 from urllib.parse import urlencode
 
 from django.conf import settings
@@ -14,9 +16,43 @@ from django.utils.crypto import constant_time_compare
 from django.views.decorators.cache import never_cache
 from django.views.decorators.http import require_http_methods, require_safe
 
+from polskiflow.audio_cdn import audio_static_url
 from polskiflow.auth_views import require_browser_user
 from polskiflow.spanish_lessons import interface_language
 from polskiflow.study_mode import active_code
+
+READING_AUDIO_MANIFEST = (
+    Path(__file__).resolve().parent
+    / "learning/static/polskiflow/audio/spanish/reading/manifest.json"
+)
+
+
+@lru_cache(maxsize=1)
+def _reading_audio_manifest() -> dict:
+    if not READING_AUDIO_MANIFEST.is_file():
+        return {}
+    try:
+        return json.loads(READING_AUDIO_MANIFEST.read_text(encoding="utf-8")).get("readings", {})
+    except (OSError, ValueError, AttributeError):
+        return {}
+
+
+def reading_audio_urls(reading_id: str) -> dict[str, str]:
+    entry = _reading_audio_manifest().get(reading_id)
+    if not isinstance(entry, dict):
+        return {}
+    clips = entry.get("clips") or {}
+    urls: dict[str, str] = {}
+    for speed in ("normal", "slow"):
+        clip = clips.get(speed)
+        if not isinstance(clip, dict) or not clip.get("file"):
+            continue
+        version = str(clip.get("sha256") or "")[:12] or None
+        urls[speed] = audio_static_url(
+            f"polskiflow/audio/spanish/reading/{clip['file']}",
+            version=version,
+        )
+    return urls if "normal" in urls and "slow" in urls else {}
 
 READING_COOKIE = "lingoflow_es_reading"
 READING_SALT = "lingoflow.es.reading.v1"
@@ -1946,6 +1982,7 @@ def spanish_reading_detail(request, reading_id):
     response = render(request, "spanish_reading_detail.html", {
         "copy": copy,
         "reading": localized,
+        "reading_audio": reading_audio_urls(reading.id),
         "completed": completed,
         "submitted": submitted,
         "missing_answers": missing_answers,

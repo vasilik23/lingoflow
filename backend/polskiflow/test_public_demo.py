@@ -48,7 +48,7 @@ class PublicDemoTests(TestCase):
                 self.client.cookies['django_language'] = language
                 page = self.client.get('/start/')
                 for code, name, url, levels in zip(
-                    ('pl', 'es'), names, ('/demo/', '/demo/es/'), ('A1–C2', 'A1–A2')
+                    ('pl', 'es'), names, ('/demo/', '/demo/es/'), ('A1–C2', 'A1–B2')
                 ):
                     self.assertContains(page, f'id="entry-course-{code}">{name}</h2>')
                     self.assertContains(page, f'class="entry-level">{levels}</span>')

@@ -1,12 +1,18 @@
 from datetime import date
 from html import escape
+from pathlib import Path
 from unittest.mock import patch
 
 from django.test import TestCase, override_settings
 
 from polskiflow.auth import ACCESS_COOKIE, SupabaseUser
 from polskiflow.progress_store import DashboardProgress
-from polskiflow.spanish_reading import READINGS, reading_storage_key
+from polskiflow.spanish_reading import (
+    READINGS,
+    READING_AUDIO_MANIFEST,
+    reading_audio_urls,
+    reading_storage_key,
+)
 from polskiflow.study_review_store import StudyRow
 
 
@@ -387,3 +393,14 @@ class TodayStreakAndIntroQuizTests(TestCase):
                 self.assertContains(res, 'data-correct="true"', count=1)
                 self.assertNotContains(res, 'name="answer"')
                 self.assertContains(res, "public-example-selected", count=1)
+
+    def test_all_spanish_readings_have_piper_audio_files_and_urls(self):
+        self.assertTrue(READING_AUDIO_MANIFEST.is_file())
+        audio_dir = READING_AUDIO_MANIFEST.parent
+        for reading in READINGS:
+            with self.subTest(reading_id=reading.id):
+                urls = reading_audio_urls(reading.id)
+                self.assertIn("normal", urls)
+                self.assertIn("slow", urls)
+                self.assertTrue((audio_dir / f"{reading.id}-normal.mp3").is_file())
+                self.assertTrue((audio_dir / f"{reading.id}-slow.mp3").is_file())
