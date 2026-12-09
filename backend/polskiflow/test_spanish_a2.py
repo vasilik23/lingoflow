@@ -33,6 +33,18 @@ class SpanishA2Tests(TestCase):
         self.addCleanup(session.stop)
         self.client.cookies[ACCESS_COOKIE] = "es"
 
+    def test_spanish_writing_prioritizes_draft_without_posting_its_text(self):
+        path = reverse(BY_ID["cafe"].route)
+        page = self.client.get(path, {"phase": "write"})
+        self.assertContains(page, "spanish-writing-step.css")
+        self.assertContains(page, 'id="cafe-title"', count=1)
+        self.assertContains(page, "data-spanish-draft-status")
+        html = page.content.decode()
+        self.assertLess(html.index('id="cafe-draft"'), html.index("spanish-writing-optional"))
+        draft_tag = html.split('<textarea id="cafe-draft"', 1)[1].split(">", 1)[0]
+        self.assertNotIn("name=", draft_tag)
+        self.assertContains(page, 'data-phrase-builder')
+
     def test_signed_in_spanish_lesson_starts_with_one_compact_header(self):
         for lesson_id in ("cafe", "a2-order-mixup", "b1-job-interview", "b2-budget-negotiation"):
             with self.subTest(lesson_id=lesson_id):

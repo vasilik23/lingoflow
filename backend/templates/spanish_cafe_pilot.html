@@ -1,10 +1,10 @@
 {% extends "server_translated_base.html" %}
 {% load static i18n %}
 {% block title %}{% if phase == "review" or practice_review %}{{ ui.review_title }}{% else %}{{ labels.title }}{% endif %} · LingoFlow{% endblock %}
-{% block toolbar_title %}{% if phase == "review" or practice_review or review_ready or compact_lesson_start %}<span>LingoFlow</span>{% else %}<h1 id="cafe-title">{{ labels.title }}</h1>{% endif %}{% endblock %}
-{% block page_styles %}{% if phase == "done" and review_ready %}<link rel="stylesheet" href="{% static 'polskiflow/spanish-review.css' %}?shell={{ pwa_shell_version }}">{% elif compact_lesson_start %}<link rel="stylesheet" href="{% static 'polskiflow/spanish-lesson-start.css' %}?shell={{ pwa_shell_version }}">{% endif %}{% endblock %}
+{% block toolbar_title %}{% if phase == "review" or practice_review or review_ready or compact_lesson_start or compact_writing %}<span>LingoFlow</span>{% else %}<h1 id="cafe-title">{{ labels.title }}</h1>{% endif %}{% endblock %}
+{% block page_styles %}{% if phase == "done" and review_ready %}<link rel="stylesheet" href="{% static 'polskiflow/spanish-review.css' %}?shell={{ pwa_shell_version }}">{% elif compact_lesson_start %}<link rel="stylesheet" href="{% static 'polskiflow/spanish-lesson-start.css' %}?shell={{ pwa_shell_version }}">{% elif compact_writing %}<link rel="stylesheet" href="{% static 'polskiflow/spanish-writing-step.css' %}?shell={{ pwa_shell_version }}">{% endif %}{% endblock %}
 {% block content %}
-<div class="lesson-shell spanish-lesson lesson-session{% if phase == "review" or practice_review or review_ready %} review-screen spanish-review-screen{% elif compact_lesson_start %} spanish-lesson-start{% endif %}">
+<div class="lesson-shell spanish-lesson lesson-session{% if phase == "review" or practice_review or review_ready %} review-screen spanish-review-screen{% elif compact_lesson_start %} spanish-lesson-start{% elif compact_writing %} spanish-writing-step{% endif %}">
   {% if phase == "review" or practice_review or review_ready %}
     {% if practice_review %}
       {% url 'practice-hub' as review_back_url %}
@@ -17,7 +17,7 @@
       {% translate "Вернуться к польскому" as review_back_label %}
     {% endif %}
     {% include "partials/practice_screen_header.html" with title=ui.review_title title_id="cafe-title" eyebrow=lesson.level icon="repeat" back_url=review_back_url back_label=review_back_label only %}
-  {% elif compact_lesson_start %}
+  {% elif compact_lesson_start or compact_writing %}
     {% include "partials/practice_screen_header.html" with title=labels.title title_id="cafe-title" eyebrow=ui.lesson_title icon="speak" back_url=study_learn_url back_label=ui.back only %}
   {% else %}
   <header class="lesson-header">
@@ -63,13 +63,19 @@
       </form>
     {% elif phase == "write" %}
       {% include "partials/lesson_step_progress.html" with tracker_label=ui.step_write tracker_value=2 tracker_total=3 %}
-      <p role="status" tabindex="-1" data-scroll-feedback>{% if answer_feedback %}{{ ui.correct_label }} {{ answer_feedback }} {% endif %}{{ ui.write_next }}</p>
-      {% if phrase_builder %}{% include "partials/spanish_phrase_builder.html" %}{% endif %}
-      {% if listening_gap %}{% include "partials/spanish_listening_gap.html" %}{% endif %}
-      {% if roleplay %}{% include "partials/spanish_roleplay.html" %}{% endif %}
+      {% if compact_writing %}
+        {% if answer_feedback %}<p role="status" class="spanish-writing-feedback">{{ ui.correct_label }} {{ answer_feedback }}</p>{% endif %}
+      {% else %}
+        <p role="status" tabindex="-1" data-scroll-feedback>{% if answer_feedback %}{{ ui.correct_label }} {{ answer_feedback }} {% endif %}{{ ui.write_next }}</p>
+        {% include "partials/spanish_inline_writing_exercise.html" %}
+      {% endif %}
       <label for="cafe-draft">{{ labels.write_prompt }}</label>
-      <p class="muted" id="cafe-draft-privacy">{{ ui.privacy }}</p>
-      <textarea id="cafe-draft" rows="3" lang="es" autocomplete="off" maxlength="400" data-spanish-draft="{{ draft_key }}" aria-describedby="cafe-draft-privacy" placeholder="{{ ui.placeholder }}"></textarea>
+      <p class="muted" id="cafe-draft-privacy">{% if compact_writing %}{{ ui.draft_privacy }}{% else %}{{ ui.privacy }}{% endif %}</p>
+      <textarea id="cafe-draft" rows="3" lang="es" autocomplete="off" maxlength="400" data-spanish-draft="{{ draft_key }}" aria-describedby="cafe-draft-privacy{% if compact_writing %} cafe-draft-status{% endif %}" placeholder="{{ ui.placeholder }}"></textarea>
+      {% if compact_writing %}
+        <p id="cafe-draft-status" class="muted" role="status" data-spanish-draft-status data-saved-label="{{ ui.draft_saved }}" data-unavailable-label="{{ ui.draft_unavailable }}"></p>
+        <noscript><p class="muted">{{ ui.draft_unavailable }}</p></noscript>
+      {% endif %}
       <details class="study-answer">
         <summary>{{ ui.compare }}</summary>
         <p lang="es">{{ lesson.answer }}</p>
@@ -81,6 +87,16 @@
         <p>{{ labels.write_check }}</p>
         {% endif %}
       </details>
+      {% if compact_writing and phrase_builder or compact_writing and listening_gap or compact_writing and roleplay %}
+        <details class="exercise-support spanish-writing-optional">
+          <summary>
+            {% include 'components/icon.html' with name='target' %}
+            <strong>{% if phrase_builder %}{{ phrase_builder.title }}{% elif listening_gap %}{{ listening_gap.title }}{% else %}{{ roleplay.title }}{% endif %}</strong>
+            {% include 'components/icon.html' with name='chevron' %}
+          </summary>
+          {% include "partials/spanish_inline_writing_exercise.html" %}
+        </details>
+      {% endif %}
       <form method="post" class="public-demo-form" data-spanish-finish-form data-empty-notice="{{ ui.empty_draft_notice }}" data-finish-anyway="{{ ui.finish_anyway }}">
         {% csrf_token %}
         <input type="hidden" name="finish_receipt">

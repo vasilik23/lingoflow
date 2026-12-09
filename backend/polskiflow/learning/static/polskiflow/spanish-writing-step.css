@@ -1,0 +1,23 @@
+.spanish-writing-step > .practice-screen-header { margin-block-end: .65rem; }
+.spanish-writing-step .lesson-workspace { padding: clamp(.85rem, 3vw, 1.25rem); }
+.spanish-writing-step .lesson-step-panel {
+  gap: .3rem; padding: 0; margin-block-end: .7rem; background: transparent; border: 0;
+}
+.spanish-writing-step .lesson-step-panel > .progress-label {
+  color: var(--muted); font-size: .79rem; text-align: start;
+}
+.spanish-writing-feedback {
+  margin: 0 0 .75rem; padding: .5rem .65rem; border-radius: var(--radius-control);
+  background: var(--primary-soft); color: var(--primary-dark); font-size: .88rem;
+}
+.spanish-writing-step label[for="cafe-draft"] { display: block; font-weight: 700; }
+.spanish-writing-step #cafe-draft-privacy,
+.spanish-writing-step #cafe-draft-status {
+  margin: .25rem 0 .45rem; font-size: .83rem;
+}
+.spanish-writing-step #cafe-draft { font-size: max(16px, 1rem); }
+.spanish-writing-step #cafe-draft-status:empty { margin: 0; }
+.spanish-writing-step #cafe-draft-status[data-result="unavailable"] { color: var(--danger); }
+.spanish-writing-optional { margin-block-start: .75rem; }
+.spanish-writing-optional:not(:has(.study-phrase-builder:not([hidden]))) { display: none; }
+.spanish-writing-optional > .study-phrase-builder { margin: 0 .55rem .55rem; }

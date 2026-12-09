@@ -117,3 +117,29 @@ draft.value = "Otro borrador.";
 draft.dispatch("input");
 renderDone("#finished-" + receipt);
 assert.equal(store.get(key), "Otro borrador.");
+
+
+function draftFixture(sessionStorage) {
+  const box = target({ value: "", dataset: { spanishDraft: key } });
+  const state = { dataset: { savedLabel: "Saved", unavailableLabel: "Copy your answer" } };
+  vm.runInNewContext(code, {
+    window: { sessionStorage },
+    document: {
+      querySelector: (sel) => sel === "[data-spanish-draft-status]" ? state : null,
+      querySelectorAll: (sel) => sel === "[data-spanish-draft]" ? [box] : [],
+    },
+  });
+  return { box, state };
+}
+const restored = draftFixture(window.sessionStorage);
+assert.equal(restored.box.value, "Otro borrador.");
+assert.equal(restored.state.textContent, "Saved");
+const blocked = draftFixture({ getItem() { return null; }, removeItem() {}, setItem() { throw Error("blocked"); } });
+blocked.box.value = "Mi respuesta";
+blocked.box.dispatch("input");
+assert.equal(blocked.box.value, "Mi respuesta");
+assert.equal(blocked.state.textContent, "Copy your answer");
+const missing = draftFixture(null);
+missing.box.value = "Otro texto";
+missing.box.dispatch("input");
+assert.equal(missing.state.textContent, "Copy your answer");
