@@ -54,7 +54,14 @@ class SpanishB1AndLevelProgressTests(TestCase):
             self.assertContains(b2, 'data-spanish-learn-shelf="B2"')
             self.assertEqual(b2.context["learn_next"]["level"], "B2")
             self.assertContains(b2, 'href="/learn/es/reading/?level=B2"')
-            for lesson_id in ("b2-budget-negotiation", "b2-policy-proposal", "b2-media-factcheck"):
+            for lesson_id in (
+                "b2-budget-negotiation",
+                "b2-policy-proposal",
+                "b2-media-factcheck",
+                "b2-team-conflict",
+                "b2-customer-escalation",
+                "b2-sustainability-report",
+            ):
                 with self.subTest(lesson_id=lesson_id):
                     lesson = BY_ID[lesson_id]
                     self.assertEqual(lesson.level, "B2")
@@ -64,9 +71,11 @@ class SpanishB1AndLevelProgressTests(TestCase):
 
             res_b2 = self.client.get("/learn/es/reading/?level=B2")
             self.assertEqual(res_b2.status_code, 200)
-            self.assertEqual(len(res_b2.context["readings"]), 2)
+            self.assertEqual(len(res_b2.context["readings"]), 4)
             self.assertContains(res_b2, "Algoritmos y decisiones cotidianas")
             self.assertContains(res_b2, "El reto del acceso a la vivienda")
+            self.assertContains(res_b2, "Equipos de varias generaciones")
+            self.assertContains(res_b2, "Transición energética en los barrios")
 
             selected_text = res_b1.context["readings"][0]["url"]
             text_page = self.client.get(selected_text)

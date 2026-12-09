@@ -56,7 +56,7 @@ class SpanishInteractiveProgressTests(TestCase):
 
     def test_storage_keys_match_supabase_study_lesson_state_check_constraint(self):
         pairs = self._all_interactive_pairs()
-        self.assertEqual(len(pairs), 25)
+        self.assertEqual(len(pairs), 28)
         lesson_ids = set(BY_ID)
         for lesson_id, kind in pairs:
             key = interactive_storage_key(lesson_id, kind)
@@ -89,7 +89,7 @@ class SpanishInteractiveProgressTests(TestCase):
         cookie_key = next(k for k in csrf_client.cookies if k.startswith(INTERACTIVE_COOKIE))
         practice = csrf_client.get(reverse("practice-hub"))
         self.assertEqual(practice.context["interactive"]["completed_count"], 1)
-        self.assertEqual(practice.context["interactive"]["total_count"], 25)
+        self.assertEqual(practice.context["interactive"]["total_count"], 28)
 
         # Second account does not see first account's interactive completion.
         other = Client()
@@ -141,9 +141,9 @@ class SpanishInteractiveProgressTests(TestCase):
             fresh.cookies[ACCESS_COOKIE] = "es"
             practice = fresh.get(reverse("practice-hub"))
             self.assertEqual(practice.context["study_state"]["completed_count"], 0)
-            self.assertEqual(practice.context["study_state"]["total_lessons"], 25)
+            self.assertEqual(practice.context["study_state"]["total_lessons"], 28)
             self.assertEqual(practice.context["interactive"]["completed_count"], 1)
-            self.assertContains(practice, "Выполнено 1 / 25")
+            self.assertContains(practice, "Выполнено 1 / 28")
 
     def test_catalog_completion_badges_and_counts_in_all_locales(self):
         for lesson_id, kind in (
@@ -156,26 +156,26 @@ class SpanishInteractiveProgressTests(TestCase):
             )
 
         for locale, progress_text, badge_text in (
-            ("ru", "Выполнено 3 / 25", "✓ Выполнено"),
-            ("pl", "Ukończono 3 / 25", "✓ Ukończono"),
-            ("en", "Completed 3 / 25", "✓ Completed"),
+            ("ru", "Выполнено 3 / 28", "✓ Выполнено"),
+            ("pl", "Ukończono 3 / 28", "✓ Ukończono"),
+            ("en", "Completed 3 / 28", "✓ Completed"),
         ):
             with self.subTest(locale=locale):
                 self.client.cookies["django_language"] = locale
                 practice = self.client.get(reverse("practice-hub"))
                 self.assertContains(practice, progress_text)
                 self.assertContains(practice, badge_text, count=3)
-                self.assertContains(practice, "1 / 8", count=2)
-                self.assertContains(practice, "1 / 9", count=1)
+                self.assertContains(practice, "1 / 9", count=2)
+                self.assertContains(practice, "1 / 10", count=1)
 
     def test_today_recommends_next_interactive_exercise_after_all_13_lessons_done(self):
         for lesson in LESSONS:
             self.client.post(reverse(lesson.route) + "?phase=write", {"action": "finish"})
 
         for locale, cta, progress_text in (
-            ("ru", "Открыть упражнение", "Выполнено 0 / 25"),
-            ("pl", "Otwórz ćwiczenie", "Ukończono 0 / 25"),
-            ("en", "Start exercise", "Completed 0 / 25"),
+            ("ru", "Открыть упражнение", "Выполнено 0 / 28"),
+            ("pl", "Otwórz ćwiczenie", "Ukończono 0 / 28"),
+            ("en", "Start exercise", "Completed 0 / 28"),
         ):
             with self.subTest(locale=locale):
                 self.client.cookies["django_language"] = locale
@@ -270,7 +270,7 @@ class SpanishInteractiveProgressTests(TestCase):
 
             practice = self.client.get(reverse("practice-hub"))
             self.assertEqual(practice.context["study_state"]["completed_count"], 0)
-            self.assertEqual(practice.context["study_state"]["total_lessons"], 25)
+            self.assertEqual(practice.context["study_state"]["total_lessons"], 28)
             self.assertEqual([x["id"] for x in practice.context["study_state"]["upcoming_lessons"]], ["vocab-cafe-1"])
             self.assertContains(practice, "un café con leche")
             self.assertContains(practice, f'href="{review_url}"')

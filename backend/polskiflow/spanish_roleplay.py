@@ -252,6 +252,32 @@ SCENARIOS = {
                    "That option risks the launch. Propose reallocating secondary funds while maintaining quality."),
         },
     },
+    "b2-team-conflict": {
+        "nodes": {
+            "start": turn("La entrega al cliente salió tarde y dos áreas se culpan mutuamente. ¿Cómo abrimos la reunión de retrospectiva?",
+                          ("Por mucho que discutamos quién tuvo la culpa, lo prioritario es definir responsabilidades claras a fin de que no vuelva a ocurrir.", "rules"),
+                          ("Vamos a señalar primero quién cometió el error delante de todo el equipo.", "blame")),
+            "rules": turn("Buen enfoque. ¿Qué medida concreta propones para evitar malentendidos en los próximos sprints?",
+                          ("Documentar cada entrega por escrito con un responsable único y una fecha de revisión.", "resolved"),
+                          ("No hace falta escribir nada, ya nos acordaremos en el pasillo.", "vague")),
+            "blame": turn("Si empezamos buscando culpables, el equipo se pondrá a la defensiva. ¿No prefieres centrarnos en el proceso?",
+                          ("Tienes razón: definamos responsabilidades claras y documentemos cada entrega por escrito.", "resolved"),
+                          ("No, sin señalar responsables individuales no habrá cambios.", "vague")),
+            "resolved": ending("Excelente mediación. El equipo acepta el protocolo de entregas por escrito para el próximo sprint.", True),
+            "vague": ending("Sin reglas claras ni registro escrito el mismo malentendido puede repetirse la próxima semana.", False),
+        },
+        "copy": {
+            "ru": ("Проведи ретроспективу после сбоя: переведи разговор с обвинений на чёткие правила и ответственность.",
+                   "Конфликт снят, команда согласовала прозрачный протокол сдач!",
+                   "Напряжение осталось. Переведи фокус на чёткие зоны ответственности и письменную фиксацию."),
+            "pl": ("Poprowadź retrospektywę po opóźnieniu: przejdź od obwiniania do jasnych zasad i odpowiedzialności.",
+                   "Konflikt zażegnany, zespół zaakceptował przejrzysty protokół przekazań!",
+                   "Napięcie nie minęło. Skup się na jasnych rolach i dokumentowaniu przekazań na piśmie."),
+            "en": ("Lead a post-incident retrospective: shift the team from blame to clear ownership and written handoffs.",
+                   "Conflict resolved — the team agreed on a clear written handoff protocol!",
+                   "Tension remains. Refocus on clear ownership and written delivery protocols."),
+        },
+    },
 }
 UI = {
     "ru": {"title": "Разыграй диалог", "reply": "Что ответишь?", "you": "Ты", "partner": "Собеседник",

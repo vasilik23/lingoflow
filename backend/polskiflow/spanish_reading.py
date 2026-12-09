@@ -1278,6 +1278,182 @@ READINGS: tuple[SpanishReading, ...] = (
             ),
         ),
     ),
+    SpanishReading(
+        id="b2-trabajo-intergeneracional",
+        level="B2",
+        read_minutes=5,
+        title_es="Equipos de varias generaciones",
+        titles={
+            "ru": "Команды разных поколений",
+            "pl": "Zespoły wielopokoleniowe",
+            "en": "Multigenerational teams",
+        },
+        summaries={
+            "ru": "Как сочетать опыт старших специалистов и цифровые привычки молодёжи без стереотипов.",
+            "pl": "Jak łączyć doświadczenie starszych specjalistów i cyfrowe nawyki młodszych bez stereotypów.",
+            "en": "Blending senior experience with younger digital habits without falling into stereotypes.",
+        },
+        paragraphs=(
+            "En muchas empresas conviven hoy profesionales de cuatro generaciones distintas, con expectativas muy diversas sobre el horario, la comunicación y el liderazgo. Mientras algunos valoran las reuniones presenciales y las decisiones jerárquicas, otros prefieren mensajes breves y autonomía en la gestión del tiempo.",
+            "Los estudios de organización laboral muestran que los roces rara vez se deben a la edad en sí, sino a normas implícitas que nadie ha explicado. Cuando se acuerdan canales claros para asuntos urgentes y se promueve la mentoría inversa, la diversidad de edades mejora la calidad de las decisiones.",
+            "En última instancia, un equipo eficaz no intenta que todos trabajen de idéntica manera, sino que aprovecha la memoria institucional de los veteranos junto con la agilidad tecnológica de quienes acaban de incorporarse.",
+        ),
+        glossary=(
+            ("convivir", "сосуществовать / работать бок о бок", "współistnieć", "to coexist"),
+            ("los roces", "трения / мелкие конфликты", "tarcia / drobne spięcia", "friction"),
+            ("normas implícitas", "негласные правила", "niepisane zasady", "unspoken rules"),
+            ("la mentoría inversa", "обратное наставничество", "mentoring odwrócony", "reverse mentoring"),
+            ("en última instancia", "в конечном счёте", "ostatecznie", "ultimately"),
+            ("la memoria institucional", "институциональная память", "pamięć instytucjonalna", "institutional memory"),
+        ),
+        questions=(
+            ReadingQuestion(
+                id="q1",
+                prompt={
+                    "ru": "В чём, по мнению исследователей, чаще всего кроется причина трений в разновозрастных командах?",
+                    "pl": "Gdzie według badaczy najczęściej leży przyczyna tarć w zespołach różnowiekowych?",
+                    "en": "According to workplace studies, what most often causes friction in multigenerational teams?",
+                },
+                options=(
+                    "En normas implícitas que nadie ha explicado, más que en la edad en sí",
+                    "Únicamente en la diferencia de salarios entre departamentos",
+                    "En que los veteranos rechazan cualquier tipo de comunicación",
+                ),
+                correct=0,
+                explanation={
+                    "ru": "Во втором абзаце: трения редко связаны с самим возрастом — чаще с негласными правилами, которые никто не проговорил.",
+                    "pl": "W drugim akapicie: tarcia rzadko wynikają z samego wieku, częściej z niepisanych zasad.",
+                    "en": "In the second paragraph: friction rarely stems from age itself, but from unspoken rules nobody explained.",
+                },
+            ),
+            ReadingQuestion(
+                id="q2",
+                prompt={
+                    "ru": "Какая практика помогает улучшить качество решений в таких командах?",
+                    "pl": "Jaka praktyka pomaga poprawić jakość decyzji w takich zespołach?",
+                    "en": "Which practice helps improve decision quality in these teams?",
+                },
+                options=(
+                    "Prohibir el uso de mensajes breves en horario laboral",
+                    "Acordar canales claros para urgencias y promover la mentoría inversa",
+                    "Separar a los empleados en oficinas según su año de nacimiento",
+                ),
+                correct=1,
+                explanation={
+                    "ru": "Чёткие каналы для срочных вопросов и обратное наставничество повышают качество решений.",
+                    "pl": "Jasne kanały dla spraw pilnych i mentoring odwrócony poprawiają jakość decyzji.",
+                    "en": "Agreeing on clear urgent channels and promoting reverse mentoring improves decisions.",
+                },
+            ),
+            ReadingQuestion(
+                id="q3",
+                prompt={
+                    "ru": "Что характеризует эффективную команду в последнем абзаце?",
+                    "pl": "Co charakteryzuje skuteczny zespół w ostatnim akapicie?",
+                    "en": "What characterizes an effective team in the final paragraph?",
+                },
+                options=(
+                    "Obligar a todos a trabajar de idéntica manera",
+                    "Combinar la memoria institucional de los veteranos con la agilidad tecnológica de los nuevos",
+                    "Reemplazar toda la experiencia previa por herramientas nuevas",
+                ),
+                correct=1,
+                explanation={
+                    "ru": "Эффективная команда сочетает институциональную память опытных коллег с технологической гибкостью новичков.",
+                    "pl": "Skuteczny zespół łączy pamięć instytucjonalną weteranów ze sprawnością technologiczną nowych osób.",
+                    "en": "It blends veterans' institutional memory with newcomers' technological agility.",
+                },
+            ),
+        ),
+    ),
+    SpanishReading(
+        id="b2-energia-renovable",
+        level="B2",
+        read_minutes=5,
+        title_es="Transición energética en los barrios",
+        titles={
+            "ru": "Энергопереход в городских районах",
+            "pl": "Transformacja energetyczna w dzielnicach",
+            "en": "Neighborhood energy transition",
+        },
+        summaries={
+            "ru": "Как локальные энергетические сообщества снижают счета за свет и какие барьеры им мешают.",
+            "pl": "Jak lokalne wspólnoty energetyczne obniżają rachunki za prąd i jakie bariery napotykają.",
+            "en": "How local energy communities cut electricity bills and what hurdles still slow them down.",
+        },
+        paragraphs=(
+            "En varios barrios españoles están surgiendo comunidades energéticas locales que instalan paneles solares compartidos en tejados de colegios, mercados o bloques de viviendas. Gracias a este modelo, los vecinos pueden consumir electricidad limpia producida a pocos metros de su casa y reducir la factura mensual.",
+            "No obstante, poner en marcha una iniciativa de este tipo exige superar obstáculos administrativos y financieros. Muchas asociaciones vecinales señalan que los permisos de conexión a la red tardan meses y que la inversión inicial resulta difícil de asumir sin subvenciones públicas.",
+            "A pesar de estas trabas, los expertos en energía sostienen que el autoconsumo compartido desempeñará un papel decisivo en la próxima década, siempre que se simplifiquen los trámites y se garantice el acceso a familias con menos recursos.",
+        ),
+        glossary=(
+            ("comunidades energéticas", "энергетические сообщества", "wspólnoty energetyczne", "energy communities"),
+            ("la factura mensual", "ежемесячный счёт (за свет)", "miesięczny rachunek", "monthly bill"),
+            ("obstáculos administrativos", "административные барьеры", "bariery administracyjne", "administrative hurdles"),
+            ("asumir la inversión", "взять на себя инвестицию", "udźwignąć inwestycję", "shoulder the investment"),
+            ("las trabas", "препятствия / препоны", "przeszkody / utrudnienia", "obstacles / red tape"),
+            ("el autoconsumo compartido", "совместное самопотребление энергии", "wspólna autokonsumpcja", "shared self-consumption"),
+        ),
+        questions=(
+            ReadingQuestion(
+                id="q1",
+                prompt={
+                    "ru": "Где локальные энергетические сообщества устанавливают общие солнечные панели?",
+                    "pl": "Gdzie lokalne wspólnoty energetyczne instalują wspólne panele słoneczne?",
+                    "en": "Where do local energy communities install shared solar panels?",
+                },
+                options=(
+                    "En tejados de colegios, mercados o bloques de viviendas",
+                    "Únicamente en parques naturales protegidos",
+                    "Solo en fábricas situadas fuera del país",
+                ),
+                correct=0,
+                explanation={
+                    "ru": "В первом абзаце: на крышах школ, рынков и жилых домов.",
+                    "pl": "W pierwszym akapicie: na dachach szkół, targowisk i bloków mieszkalnych.",
+                    "en": "In the first paragraph: on roofs of schools, markets, or apartment blocks.",
+                },
+            ),
+            ReadingQuestion(
+                id="q2",
+                prompt={
+                    "ru": "Какие препятствия упоминают соседские ассоциации?",
+                    "pl": "Jakie przeszkody wymieniają stowarzyszenia mieszkańców?",
+                    "en": "What obstacles do neighborhood associations point out?",
+                },
+                options=(
+                    "Que no hay suficiente sol en verano",
+                    "Que los permisos de conexión tardan meses y la inversión inicial cuesta sin subvenciones",
+                    "Que los vecinos no quieren reducir su factura mensual",
+                ),
+                correct=1,
+                explanation={
+                    "ru": "Разрешения на подключение к сети занимают месяцы, а стартовые инвестиции трудно потянуть без субсидий.",
+                    "pl": "Pozwolenia na przyłączenie trwają miesiące, a inwestycja początkowa jest trudna bez dotacji.",
+                    "en": "Grid-connection permits take months and upfront costs are hard to shoulder without subsidies.",
+                },
+            ),
+            ReadingQuestion(
+                id="q3",
+                prompt={
+                    "ru": "При каком условии совместное самопотребление сыграет решающую роль?",
+                    "pl": "Pod jakim warunkiem wspólna autokonsumpcja odegra kluczową rolę?",
+                    "en": "Under what condition will shared self-consumption play a decisive role?",
+                },
+                options=(
+                    "Siempre que se simplifiquen los trámites y se garantice el acceso a familias con menos recursos",
+                    "Si se eliminan todas las subvenciones públicas",
+                    "Solo si se prohíben los paneles en los colegios",
+                ),
+                correct=0,
+                explanation={
+                    "ru": "При условии упрощения процедур и обеспечения доступа для семей с невысоким доходом.",
+                    "pl": "Pod warunkiem uproszczenia procedur i zapewnienia dostępu rodzinom o niższych dochodach.",
+                    "en": "Provided red tape is simplified and lower-income families have guaranteed access.",
+                },
+            ),
+        ),
+    ),
 )
 
 BY_ID: dict[str, SpanishReading] = {item.id: item for item in READINGS}
