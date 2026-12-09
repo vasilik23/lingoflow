@@ -272,6 +272,29 @@
     if (!disclosure.open) stop();
   });
   window.addEventListener("pagehide", stop);
+
+  var popup = document.querySelector("[data-es-word-popup]");
+  var popTerm = popup && popup.querySelector("[data-es-word-term]");
+  var popDef = popup && popup.querySelector("[data-es-word-def]");
+  var activeWordBtn = null;
+  if (popup && popTerm && popDef) {
+    document.querySelectorAll(".es-glossary-word").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        if (activeWordBtn === btn && !popup.hidden) {
+          btn.classList.remove("is-active");
+          activeWordBtn = null;
+          popup.hidden = true;
+          return;
+        }
+        if (activeWordBtn) activeWordBtn.classList.remove("is-active");
+        activeWordBtn = btn;
+        btn.classList.add("is-active");
+        popTerm.textContent = btn.getAttribute("data-es-term") || btn.textContent;
+        popDef.textContent = btn.getAttribute("data-es-translation") || "";
+        popup.hidden = false;
+      });
+    });
+  }
 })();
 </script>
 {% endblock %}

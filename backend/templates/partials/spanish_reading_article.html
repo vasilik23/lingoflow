@@ -24,9 +24,14 @@
     <p class="muted" data-es-speech-status role="status" hidden></p>
   </div>
 
+  <div class="es-word-popup" data-es-word-popup role="status" aria-live="polite" hidden>
+    <strong lang="es" data-es-word-term></strong>
+    <span data-es-word-def></span>
+  </div>
+
   <div class="spanish-reading-body" lang="es" data-es-speech-text>
-    {% for paragraph in reading.paragraphs %}
-      <p>{{ paragraph }}</p>
+    {% for segments in reading.annotated_paragraphs %}
+      <p>{% for seg in segments %}{% if seg.translation %}<button type="button" class="es-glossary-word" data-es-term="{{ seg.term }}" data-es-translation="{{ seg.translation }}">{{ seg.text }}</button>{% else %}{{ seg.text }}{% endif %}{% endfor %}</p>
     {% endfor %}
   </div>
 

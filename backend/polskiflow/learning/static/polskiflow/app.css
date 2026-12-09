@@ -2998,3 +2998,19 @@ section.run-review > h2, .run-review-source > h2 { font-size: 1.1rem; }
 .shadowing-controls { display: flex; flex-wrap: wrap; gap: .55rem; justify-content: center; }
 .shadowing-speed { display: inline-flex; gap: .35rem; }
 .spanish-quick-drills { margin-top: .75rem; }
+
+/* Wave 2: Spanish clickable glossary words & lesson completion bridge */
+.es-glossary-word {
+  display: inline; padding: 0 .14rem; margin: 0; border: 0;
+  border-bottom: 1.5px dashed var(--primary); border-radius: .2rem;
+  background: transparent; color: inherit; font: inherit; line-height: inherit; cursor: pointer;
+}
+.es-glossary-word:hover, .es-glossary-word.is-active {
+  background: var(--primary-soft); color: var(--primary-dark);
+}
+.es-word-popup {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: .45rem;
+  margin-bottom: .75rem; padding: .55rem .75rem; border-radius: .65rem;
+  border: 1px solid var(--primary); background: var(--primary-soft); font-size: .9rem;
+}
+.spanish-lesson-bridge { margin-top: .65rem; }

@@ -165,6 +165,14 @@
           </a>
         {% endif %}
         {% if compact_completion %}<p class="spanish-lesson-result-outcome">{{ labels.result }}</p>{% endif %}
+        {% if lesson_bridge %}
+          <div class="study-actions spanish-lesson-bridge" data-spanish-lesson-bridge>
+            <a class="compact-button secondary" href="{{ lesson_bridge.drill_url }}" data-bridge-drill>{% include 'components/icon.html' with name='target' %}<span>{{ lesson_bridge.drill_label }}</span></a>
+            {% if lesson_bridge.reading_url %}
+              <a class="compact-button secondary" href="{{ lesson_bridge.reading_url }}" data-bridge-reading>{% include 'components/icon.html' with name='reading' %}<span>{{ lesson_bridge.reading_label }}</span></a>
+            {% endif %}
+          </div>
+        {% endif %}
         {% if due and compact_completion %}
           <div class="lesson-result-phrase spanish-lesson-result-scheduled">
             <p role="status" class="muted">{{ ui.saved_date }} <strong>{{ due_label }}</strong></p>

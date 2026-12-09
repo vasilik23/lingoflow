@@ -5,6 +5,7 @@ from datetime import date
 from functools import lru_cache
 import json
 from pathlib import Path
+import re
 from urllib.parse import urlencode
 
 from django.conf import settings
@@ -69,6 +70,36 @@ class ReadingQuestion:
     explanation: dict[str, str]
 
 
+def _annotate_paragraph(text: str, glossary: list[dict]) -> list[dict]:
+    """Split a Spanish paragraph into plain text and clickable glossary segments."""
+    if not glossary:
+        return [{"text": text}]
+    entries = sorted(
+        [(item["term"], item["translation"]) for item in glossary if item.get("term")],
+        key=lambda pair: len(pair[0]),
+        reverse=True,
+    )
+    if not entries:
+        return [{"text": text}]
+    lookup = {term.casefold(): (term, tr) for term, tr in entries}
+    pattern = re.compile(
+        r"(?<!\w)(" + "|".join(re.escape(term) for term, _ in entries) + r")(?!\w)",
+        re.IGNORECASE | re.UNICODE,
+    )
+    segments: list[dict] = []
+    pos = 0
+    for match in pattern.finditer(text):
+        if match.start() > pos:
+            segments.append({"text": text[pos:match.start()]})
+        matched = match.group(0)
+        term, translation = lookup.get(matched.casefold(), (matched, ""))
+        segments.append({"text": matched, "term": term, "translation": translation})
+        pos = match.end()
+    if pos < len(text):
+        segments.append({"text": text[pos:]})
+    return segments or [{"text": text}]
+
+
 @dataclass(frozen=True)
 class SpanishReading:
     id: str
@@ -84,6 +115,10 @@ class SpanishReading:
     def localized(self, lang: str | None = None) -> dict:
         code = lang or interface_language()
         glossary_index = {"ru": 1, "pl": 2, "en": 3}.get(code, 1)
+        glossary_list = [
+            {"term": item[0], "translation": item[glossary_index]}
+            for item in self.glossary
+        ]
         return {
             "id": self.id,
             "level": self.level,
@@ -92,10 +127,8 @@ class SpanishReading:
             "title": self.titles.get(code, self.titles["ru"]),
             "summary": self.summaries.get(code, self.summaries["ru"]),
             "paragraphs": self.paragraphs,
-            "glossary": [
-                {"term": item[0], "translation": item[glossary_index]}
-                for item in self.glossary
-            ],
+            "annotated_paragraphs": [_annotate_paragraph(p, glossary_list) for p in self.paragraphs],
+            "glossary": glossary_list,
             "questions": [
                 {
                     "id": q.id,
