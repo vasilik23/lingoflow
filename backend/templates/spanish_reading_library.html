@@ -24,7 +24,7 @@
   {% endif %}
 
   {% if completed_items %}
-  <details class="spanish-reading-completed" data-spanish-reading-completed{% if not unread_items %} open{% endif %}>
+  <details class="spanish-reading-completed" data-spanish-reading-completed{% if open_completed %} open{% endif %}>
     <summary class="spanish-reading-completed-summary">
       <span>{{ copy.completed_texts }} <span class="muted">· {{ completed_count }}</span></span>
       <span class="spanish-reading-completed-chevron" aria-hidden="true">{% include 'components/icon.html' with name='chevron' %}</span>
