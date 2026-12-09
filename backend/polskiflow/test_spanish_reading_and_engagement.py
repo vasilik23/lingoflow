@@ -30,7 +30,7 @@ class SpanishReadingTests(TestCase):
         self.client.cookies[ACCESS_COOKIE] = "token-123"
         return patch("polskiflow.auth.authenticate_access_token", return_value=user)
 
-    def test_library_lists_four_readings_and_filters_by_level(self):
+    def test_library_lists_readings_and_filters_by_level(self):
         with self._login(_es_user()), patch("polskiflow.study_review_store.load_study_rows", return_value={}):
             res = self.client.get("/learn/es/reading/")
             self.assertEqual(res.status_code, 200)
@@ -45,8 +45,34 @@ class SpanishReadingTests(TestCase):
 
             res_a2 = self.client.get("/learn/es/reading/?level=A2")
             self.assertEqual(res_a2.status_code, 200)
-            self.assertEqual(len(res_a2.context["readings"]), 6)
+            self.assertEqual(len(res_a2.context["readings"]), 7)
             self.assertTrue(all(item["level"] == "A2" for item in res_a2.context["readings"]))
+
+    def test_new_a2_package_reading_is_discoverable_and_can_be_completed(self):
+        slug = "a2-recoger-paquete"
+        path = f"/learn/es/reading/{slug}/?level=A2"
+        key = reading_storage_key(slug)
+        with self._login(_es_user()), patch(
+            "polskiflow.study_review_store.load_study_rows", return_value={}
+        ), patch("polskiflow.study_review_store.finish_study_lesson") as finish:
+            self.assertContains(self.client.get("/learn/es/reading/?level=A2"), f'href="{path}"')
+            self.assertNotContains(self.client.get("/learn/es/reading/?level=A1"), slug)
+            for lang, label in (
+                ("ru", "Забрать посылку в другом магазине"),
+                ("pl", "Odbiór paczki w innym sklepie"),
+                ("en", "Picking up a package at a different shop"),
+            ):
+                self.client.cookies["django_language"] = lang
+                response = self.client.get(path)
+                self.assertContains(response, label)
+                self.assertContains(response, "data-es-speech-text")
+                self.assertContains(response, "el código de recogida")
+                self.assertEqual(len(response.context["reading"]["questions"]), 3)
+                self.assertEqual(len(response.context["reading"]["glossary"]), 6)
+            result = self.client.post(path, {"q_q1": "1", "q_q2": "0", "q_q3": "2"})
+            self.assertTrue(result.context["passed"])
+            self.assertContains(result, "data-reading-completed")
+            self.assertEqual(finish.call_args.args[-2], key)
 
     def test_library_counts_only_visible_readings_and_links_the_whole_card(self):
         rows = {}
