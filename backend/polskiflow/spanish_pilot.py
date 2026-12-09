@@ -746,6 +746,10 @@ def _render(
         phase == "start" and not review_ready and settings.SPANISH_CAFE_PILOT_OPEN_TO_LEARNERS
         and active_code(request.supabase_user) == "es"
     )
+    compact_writing = (
+        phase == "write" and not review_ready and settings.SPANISH_CAFE_PILOT_OPEN_TO_LEARNERS
+        and active_code(request.supabase_user) == "es"
+    )
     followup = (
         _completion_followup(request, lesson)
         if phase == "done" and not practice_review and not review_ready and not sync_error
@@ -768,6 +772,7 @@ def _render(
     return render(request, "spanish_cafe_pilot.html", {
         "study_learn_url": learn_level_url(lesson.level),
         "compact_lesson_start": compact_lesson_start,
+        "compact_writing": compact_writing,
         "phase": phase,
         "answer_feedback": answer_feedback(lesson, passed_question) if phase == "write" else "",
         "open_to_learners": settings.SPANISH_CAFE_PILOT_OPEN_TO_LEARNERS,

@@ -8,17 +8,29 @@
   for (const draft of document.querySelectorAll("[data-spanish-draft]")) {
     const key = draft.dataset.spanishDraft;
     const session = storage();
-    if (!session) continue;
+    const status = document.querySelector?.("[data-spanish-draft-status]");
+    function show(result) {
+      if (!status || status.dataset.result === result) return;
+      status.dataset.result = result;
+      status.textContent = result === "saved" ? status.dataset.savedLabel
+        : result === "unavailable" ? status.dataset.unavailableLabel : "";
+    }
     const restore = () => {
-      try { draft.value = session.getItem(key) || ""; } catch (_) {}
+      if (!session) return;
+      try {
+        draft.value = session.getItem(key) || "";
+        show(draft.value ? "saved" : "empty");
+      } catch (_) { show("unavailable"); }
     };
     restore();
     window.addEventListener?.("pageshow", (event) => { if (event.persisted) restore(); });
     draft.addEventListener("input", () => {
+      if (!session) { show("unavailable"); return; }
       try {
         session.removeItem(key + ".finish");
         session.setItem(key, draft.value);
-      } catch (_) {}
+        show(draft.value ? "saved" : "empty");
+      } catch (_) { show("unavailable"); }
     });
   }
 
