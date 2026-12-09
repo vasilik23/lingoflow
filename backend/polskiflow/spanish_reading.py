@@ -751,6 +751,94 @@ READINGS: tuple[SpanishReading, ...] = (
         ),
     ),
     SpanishReading(
+        id="a2-recoger-paquete",
+        level="A2",
+        read_minutes=3,
+        title_es="Recoger un paquete en otra tienda",
+        titles={
+            "ru": "Забрать посылку в другом магазине",
+            "pl": "Odbiór paczki w innym sklepie",
+            "en": "Picking up a package at a different shop",
+        },
+        summaries={
+            "ru": "В уведомлении изменился адрес. Узнай, куда идти, когда открыт магазин и что показать при получении.",
+            "pl": "Adres w powiadomieniu się zmienił. Sprawdź, dokąd pójść, kiedy sklep jest otwarty i co pokazać przy odbiorze.",
+            "en": "The pickup address has changed. Find out where to go, when the shop is open, and what to show at pickup.",
+        },
+        paragraphs=(
+            "El jueves, a la hora de comer, Lucía recibió un mensaje: su paquete ya estaba listo para recoger. Normalmente lo recoge en la papelería de su calle, pero esta semana la papelería está cerrada. Esta vez el paquete llegó a una tienda que está enfrente de la estación.",
+            "Lucía pensaba ir a las dos, pero leyó el horario: la tienda abre de nueve a una y de cuatro a siete. El último día para recogerlo era el viernes. Como el viernes iba a estar fuera de la ciudad, fue el jueves a las cinco, al salir del trabajo.",
+            "En la tienda, el dependiente le pidió el código de recogida. Lucía le enseñó el mensaje en el móvil y salió con su paquete en menos de cinco minutos.",
+        ),
+        glossary=(
+            ("recoger un paquete", "забрать посылку", "odebrać paczkę", "pick up a package"),
+            ("la papelería", "магазин канцтоваров", "sklep papierniczy", "stationery shop"),
+            ("enfrente de la estación", "напротив станции", "naprzeciwko stacji", "across from the station"),
+            ("el horario", "часы работы", "godziny otwarcia", "opening hours"),
+            ("al salir del trabajo", "после работы", "po wyjściu z pracy", "when leaving work"),
+            ("el código de recogida", "код получения", "kod odbioru", "pickup code"),
+        ),
+        questions=(
+            ReadingQuestion(
+                id="q1",
+                prompt={
+                    "ru": "Где в этот раз была посылка?",
+                    "pl": "Gdzie tym razem była paczka?",
+                    "en": "Where was the package this time?",
+                },
+                options=(
+                    "En la papelería de su calle",
+                    "En una tienda enfrente de la estación",
+                    "En una oficina dentro de la estación",
+                ),
+                correct=1,
+                explanation={
+                    "ru": "Обычный магазин канцтоваров был закрыт. В уведомлении был указан другой магазин, напротив станции.",
+                    "pl": "Sklep papierniczy był zamknięty. Paczka trafiła do sklepu naprzeciwko stacji.",
+                    "en": "The usual stationery shop was closed. The package went to a shop across from the station.",
+                },
+            ),
+            ReadingQuestion(
+                id="q2",
+                prompt={
+                    "ru": "Почему Лусия не могла забрать посылку в два часа?",
+                    "pl": "Dlaczego Lucía nie mogła odebrać paczki o drugiej po południu?",
+                    "en": "Why couldn't Lucía pick up the package at 2 p.m.?",
+                },
+                options=(
+                    "La tienda estaba cerrada a esa hora",
+                    "El paquete no llegaba hasta el viernes",
+                    "El mensaje no tenía el código",
+                ),
+                correct=0,
+                explanation={
+                    "ru": "Магазин закрывается в час и снова открывается в четыре. Два часа попадают в перерыв.",
+                    "pl": "Sklep zamyka się o pierwszej i otwiera ponownie o czwartej. O drugiej trwa przerwa.",
+                    "en": "The shop closes at one and reopens at four, so it was closed at two.",
+                },
+            ),
+            ReadingQuestion(
+                id="q3",
+                prompt={
+                    "ru": "Что Лусия показала сотруднику, чтобы получить посылку?",
+                    "pl": "Co Lucía pokazała pracownikowi, żeby odebrać paczkę?",
+                    "en": "What did Lucía show the clerk to get the package?",
+                },
+                options=(
+                    "Una foto de la tienda",
+                    "El horario de la estación",
+                    "El mensaje con el código de recogida",
+                ),
+                correct=2,
+                explanation={
+                    "ru": "Сотрудник попросил код получения, и Лусия показала сообщение на телефоне.",
+                    "pl": "Pracownik poprosił o kod odbioru, a Lucía pokazała wiadomość na telefonie.",
+                    "en": "The clerk asked for the pickup code, and Lucía showed the message on her phone.",
+                },
+            ),
+        ),
+    ),
+    SpanishReading(
         id="b1-cambio-profesional",
         level="B1",
         read_minutes=4,
