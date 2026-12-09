@@ -1,8 +1,15 @@
-<section class="card spanish-reading-article" aria-labelledby="spanish-reading-title">
-  <div class="spanish-reading-card-meta">
-    <p class="spanish-reading-subtitle">{{ reading.title }}</p>
-    <span class="lesson-session-meta">{% include 'components/icon.html' with name='clock' %} ~{{ reading.read_minutes }} {{ copy.minutes }}</span>
-    {% if completed %}<span class="pill is-done" data-reading-completed>{{ copy.completed_badge }}</span>{% endif %}
+<section class="card spanish-reading-article" id="spanish-reading-text" tabindex="-1" aria-labelledby="spanish-reading-title">
+  <div class="spanish-reader-text-heading">
+    <div class="spanish-reading-card-meta">
+      <p class="spanish-reading-subtitle">{{ reading.title }}</p>
+      <span class="lesson-session-meta">{% include 'components/icon.html' with name='clock' %} ~{{ reading.read_minutes }} {{ copy.minutes }}</span>
+      {% if completed %}<span class="pill is-done" data-reading-completed>{{ copy.completed_badge }}</span>{% endif %}
+    </div>
+    {% if not submitted %}
+      <a class="compact-button secondary-link spanish-reader-jump" href="#spanish-reading-quiz-title">
+        {% include 'components/icon.html' with name='check' %}{{ copy.quiz_title }}
+      </a>
+    {% endif %}
   </div>
 
   <div class="spanish-reading-audio" data-es-speech-player data-unavailable="{{ copy.speech_unavailable }}" data-play-label="{{ copy.listen }}" data-stop-label="{{ copy.stop }}" hidden>
