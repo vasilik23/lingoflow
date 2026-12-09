@@ -27,8 +27,7 @@
       <div class="daily-copy">
         <h2 id="daily-start-title">{% if dashboard.available and tasks and completed_count == tasks|length %}{% translate "Готово" %}{% elif resume_lesson %}{{ resume_lesson.title|ui_text }}{% elif daily_start_task %}{{ daily_start_task.title|ui_text }}{% else %}{% translate "Курс" %}{% endif %}</h2>
         {% if resume_lesson and not dashboard.available or resume_lesson and not tasks or resume_lesson and completed_count != tasks|length %}<p class="muted">{% translate "Незавершённый урок" %} {% translate "· продолжим с шага" %} {{ resume_lesson.step|ui_text }}</p>{% endif %}
-        {% if tasks %}<p class="daily-time" aria-describedby="daily-time-note">~{{ completed_estimated_minutes|ui_text }} {% translate "из" %} {{ plan_estimated_minutes|ui_text }} {% translate "мин" %}</p>{% endif %}
-        <p class="muted daily-goal-summary">{% include 'components/icon.html' with name='clock' %}<span>{% translate "Цель на день" %} · {{ plan_minutes|ui_text }} {% translate "минут" %}</span></p>
+        {% if tasks %}<p class="daily-time">~{{ completed_estimated_minutes|ui_text }} {% translate "из" %} {{ plan_estimated_minutes|ui_text }} {% translate "мин" %}</p>{% else %}<p class="muted daily-goal-summary">{% include 'components/icon.html' with name='clock' %}<span>{% translate "Цель на день" %} · {{ plan_minutes|ui_text }} {% translate "минут" %}</span></p>{% endif %}
         {% if dashboard.available and recent_7_days %}
           <div class="today-streak-strip" data-today-streak aria-label="{{ streak_strip_label }}">
             <span class="today-streak-count"><strong>{{ dashboard.streak_days|ui_text }}</strong> {% translate "дн. подряд" %}</span>
@@ -60,7 +59,6 @@
         <a class="compact-button daily-action" href="{% url 'course' %}">{% translate "К курсу →" %}</a>
       {% endif %}
       </div>
-      {% if tasks %}<p class="muted daily-time-explanation" id="daily-time-note">{% translate "Оценочная длительность выполненных заданий, не время по таймеру." %}</p>{% endif %}
       {% if not dashboard.available %}<p class="data-notice">{% translate "Прогресс временно недоступен. Уроки по-прежнему можно проходить." %}</p>{% endif %}
       <div class="daily-secondary-actions">
       {% if polish_repeat_count %}
@@ -69,12 +67,11 @@
         {% endif %}
       {% endif %}
       {% if recommended_focus %}
-        <a class="compact-button secondary" href="{% url 'mistake-practice' %}?focus={{ recommended_focus.id|urlencode }}&amp;from=today" aria-describedby="daily-review-focus">{% include 'components/icon.html' with name='target' %}<span>{% translate "Работа над ошибками" %} · {{ recommended_focus.count|ui_text }}</span></a>
+        <a class="compact-button secondary" href="{% url 'mistake-practice' %}?focus={{ recommended_focus.id|urlencode }}&amp;from=today">{% include 'components/icon.html' with name='target' %}<span>{{ recommended_focus.title|ui_text }} · {{ recommended_focus.count|ui_text }}</span></a>
       {% elif mistake_count and not polish_repeat_count or mistake_count and polish_due_words %}
         <a class="compact-button secondary" href="{% url 'mistake-practice' %}?from=today">{% include 'components/icon.html' with name='target' %}<span>{% translate "Работа над ошибками" %} · {{ mistake_count|ui_text }}</span></a>
       {% endif %}
       </div>
-      {% if recommended_focus %}<p class="muted daily-review-focus" id="daily-review-focus">{% translate "Что повторить" %} · {{ recommended_focus.title|ui_text }} · {{ recommended_focus.count|ui_text }}</p>{% endif %}
       {% if adaptive_recommendation %}
         <aside class="adaptive-plan-banner" data-adaptive-plan data-adaptive-kind="{{ adaptive_recommendation.kind }}" aria-label="{{ adaptive_recommendation.badge }}">
           <div class="adaptive-plan-copy">

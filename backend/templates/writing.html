@@ -50,7 +50,6 @@
         <div class="writing-feedback-actions">
           <button type="button" data-check-draft>{% translate "Проверить объём и структуру" %}</button>
         </div>
-        <div class="writing-check-help"><p class="muted">{% translate "Напиши черновик и проверь наблюдаемые признаки текста. Подсказка не оценивает грамотность, уровень или качество ответа." %}</p></div>
         <div class="writing-feedback" data-writing-feedback role="status" tabindex="-1" aria-live="polite" hidden></div>
         <section data-writing-self-check hidden>
         <section class="writing-self-check"><h2 id="revision-{{ prompt.id }}">{% translate "Разбор после черновика" %}</h2>
@@ -77,14 +76,13 @@
         </section>
         </section>
         {% include "partials/ai_writing_review.html" with ai_token=prompt.ai_token ai_editor="draft-"|add:prompt.id %}
-        <section class="writing-tools"><h2>{% translate "Дополнительные действия" %}</h2><button class="secondary writing-reset" type="button" data-reset-draft>{% translate "Удалить этот черновик" %}</button></section>
+        <div class="writing-tools"><button class="secondary writing-reset" type="button" data-reset-draft>{% translate "Удалить этот черновик" %}</button></div>
         </div>
       </div>
     {% endfor %}
   </section>
   <section class="card writing-focus-summary" aria-labelledby="writing-focus-title" data-writing-focus-summary hidden>
     <div>
-      <p class="eyebrow">{% translate "Персональное закрепление" %}</p>
       <h2 id="writing-focus-title">{% translate "Что повторить после самопроверки" %}</h2>
       <p class="muted" data-writing-focus-empty>{% translate "Отметь замеченные языковые ошибки после черновика — здесь появится короткий план без отправки текста на сервер." %}</p>
       <ol data-writing-focus-list hidden></ol>

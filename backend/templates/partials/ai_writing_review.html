@@ -1,14 +1,17 @@
 {% load i18n %}
 <section class="ai-writing-review" data-ai-writing data-ai-token="{{ ai_token }}" data-ai-editor="{{ ai_editor }}" data-ai-url="{% url 'ai-writing-review' %}">
   <h2>{% translate "Проверка письма с ИИ" %}</h2>
-  <p class="muted">{% translate "Учебная оценка ИИ может ошибаться и не заменяет экзаменатора. Текст и задание отправляются в Groq только по твоему выбору. LingoFlow не сохраняет текст или разбор в аккаунте." %} <a href="{% url 'privacy' %}#privacy-ai">{% translate "Обработка данных" %}</a></p>
   {% if writing_ai_available %}
     <label class="ai-writing-consent"><input type="checkbox" data-ai-consent> {% translate "Разрешаю отправить этот текст и задание в Groq для проверки." %}</label>
     <button type="button" class="compact-button" data-ai-submit>{% translate "Проверить с ИИ" %}</button>
-    <p class="muted">{% translate "До 6000 символов · письмо и речь вместе: 10 запросов ИИ за 24 часа на аккаунт." %}</p>
   {% else %}
     <p class="muted">{% translate "ИИ пока не подключён. Самопроверка и черновики доступны." %}</p>
   {% endif %}
+  <details class="exercise-support">
+    <summary>{% translate "Приватность" %}</summary>
+    <p class="muted">{% translate "Учебная оценка ИИ может ошибаться и не заменяет экзаменатора. Текст и задание отправляются в Groq только по твоему выбору. LingoFlow не сохраняет текст или разбор в аккаунте." %} <a href="{% url 'privacy' %}#privacy-ai">{% translate "Обработка данных" %}</a></p>
+    {% if writing_ai_available %}<p class="muted">{% translate "До 6000 символов · письмо и речь вместе: 10 запросов ИИ за 24 часа на аккаунт." %}</p>{% endif %}
+  </details>
   <p role="status" aria-live="polite" data-ai-status></p>
   <div class="writing-feedback" data-ai-result hidden></div>
 </section>

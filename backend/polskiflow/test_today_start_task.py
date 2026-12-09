@@ -35,9 +35,8 @@ class TodayStartTaskTests(TestCase):
             with self.subTest(completed=completed):
                 page = self.page([self.task("planned", completed)], catalog=[self.task("draft")],
                                  draft={"lesson_id": "draft", "step_index": 2})
-                html = page.content.decode()
-                self.assertLess(html.index('class="compact-button daily-action"'), html.index('daily-time-explanation'))
                 self.assertContains(page, 'class="compact-button daily-action" href="/lesson/draft/"')
+                self.assertNotContains(page, 'daily-time-explanation')
                 if completed:
                     self.assertContains(page, 'aria-describedby="daily-resume-title"')
 
@@ -68,7 +67,6 @@ class TodayStartTaskTests(TestCase):
         page = self.page([self.task('lesson-1', True), self.task('lesson-2', True)])
         self.assertContains(page, 'class="card daily-card today-focus-card polish-daily-plan"', count=1)
         self.assertContains(page, '~10 из 10 мин', count=1)
-        self.assertContains(page, 'Цель на день · 15 минут', count=1)
         self.assertContains(page, '<span>2 из 2</span>', count=1, html=True)
         self.assertContains(page, 'aria-valuenow="100"', count=1)
         self.assertContains(page, 'href="/lesson/lesson-1/"')

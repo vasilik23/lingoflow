@@ -86,18 +86,17 @@
       {% if weekly_review.has_results %}
         <div class="weekly-review-columns">
           <article class="card weekly-review-card">
-            <p class="eyebrow">{% translate "Получается уверенно" %}</p><h3>{% translate "Сильные результаты" %}</h3>
+            <h3>{% translate "Сильные результаты" %}</h3>
             {% if weekly_review.strongest %}<ul>{% for item in weekly_review.strongest %}<li><span class="materials-icon" aria-hidden="true">{% include "components/icon.html" with name="book" %}</span><div><strong>{{ item.title|ui_text }}</strong><small>{{ item.level|ui_text }} · {{ item.known|ui_text }} {% translate "из" %} {{ item.total|ui_text }}</small></div><b>{{ item.accuracy|ui_text }}%</b></li>{% endfor %}</ul>{% else %}<p class="muted">{{ "Здесь появятся уроки с результатом от 80%."|ui_text }}</p>{% endif %}
           </article>
           <article class="card weekly-review-card weekly-review-focus">
-            <p class="eyebrow">{% translate "Можно закрепить" %}</p><h3>{% translate "Фокус на следующую неделю" %}</h3>
+            <h3>{% translate "Фокус на следующую неделю" %}</h3>
             {% if weekly_review.reinforcement %}<ul>{% for item in weekly_review.reinforcement %}<li><span class="materials-icon" aria-hidden="true">{% include "components/icon.html" with name="repeat" %}</span><div><strong>{{ item.title|ui_text }}</strong><small>{{ item.level|ui_text }} · {{ item.known|ui_text }} {% translate "из" %} {{ item.total|ui_text }}</small></div><a href="{% url 'lesson' item.id %}" aria-label="{% translate "Повторить" %} {{ item.title|ui_text }}">{% translate "Повторить" %}</a></li>{% endfor %}</ul>{% else %}<p class="muted">{{ "Нет результатов ниже 70%. Продолжай план — это не оценка уровня, а подсказка по недавним ответам."|ui_text }}</p>{% endif %}
           </article>
         </div>
       {% else %}
         <div class="card empty-state"><h3>{% translate "Для недельного итога нужны результаты" %}</h3><p>{% translate "Заверши урок с заданиями — после этого здесь появятся сильные стороны и темы для закрепления." %}</p><a class="compact-button" href="{% url 'home' %}#daily-tasks">{% translate "К плану на сегодня" %}</a></div>
       {% endif %}
-      <p class="profile-note">{% translate "Итог использует только твои результаты за 7 дней, не является экзаменом и не определяет уровень CEFR." %}</p>
       </section>
     </details>
   {% endif %}

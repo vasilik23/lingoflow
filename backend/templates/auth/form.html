@@ -18,7 +18,6 @@
         </label>
       </header>
       <h1>{% if mode == "login" %}{% translate "Рады видеть!" %}{% else %}{% translate "Начнём учиться" %}{% endif %}</h1>
-      <p class="muted">{% if mode == "login" %}{% translate "Продолжи с того места, где остановился." %}{% else %}{% translate "Создай аккаунт и начни первый урок." %}{% endif %}</p>
       {% if error %}<p class="error" role="alert">{{ error|ui_text }}</p>{% endif %}
       {% if message %}<p class="message">{{ message|ui_text }}</p>{% endif %}
       <form method="post" class="auth-entry-form">

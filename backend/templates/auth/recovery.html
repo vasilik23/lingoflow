@@ -7,11 +7,11 @@
     <section class="auth-panel">
       <a class="brand" href="{% url 'login' %}"><span class="brand-mark">L</span> LingoFlow</a>
       {% if mode == "forgot" %}
-        <p class="eyebrow">{% translate "Восстановление пароля" %}</p><h1>{% translate "Забыли пароль?" %}</h1><p class="muted">{% translate "Укажите email аккаунта. Мы не сообщаем, зарегистрирован ли такой адрес." %}</p>
+        <h1>{% translate "Забыли пароль?" %}</h1><p class="muted">{% translate "Укажите email аккаунта. Мы не сообщаем, зарегистрирован ли такой адрес." %}</p>
       {% elif mode == "reset" %}
-        <p class="eyebrow">{% translate "Новый пароль" %}</p><h1>{% translate "Создайте новый пароль" %}</h1><p class="muted">{% translate "Ссылка одноразовая. После сохранения войдите заново." %}</p>
+        <h1>{% translate "Создайте новый пароль" %}</h1><p class="muted">{% translate "Ссылка одноразовая. После сохранения войдите заново." %}</p>
       {% else %}
-        <p class="eyebrow">{% translate "Подтверждение email" %}</p><h1>{% translate "Отправить письмо ещё раз" %}</h1><p class="muted">{% translate "Используйте тот же email, с которым регистрировались." %}</p>
+        <h1>{% translate "Отправить письмо ещё раз" %}</h1><p class="muted">{% translate "Используйте тот же email, с которым регистрировались." %}</p>
       {% endif %}
       {% if error %}<p class="error" role="alert">{{ error|ui_text }}</p>{% endif %}
       {% if message %}<p class="message" role="status">{{ message|ui_text }}</p>{% endif %}

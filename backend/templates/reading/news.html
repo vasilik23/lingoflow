@@ -6,13 +6,11 @@
   {% url 'reading-library' as reading_url %}
   {% translate "Учебные тексты" as reading_label %}
   {% translate "Новости на польском" as page_title %}
-  {% translate "Свежие заголовки из польских RSS по разным темам." as page_description %}
-  {% include "partials/practice_screen_header.html" with title=page_title eyebrow="Żywy polski" description=page_description icon="news" back_url=reading_url back_label=reading_label only %}
+  {% include "partials/practice_screen_header.html" with title=page_title icon="news" back_url=reading_url back_label=reading_label only %}
   <div class="materials-actions">
     <a class="compact-button" href="{% url 'dictionary' %}">{% translate "Мой словарь →" %}</a>
   </div>
-  <section aria-labelledby="news-title">
-    <div class="section-heading"><div><p class="eyebrow">{% translate "Живой польский" %}</p><h2 id="news-title">{% translate "Свежие новости" %}</h2></div><span>{% translate "Польские RSS" %}</span></div>
+  <section aria-label="{% translate 'Свежие новости' %}">
     <nav class="news-filters" aria-label="{% translate "Темы новостей" %}">
       <a href="{{ news_all_href }}"{% if not selected_news_category %} aria-current="page"{% endif %}>{% translate "Все темы" %}</a>
       {% for category in news_categories %}

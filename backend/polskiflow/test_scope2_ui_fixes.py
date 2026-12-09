@@ -237,17 +237,18 @@ class Scope2TemplateAndViewFixesTests(TestCase):
 
     def test_auth_recovery_removes_duplicate_brand_and_localizes_eyebrows(self):
         cases = (
-            ("/forgot-password/", {"ru": "Восстановление пароля", "pl": "Odzyskiwanie hasła", "en": "Password recovery"}),
-            ("/reset-password/", {"ru": "Новый пароль", "pl": "Nowe hasło", "en": "New password"}),
-            ("/resend-confirmation/", {"ru": "Подтверждение email", "pl": "Potwierdzenie emaila", "en": "Confirmation email"}),
+            ("/forgot-password/", {"ru": "Забыли пароль?", "pl": "Nie pamiętasz hasła?", "en": "Forgot your password?"}),
+            ("/reset-password/", {"ru": "Создайте новый пароль", "pl": "Utwórz nowe hasło", "en": "Create a new password"}),
+            ("/resend-confirmation/", {"ru": "Отправить письмо ещё раз", "pl": "Wyślij email ponownie", "en": "Send the letter again"}),
         )
         for path, expected in cases:
-            for lang, eyebrow in expected.items():
+            for lang, heading in expected.items():
                 with self.subTest(path=path, lang=lang):
                     self.client.cookies[settings.LANGUAGE_COOKIE_NAME] = lang
                     response = self.client.get(path)
                     self.assertNotContains(response, 'class="auth-brand"')
-                    self.assertContains(response, f'<p class="eyebrow">{eyebrow}</p>', html=True)
+                    self.assertNotContains(response, 'class="eyebrow"')
+                    self.assertContains(response, f"<h1>{heading}</h1>", html=True)
                     self.assertNotContains(response, "Odzyskiwanie dostępu")
 
     @override_settings(SPANISH_CAFE_PILOT_OPEN_TO_LEARNERS=True)

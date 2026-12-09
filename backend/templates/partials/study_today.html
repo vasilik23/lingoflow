@@ -21,7 +21,6 @@
       </div>
     </div>
     <a class="primary-button" data-study-today-primary href="{{ lesson.continue_url|default:lesson.url }}" aria-describedby="study-next-title">{% if lesson.progress_started %}{{ copy.continue }}{% else %}{{ copy.start }}{% endif %} {% include 'components/icon.html' with name='arrow' %}</a>
-    {% if lesson.summary %}<p class="muted study-today-hint">{{ lesson.summary }}</p>{% endif %}
   {% elif exercise %}
     <div class="study-feature-heading">
       <span class="task-icon" aria-hidden="true">{% include 'components/icon.html' with name=exercise.icon %}</span>
@@ -37,8 +36,8 @@
     <a class="primary-button" data-study-today-primary href="{{ exercise.url }}" aria-describedby="study-next-interactive-title" data-today-interactive-cta>{{ exercise.cta }} {% include 'components/icon.html' with name='arrow' %}</a>
     {% if exercise.all_completed %}
       <p class="muted study-today-hint">{{ exercise.summary }}</p>
-    {% else %}
-      <p class="muted study-today-hint">{% if study_state.preferred_level %}{{ copy.level_done }}{% else %}{{ copy.all_done }}{% endif %} {{ exercise.progress_label }}.</p>
+    {% elif exercise.progress_label %}
+      <p class="muted study-today-hint">{{ exercise.progress_label }}</p>
     {% endif %}
   {% else %}
     <h2>{% if study_state.preferred_level %}{{ copy.level_done }}{% else %}{{ copy.all_done }}{% endif %}</h2>

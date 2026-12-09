@@ -6,7 +6,7 @@
 <div class="practice-design">
   {% include "partials/practice_section_nav.html" with active="skills" %}
 {% if study_mode %}<header class="study-overview-meta">{% include "partials/study_course_badge.html" %}</header>{% endif %}
-  <div class="practice-intro-row"><p class="muted">{% translate "Тренируй отдельные навыки" %}</p><a href="{% url 'course' %}">{% translate "Вернуться к темам →" %}</a></div>
+  <div class="practice-intro-row"><a href="{% url 'course' %}">{% translate "Вернуться к темам →" %}</a></div>
 
 
   <section id="daily-review" aria-labelledby="daily-review-title">
@@ -59,7 +59,6 @@
   <section class="practice-hub-grid" aria-label="{% translate "Тренажёры" %}">
     <a class="practice-hub-card" href="{% url 'diagnostic' %}">
       <span class="practice-card-icon" aria-hidden="true">{% include 'components/icon.html' with name='checklist' %}</span>
-      <span class="practice-card-badge">{% translate "Ориентир · без оценки" %}</span>
       <div><h2>{% translate "Карта навыков" %}</h2><p>{% translate "Осторожная самооценка и короткая проба без записи результата и заявлений о CEFR." %}</p></div>
       <span class="practice-card-action">{% translate "Оценить навыки" %} {% include 'components/icon.html' with name='chevron' %}</span>
     </a>

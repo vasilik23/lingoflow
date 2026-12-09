@@ -11,7 +11,7 @@
   {% translate "Предварительная диагностика" as page_title %}
   {% translate "Оцени, что обычно можешь делать на польском. Это самооценка для выбора старта, а не тест уровня, экзамен или сертификат." as page_description %}
   {% translate "К курсу" as course_label %}
-  {% include "partials/practice_screen_header.html" with title=page_title description=page_description icon="checklist" back_url=practice_url back_label=practice_label secondary_url=course_url secondary_label=course_label only %}
+  {% include "partials/practice_screen_header.html" with title=page_title icon="checklist" back_url=practice_url back_label=practice_label secondary_url=course_url secondary_label=course_label only %}
 
   {% if result %}
     <section class="card diagnostic-result" aria-labelledby="diagnostic-result-title" aria-live="polite">
@@ -90,7 +90,6 @@
       <section id="diagnostic-check-stage" class="diagnostic-stage diagnostic-checks" data-diagnostic-stage="checks" aria-labelledby="diagnostic-checks-title">
         <p class="eyebrow">{% translate "Короткая проверяемая проба" %}</p>
         <h2 id="diagnostic-checks-title" data-diagnostic-heading tabindex="-1">{% translate "Ответь на 8 вопросов" %}</h2>
-        <p class="diagnostic-instruction">{% translate "Здесь есть однозначно проверяемые ответы по нескольким режимам. Они оцениваются отдельно от самооценки." %}</p>
         {% for task in check_tasks %}
           <fieldset class="card diagnostic-check">
             <legend><span>{{ forloop.counter|ui_text }}. {{ task.mode|ui_text }}</span>{{ task.prompt|ui_text }}</legend>
@@ -101,7 +100,11 @@
         {% endfor %}
         <button class="primary-button diagnostic-submit" type="submit">{% translate "Получить предварительную рекомендацию" %}</button>
       </section>
-      <p class="diagnostic-disclaimer">{% translate "Ответы обрабатываются только для этого результата и не записываются в профиль. После результата можно отдельно подтвердить сохранение рекомендованного уровня." %}</p>
+      <details class="exercise-support">
+        <summary>{% translate "Правила" %}</summary>
+        <p class="diagnostic-disclaimer">{{ page_description }}</p>
+        <p class="diagnostic-disclaimer">{% translate "Ответы обрабатываются только для этого результата и не записываются в профиль. После результата можно отдельно подтвердить сохранение рекомендованного уровня." %}</p>
+      </details>
     </form>
     <script src="{% static 'polskiflow/diagnostic-stages.js' %}?shell={{ pwa_shell_version }}" defer></script>
   {% endif %}

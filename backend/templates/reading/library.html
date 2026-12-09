@@ -4,8 +4,7 @@
 {% block content %}
 <div class="materials-screen">
   {% translate "Читай по-польски" as page_title %}
-  {% translate "Короткие адаптированные истории с переводом слов по нажатию." as page_description %}
-  {% include "partials/practice_screen_header.html" with title=page_title eyebrow="Czytelnia" description=page_description icon="reading" level_settings=True %}
+  {% include "partials/practice_screen_header.html" with title=page_title icon="reading" level_settings=True %}
   {% include "partials/learn_navigation.html" with active="reading" %}
   <a class="card materials-row news-entry" href="{% url 'news-library' %}">
     <span class="materials-icon" aria-hidden="true">{% include "components/icon.html" with name="news" %}</span>
@@ -52,7 +51,7 @@
         <a class="compact-button secondary reading-filter-reset" href="?level={{ selected_reading_level }}#texts-title">{% translate "Сбросить" %}</a>
       {% endif %}
     </div>
-    <p class="reading-result-summary" aria-live="polite">{% translate "Найдено учебных текстов:" %} <strong>{{ reading_result_count|ui_text }}</strong></p>
+    {% if reading_filters_active %}<p class="reading-result-summary" aria-live="polite">{% translate "Найдено учебных текстов:" %} <strong>{{ reading_result_count|ui_text }}</strong></p>{% endif %}
     <div class="reading-grid" aria-live="polite">
     {% for text in texts %}
       <a class="reading-card" href="{{ text.href }}">
