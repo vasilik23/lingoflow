@@ -130,11 +130,37 @@
   var status = root.querySelector("[data-es-speech-status]");
   var textBox = document.querySelector("[data-es-speech-text]");
   var rateButtons = root.querySelectorAll("[data-es-speech-rate]");
+  var rateGroup = root.querySelector(".spanish-reading-rate");
+  var disclosure = root.closest("details");
+  var speech = window.speechSynthesis;
+  var Utterance = window.SpeechSynthesisUtterance;
   var rate = 1;
   var activeUtterance = null;
 
-  if (!("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)) return;
+  function showUnavailable() {
+    status.hidden = false;
+    status.textContent = root.getAttribute("data-unavailable");
+  }
+
   root.hidden = false;
+  if (!speech || typeof speech.speak !== "function" || typeof Utterance !== "function") {
+    toggle.hidden = true;
+    rateGroup.hidden = true;
+    showUnavailable();
+    return;
+  }
+
+  function spanishVoice() {
+    try {
+      var voices = typeof speech.getVoices === "function" ? speech.getVoices() : [];
+      function language(voice) { return String(voice.lang || "").toLowerCase().replace(/_/g, "-"); }
+      // Voice lists can be empty until playback is requested, especially on mobile.
+      return voices.find(function (voice) { return language(voice) === "es-es"; })
+        || voices.find(function (voice) { return /^es(?:-|$)/.test(language(voice)); });
+    } catch (_) {
+      return undefined;
+    }
+  }
 
   rateButtons.forEach(function (btn) {
     btn.addEventListener("click", function () {
@@ -150,47 +176,52 @@
     }
   }
 
-  if (toggle) {
-    toggle.addEventListener("click", function () {
-      if (activeUtterance) {
-        activeUtterance = null;
-        setSpeaking(false);
-        window.speechSynthesis.cancel();
-        return;
-      }
-      status.hidden = true;
-      var text = textBox ? textBox.textContent.replace(/\s+/g, " ").trim() : "";
-      if (!text) return;
-      window.speechSynthesis.cancel();
-      var utterance = new SpeechSynthesisUtterance(text);
-      utterance.lang = "es-ES";
+  function cancelSpeech() {
+    try { speech.cancel(); } catch (_) { /* A browser may disable its speech service. */ }
+  }
+
+  function stop() {
+    if (!activeUtterance) return;
+    activeUtterance = null;
+    setSpeaking(false);
+    cancelSpeech();
+  }
+
+  toggle.addEventListener("click", function () {
+    if (activeUtterance) {
+      stop();
+      return;
+    }
+    status.hidden = true;
+    var text = textBox ? textBox.textContent.replace(/\s+/g, " ").trim() : "";
+    if (!text) return;
+    cancelSpeech();
+    try {
+      var utterance = new Utterance(text);
+      var voice = spanishVoice();
+      if (voice) utterance.voice = voice;
+      utterance.lang = voice ? voice.lang : "es-ES";
       utterance.rate = rate;
       function finish(failed) {
         if (activeUtterance !== utterance) return;
         activeUtterance = null;
         setSpeaking(false);
-        if (failed) {
-          status.hidden = false;
-          status.textContent = root.getAttribute("data-unavailable");
-        }
+        if (failed) showUnavailable();
       }
       utterance.onend = function () { finish(false); };
       utterance.onerror = function () { finish(true); };
       activeUtterance = utterance;
       setSpeaking(true);
-      try {
-        window.speechSynthesis.speak(utterance);
-      } catch (_) {
-        finish(true);
-      }
-    });
-  }
-  window.addEventListener("pagehide", function () {
-    if (!activeUtterance) return;
-    activeUtterance = null;
-    setSpeaking(false);
-    window.speechSynthesis.cancel();
+      speech.speak(utterance);
+    } catch (_) {
+      stop();
+      showUnavailable();
+    }
   });
+  if (disclosure) disclosure.addEventListener("toggle", function () {
+    if (!disclosure.open) stop();
+  });
+  window.addEventListener("pagehide", stop);
 })();
 </script>
 {% endblock %}

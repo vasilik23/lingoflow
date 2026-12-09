@@ -24,3 +24,5 @@
 .spanish-reading-quiz .spanish-reading-next > .ui-icon {
   width: 1.05rem; height: 1.05rem; color: var(--primary-dark);
 }
+
+.spanish-reader .spanish-reading-audio > [hidden] { display: none; }
