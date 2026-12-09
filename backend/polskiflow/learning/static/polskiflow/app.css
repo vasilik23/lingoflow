@@ -2957,3 +2957,21 @@ section.run-review > h2, .run-review-source > h2 { font-size: 1.1rem; }
   font-size: 0.9rem;
   color: var(--muted);
 }
+
+/* Post-declutter UI/CSS polish for compact disclosures and Spanish mistake queue */
+.practice-intro-row { margin-bottom: .75rem; }
+.exercise-support { margin-top: .75rem; }
+.exercise-support > summary:not(:has(.ui-icon)) {
+  display: flex; align-items: center; justify-content: space-between; gap: .5rem;
+  font-weight: 600; color: var(--muted);
+}
+.exercise-support > summary:not(:has(.ui-icon))::after {
+  content: "›"; font-size: 1.1rem; line-height: 1; color: var(--muted); transition: transform .16s ease;
+}
+.exercise-support[open] > summary:not(:has(.ui-icon))::after { transform: rotate(90deg); }
+.exercise-support > p + p { border-top: 0; padding-top: 0; }
+.writing-tools { margin-top: .75rem; }
+.spanish-mistake-feedback { margin-bottom: 1rem; border-left: 3px solid var(--line); }
+.spanish-mistake-feedback.is-correct { border-left-color: var(--green); }
+.spanish-mistake-feedback.is-wrong { border-left-color: var(--red); }
+.spanish-mistakes-shell .spanish-reading-card-meta { margin-bottom: .85rem; }
