@@ -25,7 +25,7 @@
 .spanish-reading-completed-summary {
   display: flex; align-items: center; justify-content: space-between;
   min-height: 44px; gap: .55rem; padding: .35rem .85rem;
-  border: 1px solid var(--border); border-radius: .85rem;
+  border: 1px solid var(--line); border-radius: .85rem;
   background: var(--surface-soft); color: var(--text); font-weight: 650;
   list-style: none; cursor: pointer; overflow-wrap: anywhere;
 }
