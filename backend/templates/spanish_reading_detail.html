@@ -29,7 +29,13 @@
       <div class="study-actions">
         {% if passed %}
           {% if next_reading %}
-            <a class="compact-button" href="{{ next_reading.url }}">{{ copy.next_reading }} · {{ next_reading.level }} {% include 'components/icon.html' with name='arrow' %}</a>
+            <a class="complete-next spanish-reading-next" href="{{ next_reading.url }}" data-next-reading>
+              <span class="complete-next-copy">
+                <small>{{ copy.next_reading }} · {{ next_reading.level }}</small>
+                <strong lang="es">{{ next_reading.title_es }}</strong>
+              </span>
+              {% include 'components/icon.html' with name='chevron' %}
+            </a>
           {% else %}
             <a class="compact-button" href="{{ library_url }}">{{ copy.back_to_library }} {% include 'components/icon.html' with name='arrow' %}</a>
           {% endif %}

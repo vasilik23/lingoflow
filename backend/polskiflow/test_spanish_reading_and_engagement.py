@@ -194,7 +194,8 @@ class SpanishReadingTests(TestCase):
             self.assertNotContains(retry, " checked required>")
             self.assertContains(res, 'data-reading-score tabindex="-1" data-scroll-feedback', count=1)
             self.assertNotContains(res, 'href="#spanish-reading-quiz-title"')
-            self.assertContains(res, f'class="compact-button" href="{res.context["next_reading"]["url"]}"')
+            self.assertContains(res, f'href="{res.context["next_reading"]["url"]}" data-next-reading')
+            self.assertContains(res, f'<strong lang="es">{res.context["next_reading"]["title_es"]}</strong>')
             self.assertLess(res.content.index(b'data-reading-score'), res.content.index(b'data-es-speech-text'))
             finish_mock.assert_called_once()
             self.assertEqual(finish_mock.call_args.args[3], storage_key)
@@ -208,6 +209,39 @@ class SpanishReadingTests(TestCase):
             self.assertContains(learn_res, 'href="/learn/es/reading/"')
             self.assertEqual(learn_res.context["spanish_reading"]["completed"], 1)
             self.assertEqual(learn_res.context["study_state"]["completed_count"], 0)
+
+
+    def test_next_reading_skips_completed_and_stays_in_selected_level(self):
+        readings = [item for item in READINGS if item.level == "A2"]
+        for current, done, expected in (
+            (readings[0], readings[1:3], readings[3]),
+            (readings[-1], readings[1:-1], readings[0]),
+            (readings[-1], readings[:-1], None),
+        ):
+            with self.subTest(current=current.id, expected=getattr(expected, "id", None)):
+                self.client.cookies.clear()
+                rows = {
+                    reading_storage_key(item.id): StudyRow(
+                        lesson_id=reading_storage_key(item.id), completed_on=date(2026, 12, 8),
+                    )
+                    for item in done
+                }
+                answers = {f"q_{q['id']}": q["correct"] for q in current.localized()["questions"]}
+                with (
+                    self._login(_es_user()),
+                    patch("polskiflow.study_review_store.load_study_rows", return_value=rows),
+                    patch("polskiflow.study_review_store.finish_study_lesson"),
+                ):
+                    result = self.client.post(f"/learn/es/reading/{current.id}/?level=A2", answers)
+                self.assertTrue(result.context["passed"])
+                if expected:
+                    next_url = f"/learn/es/reading/{expected.id}/?level=A2"
+                    self.assertEqual(result.context["next_reading"]["url"], next_url)
+                    self.assertContains(result, f'href="{next_url}" data-next-reading')
+                else:
+                    self.assertIsNone(result.context["next_reading"])
+                    self.assertNotContains(result, "data-next-reading")
+                    self.assertContains(result, 'href="/learn/es/reading/?level=A2"')
 
 
 class TodayStreakAndIntroQuizTests(TestCase):
