@@ -33,10 +33,11 @@
           {% else %}
             <a class="compact-button" href="{{ library_url }}">{{ copy.back_to_library }} {% include 'components/icon.html' with name='arrow' %}</a>
           {% endif %}
-          <a class="compact-button secondary" href="{{ retry_url }}">{{ copy.retry }}</a>
-        {% else %}
-          <a class="compact-button" href="{{ retry_url }}">{{ copy.retry }} {% include 'components/icon.html' with name='arrow' %}</a>
         {% endif %}
+        {% comment %}A distinct query guarantees a fresh GET even after a result rendered at the same path by POST.{% endcomment %}
+        <a class="compact-button{% if passed %} secondary{% endif %}" data-reading-retry href="{{ retry_url }}{% if '?' in retry_url %}&amp;{% else %}?{% endif %}attempt=retry#spanish-reading-quiz-title">
+          {{ copy.retry }}{% if not passed %} {% include 'components/icon.html' with name='arrow' %}{% endif %}
+        </a>
       </div>
       {% if incorrect_results %}
         <details class="exercise-support spanish-reading-review spanish-reading-mistakes" open>
@@ -78,7 +79,7 @@
         </details>
       {% endif %}
     {% else %}
-      <form method="post" class="spanish-reading-form">
+      <form method="post" action="{{ retry_url }}" class="spanish-reading-form">
         {% csrf_token %}
         {% for q in reading.questions %}
           <fieldset class="spanish-reading-question">
