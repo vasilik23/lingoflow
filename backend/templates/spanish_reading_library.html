@@ -1,36 +1,35 @@
 {% extends "server_translated_base.html" %}{% load static %}
 {% block title %}{{ copy.library_title }} · LingoFlow{% endblock %}
 {% block body_class %}exercise-screen exercise-screen-es{% endblock %}
-{% block page_styles %}<link rel="stylesheet" href="{% static 'polskiflow/spanish-learn.css' %}?shell={{ pwa_shell_version }}">{% endblock %}
+{% block page_styles %}<link rel="stylesheet" href="{% static 'polskiflow/spanish-learn.css' %}?shell={{ pwa_shell_version }}"><link rel="stylesheet" href="{% static 'polskiflow/spanish-reading-library.css' %}?shell={{ pwa_shell_version }}">{% endblock %}
 {% block content %}
-<div class="lesson-shell spanish-lesson spanish-reading-shell">
+<div class="lesson-shell spanish-lesson spanish-reading-shell spanish-reading-library">
   {% include "partials/spanish_learn_navigation.html" with active="reading" explicit_level=selected_level %}
   {% if selected_level %}
   {% include "partials/practice_screen_header.html" with title=copy.library_title title_id="spanish-reading-library-title" eyebrow="ES · "|add:selected_level icon="book" back_url=back_url back_label=copy.back_to_learn %}
   {% else %}
   {% include "partials/practice_screen_header.html" with title=copy.library_title title_id="spanish-reading-library-title" eyebrow="ES · A1–B2" icon="book" back_url=back_url back_label=copy.back_to_learn %}
   {% endif %}
-  <p class="muted spanish-reading-lead">{{ copy.library_lead }}</p>
-
   <div class="spanish-reading-toolbar">
+    <p class="muted spanish-reading-lead">{{ copy.library_lead }}</p>
     <p class="muted study-progress-summary" id="spanish-reading-progress">{{ progress_label }}</p>
-
   </div>
 
   <section class="spanish-reading-grid" aria-labelledby="spanish-reading-library-title">
     {% for item in readings %}
       <article class="card spanish-reading-card{% if item.completed %} is-completed{% endif %}" data-spanish-reading-card="{{ item.id }}">
-        <div class="spanish-reading-card-meta">
-          <span class="pill">{{ item.level }}</span>
-          <span class="muted">~{{ item.read_minutes }} {{ copy.minutes }}</span>
-          {% if item.completed %}<span class="pill is-done">{{ copy.completed_badge }}</span>{% endif %}
-        </div>
-        <h2 lang="es">{{ item.title_es }}</h2>
-        <p class="spanish-reading-subtitle">{{ item.title }}</p>
-        <p class="muted">{{ item.summary }}</p>
-        <a class="compact-button{% if item.completed %} secondary{% endif %}" href="{{ item.url }}">
-          {% if item.completed %}{{ copy.card_cta_done }}{% else %}{{ copy.open_text }}{% endif %}
-          {% include 'components/icon.html' with name='arrow' %}
+        <a class="spanish-reading-card-link" href="{{ item.url }}" aria-labelledby="reading-title-{{ item.id }}" aria-describedby="reading-meta-{{ item.id }} reading-summary-{{ item.id }}">
+          <div class="spanish-reading-card-copy">
+            <div class="spanish-reading-card-meta" id="reading-meta-{{ item.id }}">
+              <span class="pill">{{ item.level }}</span>
+              <span class="muted">~{{ item.read_minutes }} {{ copy.minutes }}</span>
+              {% if item.completed %}<span class="pill is-done">{{ copy.completed_badge }}</span>{% endif %}
+            </div>
+            <h2 lang="es" id="reading-title-{{ item.id }}">{{ item.title_es }}</h2>
+            <p class="spanish-reading-subtitle">{{ item.title }}</p>
+            <p class="muted spanish-reading-card-summary" id="reading-summary-{{ item.id }}">{{ item.summary }}</p>
+          </div>
+          <span class="spanish-reading-card-arrow" aria-hidden="true">{% include 'components/icon.html' with name='chevron' %}</span>
         </a>
       </article>
     {% endfor %}

@@ -1,0 +1,24 @@
+.spanish-reading-library { gap: .65rem; }
+.spanish-reading-library > .spanish-learn-tabs,
+.spanish-reading-library > .practice-screen-header { margin-block-end: 0; }
+.spanish-reading-library .spanish-reading-toolbar { gap: .2rem .8rem; }
+.spanish-reading-library .spanish-reading-toolbar p { margin: 0; font-size: .86rem; }
+.spanish-reading-library .spanish-reading-card { padding: 0; }
+.spanish-reading-card-link {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center;
+  gap: .55rem; min-width: 0; min-height: 44px; padding: .8rem .85rem;
+  border-radius: inherit; color: var(--text); text-decoration: none; overflow-wrap: anywhere;
+}
+.spanish-reading-card-link:hover { background: var(--surface-soft); }
+.spanish-reading-card-link:focus-visible { outline-offset: -3px; }
+.spanish-reading-card-copy { display: grid; gap: .22rem; min-width: 0; }
+.spanish-reading-card-copy .spanish-reading-card-meta { gap: .25rem .4rem; margin-block-end: .12rem; font-size: .8rem; }
+.spanish-reading-card-meta .pill { padding: .2rem .42rem; }
+.spanish-reading-card-copy .spanish-reading-subtitle,
+.spanish-reading-card-copy .spanish-reading-card-summary { margin: 0; font-size: .85rem; line-height: 1.4; }
+.spanish-reading-card-arrow { color: var(--primary-dark); }
+.spanish-reading-card-arrow .ui-icon { width: 1.05rem; height: 1.05rem; }
+@media (max-width: 420px) {
+  .spanish-reading-library > .practice-screen-header { grid-template-columns: auto minmax(0, 1fr); }
+  .spanish-reading-library .practice-screen-icon { display: none; }
+}

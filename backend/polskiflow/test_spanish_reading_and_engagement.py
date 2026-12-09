@@ -47,6 +47,30 @@ class SpanishReadingTests(TestCase):
             self.assertEqual(len(res_a2.context["readings"]), 6)
             self.assertTrue(all(item["level"] == "A2" for item in res_a2.context["readings"]))
 
+    def test_library_counts_only_visible_readings_and_links_the_whole_card(self):
+        rows = {}
+        for level in ("A1", "A2"):
+            stored = reading_storage_key(next(reading.id for reading in READINGS if reading.level == level))
+            rows[stored] = StudyRow(lesson_id=stored, completed_on=date(2026, 12, 8))
+        with self._login(_es_user()), patch("polskiflow.study_review_store.load_study_rows", return_value=rows):
+            for level in ("", "A1", "A2", "B2"):
+                with self.subTest(level=level):
+                    response = self.client.get("/learn/es/reading/", {"level": level})
+                    visible = [r for r in READINGS if not level or r.level == level]
+                    count = sum(reading_storage_key(r.id) in rows for r in visible)
+                    self.assertEqual(response.context["completed_count"], count)
+                    self.assertEqual(response.context["total_count"], len(visible))
+                    self.assertContains(response, f"Прочитано {count} из {len(visible)}")
+                    self.assertContains(response, 'class="spanish-reading-card-link"', count=len(visible))
+                    self.assertContains(response, 'class="pill is-done"', count=count)
+                    item = visible[0]
+                    target = f"/learn/es/reading/{item.id}/" + (f"?level={level}" if level else "")
+                    self.assertContains(response, f'href="{target}" aria-labelledby="reading-title-{item.id}"')
+                    detail = self.client.get(target)
+                    self.assertEqual(detail.status_code, 200)
+                    suffix = f"?level={level}" if level else ""
+                    self.assertContains(detail, f'href="/learn/es/reading/{suffix}"')
+
     def test_library_redirects_polish_mode_and_404_on_unknown_reading(self):
         with self._login(_pl_user()):
             res = self.client.get("/learn/es/reading/")
