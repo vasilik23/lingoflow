@@ -1,0 +1,12 @@
+.spanish-reader :is(.spanish-reader-text-heading, .spanish-reading-quiz-heading) {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  column-gap: .7rem; row-gap: .25rem; min-width: 0;
+}
+.spanish-reading-quiz-heading h2 { margin: 0; overflow-wrap: anywhere; }
+.spanish-reader .spanish-reader-jump {
+  max-width: 100%; min-height: 44px; margin: 0;
+  white-space: normal; text-align: start; overflow-wrap: anywhere;
+}
+.spanish-reader .spanish-reader-jump .ui-icon { flex: 0 0 1rem; width: 1rem; height: 1rem; }
+.spanish-reader :is(#spanish-reading-text, #spanish-reading-quiz-title) { scroll-margin-block: .4rem; }
+.spanish-reader .spanish-reading-option { margin: 0; }
