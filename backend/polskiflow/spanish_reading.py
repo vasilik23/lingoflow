@@ -1629,7 +1629,9 @@ def spanish_reading_detail(request, reading_id):
     level_suffix = f"?level={selected_level}" if selected_level else ""
     catalogue = [item for item in READINGS if not selected_level or item.level == selected_level]
     index = next(i for i, item in enumerate(catalogue) if item.id == reading.id)
-    next_reading = catalogue[index + 1] if index + 1 < len(catalogue) else None
+    # Stay in the displayed catalogue and skip completed texts, including on a second pass.
+    candidates = catalogue[index + 1:] + catalogue[:index]
+    next_reading = next((item for item in candidates if item.id not in done_ids), None)
     next_reading_data = None
     if next_reading:
         next_loc = next_reading.localized()
