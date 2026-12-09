@@ -131,7 +131,7 @@
   var textBox = document.querySelector("[data-es-speech-text]");
   var rateButtons = root.querySelectorAll("[data-es-speech-rate]");
   var rateGroup = root.querySelector(".spanish-reading-rate");
-  var disclosure = root.closest(".spanish-reading-reread");
+  var disclosure = root.closest("details");
   var speech = window.speechSynthesis;
   var Utterance = window.SpeechSynthesisUtterance;
   var rate = 1;
