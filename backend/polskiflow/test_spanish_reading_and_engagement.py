@@ -405,3 +405,29 @@ class TodayStreakAndIntroQuizTests(TestCase):
                 self.assertIn("slow", urls)
                 self.assertTrue((audio_dir / f"{reading.id}-normal.mp3").is_file())
                 self.assertTrue((audio_dir / f"{reading.id}-slow.mp3").is_file())
+
+    @override_settings(STUDY_LANGUAGE_SWITCH_ENABLED=True, SPANISH_CAFE_PILOT_OPEN_TO_LEARNERS=True)
+    def test_spanish_reading_renders_clickable_glossary_words_and_popup(self):
+        self.client.cookies[ACCESS_COOKIE] = "token-es-click"
+        user = _es_user()
+        with patch("polskiflow.auth.authenticate_access_token", return_value=user):
+            res = self.client.get("/learn/es/reading/a1-en-el-cafe/")
+            self.assertEqual(res.status_code, 200)
+            self.assertContains(res, "data-es-word-popup")
+            self.assertContains(res, 'class="es-glossary-word"')
+            self.assertContains(res, 'data-es-term="la cuenta"')
+
+    @override_settings(STUDY_LANGUAGE_SWITCH_ENABLED=True, SPANISH_CAFE_PILOT_OPEN_TO_LEARNERS=True)
+    def test_spanish_lesson_completion_renders_drill_and_reading_bridge(self):
+        self.client.cookies[ACCESS_COOKIE] = "token-es-bridge"
+        user = _es_user()
+        with (
+            patch("polskiflow.auth.authenticate_access_token", return_value=user),
+            patch("polskiflow.study_review_store.load_study_rows", return_value={}),
+            patch("polskiflow.study_review_store.finish_study_lesson", return_value=None),
+        ):
+            res = self.client.post("/learn/es/a1/restaurant/?phase=write", {"action": "finish"}, follow=True)
+            self.assertEqual(res.status_code, 200)
+            self.assertContains(res, "data-spanish-lesson-bridge")
+            self.assertContains(res, 'href="/practice/es/interactive/a1-restaurant/"')
+            self.assertContains(res, "data-bridge-reading")

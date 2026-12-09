@@ -765,6 +765,22 @@ def _render(
         and settings.SPANISH_CAFE_PILOT_OPEN_TO_LEARNERS and active_code(request.supabase_user) == "es"
     )
     followup = _completion_followup(request, lesson) if compact_completion else None
+    lesson_bridge = None
+    if compact_completion:
+        from polskiflow.spanish_lessons import interface_language
+        from polskiflow.spanish_reading import READINGS, completed_reading_ids
+        lang = interface_language()
+        done_readings = completed_reading_ids(request)
+        same_level = [r for r in READINGS if r.level == lesson.level]
+        target_reading = next((r for r in same_level if r.id not in done_readings), same_level[0] if same_level else None)
+        drill_labels = {"ru": "Интерактив по уроку", "pl": "Ćwiczenie do lekcji", "en": "Lesson drill"}
+        reading_labels = {"ru": "Чтение", "pl": "Czytanie", "en": "Reading"}
+        lesson_bridge = {
+            "drill_url": reverse("spanish-interactive-practice", args=[lesson.id]),
+            "drill_label": drill_labels.get(lang, drill_labels["ru"]),
+            "reading_url": reverse("spanish-reading-detail", kwargs={"reading_id": target_reading.id}) if target_reading else "",
+            "reading_label": f"{reading_labels.get(lang, reading_labels['ru'])} · {target_reading.title_es}" if target_reading else "",
+        }
     vocab_items = []
     if not is_vocab_review and labels.get("vocab"):
         vocab_local = _read_vocab_local(request, owner_key)
@@ -799,6 +815,7 @@ def _render(
         "review_ready": review_ready,
         "spaced_review": settings.SPANISH_SPACED_REVIEW_ENABLED,
         "completion_followup": followup,
+        "lesson_bridge": lesson_bridge,
         "practice_review": practice_review,
         "navigation_section_override": "practice" if practice_review else "",
         "start_url": _url(lesson),
