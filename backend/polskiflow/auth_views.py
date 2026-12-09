@@ -993,8 +993,10 @@ def practice_hub(request: HttpRequest) -> HttpResponse:
         if followup and not followup['passed']:
             recommendation = {'title': 'Повторить аудирование B2' if followup['due'] else followup['title'],
                               'href': followup['repeat_href'] if followup['due'] else followup['href']}
+    from polskiflow.practice_drills import drill_copy
     return _no_store(render(request, "practice.html", {
         "exclude_remote_work": "remote-work" in excluded_topics,
+        "drill_copy": drill_copy(),
         "recommendation": recommendation,
         "polish_repeat_count": _combined_repeat_count(due_words, mistake_count, mistakes),
         "polish_due_words": due_words,

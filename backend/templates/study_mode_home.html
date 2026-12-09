@@ -39,6 +39,18 @@
         {% include 'components/icon.html' with name='chevron' %}
       </a>
     {% endif %}
+    <div class="practice-quick-links spanish-quick-drills">
+      <a class="practice-tile" href="{{ study_state.pairs_url }}" data-practice-pairs-link>
+        <span class="practice-tile-icon" aria-hidden="true">{% include 'components/icon.html' with name='words' %}</span>
+        <strong>{{ study_state.pairs_label }}</strong>
+        <span class="practice-tile-direction" aria-hidden="true">{% include 'components/icon.html' with name='chevron' %}</span>
+      </a>
+      <a class="practice-tile" href="{{ study_state.shadowing_url }}" data-practice-shadowing-link>
+        <span class="practice-tile-icon" aria-hidden="true">{% include 'components/icon.html' with name='audio' %}</span>
+        <strong>{{ study_state.shadowing_label }}</strong>
+        <span class="practice-tile-direction" aria-hidden="true">{% include 'components/icon.html' with name='chevron' %}</span>
+      </a>
+    </div>
     {% if interactive and practice_view == "exercises" %}
       {% include "partials/spanish_interactive_catalog.html" %}
     {% else %}

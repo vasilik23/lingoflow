@@ -31,6 +31,7 @@ def navigation_section(route):
         route.startswith("b1-") or route.startswith("dictionary-practice") or route in {
             "practice-hub", "listening-practice", "writing-practice", "interaction-practice",
             "diagnostic", "mistake-notebook", "mistake-practice",
+            "practice-pairs", "practice-shadowing", "spanish-mistakes",
         }
     ):
         return "practice"
