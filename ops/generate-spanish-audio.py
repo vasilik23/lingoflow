@@ -28,8 +28,29 @@ def main():
         from piper_tts import PiperVoice, SynthesisConfig
     except ImportError:
         from piper import PiperVoice, SynthesisConfig
-    sys.path.insert(0, str(ROOT / "backend"))
-    from polskiflow.spanish_lessons import LESSONS
+    try:
+        sys.path.insert(0, str(ROOT / "backend"))
+        from polskiflow.spanish_lessons import LESSONS
+
+        lessons_data = [(l.id, list(l.dialogue_es), l.phrase) for l in LESSONS]
+    except ImportError:
+        backend_python = ROOT / "backend/.venv/bin/python"
+        dump = subprocess.check_output(
+            [
+                str(backend_python),
+                "-c",
+                (
+                    "import json, os, sys; sys.path.insert(0, 'backend'); "
+                    "os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'polskiflow.settings'); "
+                    "import django; django.setup(); "
+                    "from polskiflow.spanish_lessons import LESSONS; "
+                    "print(json.dumps([(l.id, list(l.dialogue_es), l.phrase) for l in LESSONS]))"
+                ),
+            ],
+            cwd=str(ROOT),
+            text=True,
+        )
+        lessons_data = json.loads(dump)
 
     voice = PiperVoice.load(str(model))
     audio_dir = ROOT / "backend/polskiflow/learning/static/polskiflow/audio/spanish"
@@ -53,13 +74,13 @@ def main():
     if not options.missing_only:
         metadata["phrases"] = {}
     jobs = [
-        ("phrases", lesson.id, f"{lesson.id}-phrase", (lesson.phrase,))
-        for lesson in LESSONS
+        ("phrases", lesson_id, f"{lesson_id}-phrase", (phrase,))
+        for lesson_id, _, phrase in lessons_data
     ]
     if not options.phrases_only:
         jobs = [
-            ("dialogues", lesson.id, lesson.id, lesson.dialogue_es)
-            for lesson in LESSONS
+            ("dialogues", lesson_id, lesson_id, tuple(dialogue_es))
+            for lesson_id, dialogue_es, _ in lessons_data
         ] + jobs
     if options.missing_only:
         jobs = [
@@ -68,6 +89,12 @@ def main():
             or list(job[3]) != metadata[job[0]][job[1]].get("lines")
             or not all((audio_dir / f"{job[2]}-{speed}.mp3").exists() for speed in ("normal", "slow"))
         ]
+    import shutil
+    ffmpeg_bin = shutil.which("ffmpeg")
+    if not ffmpeg_bin:
+        import imageio_ffmpeg
+        ffmpeg_bin = imageio_ffmpeg.get_ffmpeg_exe()
+
     with tempfile.TemporaryDirectory() as work:
         for group, lesson_id, stem, lines in jobs:
             wav = Path(work) / "clip.wav"
@@ -82,7 +109,7 @@ def main():
             for speed, tempo in (("normal", "1.0"), ("slow", "0.76")):
                 out = audio_dir / f"{stem}-{speed}.mp3"
                 subprocess.run([
-                    "ffmpeg", "-v", "error", "-y", "-i", str(wav), "-af",
+                    ffmpeg_bin, "-v", "error", "-y", "-i", str(wav), "-af",
                     f"atempo={tempo},alimiter=limit=0.90:level=false", "-ar", "22050",
                     "-ac", "1", "-codec:a", "libmp3lame", "-b:a", "40k", str(out),
                 ], check=True)
@@ -93,9 +120,9 @@ def main():
             metadata[group][lesson_id] = {"lines": list(lines), "clips": paths}
     for group in ("dialogues", "phrases"):
         metadata[group] = {
-            lesson.id: metadata[group][lesson.id]
-            for lesson in LESSONS
-            if lesson.id in metadata[group]
+            lesson_id: metadata[group][lesson_id]
+            for lesson_id, _, _ in lessons_data
+            if lesson_id in metadata[group]
         }
     manifest_path.write_text(json.dumps(metadata, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 

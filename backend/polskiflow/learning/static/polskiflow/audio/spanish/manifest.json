@@ -86,6 +86,118 @@
         }
       }
     },
+    "a1-restaurant": {
+      "lines": [
+        "Buenas tardes. ¿Qué van a tomar?",
+        "Para mí, el menú del día y agua sin gas, por favor."
+      ],
+      "clips": {
+        "normal": {
+          "file": "a1-restaurant-normal.mp3",
+          "sha256": "320ccfe98c59129093ae03a4d70be1eed83d33fd97ec1d4e9e761aa5e1f5f400"
+        },
+        "slow": {
+          "file": "a1-restaurant-slow.mp3",
+          "sha256": "41d3fa032b14f935261a560166f4a6e236492eea309f1141908b876aa87390cf"
+        }
+      }
+    },
+    "a1-hotel": {
+      "lines": [
+        "Hola, buenas tardes. Tengo una reserva a nombre de Ana.",
+        "Perfecto, aquí tiene la llave de la habitación doscientos tres."
+      ],
+      "clips": {
+        "normal": {
+          "file": "a1-hotel-normal.mp3",
+          "sha256": "50b1598bec303e0c354eb87b3002869d2ebe21d0d28a66ef24043578673847d3"
+        },
+        "slow": {
+          "file": "a1-hotel-slow.mp3",
+          "sha256": "79f09fb83ca55e087de5149fec0a0cc41023253ff0ad103c4131fcf2c7c14bc7"
+        }
+      }
+    },
+    "a1-pharmacy": {
+      "lines": [
+        "Buenos días. Necesito algo para el dolor de cabeza.",
+        "Claro, puede tomar estas pastillas cada ocho horas."
+      ],
+      "clips": {
+        "normal": {
+          "file": "a1-pharmacy-normal.mp3",
+          "sha256": "3aae955c32b7888a81f12ac6a3635d8c6940b22644da189c2c898e9373fa4eb3"
+        },
+        "slow": {
+          "file": "a1-pharmacy-slow.mp3",
+          "sha256": "8cfc5d208200d6b553c7702de08a49143af76f4a7b01ed50d29109437ab63e7b"
+        }
+      }
+    },
+    "a1-family": {
+      "lines": [
+        "¿Tienes hermanos?",
+        "Sí, tengo una hermana mayor. Vive en Valencia con su marido."
+      ],
+      "clips": {
+        "normal": {
+          "file": "a1-family-normal.mp3",
+          "sha256": "d2a50f9a954cd2397ab07d3f6850ee1d096e12aeaff372b7486e7465c93e8bc6"
+        },
+        "slow": {
+          "file": "a1-family-slow.mp3",
+          "sha256": "693ca584376277079d5c7c67c0de2866c684e3e29a60740e25725f4e1089e04c"
+        }
+      }
+    },
+    "a1-weather-plans": {
+      "lines": [
+        "¿Qué tiempo hace hoy?",
+        "Hace sol y calor. Por la tarde vamos al parque."
+      ],
+      "clips": {
+        "normal": {
+          "file": "a1-weather-plans-normal.mp3",
+          "sha256": "a85394b26211fd0147618cd681926d8f1ac3db35c4b04cca7970960986f04104"
+        },
+        "slow": {
+          "file": "a1-weather-plans-slow.mp3",
+          "sha256": "68ddae730ec925076c1f853995beff9e120c8afea4e787d588e59ab5c1f43103"
+        }
+      }
+    },
+    "a1-taxi-airport": {
+      "lines": [
+        "Hola. Al aeropuerto, por favor. ¿Cuánto tardamos?",
+        "Unos veinte minutos, si no hay mucho tráfico."
+      ],
+      "clips": {
+        "normal": {
+          "file": "a1-taxi-airport-normal.mp3",
+          "sha256": "1feea6b9414467d4de77d52631a61ead3f65ac45c9d1aeed015ce87b2e9dcade"
+        },
+        "slow": {
+          "file": "a1-taxi-airport-slow.mp3",
+          "sha256": "5a9293a77c27f1c5c4ccf9a27980a268283a98333c463fda7bb79a029d7a7976"
+        }
+      }
+    },
+    "a1-numbers-prices": {
+      "lines": [
+        "Son catorce euros con cincuenta. ¿Paga con tarjeta?",
+        "Sí, con tarjeta, por favor. ¿Me da el recibo?"
+      ],
+      "clips": {
+        "normal": {
+          "file": "a1-numbers-prices-normal.mp3",
+          "sha256": "bd8544260d8fb4277e3cfaac1225e89094d8005e38962de6bb0ca7b3f4603d71"
+        },
+        "slow": {
+          "file": "a1-numbers-prices-slow.mp3",
+          "sha256": "04bcf3819da2bd865dab5e362f2f9bff6ade5dff79511d5c69f866cc1dc602f7"
+        }
+      }
+    },
     "a2-reschedule": {
       "lines": [
         "¿Podemos cambiar la reunión? El martes tengo cita con el médico.",
@@ -528,6 +640,111 @@
         "slow": {
           "file": "time-transport-phrase-slow.mp3",
           "sha256": "ce1ffd4dbcedf08209cb175da2b03d8f28c1fa1bb5aeec497bcf000307877995"
+        }
+      }
+    },
+    "a1-restaurant": {
+      "lines": [
+        "La cuenta, por favor."
+      ],
+      "clips": {
+        "normal": {
+          "file": "a1-restaurant-phrase-normal.mp3",
+          "sha256": "7aa50d687df4dbcf4098bd58934f64a76929a8a1504895b9a1d98da08fd9428c"
+        },
+        "slow": {
+          "file": "a1-restaurant-phrase-slow.mp3",
+          "sha256": "8cabd6efb62ce99a3e135e1733624026a36f0501997164d7f06cd0370b37f1c5"
+        }
+      }
+    },
+    "a1-hotel": {
+      "lines": [
+        "Tengo una reserva a mi nombre."
+      ],
+      "clips": {
+        "normal": {
+          "file": "a1-hotel-phrase-normal.mp3",
+          "sha256": "b6a4251ebe31f3f6dd4eb56b5b16e730bb8d0199d1f7e73900ce5957502fc71b"
+        },
+        "slow": {
+          "file": "a1-hotel-phrase-slow.mp3",
+          "sha256": "f00bf971c380f8cdcec4324b5a562fcbb93c6fcc44a5e7cd4c60de882d7e0703"
+        }
+      }
+    },
+    "a1-pharmacy": {
+      "lines": [
+        "Necesito algo para el dolor de cabeza."
+      ],
+      "clips": {
+        "normal": {
+          "file": "a1-pharmacy-phrase-normal.mp3",
+          "sha256": "087eb48d4063ef0a5f5bbd6037d82273e3a92d22d61fd9166229da1b81b2eb14"
+        },
+        "slow": {
+          "file": "a1-pharmacy-phrase-slow.mp3",
+          "sha256": "6d1d8e600377d97e07b618676e4d06821713452c7a3b3f3b03c40b99c9245305"
+        }
+      }
+    },
+    "a1-family": {
+      "lines": [
+        "Tengo una hermana mayor."
+      ],
+      "clips": {
+        "normal": {
+          "file": "a1-family-phrase-normal.mp3",
+          "sha256": "39ec52bc76c2a012e1d119fdfcc3c71f4f6ba8768ee19f44b4a2c4b3e8eea335"
+        },
+        "slow": {
+          "file": "a1-family-phrase-slow.mp3",
+          "sha256": "904b0af43449acf1c5ea53420189c85f075bbb7465a3ad5d95905d70126fce23"
+        }
+      }
+    },
+    "a1-weather-plans": {
+      "lines": [
+        "Hoy hace sol."
+      ],
+      "clips": {
+        "normal": {
+          "file": "a1-weather-plans-phrase-normal.mp3",
+          "sha256": "fa980c539093fa90ca2b104cc3c377858d3538cac1a3d5a06a1ddcdf7b8f370e"
+        },
+        "slow": {
+          "file": "a1-weather-plans-phrase-slow.mp3",
+          "sha256": "fb6828f8fda6b0ecef3511120b55292e9f2a0c6acff9a643727111f62c9be870"
+        }
+      }
+    },
+    "a1-taxi-airport": {
+      "lines": [
+        "Al aeropuerto, por favor."
+      ],
+      "clips": {
+        "normal": {
+          "file": "a1-taxi-airport-phrase-normal.mp3",
+          "sha256": "4090aa10a980a5d3bbbcb4af0b616bf6a1b68c1f3ce1f093b8fc7d36eb2fed59"
+        },
+        "slow": {
+          "file": "a1-taxi-airport-phrase-slow.mp3",
+          "sha256": "e5d775482fde2d4af98a83fb1e1b1674978da33bbdd0097aab3e713bc1cb6def"
+        }
+      }
+    },
+    "a1-numbers-prices": {
+      "lines": [
+        "¿Puedo pagar con tarjeta?"
+      ],
+      "clips": {
+        "normal": {
+          "file": "a1-numbers-prices-phrase-normal.mp3",
+          "sha256": "5881e08c8ec2be17da7439fd87dede3909fe5c6106f354c3651580ea73b2ec1a"
+        },
+        "slow": {
+          "file": "a1-numbers-prices-phrase-slow.mp3",
+          "sha256": "5cd00aa05c2260c2efa7da81449233967ac0a76b1f76b5413bf690c320fcbda9"
         }
       }
     },
