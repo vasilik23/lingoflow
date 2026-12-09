@@ -4,9 +4,9 @@
     {% include 'components/icon.html' with name='book' %}<span>{% translate "Курс" %}</span>
   </a>
   <a href="{% url 'spanish-reading-library' %}{% if explicit_level %}?level={{ explicit_level }}{% endif %}"{% if active == "reading" %} aria-current="page"{% endif %} data-spanish-reading-entry>
-    {% include 'components/icon.html' with name='reading' %}<span>{% translate "Чтение" %}</span>
+    {% include 'components/icon.html' with name='reading' %}<span>{% if reading_label %}{{ reading_label }}{% else %}{% translate "Чтение" %}{% endif %}</span>
   </a>
   <a href="{% url 'spanish-diagnostic' %}"{% if active == "diagnostic" %} aria-current="page"{% endif %} data-spanish-diagnostic-entry>
-    {% include 'components/icon.html' with name='target' %}<span>{% translate "Карта навыков" %}</span>
+    {% include 'components/icon.html' with name='target' %}<span>{% if diagnostic_label %}{{ diagnostic_label }}{% else %}{% translate "Карта навыков" %}{% endif %}</span>
   </a>
 </nav>

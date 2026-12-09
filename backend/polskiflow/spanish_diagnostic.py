@@ -165,47 +165,59 @@ QUESTIONS: tuple[DiagnosticQuestion, ...] = (
 COPY = {
     "ru": {
         "title": "Диагностика испанского",
+        "nav_reading": "Чтение",
+        "nav_diagnostic": "Уровень",
         "eyebrow": "ES · A1–B2",
-        "lead": "Ответь на 8 коротких вопросов, чтобы подобрать комфортный стартовый уровень (A1–B2).",
+        "lead": "8 вопросов, чтобы подобрать уровень курса.",
         "submit": "Определить уровень",
         "retry": "Пройти ещё раз",
         "result_title": "Рекомендуемый уровень: {level}",
         "score_line": "Верных ответов: {score} из {total}",
         "open_level": "Открыть уровень {level}",
         "disclaimer": "Это учебный ориентир курса LingoFlow, а не официальный экзамен или сертификат CEFR.",
-        "missing": "Ответь на все 8 вопросов, чтобы получить рекомендацию уровня.",
+        "missing": "Остались вопросы без ответа.",
         "correct_label": "Верно",
         "wrong_label": "Правильный ответ:",
+        "review_answers": "Разбор ответов",
+        "jump_missing": "К первому пропущенному вопросу",
         "back": "К урокам испанского",
     },
     "pl": {
         "title": "Diagnostyka hiszpańskiego",
+        "nav_reading": "Czytanie",
+        "nav_diagnostic": "Poziom",
         "eyebrow": "ES · A1–B2",
-        "lead": "Odpowiedz na 8 krótkich pytań, aby dobrać wygodny poziom startowy (A1–B2).",
+        "lead": "8 pytań, aby dobrać poziom kursu.",
         "submit": "Sprawdź poziom",
         "retry": "Rozwiąż ponownie",
         "result_title": "Rekomendowany poziom: {level}",
         "score_line": "Poprawne odpowiedzi: {score} z {total}",
         "open_level": "Otwórz poziom {level}",
         "disclaimer": "To orientacyjna wskazówka kursu LingoFlow, a nie oficjalny certyfikat CEFR.",
-        "missing": "Odpowiedz na wszystkie 8 pytań, aby otrzymać rekomendację poziomu.",
+        "missing": "Nie wszystkie pytania mają odpowiedź.",
         "correct_label": "Dobrze",
         "wrong_label": "Poprawna odpowiedź:",
+        "review_answers": "Omówienie odpowiedzi",
+        "jump_missing": "Przejdź do pierwszego pominiętego pytania",
         "back": "Do lekcji hiszpańskiego",
     },
     "en": {
         "title": "Spanish level check",
+        "nav_reading": "Reading",
+        "nav_diagnostic": "Level check",
         "eyebrow": "ES · A1–B2",
-        "lead": "Answer 8 short questions to find the most comfortable starting level (A1–B2).",
+        "lead": "8 questions to find your course level.",
         "submit": "Check my level",
         "retry": "Take again",
         "result_title": "Recommended level: {level}",
         "score_line": "Correct answers: {score} of {total}",
         "open_level": "Open level {level}",
         "disclaimer": "This is a LingoFlow study estimate, not an official CEFR exam or certificate.",
-        "missing": "Answer all 8 questions to get a level recommendation.",
+        "missing": "Some questions are unanswered.",
         "correct_label": "Correct",
         "wrong_label": "Correct answer:",
+        "review_answers": "Review answers",
+        "jump_missing": "Go to the first unanswered question",
         "back": "Back to Spanish lessons",
     },
 }
@@ -261,17 +273,16 @@ def spanish_diagnostic(request: HttpRequest) -> HttpResponse:
 
     selected: dict[str, int] = {}
     result = None
-    missing_error = False
+    first_missing = None
 
     if request.method == "POST":
         for q in QUESTIONS:
             raw = request.POST.get(q.id)
-            if raw is not None and raw.isdigit():
-                idx = int(raw)
-                if 0 <= idx < len(q.options):
-                    selected[q.id] = idx
+            valid = {str(idx): idx for idx in range(len(q.options))}
+            if raw in valid:
+                selected[q.id] = valid[raw]
         if len(selected) < len(QUESTIONS):
-            missing_error = True
+            first_missing = next(q.id for q in QUESTIONS if q.id not in selected)
         else:
             raw_result = evaluate_spanish_diagnostic(selected)
             rec = raw_result["recommended_level"]
@@ -312,7 +323,7 @@ def spanish_diagnostic(request: HttpRequest) -> HttpResponse:
             "copy": copy,
             "questions": questions,
             "result": result,
-            "missing_error": missing_error,
+            "first_missing": first_missing,
             "back_url": reverse("learn-hub"),
         },
     )

@@ -1,0 +1,56 @@
+.spanish-diagnostic-shell { max-width: 46rem; margin-inline: auto; }
+.spanish-diagnostic-shell .practice-screen-header { margin-block-end: .65rem; }
+.spanish-diagnostic-shell :is(.spanish-diagnostic-form, .spanish-diagnostic-result) {
+  padding: clamp(.85rem, 3vw, 1.25rem);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.spanish-diagnostic-lead { margin: 0 0 .85rem; }
+.diagnostic-question { border: 0; min-width: 0; margin: 0 0 1rem; padding: 0; }
+.diagnostic-question + .diagnostic-question { border-block-start: 1px solid var(--line); }
+.diagnostic-question legend { max-width: 100%; padding: 0 .35rem 0 0; font-weight: 720; }
+.diagnostic-question legend .pill { font-size: .73rem; }
+.diagnostic-sentence { margin: .35rem 0 .5rem; font-weight: 650; }
+.diagnostic-options { display: grid; gap: .35rem; }
+.diagnostic-option {
+  display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center;
+  gap: .55rem; min-height: 44px; margin: 0; padding: .35rem .65rem;
+  border: 1px solid var(--control-border); border-radius: var(--radius-control);
+  background: var(--surface-soft); cursor: pointer;
+}
+.diagnostic-option:has(input:checked) {
+  border-color: var(--primary); background: var(--primary-soft);
+}
+.diagnostic-option:focus-within { outline: 2px solid var(--primary); outline-offset: 2px; }
+.diagnostic-option input { margin: 0; accent-color: var(--primary); scroll-margin-block: 4.5rem; }
+.spanish-diagnostic-error { margin-block: 0 .8rem; }
+.spanish-diagnostic-error p { margin: 0 0 .25rem; }
+.spanish-diagnostic-result h2 { margin: 0 0 .35rem; }
+.spanish-diagnostic-result h2 + p { margin: 0; }
+.spanish-diagnostic-actions { margin-block: .6rem; }
+.spanish-diagnostic-note { margin: .65rem 0 0; font-size: .86rem; }
+.spanish-diagnostic-review { margin-block-start: .85rem; }
+.diagnostic-review-list { margin: 0; padding: .25rem .75rem .75rem 2rem; }
+.diagnostic-review-list li + li { border-block-start: 1px solid var(--line); padding-block-start: .65rem; }
+.diagnostic-review-list li > p { margin-block: .35rem; }
+@media (max-width: 420px) {
+  .spanish-diagnostic-shell .practice-screen-header { grid-template-columns: auto minmax(0, 1fr); }
+  .spanish-diagnostic-shell .practice-screen-icon { display: none; }
+}
+.spanish-diagnostic-shell .spanish-learn-tabs {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-block-end: .65rem;
+}
+.spanish-diagnostic-shell .spanish-learn-tabs a {
+  justify-content: center; padding-inline: .35rem; min-height: 44px;
+}
+.spanish-diagnostic-shell .spanish-diagnostic-lead,
+.spanish-diagnostic-shell .spanish-diagnostic-error { font-size: .85rem; line-height: 1.4; }
+.diagnostic-question legend, .diagnostic-sentence { font-size: .92rem; line-height: 1.35; }
+@media (max-width: 420px) {
+  .spanish-diagnostic-shell .spanish-learn-tabs .ui-icon { display: none; }
+}
+.spanish-diagnostic-shell .spanish-learn-tabs a {
+  font-size: .8rem; line-height: 1.2;
+}
+.spanish-diagnostic-shell .spanish-learn-tabs a span { overflow-wrap: normal; }
