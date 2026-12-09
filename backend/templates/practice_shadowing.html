@@ -1,0 +1,155 @@
+{% extends "server_translated_base.html" %}
+{% load i18n %}
+{% block title %}{{ copy.shadowing_title }} · LingoFlow{% endblock %}
+{% block body_class %}exercise-screen{% if study_lang == "es" %} exercise-screen-es{% endif %}{% endblock %}
+{% block content %}
+<div class="lesson-shell shadowing-shell">
+  {% include "partials/practice_screen_header.html" with title=copy.shadowing_title eyebrow=level icon="audio" back_url=practice_url back_label=copy.back %}
+
+  <nav class="listening-level-switcher" aria-label="{{ copy.shadowing_title }}">
+    {% for lvl in levels %}
+      <a class="compact-button{% if lvl != level %} secondary{% endif %}" href="?level={{ lvl }}"{% if lvl == level %} aria-current="page"{% endif %}>{{ lvl }}</a>
+    {% endfor %}
+  </nav>
+
+  <section class="card shadowing-card" data-shadowing-player
+           data-start-label="{{ copy.shadowing_start }}"
+           data-pause-label="{{ copy.shadowing_pause }}"
+           data-repeat-label="{{ copy.shadowing_repeat }}"
+           data-done-label="{{ copy.shadowing_done }}">
+    <div class="shadowing-top">
+      <strong data-shadowing-counter>1 / {{ items|length }}</strong>
+      <div class="shadowing-speed" role="group">
+        <button type="button" class="compact-button secondary" data-shadowing-rate="1" aria-pressed="true">{{ copy.speed_normal }}</button>
+        <button type="button" class="compact-button secondary" data-shadowing-rate="0.8" aria-pressed="false">{{ copy.speed_slow }}</button>
+      </div>
+    </div>
+
+    <div class="shadowing-stage">
+      <p class="shadowing-term" lang="{{ study_lang }}" data-shadowing-term>{% if items %}{{ items.0.term }}{% endif %}</p>
+      <p class="muted shadowing-translation" data-shadowing-translation>{% if items %}{{ items.0.translation }}{% endif %}</p>
+      <p class="shadowing-status" role="status" data-shadowing-status></p>
+    </div>
+
+    <div class="shadowing-controls">
+      <button type="button" class="compact-button" data-shadowing-toggle>{{ copy.shadowing_start }}</button>
+      <button type="button" class="compact-button secondary" data-shadowing-replay>{{ copy.shadowing_replay }}</button>
+      <button type="button" class="compact-button secondary" data-shadowing-next>{{ copy.shadowing_next }} {% include 'components/icon.html' with name='arrow' %}</button>
+    </div>
+  </section>
+  <script type="application/json" id="shadowing-items-data">{{ items_json|safe }}</script>
+</div>
+{% endblock %}
+{% block scripts %}
+{{ block.super }}
+<script>
+(function () {
+  var root = document.querySelector("[data-shadowing-player]");
+  var dataEl = document.getElementById("shadowing-items-data");
+  if (!root || !dataEl) return;
+  var items = [];
+  try { items = JSON.parse(dataEl.textContent || "[]"); } catch (_) {}
+  if (!items.length) return;
+
+  var counterEl = root.querySelector("[data-shadowing-counter]");
+  var termEl = root.querySelector("[data-shadowing-term]");
+  var transEl = root.querySelector("[data-shadowing-translation]");
+  var statusEl = root.querySelector("[data-shadowing-status]");
+  var toggleBtn = root.querySelector("[data-shadowing-toggle]");
+  var replayBtn = root.querySelector("[data-shadowing-replay]");
+  var nextBtn = root.querySelector("[data-shadowing-next]");
+  var rateButtons = root.querySelectorAll("[data-shadowing-rate]");
+
+  var idx = 0;
+  var running = false;
+  var rate = 1;
+  var audio = null;
+  var timer = null;
+
+  function render() {
+    var item = items[idx];
+    if (!item) return;
+    counterEl.textContent = (idx + 1) + " / " + items.length;
+    termEl.textContent = item.term;
+    transEl.textContent = item.translation;
+  }
+
+  function stopMedia() {
+    if (timer) { clearTimeout(timer); timer = null; }
+    if (audio) { audio.onended = null; audio.onerror = null; audio.pause(); audio = null; }
+  }
+
+  function setRunning(state) {
+    running = state;
+    toggleBtn.textContent = running ? root.getAttribute("data-pause-label") : root.getAttribute("data-start-label");
+  }
+
+  function playCurrent(autoAdvance) {
+    stopMedia();
+    render();
+    var item = items[idx];
+    var src = (rate < 1 && item.audio_slow) ? item.audio_slow : item.audio_normal;
+    statusEl.textContent = "";
+    if (!src) return;
+    audio = new Audio(src);
+    if (rate < 1 && item.audio_slow === item.audio_normal) audio.playbackRate = 0.8;
+    audio.onended = function () {
+      if (!autoAdvance || !running) return;
+      var left = 3;
+      statusEl.textContent = root.getAttribute("data-repeat-label") + " · " + left;
+      function tick() {
+        if (!running) return;
+        left -= 1;
+        if (left > 0) {
+          statusEl.textContent = root.getAttribute("data-repeat-label") + " · " + left;
+          timer = setTimeout(tick, 1000);
+        } else if (idx + 1 < items.length) {
+          idx += 1;
+          playCurrent(true);
+        } else {
+          setRunning(false);
+          statusEl.textContent = root.getAttribute("data-done-label");
+          if (window.LingoFlowSound) window.LingoFlowSound.play("complete");
+        }
+      }
+      timer = setTimeout(tick, 1000);
+    };
+    var p = audio.play();
+    if (p && typeof p.catch === "function") p.catch(function () { setRunning(false); });
+  }
+
+  rateButtons.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      rate = parseFloat(btn.getAttribute("data-shadowing-rate")) || 1;
+      rateButtons.forEach(function (b) { b.setAttribute("aria-pressed", String(b === btn)); });
+    });
+  });
+
+  toggleBtn.addEventListener("click", function () {
+    if (running) {
+      stopMedia();
+      setRunning(false);
+      statusEl.textContent = "";
+    } else {
+      if (idx >= items.length - 1 && statusEl.textContent === root.getAttribute("data-done-label")) idx = 0;
+      setRunning(true);
+      playCurrent(true);
+    }
+  });
+
+  replayBtn.addEventListener("click", function () {
+    playCurrent(running);
+  });
+
+  nextBtn.addEventListener("click", function () {
+    idx = (idx + 1) % items.length;
+    playCurrent(running);
+  });
+
+  window.addEventListener("pagehide", function () {
+    stopMedia();
+    setRunning(false);
+  });
+})();
+</script>
+{% endblock %}

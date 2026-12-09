@@ -353,6 +353,7 @@ def spanish_study_state(request):
     from polskiflow.spanish_lessons import interface_language
     from polskiflow.spanish_reading import READINGS, completed_reading_ids
     from polskiflow.spanish_mistakes import load_spanish_mistakes, mistake_copy
+    from polskiflow.practice_drills import drill_copy
     from polskiflow.adaptive_plan import build_spanish_adaptive_recommendation
 
     interactive_done = completed_interactive_keys(request, account_rows)
@@ -420,6 +421,10 @@ def spanish_study_state(request):
         "mistake_count": len(load_spanish_mistakes(request)),
         "mistakes_url": reverse("spanish-mistakes"),
         "mistakes_label": mistake_copy()["title"],
+        "pairs_url": reverse("practice-pairs"),
+        "pairs_label": drill_copy()["pairs_title"],
+        "shadowing_url": reverse("practice-shadowing"),
+        "shadowing_label": drill_copy()["shadowing_title"],
         "phrases_to_save": [lesson for lesson in lessons if lesson["completed"] and not lesson["due"]],
         "due_lessons": due_all,
         "upcoming_lessons": upcoming_all,
