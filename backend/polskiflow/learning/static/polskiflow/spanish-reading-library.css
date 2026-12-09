@@ -35,3 +35,5 @@
 .spanish-reading-completed-chevron .ui-icon { width: 1.05rem; height: 1.05rem; }
 .spanish-reading-completed[open] .spanish-reading-completed-chevron { transform: rotate(90deg); }
 .spanish-reading-completed > .spanish-reading-grid { margin-block-start: .55rem; }
+.spanish-reading-completed .spanish-reading-card { scroll-margin-block: .75rem; }
+.spanish-reading-completed .spanish-reading-card:target { border-color: var(--primary); }

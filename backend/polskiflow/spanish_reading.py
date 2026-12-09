@@ -3,6 +3,7 @@
 from dataclasses import dataclass
 from datetime import date
 import json
+from urllib.parse import urlencode
 
 from django.conf import settings
 from django.http import Http404
@@ -1518,6 +1519,11 @@ def learn_reading_summary(request, remote=None) -> dict | None:
     }
 
 
+def _reading_query(level: str, **context: str) -> str:
+    params = {"level": level, **context} if level else context
+    return "?" + urlencode(params) if params else ""
+
+
 @never_cache
 @require_browser_user
 @require_safe
@@ -1533,20 +1539,24 @@ def spanish_reading_library(request):
         selected_level = ""
     copy = _copy()
     done_ids = completed_reading_ids(request)
-    level_suffix = f"?level={selected_level}" if selected_level else ""
+    level_suffix = _reading_query(selected_level)
     items = []
     for reading in READINGS:
         if selected_level and reading.level != selected_level:
             continue
         loc = reading.localized()
+        completed = reading.id in done_ids
+        item_query = _reading_query(selected_level, from_read="1") if completed else level_suffix
         items.append({
             **loc,
-            "completed": reading.id in done_ids,
-            "url": reverse("spanish-reading-detail", kwargs={"reading_id": reading.id}) + level_suffix,
+            "completed": completed,
+            "url": reverse("spanish-reading-detail", kwargs={"reading_id": reading.id}) + item_query,
         })
     unread_items = [item for item in items if not item["completed"]]
     completed_items = [item for item in items if item["completed"]]
     visible_completed = len(completed_items)
+    return_card = request.GET.get("at", "")
+    open_completed = not unread_items or any(item["id"] == return_card for item in completed_items)
     return render(request, "spanish_reading_library.html", {
         "copy": copy,
         "levels": LEVELS,
@@ -1555,6 +1565,7 @@ def spanish_reading_library(request):
         "readings": items,
         "unread_items": unread_items,
         "completed_items": completed_items,
+        "open_completed": open_completed,
         "completed_count": visible_completed,
         "total_count": len(items),
         "progress_label": copy["progress"].format(completed=visible_completed, total=len(items)),
@@ -1579,6 +1590,7 @@ def spanish_reading_detail(request, reading_id):
     localized = reading.localized()
     done_ids = completed_reading_ids(request)
     completed = reading.id in done_ids
+    from_read = completed and request.GET.get("from_read") == "1"
 
     submitted = False
     missing_answers = False
@@ -1633,7 +1645,14 @@ def spanish_reading_detail(request, reading_id):
     selected_level = request.GET.get("level", "").strip().upper()
     if selected_level != reading.level:
         selected_level = ""
-    level_suffix = f"?level={selected_level}" if selected_level else ""
+    level_suffix = _reading_query(selected_level)
+    detail_suffix = _reading_query(selected_level, from_read="1") if from_read else level_suffix
+    library_url = reverse("spanish-reading-library") + level_suffix
+    if from_read:
+        library_url = (
+            reverse("spanish-reading-library") + _reading_query(selected_level, at=reading.id)
+            + f"#reading-card-{reading.id}"
+        )
     catalogue = [item for item in READINGS if not selected_level or item.level == selected_level]
     index = next(i for i, item in enumerate(catalogue) if item.id == reading.id)
     # Stay in the displayed catalogue and skip completed texts, including on a second pass.
@@ -1668,12 +1687,12 @@ def spanish_reading_detail(request, reading_id):
         "missing_answers": missing_answers,
         "passed": passed,
         "score_banner": score_banner,
-        "retry_url": request.path + level_suffix,
+        "retry_url": request.path + detail_suffix,
         "results": results,
         "incorrect_results": [item for item in results if not item["is_correct"]],
         "correct_results": [item for item in results if item["is_correct"]],
         "next_reading": next_reading_data,
-        "library_url": reverse("spanish-reading-library") + level_suffix,
+        "library_url": library_url,
         "learn_url": reverse("learn-hub") + level_suffix,
         "navigation_section_override": "learn",
     })

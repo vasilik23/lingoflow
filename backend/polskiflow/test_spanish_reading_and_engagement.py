@@ -1,4 +1,5 @@
 from datetime import date
+from html import escape
 from unittest.mock import patch
 
 from django.test import TestCase, override_settings
@@ -65,11 +66,15 @@ class SpanishReadingTests(TestCase):
                     self.assertContains(response, 'class="pill is-done"', count=count)
                     item = visible[0]
                     target = f"/learn/es/reading/{item.id}/" + (f"?level={level}" if level else "")
-                    self.assertContains(response, f'href="{target}" aria-labelledby="reading-title-{item.id}"')
+                    if reading_storage_key(item.id) in rows:
+                        target += "&from_read=1" if level else "?from_read=1"
+                    self.assertContains(response, f'href="{escape(target)}" aria-labelledby="reading-title-{item.id}"')
                     detail = self.client.get(target)
                     self.assertEqual(detail.status_code, 200)
                     suffix = f"?level={level}" if level else ""
-                    self.assertContains(detail, f'href="/learn/es/reading/{suffix}"')
+                    if reading_storage_key(item.id) in rows:
+                        suffix += ("&" if level else "?") + f"at={item.id}#reading-card-{item.id}"
+                    self.assertContains(detail, f'href="/learn/es/reading/{escape(suffix)}"')
 
     def test_library_prioritizes_unread_and_keeps_completed_texts_reachable(self):
         a1 = [reading.id for reading in READINGS if reading.level == "A1"]
@@ -92,7 +97,30 @@ class SpanishReadingTests(TestCase):
                 else:
                     self.assertContains(response, "data-spanish-reading-completed open>")
                     self.assertFalse(response.context["unread_items"])
-                self.assertContains(response, f'href="/learn/es/reading/{reading_id}/?level=A1"')
+                self.assertContains(response, f'href="/learn/es/reading/{reading_id}/?level=A1&amp;from_read=1"')
+
+    def test_return_from_completed_reading_restores_card_after_quiz_and_retry(self):
+        item, unread = [reading for reading in READINGS if reading.level == "A1"]
+        key = reading_storage_key(item.id)
+        rows = {key: StudyRow(lesson_id=key, completed_on=date(2026, 12, 8))}
+        path = f"/learn/es/reading/{item.id}/?level=A1&from_read=1"
+        return_url = f"/learn/es/reading/?level=A1&at={item.id}#reading-card-{item.id}"
+        with self._login(_es_user()), patch("polskiflow.study_review_store.load_study_rows", return_value=rows):
+            read = self.client.get(path)
+            self.assertContains(read, f'href="{escape(return_url)}"')
+            self.assertContains(read, f'action="{escape(path)}"')
+            wrong = {f"q_{q.id}": (q.correct + 1) % len(q.options) for q in item.questions}
+            result = self.client.post(path, wrong)
+            self.assertContains(result, f'href="{escape(return_url)}"')
+            self.assertContains(result, f'href="{escape(path)}&amp;attempt=retry#spanish-reading-quiz-title"')
+            restored = self.client.get(return_url.split("#")[0])
+            self.assertContains(restored, "data-spanish-reading-completed open>")
+            self.assertContains(restored, f'id="reading-card-{item.id}"')
+            self.assertContains(self.client.get(f"/learn/es/reading/?level=A1&at={unread.id}"),
+                                "data-spanish-reading-completed>")
+            unread_detail = self.client.get(f"/learn/es/reading/{unread.id}/?level=A1&from_read=1")
+            self.assertContains(unread_detail, 'href="/learn/es/reading/?level=A1"')
+            self.assertNotContains(unread_detail, "from_read=1")
 
     def test_library_redirects_polish_mode_and_404_on_unknown_reading(self):
         with self._login(_pl_user()):
