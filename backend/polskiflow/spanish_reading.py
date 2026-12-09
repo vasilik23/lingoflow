@@ -275,6 +275,464 @@ READINGS: tuple[SpanishReading, ...] = (
         ),
     ),
     SpanishReading(
+        id="a1-en-el-cafe",
+        level="A1",
+        read_minutes=2,
+        title_es="Desayuno en la cafetería",
+        titles={
+            "ru": "Завтрак в кафе",
+            "pl": "Śniadanie w kawiarni",
+            "en": "Breakfast at the café",
+        },
+        summaries={
+            "ru": "Утренний заказ кофе с тостом и оплата в маленьком испанском кафе.",
+            "pl": "Poranne zamówienie kawy z tostem i płatność w małej hiszpańskiej kawiarni.",
+            "en": "Ordering morning coffee and toast and paying at a small Spanish café.",
+        },
+        paragraphs=(
+            "Cada mañana voy a la cafetería de la esquina antes del trabajo. El camarero se llama Luis y siempre es muy amable.",
+            "Hoy pido un café con leche, un zumo de naranja y una tostada con tomate. Todo llega en cinco minutos y huele muy bien.",
+            "Cuando termino, pido la cuenta. Son cuatro euros con cincuenta. Pago con tarjeta, doy las gracias y salgo hacia el metro.",
+        ),
+        glossary=(
+            ("la esquina", "угол (улицы)", "róg (ulicy)", "street corner"),
+            ("el camarero", "официант", "kelner", "waiter"),
+            ("un zumo de naranja", "апельсиновый сок", "sok pomarańczowy", "orange juice"),
+            ("una tostada con tomate", "тост с томатом", "tost z pomidorem", "toast with tomato"),
+            ("la cuenta", "счёт", "rachunek", "the bill"),
+        ),
+        questions=(
+            ReadingQuestion(
+                id="q1",
+                prompt={
+                    "ru": "Что автор заказывает на завтрак?",
+                    "pl": "Co autor zamawia na śniadanie?",
+                    "en": "What does the author order for breakfast?",
+                },
+                options=(
+                    "Café con leche, zumo de naranja y tostada con tomate",
+                    "Té verde y un bocadillo de queso",
+                    "Solo un café solo",
+                ),
+                correct=0,
+                explanation={
+                    "ru": "Во втором абзаце: «pido un café con leche, un zumo de naranja y una tostada con tomate».",
+                    "pl": "W drugim akapicie: «pido un café con leche, un zumo de naranja y una tostada con tomate».",
+                    "en": "In the second paragraph: «pido un café con leche, un zumo de naranja y una tostada con tomate».",
+                },
+            ),
+            ReadingQuestion(
+                id="q2",
+                prompt={
+                    "ru": "Сколько стоит завтрак?",
+                    "pl": "Ile kosztuje śniadanie?",
+                    "en": "How much does breakfast cost?",
+                },
+                options=("Tres euros", "Cuatro euros con cincuenta", "Seis euros"),
+                correct=1,
+                explanation={
+                    "ru": "В тексте указано: «Son cuatro euros con cincuenta» (4,50 евро).",
+                    "pl": "W tekście podano: «Son cuatro euros con cincuenta» (4,50 euro).",
+                    "en": "The text states: «Son cuatro euros con cincuenta» (€4.50).",
+                },
+            ),
+            ReadingQuestion(
+                id="q3",
+                prompt={
+                    "ru": "Как автор оплачивает счёт?",
+                    "pl": "Jak autor płaci rachunek?",
+                    "en": "How does the author pay the bill?",
+                },
+                options=("En efectivo", "Con tarjeta", "Por transferencia"),
+                correct=1,
+                explanation={
+                    "ru": "«Pago con tarjeta» — автор платит банковской картой.",
+                    "pl": "«Pago con tarjeta» — autor płaci kartą.",
+                    "en": "«Pago con tarjeta» — the author pays by card.",
+                },
+            ),
+        ),
+    ),
+    SpanishReading(
+        id="a1-mi-familia",
+        level="A1",
+        read_minutes=2,
+        title_es="Mi familia y nuestra casa",
+        titles={
+            "ru": "Моя семья и наш дом",
+            "pl": "Moja rodzina i nasz dom",
+            "en": "My family and our home",
+        },
+        summaries={
+            "ru": "Короткий рассказ о родителях, сестре и уютной квартире рядом с парком.",
+            "pl": "Krótka opowieść o rodzicach, siostrze i przytulnym mieszkaniu obok parku.",
+            "en": "A short story about parents, a sister, and a cosy flat near a park.",
+        },
+        paragraphs=(
+            "Me llamo Sofía y vivo en Sevilla con mis padres y mi hermana menor, Clara. Nuestro piso no es muy grande, pero tiene mucha luz.",
+            "Mi madre es profesora en un colegio cercano y mi padre trabaja en una oficina. Clara estudia en la universidad y vuelve a casa por la tarde.",
+            "Los domingos comemos todos juntos en el salón y luego damos un paseo por el parque con nuestro perro, Coco.",
+        ),
+        glossary=(
+            ("hermana menor", "младшая сестра", "młodsza siostra", "younger sister"),
+            ("el piso", "квартира", "mieszkanie", "flat / apartment"),
+            ("tiene mucha luz", "очень светлая", "ma dużo światła", "gets lots of light"),
+            ("el salón", "гостиная", "salon", "living room"),
+            ("dar un paseo", "прогуляться", "pójść na spacer", "to go for a walk"),
+        ),
+        questions=(
+            ReadingQuestion(
+                id="q1",
+                prompt={
+                    "ru": "Где живёт София?",
+                    "pl": "Gdzie mieszka Sofía?",
+                    "en": "Where does Sofía live?",
+                },
+                options=("En Madrid", "En Sevilla", "En Bilbao"),
+                correct=1,
+                explanation={
+                    "ru": "В первом предложении: «Me llamo Sofía y vivo en Sevilla».",
+                    "pl": "W pierwszym zdaniu: «Me llamo Sofía y vivo en Sevilla».",
+                    "en": "In the first sentence: «Me llamo Sofía y vivo en Sevilla».",
+                },
+            ),
+            ReadingQuestion(
+                id="q2",
+                prompt={
+                    "ru": "Кем работает мама Софии?",
+                    "pl": "Kim z zawodu jest mama Sofíi?",
+                    "en": "What is Sofía's mother's job?",
+                },
+                options=("Es médica", "Es profesora", "Es cocinera"),
+                correct=1,
+                explanation={
+                    "ru": "«Mi madre es profesora en un colegio cercano» — она учительница.",
+                    "pl": "«Mi madre es profesora en un colegio cercano» — jest nauczycielką.",
+                    "en": "«Mi madre es profesora en un colegio cercano» — she is a teacher.",
+                },
+            ),
+            ReadingQuestion(
+                id="q3",
+                prompt={
+                    "ru": "Что семья делает по воскресеньям после обеда?",
+                    "pl": "Co rodzina robi w niedziele po obiedzie?",
+                    "en": "What does the family do on Sundays after lunch?",
+                },
+                options=(
+                    "Da un paseo por el parque con su perro",
+                    "Va al cine en el centro",
+                    "Viaja en tren a la playa",
+                ),
+                correct=0,
+                explanation={
+                    "ru": "«Luego damos un paseo por el parque con nuestro perro, Coco» — идут гулять в парк с собакой.",
+                    "pl": "«Luego damos un paseo por el parque con nuestro perro, Coco» — idą na spacer do parku z psem.",
+                    "en": "«Luego damos un paseo por el parque con nuestro perro, Coco» — they walk in the park with their dog.",
+                },
+            ),
+        ),
+    ),
+    SpanishReading(
+        id="a1-en-el-hotel",
+        level="A1",
+        read_minutes=2,
+        title_es="Llegada al hotel",
+        titles={
+            "ru": "Заселение в отель",
+            "pl": "Przyjazd do hotelu",
+            "en": "Arriving at the hotel",
+        },
+        summaries={
+            "ru": "Регистрация на ресепшене, получение ключа и вопросы о Wi-Fi и завтраке.",
+            "pl": "Zameldowanie na recepcji, odbiór klucza i pytania o Wi-Fi oraz śniadanie.",
+            "en": "Checking in at reception, getting the key, and asking about Wi-Fi and breakfast.",
+        },
+        paragraphs=(
+            "Llego al hotel a las cinco de la tarde con mi maleta. En la recepción digo mi nombre y enseño el pasaporte.",
+            "La recepcionista me da la llave de la habitación trescientos diez, en la tercera planta. También me escribe la clave del wifi en un papel.",
+            "Pregunto a qué hora es el desayuno. Me responde que el comedor abre de siete y media a diez. Subo en el ascensor para descansar un poco.",
+        ),
+        glossary=(
+            ("la maleta", "чемодан", "walizka", "suitcase"),
+            ("enseñar el pasaporte", "показать паспорт", "pokazać paszport", "to show the passport"),
+            ("la tercera planta", "третий этаж", "trzecie piętro", "third floor"),
+            ("la clave del wifi", "пароль от Wi-Fi", "hasło do Wi-Fi", "Wi-Fi password"),
+            ("el ascensor", "лифт", "winda", "lift / elevator"),
+        ),
+        questions=(
+            ReadingQuestion(
+                id="q1",
+                prompt={
+                    "ru": "На каком этаже находится номер?",
+                    "pl": "Na którym piętrze znajduje się pokój?",
+                    "en": "Which floor is the room on?",
+                },
+                options=("En la primera planta", "En la segunda planta", "En la tercera planta"),
+                correct=2,
+                explanation={
+                    "ru": "«Habitación trescientos diez, en la tercera planta» — на третьем этаже.",
+                    "pl": "«Habitación trescientos diez, en la tercera planta» — na trzecim piętrze.",
+                    "en": "«Habitación trescientos diez, en la tercera planta» — on the third floor.",
+                },
+            ),
+            ReadingQuestion(
+                id="q2",
+                prompt={
+                    "ru": "Во сколько открывается столовая на завтрак?",
+                    "pl": "O której otwiera się jadalnia na śniadanie?",
+                    "en": "When does the dining room open for breakfast?",
+                },
+                options=("A las siete y media", "A las ocho y media", "A las nueve"),
+                correct=0,
+                explanation={
+                    "ru": "«El comedor abre de siete y media a diez» — с 7:30 до 10:00.",
+                    "pl": "«El comedor abre de siete y media a diez» — od 7:30 do 10:00.",
+                    "en": "«El comedor abre de siete y media a diez» — from 7:30 to 10:00.",
+                },
+            ),
+            ReadingQuestion(
+                id="q3",
+                prompt={
+                    "ru": "Что ещё записывает администратор на листке?",
+                    "pl": "Co jeszcze zapisuje recepcjonistka na kartce?",
+                    "en": "What else does the receptionist write on a piece of paper?",
+                },
+                options=("El mapa del metro", "La clave del wifi", "El precio del taxi"),
+                correct=1,
+                explanation={
+                    "ru": "«Me escribe la clave del wifi en un papel» — пароль от Wi-Fi.",
+                    "pl": "«Me escribe la clave del wifi en un papel» — hasło do Wi-Fi.",
+                    "en": "«Me escribe la clave del wifi en un papel» — the Wi-Fi password.",
+                },
+            ),
+        ),
+    ),
+    SpanishReading(
+        id="a1-el-metro",
+        level="A1",
+        read_minutes=2,
+        title_es="Un viaje en metro",
+        titles={
+            "ru": "Поездка на метро",
+            "pl": "Przejazd metrem",
+            "en": "A trip on the metro",
+        },
+        summaries={
+            "ru": "Покупка проездного на 10 поездок, пересадка и путь до музея в центре.",
+            "pl": "Zakup biletu na 10 przejazdów, przesiadka i dojazd do muzeum w centrum.",
+            "en": "Buying a 10-trip card, changing lines, and reaching a central museum.",
+        },
+        paragraphs=(
+            "Hoy quiero visitar el museo del centro. Bajo a la estación de metro cerca de mi casa y compro una tarjeta de diez viajes en la máquina.",
+            "Tomo la línea azul durante cuatro paradas. Luego cambio a la línea roja en la estación Sol. Hay bastante gente, pero el tren llega rápido.",
+            "Salgo a la calle y camino dos minutos recto. El museo está justo a la derecha, delante de una plaza muy bonita.",
+        ),
+        glossary=(
+            ("tarjeta de diez viajes", "проездной на 10 поездок", "bilet na 10 przejazdów", "10-trip travel card"),
+            ("cuatro paradas", "четыре остановки", "cztery przystanki", "four stops"),
+            ("cambiar de línea", "сделать пересадку на другую линию", "przesiąść się na inną linię", "to change lines"),
+            ("todo recto", "прямо", "prosto", "straight ahead"),
+            ("a la derecha", "справа / направо", "po prawej / w prawo", "on the right"),
+        ),
+        questions=(
+            ReadingQuestion(
+                id="q1",
+                prompt={
+                    "ru": "Какой билет покупает автор в автомате?",
+                    "pl": "Jaki bilet kupuje autor w automacie?",
+                    "en": "Which ticket does the author buy from the machine?",
+                },
+                options=("Un billete sencillo", "Una tarjeta de diez viajes", "Un abono anual"),
+                correct=1,
+                explanation={
+                    "ru": "«Compro una tarjeta de diez viajes en la máquina» — карту на 10 поездок.",
+                    "pl": "«Compro una tarjeta de diez viajes en la máquina» — kartę na 10 przejazdów.",
+                    "en": "«Compro una tarjeta de diez viajes en la máquina» — a 10-trip card.",
+                },
+            ),
+            ReadingQuestion(
+                id="q2",
+                prompt={
+                    "ru": "На какой станции автор пересаживается на красную линию?",
+                    "pl": "Na której stacji autor przesiada się na czerwoną linię?",
+                    "en": "At which station does the author change to the red line?",
+                },
+                options=("En Sol", "En Atocha", "En Retiro"),
+                correct=0,
+                explanation={
+                    "ru": "«Cambio a la línea roja en la estación Sol» — на станции Sol.",
+                    "pl": "«Cambio a la línea roja en la estación Sol» — na stacji Sol.",
+                    "en": "«Cambio a la línea roja en la estación Sol» — at Sol station.",
+                },
+            ),
+            ReadingQuestion(
+                id="q3",
+                prompt={
+                    "ru": "Где находится музей после выхода из метро?",
+                    "pl": "Gdzie znajduje się muzeum po wyjściu z metra?",
+                    "en": "Where is the museum after leaving the metro?",
+                },
+                options=("A la izquierda", "A la derecha, delante de una plaza", "Detrás del aeropuerto"),
+                correct=1,
+                explanation={
+                    "ru": "«El museo está justo a la derecha, delante de una plaza» — справа, напротив площади.",
+                    "pl": "«El museo está justo a la derecha, delante de una plaza» — po prawej, naprzeciwko placu.",
+                    "en": "«El museo está justo a la derecha, delante de una plaza» — on the right, opposite a square.",
+                },
+            ),
+        ),
+    ),
+    SpanishReading(
+        id="a1-el-tiempo",
+        level="A1",
+        read_minutes=2,
+        title_es="Un sábado de sol",
+        titles={
+            "ru": "Солнечная суббота",
+            "pl": "Słoneczna sobota",
+            "en": "A sunny Saturday",
+        },
+        summaries={
+            "ru": "Планы друзей на тёплый выходной: прогулка в парке, обед на террасе и кино.",
+            "pl": "Plany przyjaciół na ciepły weekend: spacer w parku, obiad na tarasie i kino.",
+            "en": "Friends' plans for a warm day off: a park walk, lunch on a terrace, and cinema.",
+        },
+        paragraphs=(
+            "Hoy es sábado y hace un tiempo estupendo. Hace sol, el cielo está azul y no hace nada de viento.",
+            "Por la mañana quedo con mi amigo Mateo en el parque. Caminamos una hora y tomamos un café frío en una terraza.",
+            "Por la noche refresca un poco, así que llevo una chaqueta ligera. Vamos al cine a las ocho para ver una comedia española.",
+        ),
+        glossary=(
+            ("hace un tiempo estupendo", "стоит замечательная погода", "jest wspaniała pogoda", "the weather is great"),
+            ("quedar con un amigo", "встретиться с другом", "umówić się z przyjacielem", "to meet up with a friend"),
+            ("una terraza", "летняя веранда / терраса", "ogródek / taras", "outdoor terrace"),
+            ("refresca un poco", "немного свежеет / прохладнее", "robi się trochę chłodniej", "it cools down a bit"),
+            ("una chaqueta ligera", "лёгкая куртка", "lekka kurtka", "a light jacket"),
+        ),
+        questions=(
+            ReadingQuestion(
+                id="q1",
+                prompt={
+                    "ru": "Какая погода утром в субботу?",
+                    "pl": "Jaka jest pogoda w sobotę rano?",
+                    "en": "What is the weather like on Saturday morning?",
+                },
+                options=("Llueve mucho", "Hace sol y no hace viento", "Hace mucho frío y nieva"),
+                correct=1,
+                explanation={
+                    "ru": "«Hace sol, el cielo está azul y no hace nada de viento» — солнечно и без ветра.",
+                    "pl": "«Hace sol, el cielo está azul y no hace nada de viento» — słonecznie i bez wiatru.",
+                    "en": "«Hace sol, el cielo está azul y no hace nada de viento» — sunny with no wind.",
+                },
+            ),
+            ReadingQuestion(
+                id="q2",
+                prompt={
+                    "ru": "Почему автор берёт с собой лёгкую куртку?",
+                    "pl": "Dlaczego autor bierze ze sobą lekką kurtkę?",
+                    "en": "Why does the author bring a light jacket?",
+                },
+                options=("Porque por la noche refresca un poco", "Porque va a la montaña", "Porque trabaja en una oficina fría"),
+                correct=0,
+                explanation={
+                    "ru": "«Por la noche refresca un poco, así que llevo una chaqueta ligera» — вечером становится прохладнее.",
+                    "pl": "«Por la noche refresca un poco, así que llevo una chaqueta ligera» — wieczorem robi się chłodniej.",
+                    "en": "«Por la noche refresca un poco, así que llevo una chaqueta ligera» — it cools down in the evening.",
+                },
+            ),
+            ReadingQuestion(
+                id="q3",
+                prompt={
+                    "ru": "Во сколько друзья идут в кино?",
+                    "pl": "O której godzinie przyjaciele idą do kina?",
+                    "en": "What time do the friends go to the cinema?",
+                },
+                options=("A las seis", "A las ocho", "A las diez"),
+                correct=1,
+                explanation={
+                    "ru": "«Vamos al cine a las ocho» — в восемь вечера.",
+                    "pl": "«Vamos al cine a las ocho» — o ósmej wieczorem.",
+                    "en": "«Vamos al cine a las ocho» — at eight o'clock.",
+                },
+            ),
+        ),
+    ),
+    SpanishReading(
+        id="a1-la-farmacia",
+        level="A1",
+        read_minutes=2,
+        title_es="En la farmacia del barrio",
+        titles={
+            "ru": "В аптеке у дома",
+            "pl": "W osiedlowej aptece",
+            "en": "At the neighborhood pharmacy",
+        },
+        summaries={
+            "ru": "Простой визит в аптеку за таблетками от головной боли и советы фармацевта.",
+            "pl": "Prosta wizyta w aptece po tabletki na ból głowy i rady farmaceuty.",
+            "en": "A simple pharmacy visit for headache tablets and the pharmacist's advice.",
+        },
+        paragraphs=(
+            "Hoy me duele un poco la cabeza después de trabajar todo el día con el ordenador. Voy a la farmacia que está al lado de mi casa.",
+            "Le digo a la farmacéutica que necesito algo suave para el dolor de cabeza. Ella me recomienda unas pastillas y me explica cómo tomarlas.",
+            "Tengo que tomar una pastilla con un vaso de agua después de cenar y descansar bien. Le doy las gracias y pago seis euros.",
+        ),
+        glossary=(
+            ("me duele la cabeza", "у меня болит голова", "boli mnie głowa", "I have a headache"),
+            ("el ordenador", "компьютер", "komputer", "computer"),
+            ("algo suave", "что-нибудь лёгкое / мягкое", "coś łagodnego", "something mild"),
+            ("un vaso de agua", "стакан воды", "szklanka wody", "a glass of water"),
+            ("después de cenar", "после ужина", "po kolacji", "after dinner"),
+        ),
+        questions=(
+            ReadingQuestion(
+                id="q1",
+                prompt={
+                    "ru": "Почему автор идёт в аптеку?",
+                    "pl": "Dlaczego autor idzie do apteki?",
+                    "en": "Why does the author go to the pharmacy?",
+                },
+                options=("Porque le duele la cabeza", "Porque tiene tos", "Porque necesita crema solar"),
+                correct=0,
+                explanation={
+                    "ru": "«Hoy me duele un poco la cabeza» — у автора болит голова.",
+                    "pl": "«Hoy me duele un poco la cabeza» — autora boli głowa.",
+                    "en": "«Hoy me duele un poco la cabeza» — the author has a headache.",
+                },
+            ),
+            ReadingQuestion(
+                id="q2",
+                prompt={
+                    "ru": "Когда нужно принять таблетку?",
+                    "pl": "Kiedy należy wziąć tabletkę?",
+                    "en": "When should the tablet be taken?",
+                },
+                options=("Antes del desayuno", "Después de cenar con un vaso de agua", "Por la mañana sin agua"),
+                correct=1,
+                explanation={
+                    "ru": "«Tomar una pastilla con un vaso de agua después de cenar» — после ужина со стаканом воды.",
+                    "pl": "«Tomar una pastilla con un vaso de agua después de cenar» — po kolacji ze szklanką wody.",
+                    "en": "«Tomar una pastilla con un vaso de agua después de cenar» — after dinner with a glass of water.",
+                },
+            ),
+            ReadingQuestion(
+                id="q3",
+                prompt={
+                    "ru": "Сколько стоят таблетки?",
+                    "pl": "Ile kosztują tabletki?",
+                    "en": "How much do the tablets cost?",
+                },
+                options=("Cuatro euros", "Seis euros", "Diez euros"),
+                correct=1,
+                explanation={
+                    "ru": "«Pago seis euros» — шесть евро.",
+                    "pl": "«Pago seis euros» — sześć euro.",
+                    "en": "«Pago seis euros» — six euros.",
+                },
+            ),
+        ),
+    ),
+    SpanishReading(
         id="a2-fin-de-semana",
         level="A2",
         read_minutes=3,

@@ -42,6 +42,114 @@
         }
       }
     },
+    "a1-en-el-cafe": {
+      "lines": [
+        "Desayuno en la cafetería",
+        "Cada mañana voy a la cafetería de la esquina antes del trabajo. El camarero se llama Luis y siempre es muy amable.",
+        "Hoy pido un café con leche, un zumo de naranja y una tostada con tomate. Todo llega en cinco minutos y huele muy bien.",
+        "Cuando termino, pido la cuenta. Son cuatro euros con cincuenta. Pago con tarjeta, doy las gracias y salgo hacia el metro."
+      ],
+      "clips": {
+        "normal": {
+          "file": "a1-en-el-cafe-normal.mp3",
+          "sha256": "99bc399927b24c9ce08a61016089b76c923748f2f22ce12b1b0addb2e222c6b0"
+        },
+        "slow": {
+          "file": "a1-en-el-cafe-slow.mp3",
+          "sha256": "59f7c761ad3450cf189b82218e427995fdf981a238a5536730ffb2fa8c6852bd"
+        }
+      }
+    },
+    "a1-mi-familia": {
+      "lines": [
+        "Mi familia y nuestra casa",
+        "Me llamo Sofía y vivo en Sevilla con mis padres y mi hermana menor, Clara. Nuestro piso no es muy grande, pero tiene mucha luz.",
+        "Mi madre es profesora en un colegio cercano y mi padre trabaja en una oficina. Clara estudia en la universidad y vuelve a casa por la tarde.",
+        "Los domingos comemos todos juntos en el salón y luego damos un paseo por el parque con nuestro perro, Coco."
+      ],
+      "clips": {
+        "normal": {
+          "file": "a1-mi-familia-normal.mp3",
+          "sha256": "bafde640b238be0d8983c5c7df8426bcc62cc8022f941ca417e87d562a6ad517"
+        },
+        "slow": {
+          "file": "a1-mi-familia-slow.mp3",
+          "sha256": "1e38dd4bcf853cb4893d2ccfe28856808f7e25696c58465389fa49f8f06fcd67"
+        }
+      }
+    },
+    "a1-en-el-hotel": {
+      "lines": [
+        "Llegada al hotel",
+        "Llego al hotel a las cinco de la tarde con mi maleta. En la recepción digo mi nombre y enseño el pasaporte.",
+        "La recepcionista me da la llave de la habitación trescientos diez, en la tercera planta. También me escribe la clave del wifi en un papel.",
+        "Pregunto a qué hora es el desayuno. Me responde que el comedor abre de siete y media a diez. Subo en el ascensor para descansar un poco."
+      ],
+      "clips": {
+        "normal": {
+          "file": "a1-en-el-hotel-normal.mp3",
+          "sha256": "70cbbeddfba321df6a6116aa6ac5991c95cd1f92d0cb56b01b2532864eaace3d"
+        },
+        "slow": {
+          "file": "a1-en-el-hotel-slow.mp3",
+          "sha256": "f2d782838c08690d33b358f69a377a07de0f06595cf4abb80dab1757647b593d"
+        }
+      }
+    },
+    "a1-el-metro": {
+      "lines": [
+        "Un viaje en metro",
+        "Hoy quiero visitar el museo del centro. Bajo a la estación de metro cerca de mi casa y compro una tarjeta de diez viajes en la máquina.",
+        "Tomo la línea azul durante cuatro paradas. Luego cambio a la línea roja en la estación Sol. Hay bastante gente, pero el tren llega rápido.",
+        "Salgo a la calle y camino dos minutos recto. El museo está justo a la derecha, delante de una plaza muy bonita."
+      ],
+      "clips": {
+        "normal": {
+          "file": "a1-el-metro-normal.mp3",
+          "sha256": "6fccc5a6c5a70a9fafcebb6f13addaeb18d6339a4fe9002380596b4fc8cef7f6"
+        },
+        "slow": {
+          "file": "a1-el-metro-slow.mp3",
+          "sha256": "3a694a51b826c02376d84974e2e478528005f768e9c90f838d2431e8b7bc8a35"
+        }
+      }
+    },
+    "a1-el-tiempo": {
+      "lines": [
+        "Un sábado de sol",
+        "Hoy es sábado y hace un tiempo estupendo. Hace sol, el cielo está azul y no hace nada de viento.",
+        "Por la mañana quedo con mi amigo Mateo en el parque. Caminamos una hora y tomamos un café frío en una terraza.",
+        "Por la noche refresca un poco, así que llevo una chaqueta ligera. Vamos al cine a las ocho para ver una comedia española."
+      ],
+      "clips": {
+        "normal": {
+          "file": "a1-el-tiempo-normal.mp3",
+          "sha256": "51f0a934ba185d6227b2c0ed1057e9246fcf581ec70e05864742d3a8916176b7"
+        },
+        "slow": {
+          "file": "a1-el-tiempo-slow.mp3",
+          "sha256": "b6920baa125a0add9f0cb0674581081dfe12050c0c66b03a28924a8001f9cf05"
+        }
+      }
+    },
+    "a1-la-farmacia": {
+      "lines": [
+        "En la farmacia del barrio",
+        "Hoy me duele un poco la cabeza después de trabajar todo el día con el ordenador. Voy a la farmacia que está al lado de mi casa.",
+        "Le digo a la farmacéutica que necesito algo suave para el dolor de cabeza. Ella me recomienda unas pastillas y me explica cómo tomarlas.",
+        "Tengo que tomar una pastilla con un vaso de agua después de cenar y descansar bien. Le doy las gracias y pago seis euros."
+      ],
+      "clips": {
+        "normal": {
+          "file": "a1-la-farmacia-normal.mp3",
+          "sha256": "8e3c6f64000c6baed104e88d0c6604bedcb671ed0a069fab75189e5344c95a82"
+        },
+        "slow": {
+          "file": "a1-la-farmacia-slow.mp3",
+          "sha256": "ca3d676a7dbdd2a10d80a1e9d2b2b94bcce40cbb31df867e0ae535f458a070ce"
+        }
+      }
+    },
     "a2-fin-de-semana": {
       "lines": [
         "Un fin de semana en Valencia",

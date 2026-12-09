@@ -10,7 +10,10 @@ from polskiflow.spanish_pilot import PROGRESS_COOKIE
 from polskiflow.study_review_store import StudyRow
 
 EXERCISES = {
-    "cafe": "data-phrase-builder", "a2-exchange-size": "data-phrase-builder",
+    "cafe": "data-phrase-builder", "a1-pharmacy": "data-phrase-builder", "a1-numbers-prices": "data-phrase-builder",
+    "a1-family": "data-listening-gap", "a1-weather-plans": "data-listening-gap",
+    "a1-restaurant": "data-spanish-roleplay", "a1-hotel": "data-spanish-roleplay", "a1-taxi-airport": "data-spanish-roleplay",
+    "a2-exchange-size": "data-phrase-builder",
     "a2-train-cancelled": "data-phrase-builder", "introductions": "data-listening-gap",
     "a2-weekend-plans": "data-listening-gap", "a2-hotel-luggage": "data-listening-gap",
     "directions": "data-spanish-roleplay", "a2-order-mixup": "data-spanish-roleplay",
@@ -166,8 +169,8 @@ class SpanishInteractivePracticeTests(TestCase):
     def test_next_caption_and_position_are_localized(self):
         route = reverse("spanish-interactive-practice", args=["cafe"])
         for locale, caption, position in (
-            ("pl", "Następne ćwiczenie", "Ćwiczenie 1 z 9 w tej grupie"),
-            ("en", "Next exercise", "Exercise 1 of 9 in this group"),
+            ("pl", "Następne ćwiczenie", "Ćwiczenie 1 z 11 w tej grupie"),
+            ("en", "Next exercise", "Exercise 1 of 11 in this group"),
         ):
             with self.subTest(locale=locale):
                 self.client.cookies["django_language"] = locale

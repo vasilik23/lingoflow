@@ -70,7 +70,7 @@ class SpanishA2Tests(TestCase):
         self.assertContains(catalogue_a2, 'id="study-level-A2"')
         self.assertContains(learn, 'data-spanish-learn-next', count=1)
         self.assertContains(learn, 'Начать урок')
-        self.assertEqual(len(learn.context["study_state"]["lesson_groups"]["A1"]), 5)
+        self.assertEqual(len(learn.context["study_state"]["lesson_groups"]["A1"]), 12)
         self.assertEqual([x["id"] for x in learn.context["study_state"]["lesson_groups"]["A2"]], list(A2))
         self.assertEqual(learn.context["study_state"]["next_lesson"]["id"], "cafe")
         for study_id in A2:
@@ -169,9 +169,9 @@ class SpanishA2Tests(TestCase):
         rows = {A2[-1]: StudyRow(A2[-1], completed_on=DAY)}
         with patch("polskiflow.study_review_store.load_study_rows", return_value=rows):
             for locale, a1, a2 in (
-                ("ru", "Пройдено 0 из 5 уроков", "Пройдено 1 из 11 уроков"),
-                ("pl", "Ukończono 0 z 5 lekcji", "Ukończono 1 z 11 lekcji"),
-                ("en", "0 of 5 lessons completed", "1 of 11 lessons completed"),
+                ("ru", "Пройдено 0 из 12 уроков", "Пройдено 1 из 11 уроков"),
+                ("pl", "Ukończono 0 z 12 lekcji", "Ukończono 1 z 11 lekcji"),
+                ("en", "0 of 12 lessons completed", "1 of 11 lessons completed"),
             ):
                 with self.subTest(locale=locale):
                     self.client.cookies["django_language"] = locale
@@ -180,7 +180,7 @@ class SpanishA2Tests(TestCase):
                     self.assertContains(learn, '<progress aria-labelledby="study-progress-A2" max="11" value="1"></progress>', html=True)
                     level_a1 = self.client.get(reverse("learn-hub"), {"level": "A1"})
                     self.assertContains(level_a1, a1)
-                    self.assertContains(level_a1, '<progress aria-labelledby="study-progress-A1" max="5" value="0"></progress>', html=True)
+                    self.assertContains(level_a1, '<progress aria-labelledby="study-progress-A1" max="12" value="0"></progress>', html=True)
         with patch("polskiflow.study_review_store.load_study_rows", return_value=None):
             learn = self.client.get(reverse("learn-hub"))
             self.assertNotContains(learn, "study-progress-summary")

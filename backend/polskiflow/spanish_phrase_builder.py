@@ -8,6 +8,8 @@ from polskiflow.spanish_lessons import interface_language
 EXERCISES = {
     "time-transport": (("Un billete", "de ida,", "por favor."), (1, 2, 0)),
     "cafe": (("Un café", "con", "leche,", "por favor."), (2, 0, 3, 1)),
+    "a1-pharmacy": (("Necesito", "algo para", "el dolor", "de cabeza."), (2, 0, 3, 1)),
+    "a1-numbers-prices": (("¿Puedo", "pagar", "con", "tarjeta?"), (2, 0, 3, 1)),
     "a2-exchange-size": (("¿Puedo", "cambiarlos", "por", "una talla", "más?"), (3, 1, 4, 0, 2)),
     "a2-train-cancelled": (("¿Puedo", "usar", "el mismo", "billete?"), (2, 3, 1, 0)),
     "a2-apartment-repair": (("No funciona", "la calefacción", "en el", "salón."), (2, 0, 3, 1)),

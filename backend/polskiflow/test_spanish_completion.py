@@ -67,6 +67,9 @@ class SpanishCompletionTests(TestCase):
         result = self.finish("shopping")
         self.assert_followup(result, self.path("time-transport"))
         result = self.finish("time-transport")
+        for extra_a1 in ("a1-restaurant", "a1-hotel", "a1-pharmacy", "a1-family", "a1-weather-plans", "a1-taxi-airport", "a1-numbers-prices"):
+            self.assert_followup(result, self.path(extra_a1))
+            result = self.finish(extra_a1)
         self.assert_followup(result, self.path("a2-reschedule"))
         self.assertContains(result, "Следующий урок · A2")
 

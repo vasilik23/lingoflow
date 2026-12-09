@@ -46,7 +46,7 @@ class SpanishReadingTests(TestCase):
 
             res_a1 = self.client.get("/learn/es/reading/?level=A1")
             self.assertEqual(res_a1.status_code, 200)
-            self.assertEqual(len(res_a1.context["readings"]), 2)
+            self.assertEqual(len(res_a1.context["readings"]), 8)
             self.assertTrue(all(item["level"] == "A1" for item in res_a1.context["readings"]))
 
             res_a2 = self.client.get("/learn/es/reading/?level=A2")
@@ -132,7 +132,8 @@ class SpanishReadingTests(TestCase):
                 self.assertContains(response, f'href="/learn/es/reading/{reading_id}/?level=A1&amp;from_read=1"')
 
     def test_return_from_completed_reading_restores_card_after_quiz_and_retry(self):
-        item, unread = [reading for reading in READINGS if reading.level == "A1"]
+        a1_readings = [reading for reading in READINGS if reading.level == "A1"]
+        item, unread = a1_readings[0], a1_readings[1]
         key = reading_storage_key(item.id)
         rows = {key: StudyRow(lesson_id=key, completed_on=date(2026, 12, 8))}
         path = f"/learn/es/reading/{item.id}/?level=A1&from_read=1"
