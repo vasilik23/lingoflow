@@ -2,10 +2,10 @@
 {% load i18n static %}
 {% block title %}{{ copy.title }} · LingoFlow{% endblock %}
 {% block toolbar_title %}<span>LingoFlow</span>{% endblock %}
-{% block page_styles %}<link rel="stylesheet" href="{% static 'polskiflow/spanish-diagnostic.css' %}?shell={{ pwa_shell_version }}">{% endblock %}
+{% block page_styles %}<link rel="stylesheet" href="{% static 'polskiflow/spanish-learn.css' %}?shell={{ pwa_shell_version }}"><link rel="stylesheet" href="{% static 'polskiflow/spanish-diagnostic.css' %}?shell={{ pwa_shell_version }}">{% endblock %}
 {% block content %}
 <div class="learning-shell spanish-diagnostic-shell">
-  {% include "partials/spanish_learn_navigation.html" with active="diagnostic" reading_label=copy.nav_reading diagnostic_label=copy.nav_diagnostic %}
+  {% include "partials/spanish_learn_navigation.html" with active="diagnostic" %}
   {% include "partials/practice_screen_header.html" with title=copy.title title_id="spanish-diagnostic-title" eyebrow=copy.eyebrow icon="target" back_url=back_url back_label=copy.back %}
 
   {% if result %}
