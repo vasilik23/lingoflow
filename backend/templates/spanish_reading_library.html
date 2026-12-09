@@ -15,24 +15,26 @@
     <p class="muted study-progress-summary" id="spanish-reading-progress">{{ progress_label }}</p>
   </div>
 
+  {% if unread_items %}
   <section class="spanish-reading-grid" aria-labelledby="spanish-reading-library-title">
-    {% for item in readings %}
-      <article class="card spanish-reading-card{% if item.completed %} is-completed{% endif %}" data-spanish-reading-card="{{ item.id }}">
-        <a class="spanish-reading-card-link" href="{{ item.url }}" aria-labelledby="reading-title-{{ item.id }}" aria-describedby="reading-meta-{{ item.id }} reading-summary-{{ item.id }}">
-          <div class="spanish-reading-card-copy">
-            <div class="spanish-reading-card-meta" id="reading-meta-{{ item.id }}">
-              <span class="pill">{{ item.level }}</span>
-              <span class="muted">~{{ item.read_minutes }} {{ copy.minutes }}</span>
-              {% if item.completed %}<span class="pill is-done">{{ copy.completed_badge }}</span>{% endif %}
-            </div>
-            <h2 lang="es" id="reading-title-{{ item.id }}">{{ item.title_es }}</h2>
-            <p class="spanish-reading-subtitle">{{ item.title }}</p>
-            <p class="muted spanish-reading-card-summary" id="reading-summary-{{ item.id }}">{{ item.summary }}</p>
-          </div>
-          <span class="spanish-reading-card-arrow" aria-hidden="true">{% include 'components/icon.html' with name='chevron' %}</span>
-        </a>
-      </article>
+    {% for item in unread_items %}
+      {% include "partials/spanish_reading_card.html" %}
     {% endfor %}
   </section>
+  {% endif %}
+
+  {% if completed_items %}
+  <details class="spanish-reading-completed" data-spanish-reading-completed{% if not unread_items %} open{% endif %}>
+    <summary class="spanish-reading-completed-summary">
+      <span>{{ copy.completed_texts }} <span class="muted">· {{ completed_count }}</span></span>
+      <span class="spanish-reading-completed-chevron" aria-hidden="true">{% include 'components/icon.html' with name='chevron' %}</span>
+    </summary>
+    <div class="spanish-reading-grid">
+      {% for item in completed_items %}
+        {% include "partials/spanish_reading_card.html" %}
+      {% endfor %}
+    </div>
+  </details>
+  {% endif %}
 </div>
 {% endblock %}
