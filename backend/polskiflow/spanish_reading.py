@@ -1313,6 +1313,7 @@ COPY = {
         "score_retry": "Верно {correct} из {total}. Загляни в текст и словарь и попробуй ещё раз.",
         "missing_answers": "Ответь на все вопросы, чтобы проверить понимание.",
         "correct_label": "Верно",
+        "correct_answers": "Верные ответы",
         "wrong_label": "Правильный ответ:",
         "next_reading": "Следующий текст",
         "card_cta_done": "Перечитать",
@@ -1347,6 +1348,7 @@ COPY = {
         "score_retry": "Poprawne odpowiedzi: {correct} z {total}. Sprawdź tekst i słowniczek i spróbuj ponownie.",
         "missing_answers": "Odpowiedz na wszystkie pytania, aby sprawdzić zrozumienie.",
         "correct_label": "Dobrze",
+        "correct_answers": "Poprawne odpowiedzi",
         "wrong_label": "Poprawna odpowiedź:",
         "next_reading": "Następny tekst",
         "card_cta_done": "Przeczytaj ponownie",
@@ -1381,6 +1383,7 @@ COPY = {
         "score_retry": "{correct} of {total} correct. Review the text and glossary and try again.",
         "missing_answers": "Answer all questions to check your understanding.",
         "correct_label": "Correct",
+        "correct_answers": "Correct answers",
         "wrong_label": "Correct answer:",
         "next_reading": "Next text",
         "card_cta_done": "Read again",
@@ -1591,13 +1594,15 @@ def spanish_reading_detail(request, reading_id):
         if len(selected_answers) < len(localized["questions"]):
             missing_answers = True
         else:
-            for question in localized["questions"]:
+            for number, question in enumerate(localized["questions"], start=1):
                 choice = selected_answers[question["id"]]
                 is_correct = choice == question["correct"]
                 if is_correct:
                     correct_count += 1
                 results.append({
                     **question,
+                    "number": number,
+                    "selected_text": question["options"][choice],
                     "selected": choice,
                     "is_correct": is_correct,
                     "correct_text": question["options"][question["correct"]],
@@ -1656,6 +1661,8 @@ def spanish_reading_detail(request, reading_id):
         "score_banner": score_banner,
         "retry_url": request.path + level_suffix,
         "results": results,
+        "incorrect_results": [item for item in results if not item["is_correct"]],
+        "correct_results": [item for item in results if item["is_correct"]],
         "next_reading": next_reading_data,
         "library_url": reverse("spanish-reading-library") + level_suffix,
         "learn_url": reverse("learn-hub") + level_suffix,

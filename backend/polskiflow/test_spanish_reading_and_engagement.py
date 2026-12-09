@@ -135,10 +135,35 @@ class SpanishReadingTests(TestCase):
             res = self.client.post(path, {"q_q1": "1", "q_q2": "0", "q_q3": "0"})
             self.assertFalse(res.context["passed"])
             self.assertContains(res, f'class="compact-button" href="{path}"')
-            self.assertContains(res, '<details class="exercise-support spanish-reading-review">')
+            self.assertContains(res, '<details class="exercise-support spanish-reading-review spanish-reading-mistakes" open>')
+            self.assertContains(res, "data-reading-mistake=", count=3)
+            self.assertNotContains(res, "data-reading-correct=")
             self.assertContains(res, 'href="/learn/es/reading/?level=A1"')
             self.assertNotContains(res, res.context["next_reading"]["url"])
             finish_mock.assert_not_called()
+
+    def test_reading_mistakes_show_selected_answer_and_keep_question_number(self):
+        path = "/learn/es/reading/a1-mercado/?level=A1"
+        with (
+            self._login(_es_user()),
+            patch("polskiflow.study_review_store.load_study_rows", return_value={}),
+            patch("polskiflow.study_review_store.finish_study_lesson"),
+        ):
+            result = self.client.post(path, {"q_q1": "0", "q_q2": "0", "q_q3": "1"})
+            self.assertTrue(result.context["passed"])
+            mistake, = result.context["incorrect_results"]
+            self.assertEqual(mistake["number"], 2)
+            self.assertEqual(mistake["selected_text"], mistake["options"][0])
+            self.assertEqual(mistake["correct_text"], mistake["options"][1])
+            self.assertContains(result, 'data-reading-mistake="2"', count=1)
+            self.assertContains(result, 'data-reading-correct="1"', count=1)
+            self.assertContains(result, 'data-reading-correct="3"', count=1)
+            self.assertContains(result, "Твой ответ:", count=1)
+            self.assertContains(result, "Правильный ответ:", count=1)
+            self.assertLess(result.content.index(b'data-reading-mistake='), result.content.index(b'data-reading-correct='))
+            perfect = self.client.post(path, {"q_q1": "0", "q_q2": "1", "q_q3": "1"})
+            self.assertNotContains(perfect, "spanish-reading-mistakes")
+            self.assertContains(perfect, 'data-reading-correct=', count=3)
 
     def test_reading_quiz_post_persists_completion_and_keeps_lesson_count_isolated(self):
         storage_key = reading_storage_key("a1-mercado")
