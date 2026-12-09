@@ -7,6 +7,7 @@ from django.core import signing
 from django.http import Http404
 from django.shortcuts import redirect, render
 from django.urls import reverse
+from django.utils import timezone
 from django.utils.crypto import constant_time_compare
 from django.views.decorators.cache import never_cache
 from django.views.decorators.http import require_http_methods
@@ -18,6 +19,7 @@ from polskiflow.study_mode import active_code
 MISTAKE_COOKIE = "lingoflow_es_mistakes"
 MISTAKE_SALT = "lingoflow.es.mistakes.v1"
 MISTAKE_COOKIE_MAX_AGE = 60 * 60 * 24 * 30
+MISTAKE_STORAGE_PREFIX = "es-err-"
 MAX_MISTAKES = 30
 
 COPY = {
@@ -69,6 +71,51 @@ def mistake_key(reading_id: str, question_id: str) -> str:
     return f"reading:{reading_id}:{question_id}"
 
 
+def mistake_storage_id(reading_id: str, question_id: str) -> str:
+    return f"{MISTAKE_STORAGE_PREFIX}{reading_id}-{question_id}"
+
+
+def _storage_id_to_key_map() -> dict[str, str]:
+    from polskiflow.spanish_reading import READINGS
+
+    return {
+        mistake_storage_id(reading.id, question.id): mistake_key(reading.id, question.id)
+        for reading in READINGS
+        for question in reading.questions
+    }
+
+
+def _key_to_storage_id(key: str) -> str | None:
+    parts = key.split(":", 2)
+    if len(parts) == 3 and parts[0] == "reading":
+        return mistake_storage_id(parts[1], parts[2])
+    return None
+
+
+def _account_store_key(request):
+    from polskiflow.spanish_pilot import _store_key
+
+    return _store_key(request)
+
+
+def sync_mistake_changes(request, added: list[str], removed: list[str]) -> None:
+    """Persist mistake queue deltas to Supabase study_lesson_state (0 new migrations)."""
+    store_key = _account_store_key(request)
+    if not store_key:
+        return
+    from polskiflow.study_review_store import save_study_phrase, unsave_study_phrase
+
+    today = timezone.localdate()
+    for key in added:
+        sid = _key_to_storage_id(key)
+        if sid:
+            save_study_phrase(*store_key, sid, today)
+    for key in removed:
+        sid = _key_to_storage_id(key)
+        if sid:
+            unsave_study_phrase(*store_key, sid)
+
+
 def _owner_key(request) -> str:
     user = getattr(request, "supabase_user", None)
     return str(getattr(user, "id", "") or "guest")
@@ -84,30 +131,46 @@ def _valid_keys_map() -> dict[str, tuple[object, object]]:
     return mapping
 
 
-def load_spanish_mistakes(request) -> list[str]:
-    raw = request.COOKIES.get(MISTAKE_COOKIE)
-    if not raw:
-        return []
-    try:
-        payload = signing.loads(raw, salt=MISTAKE_SALT, max_age=MISTAKE_COOKIE_MAX_AGE)
-    except signing.BadSignature:
-        return []
-    if not isinstance(payload, dict):
-        return []
-    owner = str(payload.get("owner") or "")
-    if not owner or not constant_time_compare(owner, _owner_key(request)):
-        return []
-    items = payload.get("items")
-    if not isinstance(items, list):
-        return []
+def load_spanish_mistakes(request, account_rows=None) -> list[str]:
     valid = _valid_keys_map()
     seen: list[str] = []
-    for key in items:
-        if isinstance(key, str) and key in valid and key not in seen:
-            seen.append(key)
-            if len(seen) >= MAX_MISTAKES:
-                break
-    return seen
+
+    if account_rows is None:
+        store_key = _account_store_key(request)
+        if store_key:
+            from polskiflow.study_review_store import load_study_rows
+
+            account_rows = load_study_rows(*store_key)
+
+    synced_cleared: set[str] = set()
+    if isinstance(account_rows, dict):
+        sid_map = _storage_id_to_key_map()
+        for lesson_id, row in account_rows.items():
+            if not lesson_id.startswith(MISTAKE_STORAGE_PREFIX):
+                continue
+            mapped = sid_map.get(lesson_id)
+            if not mapped or mapped not in valid:
+                continue
+            if getattr(row, "due_on", None) is not None:
+                if mapped not in seen:
+                    seen.append(mapped)
+            else:
+                synced_cleared.add(mapped)
+
+    raw = request.COOKIES.get(MISTAKE_COOKIE)
+    if raw:
+        try:
+            payload = signing.loads(raw, salt=MISTAKE_SALT, max_age=MISTAKE_COOKIE_MAX_AGE)
+        except signing.BadSignature:
+            payload = None
+        if isinstance(payload, dict):
+            owner = str(payload.get("owner") or "")
+            items = payload.get("items")
+            if owner and constant_time_compare(owner, _owner_key(request)) and isinstance(items, list):
+                for key in items:
+                    if isinstance(key, str) and key in valid and key not in seen and key not in synced_cleared:
+                        seen.append(key)
+    return seen[:MAX_MISTAKES]
 
 
 def write_spanish_mistakes(response, request, keys: list[str]) -> None:
@@ -192,6 +255,7 @@ def spanish_mistakes_view(request):
             updated_queue = list(queue)
             if is_correct and key in updated_queue:
                 updated_queue.remove(key)
+                sync_mistake_changes(request, added=[], removed=[key])
             feedback = {
                 "is_correct": is_correct,
                 "message": copy["fixed"] if is_correct else copy["still_wrong"],

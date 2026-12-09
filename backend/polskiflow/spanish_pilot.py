@@ -418,7 +418,7 @@ def spanish_study_state(request):
         "next_lesson": next_lesson,
         "next_interactive": next_interactive,
         "adaptive_recommendation": adaptive_recommendation,
-        "mistake_count": len(load_spanish_mistakes(request)),
+        "mistake_count": len(load_spanish_mistakes(request, account_rows=account_rows)),
         "mistakes_url": reverse("spanish-mistakes"),
         "mistakes_label": mistake_copy()["title"],
         "pairs_url": reverse("practice-pairs"),
