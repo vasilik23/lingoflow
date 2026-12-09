@@ -750,13 +750,12 @@ def _render(
         phase == "write" and not review_ready and settings.SPANISH_CAFE_PILOT_OPEN_TO_LEARNERS
         and active_code(request.supabase_user) == "es"
     )
-    followup = (
-        _completion_followup(request, lesson)
-        if phase == "done" and not practice_review and not review_ready and not sync_error
+    compact_completion = (
+        phase == "done" and not practice_review and not review_ready and not sync_error
         and not is_vocab_review
         and settings.SPANISH_CAFE_PILOT_OPEN_TO_LEARNERS and active_code(request.supabase_user) == "es"
-        else None
     )
+    followup = _completion_followup(request, lesson) if compact_completion else None
     vocab_items = []
     if not is_vocab_review and labels.get("vocab"):
         vocab_local = _read_vocab_local(request, owner_key)
@@ -773,6 +772,7 @@ def _render(
         "study_learn_url": learn_level_url(lesson.level),
         "compact_lesson_start": compact_lesson_start,
         "compact_writing": compact_writing,
+        "compact_completion": compact_completion,
         "phase": phase,
         "answer_feedback": answer_feedback(lesson, passed_question) if phase == "write" else "",
         "open_to_learners": settings.SPANISH_CAFE_PILOT_OPEN_TO_LEARNERS,
