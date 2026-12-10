@@ -526,3 +526,32 @@ test('checkpoint badge is shown only after account save is confirmed, and retrie
   button(ui.tree,'Назад').onPress();ui.render();
   assert.match(text(ui.tree), /Блок 1Вопросов: 1Блок освоен/);
 });
+
+test('Today only reports confirmed course navigation; stale, unscoped and failed loads do not enable B1', async () => {
+  const requests = [], modes = [];
+  const ui = harness(component('TodayScreen'), {'../lib/api': {
+    loadBootstrap() { const pending = deferred(); requests.push(pending); return pending.promise; },
+  }});
+  const pl = {profile: {study_language: 'pl'}, today: {tasks: []}, progress: {}};
+  const es = {course_id: 'es', profile: {level: 'A2'}, today: {tasks: []}, progress: {}};
+  const props = {session: {access_token: 'old'}, colors: {}, onCourseNavigationMode: value => modes.push(value)};
+  ui.render(props, ui.exports.TodayScreen);
+  ui.render({...props, session: {access_token: 'new'}});
+  requests[1].resolve(es);
+  await flush(); ui.render();
+  requests[0].resolve({...pl, course_id: 'pl'});
+  await flush(); ui.render();
+  assert.deepEqual(modes, [null, null, 'es']);
+
+  const refresh = () => ui.tree.props.refreshControl.props.onRefresh();
+  void refresh(); requests[2].resolve(pl);
+  await flush(); ui.render();
+  assert.deepEqual(modes.slice(-2), [null, null]);
+  void refresh(); requests[3].resolve({...pl, course_id: 'pl'});
+  await flush(); ui.render();
+  assert.deepEqual(modes.slice(-2), [null, 'pl']);
+  void refresh(); requests[4].reject(Error('offline'));
+  await flush(); ui.render();
+  assert.equal(modes.at(-1), null);
+  assert.match(text(ui.tree), /Не удалось загрузить план/);
+});

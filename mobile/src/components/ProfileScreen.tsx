@@ -11,7 +11,10 @@ import { PracticePreferencesCard } from './PracticePreferencesCard';
 const levels = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
 const PRIVACY_URL = 'https://lingoflow-learn.vercel.app/privacy/';
 
-export function ProfileScreen({ session, colors, onClose }: { session: Session; colors: Colors; onClose: () => void }) {
+export function ProfileScreen({ session, colors, onClose, onCourseSwitchPending }: {
+  session: Session; colors: Colors; onClose: () => void;
+  onCourseSwitchPending?: (pending: boolean) => void;
+}) {
   const [profile, setProfile] = useState<LearnerProfile | null>(null);
   const [goal, setGoal] = useState('');
   const [reminderEnabled, setReminderEnabled] = useState(false);
@@ -68,6 +71,7 @@ export function ProfileScreen({ session, colors, onClose }: { session: Session; 
     if (!profile || profile.study_language === course || courseSavingRef.current || saving
         || !profile.available_study_languages?.includes(course)) return;
     courseSavingRef.current = true;
+    onCourseSwitchPending?.(true);
     setCourseSaving(true); setError(''); setMessage('');
     try {
       const updated = await updateStudyCourse(course, session.access_token);
@@ -75,7 +79,11 @@ export function ProfileScreen({ session, colors, onClose }: { session: Session; 
         available_study_languages: updated.available_study_languages, package_courses: updated.package_courses } : null);
       setMessage(t("Язык обучения сохранён."));
     } catch { setError(t("Не удалось переключить язык обучения.")); }
-    finally { courseSavingRef.current = false; setCourseSaving(false); }
+    finally {
+      courseSavingRef.current = false;
+      onCourseSwitchPending?.(false);
+      setCourseSaving(false);
+    }
   }
 
   async function handleExportData() {
@@ -117,18 +125,18 @@ export function ProfileScreen({ session, colors, onClose }: { session: Session; 
     } finally { setDeleting(false); }
   }
 
-  // Legacy profiles omit package metadata and retain the original layout.
+  // The server advertises switchable courses independently of package availability.
   const packages = profile?.package_courses ? packageCourseOptions(profile) : [];
-  const languages = packages.length ? [
+  const languages = [
     { course_id: 'pl', title: t("Польский") }, { course_id: 'es', title: t("Испанский") }, ...packages,
-  ].filter(item => profile?.available_study_languages?.includes(item.course_id)) : [];
+  ].filter(item => profile?.available_study_languages?.includes(item.course_id));
   if (loading) return <View style={styles.center}><ActivityIndicator size="large" color={colors.primary} /><Text style={{ color: colors.muted }}>{t("Загружаем профиль…")}</Text></View>;
   return <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : undefined} style={{ flex: 1 }}><ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={styles.page}>
-    <Pressable accessibilityRole="button" onPress={onClose}><Text style={[styles.back, { color: colors.primary }]}>{t("‹ Сегодня")}</Text></Pressable>
+    <Pressable accessibilityRole="button" disabled={courseSaving} onPress={onClose}><Text style={[styles.back, { color: colors.primary }]}>{t("‹ Сегодня")}</Text></Pressable>
     <Text style={[styles.title, { color: colors.text }]}>{t("Профиль")}</Text>
     {!!error && <Text accessibilityRole="alert" style={{ color: colors.danger }}>{error}</Text>}
     {profile && <>
-      {languages.length > 0 && <View style={[styles.card, { backgroundColor: colors.surface, borderColor: colors.border }]}>
+      {languages.length > 1 && <View style={[styles.card, { backgroundColor: colors.surface, borderColor: colors.border }]}>
         <Text accessibilityRole="header" style={[styles.cardTitle, { color: colors.text }]}>{t("Язык обучения")}</Text>
         <View accessibilityRole="radiogroup" style={styles.levels}>{languages.map(item => {
           const selected = profile.study_language === item.course_id;

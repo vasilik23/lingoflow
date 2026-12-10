@@ -5,22 +5,29 @@ import type { Session } from '@supabase/supabase-js';
 import { loadBootstrap, loadLatestDraft, type ActiveBootstrapData, type CourseLessonRef, type PackageLaunch, type ReviewCourse } from '../lib/api';
 import type { Colors } from '../theme';
 
-export function TodayScreen({ session, colors, onOpenLesson, onResumeLesson, onOpenFeedback, onOpenReview, onOpenProfile, onOpenPractice, onOpenSpanishPractice, onOpenPackageLesson, onPackageMode }: { session: Session; colors: Colors; onOpenLesson: (lesson: CourseLessonRef) => void; onOpenPackageLesson?: (launch: PackageLaunch) => void; onPackageMode?: (active: boolean) => void; onResumeLesson: (launch: { lessonId: string; stepIndex: number; score: number }) => void; onOpenFeedback: () => void; onOpenReview: (course?: ReviewCourse) => void; onOpenProfile: () => void; onOpenPractice: () => void; onOpenSpanishPractice?: () => void }) {
+export type CourseNavigationMode = 'pl' | 'es' | 'package' | null;
+
+export function TodayScreen({ session, colors, onOpenLesson, onResumeLesson, onOpenFeedback, onOpenReview, onOpenProfile, onOpenPractice, onOpenSpanishPractice, onOpenPackageLesson, onCourseNavigationMode }: { session: Session; colors: Colors; onOpenLesson: (lesson: CourseLessonRef) => void; onOpenPackageLesson?: (launch: PackageLaunch) => void; onCourseNavigationMode?: (mode: CourseNavigationMode) => void; onResumeLesson: (launch: { lessonId: string; stepIndex: number; score: number }) => void; onOpenFeedback: () => void; onOpenReview: (course?: ReviewCourse) => void; onOpenProfile: () => void; onOpenPractice: () => void; onOpenSpanishPractice?: () => void }) {
   const [data, setData] = useState<ActiveBootstrapData | null>(null); const [loading, setLoading] = useState(true); const [error, setError] = useState('');
   const version = useRef(0);
   const refresh = useCallback(async () => {
     const current = ++version.current;
     setLoading(true); setError('');
+    onCourseNavigationMode?.(null);
     try {
       const result = await loadBootstrap(session.access_token);
-      if (current === version.current) { setData(result); onPackageMode?.('course_kind' in result); }
+      if (current === version.current) {
+        setData(result);
+        // Only a scoped server response can confirm which course owns navigation.
+        onCourseNavigationMode?.('course_kind' in result ? 'package' : result.course_id ?? null);
+      }
     } catch (reason) {
       if (current === version.current) {
         setData(null);
         setError(reason instanceof Error ? reason.message : t("Не удалось загрузить план."));
       }
     } finally { if (current === version.current) setLoading(false); }
-  }, [session.access_token, onPackageMode]);
+  }, [session.access_token, onCourseNavigationMode]);
   useEffect(() => {
     void refresh();
     return () => { version.current++; };
