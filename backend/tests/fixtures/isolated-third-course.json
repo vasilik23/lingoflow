@@ -1,0 +1,35 @@
+{
+  "catalog": {
+    "schema_version": 1,
+    "course_id": "it-demo",
+    "learning_language": "it",
+    "title": {"ru": "Тестовый курс", "pl": "Kurs próbny", "en": "Test course"},
+    "levels": [{
+      "id": "A1",
+      "topics": [{
+        "id": "greeting",
+        "title": {"ru": "Приветствие", "pl": "Powitanie", "en": "Greeting"},
+        "activities": [
+          {"activity_id": "cafe", "source_id": "sample-greeting", "kind": "lesson", "mode": "quiz", "related": ["goodbye"],
+            "title": {"ru": "Привет", "pl": "Cześć", "en": "Hello"}},
+          {"activity_id": "goodbye", "source_id": "sample-goodbye", "kind": "lesson", "mode": "quiz",
+            "title": {"ru": "До свидания", "pl": "Do widzenia", "en": "Goodbye"}}
+        ]
+      }]
+    }]
+  },
+  "choices": {
+    "sample-greeting": {
+      "prompt": {"ru": "Как поприветствовать?", "pl": "Jak się przywitać?", "en": "How do you greet someone?"},
+      "options": ["Ciao", "Grazie"],
+      "correct_index": 0,
+      "explanation": {"ru": "Ciao — привет.", "pl": "Ciao to powitanie.", "en": "Ciao is a greeting."}
+    },
+    "sample-goodbye": {
+      "prompt": {"ru": "Как попрощаться?", "pl": "Jak się pożegnać?", "en": "How do you say goodbye?"},
+      "options": ["Grazie", "Arrivederci"],
+      "correct_index": 1,
+      "explanation": {"ru": "Arrivederci — до свидания.", "pl": "Arrivederci to pożegnanie.", "en": "Arrivederci means goodbye."}
+    }
+  }
+}

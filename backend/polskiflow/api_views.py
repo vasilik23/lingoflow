@@ -20,6 +20,7 @@ from polskiflow.auth import (
     update_study_language,
 )
 from polskiflow import study_mode
+from polskiflow.package_courses import package_course_metadata, registered_package
 from polskiflow.content import flashcards, grammar, public_course_catalog, quiz, reading_text, reading_texts, task, tasks
 from polskiflow.dictionary_store import delete_personal_word, load_personal_words, save_personal_word, save_personal_word_review, compare_and_save_personal_word_review
 from polskiflow.feedback_store import load_feedback, save_feedback
@@ -251,6 +252,10 @@ def native_lesson_answer_v1(request, lesson_id, course_id="pl"):
         return _error_response("invalid_json", "Request body must be valid JSON", 400)
     if not isinstance(payload, dict):
         return _error_response("validation_error", "Request body must be an object", 400)
+    if package := registered_package(course_id):
+        from polskiflow.package_course_views import package_answer
+
+        return package_answer(request, package, lesson_id, payload)
     spanish_phrase = course_id == "es" and is_spanish_phrase_activity(lesson_id)
     if spanish_phrase and not settings.SPANISH_CAFE_PILOT_OPEN_TO_LEARNERS:
         return _error_response("lesson_not_found", "Active exercise was not found", 404)
@@ -486,6 +491,7 @@ def learner_profile_v1(request):
     if not progress.available:
         return _unavailable_response("learner-profile")
     available_languages = sorted(study_mode.available_codes())
+    package_metadata = package_course_metadata()
     profile = {
         "display_name": progress.display_name,
         "level": progress.level,
@@ -493,6 +499,7 @@ def learner_profile_v1(request):
         "daily_goal_minutes": progress.daily_goal_minutes,
         "study_language": user.study_language,
         "available_study_languages": available_languages,
+        **package_metadata,
         "polish_exam_goal": user.polish_exam_goal,
     }
     if request.method in {"GET", "HEAD"}:
@@ -565,6 +572,7 @@ def learner_profile_v1(request):
         "daily_goal_minutes": minute_goal,
         "study_language": study_language,
         "available_study_languages": available_languages,
+        **package_metadata,
         "polish_exam_goal": polish_exam_goal,
     }
     return _private_response("learner-profile", {"profile": profile})
@@ -788,7 +796,12 @@ def learner_bootstrap_v1(request):
     scoped = bool(modes)
     user = request.supabase_user
     token, owner = request.supabase_access_token, user.id
-    if scoped and study_mode.active_code(user) == "es":
+    active_course = study_mode.active_code(user) if scoped else "pl"
+    if package := registered_package(active_course):
+        from polskiflow.package_course_views import package_bootstrap
+
+        return package_bootstrap(request, package)
+    if active_course == "es":
         rows = load_study_rows(token, owner, "es")
         if rows is None:
             return _unavailable_response("learner-bootstrap")
@@ -1300,6 +1313,9 @@ def _store_lesson_result(request):
         return _error_response("idempotency_conflict", "event_id already has different data", 409)
     if status not in {"created", "duplicate"}:
         return _error_response("upstream_unavailable", "Unexpected storage response", 503)
+    from polskiflow.learning_funnel import observe_lesson_completion
+
+    observe_lesson_completion("pl", result.lesson_id, acknowledged=status == "created")
     response = JsonResponse(
         {
             "api_version": API_VERSION,

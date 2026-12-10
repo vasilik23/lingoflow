@@ -2,10 +2,10 @@ import { format, t } from '../lib/locale';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { ActivityIndicator, Pressable, RefreshControl, ScrollView, StyleSheet, Text, View } from 'react-native';
 import type { Session } from '@supabase/supabase-js';
-import { loadBootstrap, loadLatestDraft, type ActiveBootstrapData, type CourseLessonRef, type ReviewCourse } from '../lib/api';
+import { loadBootstrap, loadLatestDraft, type ActiveBootstrapData, type CourseLessonRef, type PackageLaunch, type ReviewCourse } from '../lib/api';
 import type { Colors } from '../theme';
 
-export function TodayScreen({ session, colors, onOpenLesson, onResumeLesson, onOpenFeedback, onOpenReview, onOpenProfile, onOpenPractice, onOpenSpanishPractice }: { session: Session; colors: Colors; onOpenLesson: (lesson: CourseLessonRef) => void; onResumeLesson: (launch: { lessonId: string; stepIndex: number; score: number }) => void; onOpenFeedback: () => void; onOpenReview: (course?: ReviewCourse) => void; onOpenProfile: () => void; onOpenPractice: () => void; onOpenSpanishPractice?: () => void }) {
+export function TodayScreen({ session, colors, onOpenLesson, onResumeLesson, onOpenFeedback, onOpenReview, onOpenProfile, onOpenPractice, onOpenSpanishPractice, onOpenPackageLesson, onPackageMode }: { session: Session; colors: Colors; onOpenLesson: (lesson: CourseLessonRef) => void; onOpenPackageLesson?: (launch: PackageLaunch) => void; onPackageMode?: (active: boolean) => void; onResumeLesson: (launch: { lessonId: string; stepIndex: number; score: number }) => void; onOpenFeedback: () => void; onOpenReview: (course?: ReviewCourse) => void; onOpenProfile: () => void; onOpenPractice: () => void; onOpenSpanishPractice?: () => void }) {
   const [data, setData] = useState<ActiveBootstrapData | null>(null); const [loading, setLoading] = useState(true); const [error, setError] = useState('');
   const version = useRef(0);
   const refresh = useCallback(async () => {
@@ -13,18 +13,38 @@ export function TodayScreen({ session, colors, onOpenLesson, onResumeLesson, onO
     setLoading(true); setError('');
     try {
       const result = await loadBootstrap(session.access_token);
-      if (current === version.current) setData(result);
+      if (current === version.current) { setData(result); onPackageMode?.('course_kind' in result); }
     } catch (reason) {
       if (current === version.current) {
         setData(null);
         setError(reason instanceof Error ? reason.message : t("Не удалось загрузить план."));
       }
     } finally { if (current === version.current) setLoading(false); }
-  }, [session.access_token]);
+  }, [session.access_token, onPackageMode]);
   useEffect(() => {
     void refresh();
     return () => { version.current++; };
   }, [refresh]);
+  if (data && 'course_kind' in data) {
+    const task = data.today.tasks[0];
+    return <ScrollView contentContainerStyle={styles.page} refreshControl={<RefreshControl refreshing={loading} onRefresh={refresh} tintColor={colors.primary} />}>
+      <View style={styles.header}>
+        <Text accessibilityRole="header" style={[styles.title, { color: colors.text }]}>{t("Сегодня")}</Text>
+        <Pressable accessibilityRole="button" accessibilityLabel={t("Открыть профиль")} onPress={onOpenProfile}
+          style={[styles.profileButton, { backgroundColor: colors.surface, borderColor: colors.border }]}>
+          <Text style={[styles.profileIcon, { color: colors.text }]}>👤</Text>
+        </Pressable>
+      </View>
+      <Text style={[styles.greeting, { color: colors.text }]}>{data.profile.course_title} · {data.profile.level}</Text>
+      {task ? <Pressable accessibilityRole="button" onPress={() => onOpenPackageLesson?.({ kind: 'package', ...task.activity })}
+        style={[styles.resume, { backgroundColor: colors.surface, borderColor: colors.primary }]}>
+        <Text style={[styles.meta, { color: colors.primary }]}>{t("Следующий урок")}</Text>
+        <Text style={[styles.taskTitle, { color: colors.text }]}>{task.title}</Text>
+        <Text style={[styles.taskCopy, { color: colors.muted }]}>{task.description}</Text>
+      </Pressable> : <Text style={[styles.taskCopy, { color: colors.muted }]}>{t("Все уроки пройдены.")}</Text>}
+      <Text style={[styles.sub, { color: colors.muted }]}>{format("Пройдено уроков: {0}", data.progress.completed_lesson_count)}</Text>
+    </ScrollView>;
+  }
   const spanishTask = data?.course_id === 'es' ? data.today.tasks[0] : undefined;
   const spanishActivity = spanishTask?.activity;
   if (!data && loading) return <View style={styles.center}><ActivityIndicator size="large" color={colors.primary} /><Text style={{ color: colors.muted }}>{t("Загружаем план…")}</Text></View>;
