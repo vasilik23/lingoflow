@@ -1,3 +1,4 @@
+import { t, uiLanguage } from './locale';
 import { config } from './config';
 
 type BaseScenario = { id: string; level: string; mode: string; title: string; situation: string };
@@ -10,17 +11,17 @@ export type InteractionAnswer = { scenario_id: string; kind: 'choice' | 'sequenc
 async function request<T>(path: string, accessToken: string, body?: object): Promise<T> {
   const controller = new AbortController(); const timeout = setTimeout(() => controller.abort(), 12_000);
   try {
-    const response = await fetch(`${config.apiBaseUrl}${path}`, { method: body ? 'POST' : 'GET', headers: { Accept: 'application/json', Authorization: `Bearer ${accessToken}`, ...(body ? { 'Content-Type': 'application/json' } : {}) }, body: body ? JSON.stringify(body) : undefined, signal: controller.signal });
+    const response = await fetch(`${config.apiBaseUrl}${path}`, { method: body ? 'POST' : 'GET', headers: { Accept: 'application/json', 'Accept-Language': uiLanguage(), Authorization: `Bearer ${accessToken}`, ...(body ? { 'Content-Type': 'application/json' } : {}) }, body: body ? JSON.stringify(body) : undefined, signal: controller.signal });
     if (!response.ok) {
-      if (response.status === 401) throw new Error('Сессия истекла. Войдите снова.');
-      if (response.status === 429) throw new Error('Слишком много проверок. Попробуйте позже.');
-      throw new Error('Не удалось выполнить запрос.');
+      if (response.status === 401) throw new Error(t("Сессия истекла. Войдите снова."));
+      if (response.status === 429) throw new Error(t("Слишком много проверок. Попробуйте позже."));
+      throw new Error(t("Не удалось выполнить запрос."));
     }
     const payload = await response.json() as { data?: T };
-    if (!payload.data) throw new Error('Сервер вернул неполный ответ.');
+    if (!payload.data) throw new Error(t("Сервер вернул неполный ответ."));
     return payload.data;
   } catch (error) {
-    if (error instanceof Error && error.name === 'AbortError') throw new Error('Сервер не ответил вовремя.');
+    if (error instanceof Error && error.name === 'AbortError') throw new Error(t("Сервер не ответил вовремя."));
     throw error;
   } finally { clearTimeout(timeout); }
 }

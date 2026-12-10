@@ -4,6 +4,7 @@
 {% block toolbar_title %}<h1>{% if surface == 'practice' %}{% translate "Практика" %}{% elif surface == 'learn' %}{% translate "Учиться" %}{% else %}{% translate "Сегодня" %}{% endif %}</h1>{% endblock %}
 {% block page_styles %}{% if surface == "learn" and study_state.level_sections %}<link rel="stylesheet" href="{% static 'polskiflow/spanish-learn.css' %}?shell={{ pwa_shell_version }}">{% elif surface == "practice" and practice_view %}<link rel="stylesheet" href="{% static 'polskiflow/spanish-learn.css' %}?shell={{ pwa_shell_version }}">{% elif surface == "today" %}<link rel="stylesheet" href="{% static 'polskiflow/study-today.css' %}?shell={{ pwa_shell_version }}">{% endif %}{% endblock %}
 {% block content %}
+{% if surface == 'today' and learning_funnel_enabled %}<span hidden data-learning-event="today_open" data-learning-language="es"></span>{% endif %}
 <div class="study-overview{% if surface == 'practice' %} practice-design{% elif surface == 'learn' and study_state.level_sections %} spanish-learn{% elif surface == 'today' %} study-today{% endif %}">
   {% if surface == "learn" and study_state.level_sections and spanish_reading %}
     {% include "partials/spanish_learn_navigation.html" with active="course" explicit_level=learn_level %}

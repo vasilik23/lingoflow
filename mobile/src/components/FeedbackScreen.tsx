@@ -1,3 +1,4 @@
+import { t } from '../lib/locale';
 import { useState } from 'react';
 import { ActivityIndicator, KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import type { Session } from '@supabase/supabase-js';
@@ -6,8 +7,8 @@ import { sendFeedback, type FeedbackCategory } from '../lib/api';
 import type { Colors } from '../theme';
 
 const categories: { id: FeedbackCategory; label: string }[] = [
-  { id: 'technical', label: 'Ошибка' }, { id: 'content', label: 'Материал' },
-  { id: 'translation', label: 'Перевод' }, { id: 'interface', label: 'Интерфейс' }, { id: 'idea', label: 'Идея' },
+  { id: 'technical', label: t("Ошибка") }, { id: 'content', label: t("Материал") },
+  { id: 'translation', label: t("Перевод") }, { id: 'interface', label: t("Интерфейс") }, { id: 'idea', label: t("Идея") },
 ];
 
 export function FeedbackScreen({ session, colors, onClose }: { session: Session; colors: Colors; onClose: () => void }) {
@@ -17,26 +18,26 @@ export function FeedbackScreen({ session, colors, onClose }: { session: Session;
 
   async function submit() {
     const clean = message.trim();
-    if (clean.length < 20) return setError('Добавьте немного деталей — минимум 20 символов.');
+    if (clean.length < 20) return setError(t("Добавьте немного деталей — минимум 20 символов."));
     setBusy(true); setError('');
     try { await sendFeedback(category, clean, session.access_token); setSent(true); }
-    catch { setError('Не удалось отправить сообщение. Проверьте соединение и попробуйте снова.'); }
+    catch { setError(t("Не удалось отправить сообщение. Проверьте соединение и попробуйте снова.")); }
     finally { setBusy(false); }
   }
 
-  if (sent) return <View style={styles.center}><Text style={styles.emoji}>💚</Text><Text style={[styles.title, { color: colors.text }]}>Спасибо!</Text><Text style={[styles.copy, { color: colors.muted }]}>Сообщение сохранено. Мы используем его только для улучшения LingoFlow.</Text><Button title="Вернуться в Сегодня" colors={colors} onPress={onClose} /></View>;
+  if (sent) return <View style={styles.center}><Text style={styles.emoji}>💚</Text><Text style={[styles.title, { color: colors.text }]}>{t("Спасибо!")}</Text><Text style={[styles.copy, { color: colors.muted }]}>{t("Сообщение сохранено. Мы используем его только для улучшения LingoFlow.")}</Text><Button title={t("Вернуться в Сегодня")} colors={colors} onPress={onClose} /></View>;
 
   return <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : undefined} style={{ flex: 1 }}><ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={styles.page}>
-    <Pressable accessibilityRole="button" onPress={onClose}><Text style={[styles.back, { color: colors.primary }]}>‹ Сегодня</Text></Pressable>
-    <Text style={[styles.title, { color: colors.text }]}>Обратная связь</Text>
-    <Text style={[styles.copy, { color: colors.muted }]}>Не добавляйте пароль, токены, платёжные или другие чувствительные данные.</Text>
-    <Text style={[styles.label, { color: colors.text }]}>Категория</Text>
+    <Pressable accessibilityRole="button" onPress={onClose}><Text style={[styles.back, { color: colors.primary }]}>{t("‹ Сегодня")}</Text></Pressable>
+    <Text style={[styles.title, { color: colors.text }]}>{t("Обратная связь")}</Text>
+    <Text style={[styles.copy, { color: colors.muted }]}>{t("Не добавляйте пароль, токены, платёжные или другие чувствительные данные.")}</Text>
+    <Text style={[styles.label, { color: colors.text }]}>{t("Категория")}</Text>
     <View accessibilityRole="radiogroup" style={styles.categories}>{categories.map((item) => <Pressable key={item.id} accessibilityRole="radio" accessibilityState={{ checked: category === item.id }} onPress={() => setCategory(item.id)} style={[styles.chip, { borderColor: category === item.id ? colors.primary : colors.border, backgroundColor: category === item.id ? colors.surface : 'transparent' }]}><Text style={{ color: category === item.id ? colors.primary : colors.text, fontWeight: '700' }}>{item.label}</Text></Pressable>)}</View>
-    <Text style={[styles.label, { color: colors.text }]}>Что произошло или что можно улучшить?</Text>
-    <TextInput accessibilityLabel="Сообщение обратной связи" multiline maxLength={2000} textAlignVertical="top" value={message} onChangeText={setMessage} placeholder="Опишите шаги, ожидаемый и фактический результат…" placeholderTextColor={colors.muted} style={[styles.input, { color: colors.text, borderColor: colors.border, backgroundColor: colors.surface }]} />
+    <Text style={[styles.label, { color: colors.text }]}>{t("Что произошло или что можно улучшить?")}</Text>
+    <TextInput accessibilityLabel={t("Сообщение обратной связи")} multiline maxLength={2000} textAlignVertical="top" value={message} onChangeText={setMessage} placeholder={t("Опишите шаги, ожидаемый и фактический результат…")} placeholderTextColor={colors.muted} style={[styles.input, { color: colors.text, borderColor: colors.border, backgroundColor: colors.surface }]} />
     <Text style={[styles.counter, { color: colors.muted }]}>{message.length} / 2000</Text>
     {!!error && <Text accessibilityRole="alert" style={{ color: colors.danger }}>{error}</Text>}
-    <Button title="Отправить" colors={colors} disabled={busy || message.trim().length < 20} onPress={submit} busy={busy} />
+    <Button title={t("Отправить")} colors={colors} disabled={busy || message.trim().length < 20} onPress={submit} busy={busy} />
   </ScrollView></KeyboardAvoidingView>;
 }
 

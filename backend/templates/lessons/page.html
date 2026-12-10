@@ -3,6 +3,7 @@
 {% block title %}{{ task.plan_title|ui_text }} — LingoFlow{% endblock %}
 {% block toolbar_title %}<h1 class="study-title">{{ task.plan_title|ui_text }}</h1>{% endblock %}
 {% block content %}
+  {% if learning_funnel_enabled %}<span hidden data-learning-event="lesson_open" data-learning-language="pl" data-learning-lesson="{{ lesson_id }}"></span>{% endif %}
   {% with study_ui_language=LANGUAGE_CODE|default:'ru' %}
   <div class="lesson-shell lesson-session">
     <header class="lesson-header"><a class="back-button" href="{% if journey_href %}{{ journey_href }}{% else %}{% url 'home' %}{% endif %}" aria-label="{% translate "Назад" %}">{% include 'components/icon.html' with name='back' %}</a><span class="lesson-session-meta">{% include 'components/icon.html' with name='clock' %}~{{ task.minutes|ui_text }} {% translate "мин" %}</span>{% if lesson_bookmarks_available %}<form method="post" action="{% url 'toggle-lesson-bookmark' lesson_id %}">{% csrf_token %}<input type="hidden" name="saved" value="{% if is_bookmarked %}0{% else %}1{% endif %}"><input type="hidden" name="next" value="{{ request.path }}"><button class="lesson-save-button{% if is_bookmarked %} is-saved{% endif %}" type="submit" aria-label="{% if is_bookmarked %}{% translate "Убрать урок из сохранённого" %}{% else %}{% translate "Сохранить урок" %}{% endif %}">{% include 'components/icon.html' with name='bookmark' %}</button></form>{% else %}<span></span>{% endif %}</header>
@@ -127,6 +128,7 @@
       if (audioUrl && typeof window !== "undefined" && typeof window.Audio === "function") {
         try {
           const audio = new window.Audio(audioUrl);
+          audio.addEventListener("playing", function () { document.dispatchEvent(new Event("lingoflow:audio-playing")); }, { once: true });
           activeCardAudio = audio;
           const playPromise = audio.play();
           if (playPromise && typeof playPromise.catch === "function") {

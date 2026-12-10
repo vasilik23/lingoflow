@@ -208,3 +208,18 @@ Google Drive download was restored into a new isolated database, with all
 Apple Passwords, per owner confirmation; retention is 30 days. These receipts
 supersede the earlier preparation-only status above. Regular fresh captures,
 automatic expiry and an external paging channel are not configured.
+
+## Учебная воронка
+
+Включение выполняется после миграции `20261210130000_learning_funnel.sql`. Задайте проектный секрет Supabase в серверной переменной Vercel `LEARNING_FUNNEL_SERVICE_KEY` и установите `LEARNING_FUNNEL_ENABLED=true`. Значение ключа остаётся на сервере. Права роли `service_role` на RPC и запрет для `anon` и `authenticated` проверяются в `supabase/tests/learning_funnel.sql`.
+
+В таблице `private.learning_funnel_daily` сохраняются дата UTC, событие, язык, код урока из каталога и итог. Открытия и запуски записи считаются один раз на вкладку, день и урок. Завершения учитываются после подтверждённого сохранения на вебе. Возврат на второй день — снимок числа профилей с первым наблюдаемым обращением вчера и последним обращением сегодня по текущим отметкам активности. Снимок обновляется при открытии «Сегодня» и хранится общим числом для языков. Эти агрегаты характеризуют наблюдаемые действия веб-приложения.
+
+Проверка после включения: откройте «Сегодня» под QA-аккаунтом, запустите запись в уроке и подтвердите через SQL Editor четыре открытых столбца измерений и рост счётчиков `today_open`, `lesson_open`, `audio_play`. Чтение доступно оператору из SQL Editor.
+
+```sql
+select day, event, language, lesson, total
+from private.learning_funnel_daily
+where day >= (now() at time zone 'UTC')::date - 7
+order by day desc, event, language, lesson;
+```

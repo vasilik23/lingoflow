@@ -1,3 +1,4 @@
+import { format, t } from '../lib/locale';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import type { Session } from '@supabase/supabase-js';
@@ -6,7 +7,7 @@ import { checkWritingDraft, loadWritingPrompts, type WritingCheck, type WritingC
 import { RequestGate } from '../lib/request-gate';
 import type { Colors } from '../theme';
 
-export function WritingScreen({ session, colors, onClose }: { session: Session; colors: Colors; onClose: () => void }) {
+export function WritingScreen({ session, colors, onClose, onlyLevel }: { session: Session; colors: Colors; onClose: () => void; onlyLevel?: string }) {
   const [prompts, setPrompts] = useState<WritingPrompt[]>([]);
   const [selectedId, setSelectedId] = useState('');
   const [drafts, setDrafts] = useState<Record<string, string>>({});
@@ -23,12 +24,13 @@ export function WritingScreen({ session, colors, onClose }: { session: Session; 
     requests.invalidate(); setChecking(false); setLoading(true); setError('');
     try {
       const catalog = await loadWritingPrompts(session.access_token);
-      setPrompts(catalog.prompts);
-      setSelectedId((current) => current || catalog.prompts[0]?.id || '');
+      const prompts = catalog.prompts.filter((prompt) => !onlyLevel || prompt.level === onlyLevel);
+      setPrompts(prompts);
+      setSelectedId((current) => current || prompts[0]?.id || '');
     } catch (loadError) {
-      setError(loadError instanceof Error ? loadError.message : 'Не удалось загрузить задания.');
+      setError(loadError instanceof Error ? loadError.message : t("Не удалось загрузить задания."));
     } finally { setLoading(false); }
-  }, [session.access_token, requests]);
+  }, [session.access_token, requests, onlyLevel]);
   useEffect(() => { void load(); return () => requests.invalidate(); }, [load, requests]);
 
   function choosePrompt(promptId: string) { requests.invalidate(); setChecking(false); setSelectedId(promptId); setResult(null); setError(''); }
@@ -44,17 +46,17 @@ export function WritingScreen({ session, colors, onClose }: { session: Session; 
     if (ticket === null) return;
     setChecking(true); setError(''); setResult(null);
     try { const checked = await checkWritingDraft(selected.id, draft, session.access_token); if (requests.isCurrent(ticket)) setResult(checked); }
-    catch (checkError) { if (requests.isCurrent(ticket)) setError(checkError instanceof Error ? checkError.message : 'Не удалось проверить структуру.'); }
+    catch (checkError) { if (requests.isCurrent(ticket)) setError(checkError instanceof Error ? checkError.message : t("Не удалось проверить структуру.")); }
     finally { if (requests.finish(ticket)) setChecking(false); }
   }
 
   return <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={styles.page}>
-    <Pressable accessibilityRole="button" onPress={onClose}><Text style={[styles.back, { color: colors.primary }]}>‹ Сегодня</Text></Pressable>
-    <Text style={[styles.title, { color: colors.text }]}>Письмо</Text>
-    <Text style={[styles.copy, { color: colors.muted }]}>Черновик хранится только в памяти приложения. Он не сохраняется и не отправляется, пока вы явно не нажмёте «Проверить структуру».</Text>
+    <Pressable accessibilityRole="button" onPress={onClose}><Text style={[styles.back, { color: colors.primary }]}>{t("‹ Сегодня")}</Text></Pressable>
+    <Text style={[styles.title, { color: colors.text }]}>{t("Письмо")}</Text>
+    <Text style={[styles.copy, { color: colors.muted }]}>{t("Черновик хранится только в памяти приложения. Он не сохраняется и не отправляется, пока вы явно не нажмёте «Проверить структуру».")}</Text>
 
-    {loading ? <ActivityIndicator accessibilityLabel="Загрузка заданий" color={colors.primary} /> : <>
-      <Text style={[styles.section, { color: colors.text }]}>Выберите задание</Text>
+    {loading ? <ActivityIndicator accessibilityLabel={t("Загрузка заданий")} color={colors.primary} /> : <>
+      <Text style={[styles.section, { color: colors.text }]}>{t("Выберите задание")}</Text>
       <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.selector} accessibilityRole="radiogroup">
         {prompts.map((prompt) => <Pressable key={prompt.id} accessibilityRole="radio" accessibilityLabel={`${prompt.level}. ${prompt.title}`} accessibilityState={{ checked: selected?.id === prompt.id }} onPress={() => choosePrompt(prompt.id)} style={[styles.chip, { borderColor: selected?.id === prompt.id ? colors.primary : colors.border, backgroundColor: selected?.id === prompt.id ? colors.selected : colors.surface }]}><Text style={{ color: selected?.id === prompt.id ? colors.primary : colors.text, fontWeight: '800' }}>{prompt.level} · {prompt.title}</Text></Pressable>)}
       </ScrollView>
@@ -64,39 +66,39 @@ export function WritingScreen({ session, colors, onClose }: { session: Session; 
         <Text style={[styles.promptTitle, { color: colors.text }]}>{selected.title}</Text>
         <Text style={[styles.copy, { color: colors.text }]}>{selected.task}</Text>
         <Text style={[styles.hint, { color: colors.muted, borderColor: colors.primary }]}>{selected.hint}</Text>
-        <Text style={[styles.criteriaTitle, { color: colors.text }]}>Критерии для самопроверки</Text>
+        <Text style={[styles.criteriaTitle, { color: colors.text }]}>{t("Критерии для самопроверки")}</Text>
         {selected.checklist.map((item) => <Text key={item} style={[styles.criterion, { color: colors.text }]}>• {item}</Text>)}
-        <Text style={[styles.structure, { color: colors.muted }]}>Автопроверка увидит только объём (от {selected.minimum_words} слов), абзацы (от {selected.minimum_paragraphs}) и маркеры: {selected.required_markers.join(', ')}.</Text>
+        <Text style={[styles.structure, { color: colors.muted }]}>{t("Автопроверка увидит только объём (от")} {selected.minimum_words} {t("слов), абзацы (от")} {selected.minimum_paragraphs}{t(") и маркеры:")} {selected.required_markers.join(', ')}.</Text>
       </View>}
 
       {selected && <>
-        <TextInput accessibilityLabel={`Черновик: ${selected.title}`} multiline textAlignVertical="top" maxLength={16000} value={draft} onChangeText={changeDraft} placeholder="Напишите текст по-польски…" placeholderTextColor={colors.muted} style={[styles.input, { color: colors.text, backgroundColor: colors.surface, borderColor: colors.border }]} />
-        <View style={styles.meta}><Text style={{ color: colors.muted }}>{wordCount} слов</Text><Text style={{ color: colors.muted }}>Только в памяти · не сохранено</Text></View>
-        <Pressable accessibilityRole="button" accessibilityHint="Отправляет текст на сервер только для проверки наблюдаемой структуры" disabled={!draft.trim() || checking} onPress={check} style={({ pressed }) => [styles.action, { backgroundColor: colors.primary, opacity: !draft.trim() || checking ? .45 : pressed ? .7 : 1 }]}><Text style={[styles.actionText, { color: colors.onPrimary }]}>{checking ? 'Проверяем…' : 'Проверить структуру'}</Text></Pressable>
+        <TextInput accessibilityLabel={format("Черновик: {0}", selected.title)} multiline textAlignVertical="top" maxLength={16000} value={draft} onChangeText={changeDraft} placeholder={t("Напишите текст по-польски…")} placeholderTextColor={colors.muted} style={[styles.input, { color: colors.text, backgroundColor: colors.surface, borderColor: colors.border }]} />
+        <View style={styles.meta}><Text style={{ color: colors.muted }}>{wordCount} {t("слов")}</Text><Text style={{ color: colors.muted }}>{t("Только в памяти · не сохранено")}</Text></View>
+        <Pressable accessibilityRole="button" accessibilityHint={t("Отправляет текст на сервер только для проверки наблюдаемой структуры")} disabled={!draft.trim() || checking} onPress={check} style={({ pressed }) => [styles.action, { backgroundColor: colors.primary, opacity: !draft.trim() || checking ? .45 : pressed ? .7 : 1 }]}><Text style={[styles.actionText, { color: colors.onPrimary }]}>{checking ? t("Проверяем…") : t("Проверить структуру")}</Text></Pressable>
       </>}
-      {!selected && !error && <Text style={{ color: colors.muted }}>Задания пока недоступны.</Text>}
+      {!selected && !error && <Text style={{ color: colors.muted }}>{t("Задания пока недоступны.")}</Text>}
     </>}
 
-    {!!error && <View accessibilityRole="alert" style={styles.error}><Text style={{ color: colors.danger }}>{error}</Text>{!prompts.length && <Pressable accessibilityRole="button" onPress={() => void load()}><Text style={{ color: colors.primary, fontWeight: '800' }}>Повторить загрузку</Text></Pressable>}</View>}
+    {!!error && <View accessibilityRole="alert" style={styles.error}><Text style={{ color: colors.danger }}>{error}</Text>{!prompts.length && <Pressable accessibilityRole="button" onPress={() => void load()}><Text style={{ color: colors.primary, fontWeight: '800' }}>{t("Повторить загрузку")}</Text></Pressable>}</View>}
     {result && <Result result={result} colors={colors} />}
   </ScrollView>;
 }
 
 function Result({ result, colors }: { result: WritingCheckResult; colors: Colors }) {
   return <View accessibilityRole="summary" style={[styles.result, { backgroundColor: colors.surface, borderColor: colors.border }]}>
-    <Text style={[styles.section, { color: colors.text }]}>Результат структурной проверки</Text>
-    <Text style={{ color: result.all_observable_checks_passed ? colors.success : colors.text, fontWeight: '900' }}>{result.all_observable_checks_passed ? 'Все наблюдаемые условия выполнены' : 'Некоторые условия пока не выполнены'}</Text>
+    <Text style={[styles.section, { color: colors.text }]}>{t("Результат структурной проверки")}</Text>
+    <Text style={{ color: result.all_observable_checks_passed ? colors.success : colors.text, fontWeight: '900' }}>{result.all_observable_checks_passed ? t("Все наблюдаемые условия выполнены") : t("Некоторые условия пока не выполнены")}</Text>
     {result.checks.map((check) => <Text key={check.id} style={{ color: check.passed ? colors.success : colors.text }}>{check.passed ? '✓' : '○'} {checkLabel(check)}</Text>)}
     <Text style={[styles.limitations, { color: colors.muted, borderColor: colors.border }]}>{result.limitations}</Text>
-    <Text style={{ color: colors.muted, fontSize: 12 }}>Текст не сохранён. Это не автоматическая оценка качества и не определение уровня CEFR.</Text>
+    <Text style={{ color: colors.muted, fontSize: 12 }}>{t("Текст не сохранён. Это не автоматическая оценка качества и не определение уровня CEFR.")}</Text>
   </View>;
 }
 
 function checkLabel(check: WritingCheck): string {
-  if (check.id === 'minimum_words') return `Объём: ${check.observed} из ${check.required} слов`;
-  if (check.id === 'minimum_paragraphs') return `Абзацы: ${check.observed} из ${check.required}`;
+  if (check.id === 'minimum_words') return format("Объём: {0} из {1} слов", check.observed, check.required);
+  if (check.id === 'minimum_paragraphs') return format("Абзацы: {0} из {1}", check.observed, check.required);
   const missing = check.required.filter((marker) => !check.found.includes(marker));
-  return missing.length ? `Не найдены маркеры: ${missing.join(', ')}` : 'Все заданные маркеры найдены';
+  return missing.length ? format("Не найдены маркеры: {0}", missing.join(', ')) : t("Все заданные маркеры найдены");
 }
 
 const styles = StyleSheet.create({

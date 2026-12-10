@@ -50,6 +50,9 @@ jobs:
           -f supabase/tests/beta_metrics.sql
           -f supabase/tests/beta_metrics_retention.sql
           -f supabase/tests/beta_metrics_collect.sql
+          -f supabase/tests/learning_funnel_fixture.sql
+          -f supabase/migrations/20261210130000_learning_funnel.sql
+          -f supabase/tests/learning_funnel.sql
   test:
     runs-on: ubuntu-24.04
     defaults:

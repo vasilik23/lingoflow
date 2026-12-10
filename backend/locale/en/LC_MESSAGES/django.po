@@ -18402,3 +18402,6 @@ msgstr "C1–C2 trainers are still in progress — showing B2 practice for now."
 
 msgid "Измени уровень курса в настройках профиля или загляни позже."
 msgstr "Change your course level in profile settings or check back later."
+
+msgid "Когда включена статистика обучения, LingoFlow считает открытия плана и уроков, завершения уроков, запуск учебных записей и возвраты на следующий день. В статистике хранятся дата, тип события, язык, код учебного урока и итоговое число. Тексты, адреса IP и идентификаторы аккаунтов в статистику не записываются."
+msgstr "When learning statistics are enabled, LingoFlow counts plan and lesson opens, lesson completions, audio plays and next-day returns. The data consists of dates, event types, languages, catalogue lesson codes and totals. The statistics contain no learner text, IP addresses or account IDs."

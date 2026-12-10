@@ -1687,6 +1687,7 @@ window.PolskiFlowEnglishMessages = {
   "Квартира на втором этаже.": "Apartment on the second floor.",
   "Ключевые слова A1": "Keywords A1",
   "Когда z означает «с»: problem z ogrzewaniem, rozmowa z właścicielem.": "When z means with, use the instrumental: problem z ogrzewaniem, rozmowa z właścicielem.",
+  "Когда включена статистика обучения, LingoFlow считает открытия плана и уроков, завершения уроков, запуск учебных записей и возвраты на следующий день. В статистике хранятся дата, тип события, язык, код учебного урока и итоговое число. Тексты, адреса IP и идентификаторы аккаунтов в статистику не записываются.": "When learning statistics are enabled, LingoFlow counts plan and lesson opens, lesson completions, audio plays and next-day returns. The data consists of dates, event types, languages, catalogue lesson codes and totals. The statistics contain no learner text, IP addresses or account IDs.",
   "Количество": "Number of",
   "Количество завершённых уроков по дням": "Number of completed lessons per day",
   "Количество заданий подбирается по длительности уроков.": "The number of tasks is based on lesson duration.",

@@ -1,3 +1,4 @@
+import { t } from '../lib/locale';
 import { randomUUID } from 'expo-crypto';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
@@ -26,16 +27,16 @@ export function LessonScreen({ lessonId, stepIndex, score, session, colors, onCl
     setBusy(true); setError('');
     try {
       const loaded = await loadLesson(lessonId, session.access_token);
-      if (stepIndex < 0 || stepIndex >= loaded.steps.length || score < 0 || score > stepIndex) throw new Error('Черновик урока устарел. Откройте урок заново.');
+      if (stepIndex < 0 || stepIndex >= loaded.steps.length || score < 0 || score > stepIndex) throw new Error(t("Черновик урока устарел. Откройте урок заново."));
       setLesson(loaded);
     }
-    catch (reason) { setError(reason instanceof Error ? reason.message : 'Не удалось открыть урок.'); }
+    catch (reason) { setError(reason instanceof Error ? reason.message : t("Не удалось открыть урок.")); }
     finally { setBusy(false); }
   }, [lessonId, session.access_token, stepIndex, score]);
   useEffect(() => { void open(); }, [open]);
 
-  if (busy && !lesson) return <View style={styles.center}><ActivityIndicator size="large" color={colors.primary} /><Text style={{ color: colors.muted }}>Открываем урок…</Text></View>;
-  if (!lesson) return <View style={styles.center}><Text accessibilityRole="alert" style={{ color: colors.danger }}>{error}</Text><Pressable onPress={open}><Text style={{ color: colors.primary, fontWeight: '800' }}>Повторить</Text></Pressable><Pressable onPress={onClose}><Text style={{ color: colors.primary }}>Назад</Text></Pressable></View>;
+  if (busy && !lesson) return <View style={styles.center}><ActivityIndicator size="large" color={colors.primary} /><Text style={{ color: colors.muted }}>{t("Открываем урок…")}</Text></View>;
+  if (!lesson) return <View style={styles.center}><Text accessibilityRole="alert" style={{ color: colors.danger }}>{error}</Text><Pressable onPress={open}><Text style={{ color: colors.primary, fontWeight: '800' }}>{t("Повторить")}</Text></Pressable><Pressable onPress={onClose}><Text style={{ color: colors.primary }}>{t("Назад")}</Text></Pressable></View>;
 
   const step = lesson.steps[position];
   const stepCount = lesson.steps.length;
@@ -47,7 +48,7 @@ export function LessonScreen({ lessonId, stepIndex, score, session, colors, onCl
     try {
       const result = await checkAnswer(lessonId, step.position, answer, session.access_token);
       setFeedback(result); if (result.correct) setKnown((value) => value + 1);
-    } catch (reason) { setError(reason instanceof Error ? reason.message : 'Ответ не отправлен.'); }
+    } catch (reason) { setError(reason instanceof Error ? reason.message : t("Ответ не отправлен.")); }
     finally { operation.current = false; setBusy(false); }
   }
   async function advance(cardKnown?: boolean) {
@@ -61,7 +62,7 @@ export function LessonScreen({ lessonId, stepIndex, score, session, colors, onCl
         await saveLessonDraft(lessonId, position + 1, nextKnown, session.access_token);
         setKnown(nextKnown);
         setPosition(position + 1); setSelected(null); setTokenOrder([]); setFeedback(null);
-      } catch (reason) { setError(reason instanceof Error ? reason.message : 'Не удалось сохранить позицию урока.'); }
+      } catch (reason) { setError(reason instanceof Error ? reason.message : t("Не удалось сохранить позицию урока.")); }
       finally { operation.current = false; setBusy(false); }
       return;
     }
@@ -72,37 +73,37 @@ export function LessonScreen({ lessonId, stepIndex, score, session, colors, onCl
       try { await deleteLessonDraft(lessonId, session.access_token); } catch { /* completion hides stale drafts; cleanup can retry later */ }
       setFinalKnown(completion.current.cards_known); setSaved(true);
     }
-    catch (reason) { setError(reason instanceof Error ? reason.message : 'Результат не сохранён.'); }
+    catch (reason) { setError(reason instanceof Error ? reason.message : t("Результат не сохранён.")); }
     finally { operation.current = false; setBusy(false); }
   }
 
-  if (saved) return <View style={styles.center}><Text style={styles.doneEmoji}>🎉</Text><Text style={[styles.heading, { color: colors.text }]}>Урок завершён</Text><Text style={{ color: colors.muted }}>{finalKnown} из {lesson.steps.length} правильных ответов</Text><Action title="Вернуться к плану" colors={colors} onPress={onClose} /></View>;
+  if (saved) return <View style={styles.center}><Text style={styles.doneEmoji}>🎉</Text><Text style={[styles.heading, { color: colors.text }]}>{t("Урок завершён")}</Text><Text style={{ color: colors.muted }}>{finalKnown} {t("из")} {lesson.steps.length} {t("правильных ответов")}</Text><Action title={t("Вернуться к плану")} colors={colors} onPress={onClose} /></View>;
 
   if (completion.current) return <View style={styles.center}>
-    <Text style={[styles.heading, { color: colors.text }]}>{busy ? 'Сохраняем результат…' : 'Сохранение не подтверждено'}</Text>
+    <Text style={[styles.heading, { color: colors.text }]}>{busy ? t("Сохраняем результат…") : t("Сохранение не подтверждено")}</Text>
     {busy ? <ActivityIndicator color={colors.primary} /> : <>
       <Text accessibilityRole="alert" style={{ color: colors.danger }}>{error}</Text>
-      <Text style={{ color: colors.muted }}>Повторная отправка сохранит тот же итог. Если уйти с экрана, автоматического повтора не будет.</Text>
-      <Action title="Повторить сохранение" colors={colors} onPress={() => advance()} />
+      <Text style={{ color: colors.muted }}>{t("Повторная отправка сохранит тот же итог. Если уйти с экрана, автоматического повтора не будет.")}</Text>
+      <Action title={t("Повторить сохранение")} colors={colors} onPress={() => advance()} />
     </>}
-    <Action title="К плану" colors={colors} secondary onPress={onClose} />
+    <Action title={t("К плану")} colors={colors} secondary onPress={onClose} />
   </View>;
 
   const answerReady = step.type === 'sentence_builder' ? tokenOrder.length === (step.tokens?.length || 0) : selected !== null;
   const theorySections = normalizeTheorySections(lesson.theory?.sections);
   const hasTheory = Boolean(lesson.theory && (lesson.theory.title || theorySections.length > 0));
   return <ScrollView contentContainerStyle={styles.page}>
-    <View style={styles.top}><Pressable accessibilityRole="button" onPress={onClose}><Text style={[styles.back, { color: colors.primary }]}>‹ Сегодня</Text></Pressable><Text style={{ color: colors.muted }}>{position + 1} / {lesson.steps.length}</Text></View>
+    <View style={styles.top}><Pressable accessibilityRole="button" onPress={onClose}><Text style={[styles.back, { color: colors.primary }]}>{t("‹ Сегодня")}</Text></Pressable><Text style={{ color: colors.muted }}>{position + 1} / {lesson.steps.length}</Text></View>
     <View style={[styles.progress, { backgroundColor: colors.border }]}><View style={[styles.progressFill, { backgroundColor: colors.primary, width: `${((position + 1) / lesson.steps.length) * 100}%` }]} /></View>
     <Text style={[styles.heading, { color: colors.text }]}>{lesson.lesson.title}</Text>
     {hasTheory && lesson.theory && <View style={[styles.theoryCard, { backgroundColor: colors.surface, borderColor: colors.border }]}>
       <View style={styles.theoryHeader}>
         <View style={styles.theoryHeaderText}>
-          <Text style={[styles.theoryEyebrow, { color: colors.primary }]}>КОРОТКАЯ ТЕОРИЯ</Text>
+          <Text style={[styles.theoryEyebrow, { color: colors.primary }]}>{t("КОРОТКАЯ ТЕОРИЯ")}</Text>
           {!!lesson.theory.title && <Text style={[styles.theoryTitle, { color: colors.text }]}>{lesson.theory.title}</Text>}
         </View>
         <Pressable accessibilityRole="button" accessibilityState={{ expanded: theoryOpen }} onPress={() => setTheoryOpen((open) => !open)} style={[styles.theoryToggle, { borderColor: colors.border }]}>
-          <Text style={[styles.theoryToggleText, { color: colors.primary }]}>{theoryOpen ? 'Скрыть теорию' : 'Показать теорию'}</Text>
+          <Text style={[styles.theoryToggleText, { color: colors.primary }]}>{theoryOpen ? t("Скрыть теорию") : t("Показать теорию")}</Text>
         </Pressable>
       </View>
       {theoryOpen && theorySections.map((section, index) => <View key={`${section.heading}-${index}`} style={[styles.theorySection, index > 0 && { borderTopWidth: 1, borderTopColor: colors.border, paddingTop: 10 }]}>
@@ -111,12 +112,12 @@ export function LessonScreen({ lessonId, stepIndex, score, session, colors, onCl
       </View>)}
     </View>}
     <View style={[styles.card, { backgroundColor: colors.surface, borderColor: colors.border }]}>
-      {step.type === 'flashcard' ? <><Text style={[styles.word, { color: colors.text }]}>{step.polish}</Text><Text style={[styles.translation, { color: colors.primary }]}>{step.translation}</Text><Text style={[styles.example, { color: colors.muted }]}>{step.example}</Text><View style={styles.row}><Action title="Ещё учу" colors={colors} grow disabled={busy} secondary onPress={() => advance(false)} /><Action title="Знаю" colors={colors} grow disabled={busy} onPress={() => advance(true)} /></View></>
+      {step.type === 'flashcard' ? <><Text style={[styles.word, { color: colors.text }]}>{step.polish}</Text><Text style={[styles.translation, { color: colors.primary }]}>{step.translation}</Text><Text style={[styles.example, { color: colors.muted }]}>{step.example}</Text><View style={styles.row}><Action title={t("Ещё учу")} colors={colors} grow disabled={busy} secondary onPress={() => advance(false)} /><Action title={t("Знаю")} colors={colors} grow disabled={busy} onPress={() => advance(true)} /></View></>
       : <><Text style={[styles.prompt, { color: colors.text }]}>{step.prompt}</Text>
         {step.type === 'choice' ? step.options?.map((option, index) => <Pressable key={option} disabled={busy || !!feedback} onPress={() => setSelected(index)} style={[styles.option, { borderColor: selected === index ? colors.primary : colors.border, backgroundColor: selected === index ? colors.selected : colors.surface }]}><Text style={{ color: colors.text }}>{option}</Text></Pressable>)
-        : <><View style={styles.tokens}>{step.tokens?.map((token, index) => <Pressable key={`${token}-${index}`} disabled={busy || tokenOrder.includes(index) || !!feedback} onPress={() => setTokenOrder([...tokenOrder, index])} style={[styles.token, { borderColor: colors.border, opacity: tokenOrder.includes(index) ? .35 : 1 }]}><Text style={{ color: colors.text }}>{token}</Text></Pressable>)}</View><Text style={[styles.assembled, { color: colors.text }]}>{tokenOrder.map((index) => step.tokens?.[index]).join(' ') || 'Соберите предложение'}</Text>{!feedback && tokenOrder.length > 0 && <Pressable disabled={busy} onPress={() => setTokenOrder([])}><Text style={{ color: colors.primary }}>Сбросить</Text></Pressable>}</>}
-        {feedback ? <View accessibilityRole="alert" style={[styles.feedback, { borderColor: feedback.correct ? colors.success : colors.danger }]}><Text style={{ color: feedback.correct ? colors.success : colors.danger, fontWeight: '800' }}>{feedback.correct ? 'Верно' : 'Нужно поправить'}</Text><Text style={{ color: colors.text }}>{feedback.correct_sentence || feedback.explanation}</Text>{feedback.correct_sentence && <Text style={{ color: colors.muted }}>{feedback.explanation}</Text>}<Action title={position + 1 === lesson.steps.length ? 'Завершить' : 'Дальше'} colors={colors} disabled={busy} onPress={() => advance(false)} /></View>
-        : <Action title="Проверить" colors={colors} disabled={!answerReady || busy} onPress={submitAnswer} />}</>}
+        : <><View style={styles.tokens}>{step.tokens?.map((token, index) => <Pressable key={`${token}-${index}`} disabled={busy || tokenOrder.includes(index) || !!feedback} onPress={() => setTokenOrder([...tokenOrder, index])} style={[styles.token, { borderColor: colors.border, opacity: tokenOrder.includes(index) ? .35 : 1 }]}><Text style={{ color: colors.text }}>{token}</Text></Pressable>)}</View><Text style={[styles.assembled, { color: colors.text }]}>{tokenOrder.map((index) => step.tokens?.[index]).join(' ') || t("Соберите предложение")}</Text>{!feedback && tokenOrder.length > 0 && <Pressable disabled={busy} onPress={() => setTokenOrder([])}><Text style={{ color: colors.primary }}>{t("Сбросить")}</Text></Pressable>}</>}
+        {feedback ? <View accessibilityRole="alert" style={[styles.feedback, { borderColor: feedback.correct ? colors.success : colors.danger }]}><Text style={{ color: feedback.correct ? colors.success : colors.danger, fontWeight: '800' }}>{feedback.correct ? t("Верно") : t("Нужно поправить")}</Text><Text style={{ color: colors.text }}>{feedback.correct_sentence || feedback.explanation}</Text>{feedback.correct_sentence && <Text style={{ color: colors.muted }}>{feedback.explanation}</Text>}<Action title={position + 1 === lesson.steps.length ? t("Завершить") : t("Дальше")} colors={colors} disabled={busy} onPress={() => advance(false)} /></View>
+        : <Action title={t("Проверить")} colors={colors} disabled={!answerReady || busy} onPress={submitAnswer} />}</>}
     </View>
     {!!error && <Text accessibilityRole="alert" style={{ color: colors.danger }}>{error}</Text>}
   </ScrollView>;

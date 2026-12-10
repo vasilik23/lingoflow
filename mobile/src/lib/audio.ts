@@ -1,3 +1,4 @@
+import { t } from './locale';
 import { createAudioPlayer, type AudioPlayer } from 'expo-audio';
 import * as Speech from 'expo-speech';
 import { config } from './config';
@@ -48,7 +49,7 @@ export function playAudioOrSpeech(options: {
       onError: () => {
         if (activePlayback !== playback) return;
         finish();
-        options.onError?.('Системный голос недоступен на этом устройстве.');
+        options.onError?.(t("Системный голос недоступен на этом устройстве."));
       },
     });
   };

@@ -142,6 +142,7 @@ class ApiV1ParityTests(TestCase):
         self.assertEqual(ov.status_code, 200)
         ov_data = ov.json()["data"]
         self.assertEqual(ov_data["lesson_count"], 35)
+        self.assertEqual(ov_data["levels"], ["A1", "A2", "B1", "B2"])
         self.assertEqual(ov_data["completed_lesson_count"], 1)
         self.assertEqual(ov_data["interactive_count"], 35)
         self.assertEqual(ov_data["interactive_completed_count"], 1)
@@ -165,6 +166,13 @@ class ApiV1ParityTests(TestCase):
         inter = self.client.get("/api/v1/study/es/interactive/?level=A1", **self._auth_headers())
         self.assertEqual(inter.status_code, 200)
         self.assertGreater(inter.json()["data"]["exercise_count"], 0)
+        advanced = self.client.get("/api/v1/study/es/interactive/?level=B2", **self._auth_headers())
+        self.assertEqual(advanced.status_code, 200)
+        exercises = advanced.json()["data"]["exercises"]
+        self.assertTrue(exercises)
+        self.assertTrue(all(exercise["level"] == "B2" for exercise in exercises))
+        audio = next(exercise for exercise in exercises if exercise["kind"] == "listening_gap")
+        self.assertTrue(audio["audio_url"].endswith("-phrase-normal.mp3"))
 
         comp = self.client.post(
             "/api/v1/study/es/interactive/cafe/phrase-builder/complete/",

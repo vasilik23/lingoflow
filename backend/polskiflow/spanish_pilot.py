@@ -571,6 +571,10 @@ def _spanish_mission(request, lesson):
             if key and (not saved or not saved.completed_on):
                 return _render(request, lesson, phase, due, owner_key, passed_question=browser.passed_question, sync_error=True, status=503)
             completed_on = (saved.completed_on if saved else None) or completed_on or today
+            from polskiflow.learning_funnel import count
+
+            if saved:
+                count("lesson_complete", "es", lesson.id)
             local[lesson.id] = LocalStudy("done", completed_on, due, last_reviewed_on=last_reviewed_on)
             # A matching browser-only receipt clears a draft after this successful POST,
             # never from an old completion link. The writing itself is not submitted.

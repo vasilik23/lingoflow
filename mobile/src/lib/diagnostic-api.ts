@@ -1,3 +1,4 @@
+import { t, uiLanguage } from './locale';
 import { config } from './config';
 
 export type DiagnosticOption = { value: string; label: string };
@@ -29,19 +30,19 @@ async function request<T>(path: string, accessToken: string, init?: RequestInit)
   try {
     const response = await fetch(`${config.apiBaseUrl}${path}`, {
       ...init,
-      headers: { Accept: 'application/json', Authorization: `Bearer ${accessToken}`, ...init?.headers },
+      headers: { Accept: 'application/json', 'Accept-Language': uiLanguage(), Authorization: `Bearer ${accessToken}`, ...init?.headers },
       signal: controller.signal,
     });
     if (!response.ok) {
-      if (response.status === 401) throw new Error('Сессия истекла. Войдите снова.');
-      if (response.status === 429) throw new Error('Слишком много попыток. Подождите немного и повторите.');
-      throw new Error('Не удалось обработать диагностику. Попробуйте ещё раз.');
+      if (response.status === 401) throw new Error(t("Сессия истекла. Войдите снова."));
+      if (response.status === 429) throw new Error(t("Слишком много попыток. Подождите немного и повторите."));
+      throw new Error(t("Не удалось обработать диагностику. Попробуйте ещё раз."));
     }
     const payload = (await response.json()) as { data?: T };
-    if (!payload.data) throw new Error('Сервер вернул неполный ответ.');
+    if (!payload.data) throw new Error(t("Сервер вернул неполный ответ."));
     return payload.data;
   } catch (error) {
-    if (error instanceof Error && error.name === 'AbortError') throw new Error('Сервер не ответил вовремя. Проверьте соединение.');
+    if (error instanceof Error && error.name === 'AbortError') throw new Error(t("Сервер не ответил вовремя. Проверьте соединение."));
     throw error;
   } finally { clearTimeout(timeout); }
 }

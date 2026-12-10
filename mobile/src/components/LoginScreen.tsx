@@ -1,3 +1,4 @@
+import { t } from '../lib/locale';
 import { useState } from 'react';
 import { ActivityIndicator, KeyboardAvoidingView, Linking, Platform, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 import { supabase } from '../lib/supabase';
@@ -11,44 +12,44 @@ export function LoginScreen({ colors, booting }: { colors: Colors; booting: bool
   const [email, setEmail] = useState(''); const [password, setPassword] = useState('');
   const [submitting, setSubmitting] = useState(false); const [error, setError] = useState('');
   async function signIn() {
-    if (!email.trim() || !password) return setError('Введите email и пароль.');
+    if (!email.trim() || !password) return setError(t("Введите email и пароль."));
     setSubmitting(true); setError('');
     const { error: authError } = await supabase.auth.signInWithPassword({ email: email.trim(), password });
-    if (authError) setError('Не удалось войти. Проверьте данные и соединение.');
+    if (authError) setError(t("Не удалось войти. Проверьте данные и соединение."));
     setSubmitting(false);
   }
   async function openExternal(url: string) {
     try {
       await Linking.openURL(url);
     } catch {
-      setError('Не удалось открыть ссылку.');
+      setError(t("Не удалось открыть ссылку."));
     }
   }
   return <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : undefined} style={styles.center}>
     <View style={[styles.card, { backgroundColor: colors.surface, borderColor: colors.border }]}>
       <Text style={[styles.brand, { color: colors.primary }]}>LingoFlow</Text>
-      <Text style={[styles.title, { color: colors.text }]}>Продолжим польский?</Text>
-      <Text style={[styles.copy, { color: colors.muted }]}>Войдите, чтобы продолжить обучение с персональным планом и прогрессом.</Text>
+      <Text style={[styles.title, { color: colors.text }]}>{t("Продолжим польский?")}</Text>
+      <Text style={[styles.copy, { color: colors.muted }]}>{t("Войдите, чтобы продолжить обучение с персональным планом и прогрессом.")}</Text>
       <Text style={[styles.label, { color: colors.text }]}>Email</Text>
       <TextInput accessibilityLabel="Email" autoCapitalize="none" autoComplete="email" keyboardType="email-address" value={email} onChangeText={setEmail} style={[styles.input, { color: colors.text, borderColor: colors.border }]} />
-      <Text style={[styles.label, { color: colors.text }]}>Пароль</Text>
-      <TextInput accessibilityLabel="Пароль" autoCapitalize="none" autoComplete="current-password" secureTextEntry value={password} onChangeText={setPassword} onSubmitEditing={signIn} style={[styles.input, { color: colors.text, borderColor: colors.border }]} />
+      <Text style={[styles.label, { color: colors.text }]}>{t("Пароль")}</Text>
+      <TextInput accessibilityLabel={t("Пароль")} autoCapitalize="none" autoComplete="current-password" secureTextEntry value={password} onChangeText={setPassword} onSubmitEditing={signIn} style={[styles.input, { color: colors.text, borderColor: colors.border }]} />
       {!!error && <Text accessibilityRole="alert" style={[styles.error, { color: colors.danger }]}>{error}</Text>}
       <Pressable accessibilityRole="button" disabled={booting || submitting} onPress={signIn} style={({ pressed }) => [styles.button, { backgroundColor: colors.primary, opacity: pressed || booting || submitting ? 0.65 : 1 }]}>
-        {booting || submitting ? <ActivityIndicator color={colors.onPrimary} /> : <Text style={[styles.buttonText, { color: colors.onPrimary }]}>Войти</Text>}
+        {booting || submitting ? <ActivityIndicator color={colors.onPrimary} /> : <Text style={[styles.buttonText, { color: colors.onPrimary }]}>{t("Войти")}</Text>}
       </Pressable>
       <View style={styles.links}>
         <Pressable accessibilityRole="link" onPress={() => void openExternal(REGISTER_URL)} style={styles.linkButton}>
-          <Text style={[styles.linkText, { color: colors.primary }]}>Создать аккаунт</Text>
+          <Text style={[styles.linkText, { color: colors.primary }]}>{t("Создать аккаунт")}</Text>
         </Pressable>
         <Pressable accessibilityRole="link" onPress={() => void openExternal(FORGOT_PASSWORD_URL)} style={styles.linkButton}>
-          <Text style={[styles.linkText, { color: colors.primary }]}>Забыли пароль?</Text>
+          <Text style={[styles.linkText, { color: colors.primary }]}>{t("Забыли пароль?")}</Text>
         </Pressable>
       </View>
       <Pressable accessibilityRole="link" onPress={() => void openExternal(PRIVACY_URL)} style={styles.privacyLink}>
-        <Text style={[styles.privacyText, { color: colors.muted }]}>Политика конфиденциальности</Text>
+        <Text style={[styles.privacyText, { color: colors.muted }]}>{t("Политика конфиденциальности")}</Text>
       </Pressable>
-      <Text style={[styles.note, { color: colors.muted }]}>Сессия хранится в защищённом хранилище устройства. Service-role ключ приложению не нужен.</Text>
+      <Text style={[styles.note, { color: colors.muted }]}>{t("Сессия хранится в защищённом хранилище устройства. Service-role ключ приложению не нужен.")}</Text>
     </View>
   </KeyboardAvoidingView>;
 }

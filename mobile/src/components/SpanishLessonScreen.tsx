@@ -1,3 +1,4 @@
+import { t } from '../lib/locale';
 import { useCallback, useEffect, useState } from 'react';
 import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import type { Session } from '@supabase/supabase-js';
@@ -33,7 +34,7 @@ export function SpanishLessonScreen({
     try {
       setLesson(await loadSpanishLesson(lessonId, session.access_token));
     } catch {
-      setError('Не удалось загрузить урок испанского.');
+      setError(t("Не удалось загрузить урок испанского."));
     } finally {
       setLoading(false);
     }
@@ -52,7 +53,7 @@ export function SpanishLessonScreen({
       const nextState = await applySpanishLessonAction(lesson.id, action, session.access_token);
       setLesson((current) => (current ? { ...current, state: nextState } : current));
     } catch {
-      setError('Не удалось сохранить прогресс урока.');
+      setError(t("Не удалось сохранить прогресс урока."));
     } finally {
       setSaving(false);
     }
@@ -61,7 +62,7 @@ export function SpanishLessonScreen({
   return (
     <ScrollView contentContainerStyle={styles.page}>
       <Pressable accessibilityRole="button" onPress={onClose}>
-        <Text style={[styles.back, { color: colors.primary }]}>‹ К урокам</Text>
+        <Text style={[styles.back, { color: colors.primary }]}>{t("‹ К урокам")}</Text>
       </Pressable>
 
       {loading && <ActivityIndicator color={colors.primary} />}
@@ -74,7 +75,7 @@ export function SpanishLessonScreen({
           <Text style={[styles.copy, { color: colors.muted }]}>{lesson.summary}</Text>
 
           <View style={[styles.card, { backgroundColor: colors.surface, borderColor: colors.border }]}>
-            <Text style={[styles.section, { color: colors.text }]}>Диалог</Text>
+            <Text style={[styles.section, { color: colors.text }]}>{t("Диалог")}</Text>
             {lesson.dialogue.map((line, idx) => (
               <Text key={idx} style={[styles.dialogueLine, { color: colors.text }]}>{line}</Text>
             ))}
@@ -90,7 +91,7 @@ export function SpanishLessonScreen({
                 }
                 style={[styles.play, { backgroundColor: colors.primary }]}
               >
-                <Text style={[styles.playText, { color: colors.onPrimary }]}>▶ Слушать (1×)</Text>
+                <Text style={[styles.playText, { color: colors.onPrimary }]}>{t("▶ Слушать (1×)")}</Text>
               </Pressable>
               <Pressable
                 accessibilityRole="button"
@@ -104,21 +105,21 @@ export function SpanishLessonScreen({
                 }
                 style={[styles.secondaryBtn, { borderColor: colors.border }]}
               >
-                <Text style={{ color: colors.text, fontWeight: '800' }}>▶ Медленно</Text>
+                <Text style={{ color: colors.text, fontWeight: '800' }}>{t("▶ Медленно")}</Text>
               </Pressable>
             </View>
           </View>
 
           {!!lesson.grammar_note && (
             <View style={[styles.card, { backgroundColor: colors.surface, borderColor: colors.border }]}>
-              <Text style={[styles.section, { color: colors.text }]}>Грамматика</Text>
+              <Text style={[styles.section, { color: colors.text }]}>{t("Грамматика")}</Text>
               <Text style={[styles.copy, { color: colors.text }]}>{lesson.grammar_note}</Text>
             </View>
           )}
 
           {lesson.vocab.length > 0 && (
             <View style={[styles.card, { backgroundColor: colors.surface, borderColor: colors.border }]}>
-              <Text style={[styles.section, { color: colors.text }]}>Фразы урока</Text>
+              <Text style={[styles.section, { color: colors.text }]}>{t("Фразы урока")}</Text>
               {lesson.vocab.map((entry, idx) => (
                 <Text key={idx} style={[styles.copy, { color: colors.text }]}>
                   <Text style={{ fontWeight: '800' }}>{entry.phrase}</Text> — {entry.translation}
@@ -161,7 +162,7 @@ export function SpanishLessonScreen({
               style={[styles.play, { backgroundColor: colors.primary }]}
             >
               <Text style={[styles.playText, { color: colors.onPrimary }]}>
-                {lesson.state.completed ? '✓ Урок пройден' : 'Завершить урок'}
+                {lesson.state.completed ? t("✓ Урок пройден") : t("Завершить урок")}
               </Text>
             </Pressable>
             <Pressable
@@ -171,7 +172,7 @@ export function SpanishLessonScreen({
               style={[styles.secondaryBtn, { borderColor: colors.border }]}
             >
               <Text style={{ color: colors.text, fontWeight: '800' }}>
-                {lesson.state.saved_for_review ? 'Убрать из повторений' : 'В повторение'}
+                {lesson.state.saved_for_review ? t("Убрать из повторений") : t("В повторение")}
               </Text>
             </Pressable>
           </View>

@@ -1,3 +1,4 @@
+import { t } from '../lib/locale';
 import { useEffect, useState } from 'react';
 import { ActivityIndicator, KeyboardAvoidingView, Linking, Platform, Pressable, ScrollView, Share, StyleSheet, Switch, Text, TextInput, View } from 'react-native';
 import type { Session } from '@supabase/supabase-js';
@@ -38,7 +39,7 @@ export function ProfileScreen({ session, colors, onClose }: { session: Session; 
         setReminderTime(reminder.preferences.reminder_time);
         setDeliveryActive(reminder.delivery_active);
       })
-      .catch(() => { if (mounted) setError('Не удалось загрузить профиль. Проверьте соединение.'); })
+      .catch(() => { if (mounted) setError(t("Не удалось загрузить профиль. Проверьте соединение.")); })
       .finally(() => { if (mounted) setLoading(false); });
     return () => { mounted = false; };
   }, [session.access_token]);
@@ -46,9 +47,9 @@ export function ProfileScreen({ session, colors, onClose }: { session: Session; 
   async function save() {
     if (!profile) return;
     const dailyGoal = Number(goal);
-    if (!profile.display_name.trim() || profile.display_name.trim().length > 80) return setError('Имя должно содержать от 1 до 80 символов.');
-    if (![10, 15, 30].includes(dailyGoal)) return setError('Выберите цель 10, 15 или 30 минут.');
-    if (!/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(reminderTime)) return setError('Введите время в формате ЧЧ:ММ, например 19:00.');
+    if (!profile.display_name.trim() || profile.display_name.trim().length > 80) return setError(t("Имя должно содержать от 1 до 80 символов."));
+    if (![10, 15, 30].includes(dailyGoal)) return setError(t("Выберите цель 10, 15 или 30 минут."));
+    if (!/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(reminderTime)) return setError(t("Введите время в формате ЧЧ:ММ, например 19:00."));
     setSaving(true); setError(''); setMessage('');
     let profileSaved = false;
     try {
@@ -56,8 +57,8 @@ export function ProfileScreen({ session, colors, onClose }: { session: Session; 
       profileSaved = true;
       const reminder = await updateReminderPreferences({ daily_reminder_enabled: reminderEnabled, reminder_time: reminderTime }, session.access_token);
       setProfile(savedProfile); setGoal(String(savedProfile.daily_goal_minutes)); setDeliveryActive(reminder.delivery_active);
-      setMessage('Настройки сохранены.');
-    } catch { setError(profileSaved ? 'Профиль сохранён, но настройку напоминаний обновить не удалось.' : 'Не удалось сохранить настройки. Попробуйте снова.'); }
+      setMessage(t("Настройки сохранены."));
+    } catch { setError(profileSaved ? t("Профиль сохранён, но настройку напоминаний обновить не удалось.") : t("Не удалось сохранить настройки. Попробуйте снова.")); }
     finally { setSaving(false); }
   }
 
@@ -67,12 +68,12 @@ export function ProfileScreen({ session, colors, onClose }: { session: Session; 
     try {
       const snapshot = await exportLearnerData(session.access_token);
       await Share.share({
-        title: 'LingoFlow — экспорт данных',
+        title: t("LingoFlow — экспорт данных"),
         message: JSON.stringify(snapshot, null, 2),
       });
-      setPrivacyNotice('Экспорт данных подготовлен.');
+      setPrivacyNotice(t("Экспорт данных подготовлен."));
     } catch (reason) {
-      setPrivacyError(reason instanceof Error ? reason.message : 'Не удалось экспортировать данные.');
+      setPrivacyError(reason instanceof Error ? reason.message : t("Не удалось экспортировать данные."));
     } finally { setExporting(false); }
   }
 
@@ -81,14 +82,14 @@ export function ProfileScreen({ session, colors, onClose }: { session: Session; 
     try {
       await Linking.openURL(PRIVACY_URL);
     } catch {
-      setPrivacyError('Не удалось открыть политику конфиденциальности.');
+      setPrivacyError(t("Не удалось открыть политику конфиденциальности."));
     }
   }
 
   async function confirmDeleteAccount() {
     if (deleting) return;
     if (!deletePassword) {
-      setDeleteError('Введите текущий пароль для подтверждения.');
+      setDeleteError(t("Введите текущий пароль для подтверждения."));
       return;
     }
     setDeleting(true); setDeleteError('');
@@ -96,67 +97,67 @@ export function ProfileScreen({ session, colors, onClose }: { session: Session; 
       await deleteLearnerAccount(deletePassword, session.access_token);
       try { await supabase.auth.signOut(); } catch { /* account already deleted server-side */ }
     } catch (reason) {
-      setDeleteError(reason instanceof Error ? reason.message : 'Не удалось удалить аккаунт.');
+      setDeleteError(reason instanceof Error ? reason.message : t("Не удалось удалить аккаунт."));
     } finally { setDeleting(false); }
   }
 
-  if (loading) return <View style={styles.center}><ActivityIndicator size="large" color={colors.primary} /><Text style={{ color: colors.muted }}>Загружаем профиль…</Text></View>;
+  if (loading) return <View style={styles.center}><ActivityIndicator size="large" color={colors.primary} /><Text style={{ color: colors.muted }}>{t("Загружаем профиль…")}</Text></View>;
   return <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : undefined} style={{ flex: 1 }}><ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={styles.page}>
-    <Pressable accessibilityRole="button" onPress={onClose}><Text style={[styles.back, { color: colors.primary }]}>‹ Сегодня</Text></Pressable>
-    <Text style={[styles.title, { color: colors.text }]}>Профиль</Text>
+    <Pressable accessibilityRole="button" onPress={onClose}><Text style={[styles.back, { color: colors.primary }]}>{t("‹ Сегодня")}</Text></Pressable>
+    <Text style={[styles.title, { color: colors.text }]}>{t("Профиль")}</Text>
     {!!error && <Text accessibilityRole="alert" style={{ color: colors.danger }}>{error}</Text>}
     {profile && <>
-      <Text style={[styles.label, { color: colors.text }]}>Имя</Text>
-      <TextInput accessibilityLabel="Имя" maxLength={80} value={profile.display_name} onChangeText={(display_name) => setProfile({ ...profile, display_name })} style={[styles.input, { color: colors.text, borderColor: colors.border, backgroundColor: colors.surface }]} />
-      <Text style={[styles.label, { color: colors.text }]}>Уровень обучения</Text>
+      <Text style={[styles.label, { color: colors.text }]}>{t("Имя")}</Text>
+      <TextInput accessibilityLabel={t("Имя")} maxLength={80} value={profile.display_name} onChangeText={(display_name) => setProfile({ ...profile, display_name })} style={[styles.input, { color: colors.text, borderColor: colors.border, backgroundColor: colors.surface }]} />
+      <Text style={[styles.label, { color: colors.text }]}>{t("Уровень обучения")}</Text>
       <View accessibilityRole="radiogroup" style={styles.levels}>{levels.map((level) => <Pressable key={level} accessibilityRole="radio" accessibilityState={{ checked: profile.level === level }} onPress={() => setProfile({ ...profile, level })} style={[styles.chip, { borderColor: profile.level === level ? colors.primary : colors.border, backgroundColor: profile.level === level ? colors.surface : 'transparent' }]}><Text style={{ color: profile.level === level ? colors.primary : colors.text, fontWeight: '800' }}>{level}</Text></Pressable>)}</View>
-      <Text style={[styles.label, { color: colors.text }]}>Цель на день</Text>
-      <View accessibilityRole="radiogroup" style={styles.levels}>{[10, 15, 30].map((minutes) => <Pressable key={minutes} accessibilityRole="radio" accessibilityState={{ checked: goal === String(minutes), disabled: saving }} disabled={saving} onPress={() => setGoal(String(minutes))} style={[styles.chip, { borderColor: goal === String(minutes) ? colors.primary : colors.border }]}><Text style={{ color: colors.text, fontWeight: '800' }}>{minutes} минут</Text></Pressable>)}</View>
+      <Text style={[styles.label, { color: colors.text }]}>{t("Цель на день")}</Text>
+      <View accessibilityRole="radiogroup" style={styles.levels}>{[10, 15, 30].map((minutes) => <Pressable key={minutes} accessibilityRole="radio" accessibilityState={{ checked: goal === String(minutes), disabled: saving }} disabled={saving} onPress={() => setGoal(String(minutes))} style={[styles.chip, { borderColor: goal === String(minutes) ? colors.primary : colors.border }]}><Text style={{ color: colors.text, fontWeight: '800' }}>{minutes} {t("минут")}</Text></Pressable>)}</View>
       <View style={[styles.card, { backgroundColor: colors.surface, borderColor: colors.border }]}>
-        <View style={styles.switchRow}><View style={styles.switchCopy}><Text style={[styles.cardTitle, { color: colors.text }]}>{deliveryActive ? 'Напоминания' : 'Будущие напоминания'}</Text><Text style={[styles.copy, { color: colors.muted }]}>Предпочтение: ежедневно, часовой пояс Europe/Warsaw</Text></View><Switch accessibilityLabel="Сохранить предпочтение ежедневных напоминаний" value={reminderEnabled} onValueChange={setReminderEnabled} trackColor={{ true: colors.primary }} /></View>
-        <Text style={[styles.label, { color: colors.text }]}>Время</Text>
-        <TextInput accessibilityLabel="Время напоминания" editable={reminderEnabled} value={reminderTime} onChangeText={setReminderTime} placeholder="19:00" placeholderTextColor={colors.muted} maxLength={5} style={[styles.input, styles.shortInput, { color: colors.text, borderColor: colors.border, backgroundColor: colors.background, opacity: reminderEnabled ? 1 : .55 }]} />
-        <Text style={[styles.notice, { color: colors.muted }]}>{deliveryActive ? 'Доставка напоминаний активна.' : 'Настройка сохраняется, но отправка push-уведомлений пока не подключена.'}</Text>
+        <View style={styles.switchRow}><View style={styles.switchCopy}><Text style={[styles.cardTitle, { color: colors.text }]}>{deliveryActive ? t("Напоминания") : t("Будущие напоминания")}</Text><Text style={[styles.copy, { color: colors.muted }]}>{t("Предпочтение: ежедневно, часовой пояс Europe/Warsaw")}</Text></View><Switch accessibilityLabel={t("Сохранить предпочтение ежедневных напоминаний")} value={reminderEnabled} onValueChange={setReminderEnabled} trackColor={{ true: colors.primary }} /></View>
+        <Text style={[styles.label, { color: colors.text }]}>{t("Время")}</Text>
+        <TextInput accessibilityLabel={t("Время напоминания")} editable={reminderEnabled} value={reminderTime} onChangeText={setReminderTime} placeholder="19:00" placeholderTextColor={colors.muted} maxLength={5} style={[styles.input, styles.shortInput, { color: colors.text, borderColor: colors.border, backgroundColor: colors.background, opacity: reminderEnabled ? 1 : .55 }]} />
+        <Text style={[styles.notice, { color: colors.muted }]}>{deliveryActive ? t("Доставка напоминаний активна.") : t("Настройка сохраняется, но отправка push-уведомлений пока не подключена.")}</Text>
       </View>
       {!!message && <Text accessibilityRole="alert" style={{ color: colors.primary, fontWeight: '800' }}>{message}</Text>}
-      <Pressable accessibilityRole="button" disabled={saving} onPress={save} style={({ pressed }) => [styles.button, { backgroundColor: colors.primary, opacity: saving || pressed ? .55 : 1 }]}>{saving ? <ActivityIndicator color={colors.onPrimary} /> : <Text style={[styles.buttonText, { color: colors.onPrimary }]}>Сохранить</Text>}</Pressable>
+      <Pressable accessibilityRole="button" disabled={saving} onPress={save} style={({ pressed }) => [styles.button, { backgroundColor: colors.primary, opacity: saving || pressed ? .55 : 1 }]}>{saving ? <ActivityIndicator color={colors.onPrimary} /> : <Text style={[styles.buttonText, { color: colors.onPrimary }]}>{t("Сохранить")}</Text>}</Pressable>
       <PracticePreferencesCard key={session.user.id} accessToken={session.access_token} colors={colors} />
       <View style={[styles.card, { backgroundColor: colors.surface, borderColor: colors.border }]}>
-        <Text style={[styles.cardTitle, { color: colors.text }]}>Данные и конфиденциальность</Text>
-        <Text style={[styles.copy, { color: colors.muted }]}>Вы можете выгрузить копию всех своих данных в JSON или ознакомиться с политикой конфиденциальности.</Text>
+        <Text style={[styles.cardTitle, { color: colors.text }]}>{t("Данные и конфиденциальность")}</Text>
+        <Text style={[styles.copy, { color: colors.muted }]}>{t("Вы можете выгрузить копию всех своих данных в JSON или ознакомиться с политикой конфиденциальности.")}</Text>
         <Pressable accessibilityRole="button" disabled={exporting} onPress={handleExportData} style={({ pressed }) => [styles.secondaryButton, { borderColor: colors.primary, opacity: exporting || pressed ? .55 : 1 }]}>
-          {exporting ? <ActivityIndicator color={colors.primary} /> : <Text style={[styles.secondaryButtonText, { color: colors.primary }]}>Экспорт данных</Text>}
+          {exporting ? <ActivityIndicator color={colors.primary} /> : <Text style={[styles.secondaryButtonText, { color: colors.primary }]}>{t("Экспорт данных")}</Text>}
         </Pressable>
         <Pressable accessibilityRole="link" onPress={openPrivacyPolicy} style={styles.linkButton}>
-          <Text style={[styles.linkText, { color: colors.primary }]}>Политика конфиденциальности</Text>
+          <Text style={[styles.linkText, { color: colors.primary }]}>{t("Политика конфиденциальности")}</Text>
         </Pressable>
         {!!privacyNotice && <Text accessibilityRole="alert" style={{ color: colors.primary, fontWeight: '800' }}>{privacyNotice}</Text>}
         {!!privacyError && <Text accessibilityRole="alert" style={{ color: colors.danger }}>{privacyError}</Text>}
       </View>
       <View style={[styles.card, { backgroundColor: colors.surface, borderColor: colors.danger }]}>
-        <Text style={[styles.cardTitle, { color: colors.danger }]}>Удалить аккаунт</Text>
-        <Text style={[styles.copy, { color: colors.muted }]}>Аккаунт, прогресс, словарь и история уроков будут удалены без возможности восстановления.</Text>
+        <Text style={[styles.cardTitle, { color: colors.danger }]}>{t("Удалить аккаунт")}</Text>
+        <Text style={[styles.copy, { color: colors.muted }]}>{t("Аккаунт, прогресс, словарь и история уроков будут удалены без возможности восстановления.")}</Text>
         {!deleteStepOpen ? (
           <Pressable accessibilityRole="button" onPress={() => { setDeleteStepOpen(true); setDeleteError(''); }} style={({ pressed }) => [styles.signOut, { borderColor: colors.danger, opacity: pressed ? .65 : 1 }]}>
-            <Text style={{ color: colors.danger, fontWeight: '900' }}>Удалить аккаунт</Text>
+            <Text style={{ color: colors.danger, fontWeight: '900' }}>{t("Удалить аккаунт")}</Text>
           </Pressable>
         ) : (
           <View style={styles.deleteConfirm}>
-            <Text style={[styles.label, { color: colors.text }]}>Подтвердите текущим паролем</Text>
-            <TextInput accessibilityLabel="Пароль для подтверждения удаления" autoCapitalize="none" autoComplete="current-password" secureTextEntry value={deletePassword} onChangeText={(value) => { setDeletePassword(value); setDeleteError(''); }} placeholder="Введите текущий пароль" placeholderTextColor={colors.muted} editable={!deleting} style={[styles.input, { color: colors.text, borderColor: colors.border, backgroundColor: colors.background }]} />
+            <Text style={[styles.label, { color: colors.text }]}>{t("Подтвердите текущим паролем")}</Text>
+            <TextInput accessibilityLabel={t("Пароль для подтверждения удаления")} autoCapitalize="none" autoComplete="current-password" secureTextEntry value={deletePassword} onChangeText={(value) => { setDeletePassword(value); setDeleteError(''); }} placeholder={t("Введите текущий пароль")} placeholderTextColor={colors.muted} editable={!deleting} style={[styles.input, { color: colors.text, borderColor: colors.border, backgroundColor: colors.background }]} />
             {!!deleteError && <Text accessibilityRole="alert" style={{ color: colors.danger }}>{deleteError}</Text>}
             <View style={styles.deleteActions}>
               <Pressable accessibilityRole="button" disabled={deleting} onPress={() => { setDeleteStepOpen(false); setDeletePassword(''); setDeleteError(''); }} style={({ pressed }) => [styles.cancelButton, { borderColor: colors.border, opacity: deleting || pressed ? .55 : 1 }]}>
-                <Text style={{ color: colors.text, fontWeight: '800' }}>Отмена</Text>
+                <Text style={{ color: colors.text, fontWeight: '800' }}>{t("Отмена")}</Text>
               </Pressable>
               <Pressable accessibilityRole="button" disabled={deleting || !deletePassword} onPress={confirmDeleteAccount} style={({ pressed }) => [styles.dangerConfirmButton, { backgroundColor: colors.danger, opacity: deleting || !deletePassword || pressed ? .55 : 1 }]}>
-                {deleting ? <ActivityIndicator color={colors.onPrimary} /> : <Text style={[styles.buttonText, { color: colors.onPrimary }]}>Подтвердить удаление</Text>}
+                {deleting ? <ActivityIndicator color={colors.onPrimary} /> : <Text style={[styles.buttonText, { color: colors.onPrimary }]}>{t("Подтвердить удаление")}</Text>}
               </Pressable>
             </View>
           </View>
         )}
       </View>
-      <Pressable accessibilityRole="button" onPress={() => supabase.auth.signOut()} style={[styles.signOut, { borderColor: colors.danger }]}><Text style={{ color: colors.danger, fontWeight: '900' }}>Выйти из аккаунта</Text></Pressable>
+      <Pressable accessibilityRole="button" onPress={() => supabase.auth.signOut()} style={[styles.signOut, { borderColor: colors.danger }]}><Text style={{ color: colors.danger, fontWeight: '900' }}>{t("Выйти из аккаунта")}</Text></Pressable>
     </>}
   </ScrollView></KeyboardAvoidingView>;
 }

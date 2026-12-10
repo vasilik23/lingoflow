@@ -1,0 +1,134 @@
+import { useEffect, useState } from 'react';
+import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import type { Session } from '@supabase/supabase-js';
+import { completeSpanishInteractive, loadSpanishInteractive, type SpanishInteractive } from '../lib/api';
+import { playAudioOrSpeech, stopPlayback } from '../lib/audio';
+import { t } from '../lib/locale';
+import { RequestGate } from '../lib/request-gate';
+import type { Colors } from '../theme';
+
+const exerciseKey = (exercise: SpanishInteractive) => `${exercise.lesson_id}:${exercise.kind}`;
+
+type ScreenProps = { session: Session; colors: Colors; onClose: () => void };
+
+export function SpanishInteractiveScreen({ session, colors, onClose }: ScreenProps) {
+  const [exercises, setExercises] = useState<SpanishInteractive[] | null>(null);
+  const [selected, setSelected] = useState<SpanishInteractive | null>(null);
+  const [level, setLevel] = useState('');
+  const [failed, setFailed] = useState(false);
+  const [retry, setRetry] = useState(0);
+  useEffect(() => {
+    let mounted = true;
+    setFailed(false);
+    setExercises(null);
+    void loadSpanishInteractive(session.access_token).then((list) => {
+      if (mounted) setExercises(list);
+    }).catch(() => { if (mounted) setFailed(true); });
+    return () => { mounted = false; };
+  }, [session.access_token, retry]);
+
+  const levels = [...new Set((exercises ?? []).map((exercise) => exercise.level))];
+  const visible = (exercises ?? []).filter((exercise) => !level || exercise.level === level);
+  return <ScrollView contentContainerStyle={styles.page}>
+    <Choice label={t('‹ Назад')} colors={colors} onPress={selected ? () => setSelected(null) : onClose} />
+    <Text accessibilityRole="header" style={[styles.title, { color: colors.text }]}>{t('Упражнения по испанскому')}</Text>
+    {selected ? <Exercise key={exerciseKey(selected)} exercise={selected} session={session} colors={colors}
+      onSaved={() => setExercises((list) => list?.map((row) => exerciseKey(row) === exerciseKey(selected) ? { ...row, completed: true } : row) ?? null)} /> : <>
+      {failed ? <><Text accessibilityRole="alert" style={{ color: colors.danger }}>{t('Не удалось загрузить задания.')}</Text>
+        <Choice label={t('Повторить')} colors={colors} onPress={() => setRetry((value) => value + 1)} /></>
+        : !exercises ? <ActivityIndicator color={colors.primary} /> : <>
+          <View style={styles.row}>{['', ...levels].map((item) => <Choice key={item} label={item || t('Все уровни')} colors={colors} selected={level === item} onPress={() => setLevel(item)} />)}</View>
+          {!visible.length && <Text style={{ color: colors.muted }}>{t('Нет заданий на этом уровне.')}</Text>}
+          {visible.map((row) => <Choice key={exerciseKey(row)} colors={colors} onPress={() => setSelected(row)}
+            label={`${row.level} · ${row.title}\n${row.payload.title}${row.completed ? ` · ${t('✓ Выполнено')}` : ''}`} />)}
+        </>}
+    </>}
+  </ScrollView>;
+}
+
+export function Exercise({ exercise, session, colors, onSaved }: Omit<ScreenProps, 'onClose'> & { exercise: SpanishInteractive; onSaved: () => void }) {
+  const [order, setOrder] = useState<number[]>([]);
+  const [choice, setChoice] = useState<number | null>(null);
+  const [nodeId, setNodeId] = useState('start');
+  const [result, setResult] = useState<'success' | 'miss' | null>(null);
+  const [saved, setSaved] = useState(exercise.completed);
+  const [status, setStatus] = useState<'idle' | 'saving' | 'failed'>('idle');
+  const [audioFailed, setAudioFailed] = useState(false);
+  const [requests] = useState(() => new RequestGate());
+  useEffect(() => {
+    setStatus('idle');
+    return () => { requests.invalidate(); stopPlayback(); };
+  }, [requests, session.access_token]);
+
+  const { payload } = exercise;
+  const flow = exercise.kind === 'roleplay' ? exercise.payload.flow : null;
+  const node = flow?.nodes[nodeId];
+  const correct = result === 'success' || node?.result === 'success';
+
+  function reset() {
+    setOrder([]); setChoice(null); setNodeId('start'); setResult(null); setStatus('idle');
+    setAudioFailed(false); stopPlayback();
+  }
+  async function save() {
+    if (!correct || saved) return;
+    const ticket = requests.begin();
+    if (ticket === null) return;
+    setStatus('saving');
+    try {
+      await completeSpanishInteractive(exercise, session.access_token);
+      if (!requests.isCurrent(ticket)) return;
+      setSaved(true); setStatus('idle'); onSaved();
+    } catch { if (requests.isCurrent(ticket)) setStatus('failed'); }
+    finally { requests.finish(ticket); }
+  }
+
+  return <>
+    <Text style={[styles.title, { color: colors.text }]}>{exercise.title}</Text>
+    <Text style={{ color: colors.text }}>{payload.title}</Text>
+    <Text style={{ color: colors.muted }}>{exercise.kind === 'roleplay' ? exercise.payload.goal : payload.instructions}</Text>
+    {exercise.kind === 'phrase_builder' && <>
+      <View style={styles.row}>{order.map((index) => <Choice key={index} label={exercise.payload.parts.find(([id]) => id === index)?.[1] ?? ''} colors={colors} disabled={correct}
+        onPress={() => { setResult(null); setOrder((current) => current.filter((value) => value !== index)); }} />)}</View>
+      <View style={styles.row}>{exercise.payload.parts.filter(([index]) => !order.includes(index)).map(([index, part]) => <Choice key={index} label={part} colors={colors}
+        onPress={() => { setResult(null); setOrder((current) => current.includes(index) ? current : [...current, index]); }} />)}</View>
+      <Choice label={t('Проверить')} colors={colors} disabled={correct || order.length !== exercise.payload.parts.length}
+        onPress={() => setResult(order.every((value, index) => value === index) ? 'success' : 'miss')} />
+    </>}
+    {exercise.kind === 'listening_gap' && <>
+      <Choice label={t('Слушать')} colors={colors} onPress={() => {
+        setAudioFailed(false);
+        playAudioOrSpeech({ mediaPath: exercise.audio_url, language: 'es-ES', onError: () => setAudioFailed(true),
+          fallbackText: exercise.transcript ?? `${exercise.payload.before}${exercise.payload.choices[exercise.payload.answer_index]}${exercise.payload.after}` });
+      }} />
+      {audioFailed && <Text accessibilityRole="alert" style={{ color: colors.danger }}>{t('Не удалось воспроизвести запись.')}</Text>}
+      <Text style={{ color: colors.text }}>{`${exercise.payload.before}${correct ? exercise.payload.choices[exercise.payload.answer_index] : '___'}${exercise.payload.after}`}</Text>
+      {exercise.payload.choices.map((word, index) => <Choice key={word} label={word} colors={colors} selected={choice === index} disabled={correct}
+        onPress={() => { setChoice(index); setResult(null); }} />)}
+      <Choice label={t('Проверить')} colors={colors} disabled={correct || choice === null}
+        onPress={() => setResult(choice === exercise.payload.answer_index ? 'success' : 'miss')} />
+    </>}
+    {node && <><Text style={{ color: colors.text }}>{node.line}</Text>
+      {node.choices.map((item) => <Choice key={item.label} label={item.label} colors={colors} onPress={() => setNodeId(item.target)} />)}
+      {node.result && <Text accessibilityLiveRegion="polite" style={{ color: colors.text }}>{flow?.results[node.result]}</Text>}
+    </>}
+    {result && <Text accessibilityLiveRegion="polite" style={{ color: colors.text }}>{correct ? payload.correct : payload.wrong}</Text>}
+    {correct && !saved && <Choice label={t('Сохранить результат')} colors={colors} disabled={status === 'saving'} onPress={() => void save()} />}
+    {correct && saved && <Text accessibilityLiveRegion="polite" style={{ color: colors.success }}>{t('Задание выполнено.')}</Text>}
+    {status === 'failed' && <Text accessibilityRole="alert" style={{ color: colors.danger }}>{t('Не удалось сохранить результат.')}</Text>}
+    <Choice label={t('Начать заново')} colors={colors} disabled={status === 'saving'} onPress={reset} />
+  </>;
+}
+
+function Choice({ label, colors, onPress, selected, disabled }: { label: string; colors: Colors; onPress: () => void; selected?: boolean; disabled?: boolean }) {
+  return <Pressable accessibilityRole="button" accessibilityState={{ selected, disabled }} disabled={disabled} onPress={onPress}
+    style={[styles.choice, { borderColor: selected ? colors.primary : colors.border, backgroundColor: colors.surface, opacity: disabled ? 0.6 : 1 }]}>
+    <Text style={{ color: colors.text }}>{label}</Text>
+  </Pressable>;
+}
+
+const styles = StyleSheet.create({
+  page: { padding: 20, paddingBottom: 40, gap: 12 },
+  title: { fontSize: 26, fontWeight: '800' },
+  row: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
+  choice: { minHeight: 44, justifyContent: 'center', borderWidth: 1, borderRadius: 12, padding: 10 },
+});

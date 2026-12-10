@@ -3,6 +3,7 @@
 {% block title %}{% translate "Сегодня" %} · LingoFlow{% endblock %}
 {% block toolbar_title %}<h1>{% translate "Сегодня" %}</h1>{% endblock %}
 {% block content %}
+  {% if learning_funnel_enabled %}<span hidden data-learning-event="today_open" data-learning-language="pl"></span>{% endif %}
   {% for url in pwa_audio_prefetch %}<span data-pwa-audio-url="{{ url }}" hidden></span>{% endfor %}
   {% if request.GET.welcome %}<p class="save-success welcome-success" role="status">{% translate "План готов. Начни с первого задания — его результат сразу появится здесь." %}</p>{% endif %}
 
