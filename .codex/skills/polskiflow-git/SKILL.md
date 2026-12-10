@@ -12,6 +12,6 @@ description: Deliver LingoFlow changes through isolated branches, GitHub CI/PRs,
 - For database-dependent changes follow compatible migration → assertions → application release. Content preview/receipt generation alone does not authorize or prove production application.
 - After merge verify Vercel team/project/environment, exact full commit SHA, READY and canonical alias. If Git integration did not create a deployment, inspect first; deploy the intended exact SHA only within authorized scope. A previous green deployment is insufficient.
 - Smoke the affected flow and scan deployment-scoped error/fatal logs. Prefer connected Vercel/Supabase tools and return selected fields. Use Vercel's protected-deployment skill for protected URLs; preserve protection and keep temporary tokens out of logs.
-- Sync an isolated main checkout. Never reset the user's working branch; mirror files only if they still match the known pre-change base, otherwise leave them intact and report the difference.
+- When asked to sync the README the user sees, identify the IDE checkout and branch with `git status --short --branch` and `git worktree list`. Fast-forward a clean local `main` when authorized. Preserve divergent branches and dirty files and report the checkout that contains the verified update.
 
-README is the single future-work plan. Record durable results in linked reports; do not put changing dates, quota counters or commit IDs into skills.
+README is the single future-work plan. Close finished milestones in `docs/completed-work.md` and link to release evidence. Describe a PR as pending until merged and distinguish EAS artifacts from device acceptance. Keep dates, quotas and commit IDs in project records.

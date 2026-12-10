@@ -13,7 +13,7 @@ Use public Production read-only journeys and authorized QA for private flows. Ot
 
 Select relevant journeys: guest/demo/login; Today → lesson → saved result; reading → dictionary → review; writing/B1 → answer/timer/review/history; settings/privacy. Cover actual completion, continuation, refresh and persistence rather than page visits alone. Exercise offline, save failure, slow requests and expiry only in authorized isolated fixtures.
 
-Use representative RU/PL/EN, mobile and desktop widths, keyboard and console. Check themes when affected. Synthetic text/audio only. Desktop Chromium and emulated widths do not prove physical Safari, VoiceOver, microphone, signed mobile install or real old-profile recovery.
+For shared learning journeys, cover both PL and ES and check that switching courses preserves distinct progress and expected return links. Use representative RU/PL/EN interface locales, mobile and desktop widths, keyboard and console. Check themes when affected. Synthetic text/audio only. Desktop Chromium and emulated widths do not prove physical Safari, VoiceOver, microphone, signed mobile install or real old-profile recovery.
 
 ## Assess and reproduce
 
