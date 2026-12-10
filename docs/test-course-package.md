@@ -73,3 +73,19 @@ web activities. A retry preserves the typed answer or tile order. Native
 endpoints ignore these activities. The short Italian MP3s are synthetic
 test-only samples rendered locally with eSpeak NG; the slower version uses
 FFmpeg pitch-preserving tempo adjustment. No new course is registered.
+
+## Owner-only Italian A1 web pilot
+
+The isolated test fixture remains unregistered. The browser pilot loads the
+small A1 sample separately, under a fixed `it-pilot` progress namespace. The
+configured owner finds it via Profile → Italian A1 · Pilot, or via
+`/learn/italian-pilot/` after signing in. The normal language selector,
+registration, native API and the learner's current Polish or Spanish course
+are unchanged. The six activities share the existing owner-scoped progress
+table and export path. No migration or backfill is required.
+
+The server-side `ITALIAN_PILOT_OWNER_ID` is production-only and fail-closed.
+Only the matching authenticated account sees the Profile link or can use
+either pilot route. Account study sync must already be enabled. Clear the
+owner setting and redeploy to close access while preserving saved activity
+receipts. Keep the owner identifier out of the repository.

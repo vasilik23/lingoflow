@@ -13,6 +13,7 @@ from polskiflow.api_views import (_error_response, _mutation_rate_limit, _privat
 from polskiflow.auth_views import require_browser_user
 from polskiflow.domain.choice_answers import InvalidChoice
 from polskiflow.domain.today_activity import lesson_activity
+from polskiflow.italian_pilot import italian_pilot_allowed, italian_pilot_copy, italian_pilot_course
 from polskiflow.package_courses import registered_package
 from polskiflow.study_review_store import finish_study_lesson, load_study_rows
 
@@ -39,8 +40,15 @@ def _run_answer(request, course, activity_id, payload, *, web=False):
     return result
 
 
-def _lesson_url(course_id, activity_id):
+def _lesson_url(course_id, activity_id, *, pilot=False):
+    if pilot:
+        return reverse("italian-pilot-activity", args=(activity_id,))
     return reverse("package-course-lesson", args=(course_id, activity_id))
+
+
+def _pilot_response(response):
+    response["X-Robots-Tag"] = "noindex, nofollow"
+    return response
 
 
 def _detail(course, activity_id, rows, *, web=False):
@@ -116,10 +124,36 @@ def package_lesson(request, course_id, activity_id):
     course = registered_package(course_id)
     if course is None or active_code(request.supabase_user) != course_id or activity_id not in course.activities:
         raise Http404
+    return _browser_lesson(request, course, activity_id)
+
+
+@never_cache
+@require_safe
+@require_browser_user
+def italian_pilot_home(request):
+    if not italian_pilot_allowed(request.supabase_user):
+        raise Http404
+    return _pilot_response(package_surface(request, italian_pilot_course(), "learn", pilot=True))
+
+
+@never_cache
+@require_http_methods(["GET", "HEAD", "POST"])
+@require_browser_user
+def italian_pilot_activity(request, activity_id):
+    if not italian_pilot_allowed(request.supabase_user):
+        raise Http404
+    course = italian_pilot_course()
+    if activity_id not in course.activities:
+        raise Http404
+    return _pilot_response(_browser_lesson(request, course, activity_id, pilot=True))
+
+
+def _browser_lesson(request, course, activity_id, *, pilot=False):
     rows = _rows(request, course)
+    context = {"course": course, **_pilot_context(pilot)}
     if rows is None:
-        return render(request, "package_course.html", {"unavailable": True, "course": course}, status=503)
-    context = {"course": course, "lesson": _detail(course, activity_id, rows, web=True)}
+        return render(request, "package_course.html", {**context, "unavailable": True}, status=503)
+    context["lesson"] = _detail(course, activity_id, rows, web=True)
     question = context["lesson"]["question"]
     locale = (get_language() or "ru").split("-", 1)[0]
     labels = {
@@ -183,22 +217,27 @@ def package_lesson(request, course_id, activity_id):
                 if result["completion_saved"]:
                     done = course.completed(rows, web=True) | {activity_id}
                     next_id = course.next_id(done, after=activity_id, web=True)
-                    context["next_url"] = _lesson_url(course.id, next_id) if next_id else ""
+                    context["next_url"] = _lesson_url(course.id, next_id, pilot=pilot) if next_id else ""
     if parts := question.get("parts"):
         context["order_slots"] = context.pop("submitted_order", [None] * len(parts))
     return render(request, "package_course.html", context, status=status)
 
 
-def package_surface(request, course, surface):
+def _pilot_context(pilot):
+    return {"pilot": italian_pilot_copy(), "navigation_section_override": "learn"} if pilot else {}
+
+
+def package_surface(request, course, surface, *, pilot=False):
     rows = _rows(request, course)
     done = course.completed(rows or {}, web=True)
     next_id = course.next_id(done, web=True)
     state = [
-        {"id": key, "title": course.title_for(key), "url": _lesson_url(course.id, key),
+        {"id": key, "title": course.title_for(key), "url": _lesson_url(course.id, key, pilot=pilot),
          "completed": key in done}
         for key in course.activities
     ]
     return render(request, "package_course.html", {
         "course": course, "surface": surface, "unavailable": rows is None,
         "activities": state, "next_lesson": next((item for item in state if item["id"] == next_id), None),
-    })
+        "completed_count": len(done), **_pilot_context(pilot),
+    }, status=503 if pilot and rows is None else 200)

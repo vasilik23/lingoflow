@@ -51,6 +51,8 @@ SUPABASE_CHECKPOINT_WRITE_KEY = os.environ.get("SUPABASE_CHECKPOINT_WRITE_KEY", 
 STUDY_ACCOUNT_SYNC_ENABLED = (
     os.environ.get("STUDY_ACCOUNT_SYNC_ENABLED", "false").lower() == "true"
 )
+# An empty or malformed UUID leaves the private web pilot inaccessible.
+ITALIAN_PILOT_OWNER_ID = os.environ.get("ITALIAN_PILOT_OWNER_ID", "")
 # Enable only after the backwards-compatible review RPC migration is applied.
 FSRS_SCHEDULER_ENABLED = os.environ.get("FSRS_SCHEDULER_ENABLED", "true").lower() == "true"
 SPANISH_SPACED_REVIEW_ENABLED = (
