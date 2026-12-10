@@ -139,6 +139,9 @@
   var disclosure = root.closest("details");
   var speech = window.speechSynthesis;
   var Utterance = window.SpeechSynthesisUtterance;
+  var voiceLocale = root.getAttribute("data-voice-locale") || "es-ES";
+  var preferredVoice = voiceLocale.toLowerCase();
+  var voiceLanguage = preferredVoice.split("-")[0];
   var audioNormal = root.getAttribute("data-es-audio-normal") || "";
   var audioSlow = root.getAttribute("data-es-audio-slow") || "";
   var hasRecordedAudio = Boolean(audioNormal && audioSlow);
@@ -160,13 +163,13 @@
     return;
   }
 
-  function spanishVoice() {
+  function courseVoice() {
     try {
       var voices = typeof speech.getVoices === "function" ? speech.getVoices() : [];
       function language(voice) { return String(voice.lang || "").toLowerCase().replace(/_/g, "-"); }
       // Voice lists can be empty until playback is requested, especially on mobile.
-      return voices.find(function (voice) { return language(voice) === "es-es"; })
-        || voices.find(function (voice) { return /^es(?:-|$)/.test(language(voice)); });
+      return voices.find(function (voice) { return language(voice) === preferredVoice; })
+        || voices.find(function (voice) { return language(voice).split("-")[0] === voiceLanguage; });
     } catch (_) {
       return undefined;
     }
@@ -217,9 +220,9 @@
     cancelSpeech();
     try {
       var utterance = new Utterance(text);
-      var voice = spanishVoice();
+      var voice = courseVoice();
       if (voice) utterance.voice = voice;
-      utterance.lang = voice ? voice.lang : "es-ES";
+      utterance.lang = voice ? voice.lang : voiceLocale;
       utterance.rate = rate;
       function finish(failed) {
         if (activeUtterance !== utterance) return;
