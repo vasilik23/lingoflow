@@ -385,3 +385,80 @@ test('Spanish Today shows the course streak and supported freeze without inventi
     assert.equal(screen.includes('Заморозка сохранила серию'), assisted);
   }
 });
+
+test('checkpoint keeps choices after a failed submit and ignores a late result after back', async () => {
+  const ref = {course_id:'es', level:'A2', unit_id:'block', title:'Встреча', question_count:2};
+  const item = { ...ref, version:'v1', questions:[
+    {key:'one', prompt:'¿Cuándo?', subject:'Primero', options:['Hoy', 'Mañana']},
+    {key:'two', prompt:'¿Dónde?', subject:'Segundo', options:['Aquí', 'Allí']},
+  ]};
+  const calls = [];
+  const ui = harness(component('CheckpointScreen'), {'../lib/api': {
+    listCheckpoints: async (course, level, token) => {
+      assert.deepEqual([course, level, token], ['es', undefined, 'fixture']);
+      return {course_id: 'es', level:'A2', checkpoints:[ref]};
+    },
+    loadCheckpoint: async selected => {assert.equal(selected, ref); return item;},
+    gradeCheckpoint(detail, answers, token) {
+      assert.equal(detail, item); assert.equal(token, 'fixture');
+      assert.deepEqual(JSON.parse(JSON.stringify(answers)), {one:0, two:1});
+      const result = deferred(); calls.push(result); return result.promise;
+    },
+  }});
+  const graded = { ...ref, passed:false, score:1,total:2, questions:[
+    {key:'one',correct:true,correct_index:0},{key:'two',correct:false,correct_index:0},
+  ]};
+  let closed = 0;
+  ui.render({course:'es', token:'fixture', colors:{}, onClose:()=>closed++}, ui.exports.CheckpointScreen);
+  await flush();ui.render();
+  assert.match(text(ui.tree), /Испанский · A2/);
+  button(ui.tree, 'ВстречаВопросов: 2').onPress(); await flush();ui.render();
+  assert.equal(button(ui.tree,'Проверить ответы').disabled,true);
+  button(ui.tree,'○ Hoy').onPress(); ui.render();
+  button(ui.tree,'○ Allí').onPress(); ui.render();
+  const tap=button(ui.tree,'Проверить ответы').onPress;
+  tap();tap(); ui.render();
+  assert.equal(calls.length,1);
+  calls[0].reject(new Error('Сеть недоступна')); await flush();ui.render();
+  assert.equal(button(ui.tree,'◉ Allí').accessibilityState.checked,true);
+  button(ui.tree,'Повторить').onPress();
+  calls[1].resolve(graded); await flush();ui.render();
+  assert.match(text(ui.tree), /Результат · 1 \/ 2/);
+  assert.match(text(ui.tree), /Правильный ответ: Aquí/);
+
+  button(ui.tree,'Попробовать снова').onPress(); ui.render();
+  button(ui.tree,'○ Hoy').onPress(); ui.render();
+  button(ui.tree,'○ Allí').onPress(); ui.render();
+  button(ui.tree,'Проверить ответы').onPress(); ui.render();
+  ui.tree.props.onRequestClose(); ui.render();
+  calls[2].resolve(graded); await flush();ui.render();
+  assert.match(text(ui.tree), /Вопросов: 2/);
+  assert.doesNotMatch(text(ui.tree), /Правильный ответ:/);
+  button(ui.tree,'Назад').onPress();
+  assert.equal(closed,1);
+});
+
+test('Learn launches the checkpoint with the displayed course and returns to it', async () => {
+  const ui=harness(component('LearnScreen'),{
+    './CheckpointScreen': {CheckpointScreen:'CheckpointScreen'},
+    '../lib/api': {
+      loadCourseCatalog:async()=>[],
+      loadSpanishOverview:async()=>({lesson_count:0,completed_lesson_count:0,interactive_count:0,interactive_completed_count:0,lessons:[]}),
+    },
+  });
+  const { nodes }=require('./component-harness.cjs');
+  const current = () => nodes(ui.tree).find(n=>n.type==='CheckpointScreen')?.props;
+  ui.render({session:{access_token:'fixture'},colors:{}}, ui.exports.LearnScreen);
+  await flush();ui.render();
+  const checkpointTitle='Проверка блокаКороткая проверка по темам курса.';
+  button(ui.tree,'B2').onPress();ui.render();
+  button(ui.tree,checkpointTitle).onPress();ui.render();
+  assert.equal(current()?.course,'pl');assert.equal(current()?.level,'B2');
+  current().onClose();ui.render();
+  button(ui.tree,'Испанский A1–B2').onPress();ui.render();await flush();ui.render();
+  button(ui.tree,checkpointTitle).onPress();ui.render();
+  assert.equal(current()?.course,'es');assert.equal(current()?.level,undefined);
+  current().onClose();ui.render();
+  assert.equal(current(),undefined);
+  assert.equal(button(ui.tree,'Испанский A1–B2').accessibilityState.selected,true);
+});

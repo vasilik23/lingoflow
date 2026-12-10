@@ -11,6 +11,7 @@ from django.views.decorators.http import require_http_methods
 
 from polskiflow.auth_views import require_browser_user
 from polskiflow.content import course_topics, quiz
+from polskiflow.domain.choice_answers import InvalidChoice, grade_choice
 from polskiflow.spanish_lessons import BY_ID, LESSONS, interface_language
 from polskiflow.study_mode import active_code, learn_level_url
 
@@ -51,7 +52,7 @@ def course_units(language, level, *, topics=None):
         if level == "A1":
             return [Unit(members[0], members, titles[_language_index()]) for members, titles in SPANISH_A1]
         ids = [lesson.id for lesson in LESSONS if lesson.level == level]
-    else:
+    elif language == "pl":
         level_topics = [topic for topic in (course_topics() if topics is None else topics)
                         if topic["level"] == level]
         return [
@@ -60,6 +61,8 @@ def course_units(language, level, *, topics=None):
             for start in range(0, len(level_topics), 4)
             if (group := level_topics[start:start + 4])
         ]
+    else:
+        return []
     return [
         Unit(ids[start], tuple(ids[start:start + 4]), f"{_copy()[5]} {start // 4 + 1}")
         for start in range(0, len(ids), 4)
@@ -94,11 +97,13 @@ def _question(row, key):
     }
 
 
-def _questions(language, unit, topics):
+def checkpoint_questions(language, unit, topics):
     result = []
     for key in unit.members:
         if language == "es":
-            lesson = BY_ID[key]
+            lesson = BY_ID.get(key)
+            if lesson is None:
+                continue
             result.append(_question({
                 "prompt": lesson.localized()["retry_question"], "options": lesson.choice_groups[1],
                 "correct": lesson.correct_answers[1], "subject": lesson.localized()["title"],
@@ -113,6 +118,26 @@ def _questions(language, unit, topics):
                 result.append(_question({**questions[0], "subject": topic["title"]}, key))
                 break
     return result
+
+
+def checkpoint_selection(question, index):
+    try:
+        valid = grade_choice(index, option_count=len(question["options"]), correct_index=question["correct"])
+    except InvalidChoice:
+        return None, False
+    return index, valid
+
+
+def grade_checkpoint(questions, answers):
+    results = []
+    for question in questions:
+        selected, valid = checkpoint_selection(question, answers.get(question["key"]))
+        row = {**question, "selected": selected, "valid": valid}
+        if selected is not None:
+            row["answer"] = question["options"][question["correct"]]
+        results.append(row)
+    score = sum(row["valid"] for row in results)
+    return {"questions": results, "score": score, "passed": bool(results) and score == len(results)}
 
 
 @never_cache
@@ -131,18 +156,19 @@ def unit_checkpoint(request, language, level, unit_id):
     if unit is None:
         raise Http404
 
-    questions = _questions(language, unit, {topic["id"]: topic for topic in topics})
+    questions = checkpoint_questions(language, unit, {topic["id"]: topic for topic in topics})
     if not questions:
         raise Http404
     submitted = request.method == "POST"
-    for question in questions:
-        selected = request.POST.get(question["key"], "")
-        question["selected"] = next((i for i, _ in enumerate(question["options"]) if str(i) == selected), None)
-        question["valid"] = question["selected"] == question["correct"]
-        if submitted and question["selected"] is not None:
-            question["answer"] = question["options"][question["correct"]]
-    score = sum(question["valid"] for question in questions)
-    passed = submitted and score == len(questions)
+    selections = {}
+    if submitted:
+        for question in questions:
+            selected = request.POST.get(question["key"], "")
+            selections[question["key"]] = next(
+                (i for i in range(len(question["options"])) if str(i) == selected), None,
+            )
+    result = grade_checkpoint(questions, selections)
+    passed = submitted and result["passed"]
     if passed:
         session_key = _session_key(request)
         saved = set(request.session.get(session_key, ()))
@@ -151,8 +177,8 @@ def unit_checkpoint(request, language, level, unit_id):
 
     title, check, badge, retry, back = _copy()[:5]
     return render(request, "unit_checkpoint.html", {
-        "unit": unit, "level": level, "language": language, "questions": questions,
-        "score": score, "submitted": submitted, "passed": passed, "title": title,
+        "unit": unit, "level": level, "language": language, "questions": result["questions"],
+        "score": result["score"], "submitted": submitted, "passed": passed, "title": title,
         "check": check, "badge": badge, "retry": retry, "back": back,
         "back_url": learn_level_url(level) if language == "es" else reverse("course") + f"?level={level}",
     })
