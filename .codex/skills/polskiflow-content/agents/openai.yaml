@@ -1,4 +1,4 @@
 interface:
   display_name: "LingoFlow Content"
-  short_description: "Наполнение курса от A1 до C1"
-  default_prompt: "Use $polskiflow-content to build a complete vertical course topic."
+  short_description: "Учебные материалы для курсов LingoFlow"
+  default_prompt: "Use $polskiflow-content to update learning material for the requested course and level."

@@ -6,4 +6,4 @@ Run npm run verify from mobile/ for relevant code changes; use the pinned EAS CL
 
 A completed EAS build proves an artifact exists. Verify version/build number, bundle/package identity, profile and integrity before reporting delivery. Android physical install, iOS Simulator launch and signed physical iPhone acceptance are separate outcomes. A simulator artifact does not prove device signing or runtime behavior. Inspect current Xcode/cloud simulator availability rather than promising a launch.
 
-Preserve session isolation, stale-response rejection, save retry and SM-2 idempotency. See docs/mobile-review-reliability-2026-10-21.md for existing regression behavior.
+Keep the device UI locale independent of the selected study course. When web and Expo share a learning rule, use the backend verdict through the existing API/auth client. Preserve session isolation, stale-response rejection, retryable saves and review idempotency. Check the scheduler that owns the flow before changing review behavior. See docs/mobile-review-reliability-2026-10-21.md for existing regression behavior.
