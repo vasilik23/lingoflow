@@ -39,6 +39,13 @@
   border-top: 1px solid var(--line);
 }
 .study-standalone-exercise .drill-next { display: grid; min-width: 0; gap: .3rem; }
+.study-standalone-exercise .drill-next [data-bridge-reading] {
+  justify-content: space-between;
+  overflow-wrap: anywhere;
+  white-space: normal;
+  text-align: start;
+}
+.study-standalone-exercise .drill-next [data-bridge-reading] svg { flex: 0 0 auto; }
 .study-standalone-exercise .drill-next p { margin: 0; font-size: .8rem; }
 .study-standalone-exercise .lesson-workspace:not(:has(.study-phrase-status[data-result="correct"])) .drill-next .compact-button {
   background: var(--surface);

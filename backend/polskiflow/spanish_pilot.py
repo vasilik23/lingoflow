@@ -827,21 +827,16 @@ def _render(
     followup = _completion_followup(request, lesson) if compact_completion else None
     lesson_bridge = None
     if compact_completion:
-        from polskiflow.spanish_interactive import _lesson_kinds
-        from polskiflow.spanish_lessons import interface_language
-        from polskiflow.spanish_reading import related_lesson_reading
+        from polskiflow.spanish_interactive import completed_interactive_keys, next_lesson_drill
+        from polskiflow.spanish_reading import pending_lesson_reading
 
-        kinds = _lesson_kinds(lesson)
-        target = related_lesson_reading(lesson.id)
-        lang = interface_language()
-        drill_labels = {"ru": "Интерактив по уроку", "pl": "Ćwiczenie do lekcji", "en": "Lesson drill"}
-        if kinds or target:
-            lesson_bridge = {
-                "drill_url": reverse("spanish-interactive-practice", args=[lesson.id]) if kinds else "",
-                "drill_label": drill_labels.get(lang, drill_labels["ru"]),
-                "reading_url": target["url"] if target else "",
-                "reading_label": target["label"] if target else "",
-            }
+        drill = next_lesson_drill(lesson, completed_interactive_keys(request, remote))
+        if drill:
+            lesson_bridge = {**drill, "drill": True}
+        else:
+            reading = pending_lesson_reading(request, lesson.id, remote)
+            if reading:
+                lesson_bridge = {"url": reading["url"], "title": reading["label"], "icon": "book"}
     vocab_items = []
     if not is_vocab_review and labels.get("vocab"):
         vocab_local = _read_vocab_local(request, owner_key)

@@ -146,9 +146,9 @@
           </header>
         {% endif %}
         {% if lesson_bridge %}
-          <a class="complete-next" href="{% firstof lesson_bridge.drill_url lesson_bridge.reading_url %}" data-spanish-lesson-bridge {% if lesson_bridge.drill_url %}data-bridge-drill{% else %}data-bridge-reading{% endif %}>
-            <span class="complete-next-icon" aria-hidden="true">{% include 'components/icon.html' with name='target' %}</span>
-            <span class="complete-next-copy"><strong>{% if lesson_bridge.drill_url %}{{ lesson_bridge.drill_label }}{% else %}{{ lesson_bridge.reading_label }}{% endif %}</strong></span>
+          <a class="complete-next" href="{{ lesson_bridge.url }}" data-spanish-lesson-bridge {% if lesson_bridge.drill %}data-bridge-drill{% else %}data-bridge-reading{% endif %}>
+            <span class="complete-next-icon" aria-hidden="true">{% include 'components/icon.html' with name=lesson_bridge.icon %}</span>
+            <span class="complete-next-copy"><strong>{{ lesson_bridge.title }}</strong></span>
             {% include 'components/icon.html' with name='chevron' %}
           </a>
         {% endif %}
@@ -162,7 +162,7 @@
             <span aria-hidden="true">{% include 'components/icon.html' with name='chevron' %}</span>
           </a>
         {% elif completion_followup.practice_url %}
-          <a class="complete-next" href="{{ completion_followup.practice_url }}" data-spanish-followup>
+          <a class="{% if lesson_bridge %}compact-button secondary{% else %}complete-next{% endif %}" href="{{ completion_followup.practice_url }}" data-spanish-followup>
             <span class="complete-next-icon" aria-hidden="true">{% include 'components/icon.html' with name='repeat' %}</span>
             <span class="complete-next-copy">
               <small>{{ ui.level_done }}</small>

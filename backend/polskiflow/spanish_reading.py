@@ -2203,15 +2203,21 @@ READING_BY_MISSION = {
 }
 
 
-def related_lesson_reading(lesson_id):
+def related_lesson_reading(lesson_id, *, completed_ids=()):
     reading = BY_ID.get(READING_BY_MISSION.get(lesson_id))
-    if reading is None:
+    if reading is None or reading.id in completed_ids:
         return None
     label = {"ru": "Чтение", "pl": "Czytanie", "en": "Reading"}.get(interface_language(), "Чтение")
     return {
         "url": reverse("spanish-reading-detail", args=[reading.id]) + f"?level={reading.level}",
         "label": f"{label} · {reading.title_es}",
     }
+
+
+def pending_lesson_reading(request, lesson_id, remote=None):
+    if lesson_id not in READING_BY_MISSION:
+        return None
+    return related_lesson_reading(lesson_id, completed_ids=completed_reading_ids(request, remote))
 
 
 def reading_storage_key(reading_id: str) -> str:
