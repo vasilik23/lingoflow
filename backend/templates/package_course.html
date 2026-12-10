@@ -11,7 +11,12 @@
     {% endif %}
     {% if lesson %}
       <h2>{{ lesson.title }}</h2>
-      {% if invalid %}<p role="alert">{{ invalid }}</p>{% endif %}
+      {% if lesson.question.paragraphs %}
+        <div class="spanish-reading-body" lang="{{ course.learning_language }}">
+          {% for paragraph in lesson.question.paragraphs %}<p>{{ paragraph }}</p>{% endfor %}
+        </div>
+      {% endif %}
+      {% if invalid %}<p role="alert" id="package-answer-error">{{ invalid }}</p>{% endif %}
       {% if result %}
         <p role="status" data-course-result>{% if result.completion_saved %}{% translate "Урок завершён" %}{% else %}{% translate "Попробовать снова" %}{% endif %}</p>
         <p>{{ result.explanation }}</p>
@@ -22,6 +27,12 @@
       {% else %}
         <form method="post">
           {% csrf_token %}
+          {% if lesson.question.typed %}
+            <label class="typed-answer" for="package-text-answer">
+              <span>{{ lesson.question.prompt }}</span>
+              <input id="package-text-answer" type="text" name="answer" lang="{{ course.learning_language }}" value="{{ submitted_answer }}" maxlength="{{ lesson.question.max_length }}" autocomplete="off" autocapitalize="none" spellcheck="false" required{% if invalid %} aria-invalid="true" aria-describedby="package-answer-error"{% endif %}>
+            </label>
+          {% else %}
           <fieldset class="spanish-reading-question">
             <legend>{{ lesson.question.prompt }}</legend>
             {% for option in lesson.question.options %}
@@ -31,6 +42,7 @@
               </label>
             {% endfor %}
           </fieldset>
+          {% endif %}
           <button type="submit" class="primary-button">{% translate "Проверить" %}</button>
         </form>
       {% endif %}

@@ -1,0 +1,53 @@
+{
+  "catalog": {
+    "schema_version": 1,
+    "course_id": "it-demo",
+    "learning_language": "it",
+    "title": {"ru": "Тестовый курс", "pl": "Kurs próbny", "en": "Test course"},
+    "rules": {"voice_locale": "it-IT", "tokenization": "whitespace", "ignore_marks": []},
+    "levels": [{
+      "id": "A1",
+      "topics": [{
+        "id": "cafe",
+        "title": {"ru": "Кафе", "pl": "Kawiarnia", "en": "Café"},
+        "activities": [
+          {"activity_id": "cafe", "source_id": "sample-greeting", "kind": "lesson", "mode": "quiz",
+            "title": {"ru": "Привет", "pl": "Cześć", "en": "Hello"}},
+          {"activity_id": "reading-menu", "source_id": "sample-reading", "kind": "reading",
+            "title": {"ru": "Заказ Марты", "pl": "Zamówienie Marty", "en": "Marta’s order"}},
+          {"activity_id": "typed-order", "source_id": "sample-order", "kind": "lesson", "mode": "quiz",
+            "title": {"ru": "Попроси кофе", "pl": "Poproś o kawę", "en": "Ask for coffee"}},
+          {"activity_id": "goodbye", "source_id": "sample-goodbye", "kind": "lesson", "mode": "quiz",
+            "title": {"ru": "До свидания", "pl": "Do widzenia", "en": "Goodbye"}}
+        ]
+      }]
+    }]
+  },
+  "choices": {
+    "sample-greeting": {
+      "prompt": {"ru": "Как поприветствовать?", "pl": "Jak się przywitać?", "en": "How do you greet someone?"},
+      "options": ["Ciao", "Grazie"],
+      "correct_index": 0,
+      "explanation": {"ru": "Ciao — привет.", "pl": "Ciao to powitanie.", "en": "Ciao is a greeting."}
+    },
+    "sample-goodbye": {
+      "prompt": {"ru": "Как попрощаться?", "pl": "Jak się pożegnać?", "en": "How do you say goodbye?"},
+      "options": ["Grazie", "Arrivederci"],
+      "correct_index": 1,
+      "explanation": {"ru": "Arrivederci — до свидания.", "pl": "Arrivederci to pożegnanie.", "en": "Arrivederci means goodbye."}
+    }
+  },
+  "web_text": {
+    "sample-reading": {
+      "paragraphs": ["Marta entra in un bar vicino alla stazione. Ordina un tè e un cornetto.", "Poi paga alla cassa e va alla stazione."],
+      "prompt": {"ru": "Что заказала Марта из напитков? Ответь по-итальянски.", "pl": "Co Marta zamówiła do picia? Odpowiedz po włosku.", "en": "What did Marta order to drink? Answer in Italian."},
+      "answers": ["tè", "un tè"],
+      "explanation": {"ru": "В первом абзаце сказано, что Марта заказала чай.", "pl": "W pierwszym akapicie czytamy, że Marta zamówiła herbatę.", "en": "The first paragraph says Marta ordered tea."}
+    },
+    "sample-order": {
+      "prompt": {"ru": "Как по-итальянски попросить кофе и сказать «пожалуйста»?", "pl": "Jak poprosisz po włosku o kawę i powiesz «proszę»?", "en": "How do you ask for a coffee and say ‘please’ in Italian?"},
+      "answers": ["un caffè, per favore", "un caffè per favore", "per favore, un caffè"],
+      "explanation": {"ru": "Per favore означает «пожалуйста».", "pl": "Per favore oznacza «proszę».", "en": "Per favore means ‘please’."}
+    }
+  }
+}

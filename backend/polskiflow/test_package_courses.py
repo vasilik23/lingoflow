@@ -1,17 +1,20 @@
+import json
 from datetime import date
 from pathlib import Path
 from unittest.mock import patch
 from urllib.parse import parse_qs, urlsplit
 
-from django.test import Client, TestCase, override_settings
+from django.test import Client, SimpleTestCase, TestCase, override_settings
 from django.urls import reverse
 
 from polskiflow.auth import ACCESS_COOKIE, SupabaseUser
 from polskiflow.lesson_draft_store import LessonDraftLoadResult
-from polskiflow.package_courses import PACKAGE_COURSES, load_package_course
+from polskiflow.domain.unified_catalog import CatalogError
+from polskiflow.package_courses import PACKAGE_COURSES, PackageCourse, load_package_course
 from polskiflow.progress_store import DashboardProgress
 
 _FIXTURE = Path(__file__).resolve().parents[1] / "tests" / "fixtures" / "isolated-third-course.json"
+_WEB_FIXTURE = _FIXTURE.with_name("isolated-third-course-web.json")
 _PACKAGE = "it-demo"
 _CHOICE = {"position": 0, "selected_index": 0}
 
@@ -185,3 +188,89 @@ class PackageCourseTests(TestCase):
                 self.assertTrue(self.endpoint("post", "answer/", data=_CHOICE).json()["data"]["completion_saved"])
             self.assertEqual(self.study_rows["a", _PACKAGE, "cafe"]["completed_on"], "2026-12-09")
             self.assertEqual(self.bootstrap()["progress"]["completed_lesson_count"], 1)
+
+    def test_web_formats_are_discoverable_and_isolated_from_native_flow(self):
+        course = load_package_course(_WEB_FIXTURE)
+        with patch.dict(PACKAGE_COURSES, {course.id: course}, clear=True):
+            self.select_web(_PACKAGE)
+            reading = reverse("package-course-lesson", args=(_PACKAGE, "reading-menu"))
+            typed = reverse("package-course-lesson", args=(_PACKAGE, "typed-order"))
+            goodbye = reverse("package-course-lesson", args=(_PACKAGE, "goodbye"))
+            self.assertContains(self.browser.get("/learn/"), f'href="{reading}"')
+            self.assertContains(self.browser.get("/learn/"), f'href="{typed}"')
+            self.assertEqual(self.endpoint("post", "answer/", data=_CHOICE).status_code, 200)
+            self.assertContains(self.browser.get("/"), f'href="{reading}"')
+            self.assertEqual(self.bootstrap()["today"]["tasks"][0]["id"], "goodbye")
+            self.assertEqual(self.endpoint("get", "continuation/").json()["data"]["next"]["activity_id"], "goodbye")
+            for activity in ("reading-menu", "typed-order"):
+                self.assertEqual(self.endpoint("get", activity=activity).status_code, 404)
+                self.assertEqual(self.endpoint("post", "answer/", data=_CHOICE, activity=activity).status_code, 404)
+                self.assertEqual(self.endpoint("get", "continuation/", activity=activity).status_code, 404)
+
+            for lang, prompt in (("ru", "Что заказала Марта"), ("pl", "Co Marta zamówiła"),
+                                 ("en", "What did Marta order")):
+                self.browser.cookies["django_language"] = lang
+                page = self.browser.get(reading)
+                self.assertContains(page, 'lang="it"')
+                self.assertContains(page, "Marta entra in un bar")
+                self.assertContains(page, prompt)
+                self.assertContains(page, 'name="answer"')
+                self.assertNotContains(page, "The first paragraph says Marta ordered tea.")
+            self.assertNotContains(self.browser.get(typed), "per favore, un caffè")
+            self.assertEqual(self.browser.post(reading, {"answer": "tè"}).status_code, 403)
+
+            csrf = self.browser.cookies["csrftoken"].value
+            def submit(path, **data):
+                return self.browser.post(path, {**data, "csrfmiddlewaretoken": csrf})
+
+            for data in ({"answer": " "}, {"answer": "x" * 161}, {"answer": ["tè", "tè"]},
+                         {"answer": "tè", "selected_index": 0}):
+                self.assertContains(submit(reading, **data), 'aria-invalid="true"', status_code=400)
+            wrong = submit(reading, answer="te")
+            self.assertContains(wrong, 'value="te"')
+            self.assertNotContains(wrong, "data-next-course-lesson")
+            self.assertEqual(self.writes, [("a", _PACKAGE, "cafe")])
+            self.fail_write = True
+            retry = submit(reading, answer="un tè")
+            self.assertContains(retry, 'value="un tè"', status_code=503)
+            self.assertNotContains(retry, "data-next-course-lesson", status_code=503)
+            self.fail_write = False
+            self.assertContains(submit(reading, answer="  UN  te\u0300  "), f'href="{typed}"')
+            self.assertContains(self.browser.get("/"), f'href="{typed}"')
+            self.assertContains(submit(typed, answer="PER FAVORE, UN CAFFÈ"), f'href="{goodbye}"')
+            self.assertEqual(self.bootstrap()["progress"]["completed_lesson_count"], 1)
+            self.assertContains(submit(goodbye, selected_index=1), 'href="/learn/"')
+            self.assertNotContains(self.browser.get("/"), "data-study-today-primary")
+            self.assertEqual(self.bootstrap()["progress"]["completed_lesson_count"], 2)
+            self.assertEqual(self.bootstrap("b")["today"]["tasks"][0]["id"], "cafe")
+            self.assertNotIn(("b", _PACKAGE, "reading-menu"), self.study_rows)
+            self.assertEqual(self.study_rows["a", "es", "cafe"]["completed_on"], "2026-12-07")
+            self.assertEqual(self.select_web("es").status_code, 302)
+            self.assertEqual(self.browser.get(reading).status_code, 404)
+            self.assertEqual(self.bootstrap()["course_id"], "es")
+
+
+class WebPackageValidationTests(SimpleTestCase):
+    def test_bad_web_content_cannot_be_loaded(self):
+        for invalid in ("missing_source", "overlap", "empty_answers", "too_long", "missing_passage",
+                        "passage_on_quiz", "choice_only_reading"):
+            with self.subTest(invalid=invalid):
+                payload = json.loads(_WEB_FIXTURE.read_text(encoding="utf-8"))
+                web = payload["web_text"]
+                if invalid == "missing_source":
+                    del web["sample-reading"]
+                elif invalid == "overlap":
+                    web["sample-greeting"] = web["sample-order"]
+                elif invalid == "empty_answers":
+                    web["sample-order"]["answers"] = []
+                elif invalid == "too_long":
+                    web["sample-order"]["answers"] = ["x" * 161]
+                elif invalid == "missing_passage":
+                    del web["sample-reading"]["paragraphs"]
+                elif invalid == "passage_on_quiz":
+                    web["sample-order"]["paragraphs"] = ["Extra"]
+                else:
+                    del web["sample-reading"]
+                    payload["choices"]["sample-reading"] = payload["choices"]["sample-greeting"]
+                with self.assertRaises(CatalogError):
+                    PackageCourse(payload)

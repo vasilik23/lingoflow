@@ -1,4 +1,4 @@
-"""Shared browser/Expo execution of a registered portable choice course."""
+"""Browser lessons and a backward-compatible choice-only native API."""
 from django.conf import settings
 from django.http import Http404
 from django.shortcuts import render
@@ -25,9 +25,9 @@ def _rows(request, course):
     return load_study_rows(*_key(request, course)) if settings.STUDY_ACCOUNT_SYNC_ENABLED else None
 
 
-def _run_answer(request, course, activity_id, payload):
+def _run_answer(request, course, activity_id, payload, *, web=False):
     """Report a pass only when the existing scoped store acknowledges it."""
-    result = course.evaluate(activity_id, payload)
+    result = (course.evaluate_web if web else course.evaluate)(activity_id, payload)
     result["completion_saved"] = False
     if result["correct"]:
         row = finish_study_lesson(*_key(request, course), activity_id, timezone.localdate()) if (
@@ -43,13 +43,13 @@ def _lesson_url(course_id, activity_id):
     return reverse("package-course-lesson", args=(course_id, activity_id))
 
 
-def _detail(course, activity_id, rows):
+def _detail(course, activity_id, rows, *, web=False):
     return {
         "activity": lesson_activity(course.id, activity_id),
         "title": course.title_for(activity_id),
         "level": course.level,
-        "question": course.question(activity_id),
-        "completed": activity_id in course.completed(rows),
+        "question": (course.web_question if web else course.question)(activity_id),
+        "completed": activity_id in course.completed(rows, web=web),
     }
 
 
@@ -73,7 +73,7 @@ def package_bootstrap(request, course):
 
 
 def package_answer(request, course, activity_id, payload):
-    if activity_id not in course.activities:
+    if not course.supports_native(activity_id):
         return _error_response("lesson_not_found", "Active lesson was not found", 404)
     try:
         result = _run_answer(request, course, activity_id, payload)
@@ -85,7 +85,7 @@ def package_answer(request, course, activity_id, payload):
 
 
 def package_continuation(request, course, activity_id):
-    if activity_id not in course.activities:
+    if not course.supports_native(activity_id):
         return _error_response("lesson_not_found", "Active lesson was not found", 404)
     rows = _rows(request, course)
     if rows is None:
@@ -99,7 +99,7 @@ def package_activity_api(request, course_id, activity_id):
     if not _valid_bearer(request):
         return _error_response("bearer_required", "A valid Bearer token is required", 401)
     course = registered_package(course_id)
-    if course is None or activity_id not in course.activities:
+    if course is None or not course.supports_native(activity_id):
         return _error_response("lesson_not_found", "Active lesson was not found", 404)
     rows = _rows(request, course)
     if rows is None:
@@ -119,38 +119,54 @@ def package_lesson(request, course_id, activity_id):
     rows = _rows(request, course)
     if rows is None:
         return render(request, "package_course.html", {"unavailable": True, "course": course}, status=503)
-    context = {"course": course, "lesson": _detail(course, activity_id, rows)}
+    context = {"course": course, "lesson": _detail(course, activity_id, rows, web=True)}
     status = 200
     if request.method == "POST":
         if limited := _mutation_rate_limit(request, "answer"):
             return limited
-        selected = request.POST.getlist("selected_index")
+        question = context["lesson"]["question"]
         try:
-            if len(selected) != 1 or selected[0] not in {str(i) for i in range(len(context["lesson"]["question"]["options"]))}:
-                raise InvalidChoice
-            result = _run_answer(request, course, activity_id, {"position": 0, "selected_index": int(selected[0])})
+            if question.get("typed"):
+                answers = request.POST.getlist("answer")
+                if len(answers) != 1 or "selected_index" in request.POST:
+                    raise InvalidChoice
+                payload = {"answer": answers[0]}
+                if len(answers[0]) <= question["max_length"]:
+                    context["submitted_answer"] = answers[0]
+            else:
+                selected = request.POST.getlist("selected_index")
+                if (len(selected) != 1 or "answer" in request.POST
+                        or selected[0] not in {str(i) for i in range(len(question["options"]))}):
+                    raise InvalidChoice
+                payload = {"position": 0, "selected_index": int(selected[0])}
+                context["selected"] = payload["selected_index"]
+            result = _run_answer(request, course, activity_id, payload, web=True)
         except InvalidChoice:
             status = 400
-            context["invalid"] = {
+            locale = (get_language() or "ru").split("-", 1)[0]
+            messages = ({
+                "ru": "Введи короткий ответ.", "pl": "Wpisz krótką odpowiedź.", "en": "Enter a short answer.",
+            } if question.get("typed") else {
                 "ru": "Выбери один вариант.", "pl": "Wybierz jedną odpowiedź.", "en": "Choose one answer.",
-            }.get((get_language() or "ru").split("-", 1)[0], "Выбери один вариант.")
+            })
+            context["invalid"] = messages.get(locale, messages["ru"])
         else:
             if result is None:
                 status = 503
                 context["unavailable"] = True
             else:
                 context["result"] = result
-                context["selected"] = int(selected[0])
                 if result["completion_saved"]:
-                    next_id = course.next_id(course.completed(rows) | {activity_id}, after=activity_id)
+                    done = course.completed(rows, web=True) | {activity_id}
+                    next_id = course.next_id(done, after=activity_id, web=True)
                     context["next_url"] = _lesson_url(course.id, next_id) if next_id else ""
     return render(request, "package_course.html", context, status=status)
 
 
 def package_surface(request, course, surface):
     rows = _rows(request, course)
-    done = course.completed(rows or {})
-    next_id = course.next_id(done)
+    done = course.completed(rows or {}, web=True)
+    next_id = course.next_id(done, web=True)
     state = [
         {"id": key, "title": course.title_for(key), "url": _lesson_url(course.id, key),
          "completed": key in done}
