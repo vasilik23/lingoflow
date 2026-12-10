@@ -10,6 +10,7 @@ import {
   type SpanishOverview,
 } from '../lib/api';
 import type { Colors } from '../theme';
+import { CheckpointScreen } from './CheckpointScreen';
 
 const LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'] as const;
 
@@ -28,6 +29,7 @@ export function LearnScreen({
 }) {
   const [courseLang, setCourseLang] = useState<'pl' | 'es'>('pl');
   const [selectedLevel, setSelectedLevel] = useState<string>('A1');
+  const [checkpointContext, setCheckpointContext] = useState<{ course: 'pl' | 'es'; level?: string } | null>(null);
   const [catalog, setCatalog] = useState<CatalogCourse[]>([]);
   const [spanish, setSpanish] = useState<SpanishOverview | null>(null);
   const [loading, setLoading] = useState(true);
@@ -118,6 +120,13 @@ export function LearnScreen({
             ))}
           </View>
 
+          <Pressable accessibilityRole="button"
+            onPress={() => setCheckpointContext({ course: 'pl', level: selectedLevel })}
+            style={[styles.card, { backgroundColor: colors.surface, borderColor: colors.border }]}>
+            <Text style={[styles.cardTitle, { color: colors.text }]}>{t("Проверка блока")}</Text>
+            <Text style={[styles.cardCopy, { color: colors.muted }]}>{t("Короткая проверка по темам курса.")}</Text>
+          </Pressable>
+
           <Pressable
             accessibilityRole="button"
             onPress={onOpenReading}
@@ -150,6 +159,12 @@ export function LearnScreen({
 
       {courseLang === 'es' && !loading && spanish && (
         <>
+          <Pressable accessibilityRole="button"
+            onPress={() => setCheckpointContext({ course: 'es' })}
+            style={[styles.card, { backgroundColor: colors.surface, borderColor: colors.border }]}>
+            <Text style={[styles.cardTitle, { color: colors.text }]}>{t("Проверка блока")}</Text>
+            <Text style={[styles.cardCopy, { color: colors.muted }]}>{t("Короткая проверка по темам курса.")}</Text>
+          </Pressable>
           <View style={[styles.card, { backgroundColor: colors.surface, borderColor: colors.border }]}>
             <Text style={[styles.cardTitle, { color: colors.text }]}>{t("Прогресс испанского")}</Text>
             <Text style={[styles.cardCopy, { color: colors.muted }]}>{t("Уроки:")} {spanish.completed_lesson_count} / {spanish.lesson_count} {t("· Интерактив:")} {spanish.interactive_completed_count} / {spanish.interactive_count}
@@ -172,6 +187,8 @@ export function LearnScreen({
           ))}
         </>
       )}
+      {checkpointContext && <CheckpointScreen {...checkpointContext} token={session.access_token} colors={colors}
+        onClose={() => setCheckpointContext(null)} />}
     </ScrollView>
   );
 }
