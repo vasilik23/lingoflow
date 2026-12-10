@@ -26,3 +26,5 @@
 }
 
 .spanish-reader .spanish-reading-audio > [hidden] { display: none; }
+
+.spanish-reading-draft-notice { margin: 0; font-size: .83rem; }

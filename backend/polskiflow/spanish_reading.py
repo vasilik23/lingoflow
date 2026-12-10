@@ -2527,6 +2527,10 @@ def spanish_reading_detail(request, reading_id):
         "vocab_copy": VOCAB_COPY.get(interface_language(), VOCAB_COPY["ru"]),
         "vocab_updated": request.GET.get("vocab") == "1",
         "vocab_level": selected_level,
+        "quiz_draft_key": f"lingoflow:es-reading-draft:v1:{_owner_key(request)}:{reading.id}",
+        "quiz_restored_copy": {
+            "ru": "Ответы восстановлены", "pl": "Przywrócono odpowiedzi", "en": "Answers restored",
+        }.get(interface_language(), "Ответы восстановлены"),
         "copy": copy,
         "reading": localized,
         "reading_audio": reading_audio_urls(reading.id),
