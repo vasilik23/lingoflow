@@ -38,16 +38,30 @@ def spanish_due_keys(rows, today, allowed=None):
     )
 
 
+def spanish_completed_activities(rows):
+    """Use the same known activity IDs for progress totals and history."""
+    done = {key for key, row in rows.items() if row.completed_on is not None}
+    for lesson in LESSONS:
+        if lesson.id in done:
+            yield lesson.id, "lesson", lesson
+        for kind, _, build in KINDS:
+            key = interactive_storage_key(lesson.id, kind)
+            if key in done and build(lesson):
+                yield key, kind, lesson
+    for reading in READINGS:
+        key = reading_storage_key(reading.id)
+        if key in done:
+            yield key, "reading", reading
+
+
 def spanish_progress_summary(rows):
-    completed = {key for key, row in rows.items() if row.completed_on is not None}
-    return {
-        "completed_lesson_count": sum(lesson.id in completed for lesson in LESSONS),
-        "completed_reading_count": sum(reading_storage_key(reading.id) in completed for reading in READINGS),
-        "completed_drill_count": sum(
-            interactive_storage_key(lesson.id, kind) in completed and bool(build(lesson))
-            for lesson in LESSONS for kind, _, build in KINDS
-        ),
-    }
+    counts = {"completed_lesson_count": 0, "completed_reading_count": 0, "completed_drill_count": 0}
+    for _, kind, _ in spanish_completed_activities(rows):
+        if kind in {"lesson", "reading"}:
+            counts[f"completed_{kind}_count"] += 1
+        else:
+            counts["completed_drill_count"] += 1
+    return counts
 
 
 def spanish_review_snapshot(rows, today):

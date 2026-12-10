@@ -284,6 +284,8 @@ export const messages: Readonly<Record<string, readonly [string, string]>> = {
   "Было трудно": ["It was hard", "Było trudno"],
   "Польский": ["Polish", "Polski"],
   "Прогресс": ["Progress", "Postępy"],
+  "За этот период нет завершённых заданий": ["No completed activities in this period", "Brak ukończonych zadań w tym okresie"],
+  "Конструктор фраз": ["Phrase builder", "Układanie zdań"],
   "Слушать": ["Listen","Słuchaj"],
   "Не удалось воспроизвести запись.": ["Could not play the recording.","Nie udało się odtworzyć nagrania."],
   "Сохранить результат": ["Save result","Zapisz wynik"],

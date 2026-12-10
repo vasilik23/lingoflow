@@ -220,6 +220,19 @@ def build_openapi_v1():
                                   **{str(code): error_response for code in (400, 401, 404, 413, 415, 429, 503)}},
                 },
             },
+            "/api/v1/courses/{course_id}/history/": {
+                "parameters": [
+                    {"name": "course_id", "in": "path", "required": True, "schema": {"type": "string", "enum": ["active", "pl", "es"]}},
+                    {"name": "period", "in": "query", "schema": {"type": "string", "enum": ["7", "30", "90", "all"]}},
+                    {"name": "page", "in": "query", "schema": {"type": "integer", "minimum": 1, "maximum": 500}},
+                ],
+                "get": {
+                    "operationId": "getCourseHistory", "summary": "Read one owner-scoped page of completed activity history",
+                    "security": [{"supabaseBearer": []}],
+                    "responses": {"200": _json_response("Course ID and completed activity history page"),
+                                  **{str(code): error_response for code in (400, 401, 404, 503)}},
+                },
+            },
             "/api/v1/courses/{course_id}/progress/": {
                 "parameters": [
                     {"name": "course_id", "in": "path", "required": True, "schema": {"type": "string", "enum": ["active", "pl", "es"]}},

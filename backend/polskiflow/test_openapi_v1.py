@@ -33,6 +33,7 @@ class OpenApiV1Tests(SimpleTestCase):
                 "/api/v1/courses/{course_id}/activities/{activity_id}/reading/",
                 "/api/v1/courses/{course_id}/activities/{lesson_id}/continuation/",
                 "/api/v1/courses/{course_id}/activities/{activity_id}/dialogue/",
+                "/api/v1/courses/{course_id}/history/",
                 "/api/v1/courses/{course_id}/progress/",
                 "/api/v1/courses/es/activities/{activity_id}/review/",
                 "/api/v1/courses/{course_id}/listening/",

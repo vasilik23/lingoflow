@@ -138,3 +138,17 @@ test('reading continuation keeps the original tab and rejects a different course
   activeScreen(learner).props.onClose(); learner.render();
   assert.equal(activeScreen(learner).type, 'TodayScreen');
 });
+
+test('history from progress pins the displayed course and returns to progress', () => {
+  const {h, notify, screen, activeScreen, pressBack} = fixture(); notify(session('A'));
+  const learner = h.instance(); learner.render(screen().props, screen().type);
+  activeScreen(learner).props.onOpenReview('es'); learner.render();
+  activeScreen(learner).props.onOpenHistory('es'); learner.render();
+  assert.equal(activeScreen(learner).type, 'HistoryScreen');
+  assert.equal(activeScreen(learner).props.course, 'es');
+  assert(pressBack()); learner.render();
+  assert.equal(activeScreen(learner).type, 'ReviewScreen');
+  assert.equal(activeScreen(learner).props.course, 'es');
+  activeScreen(learner).props.onClose(); learner.render();
+  assert.equal(activeScreen(learner).type, 'TodayScreen');
+});

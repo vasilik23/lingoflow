@@ -80,6 +80,8 @@ function LearnerScreens({ session, colors }: { session: Session; colors: Colors 
   const [drillKey, setDrillKey] = useState<string | null>(null);
   const [readingLaunch, setReadingLaunch] = useState<CourseLessonRef | null>(null);
   const [reviewCourse, setReviewCourse] = useState<'active' | ReviewCourse>('active');
+  const [historyCourse, setHistoryCourse] = useState<'active' | ReviewCourse>('active');
+  const [historyFromReview, setHistoryFromReview] = useState(false);
   const polishLaunchKey = useRef(0);
   const [screen, setScreen] = useState<ScreenId>('today');
   const [returnScreen, setReturnScreen] = useState<PrimaryTab>('today');
@@ -103,6 +105,7 @@ function LearnerScreens({ session, colors }: { session: Session; colors: Colors 
 
   function openFromPractice(next: PracticeSectionId) {
     if (next === 'review') setReviewCourse('active');
+    if (next === 'history') { setHistoryCourse('active'); setHistoryFromReview(false); }
     setReturnScreen('practice');
     setScreen(next);
   }
@@ -113,6 +116,11 @@ function LearnerScreens({ session, colors }: { session: Session; colors: Colors 
   }
 
   function closeChildScreen() {
+    if (screen === 'history' && historyFromReview) {
+      setHistoryFromReview(false);
+      setScreen('review');
+      return;
+    }
     setScreen(returnScreen);
     setDrillKey(null);
     setReadingLaunch(null);
@@ -129,6 +137,11 @@ function LearnerScreens({ session, colors }: { session: Session; colors: Colors 
         setSpanishLessonId(null);
         return true;
       }
+      if (screen === 'history' && historyFromReview) {
+        setHistoryFromReview(false);
+        setScreen('review');
+        return true;
+      }
       if (screen === 'today') return false;
       if (screen === 'learn' || screen === 'practice' || screen === 'exam' || screen === 'feedback' || screen === 'profile') {
         openTab('today');
@@ -141,7 +154,7 @@ function LearnerScreens({ session, colors }: { session: Session; colors: Colors 
       return true;
     });
     return () => subscription.remove();
-  }, [lessonLaunch, spanishLessonId, screen, returnScreen]);
+  }, [lessonLaunch, spanishLessonId, screen, returnScreen, historyFromReview]);
 
   const showTabBar = !lessonLaunch && !spanishLessonId && PRIMARY_TABS.some((tab) => tab.id === screen);
   const examLevel = returnScreen === 'exam' ? 'B1' : undefined;
@@ -196,14 +209,15 @@ function LearnerScreens({ session, colors }: { session: Session; colors: Colors 
       case 'grammar': return <ExamGrammarScreen colors={colors} onClose={closeChildScreen} onOpenLesson={openLesson} />;
       case 'spanish-exercises': return <SpanishInteractiveScreen key={drillKey || 'list'} {...childProps} initialExerciseKey={drillKey} onOpenReading={(target) => { if (target.course_id === 'es') openReadingFrom(target, returnScreen); }} />;
       case 'feedback': return <FeedbackScreen {...childProps} onClose={backToToday} />;
-      case 'review': return <ReviewScreen {...childProps} course={reviewCourse} fromPractice={returnScreen === 'practice'} />;
+      case 'review': return <ReviewScreen {...childProps} course={reviewCourse} fromPractice={returnScreen === 'practice'}
+        onOpenHistory={(course) => { setHistoryCourse(course); setHistoryFromReview(true); setScreen('history'); }} />;
       case 'reading': return readingLaunch?.course_id === 'es'
         ? <SpanishReadingScreen key={readingLaunch.activity_id} {...childProps} activityId={readingLaunch.activity_id} />
         : <ReadingScreen key={readingLaunch?.activity_id || 'library'} {...childProps} initialLevel={examLevel} activityId={readingLaunch?.activity_id} onOpenLesson={openLesson} />;
       case 'listening': return <ListeningScreen {...childProps} onlyLevel={examLevel} />;
       case 'profile': return <ProfileScreen {...childProps} onClose={backToToday} />;
       case 'achievements': return <AchievementsScreen {...childProps} />;
-      case 'history': return <HistoryScreen {...childProps} />;
+      case 'history': return <HistoryScreen {...childProps} course={historyCourse} />;
       case 'diagnostic': return <DiagnosticScreen {...childProps} />;
       case 'writing': return <WritingScreen {...childProps} onlyLevel={examLevel} />;
       case 'interaction': return <InteractionScreen {...childProps} onlyLevel={examLevel} />;
