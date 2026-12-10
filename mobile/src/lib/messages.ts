@@ -74,6 +74,8 @@ export const messages: Readonly<Record<string, readonly [string, string]>> = {
   "Не удалось загрузить достижения. Проверьте соединение.": ["Could not load achievements. Check your connection.","Nie udało się wczytać osiągnięć. Sprawdź połączenie."],
   "Загружаем достижения…": ["Loading achievements…","Wczytywanie osiągnięć…"],
   "‹ Сегодня": ["‹ Today","‹ Dzisiaj"],
+  "Серия: {0} дн.": ["Streak: {0} d","Seria: {0} dni"],
+  "Заморозка сохранила серию": ["A freeze saved your streak","Zamrożenie uratowało serię"],
   "Прогресс рассчитывается по синхронизированным урокам, серии занятий и личному словарю — отдельные награды не начисляются вручную.": ["Progress is based on synced lessons, your streak and vocabulary.","Postęp zależy od zsynchronizowanych lekcji, serii i słownika."],
   "Не удалось загрузить диагностику.": ["Could not load the level check.","Nie udało się wczytać diagnozy."],
   "Не удалось получить результат.": ["Could not get your result.","Nie udało się uzyskać wyniku."],

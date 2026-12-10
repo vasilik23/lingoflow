@@ -366,3 +366,22 @@ test('history replaces older date-filter responses and does not invent a score f
   calls[2].resolve({course_id:'es',period:'7',page:2,has_previous:true,has_next:false,completions:[]});await flush();
   ui.render();assert.equal(button(list().ListFooterComponent,'Назад').disabled,false);
 });
+
+test('Spanish Today shows the course streak and supported freeze without inventing stats on an older API', async () => {
+  for (const [progress, shown, assisted] of [
+    [{ completed_lesson_count: 7 }, false, false],
+    [{ completed_lesson_count: 7, streak_days: 0, streak_freeze_used: false }, true, false],
+    [{ completed_lesson_count: 7, streak_days: 4, streak_freeze_used: true }, true, true],
+  ]) {
+    const ui = harness(component('TodayScreen'), {'../lib/api': {
+      loadBootstrap: async () => ({course_id: 'es', profile: {study_language: 'es', level: 'A2'},
+        progress, today: {course_id: 'es', tasks: []}}),
+    }});
+    ui.render({session: {access_token: 'fixture'}, colors: {}}, ui.exports.TodayScreen);
+    await flush(); ui.render();
+    const screen = text(ui.tree);
+    assert.equal(screen.includes('Серия:'), shown);
+    if (shown) assert.ok(screen.includes(`Серия: ${progress.streak_days} дн.`));
+    assert.equal(screen.includes('Заморозка сохранила серию'), assisted);
+  }
+});

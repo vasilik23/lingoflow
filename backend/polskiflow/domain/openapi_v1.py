@@ -441,7 +441,7 @@ def build_openapi_v1():
                     "parameters": [{"name": "course", "in": "query", "required": False,
                                     "description": "Use the authenticated learner’s active course. Omit for the legacy Polish snapshot.",
                                     "schema": {"type": "string", "enum": ["active"]}}],
-                    "responses": {"200": _json_response("Owner-scoped native client bootstrap snapshot"), **private_errors},
+                    "responses": {"200": _json_response("Owner-scoped native client bootstrap snapshot with the selected course’s learning streak"), **private_errors},
                 }
             },
             "/api/v1/me/achievements/": {
