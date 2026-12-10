@@ -10,6 +10,7 @@ from polskiflow.api_views import (
     _error_response, _mutation_rate_limit, _private_response, _unavailable_response,
     _valid_bearer, require_supabase_user,
 )
+from polskiflow.domain.dialogue_flow import InvalidDialogueChoice, dialogue_turn
 from polskiflow.domain.interaction_scenarios import SCENARIOS
 from polskiflow.domain.native_interaction import NativeInteractionError, evaluate_native_interaction
 from polskiflow.spanish_lessons import BY_ID
@@ -20,29 +21,6 @@ from polskiflow.study_review_store import finish_study_lesson
 _RESOURCE = "course-dialogue"
 _PREFIX = "int-"
 _SUFFIX = "-roleplay"
-
-
-class InvalidDialogueChoice(ValueError):
-    pass
-
-
-def _spanish_turn(context, path):
-    nodes = context["flow"]["nodes"]
-    node = nodes["start"]
-    for choice_id in path:
-        options = node["choices"]
-        selected = next((choice for index, choice in enumerate(options) if str(index) == choice_id), None)
-        if selected is None or node.get("result"):
-            raise InvalidDialogueChoice
-        node = nodes[selected["target"]]
-    result = node.get("result")
-    return {
-        "status": result or "continue",
-        "turn": {"line": node["line"], "choices": [
-            {"id": str(index), "text": choice["label"]} for index, choice in enumerate(node["choices"])
-        ]},
-        "explanation": context["flow"]["results"].get(result, ""),
-    }
 
 
 def _polish_turn(scenario, path):
@@ -99,7 +77,7 @@ def course_dialogue_v1(request, course_id, activity_id):
             return _error_response("validation_error", "Provide a non-empty dialogue choice history", 400)
 
     try:
-        outcome = _polish_turn(scenario, path) if scenario else _spanish_turn(context, path)
+        outcome = _polish_turn(scenario, path) if scenario else dialogue_turn(context["flow"], path)
     except (InvalidDialogueChoice, NativeInteractionError):
         return _error_response("validation_error", "Invalid choice in this dialogue", 400)
     saved = False

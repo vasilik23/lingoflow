@@ -12,9 +12,10 @@ from polskiflow.api_views import (_error_response, _mutation_rate_limit, _privat
                                   _unavailable_response, _valid_bearer, require_supabase_user)
 from polskiflow.auth_views import require_browser_user
 from polskiflow.domain.choice_answers import InvalidChoice
+from polskiflow.domain.dialogue_flow import InvalidDialogueChoice
 from polskiflow.domain.today_activity import lesson_activity
 from polskiflow.italian_pilot import italian_pilot_allowed, italian_pilot_copy, italian_pilot_course
-from polskiflow.package_courses import registered_package
+from polskiflow.package_courses import WEB_DIALOGUE_LIMIT, registered_package
 from polskiflow.study_review_store import finish_study_lesson, load_study_rows
 
 
@@ -31,13 +32,23 @@ def _run_answer(request, course, activity_id, payload, *, web=False):
     result = (course.evaluate_web if web else course.evaluate)(activity_id, payload)
     result["completion_saved"] = False
     if result["correct"]:
-        row = finish_study_lesson(*_key(request, course), activity_id, timezone.localdate()) if (
-            settings.STUDY_ACCOUNT_SYNC_ENABLED
-        ) else None
-        if row is None or row.completed_on is None or row.lesson_id != activity_id:
+        if not _save_completion(request, course, activity_id):
             return None
         result["completion_saved"] = True
     return result
+
+
+def _save_completion(request, course, activity_id):
+    row = finish_study_lesson(*_key(request, course), activity_id, timezone.localdate()) if (
+        settings.STUDY_ACCOUNT_SYNC_ENABLED
+    ) else None
+    return row is not None and row.completed_on is not None and row.lesson_id == activity_id
+
+
+def _next_web_lesson(course, activity_id, rows, *, pilot):
+    done = course.completed(rows, web=True) | {activity_id}
+    next_id = course.next_id(done, after=activity_id, web=True)
+    return _lesson_url(course.id, next_id, pilot=pilot) if next_id else ""
 
 
 def _lesson_url(course_id, activity_id, *, pilot=False):
@@ -162,7 +173,7 @@ def _browser_lesson(request, course, activity_id, *, pilot=False):
     selected = pilot and italian_web_selected(request)
     section = "practice" if selected and course.activities[activity_id]["kind"] in _PRACTICE_KINDS else "learn"
     context = {
-        "course": course,
+        "course": course, "surface": section,
         **_pilot_context(pilot, section, selected=selected),
     }
     if rows is None:
@@ -176,6 +187,9 @@ def _browser_lesson(request, course, activity_id, *, pilot=False):
         "en": ("Normal speed", "Slow speed", "Your sentence", "Available parts"),
     }
     context["audio_normal_label"], context["audio_slow_label"], context["order_selected_label"], context["order_bank_label"] = labels.get(locale, labels["ru"])
+    if question.get("dialogue"):
+        return _browser_dialogue(request, course, activity_id, context, rows, locale=locale, pilot=pilot)
+
     status = 200
     if request.method == "POST":
         if limited := _mutation_rate_limit(request, "answer"):
@@ -229,15 +243,60 @@ def _browser_lesson(request, course, activity_id, *, pilot=False):
             else:
                 context["result"] = result
                 if result["completion_saved"]:
-                    done = course.completed(rows, web=True) | {activity_id}
-                    next_id = course.next_id(done, after=activity_id, web=True)
-                    context["next_url"] = _lesson_url(course.id, next_id, pilot=pilot) if next_id else ""
+                    context["next_url"] = _next_web_lesson(course, activity_id, rows, pilot=pilot)
     if parts := question.get("parts"):
         context["order_slots"] = context.pop("submitted_order", [None] * len(parts))
     return render(request, "package_course.html", context, status=status)
 
 
-_PRACTICE_KINDS = {"listening_gap", "phrase_builder"}
+def _browser_dialogue(request, course, activity_id, context, rows, *, locale, pilot):
+    copy = {
+        "ru": ("Ответить", "Выбери один ответ.", "Не удалось сохранить результат. Попробуй ещё раз."),
+        "pl": ("Odpowiedz", "Wybierz jedną odpowiedź.", "Nie udało się zapisać wyniku. Spróbuj ponownie."),
+        "en": ("Reply", "Choose one reply.", "The result wasn’t saved. Try again."),
+    }.get(locale)
+    if copy is None:
+        copy = ("Reply", "Choose one reply.", "The result wasn’t saved. Try again.")
+    context["dialogue_reply"], invalid_copy, save_error_copy = copy
+    path = []
+    outcome = course.web_dialogue(activity_id, path)
+    status = 200
+    if request.method == "POST":
+        if limited := _mutation_rate_limit(request, "answer"):
+            return limited
+        prior = request.POST.getlist("dialogue_path")
+        selected = request.POST.getlist("dialogue_reply")
+        try:
+            if (len(prior) >= WEB_DIALOGUE_LIMIT or len(selected) != 1
+                    or set(request.POST) - {"csrfmiddlewaretoken", "dialogue_path", "dialogue_reply"}):
+                raise InvalidDialogueChoice
+            turn = course.web_dialogue(activity_id, prior)
+            if turn["status"] != "continue":
+                raise InvalidDialogueChoice
+            outcome, path = turn, prior
+            reply = course.web_dialogue(activity_id, path + selected)
+        except InvalidDialogueChoice:
+            context["invalid"] = invalid_copy
+            status = 400
+        else:
+            if reply["status"] == "continue":
+                outcome, path = reply, path + selected
+            elif reply["status"] == "miss":
+                context["dialogue_feedback"] = reply
+            elif _save_completion(request, course, activity_id):
+                context["dialogue_feedback"] = reply
+                context["result"] = {"completion_saved": True, "explanation": reply["explanation"]}
+                context["next_url"] = _next_web_lesson(course, activity_id, rows, pilot=pilot)
+            else:
+                context["invalid"] = save_error_copy
+                context["dialogue_selected"] = selected[0]
+                status = 503
+    context["dialogue_turn"] = outcome["turn"]
+    context["dialogue_path"] = path
+    return render(request, "package_course.html", context, status=status)
+
+
+_PRACTICE_KINDS = {"listening_gap", "phrase_builder", "roleplay"}
 
 
 def _pilot_context(pilot, surface, *, selected=False):

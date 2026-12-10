@@ -2,7 +2,7 @@
 {% load i18n static %}
 {% block page_styles %}
   {{ block.super }}
-  {% if pilot and not lesson and surface != "today" and not unavailable %}<link rel="stylesheet" href="{% static 'polskiflow/package-course.css' %}?shell={{ pwa_shell_version }}">{% endif %}
+  {% if lesson.question.dialogue or pilot and not lesson and surface != "today" and not unavailable %}<link rel="stylesheet" href="{% static 'polskiflow/package-course.css' %}?shell={{ pwa_shell_version }}">{% endif %}
   {% if lesson.question.audio or lesson.question.parts %}<link rel="stylesheet" href="{% static 'polskiflow/package-drills.css' %}?shell={{ pwa_shell_version }}">{% endif %}
 {% endblock %}
 {% block title %}{{ course.localized_title }} · LingoFlow{% endblock %}
@@ -46,6 +46,7 @@
       {% if invalid %}<p role="alert" id="package-answer-error">{{ invalid }}</p>{% endif %}
       {% if result %}
         <p role="status" data-course-result>{% if result.completion_saved %}{% translate "Урок завершён" %}{% else %}{% translate "Попробовать снова" %}{% endif %}</p>
+        {% if dialogue_feedback %}<p class="package-dialogue-line" lang="{{ course.learning_language }}">{{ dialogue_feedback.turn.line }}</p>{% endif %}
         <p>{{ result.explanation }}</p>
       {% endif %}
       {% if result.completion_saved %}
@@ -55,7 +56,9 @@
       {% else %}
         <form method="post">
           {% csrf_token %}
-          {% if lesson.question.parts %}
+          {% if lesson.question.dialogue %}
+            {% include "partials/package_dialogue.html" %}
+          {% elif lesson.question.parts %}
             {% include "partials/package_phrase_builder.html" %}
           {% elif lesson.question.typed %}
             <label class="typed-answer" for="package-text-answer">
@@ -73,7 +76,7 @@
             {% endfor %}
           </fieldset>
           {% endif %}
-          <button type="submit" class="primary-button">{% translate "Проверить" %}</button>
+          <button type="submit" class="primary-button">{% if lesson.question.dialogue %}{{ dialogue_reply }}{% else %}{% translate "Проверить" %}{% endif %}</button>
         </form>
       {% endif %}
     {% elif not unavailable %}

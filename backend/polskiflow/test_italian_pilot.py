@@ -107,14 +107,14 @@ class ItalianPilotTests(TestCase):
         landing = owner.get(home)
         self.assertEqual(landing["X-Robots-Tag"], "noindex, nofollow")
         self.assertIn("no-store", landing["Cache-Control"])
-        self.assertContains(landing, "Готово: 0 / 6")
+        self.assertContains(landing, "Готово: 0 / 8")
         self.assertContains(landing, f'href="{first}"')
         self.assertEqual(owner.post(first, {"selected_index": 0}).status_code, 403)
         self.assertEqual(owner.get(first).status_code, 200)
         csrf = owner.cookies["csrftoken"].value
         posted = owner.post(first, {"csrfmiddlewaretoken": csrf, "selected_index": 0})
         self.assertContains(posted, f'data-next-course-lesson href="{second}"')
-        self.assertContains(owner.get(home), "Готово: 1 / 6")
+        self.assertContains(owner.get(home), "Готово: 1 / 8")
         self.reject_save = True
         payload = {"csrfmiddlewaretoken": csrf, "answer": "UN TE\u0300"}
         retry = owner.post(second, payload)
@@ -123,16 +123,57 @@ class ItalianPilotTests(TestCase):
         self.assertNotIn("reading-menu", self.rows)
         self.reject_save = False
         self.assertEqual(owner.post(second, payload).status_code, 200)
-        self.assertContains(owner.get(home), "Готово: 2 / 6")
+        self.assertContains(owner.get(home), "Готово: 2 / 8")
         self.assertEqual(self.rows["reading-menu"].due_on, None)
         self.assertEqual(self.owner.study_language, "es")
+
+    def test_dialogue_choices_branch_and_save_only_after_success(self):
+        owner = self.browser("owner")
+        dialogue = reverse("italian-pilot-activity", args=["cafe-takeaway"])
+        reading = reverse("italian-pilot-activity", args=["reading-station"])
+        self.assertContains(owner.get(dialogue), "Che cosa prende?")
+        self.assertEqual(owner.post(dialogue, {"dialogue_reply": "0"}).status_code, 403)
+        csrf = owner.cookies["csrftoken"].value
+
+        def reply(choice, path=()):
+            return owner.post(dialogue, {
+                "csrfmiddlewaretoken": csrf, "dialogue_path": path, "dialogue_reply": choice,
+            })
+
+        self.assertContains(reply("2"), "Un tè?")
+        self.assertContains(reply("0"), "Qui o da portare via?")
+        self.assertContains(reply("1"), "Lo prende qui?")
+        bad = reply("1", ("1",))
+        self.assertContains(bad, "Qui al bar?")
+        self.assertContains(bad, 'name="dialogue_path" value="1"')
+        self.assertContains(reply("0", ("2",)), "Выбери один ответ.", status_code=400)
+        self.assertContains(reply(["0", "1"]), "Выбери один ответ.", status_code=400)
+        self.assertEqual(self.saved, [])
+
+        self.reject_save = True
+        failure = reply("0", ("1",))
+        self.assertContains(failure, "Не удалось сохранить результат.", status_code=503)
+        self.assertContains(failure, 'name="dialogue_reply" value="0" required checked', status_code=503)
+        self.assertNotContains(failure, "data-next-course-lesson", status_code=503)
+        self.assertEqual(self.rows, {})
+
+        self.reject_save = False
+        for path, choice in (("1", "0"), ("0", "1")):
+            saved = reply(choice, (path,))
+            self.assertContains(saved, "Perfetto, un caffè da portare via.")
+            self.assertContains(saved, f'data-next-course-lesson href="{reading}"')
+        self.assertEqual(set(self.rows), {"cafe-takeaway"})
+        self.assertFalse(italian_pilot_course().supports_native("cafe-takeaway"))
+        self.assertContains(owner.get(reading), "Giulia è alla stazione")
+        self.assertContains(owner.post(reading, {"answer": "TRE", "csrfmiddlewaretoken": csrf}), "Урок завершён")
+        self.assertEqual(set(self.rows), {"cafe-takeaway", "reading-station"})
 
     def test_completed_pilot_links_back_to_pilot_not_the_active_language(self):
         owner = self.browser("owner")
         for lesson in italian_pilot_course().activities:
             self.rows[lesson] = StudyRow(lesson, completed_on=date(2026, 12, 10))
         home = reverse("italian-pilot-home")
-        self.assertContains(owner.get(home), "Готово: 6 / 6")
+        self.assertContains(owner.get(home), "Готово: 8 / 8")
         self.assertNotContains(owner.get(home), "data-study-today-primary")
         last = reverse("italian-pilot-activity", args=["cafe-phrase"])
         owner.get(last)
@@ -168,14 +209,14 @@ class ItalianPilotTests(TestCase):
             landing = other.get(home)
             self.assertContains(landing, "Ранний доступ")
             self.assertNotContains(landing, "Закрытый пилот")
-            self.assertContains(landing, "Готово: 0 / 6")
+            self.assertContains(landing, "Готово: 0 / 8")
             self.assertEqual(landing["X-Robots-Tag"], "noindex, nofollow")
             self.assertEqual(other.post(lesson, {"selected_index": 0}).status_code, 403)
             csrf = other.cookies["csrftoken"].value
             self.assertContains(other.post(lesson, {"selected_index": 0, "csrfmiddlewaretoken": csrf}),
                                 "data-next-course-lesson")
-            self.assertContains(other.get(home), "Готово: 1 / 6")
-            self.assertContains(self.browser("owner").get(home), "Готово: 0 / 6")
+            self.assertContains(other.get(home), "Готово: 1 / 8")
+            self.assertContains(self.browser("owner").get(home), "Готово: 0 / 8")
             self.assertEqual(self.other.study_language, "es")
             self.assertIsNone(registered_package("it-pilot"))
             with self.settings(STUDY_ACCOUNT_SYNC_ENABLED=False):
@@ -216,13 +257,13 @@ class ItalianPilotTests(TestCase):
 
         learn = owner.get(reverse("learn-hub"))
         self.assertContains(learn, '<h3 id="package-course-tasks-title">Задания</h3>', html=True, count=1)
-        self.assertContains(learn, "Готово: 0 / 6")
+        self.assertContains(learn, "Готово: 0 / 8")
         self.assertContains(learn, f'href="{second}"')
         practice = owner.get(reverse("practice-hub"))
-        for key in ("cafe-listening", "cafe-phrase"):
+        for key in ("cafe-listening", "cafe-phrase", "cafe-takeaway"):
             self.assertContains(practice, reverse("italian-pilot-activity", args=[key]))
         self.assertContains(practice, '<h3 id="package-course-tasks-title">Задания</h3>', html=True, count=1)
-        self.assertContains(practice, "Готово: 0 / 2")
+        self.assertContains(practice, "Готово: 0 / 3")
         self.assertNotContains(practice, f'href="{first}"')
         self.assertContains(owner.get(reverse("learning-history")), "Здесь появятся пройденные задания.")
         self.assertContains(owner.get(reverse("profile")), reverse("learning-history"))
@@ -235,7 +276,7 @@ class ItalianPilotTests(TestCase):
         })
         self.assertContains(complete, f'data-next-course-lesson href="{second}"')
         progress = owner.get(reverse("learning-history"))
-        self.assertContains(progress, "Готово: 1 / 6")
+        self.assertContains(progress, "Готово: 1 / 8")
         self.assertContains(progress, f'href="{first}"')
         self.assertNotContains(progress, f'href="{second}"')
         self.assertContains(owner.get(reverse("home")), f'data-study-today-primary href="{second}"')
@@ -249,7 +290,7 @@ class ItalianPilotTests(TestCase):
         with patch("polskiflow.spanish_pilot.spanish_study_state", return_value={}):
             self.assertNotContains(owner.get(reverse("home")), 'data-course-id="it-pilot"')
         self.assertRedirects(self.select_course(owner, "it-pilot"), reverse("home"), fetch_redirect_response=False)
-        self.assertContains(owner.get(reverse("learning-history")), "Готово: 1 / 6")
+        self.assertContains(owner.get(reverse("learning-history")), "Готово: 1 / 8")
 
     def test_inactive_course_deep_links_never_serve_foreign_content(self):
         owner = self.browser("owner")

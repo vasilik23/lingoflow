@@ -12,6 +12,7 @@ from django.conf import settings
 from django.utils.translation import get_language
 
 from polskiflow.domain.choice_answers import InvalidChoice, grade_choice
+from polskiflow.domain.dialogue_flow import dialogue_turn
 from polskiflow.domain.lesson_continuation import continuation, material
 from polskiflow.domain.phrase_order import InvalidPhraseOrder, grade_phrase_order
 from polskiflow.domain.today_activity import lesson_activity
@@ -21,6 +22,7 @@ _STORAGE_ID = re.compile(r"[a-z0-9][a-z0-9-]{0,63}")
 _COURSE_ID = re.compile(r"[a-z]{2,3}(?:-[a-z0-9]{2,8}){0,2}")
 PACKAGE_COURSES = {}
 WEB_ANSWER_LIMIT = 160
+WEB_DIALOGUE_LIMIT = 8
 
 
 def _translation(value):
@@ -37,7 +39,7 @@ def _localized(value):
 class PackageCourse:
     def __init__(self, value):
         if (not isinstance(value, dict) or not {"catalog", "choices"} <= value.keys()
-                or set(value) - {"catalog", "choices", "web_text", "web_order"}):
+                or set(value) - {"catalog", "choices", "web_text", "web_order", "web_dialogue"}):
             raise CatalogError("Runtime package requires a catalogue and choice content")
         self.catalog = CourseCatalog(value["catalog"])
         catalogue = self.catalog.as_dict()
@@ -58,7 +60,8 @@ class PackageCourse:
             raise CatalogError("Runtime activities require unique source IDs and compatible storage IDs")
         choices, web_text = value["choices"], value.get("web_text", {})
         web_order = value.get("web_order", {})
-        groups = (choices, web_text, web_order)
+        web_dialogue = value.get("web_dialogue", {})
+        groups = (choices, web_text, web_order, web_dialogue)
         if not all(isinstance(group, dict) for group in groups) or not choices:
             raise CatalogError("Runtime package requires choice content")
         declared = set().union(*groups)
@@ -76,6 +79,8 @@ class PackageCourse:
                 self._validate_web_text(web_text[source], kind=kind)
             elif source in web_order and kind == "phrase_builder":
                 self._validate_order(web_order[source])
+            elif source in web_dialogue and kind == "roleplay":
+                self._validate_dialogue(web_dialogue[source])
             else:
                 raise CatalogError("Unsupported runtime activity format")
         for choice in choices.values():
@@ -93,6 +98,7 @@ class PackageCourse:
         self._choices = deepcopy(choices)
         self._web_text = deepcopy(web_text)
         self._web_order = deepcopy(web_order)
+        self._web_dialogue = deepcopy(web_dialogue)
 
     @staticmethod
     def _validate_web_text(content, *, kind):
@@ -141,12 +147,64 @@ class PackageCourse:
         if grade_phrase_order(parts, list(range(len(parts))), " ".join(parts[i] for i in order)):
             raise CatalogError("Phrase builder parts must be displayed out of order")
 
+    @staticmethod
+    def _validate_dialogue(flow):
+        def short_line(text):
+            return isinstance(text, str) and text.strip() and len(text) <= 240
+
+        if (not isinstance(flow, dict) or set(flow) != {"prompt", "nodes", "results"}
+                or not _translation(flow["prompt"])):
+            raise CatalogError("Dialogue requires a translated prompt, nodes and results")
+        nodes, results = flow["nodes"], flow["results"]
+        if (not isinstance(nodes, dict) or not 1 <= len(nodes) <= 32 or "start" not in nodes
+                or not isinstance(results, dict) or set(results) != {"success", "miss"}
+                or not all(_translation(text) for text in results.values())):
+            raise CatalogError("Dialogue requires a start and translated success and retry feedback")
+        for node in nodes.values():
+            if (not isinstance(node, dict) or set(node) not in ({"line", "choices"}, {"line", "choices", "result"})
+                    or not short_line(node["line"]) or not isinstance(node["choices"], list)):
+                raise CatalogError("Dialogue node requires a line and choices")
+            if "result" in node:
+                if node["result"] not in ("success", "miss") or node["choices"]:
+                    raise CatalogError("Dialogue result must end the branch")
+                continue
+            if (not 2 <= len(node["choices"]) <= 5 or any(
+                    not isinstance(choice, dict) or set(choice) != {"label", "target"}
+                    or not short_line(choice["label"]) or not isinstance(choice["target"], str)
+                    or choice["target"] not in nodes for choice in node["choices"])):
+                raise CatalogError("Dialogue turns require two to five choices with known targets")
+
+        seen, endings = set(), set()
+        def visit(key, path):
+            if key in path or len(path) > WEB_DIALOGUE_LIMIT:
+                raise CatalogError("Dialogue must terminate within the turn limit")
+            seen.add(key)
+            node = nodes[key]
+            if "result" in node:
+                endings.add(node["result"])
+                return
+            for choice in node["choices"]:
+                visit(choice["target"], path | {key})
+
+        visit("start", set())
+        if set(nodes) != seen or endings != set(results):
+            raise CatalogError("Dialogue needs reachable success and retry branches")
+
+    def web_dialogue(self, activity_id, path):
+        flow = self._web_dialogue[self.activities[activity_id]["source_id"]]
+        outcome = dialogue_turn(flow, path)
+        outcome["explanation"] = _localized(outcome["explanation"]) if outcome["explanation"] else ""
+        return outcome
+
     def supports_native(self, activity_id):
         return activity_id in self._native_ids
 
     def web_question(self, activity_id):
         activity = self.activities[activity_id]
         source = activity["source_id"]
+        dialogue = self._web_dialogue.get(source)
+        if dialogue is not None:
+            return {"prompt": _localized(dialogue["prompt"]), "dialogue": True}
         ordering = self._web_order.get(source)
         if ordering is not None:
             return {"prompt": _localized(ordering["prompt"]), "parts": tuple(ordering["parts"])}

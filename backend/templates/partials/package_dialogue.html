@@ -1,0 +1,21 @@
+<div class="package-dialogue">
+  <p class="muted">{{ lesson.question.prompt }}</p>
+  {% if dialogue_feedback %}
+    <div role="status" class="package-dialogue-feedback">
+      <p lang="{{ course.learning_language }}">{{ dialogue_feedback.turn.line }}</p>
+      <p>{{ dialogue_feedback.explanation }}</p>
+    </div>
+  {% endif %}
+  {% for choice_id in dialogue_path %}<input type="hidden" name="dialogue_path" value="{{ choice_id }}">{% endfor %}
+  <fieldset class="spanish-reading-question">
+    <legend lang="{{ course.learning_language }}">{{ dialogue_turn.line }}</legend>
+    <div class="spanish-reading-options">
+      {% for choice in dialogue_turn.choices %}
+        <label class="spanish-reading-option">
+          <input type="radio" name="dialogue_reply" value="{{ choice.id }}" required{% if dialogue_selected == choice.id %} checked{% endif %}>
+          <span lang="{{ course.learning_language }}">{{ choice.text }}</span>
+        </label>
+      {% endfor %}
+    </div>
+  </fieldset>
+</div>
