@@ -21,6 +21,7 @@ from django.views.decorators.http import require_POST, require_http_methods
 from polskiflow.auth_views import require_browser_user
 from polskiflow.spanish_lessons import BY_ID, CAFE, LESSONS, answer_feedback, progress_summary, ui_copy
 from polskiflow.domain.choice_answers import grade_choice
+from polskiflow.domain.today_activity import first_pending as _first_pending, mission_candidates
 from polskiflow.spanish_listening_gap import listening_gap_context
 from polskiflow.spanish_phrase_builder import phrase_builder_context
 from polskiflow.spanish_roleplay import roleplay_context
@@ -270,11 +271,6 @@ def _go(lesson, phase="start"):
     return redirect(_url(lesson, phase))
 
 
-def _first_pending(lessons):
-    remaining = [row for row in lessons if not row["completed"]]
-    return next((row for row in remaining if row["progress_started"]), remaining[0] if remaining else None)
-
-
 def _resume_phase(browser, completed):
     return browser.phase if browser.phase in RESUME_STEPS and not completed else "start"
 
@@ -312,19 +308,9 @@ def spanish_study_state(request):
         }
         lessons.append(item)
         by_level.setdefault(lesson.level, []).append(item)
-    unfinished = [lesson for lesson in lessons if not lesson["completed"]]
-    # Stay with the highest explicitly started level while it has unfinished lessons.
-    candidates = unfinished
-    for level in ("B2", "B1", "A2"):
-        if any(item["progress_started"] for item in by_level.get(level, ())):
-            pending = [item for item in unfinished if item["level"] == level]
-            if pending:
-                candidates = pending
-                break
     from polskiflow.spanish_level import spanish_level_preference
     preferred_level = spanish_level_preference(request)
-    if preferred_level:
-        candidates = [lesson for lesson in unfinished if lesson["level"] == preferred_level]
+    candidates = mission_candidates(lessons, preferred_level)
     next_lesson = _first_pending(candidates)
     completed_count = sum(1 for lesson in lessons if lesson["completed"])
     total_lessons = len(lessons)

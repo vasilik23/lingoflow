@@ -1,27 +1,57 @@
 import { format, t } from '../lib/locale';
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { ActivityIndicator, Pressable, RefreshControl, ScrollView, StyleSheet, Text, View } from 'react-native';
 import type { Session } from '@supabase/supabase-js';
-import { loadBootstrap, loadLatestDraft, type BootstrapData } from '../lib/api';
+import { loadBootstrap, loadLatestDraft, type ActiveBootstrapData, type CourseLessonRef } from '../lib/api';
 import type { Colors } from '../theme';
 
-export function TodayScreen({ session, colors, onOpenLesson, onResumeLesson, onOpenFeedback, onOpenReview, onOpenProfile, onOpenPractice }: { session: Session; colors: Colors; onOpenLesson: (lessonId: string) => void; onResumeLesson: (launch: { lessonId: string; stepIndex: number; score: number }) => void; onOpenFeedback: () => void; onOpenReview: () => void; onOpenProfile: () => void; onOpenPractice: () => void }) {
-  const [data, setData] = useState<BootstrapData | null>(null); const [loading, setLoading] = useState(true); const [error, setError] = useState('');
+export function TodayScreen({ session, colors, onOpenLesson, onResumeLesson, onOpenFeedback, onOpenReview, onOpenProfile, onOpenPractice, onOpenSpanishPractice }: { session: Session; colors: Colors; onOpenLesson: (lesson: CourseLessonRef) => void; onResumeLesson: (launch: { lessonId: string; stepIndex: number; score: number }) => void; onOpenFeedback: () => void; onOpenReview: () => void; onOpenProfile: () => void; onOpenPractice: () => void; onOpenSpanishPractice?: () => void }) {
+  const [data, setData] = useState<ActiveBootstrapData | null>(null); const [loading, setLoading] = useState(true); const [error, setError] = useState('');
+  const version = useRef(0);
   const refresh = useCallback(async () => {
+    const current = ++version.current;
     setLoading(true); setError('');
-    try { setData(await loadBootstrap(session.access_token)); } catch (reason) { setError(reason instanceof Error ? reason.message : t("Не удалось загрузить план.")); } finally { setLoading(false); }
+    try {
+      const result = await loadBootstrap(session.access_token);
+      if (current === version.current) setData(result);
+    } catch (reason) {
+      if (current === version.current) {
+        setData(null);
+        setError(reason instanceof Error ? reason.message : t("Не удалось загрузить план."));
+      }
+    } finally { if (current === version.current) setLoading(false); }
   }, [session.access_token]);
-  useEffect(() => { void refresh(); }, [refresh]);
+  useEffect(() => {
+    void refresh();
+    return () => { version.current++; };
+  }, [refresh]);
+  const spanishTask = data?.course_id === 'es' ? data.today.tasks[0] : undefined;
+  const spanishActivity = spanishTask?.activity;
   if (!data && loading) return <View style={styles.center}><ActivityIndicator size="large" color={colors.primary} /><Text style={{ color: colors.muted }}>{t("Загружаем план…")}</Text></View>;
   return <ScrollView contentContainerStyle={styles.page} refreshControl={<RefreshControl refreshing={loading} onRefresh={refresh} tintColor={colors.primary} />}>
-    <View style={styles.header}><View><Text style={[styles.eyebrow, { color: colors.primary }]}>LINGOFLOW</Text><Text style={[styles.title, { color: colors.text }]}>{t("Сегодня")}</Text></View><View style={styles.headerActions}><Pressable accessibilityRole="button" accessibilityLabel={t("Открыть практику")} onPress={onOpenPractice} style={[styles.profileButton, { backgroundColor: colors.surface, borderColor: colors.border }]}><Text style={[styles.profileIcon, { color: colors.text }]}>◫</Text></Pressable><Pressable accessibilityRole="button" accessibilityLabel={t("Открыть профиль")} onPress={onOpenProfile} style={[styles.profileButton, { backgroundColor: colors.surface, borderColor: colors.border }]}><Text style={[styles.profileIcon, { color: colors.text }]}>👤</Text></Pressable></View></View>
+    <View style={styles.header}><View><Text style={[styles.eyebrow, { color: colors.primary }]}>LINGOFLOW</Text><Text style={[styles.title, { color: colors.text }]}>{t("Сегодня")}</Text></View><View style={styles.headerActions}><Pressable accessibilityRole="button" accessibilityLabel={t("Открыть практику")} onPress={data?.course_id === 'es' ? onOpenSpanishPractice : onOpenPractice} style={[styles.profileButton, { backgroundColor: colors.surface, borderColor: colors.border }]}><Text style={[styles.profileIcon, { color: colors.text }]}>◫</Text></Pressable><Pressable accessibilityRole="button" accessibilityLabel={t("Открыть профиль")} onPress={onOpenProfile} style={[styles.profileButton, { backgroundColor: colors.surface, borderColor: colors.border }]}><Text style={[styles.profileIcon, { color: colors.text }]}>👤</Text></Pressable></View></View>
     {!!error && <View style={[styles.alert, { borderColor: colors.danger }]}><Text accessibilityRole="alert" style={{ color: colors.danger }}>{error}</Text><Pressable onPress={refresh}><Text style={[styles.link, { color: colors.primary }]}>{t("Повторить")}</Text></Pressable></View>}
-    {data && <><Text style={[styles.greeting, { color: colors.text }]}>{t("Привет,")} {data.profile.display_name}</Text><Text style={[styles.sub, { color: colors.muted }]}>{t("Уровень")} {data.profile.level} {t("· серия")} {data.progress.streak_days} {t("дн.")}</Text>
+    {data?.course_id === 'es' && <>
+      <Text style={[styles.greeting, { color: colors.text }]}>{t("Испанский")}{data.profile.level ? ` · ${data.profile.level}` : ''}</Text>
+      {spanishTask && spanishActivity?.course_id === 'es' && spanishActivity.activity_id === spanishTask.id
+        ? <Pressable accessibilityRole="button" onPress={() => onOpenLesson(spanishActivity)} style={[styles.resume, { backgroundColor: colors.surface, borderColor: colors.primary }]}>
+            <Text style={[styles.meta, { color: colors.primary }]}>{t("Следующий урок")}</Text>
+            <Text style={[styles.taskTitle, { color: colors.text }]}>{spanishTask.title}</Text>
+            <Text style={[styles.taskCopy, { color: colors.muted }]}>{spanishTask.description}</Text>
+          </Pressable>
+        : <Text style={[styles.taskCopy, { color: colors.muted }]}>{spanishTask ? t("Не удалось загрузить план.") : t("Все уроки пройдены.")}</Text>}
+      <Text style={[styles.sub, { color: colors.muted }]}>{format("Пройдено уроков: {0}", data.progress.completed_lesson_count)}</Text>
+    </>}
+    {data && data.course_id !== 'es' && <><Text style={[styles.greeting, { color: colors.text }]}>{t("Привет,")} {data.profile.display_name}</Text><Text style={[styles.sub, { color: colors.muted }]}>{t("Уровень")} {data.profile.level} {t("· серия")} {data.progress.streak_days} {t("дн.")}</Text>
       <View style={[styles.goal, { backgroundColor: colors.surface }]}><Text style={[styles.goalLabel, { color: colors.muted }]}>{t("План на сегодня")}</Text><Text style={[styles.goalValue, { color: colors.text }]}>{typeof data.today.completed_estimated_minutes === 'number' ? format("~{0} / {1} мин", data.today.completed_estimated_minutes, data.today.estimated_minutes ?? 0) : format("{0} / {1} заданий", data.today.completed_count, data.today.task_count)}</Text><Text style={[styles.goalLabel, { color: colors.muted }]}>{typeof data.today.completed_estimated_minutes === 'number' ? t("Оценочная длительность, не время по таймеру") : t("Задания выполнены")}</Text><View style={[styles.track, { backgroundColor: colors.border }]}><View style={[styles.fill, { backgroundColor: colors.primary, width: `${data.today.progress_percent}%` }]} /></View></View>
       <Text style={{ color: colors.muted }}>{t("Цель на день ·")} {data.profile.daily_goal_minutes} {t("минут")}</Text>
-      {data.today.resume && <Pressable accessibilityRole="button" onPress={async () => { setError(''); try { const draft = await loadLatestDraft(session.access_token); if (draft) onResumeLesson({ lessonId: draft.lesson_id, stepIndex: draft.step_index, score: draft.score }); } catch { setError(t("Не удалось загрузить сохранённую позицию.")); } }} style={[styles.resume, { backgroundColor: colors.surface, borderColor: colors.primary }]}><Text style={[styles.taskTitle, { color: colors.text }]}>{t("Продолжить:")} {data.today.resume.title}</Text><Text style={[styles.taskCopy, { color: colors.muted }]}>{t("С шага")} {data.today.resume.step}</Text><Text style={[styles.meta, { color: colors.primary }]}>{t("Вернуться к уроку →")}</Text></Pressable>}
+      {data.today.resume && <Pressable accessibilityRole="button" onPress={async () => { setError(''); try { const draft = await loadLatestDraft(session.access_token); if (draft && draft.lesson_id === data.today.resume?.lesson_id) onResumeLesson({ lessonId: draft.lesson_id, stepIndex: draft.step_index, score: draft.score }); } catch { setError(t("Не удалось загрузить сохранённую позицию.")); } }} style={[styles.resume, { backgroundColor: colors.surface, borderColor: colors.primary }]}><Text style={[styles.taskTitle, { color: colors.text }]}>{t("Продолжить:")} {data.today.resume.title}</Text><Text style={[styles.taskCopy, { color: colors.muted }]}>{t("С шага")} {data.today.resume.step}</Text><Text style={[styles.meta, { color: colors.primary }]}>{t("Вернуться к уроку →")}</Text></Pressable>}
       <Text style={[styles.sectionTitle, { color: colors.text }]}>{t("План")}</Text>
-      {data.today.tasks.map((task) => <Pressable accessibilityRole="button" onPress={() => task.plan_type === 'dictionary-review' ? onOpenReview() : onOpenLesson(task.id)} key={`${task.plan_type}:${task.id}`} style={({ pressed }) => [styles.task, { backgroundColor: colors.surface, borderColor: colors.border, opacity: pressed ? .7 : 1 }]}><Text style={styles.emoji}>{task.emoji || '📘'}</Text><View style={styles.taskBody}><Text style={[styles.taskTitle, { color: colors.text }]}>{task.completed ? '✓ ' : ''}{task.title}</Text><Text style={[styles.taskCopy, { color: colors.muted }]}>{task.reinforcement_reason || task.description}</Text><Text style={[styles.meta, { color: colors.primary }]}>{task.plan_type === 'dictionary-review' ? t("Повторить слова →") : format("{0} мин. · Открыть", task.minutes)}</Text></View></Pressable>)}
+      {data.today.tasks.map((task) => <Pressable accessibilityRole="button" onPress={() => {
+        if ((task.plan_type === 'dictionary-review' || task.kind === 'dictionary-review')) { onOpenReview(); return; }
+        if (!task.activity) { if (!data.course_id) onOpenLesson({ course_id: 'pl', activity_id: task.id }); return; }
+        if (task.activity.course_id === 'pl' && task.activity.activity_id === task.id) onOpenLesson(task.activity);
+      }} key={`${task.plan_type}:${task.id}`} style={({ pressed }) => [styles.task, { backgroundColor: colors.surface, borderColor: colors.border, opacity: pressed ? .7 : 1 }]}><Text style={styles.emoji}>{task.emoji || '📘'}</Text><View style={styles.taskBody}><Text style={[styles.taskTitle, { color: colors.text }]}>{task.completed ? '✓ ' : ''}{task.title}</Text><Text style={[styles.taskCopy, { color: colors.muted }]}>{task.reinforcement_reason || task.description}</Text><Text style={[styles.meta, { color: colors.primary }]}>{(task.plan_type === 'dictionary-review' || task.kind === 'dictionary-review') ? t("Повторить слова →") : format("{0} мин. · Открыть", task.minutes)}</Text></View></Pressable>)}
       <Pressable accessibilityRole="button" onPress={onOpenFeedback} style={[styles.feedbackLink, { borderColor: colors.border }]}><Text style={[styles.taskTitle, { color: colors.text }]}>{t("Обратная связь")}</Text><Text style={[styles.taskCopy, { color: colors.muted }]}>{t("Сообщить о проблеме или предложить идею")}</Text></Pressable>
       <Text style={[styles.boundary, { color: colors.muted }]}>{t("План, уроки, серверная проверка и синхронизация результата доступны. Авторизованный offline-кэш пока не включён.")}</Text></>}
   </ScrollView>;

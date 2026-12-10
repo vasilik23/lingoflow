@@ -32,7 +32,7 @@ test('account changes remount navigation, while token refresh keeps the same lea
   const {h, notify, screen, activeScreen} = fixture(); notify(session('A'));
   const first = screen(); assert.equal(first.key, 'A');
   const learner = h.instance(); learner.render(first.props, first.type);
-  activeScreen(learner).props.onOpenLesson('lesson-A'); learner.render(); assert.equal(activeScreen(learner).type, 'LessonScreen');
+  activeScreen(learner).props.onOpenLesson({course_id: 'pl', activity_id: 'lesson-A'}); learner.render(); assert.equal(activeScreen(learner).type, 'LessonScreen');
   notify(session('A', 'refreshed')); const refreshed = screen(); assert.equal(refreshed.key, first.key);
   learner.render(refreshed.props, refreshed.type); assert.equal(activeScreen(learner).type, 'LessonScreen'); assert.equal(activeScreen(learner).props.session.access_token, 'refreshed');
   notify(session('B')); const second = screen(); assert.notEqual(second.key, first.key); learner.unmount();
@@ -79,4 +79,17 @@ test('Practice sub-screens return to Practice, Today sub-screens return to Today
   assert.equal(pressBack(), true); learner.render(); assert.equal(activeScreen(learner).type, 'TodayScreen');
   assert.equal(pressBack(), false);
   learner.unmount();
+});
+
+test('Today opens the referenced course even when activity IDs match', () => {
+  const {h, notify, screen, activeScreen} = fixture(); notify(session('A'));
+  const learner = h.instance(); learner.render(screen().props, screen().type);
+  activeScreen(learner).props.onOpenLesson({course_id: 'es', activity_id: 'shared-id'}); learner.render();
+  assert.equal(activeScreen(learner).type, 'SpanishLessonScreen');
+  assert.equal(activeScreen(learner).props.lessonId, 'shared-id');
+  assert.equal(activeScreen(learner).props.fromToday, true);
+  activeScreen(learner).props.onClose(); learner.render();
+  assert.equal(activeScreen(learner).type, 'TodayScreen');
+  activeScreen(learner).props.onOpenLesson({course_id: 'pl', activity_id: 'shared-id'}); learner.render();
+  assert.equal(activeScreen(learner).type, 'LessonScreen');
 });

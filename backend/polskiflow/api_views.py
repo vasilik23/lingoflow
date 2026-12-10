@@ -33,6 +33,9 @@ from polskiflow.domain.api_rate_limit import consume_api_mutation
 from polskiflow.domain.openapi_v1 import build_openapi_v1
 from polskiflow.domain.native_lessons import NativeLessonError, build_native_lesson
 from polskiflow.domain.course_answers import evaluate_course_answer
+from polskiflow.domain.today_activity import lesson_activity
+from polskiflow.spanish_today_api import spanish_today_snapshot
+from polskiflow.study_review_store import load_study_rows
 from polskiflow.domain.native_listening import NativeListeningError, build_native_listening, evaluate_native_listening_answer
 from polskiflow.domain.native_interaction import NativeInteractionError, build_native_interaction, evaluate_native_interaction
 from polskiflow.domain.native_diagnostic import NativeDiagnosticError, build_native_diagnostic, evaluate_native_diagnostic
@@ -763,8 +766,23 @@ def learner_bootstrap_v1(request):
     """Return one consistent initial owner-scoped snapshot for native clients."""
     if not _valid_bearer(request):
         return _error_response("bearer_required", "A valid Bearer token is required", 401)
+    modes = request.GET.getlist("course")
+    if modes and modes != ["active"]:
+        return _error_response("validation_error", "course must be active", 400)
+    scoped = bool(modes)
     user = request.supabase_user
     token, owner = request.supabase_access_token, user.id
+    if scoped and study_mode.active_code(user) == "es":
+        rows = load_study_rows(token, owner, "es")
+        if rows is None:
+            return _unavailable_response("learner-bootstrap")
+        today = spanish_today_snapshot(rows, user.spanish_level, timezone.localdate())
+        return _private_response("learner-bootstrap", {
+            "course_id": "es",
+            "profile": {"study_language": "es", "level": today["level"]},
+            "progress": {"completed_lesson_count": today["completed_lesson_count"]},
+            "today": today,
+        })
     fallback_name = (user.email or "learner").split("@", 1)[0]
     progress, words, draft_result = parallel_reads(
         partial(load_dashboard_progress, token, owner, fallback_name),
@@ -774,9 +792,19 @@ def learner_bootstrap_v1(request):
     today = _build_today_data(progress, words, draft_result)
     if today is None:
         return _unavailable_response("learner-bootstrap")
+    if scoped:
+        today["course_id"] = "pl"
+        for item in today["tasks"]:
+            if item["kind"] == "dictionary-review":
+                item["plan_type"] = "dictionary-review"
+            else:
+                item["activity"] = lesson_activity("pl", item["id"])
+        if today["resume"] is not None:
+            today["resume"]["activity"] = lesson_activity("pl", today["resume"]["lesson_id"])
     return _private_response(
         "learner-bootstrap",
         {
+            **({"course_id": "pl"} if scoped else {}),
             "profile": {
                 "display_name": progress.display_name,
                 "level": progress.level,

@@ -3,13 +3,15 @@ import { config } from './config';
 import { uiLanguage } from './locale';
 import type { LessonResultPayload } from './lesson-result';
 
-export type TodayTask = { id: string; title: string; description: string; minutes: number; emoji: string; completed: boolean; plan_type: string; reinforcement_reason: string | null };
+export type CourseLessonRef = { course_id: 'pl' | 'es'; activity_id: string };
+export type TodayTask = { id: string; kind?: string; title: string; description: string; minutes: number; emoji: string; completed: boolean; plan_type: string; reinforcement_reason: string | null; activity?: CourseLessonRef };
 export type LessonStep = { position: number; type: 'flashcard' | 'choice' | 'sentence_builder'; polish?: string; translation?: string; example?: string; prompt?: string; options?: string[]; tokens?: string[] };
 export type TheorySection = [string, string] | { title?: string; heading?: string; body?: string; text?: string } | string;
 export type LessonTheory = { title: string; sections: TheorySection[] };
 export type NativeLesson = { lesson: { id: string; kind: string; title: string; description?: string }; theory: LessonTheory | null; steps: LessonStep[]; step_count: number };
 export type AnswerResult = { correct: boolean; correct_index?: number; correct_sentence?: string; explanation: string };
 export type BootstrapData = {
+  course_id?: 'pl';
   profile: {
     display_name: string;
     level: string;
@@ -20,7 +22,7 @@ export type BootstrapData = {
     polish_exam_goal?: boolean;
   };
   progress: { streak_days: number; active_days: number; completed_lesson_count: number };
-  today: { estimated_minutes?: number; completed_estimated_minutes?: number; date: string; completed_count: number; task_count: number; progress_percent: number; tasks: TodayTask[]; resume: { lesson_id: string; title: string; kind: string; step: number } | null };
+  today: { estimated_minutes?: number; completed_estimated_minutes?: number; date: string; completed_count: number; task_count: number; progress_percent: number; tasks: TodayTask[]; resume: { lesson_id: string; title: string; kind: string; step: number; activity?: CourseLessonRef } | null };
 };
 export type LessonDraft = { lesson_id: string; lesson_kind: string; step_index: number; score: number };
 export type LearnerProfile = {
@@ -45,8 +47,23 @@ export type Achievement = {
 };
 export type AchievementsData = { unlocked_count: number; achievement_count: number; achievements: Achievement[] };
 
-export async function loadBootstrap(accessToken: string): Promise<BootstrapData> {
-  return apiRequest('/api/v1/me/bootstrap/', accessToken);
+export type ActiveBootstrapData = BootstrapData | {
+  course_id: 'es';
+  profile: { study_language: 'es'; level: string };
+  progress: { completed_lesson_count: number };
+  today: { course_id: 'es'; tasks: { id: string; title: string; description: string; activity: CourseLessonRef }[] };
+};
+
+export async function loadBootstrap(accessToken: string): Promise<ActiveBootstrapData> {
+  const data = await apiRequest<ActiveBootstrapData>('/api/v1/me/bootstrap/?course=active', accessToken);
+  // An older server ignores the query and can return Polish data under an ES preference.
+  if (!data?.profile || !Array.isArray(data.today?.tasks)
+      || (data.course_id !== undefined && data.course_id !== 'pl' && data.course_id !== 'es')
+      || (data.course_id === 'es' && data.today.course_id !== 'es')
+      || (!data.course_id && data.profile.study_language === 'es')) {
+    throw new Error(t("Не удалось загрузить план."));
+  }
+  return data;
 }
 
 export async function loadLearnerProfile(accessToken: string): Promise<LearnerProfile> {

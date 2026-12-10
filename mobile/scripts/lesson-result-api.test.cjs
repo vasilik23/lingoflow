@@ -10,3 +10,23 @@ test('result API requires a matching created/duplicate receipt', async () => {
   assert(calls.every(call => call.options.headers.Authorization === 'Bearer owner-token'));
   assert.equal(event.plan_date, event.completed_at.slice(0, 10));
 });
+
+test('Today negotiates scoped data and never treats legacy Spanish preference as Polish', async () => {
+  let reply;
+  const {loadBootstrap} = harness(path.join(__dirname, '../src/lib/api.ts'), {
+    './config': {config: {apiBaseUrl: 'https://fixture.invalid'}},
+    $globals: {fetch: async (url, options) => {
+      assert.equal(url, 'https://fixture.invalid/api/v1/me/bootstrap/?course=active');
+      assert.equal(options.headers.Authorization, 'Bearer owner-token');
+      return {ok: true, json: async () => ({data: reply})};
+    }},
+  }).exports;
+  reply = {profile: {study_language: 'es'}, today: {tasks: []}};
+  await assert.rejects(loadBootstrap('owner-token'), /Не удалось загрузить план/);
+  reply = {profile: {study_language: 'pl'}, today: {tasks: []}};
+  assert.equal(await loadBootstrap('owner-token'), reply);
+  reply = {course_id: 'fr', profile: {study_language: 'fr'}, today: {tasks: []}};
+  await assert.rejects(loadBootstrap('owner-token'), /Не удалось загрузить план/);
+  reply = {course_id: 'es', profile: {study_language: 'es'}, today: {course_id: 'es', tasks: []}};
+  assert.equal(await loadBootstrap('owner-token'), reply);
+});

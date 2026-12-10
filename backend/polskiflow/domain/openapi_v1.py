@@ -318,6 +318,9 @@ def build_openapi_v1():
                     "operationId": "getLearnerBootstrap",
                     "summary": "Get profile, progress, daily plan, resume point, and API links in one snapshot",
                     "security": [{"supabaseBearer": []}],
+                    "parameters": [{"name": "course", "in": "query", "required": False,
+                                    "description": "Use the authenticated learner’s active course. Omit for the legacy Polish snapshot.",
+                                    "schema": {"type": "string", "enum": ["active"]}}],
                     "responses": {"200": _json_response("Owner-scoped native client bootstrap snapshot"), **private_errors},
                 }
             },
