@@ -1,0 +1,47 @@
+/* The iOS native picker stays available; normalize only the closed control. */
+#spanish-level-setting {
+  display: grid;
+  gap: .75rem;
+}
+#spanish-level-setting > h2 {
+  margin: 0;
+}
+.study-profile-level-select {
+  position: relative;
+  min-width: 0;
+}
+.study-profile-level-select select {
+  -webkit-appearance: none;
+  appearance: none;
+  display: block;
+  width: 100%;
+  min-height: 48px;
+  padding: .65rem 2.5rem .65rem .85rem;
+  border: 1px solid var(--control-border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: max(16px, 1rem);
+}
+.study-profile-level-select select:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+.study-profile-level-chevron {
+  position: absolute;
+  inset-inline-end: .85rem;
+  top: 50%;
+  color: var(--muted);
+  transform: translateY(-50%) rotate(90deg);
+  pointer-events: none;
+}
+.study-profile-level-chevron .ui-icon {
+  display: block;
+  width: 18px;
+  height: 18px;
+}
+#spanish-level-help {
+  font-size: .9rem;
+  line-height: 1.45;
+}

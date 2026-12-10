@@ -21,6 +21,18 @@ class SpanishProfileLevelTests(TestCase):
         self.client.cookies[ACCESS_COOKIE] = "fixture"
         self.form = {"form_action": "spanish_level", "spanish_level": "B1"}
 
+    def test_mobile_profile_uses_a_styled_native_level_select(self):
+        for locale in ("ru", "pl", "en"):
+            with self.subTest(locale=locale):
+                self.client.cookies["django_language"] = locale
+                profile = self.client.get("/profile/")
+                self.assertContains(profile, "/static/polskiflow/study-profile-level.css?")
+                self.assertContains(profile, 'class="study-profile-level-select"')
+                self.assertContains(profile, 'for="profile-spanish-level"')
+                self.assertContains(profile, 'aria-describedby="spanish-level-help"')
+                self.assertContains(profile, 'name="spanish_level"')
+                self.assertContains(profile, 'value="" selected')
+
     @patch("polskiflow.auth_views.update_spanish_level")
     def test_profile_save_takes_effect_even_if_current_token_metadata_is_stale(self, save):
         response = self.client.post("/profile/", self.form)
