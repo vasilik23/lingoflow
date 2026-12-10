@@ -58,16 +58,21 @@ test('B1 shows five skills and routes to the selected native practice', () => {
   assert.deepEqual(opened, ['listening', 'reading', 'grammar', 'writing', 'interaction']);
 });
 
-test('Spanish catalogue renders all three formats and saves only a correct completed attempt', async () => {
+test('Spanish catalogue uses the shared phrase builder and server feedback, with retry and saved progress', async () => {
   const common = { title: 'Café', lesson_id: 'cafe', level: 'A1', completed: false };
   const items = [
     { ...common, kind: 'phrase_builder', payload: { title: 'Builder', parts: [[1, 'favor'], [0, 'Por']] } },
     { ...common, kind: 'listening_gap', payload: { title: 'Listening', before: 'Por ', after: '.', choices: ['favor', 'nada'], answer_index: 0 } },
     { ...common, kind: 'roleplay', payload: { title: 'Dialogue', goal: 'Respond', flow: { nodes: { start: { line: 'Hola', choices: [{ label: 'Buenos días', target: 'done' }] }, done: { line: 'Gracias', choices: [], result: 'success' } }, results: { success: 'Great', miss: 'Try again' } } } },
   ];
-  const saved = [];
+  const checks = [];
+  let saved = 0;
   const ui = harness(component('SpanishInteractiveScreen'), {
-    '../lib/api': { loadSpanishInteractive: async () => items, completeSpanishInteractive: async row => saved.push(row.kind) },
+    '../lib/api': {
+      loadSpanishInteractive: async () => items,
+      checkSpanishPhrase(...args) { const result = deferred(); checks.push({ args, ...result }); return result.promise; },
+      completeSpanishInteractive() { throw new Error('Spanish phrase must use verified progress'); },
+    },
     '../lib/audio': { stopPlayback() {}, playAudioOrSpeech() {} },
     '../lib/request-gate': harness(lib('request-gate')).exports,
   });
@@ -75,13 +80,25 @@ test('Spanish catalogue renders all three formats and saves only a correct compl
   await flush(); ui.render();
   for (const title of ['Builder', 'Listening', 'Dialogue']) assert.ok(button(ui.tree, `A1 · Café\n${title}`));
   const active = ui.instance();
-  active.render({ exercise: items[0], session: { access_token: 'fixture' }, colors: {}, onSaved() {} }, ui.exports.Exercise);
-  button(active.tree, 'Por').onPress(); active.render();
+  active.render({ exercise: items[0], session: { access_token: 'fixture' }, colors: {}, onSaved() { saved++; } }, ui.exports.Exercise);
   button(active.tree, 'favor').onPress(); active.render();
-  button(active.tree, 'Проверить').onPress(); active.render();
-  const save = button(active.tree, 'Сохранить результат').onPress;
-  save(); save(); await flush(); active.render();
-  assert.deepEqual(saved, ['phrase_builder']);
+  button(active.tree, 'Por').onPress(); active.render();
+  const tap = button(active.tree, 'Проверить').onPress;
+  tap(); tap(); assert.equal(checks.length, 1);
+  assert.deepEqual(JSON.parse(JSON.stringify(checks[0].args)), ['cafe', [0, 1], 'fixture']);
+  checks[0].resolve({ correct: false, explanation: 'Server hint' }); await flush(); active.render();
+  assert.match(text(active.tree), /Server hint/);
+  assert.equal(saved, 0);
+  assert.match(button(active.tree, 'favor').accessibilityLabel, /Убрать/);
+  button(active.tree, 'favor').onPress(); active.render();
+  button(active.tree, 'favor').onPress(); active.render();
+  button(active.tree, 'Проверить').onPress();
+  assert.deepEqual(JSON.parse(JSON.stringify(checks[1].args)), ['cafe', [1, 0], 'fixture']);
+  checks[1].reject(new Error('offline')); await flush(); active.render();
+  assert.match(text(active.tree), /Не удалось проверить ответ/);
+  button(active.tree, 'Проверить').onPress();
+  checks[2].resolve({ correct: true, explanation: 'Correct and saved' }); await flush(); active.render();
+  assert.equal(saved, 1);
   assert.match(text(active.tree), /Задание выполнено/);
 });
 
@@ -229,4 +246,29 @@ test('Spanish course reading checks every answer, keeps choices on network failu
   await flush(); ui.render();
   assert.match(text(ui.tree), /Текст пройден · 2\/2/);
   button(ui.tree, 'Назад').onPress(); assert.equal(closed, 1);
+});
+
+test('Polish lesson uses the same removable tiles and sends the final ordered slots for its existing score', async () => {
+  const calls = [];
+  const ui = harness(component('LessonScreen'), {
+    '../lib/api': {
+      async loadLesson() {
+        return { lesson: { id: 'grammar', title: 'Szyk zdania' }, theory: null, steps: [
+          { position: 0, type: 'sentence_builder', prompt: 'Ułóż zdanie', tokens: ['domu.', 'Wracam', 'do'] },
+        ] };
+      },
+      async checkAnswer(...args) { calls.push(args); return { correct: true, correct_sentence: 'Wracam do domu.', explanation: 'Server feedback' }; },
+    },
+    '../lib/lesson-result': {},
+  });
+  ui.render({ lessonId:'grammar', stepIndex:0, score:0, session:{access_token:'fixture'}, colors:{}, onClose(){} }, ui.exports.LessonScreen);
+  await flush(); ui.render();
+  assert.equal(button(ui.tree,'Проверить').disabled,true);
+  for (const token of ['domu.', 'Wracam', 'domu.', 'do', 'domu.']) {
+    button(ui.tree, token).onPress(); ui.render();
+  }
+  assert.equal(button(ui.tree,'Проверить').disabled,false);
+  button(ui.tree,'Проверить').onPress(); await flush(); ui.render();
+  assert.deepEqual(JSON.parse(JSON.stringify(calls[0])), ['grammar',0,{token_order:[1,2,0]},'fixture']);
+  assert.match(text(ui.tree), /Wracam do domu\./);
 });

@@ -243,6 +243,17 @@ export function checkAnswer(lessonId: string, position: number, answer: { select
   return apiRequest(`/api/v1/courses/${encodeURIComponent(courseId)}/activities/${encodeURIComponent(lessonId)}/answer/`, accessToken, { position, ...answer }, 'POST');
 }
 
+export async function checkSpanishPhrase(lessonId: string, order: number[], accessToken: string): Promise<AnswerResult> {
+  const activityId = `int-${lessonId}-phrase-builder`;
+  const result = await apiRequest<AnswerResult & { activity: CourseLessonRef; completion_saved: boolean }>(
+    `/api/v1/courses/es/activities/${encodeURIComponent(activityId)}/answer/`, accessToken, { position: 0, token_order: order }, 'POST',
+  );
+  if (result.activity?.activity_id !== activityId || result.activity?.course_id !== 'es'
+      || typeof result.correct !== 'boolean' || typeof result.explanation !== 'string'
+      || result.completion_saved !== result.correct) throw new Error('Invalid phrase receipt');
+  return result;
+}
+
 export async function saveLessonResult(event: LessonResultPayload, accessToken: string) {
   const receipt = await apiRequest<{ event_id: string; status: string }>('/api/v1/me/lesson-results/', accessToken, event, 'POST');
   if (receipt?.event_id !== event.event_id || !['created', 'duplicate'].includes(receipt.status)) {

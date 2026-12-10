@@ -157,10 +157,10 @@ def build_openapi_v1():
                 ],
                 "post": {
                     "operationId": "evaluateCourseActivityAnswer",
-                    "summary": "Evaluate one answer in the specified course",
+                    "summary": "Evaluate a course answer; a correct Spanish phrase drill confirms saved completion",
                     "security": [{"supabaseBearer": []}],
                     "requestBody": {"required": True, "content": {"application/json": {"schema": {"$ref": "#/components/schemas/LessonAnswerRequest"}}}},
-                    "responses": {"200": _json_response("Answer feedback"), **{str(code): error_response for code in (400, 401, 404, 413, 415, 429)}},
+                    "responses": {"200": _json_response("Answer feedback"), **{str(code): error_response for code in (400, 401, 404, 413, 415, 429, 503)}},
                 },
             },
             "/api/v1/courses/{course_id}/activities/{lesson_id}/continuation/": {
