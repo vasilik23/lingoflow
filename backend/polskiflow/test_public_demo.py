@@ -37,6 +37,15 @@ class PublicDemoTests(TestCase):
         self.assertEqual(self.client.head('/').status_code, 200)
         self.assertEqual(self.client.post('/').status_code, 405)
 
+    def test_start_footer_uses_consistent_buttons_for_demo_and_privacy(self):
+        for language in ("ru", "pl", "en"):
+            with self.subTest(language=language):
+                self.client.cookies["django_language"] = language
+                page = self.client.get("/start/")
+                self.assertContains(page, '<footer class="entry-quick-links">', count=1)
+                self.assertContains(page, 'class="compact-button" href="/demo/"')
+                self.assertContains(page, 'class="compact-button secondary" href="/privacy/"')
+
     @override_settings(SPANISH_CAFE_PILOT_OPEN_TO_LEARNERS=True)
     def test_start_keeps_both_course_demos_and_account_entry_points(self):
         for language, names in (

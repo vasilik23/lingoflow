@@ -79,7 +79,10 @@
     {% if not course_intro %}<a class="compact-button" href="{% url 'register' %}">{% translate "Создать аккаунт" %}</a>{% endif %}
   </section>
   <p class="muted">{% translate "Уровни A1–C2 — ориентиры курса. Приложение не выдаёт сертификаты CEFR." %}</p>
-  <footer class="public-heading"><a href="{% url 'privacy' %}">{% translate "Приватность" %}</a><a href="{% url 'public-demo' %}">{% translate "Пробное задание" %}</a></footer>
+  <footer class="entry-quick-links">
+    <a class="compact-button" href="{% url 'public-demo' %}">{% translate "Пробное задание" %}{% include 'components/icon.html' with name='arrow' %}</a>
+    <a class="compact-button secondary" href="{% url 'privacy' %}">{% translate "Приватность" %}</a>
+  </footer>
 </div>
 {% endblock %}
 {% block scripts %}
