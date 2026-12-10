@@ -9,7 +9,7 @@
 {% block content %}
 <div class="lesson-shell" data-course-id="{{ course.id }}">
   <section class="card lesson-workspace">
-    <p class="eyebrow">{{ course.localized_title }} · {{ course.level }}{% if pilot %} · {{ pilot.private }}{% endif %}</p>
+    <p class="eyebrow">{{ course.localized_title }} · {{ course.level }}{% if pilot %} · {{ pilot.badge }}{% endif %}</p>
     {% if pilot and not lesson %}
       <h2>{{ pilot.title }}</h2>
       <p class="muted">{{ pilot.note }}</p>
