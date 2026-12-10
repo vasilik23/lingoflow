@@ -14,6 +14,8 @@ Use node ops/writing-quality.mjs <synthetic-capture.json> for saved successful r
 
 The dataset covers error/clean pairs across RU/PL/EN. Inspect required edits, invented/unchanged or conflicting edits, clean controls, protected correct phrases inside erroneous drafts, terminology, every criterion's feedback, next_step and score consistency. Automatic flags are review prompts, not complete linguistic verdicts. Use $polskiflow-material-research for uncertain Polish claims. Do not encode a hard-coded production correction merely to pass one fixture.
 
+Compare each proposed correction with the grammatical rule given in its explanation, criteria and next step. A correct replacement paired with contradictory advice is a failed control, even if the automatic evaluator passes. Record the contradictory fields and the applicable rule in the evidence.
+
 A baseline assembled over several dates is not a contemporaneous A/B experiment. A single successful case does not establish reliability. Keep failed requests separate from successful captured reviews and report the true denominator.
 
 ## Candidate lifecycle
