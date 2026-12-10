@@ -29,3 +29,18 @@ rclone sync \
 
 3. Добавьте переменную окружения `AUDIO_BASE_URL=https://audio.example.com` в Vercel (Preview → проверка → Production).
    Пока `AUDIO_BASE_URL` пустая, Django автоматически отдаёт все записи локально через `/static/polskiflow/audio/...`.
+
+## 3. CORS для офлайн-аудио PWA
+
+Service worker загружает публичный MP3 целиком, чтобы затем отдавать плееру нужные диапазоны байтов без сети. В настройках CORS бакета `lingoflow-audio` добавьте production origin приложения и методы `GET` и `HEAD`. Для проверки на Preview добавьте его точный origin в тот же список.
+
+```json
+[
+  {
+    "AllowedOrigins": ["https://lingoflow-learn.vercel.app"],
+    "AllowedMethods": ["GET", "HEAD"]
+  }
+]
+```
+
+После изменения проверьте реальный URL MP3 из урока командой `curl -sSI -H 'Origin: https://lingoflow-learn.vercel.app' "$AUDIO_URL"`. Ответ должен содержать `Content-Type: audio/mpeg` и `Access-Control-Allow-Origin: https://lingoflow-learn.vercel.app`. Если кастомный домен всё ещё отдаёт кешированный ответ без CORS, очистите кеш этих объектов и повторите проверку. Затем откройте «Сегодня» онлайн, перейдите в предложенный урок и отключите сеть перед запуском записи. [Документация Cloudflare R2](https://developers.cloudflare.com/r2/buckets/cors/)

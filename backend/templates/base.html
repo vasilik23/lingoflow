@@ -154,7 +154,14 @@
     <script>
       if ("serviceWorker" in navigator) {
         window.addEventListener("load", function () {
-          navigator.serviceWorker.register("{% url 'service-worker' %}?language={{ LANGUAGE_CODE }}").catch(function () {
+          navigator.serviceWorker.register("{% url 'service-worker' %}?language={{ LANGUAGE_CODE }}").then(function () {
+            if (!navigator.onLine || navigator.connection?.saveData) return;
+            var urls = Array.from(document.querySelectorAll("[data-pwa-audio-url]"),
+              function (node) { return node.dataset.pwaAudioUrl; });
+            if (urls.length) return navigator.serviceWorker.ready.then(function (registration) {
+              registration.active?.postMessage({ type: "lingoflow-prefetch-audio", urls: urls.slice(0, 4) });
+            });
+          }).catch(function () {
             // PWA support is optional; the online application remains unchanged.
           });
         });

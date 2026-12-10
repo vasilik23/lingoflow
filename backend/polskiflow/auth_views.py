@@ -904,6 +904,14 @@ def home(request: HttpRequest) -> HttpResponse:
         due_words=due_words,
         locale=locale_code,
     )
+    from polskiflow.content import flashcards
+    from polskiflow.domain.flashcard_audio import flashcard_audio_url
+
+    audio_lessons = [item["id"] for item in lesson_tasks if item.get("kind") == "words" and not item["completed"]]
+    audio_prefetch = [
+        url for lesson_id in audio_lessons[:2] for card in flashcards(lesson_id)[:2]
+        if (url := flashcard_audio_url(card["polish"]))
+    ]
     return _no_store(render(
         request,
         "home.html",
@@ -911,6 +919,7 @@ def home(request: HttpRequest) -> HttpResponse:
             "user": request.supabase_user,
             "dashboard": dashboard,
             "recent_7_days": recent_7_days,
+            "pwa_audio_prefetch": audio_prefetch,
             "streak_strip_label": streak_strip_labels.get(locale_code, streak_strip_labels["ru"]),
             "streak_freeze_label": {
                 "ru": "Заморозка сохранила серию", "pl": "Zamrożenie uratowało serię",
