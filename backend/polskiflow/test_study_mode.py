@@ -3,7 +3,10 @@ from unittest.mock import patch
 from django.test import Client, TestCase, override_settings
 from django.urls import reverse
 
-from polskiflow.auth import ACCESS_COOKIE, SupabaseAuthError, SupabaseUser, sign_up, update_study_language
+from polskiflow.auth import (
+    ACCESS_COOKIE, REFRESH_COOKIE, SupabaseAuthError, SupabaseSession, SupabaseUser,
+    sign_up, update_study_language,
+)
 
 PL_USER = SupabaseUser("owner", "learner@example.test")
 ES_USER = SupabaseUser("owner", "learner@example.test", "es")
@@ -84,6 +87,73 @@ class StudyModeTests(TestCase):
             self.assertNotContains(result, "Испанский · A1")
             self.assertEqual(result.redirect_chain, [("/course/?level=B1", 302)])
             self.assertEqual(self.client.get(reverse("course")).status_code, 200)
+
+    def test_successful_save_survives_alternating_fresh_and_stale_auth_metadata(self):
+        self.signed_in()
+        self.client.cookies["django_language"] = "ru"
+        with patch("polskiflow.auth_views.update_study_language") as update:
+            response = self.client.post(self.selector, {"study_language": "es"})
+        self.assertRedirects(response, reverse("home"), fetch_redirect_response=False)
+        update.assert_called_once_with("fixture", "es")
+
+        for snapshot, route, marker in (
+            (ES_USER, "home", "Испанский · A1"),
+            (PL_USER, "learn-hub", 'href="/learn/es/reading/"'),
+            (ES_USER, "practice-hub", 'id="spanish-interactive"'),
+            (PL_USER, "spanish-reading-library", 'lang="es"'),
+            (PL_USER, "profile", 'id="spanish-level-setting"'),
+            (PL_USER, "course", "Это материал польского курса"),
+        ):
+            with self.subTest(route=route):
+                self.user_from_token.return_value = snapshot
+                page = self.client.get(reverse(route))
+                self.assertContains(page, marker)
+                self.assertEqual(page.headers["Content-Language"], "ru")
+
+        self.user_from_token.return_value = ES_USER
+        with patch("polskiflow.auth_views.update_study_language"):
+            self.client.post(self.selector, {"study_language": "pl"})
+        self.assertNotContains(self.client.get(reverse("home")), "Испанский · A1")
+
+    def test_saved_course_receipt_is_limited_to_that_browser_session(self):
+        self.signed_in()
+        with patch("polskiflow.auth_views.update_study_language"):
+            response = self.client.post(self.selector, {"study_language": "es"})
+        name = "lingoflow_study_language_receipt"
+        receipt = response.cookies[name]
+        self.assertTrue(receipt["httponly"])
+        self.assertEqual(receipt["samesite"], "Lax")
+        self.assertNotContains(
+            self.client.get(reverse("home"), HTTP_AUTHORIZATION="Bearer fixture"), "Испанский · A1",
+        )
+        api_page = self.client.get(reverse("current-user"))
+        self.assertEqual(api_page.wsgi_request.supabase_user.study_language, "pl")
+
+        self.user_from_token.return_value = SupabaseUser("other-owner", "other@example.test")
+        self.assertNotContains(self.client.get(reverse("home")), "Испанский · A1")
+        self.user_from_token.return_value = PL_USER
+        self.client.cookies[ACCESS_COOKIE] = "different-session"
+        self.assertNotContains(self.client.get(reverse("home")), "Испанский · A1")
+
+        self.client.cookies[ACCESS_COOKIE] = "fixture"
+        self.client.cookies[name] = receipt.value + "corrupted"
+        self.assertNotContains(self.client.get(reverse("home")), "Испанский · A1")
+        self.client.cookies[name] = receipt.value
+        with patch("polskiflow.auth_views.sign_out"):
+            logout = self.client.post(reverse("logout"))
+        self.assertEqual(logout.cookies[name]["max-age"], 0)
+
+    def test_refresh_uses_the_course_from_the_new_session(self):
+        self.signed_in()
+        with patch("polskiflow.auth_views.update_study_language"):
+            self.client.post(self.selector, {"study_language": "es"})
+        self.client.cookies[REFRESH_COOKIE] = "old-refresh"
+        new = SupabaseSession("new-access", "new-refresh", 3600, PL_USER)
+        self.user_from_token.return_value = None
+        with patch("polskiflow.auth.refresh_session", return_value=new):
+            page = self.client.get(reverse("home"))
+        self.assertNotContains(page, "Испанский · A1")
+        self.assertEqual(page.cookies[ACCESS_COOKIE].value, "new-access")
 
     def test_switch_fails_closed_for_invalid_value_and_failed_write(self):
         self.signed_in()
