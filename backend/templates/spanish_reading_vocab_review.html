@@ -1,0 +1,30 @@
+{% extends "server_translated_base.html" %}
+{% block title %}{{ ui.review_title }} · LingoFlow{% endblock %}
+{% block content %}
+<div class="lesson-shell review-screen spanish-review-screen">
+  {% url 'practice-hub' as practice_url %}
+  {% include "partials/practice_screen_header.html" with title=ui.review_title icon="repeat" back_url=practice_url back_label=ui.to_practice only %}
+  <section class="card lesson-workspace">
+    {% if sync_error %}<p role="alert" class="form-error">{{ ui.sync_error }}</p>{% endif %}
+    {% if ready %}
+      <p class="review-recall">{{ recall }}</p>
+      <details class="review-reveal study-answer"{% if sync_error %} open{% endif %}>
+        <summary>{{ ui.show_answer }}</summary>
+        <p class="review-revealed-phrase" lang="es">{{ entry.term }}</p>
+        <form method="post" class="study-actions">
+          {% csrf_token %}
+          {% if spaced %}
+            <button type="submit" class="secondary" name="action" value="review_hard">{{ ui.review_hard }}</button>
+            <button type="submit" name="action" value="review_recalled">{{ ui.review_recalled }}</button>
+          {% else %}
+            <button type="submit" name="action" value="reviewed">{{ ui.reviewed }}</button>
+          {% endif %}
+        </form>
+      </details>
+    {% else %}
+      <p>{{ ui.saved_date }} <time datetime="{{ due|date:'Y-m-d' }}">{{ due|date:"SHORT_DATE_FORMAT" }}</time></p>
+      <p lang="es">{{ entry.term }}</p><p>{{ entry.translation }}</p>
+    {% endif %}
+  </section>
+</div>
+{% endblock %}

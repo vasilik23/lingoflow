@@ -7,6 +7,7 @@ from datetime import date, timedelta
 from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 
 from django.conf import settings
+from django.core import signing
 from django.http import Http404, HttpResponse, HttpResponseBadRequest, JsonResponse
 from django.shortcuts import redirect, render
 from django.urls import reverse
@@ -60,7 +61,9 @@ def _vocab_cookie_name(owner_key):
 
 
 def _valid_vocab_keys():
-    return {
+    from polskiflow.spanish_reading_vocab import reading_vocab_keys
+
+    return reading_vocab_keys() | {
         vocab_storage_key(lesson.id, idx)
         for lesson in LESSONS
         for idx in range(len(lesson.vocab.get("ru", ())))
@@ -75,13 +78,18 @@ def _vocab_entry(lesson, index):
 
 
 def _read_vocab_local(request, owner_key):
-    raw = request.get_signed_cookie(
-        _vocab_cookie_name(owner_key), default="", salt=VOCAB_SALT, max_age=COOKIE_MAX_AGE
-    )
-    try:
-        payload = json.loads(raw)
-    except (ValueError, TypeError):
+    name = _vocab_cookie_name(owner_key)
+    raw = request.COOKIES.get(name, "")
+    if not raw:
         return {}
+    try:
+        payload = signing.loads(raw, salt=VOCAB_SALT, max_age=COOKIE_MAX_AGE)
+    except signing.BadSignature:
+        legacy = request.get_signed_cookie(name, default="", salt=VOCAB_SALT, max_age=COOKIE_MAX_AGE)
+        try:
+            payload = json.loads(legacy)
+        except (ValueError, TypeError):
+            return {}
     if not isinstance(payload, dict):
         return {}
     owner = payload.get("owner")
@@ -115,10 +123,9 @@ def _write_vocab_local(response, owner_key, rows):
             if row.last_reviewed_on else [row.due_on.isoformat()]
         )
     payload = {"owner": owner_key, "items": items}
-    response.set_signed_cookie(
+    response.set_cookie(
         _vocab_cookie_name(owner_key),
-        json.dumps(payload, separators=(",", ":")),
-        salt=VOCAB_SALT,
+        signing.dumps(payload, salt=VOCAB_SALT, compress=True),
         max_age=COOKIE_MAX_AGE,
         path="/",
         secure=settings.AUTH_COOKIE_SECURE,
@@ -352,10 +359,15 @@ def spanish_study_state(request):
     from polskiflow.spanish_interactive import completed_interactive_keys, next_interactive_recommendation
     from polskiflow.spanish_lessons import interface_language
     from polskiflow.spanish_reading import READINGS, completed_reading_ids
+    from polskiflow.spanish_reading_vocab import COPY as READING_VOCAB_COPY, reading_review_items
     from polskiflow.spanish_mistakes import load_spanish_mistakes, mistake_copy
     from polskiflow.practice_drills import drill_copy
     from polskiflow.adaptive_plan import build_spanish_adaptive_recommendation
+    from polskiflow.unit_checkpoints import checkpoint_links, course_units
 
+    reading_items, mastered_words = reading_review_items(vocab_local, account_rows, today)
+    vocab_due.extend(item for item in reading_items if item["review_ready"])
+    vocab_upcoming.extend(item for item in reading_items if not item["review_ready"])
     interactive_done = completed_interactive_keys(request, account_rows)
     next_interactive = next_interactive_recommendation(interactive_done, level=preferred_level)
     due_all = sorted(
@@ -396,7 +408,33 @@ def spanish_study_state(request):
         unread_reading=unread_reading,
         locale=lang_code,
     )
+    unit_sections = {}
+    for level, rows in by_level.items():
+        units = course_units("es", level)
+        links = checkpoint_links(request, "es", level, units)
+        by_id = {row["id"]: row for row in rows}
+        unit_sections[level] = [
+            {**link, "lessons": [by_id[lesson_id] for lesson_id in unit.members if lesson_id in by_id]}
+            for unit, link in zip(units, links, strict=True)
+        ]
+    from polskiflow.domain.progress import streak_with_weekly_freeze
+
+    active_dates = [
+        day for row in local.values() for day in (row.completed_on, row.last_reviewed_on) if day is not None
+    ]
+    active_dates += [
+        day for lesson_id, row in remote.items()
+        if lesson_id in BY_ID or lesson_id.startswith(("int-", "reading-", "vocab-"))
+        for day in (row.completed_on, row.last_reviewed_on) if day is not None
+    ]
+    streak_days, freeze_used = streak_with_weekly_freeze(active_dates, today)
     return {
+        "streak_days": streak_days,
+        "streak_freeze_used": freeze_used,
+        "streak_freeze_label": {
+            "ru": "Заморозка сохранила серию", "pl": "Zamrożenie uratowało serię",
+            "en": "A freeze saved your streak",
+        }.get(lang_code, "Заморозка сохранила серию"),
         "lessons": lessons,
         "lesson_groups": by_level,
         "preferred_level": preferred_level,
@@ -404,6 +442,7 @@ def spanish_study_state(request):
             {
                 "level": level,
                 "lessons": rows,
+                "units": unit_sections[level],
                 "completed_count": sum(row["completed"] for row in rows),
                 "lesson_count": len(rows),
                 "progress_summary": progress_summary(sum(row["completed"] for row in rows), len(rows)),
@@ -412,6 +451,8 @@ def spanish_study_state(request):
             for level, rows in by_level.items()
         ],
         "completed_count": completed_count,
+        "mastered_reading_words": mastered_words,
+        "mastered_reading_label": READING_VOCAB_COPY.get(lang_code, READING_VOCAB_COPY["ru"])["mastered"],
         "total_lessons": total_lessons,
         "progress_summary": progress_summary(completed_count, total_lessons),
         "unavailable": unavailable,
@@ -601,20 +642,27 @@ def spanish_vocab_toggle(request, lesson_id, index):
 
 @require_browser_user
 def _spanish_vocab_toggle(request, lesson, index):
-    from polskiflow.study_review_store import save_study_phrase, unsave_study_phrase
-
     if (
         not settings.SPANISH_CAFE_PILOT_OPEN_TO_LEARNERS
         and str(request.supabase_user.id) not in settings.SPANISH_CAFE_PILOT_USERS
     ):
         raise Http404
 
+    if request.POST.get("saved") not in {"0", "1"}:
+        return HttpResponseBadRequest()
+    return save_vocab_selection(
+        request, vocab_storage_key(lesson.id, index), lesson.id, index, _safe_vocab_return_url(request, lesson),
+    )
+
+
+def save_vocab_selection(request, vkey, source_id, index, return_url):
+    from polskiflow.study_review_store import save_study_phrase, unsave_study_phrase
+
     owner_key = _owner_key(request)
     vocab_local = _read_vocab_local(request, owner_key)
     key = _store_key(request)
     remote = _remote_rows(request, key)
-    vkey = vocab_storage_key(lesson.id, index)
-    saved_value = request.POST.get("saved")
+    saved_value = request.POST.get("saved", "1")
     if saved_value not in {"0", "1"}:
         return HttpResponseBadRequest()
     current_due, reviewed, _ = _vocab_effective_state(vkey, vocab_local, remote)
@@ -645,8 +693,8 @@ def _spanish_vocab_toggle(request, lesson, index):
         saved_now = True
 
     response = (
-        JsonResponse({"ok": True, "lesson_id": lesson.id, "index": index, "saved": saved_now})
-        if is_ajax else redirect(_safe_vocab_return_url(request, lesson))
+        JsonResponse({"ok": True, "lesson_id": source_id, "index": index, "saved": saved_now})
+        if is_ajax else redirect(return_url)
     )
     return _write_vocab_local(response, owner_key, vocab_local)
 
@@ -666,8 +714,6 @@ def spanish_vocab_review(request, lesson_id, index):
 
 @require_browser_user
 def _spanish_vocab_review(request, lesson, index):
-    from polskiflow.study_review_store import complete_study_review
-
     if (
         not settings.SPANISH_CAFE_PILOT_OPEN_TO_LEARNERS
         and str(request.supabase_user.id) not in settings.SPANISH_CAFE_PILOT_USERS
@@ -692,26 +738,15 @@ def _spanish_vocab_review(request, lesson, index):
         rating = {"review_hard": "hard", "review_recalled": "recalled"}.get(action)
         is_review = action == "reviewed" or (rating is not None and settings.SPANISH_SPACED_REVIEW_ENABLED)
         if is_review and due is not None and due <= today:
-            saved = None
-            if remote is not None:
-                saved = (
-                    complete_study_review(*key, vkey, today, rating=rating)
-                    if rating else complete_study_review(*key, vkey, today)
-                )
-            if key and (not saved or not saved.due_on or saved.due_on <= today):
-                return _render(
-                    request, lesson, "done", due, owner_key, account=True,
-                    practice_review=True, sync_error=True, status=503,
-                    remote=remote, is_vocab_review=True,
-                    vocab_phrase_es=phrase_es, vocab_meaning=meaning,
-                )
-            next_due = (
-                saved.due_on if saved
-                else today + timedelta(days=_next_review_days(rating, due, last_reviewed_on))
+            response = finish_vocab_review(request, owner_key, vocab_local, remote, key, vkey, due, last_reviewed_on, today, rating)
+            if response is not None:
+                return response
+            return _render(
+                request, lesson, "done", due, owner_key, account=True,
+                practice_review=True, sync_error=True, status=503,
+                remote=remote, is_vocab_review=True,
+                vocab_phrase_es=phrase_es, vocab_meaning=meaning,
             )
-            reviewed = saved.last_reviewed_on if saved else today
-            vocab_local[vkey] = LocalVocab(next_due, reviewed)
-            return _write_vocab_local(redirect("practice-hub"), owner_key, vocab_local)
         return HttpResponseBadRequest(ui_copy()["sync_error"])
 
     phase = "done" if due is not None else "review"
@@ -720,6 +755,20 @@ def _spanish_vocab_review(request, lesson, index):
         account=in_account, practice_review=True, remote=remote,
         is_vocab_review=True, vocab_phrase_es=phrase_es, vocab_meaning=meaning,
     )
+
+
+def finish_vocab_review(request, owner_key, vocab_local, remote, key, vkey, due, last_reviewed, today, rating):
+    from polskiflow.study_review_store import complete_study_review
+
+    saved = None
+    if key and remote is not None:
+        options = {"rating": rating} if rating else {}
+        saved = complete_study_review(*key, vkey, today, **options)
+    if key and (not saved or not saved.due_on or saved.due_on <= today):
+        return None
+    next_due = saved.due_on if saved else today + timedelta(days=_next_review_days(rating, due, last_reviewed))
+    vocab_local[vkey] = LocalVocab(next_due, saved.last_reviewed_on if saved else today)
+    return _write_vocab_local(redirect("practice-hub"), owner_key, vocab_local)
 
 
 def _completion_followup(request, lesson):
@@ -767,20 +816,21 @@ def _render(
     followup = _completion_followup(request, lesson) if compact_completion else None
     lesson_bridge = None
     if compact_completion:
+        from polskiflow.spanish_interactive import _lesson_kinds
         from polskiflow.spanish_lessons import interface_language
-        from polskiflow.spanish_reading import READINGS, completed_reading_ids
+        from polskiflow.spanish_reading import related_lesson_reading
+
+        kinds = _lesson_kinds(lesson)
+        target = related_lesson_reading(lesson.id)
         lang = interface_language()
-        done_readings = completed_reading_ids(request)
-        same_level = [r for r in READINGS if r.level == lesson.level]
-        target_reading = next((r for r in same_level if r.id not in done_readings), same_level[0] if same_level else None)
         drill_labels = {"ru": "Интерактив по уроку", "pl": "Ćwiczenie do lekcji", "en": "Lesson drill"}
-        reading_labels = {"ru": "Чтение", "pl": "Czytanie", "en": "Reading"}
-        lesson_bridge = {
-            "drill_url": reverse("spanish-interactive-practice", args=[lesson.id]),
-            "drill_label": drill_labels.get(lang, drill_labels["ru"]),
-            "reading_url": reverse("spanish-reading-detail", kwargs={"reading_id": target_reading.id}) if target_reading else "",
-            "reading_label": f"{reading_labels.get(lang, reading_labels['ru'])} · {target_reading.title_es}" if target_reading else "",
-        }
+        if kinds or target:
+            lesson_bridge = {
+                "drill_url": reverse("spanish-interactive-practice", args=[lesson.id]) if kinds else "",
+                "drill_label": drill_labels.get(lang, drill_labels["ru"]),
+                "reading_url": target["url"] if target else "",
+                "reading_label": target["label"] if target else "",
+            }
     vocab_items = []
     if not is_vocab_review and labels.get("vocab"):
         vocab_local = _read_vocab_local(request, owner_key)

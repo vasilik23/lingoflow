@@ -87,6 +87,14 @@
       </nav>
     </details>
   {% endif %}
+  {% if course_checkpoints %}
+    <details class="exercise-support">
+      <summary>{{ course_checkpoints.0.label }}</summary>
+      <ul class="plain-list">
+        {% for checkpoint in course_checkpoints %}<li>{{ checkpoint.title }} · {% include "partials/unit_checkpoint_link.html" with checkpoint=checkpoint only %}</li>{% endfor %}
+      </ul>
+    </details>
+  {% endif %}
   <div class="topic-list" aria-label="{% translate "Темы курса" %}">
     {% for topic in course_topics %}
       <section class="topic-card" id="topic-{{ topic.id }}" tabindex="-1" data-course-topic data-course-topic-primary="true">

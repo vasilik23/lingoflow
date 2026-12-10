@@ -207,7 +207,7 @@
       showUnavailable();
       return;
     }
-    var text = textBox ? textBox.textContent.replace(/\s+/g, " ").trim() : "";
+    var text = textBox ? Array.from(textBox.querySelectorAll(":scope > p")).map(function (p) { return p.textContent.trim(); }).join(" ") : "";
     if (!text) return;
     cancelSpeech();
     try {
@@ -273,28 +273,43 @@
   });
   window.addEventListener("pagehide", stop);
 
+})();
+(function () {
   var popup = document.querySelector("[data-es-word-popup]");
-  var popTerm = popup && popup.querySelector("[data-es-word-term]");
-  var popDef = popup && popup.querySelector("[data-es-word-def]");
-  var activeWordBtn = null;
-  if (popup && popTerm && popDef) {
-    document.querySelectorAll(".es-glossary-word").forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        if (activeWordBtn === btn && !popup.hidden) {
-          btn.classList.remove("is-active");
-          activeWordBtn = null;
-          popup.hidden = true;
-          return;
-        }
-        if (activeWordBtn) activeWordBtn.classList.remove("is-active");
-        activeWordBtn = btn;
-        btn.classList.add("is-active");
-        popTerm.textContent = btn.getAttribute("data-es-term") || btn.textContent;
-        popDef.textContent = btn.getAttribute("data-es-translation") || "";
-        popup.hidden = false;
-      });
+  if (!popup) return;
+  var term = popup.querySelector("[data-es-word-term]");
+  var definition = popup.querySelector("[data-es-word-def]");
+  var form = popup.querySelector("[data-es-word-form]");
+  var submit = form.querySelector("button");
+  var active = null;
+  popup.addEventListener("keydown", function (event) {
+    if (event.key !== "Escape" || !active) return;
+    var button = active;
+    button.click();
+    button.focus();
+  });
+  document.querySelectorAll(".es-glossary-word").forEach(function (button) {
+    button.addEventListener("click", function (event) {
+      var wasActive = active === button;
+      if (active) {
+        active.classList.remove("is-active");
+        active.setAttribute("aria-expanded", "false");
+      }
+      active = wasActive ? null : button;
+      popup.hidden = wasActive;
+      if (wasActive) return;
+      button.closest("p").after(popup);
+      button.classList.add("is-active");
+      button.setAttribute("aria-expanded", "true");
+      term.textContent = button.dataset.esTerm;
+      definition.textContent = button.dataset.esTranslation;
+      form.action = button.dataset.esVocabUrl;
+      var saved = button.dataset.esSaved === "1";
+      submit.value = saved ? "0" : "1";
+      submit.textContent = saved ? form.dataset.removeLabel : form.dataset.saveLabel;
+      if (event.detail === 0) submit.focus();
     });
-  }
+  });
 })();
 </script>
 {% endblock %}

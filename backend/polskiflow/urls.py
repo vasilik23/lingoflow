@@ -20,6 +20,8 @@ from polskiflow.spanish_mistakes import spanish_mistakes_view
 from polskiflow.spanish_pilot import spanish_cafe_pilot, spanish_guest_demo, spanish_vocab_review, spanish_vocab_toggle
 from polskiflow.spanish_diagnostic import spanish_diagnostic
 from polskiflow.spanish_reading import spanish_reading_detail, spanish_reading_library
+from polskiflow.spanish_reading_vocab import review_reading_vocab, save_reading_vocab
+from polskiflow.unit_checkpoints import unit_checkpoint
 from polskiflow.feedback_views import feedback, help_center
 from polskiflow.ai_speaking_views import ai_speech_transcribe, ai_speech_review
 from polskiflow.ai_writing_views import ai_writing_review
@@ -123,7 +125,10 @@ urlpatterns = [
     path("learn/es/b2/team-conflict/", spanish_cafe_pilot, {"lesson_id": "b2-team-conflict"}, name="spanish-b2-team-conflict"),
     path("learn/es/b2/customer-escalation/", spanish_cafe_pilot, {"lesson_id": "b2-customer-escalation"}, name="spanish-b2-customer-escalation"),
     path("learn/es/b2/sustainability-report/", spanish_cafe_pilot, {"lesson_id": "b2-sustainability-report"}, name="spanish-b2-sustainability-report"),
+    path("learn/checkpoint/<slug:language>/<slug:level>/<slug:unit_id>/", unit_checkpoint, name="unit-checkpoint"),
     path("learn/es/reading/", spanish_reading_library, name="spanish-reading-library"),
+    path("learn/es/reading/<slug:reading_id>/vocab/<int:index>/", save_reading_vocab, name="spanish-reading-vocab-save"),
+    path("practice/es/reading-vocab/<slug:reading_id>/<int:index>/", review_reading_vocab, name="spanish-reading-vocab-review"),
     path("learn/es/reading/<slug:reading_id>/", spanish_reading_detail, name="spanish-reading-detail"),
     path("learn/es/diagnostic/", spanish_diagnostic, name="spanish-diagnostic"),
     path("demo/es/", spanish_guest_demo, name="spanish-guest-demo"),

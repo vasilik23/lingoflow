@@ -37,7 +37,8 @@ from polskiflow.domain.native_interaction import NativeInteractionError, build_n
 from polskiflow.domain.native_diagnostic import NativeDiagnosticError, build_native_diagnostic, evaluate_native_diagnostic
 from polskiflow.native_writing import NativeWritingError, build_native_writing, evaluate_native_writing
 from polskiflow.domain.native_reading import READING_LEVELS, filter_native_readings, resolve_glossary_entry, serialize_reading_detail
-from polskiflow.domain.sm2 import Sm2State, sm2_next
+from polskiflow.domain.fsrs import schedule_next
+from polskiflow.domain.sm2 import Sm2State, parse_reviewed_at
 from polskiflow.learning.models import Lesson, Level
 from polskiflow.lesson_draft_store import delete_lesson_draft, load_latest_lesson_draft_result, save_lesson_draft
 from polskiflow.news_feed import CATEGORIES, CATEGORY_IDS, latest_official_news
@@ -907,7 +908,6 @@ def learner_sm2_review_v1(request, word_id):
     if (not isinstance(payload, dict) or set(payload) not in ({"quality"}, {"quality", "expected_reviewed_at"})
             or not isinstance(payload.get("quality"), str) or payload["quality"] not in {"again", "hard", "good", "easy"}):
         return _error_response("validation_error", "quality must be again, hard, good, or easy", 400)
-    from polskiflow.domain.sm2 import parse_reviewed_at
     versioned = 'expected_reviewed_at' in payload
     try:
         expected = parse_reviewed_at(payload.get('expected_reviewed_at')) if versioned else None
@@ -929,16 +929,16 @@ def learner_sm2_review_v1(request, word_id):
         return _error_response("upstream_invalid", "Stored review state is invalid", 503)
     now = timezone.now()
     reviewed_at = now
+    try:
+        previous = parse_reviewed_at(word.get('last_reviewed_at'))
+    except (ValueError, TypeError):
+        return _error_response('upstream_invalid', 'Stored review version is invalid', 503)
     if versioned:
-        try:
-            previous = parse_reviewed_at(word.get('last_reviewed_at'))
-        except (ValueError, TypeError):
-            return _error_response('upstream_invalid', 'Stored review version is invalid', 503)
         if previous != expected:
             return _error_response('review_stale', 'Refresh the queue before grading this word again', 409)
         if previous is not None:
             reviewed_at = max(now, previous + timedelta(microseconds=1))
-    review = sm2_next(state, payload["quality"], now.date())
+    review = schedule_next(state, payload["quality"], now.date(), last_review=previous.date() if previous else None)
     if versioned:
         outcome = compare_and_save_personal_word_review(
             request.supabase_access_token, request.supabase_user.id, str(word_id), review,

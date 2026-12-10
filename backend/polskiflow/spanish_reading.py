@@ -2190,6 +2190,30 @@ def _copy() -> dict[str, str]:
     return COPY.get(interface_language(), COPY["ru"])
 
 
+READING_BY_MISSION = {
+    "cafe": "a1-en-el-cafe", "a1-restaurant": "a1-en-el-cafe", "shopping": "a1-mercado",
+    "introductions": "a1-mi-dia", "a1-family": "a1-mi-familia", "directions": "a1-el-metro",
+    "time-transport": "a1-el-metro", "a1-hotel": "a1-en-el-hotel", "a1-pharmacy": "a1-la-farmacia",
+    "a1-weather-plans": "a1-el-tiempo", "a1-numbers-prices": "a1-mercado",
+    "a2-weekend-plans": "a2-fin-de-semana", "a2-doctor-appointment": "a2-consulta-medica",
+    "a2-apartment-repair": "a2-piso-nuevo", "a2-restaurant-allergy": "a2-cena-amigos",
+    "b1-job-interview": "b1-cambio-profesional", "b1-rental-contract": "b1-alquiler-compartido",
+    "b2-media-factcheck": "b2-etica-algoritmos", "b2-sustainability-report": "b2-energia-renovable",
+    "b2-team-conflict": "b2-trabajo-intergeneracional",
+}
+
+
+def related_lesson_reading(lesson_id):
+    reading = BY_ID.get(READING_BY_MISSION.get(lesson_id))
+    if reading is None:
+        return None
+    label = {"ru": "Чтение", "pl": "Czytanie", "en": "Reading"}.get(interface_language(), "Чтение")
+    return {
+        "url": reverse("spanish-reading-detail", args=[reading.id]) + f"?level={reading.level}",
+        "label": f"{label} · {reading.title_es}",
+    }
+
+
 def reading_storage_key(reading_id: str) -> str:
     return f"read-{reading_id}"
 
@@ -2377,7 +2401,11 @@ def spanish_reading_detail(request, reading_id):
     if not reading:
         raise Http404
 
-    copy = _copy()
+    copy = {
+        **_copy(),
+        "vocab_updated": {"ru": "Список повторения обновлён.", "pl": "Lista powtórek zaktualizowana.",
+                          "en": "Review list updated."}.get(interface_language(), "Список повторения обновлён."),
+    }
     localized = reading.localized()
     done_ids = completed_reading_ids(request)
     completed = reading.id in done_ids
@@ -2484,7 +2512,21 @@ def spanish_reading_detail(request, reading_id):
         {**question, "selected": selected_answers.get(question["id"])}
         for question in localized["questions"]
     ]
+    from polskiflow.spanish_reading_vocab import COPY as VOCAB_COPY, reading_vocab_state
+
+    saved = reading_vocab_state(request, reading.id, len(reading.glossary))
+    glossary = {entry["term"]: entry for entry in localized["glossary"]}
+    for index, entry in enumerate(glossary.values()):
+        entry["vocab_url"] = reverse("spanish-reading-vocab-save", args=[reading.id, index])
+        entry["saved"] = saved[index]
+    for paragraph in localized["annotated_paragraphs"]:
+        for segment in paragraph:
+            if "term" in segment:
+                segment.update(glossary[segment["term"]])
     response = render(request, "spanish_reading_detail.html", {
+        "vocab_copy": VOCAB_COPY.get(interface_language(), VOCAB_COPY["ru"]),
+        "vocab_updated": request.GET.get("vocab") == "1",
+        "vocab_level": selected_level,
         "copy": copy,
         "reading": localized,
         "reading_audio": reading_audio_urls(reading.id),

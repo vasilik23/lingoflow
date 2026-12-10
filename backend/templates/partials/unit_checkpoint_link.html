@@ -1,0 +1,4 @@
+<a class="compact-button secondary" href="{{ checkpoint.url }}" data-unit-checkpoint>
+  {% include 'components/icon.html' with name='checklist' %}{{ checkpoint.label }}
+</a>
+{% if checkpoint.passed %}<span class="pill is-done" data-unit-mastered>{{ checkpoint.badge }}</span>{% endif %}

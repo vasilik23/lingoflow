@@ -49,6 +49,7 @@ STUDY_ACCOUNT_SYNC_ENABLED = (
     os.environ.get("STUDY_ACCOUNT_SYNC_ENABLED", "false").lower() == "true"
 )
 # Enable only after the backwards-compatible review RPC migration is applied.
+FSRS_SCHEDULER_ENABLED = os.environ.get("FSRS_SCHEDULER_ENABLED", "true").lower() == "true"
 SPANISH_SPACED_REVIEW_ENABLED = (
     os.environ.get("SPANISH_SPACED_REVIEW_ENABLED", "false").lower() == "true"
 )

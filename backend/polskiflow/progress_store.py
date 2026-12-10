@@ -14,7 +14,7 @@ from urllib.request import Request
 
 from django.conf import settings
 
-from polskiflow.domain.progress import current_streak
+from polskiflow.domain.progress import streak_with_weekly_freeze
 from polskiflow.domain.lesson_results import LessonResult
 from polskiflow.domain.daily_goal import minutes_from_legacy_lessons, legacy_lessons_from_minutes
 from polskiflow.parallel_reads import parallel_reads
@@ -127,6 +127,7 @@ class DashboardProgress:
     recent_daily_completion_counts: tuple[int, ...] = ()
     recent_completion_results: tuple[dict, ...] = ()
     daily_goal_minutes: int = 15
+    streak_freeze_used: bool = False
 
     @property
     def completed_count(self) -> int:
@@ -283,10 +284,12 @@ def build_dashboard_progress(
                         }
                     )
 
+    streak_days, streak_freeze_used = streak_with_weekly_freeze(active_dates, today)
     return DashboardProgress(
         display_name=profile_row.get("display_name") or fallback_name,
         level=profile_row.get("level") or "A1",
-        streak_days=current_streak(active_dates, today),
+        streak_days=streak_days,
+        streak_freeze_used=streak_freeze_used,
         completed_lesson_ids=frozenset(completed_today),
         available=available,
         all_completed_lesson_ids=frozenset(completed_all_time),

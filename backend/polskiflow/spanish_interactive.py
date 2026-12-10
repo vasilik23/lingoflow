@@ -406,7 +406,10 @@ def spanish_interactive_practice(request, lesson_id, kind=None):
                 learn_level_url(lesson.level)
                 if from_learn else _practice_url(group=key, level=level)
             )
+            from polskiflow.spanish_reading import related_lesson_reading
+
             return render(request, "spanish_interactive_practice.html", {
+                "related_reading": related_lesson_reading(lesson.id),
                 **_sequence_context(entries, index, level, copy, from_learn=from_learn, kind=key),
                 key: exercise,
                 "exercise_kind": key,

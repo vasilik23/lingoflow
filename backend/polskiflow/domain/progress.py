@@ -38,3 +38,35 @@ def current_streak(active_dates: list[date], today: date) -> int:
         streak += 1
         expected -= timedelta(days=1)
     return streak
+
+
+def streak_with_weekly_freeze(active_dates: list[date], today: date) -> tuple[int, bool]:
+    """Count active days and bridge single gaps at most once in any seven days."""
+    day = timedelta(days=1)
+    dates = sorted({active for active in active_dates if active <= today})
+    if not dates or today - dates[-1] > 2 * day:
+        return 0, False
+
+    count = 1
+    assisted = False
+    last_freeze = None
+    for previous, active in zip(dates, dates[1:]):
+        if active - previous == day:
+            count += 1
+            continue
+        missed = previous + day
+        if active - previous == 2 * day and (
+            last_freeze is None or missed - last_freeze >= 7 * day
+        ):
+            last_freeze = missed
+            assisted = True
+            count += 1
+        else:
+            count, assisted = 1, False
+
+    if today - dates[-1] == 2 * day:
+        missed = today - day
+        if last_freeze is not None and missed - last_freeze < 7 * day:
+            return 0, False
+        assisted = True
+    return count, assisted
