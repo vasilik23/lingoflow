@@ -11,6 +11,7 @@ from polskiflow.course_listening_api import course_listening_v1, course_listenin
 from polskiflow.course_history_api import course_history_v1
 from polskiflow.course_progress_api import course_progress_v1, course_spanish_review_v1
 from polskiflow.course_reading_api import course_reading_v1
+from polskiflow.package_course_views import package_activity_api, package_lesson
 from polskiflow.lesson_continuation_api import course_lesson_continuation_v1
 from polskiflow.spanish_api_views import study_es_interactive_complete_v1, study_es_interactive_v1, study_es_lesson_action_v1, study_es_lesson_v1, study_es_overview_v1
 from polskiflow.learning_funnel import observe as observe_learning_funnel
@@ -69,6 +70,7 @@ def current_user(request):
 
 urlpatterns = [
     path("learn/", learn_hub, name="learn-hub"),
+    path("learn/courses/<slug:course_id>/<slug:activity_id>/", package_lesson, name="package-course-lesson"),
     path("learn/languages/", study_languages, name="study-languages"),
     path("language/", set_language, name="set-language"),
     path("admin/", admin.site.urls),
@@ -198,6 +200,7 @@ urlpatterns = [
     path("api/v1/news/", news_v1, name="api-v1-news"),
     path("api/v1/lessons/<slug:lesson_id>/", native_lesson_v1, name="api-v1-native-lesson"),
     path("api/v1/lessons/<slug:lesson_id>/answer/", native_lesson_answer_v1, name="api-v1-native-lesson-answer"),
+    path("api/v1/courses/<slug:course_id>/activities/<slug:activity_id>/", package_activity_api, name="api-v1-course-activity"),
     path("api/v1/courses/<slug:course_id>/activities/<slug:lesson_id>/answer/", native_lesson_answer_v1, name="api-v1-course-activity-answer"),
     path("api/v1/courses/<slug:course_id>/activities/<slug:activity_id>/dialogue/", course_dialogue_v1, name="api-v1-course-dialogue"),
     path("api/v1/courses/<slug:course_id>/history/", course_history_v1, name="api-v1-course-history"),

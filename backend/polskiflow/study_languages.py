@@ -50,4 +50,10 @@ def study_languages_context():
             "code": entry.code, "route": entry.route, "name": name, "summary": summary,
             "level_range": entry.level_range, "review_query": entry.review_query,
         })
+    from polskiflow.package_courses import available_packages
+
+    courses.extend({
+        "code": course.id, "route": "learn-hub", "name": course.localized_title,
+        "summary": course.level, "level_range": course.level, "review_query": None,
+    } for course in available_packages().values())
     return {"title": title, "description": description, "courses": courses}

@@ -1,9 +1,9 @@
 import { t } from '../lib/locale';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { ActivityIndicator, KeyboardAvoidingView, Linking, Platform, Pressable, ScrollView, Share, StyleSheet, Switch, Text, TextInput, View } from 'react-native';
 import type { Session } from '@supabase/supabase-js';
 
-import { deleteLearnerAccount, exportLearnerData, loadLearnerProfile, loadReminderPreferences, updateLearnerProfile, updateReminderPreferences, type LearnerProfile } from '../lib/api';
+import { deleteLearnerAccount, exportLearnerData, loadLearnerProfile, loadReminderPreferences, packageCourseOptions, updateStudyCourse, updateLearnerProfile, updateReminderPreferences, type LearnerProfile } from '../lib/api';
 import { supabase } from '../lib/supabase';
 import type { Colors } from '../theme';
 import { PracticePreferencesCard } from './PracticePreferencesCard';
@@ -17,6 +17,8 @@ export function ProfileScreen({ session, colors, onClose }: { session: Session; 
   const [reminderEnabled, setReminderEnabled] = useState(false);
   const [reminderTime, setReminderTime] = useState('19:00');
   const [deliveryActive, setDeliveryActive] = useState(false);
+  const courseSavingRef = useRef(false);
+  const [courseSaving, setCourseSaving] = useState(false);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [message, setMessage] = useState('');
@@ -62,6 +64,20 @@ export function ProfileScreen({ session, colors, onClose }: { session: Session; 
     finally { setSaving(false); }
   }
 
+  async function switchCourse(course: string) {
+    if (!profile || profile.study_language === course || courseSavingRef.current || saving
+        || !profile.available_study_languages?.includes(course)) return;
+    courseSavingRef.current = true;
+    setCourseSaving(true); setError(''); setMessage('');
+    try {
+      const updated = await updateStudyCourse(course, session.access_token);
+      setProfile(current => current ? { ...current, study_language: updated.study_language,
+        available_study_languages: updated.available_study_languages, package_courses: updated.package_courses } : null);
+      setMessage(t("Язык обучения сохранён."));
+    } catch { setError(t("Не удалось переключить язык обучения.")); }
+    finally { courseSavingRef.current = false; setCourseSaving(false); }
+  }
+
   async function handleExportData() {
     if (exporting) return;
     setExporting(true); setPrivacyError(''); setPrivacyNotice('');
@@ -101,12 +117,28 @@ export function ProfileScreen({ session, colors, onClose }: { session: Session; 
     } finally { setDeleting(false); }
   }
 
+  // Legacy profiles omit package metadata and retain the original layout.
+  const packages = profile?.package_courses ? packageCourseOptions(profile) : [];
+  const languages = packages.length ? [
+    { course_id: 'pl', title: t("Польский") }, { course_id: 'es', title: t("Испанский") }, ...packages,
+  ].filter(item => profile?.available_study_languages?.includes(item.course_id)) : [];
   if (loading) return <View style={styles.center}><ActivityIndicator size="large" color={colors.primary} /><Text style={{ color: colors.muted }}>{t("Загружаем профиль…")}</Text></View>;
   return <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : undefined} style={{ flex: 1 }}><ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={styles.page}>
     <Pressable accessibilityRole="button" onPress={onClose}><Text style={[styles.back, { color: colors.primary }]}>{t("‹ Сегодня")}</Text></Pressable>
     <Text style={[styles.title, { color: colors.text }]}>{t("Профиль")}</Text>
     {!!error && <Text accessibilityRole="alert" style={{ color: colors.danger }}>{error}</Text>}
     {profile && <>
+      {languages.length > 0 && <View style={[styles.card, { backgroundColor: colors.surface, borderColor: colors.border }]}>
+        <Text accessibilityRole="header" style={[styles.cardTitle, { color: colors.text }]}>{t("Язык обучения")}</Text>
+        <View accessibilityRole="radiogroup" style={styles.levels}>{languages.map(item => {
+          const selected = profile.study_language === item.course_id;
+          return <Pressable key={item.course_id} accessibilityRole="radio" accessibilityState={{ checked: selected, disabled: courseSaving || saving }}
+            disabled={courseSaving || saving} onPress={() => void switchCourse(item.course_id)}
+            style={[styles.chip, { borderColor: selected ? colors.primary : colors.border, backgroundColor: selected ? colors.selected : colors.surface }]}>
+            <Text style={{ color: colors.text, fontWeight: '800' }}>{item.title}</Text>
+          </Pressable>;
+        })}</View>
+      </View>}
       <Text style={[styles.label, { color: colors.text }]}>{t("Имя")}</Text>
       <TextInput accessibilityLabel={t("Имя")} maxLength={80} value={profile.display_name} onChangeText={(display_name) => setProfile({ ...profile, display_name })} style={[styles.input, { color: colors.text, borderColor: colors.border, backgroundColor: colors.surface }]} />
       <Text style={[styles.label, { color: colors.text }]}>{t("Уровень обучения")}</Text>
@@ -120,7 +152,7 @@ export function ProfileScreen({ session, colors, onClose }: { session: Session; 
         <Text style={[styles.notice, { color: colors.muted }]}>{deliveryActive ? t("Доставка напоминаний активна.") : t("Настройка сохраняется, но отправка push-уведомлений пока не подключена.")}</Text>
       </View>
       {!!message && <Text accessibilityRole="alert" style={{ color: colors.primary, fontWeight: '800' }}>{message}</Text>}
-      <Pressable accessibilityRole="button" disabled={saving} onPress={save} style={({ pressed }) => [styles.button, { backgroundColor: colors.primary, opacity: saving || pressed ? .55 : 1 }]}>{saving ? <ActivityIndicator color={colors.onPrimary} /> : <Text style={[styles.buttonText, { color: colors.onPrimary }]}>{t("Сохранить")}</Text>}</Pressable>
+      <Pressable accessibilityRole="button" disabled={saving || courseSaving} onPress={save} style={({ pressed }) => [styles.button, { backgroundColor: colors.primary, opacity: saving || pressed ? .55 : 1 }]}>{saving ? <ActivityIndicator color={colors.onPrimary} /> : <Text style={[styles.buttonText, { color: colors.onPrimary }]}>{t("Сохранить")}</Text>}</Pressable>
       <PracticePreferencesCard key={session.user.id} accessToken={session.access_token} colors={colors} />
       <View style={[styles.card, { backgroundColor: colors.surface, borderColor: colors.border }]}>
         <Text style={[styles.cardTitle, { color: colors.text }]}>{t("Данные и конфиденциальность")}</Text>

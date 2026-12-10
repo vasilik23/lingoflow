@@ -52,6 +52,7 @@ export type LearnerProfile = {
   study_language?: string;
   available_study_languages?: string[];
   polish_exam_goal?: boolean;
+  package_courses?: PackageCourseOption[];
 };
 export type ReminderPreferences = { daily_reminder_enabled: boolean; reminder_time: string; timezone: string };
 export type Achievement = {
@@ -66,23 +67,109 @@ export type Achievement = {
 };
 export type AchievementsData = { unlocked_count: number; achievement_count: number; achievements: Achievement[] };
 
-export type ActiveBootstrapData = BootstrapData | {
+export type PackageActivity = { course_id: string; activity_id: string };
+export type PackageLaunch = PackageActivity & { kind: 'package' };
+export type PackageCourseOption = { course_id: string; title: string; level: string };
+export type PackageBootstrap = {
+  course_kind: 'package';
+  course_id: string;
+  profile: { study_language: string; level: string; course_title: string };
+  progress: { completed_lesson_count: number };
+  today: { course_id: string; level: string; date: string; tasks: {
+    id: string; title: string; description: string; activity: PackageActivity;
+  }[] };
+};
+export type ActiveBootstrapData = BootstrapData | PackageBootstrap | {
   course_id: 'es';
   profile: { study_language: 'es'; level: string };
   progress: { completed_lesson_count: number; streak_days?: number; streak_freeze_used?: boolean };
   today: { course_id: 'es'; due_review_count?: number; tasks: { id: string; title: string; description: string; activity: CourseLessonRef }[] };
 };
 
+const courseId = /^(?!(?:pl|es)(?:-|$))[a-z]{2,3}(?:-[a-z0-9]{2,8}){0,2}$/;
+const activityId = /^[a-z0-9][a-z0-9-]{0,63}$/;
+export function isPackageBootstrap(data: ActiveBootstrapData | null): data is PackageBootstrap {
+  return !!data && 'course_kind' in data && data.course_kind === 'package';
+}
+function samePackageActivity(ref: PackageActivity, value?: PackageActivity): boolean {
+  return value?.course_id === ref.course_id && value.activity_id === ref.activity_id;
+}
 export async function loadBootstrap(accessToken: string): Promise<ActiveBootstrapData> {
   const data = await apiRequest<ActiveBootstrapData>('/api/v1/me/bootstrap/?course=active', accessToken);
+  if (isPackageBootstrap(data)) {
+    if (!isPackageCourse(data.course_id) || data.profile?.study_language !== data.course_id
+        || typeof data.profile.course_title !== 'string' || typeof data.profile.level !== 'string'
+        || data.today?.course_id !== data.course_id || data.today.level !== data.profile.level
+        || !Number.isInteger(data.progress?.completed_lesson_count) || data.progress.completed_lesson_count < 0
+        || !Array.isArray(data.today.tasks) || data.today.tasks.some(task => !task || typeof task.id !== 'string' || !activityId.test(task.id)
+            || typeof task.title !== 'string' || typeof task.description !== 'string'
+            || !samePackageActivity({ course_id: data.course_id, activity_id: task.id }, task.activity))) {
+      throw new Error(t("Не удалось загрузить план."));
+    }
+    return data;
+  }
   // An older server ignores the query and can return Polish data under an ES preference.
   if (!data?.profile || !Array.isArray(data.today?.tasks)
       || (data.course_id !== undefined && data.course_id !== 'pl' && data.course_id !== 'es')
       || (data.course_id === 'es' && data.today.course_id !== 'es')
-      || (!data.course_id && data.profile.study_language === 'es')) {
+      || (!data.course_id && !!data.profile.study_language && data.profile.study_language !== 'pl')) {
     throw new Error(t("Не удалось загрузить план."));
   }
   return data;
+}
+
+export function isPackageCourse(code: unknown): code is string {
+  return typeof code === 'string' && courseId.test(code);
+}
+export function packageCourseOptions(profile: LearnerProfile): PackageCourseOption[] {
+  return Array.isArray(profile.package_courses) ? profile.package_courses.filter((item) =>
+    item && isPackageCourse(item.course_id) && typeof item.title === 'string' && typeof item.level === 'string'
+      && profile.available_study_languages?.includes(item.course_id)) : [];
+}
+export async function updateStudyCourse(course: string, accessToken: string): Promise<LearnerProfile> {
+  const result = await apiRequest<{ profile: LearnerProfile }>('/api/v1/me/profile/', accessToken, { study_language: course }, 'PATCH');
+  if (result?.profile?.study_language !== course) throw new Error(t("Сервер вернул неполный ответ."));
+  return result.profile;
+}
+
+export type PackageLesson = {
+  activity: PackageActivity; title: string; level: string; completed: boolean;
+  question: { prompt: string; options: string[] };
+};
+export type PackageAnswer = {
+  activity: PackageActivity; correct: boolean; correct_index: number; explanation: string; completion_saved: boolean;
+};
+export type PackageNext = PackageActivity & { title: string };
+function packagePath(ref: PackageActivity) {
+  if (!isPackageCourse(ref.course_id) || !activityId.test(ref.activity_id)) throw new Error(t("Не удалось выполнить запрос."));
+  return `/api/v1/courses/${encodeURIComponent(ref.course_id)}/activities/${encodeURIComponent(ref.activity_id)}/`;
+}
+const packageResponseError = () => new Error(t("Сервер вернул неполный ответ."));
+export async function loadPackageLesson(ref: PackageActivity, accessToken: string): Promise<PackageLesson> {
+  const lesson = await apiRequest<PackageLesson>(packagePath(ref), accessToken);
+  if (!samePackageActivity(ref, lesson?.activity) || typeof lesson.title !== 'string' || typeof lesson.level !== 'string'
+      || typeof lesson.completed !== 'boolean' || typeof lesson.question?.prompt !== 'string'
+      || !Array.isArray(lesson.question.options) || lesson.question.options.length < 2
+      || lesson.question.options.some(option => typeof option !== 'string')) throw packageResponseError();
+  return lesson;
+}
+export async function answerPackageLesson(lesson: PackageLesson, selected: number, accessToken: string): Promise<PackageAnswer> {
+  const result = await apiRequest<PackageAnswer>(`${packagePath(lesson.activity)}answer/`, accessToken, { position: 0, selected_index: selected }, 'POST');
+  if (!samePackageActivity(lesson.activity, result?.activity) || typeof result.correct !== 'boolean'
+      || result.completion_saved !== result.correct || typeof result.explanation !== 'string'
+      || !Number.isInteger(result.correct_index) || result.correct_index < 0 || result.correct_index >= lesson.question.options.length
+      || result.correct !== (selected === result.correct_index)) throw packageResponseError();
+  return result;
+}
+export async function loadPackageNext(ref: PackageActivity, accessToken: string): Promise<PackageNext | null> {
+  const result = await apiRequest<{ activity: PackageActivity; status: string; next: (PackageNext & { kind: string; repeat: boolean }) | null }>(
+    `${packagePath(ref)}continuation/`, accessToken,
+  );
+  if (!samePackageActivity(ref, result?.activity) || result.status !== 'completed') throw packageResponseError();
+  if (result.next === null) return null;
+  if (result.next?.course_id !== ref.course_id || result.next.kind !== 'lesson'
+      || !activityId.test(result.next.activity_id) || typeof result.next.title !== 'string') throw packageResponseError();
+  return result.next.activity_id === ref.activity_id ? null : result.next;
 }
 
 export async function loadLearnerProfile(accessToken: string): Promise<LearnerProfile> {

@@ -1,6 +1,7 @@
 """Static, deterministic API v1 description for separate clients."""
 
 from polskiflow.domain.course_answers import COURSE_ANSWERERS
+from polskiflow.package_courses import available_packages
 
 
 def build_openapi_v1():
@@ -150,14 +151,26 @@ def build_openapi_v1():
                     "responses": {"200": _json_response("Answer feedback"), **{str(code): error_response for code in (400, 401, 404, 413, 415, 429)}},
                 },
             },
+            "/api/v1/courses/{course_id}/activities/{activity_id}/": {
+                "parameters": [
+                    {"name": "course_id", "in": "path", "required": True, "schema": {"type": "string"}},
+                    {"name": "activity_id", "in": "path", "required": True, "schema": {"type": "string"}},
+                ],
+                "get": {
+                    "operationId": "getPackageCourseActivity",
+                    "summary": "Read a registered package course's choice activity without its answer key",
+                    "security": [{"supabaseBearer": []}],
+                    "responses": {"200": _json_response("Question and completion state"), **private_errors, "404": error_response},
+                },
+            },
             "/api/v1/courses/{course_id}/activities/{lesson_id}/answer/": {
                 "parameters": [
-                    {"name": "course_id", "in": "path", "required": True, "schema": {"type": "string", "enum": sorted(COURSE_ANSWERERS)}},
+                    {"name": "course_id", "in": "path", "required": True, "schema": {"type": "string", "enum": sorted(set(COURSE_ANSWERERS) | available_packages().keys())}},
                     {"name": "lesson_id", "in": "path", "required": True, "schema": {"type": "string"}},
                 ],
                 "post": {
                     "operationId": "evaluateCourseActivityAnswer",
-                    "summary": "Evaluate a course answer; a correct Spanish phrase drill confirms saved completion",
+                    "summary": "Evaluate a course answer; supported activities can confirm saved completion",
                     "security": [{"supabaseBearer": []}],
                     "requestBody": {"required": True, "content": {"application/json": {"schema": {"$ref": "#/components/schemas/LessonAnswerRequest"}}}},
                     "responses": {"200": _json_response("Answer feedback"), **{str(code): error_response for code in (400, 401, 404, 413, 415, 429, 503)}},
@@ -165,7 +178,7 @@ def build_openapi_v1():
             },
             "/api/v1/courses/{course_id}/activities/{lesson_id}/continuation/": {
                 "parameters": [
-                    {"name": "course_id", "in": "path", "required": True, "schema": {"type": "string", "enum": ["pl", "es"]}},
+                    {"name": "course_id", "in": "path", "required": True, "schema": {"type": "string", "enum": sorted({"pl", "es"} | available_packages().keys())}},
                     {"name": "lesson_id", "in": "path", "required": True, "schema": {"type": "string"}},
                 ],
                 "get": {
