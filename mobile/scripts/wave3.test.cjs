@@ -272,3 +272,60 @@ test('Polish lesson uses the same removable tiles and sends the final ordered sl
   assert.deepEqual(JSON.parse(JSON.stringify(calls[0])), ['grammar',0,{token_order:[1,2,0]},'fixture']);
   assert.match(text(ui.tree), /Wracam do domu\./);
 });
+
+test('Spanish dialogue advances only on a server turn, retries the same branch and acknowledges a saved ending', async () => {
+  const calls = [];
+  let saved = 0;
+  const exercise = { id:'shopping', lesson_id:'shopping', kind:'roleplay', title:'Shopping',
+    payload:{title:'Dialogue',goal:'Ask the price'}, completed:false };
+  const id = 'int-shopping-roleplay';
+  const turn = (line, text) => ({ status:'continue', explanation:'', completion_saved:false, turn:{line,choices:[{id:'0',text}]} });
+  const ui = harness(component('SpanishInteractiveScreen'), {
+    '../lib/api': { completeSpanishInteractive() { throw new Error('dialogue must save on the server'); } },
+    '../lib/audio': { stopPlayback() {}, playAudioOrSpeech() {} },
+    '../lib/request-gate': harness(lib('request-gate')).exports,
+    '../lib/interaction-api': { courseDialogue(...args) { const result=deferred();calls.push({args,...result});return result.promise; } },
+  });
+  const props = {exercise, session:{access_token:'token'}, colors:{}, onSaved(){saved++;}};
+  ui.render(props, ui.exports.Exercise);
+  assert.deepEqual(calls[0].args, ['es',id,'token']);
+  calls[0].resolve(turn('Buenos días','Quisiera pan')); await flush();ui.render();
+  const tap=button(ui.tree,'Quisiera pan').onPress;
+  tap();tap();assert.equal(calls.length,2);
+  assert.deepEqual(JSON.parse(JSON.stringify(calls[1].args)),['es',id,'token',['0']]);
+  calls[1].resolve(turn('Aquí tiene','¿Cuánto cuesta?'));await flush();ui.render();
+  assert.match(text(ui.tree),/Aquí tiene/);
+  button(ui.tree,'¿Cuánto cuesta?').onPress();
+  calls[2].reject(Error('offline'));await flush();ui.render();
+  assert.match(text(ui.tree),/Не удалось продолжить диалог/);
+  assert.equal(saved,0);
+  button(ui.tree,'¿Cuánto cuesta?').onPress();
+  assert.deepEqual(JSON.parse(JSON.stringify(calls[3].args)),['es',id,'token',['0','0']]);
+  calls[3].resolve({status:'success',explanation:'You found the price',completion_saved:true,turn:{line:'Un euro',choices:[]}});
+  await flush();ui.render();
+  assert.equal(saved,1);
+  assert.match(text(ui.tree),/Задание выполнено\./);
+  button(ui.tree,'Начать заново').onPress();ui.render();
+  assert.match(text(ui.tree),/Buenos días/);
+  assert.doesNotMatch(text(ui.tree),/Задание выполнено\./);
+});
+
+test('Polish choice uses course dialogue, but mediation sequence keeps its existing API', async () => {
+  const calls = [];
+  const row = {activity:{course_id:'pl',activity_id:'reply'},status:'success',
+    turn:null,explanation:'Polish feedback',completion_saved:false,correct_option_id:'yes'};
+  const api = harness(lib('interaction-api'), {
+    './config':{config:{apiBaseUrl:'https://example.test'}},
+    $globals: {fetch: async (route, options) => {
+      calls.push([route, JSON.parse(options.body), options.headers.Authorization]);
+      return {ok:true,json:async()=>({data:route.includes('/dialogue/')?row:{scenario_id:'sequence',kind:'sequence',correct:true}})};
+    }},
+  }).exports;
+  const result = await api.checkInteraction('reply',{option_id:'yes'},'token');
+  assert.equal(result.explanation,'Polish feedback');
+  await api.checkInteraction('sequence',{block_ids:['a','b']},'token');
+  assert.deepEqual(calls, [
+    ['https://example.test/api/v1/courses/pl/activities/reply/dialogue/',{choices:['yes']},'Bearer token'],
+    ['https://example.test/api/v1/interaction/sequence/answer/',{block_ids:['a','b']},'Bearer token'],
+  ]);
+});

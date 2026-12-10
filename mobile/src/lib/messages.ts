@@ -270,6 +270,8 @@ export const messages: Readonly<Record<string, readonly [string, string]>> = {
   "Убрать «{0}»": ["Remove “{0}”", "Usuń „{0}”"],
   "Добавить «{0}»": ["Add “{0}”", "Dodaj „{0}”"],
   "Не удалось проверить ответ. Попробуйте снова.": ["Could not check the answer. Try again.", "Nie udało się sprawdzić odpowiedzi. Spróbuj ponownie."],
+  "Не удалось открыть диалог.": ["Could not open the dialogue.", "Nie udało się otworzyć dialogu."],
+  "Не удалось продолжить диалог. Повтори свой выбор.": ["Could not continue the dialogue. Try your choice again.", "Nie udało się kontynuować dialogu. Wybierz odpowiedź ponownie."],
   "Слушать": ["Listen","Słuchaj"],
   "Не удалось воспроизвести запись.": ["Could not play the recording.","Nie udało się odtworzyć nagrania."],
   "Сохранить результат": ["Save result","Zapisz wynik"],
