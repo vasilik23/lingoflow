@@ -9,13 +9,14 @@ import json
 import logging
 import re
 import time
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from functools import wraps
 from urllib.error import HTTPError, URLError
 from urllib.parse import quote
 from urllib.request import Request
 
 from django.conf import settings
+from django.core.signing import BadSignature
 from django.http import JsonResponse
 
 from polskiflow.auth_cache import (
@@ -34,6 +35,9 @@ from polskiflow.supabase_http import DEFAULT_SSL_CONTEXT, supabase_urlopen as ur
 ACCESS_COOKIE = "polskiflow_access_token"
 REFRESH_COOKIE = "polskiflow_refresh_token"
 REFRESH_COOKIE_MAX_AGE = 60 * 60 * 24 * 30
+_STUDY_LANGUAGE_RECEIPT = "lingoflow_study_language_receipt"
+_STUDY_LANGUAGE_RECEIPT_SALT = "lingoflow.study-language-v1"
+_STUDY_LANGUAGE_RECEIPT_MAX_AGE = 86400
 HTTPS_CONTEXT = DEFAULT_SSL_CONTEXT
 _B64URL_RE = re.compile(r"^[A-Za-z0-9_-]+$")
 logger = logging.getLogger(__name__)
@@ -105,6 +109,17 @@ class SupabaseAuthMiddleware:
                 request._supabase_user_cache[refreshed_session.access_token] = (
                     refreshed_session.user
                 )
+
+        if (
+            request.supabase_user is not None
+            and bearer_token is None
+            and refreshed_session is None
+            and settings.STUDY_LANGUAGE_SWITCH_ENABLED
+            and not request.path_info.startswith("/api/")
+        ):
+            # A different worker can still verify the old JWT after a profile save.
+            # Only the browser's authenticated session gets the confirmed preference.
+            request.supabase_user = _apply_study_language_receipt(request)
 
         from polskiflow.account_activity import record_if_due
         with request_read_scope():
@@ -508,10 +523,47 @@ def set_auth_cookies(response, session: SupabaseSession) -> None:
     )
 
 
+def _study_language_session_key(user: SupabaseUser, access_token: str) -> str:
+    return hashlib.sha256(f"{user.id}\0{access_token}".encode()).hexdigest()
+
+
+def set_study_language_receipt(response, request, language: str) -> None:
+    token = request.supabase_access_token
+    if not token:
+        return
+    key = _study_language_session_key(request.supabase_user, token)
+    response.set_signed_cookie(
+        _STUDY_LANGUAGE_RECEIPT, f"{key}:{language}",
+        salt=_STUDY_LANGUAGE_RECEIPT_SALT,
+        max_age=_token_remaining_ttl(token),
+        secure=settings.AUTH_COOKIE_SECURE,
+        httponly=True, samesite="Lax", path="/",
+    )
+
+
+def _apply_study_language_receipt(request) -> SupabaseUser:
+    user = request.supabase_user
+    try:
+        receipt = request.get_signed_cookie(
+            _STUDY_LANGUAGE_RECEIPT, salt=_STUDY_LANGUAGE_RECEIPT_SALT,
+            max_age=_STUDY_LANGUAGE_RECEIPT_MAX_AGE, default="",
+        )
+    except BadSignature:
+        return user
+    key, _, language = receipt.partition(":")
+    if not language or key != _study_language_session_key(user, request.supabase_access_token):
+        return user
+
+    from polskiflow.study_mode import available_codes
+
+    return replace(user, study_language=language) if language in available_codes() else user
+
+
 def clear_auth_cookies(response) -> None:
     response.delete_cookie(ACCESS_COOKIE, path="/", samesite="Lax")
     response.delete_cookie(REFRESH_COOKIE, path="/", samesite="Lax")
     clear_spanish_level_receipt(response)
+    response.delete_cookie(_STUDY_LANGUAGE_RECEIPT, path="/", samesite="Lax")
 
 
 def _auth_request(

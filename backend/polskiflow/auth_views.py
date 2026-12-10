@@ -35,6 +35,7 @@ from polskiflow.auth import (
     resend_signup_confirmation,
     update_password,
     update_study_language,
+    set_study_language_receipt,
     update_spanish_level,
     update_polish_exam_goal,
 )
@@ -1054,15 +1055,15 @@ def study_language_preferences(request: HttpRequest) -> HttpResponse:
             context["error"] = context["copy"]["invalid"]
             status = 400
         else:
-            if language == study_mode.active_code(request.supabase_user):
-                return _no_store(redirect(destination))
             try:
                 update_study_language(request.supabase_access_token, language)
             except SupabaseAuthError:
                 context["error"] = context["copy"]["error"]
                 status = 503
             else:
-                return _no_store(redirect(destination))
+                response = redirect(destination)
+                set_study_language_receipt(response, request, language)
+                return _no_store(response)
     return _no_store(render(request, "study_language_preferences.html", {
         "study_choice": context,
     }, status=status))
