@@ -5,12 +5,3 @@
   <span class="task-arrow" aria-hidden="true">{% include 'components/icon.html' with name='chevron' %}</span>
 </a>
 {% endif %}
-{% load italian_pilot %}
-{% italian_pilot_link request.supabase_user as pilot_title %}
-{% if pilot_title and study_mode.selected.code != "it-pilot" %}
-<a class="task-card study-row study-course-setting" href="{% url 'italian-pilot-home' %}">
-  <span class="task-icon" aria-hidden="true">{% include 'components/icon.html' with name='language' %}</span>
-  <span class="task-copy"><strong>{{ pilot_title }}</strong></span>
-  <span class="task-arrow" aria-hidden="true">{% include 'components/icon.html' with name='chevron' %}</span>
-</a>
-{% endif %}
