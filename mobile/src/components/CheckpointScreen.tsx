@@ -53,14 +53,25 @@ export function CheckpointScreen({ course, level, token, colors, onClose }: {
     if (!current) { onClose(); return; }
     setCurrent(null); setDetail(null); setResult(null); setAnswers({}); setError(''); setLoading(false); setSubmitting(false);
   };
-  const submit = async () => {
-    if (!detail || result || pendingSubmit.current || !detail.questions.every(q => Number.isInteger(answers[q.key]))) return;
+  const submit = async (retrySaving = false) => {
+    if (!detail || (result && !(retrySaving && result.completion_status === 'unconfirmed')) || pendingSubmit.current || !detail.questions.every(q => Number.isInteger(answers[q.key]))) return;
     const id = ++request.current;
     pendingSubmit.current = true;
     setSubmitting(true); setError('');
     try {
       const graded = await gradeCheckpoint(detail, answers, token);
-      if (request.current === id) { setResult(graded); scroll.current?.scrollTo({ y: 0, animated: false }); }
+      if (request.current === id) {
+        setResult(graded);
+        if (graded.completion_status === 'saved' && graded.completed_on) {
+          setList(previous => previous && ({
+            ...previous,
+            checkpoints: previous.checkpoints.map(item => item.unit_id === detail.unit_id
+              ? { ...item, completed_on: graded.completed_on }
+              : item),
+          }));
+        }
+        scroll.current?.scrollTo({ y: 0, animated: false });
+      }
     } catch (reason) {
       if (request.current === id) setError(reason instanceof Error ? reason.message : t("Не удалось выполнить запрос."));
     } finally {
@@ -79,16 +90,26 @@ export function CheckpointScreen({ course, level, token, colors, onClose }: {
         <Text style={{ color: colors.muted }}>{t("Результат не меняет прогресс уроков.")}</Text>
         {loading && <ActivityIndicator color={colors.primary} />}
         {!!error && <View style={[styles.card, surface]}><Text accessibilityRole="alert" style={{ color: colors.danger }}>{error}</Text>
-          <Pressable accessibilityRole="button" onPress={() => detail ? void submit() : current ? void open(current) : void refresh()} style={styles.tap}><Text style={[styles.link, { color: colors.primary }]}>{t("Повторить")}</Text></Pressable>
+          <Pressable accessibilityRole="button" onPress={() => detail ? void submit(result?.completion_status === 'unconfirmed') : current ? void open(current) : void refresh()} style={styles.tap}><Text style={[styles.link, { color: colors.primary }]}>{t("Повторить")}</Text></Pressable>
           {detail && <Pressable accessibilityRole="button" onPress={() => void open(detail)} style={styles.tap}><Text style={[styles.link, { color: colors.primary }]}>{t("Загрузить вопросы заново")}</Text></Pressable>}
         </View>}
         {!current && list?.checkpoints.map(ref => <Pressable key={ref.unit_id} accessibilityRole="button" onPress={() => void open(ref)} style={[styles.card, surface]}>
           <Text style={[styles.heading, { color: colors.text }]}>{ref.title}</Text>
           <Text style={{ color: colors.muted }}>{format("Вопросов: {0}", ref.question_count)}</Text>
+          {!!ref.completed_on && <Text style={{ color: colors.success }}>{t("Блок освоен")}</Text>}
         </Pressable>)}
+        {!current && list?.completion_status === 'unconfirmed' && <Text style={{ color: colors.muted }}>{t("Сохранённые результаты пока недоступны.")}</Text>}
         {!current && list?.checkpoints.length === 0 && <Text style={{ color: colors.muted }}>{t("На этом уровне пока нет проверок блока.")}</Text>}
         {result && <View style={[styles.card, surface]}>
           <Text accessibilityLiveRegion="polite" style={[styles.heading, { color: colors.text }]}>{result.passed ? t("Блок освоен") : t("Результат")} · {result.score} / {result.total}</Text>
+          {result.completion_status === 'saved' && <Text style={{ color: colors.success }}>{t("Сохранено в аккаунте.")}</Text>}
+          {result.passed && result.completion_status !== 'saved' && <Text style={{ color: colors.muted }}>{result.completion_status === 'unconfirmed'
+            ? t("Сохранение в аккаунте не подтверждено.") : t("Результат не сохранён.")}</Text>}
+          {result.completion_status === 'unconfirmed' && <Pressable accessibilityRole="button"
+            accessibilityState={{ busy: submitting, disabled: submitting }} disabled={submitting}
+            onPress={() => void submit(true)} style={styles.tap}>
+            <Text style={[styles.link, { color: colors.primary }]}>{t("Повторить сохранение")}</Text>
+          </Pressable>}
           {!result.passed && <Pressable accessibilityRole="button" onPress={() => { setResult(null); setAnswers({}); }} style={styles.tap}><Text style={[styles.link, { color: colors.primary }]}>{t("Попробовать снова")}</Text></Pressable>}
         </View>}
         {detail?.questions.map((question, index) => {

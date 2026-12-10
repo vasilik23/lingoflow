@@ -180,7 +180,7 @@ class StudyModeMiddleware:
             practice_view = ""
             if course_code == "es":
                 from polskiflow.spanish_pilot import spanish_study_state
-                state = spanish_study_state(request)
+                state = spanish_study_state(request, include_synced_checkpoints=SURFACES[route] == "learn")
                 if SURFACES[route] == "practice":
                     from polskiflow.spanish_interactive import completed_interactive_keys, interactive_catalog
                     practice_view = request.GET.get("view", "")

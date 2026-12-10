@@ -53,6 +53,9 @@ jobs:
           -f supabase/tests/learning_funnel_fixture.sql
           -f supabase/migrations/20261210130000_learning_funnel.sql
           -f supabase/tests/learning_funnel.sql
+          -f supabase/tests/checkpoint_completions_fixture.sql
+          -f supabase/migrations/20261210190302_checkpoint_completions.sql
+          -f supabase/tests/checkpoint_completions.sql
   test:
     runs-on: ubuntu-24.04
     defaults:

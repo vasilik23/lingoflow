@@ -276,7 +276,7 @@ def _resume_phase(browser, completed):
     return browser.phase if browser.phase in RESUME_STEPS and not completed else "start"
 
 
-def spanish_study_state(request):
+def spanish_study_state(request, *, include_synced_checkpoints=False):
     """One view-model for Today, Learn and Practice without writing to storage."""
     owner_key = _owner_key(request)
     local = _read_local(request, owner_key)
@@ -399,7 +399,7 @@ def spanish_study_state(request):
     unit_sections = {}
     for level, rows in by_level.items():
         units = course_units("es", level)
-        links = checkpoint_links(request, "es", level, units)
+        links = checkpoint_links(request, "es", level, units, include_synced=include_synced_checkpoints)
         by_id = {row["id"]: row for row in rows}
         unit_sections[level] = [
             {**link, "lessons": [by_id[lesson_id] for lesson_id in unit.members if lesson_id in by_id]}

@@ -2,11 +2,13 @@
 import json
 
 from django.conf import settings
+from django.utils import timezone
 from django.utils.crypto import constant_time_compare, salted_hmac
 from django.views.decorators.csrf import csrf_exempt
 from django.views.decorators.http import require_http_methods, require_safe
 
 from polskiflow.api_views import _error_response, _mutation_rate_limit, _private_response, _valid_bearer, require_supabase_user
+from polskiflow.checkpoint_store import checkpoint_completion_status, load_checkpoint_completions
 from polskiflow.content import course_topics
 from polskiflow.study_mode import active_code
 from polskiflow.unit_checkpoints import checkpoint_questions, course_units, grade_checkpoint
@@ -64,10 +66,17 @@ def course_checkpoints_v1(request, course_id):
     if level not in _LEVELS[course_id]:
         return _not_found()
     units, topics = _available(course_id, level)
+    confirmed = load_checkpoint_completions(request, course_id)
     return _private_response(_RESOURCE, {
         "course_id": course_id, "level": level,
+        "completion_status": "available" if confirmed is not None else (
+            "unconfirmed" if settings.CHECKPOINT_ACCOUNT_SYNC_ENABLED else "disabled"
+        ),
         "checkpoints": [
-            {**_unit_info(course_id, level, unit), "question_count": len(questions)}
+            {
+                **_unit_info(course_id, level, unit), "question_count": len(questions),
+                "completed_on": day.isoformat() if (day := (confirmed or {}).get((level, unit.key))) else None,
+            }
             for unit in units if (questions := checkpoint_questions(course_id, unit, topics))
         ],
     })
@@ -116,7 +125,11 @@ def course_checkpoint_v1(request, course_id, level, unit_id):
     result = grade_checkpoint(questions, answers)
     if any(row["selected"] is None for row in result["questions"]):
         return _error_response("validation_error", "Choose an available option for each question", 400)
+    status, completed_on = checkpoint_completion_status(
+        request, course_id, level, unit_id, passed=result["passed"], today=timezone.localdate(),
+    )
     return _private_response(_RESOURCE, {
+        "completion_status": status, "completed_on": completed_on.isoformat() if completed_on else None,
         **info, "score": result["score"], "total": len(questions), "passed": result["passed"],
         "questions": [
             {"key": row["key"], "correct": row["valid"], "correct_index": row["correct"]}

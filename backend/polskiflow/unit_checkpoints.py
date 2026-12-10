@@ -4,12 +4,14 @@ from dataclasses import dataclass
 from zlib import crc32
 
 from django.http import Http404
+from django.utils import timezone
 from django.shortcuts import redirect, render
 from django.urls import reverse
 from django.views.decorators.cache import never_cache
 from django.views.decorators.http import require_http_methods
 
 from polskiflow.auth_views import require_browser_user
+from polskiflow.checkpoint_store import checkpoint_completion_status, load_checkpoint_completions
 from polskiflow.content import course_topics, quiz
 from polskiflow.domain.choice_answers import InvalidChoice, grade_choice
 from polskiflow.spanish_lessons import BY_ID, LESSONS, interface_language
@@ -20,6 +22,13 @@ COPY = {
     "pl": ("Sprawdź blok", "Sprawdź odpowiedzi", "Blok opanowany", "Spróbuj ponownie", "Do lekcji", "Blok"),
     "en": ("Unit checkpoint", "Check answers", "Unit mastered", "Try again", "Back to lessons", "Unit"),
 }
+
+SYNC_COPY = {
+    "ru": ("Сохранено в аккаунте.", "Синхронизация не подтверждена. Результат доступен в этом браузере.", "Повторить сохранение"),
+    "pl": ("Zapisano na koncie.", "Synchronizacja niepotwierdzona. Wynik jest dostępny w tej przeglądarce.", "Ponów zapis"),
+    "en": ("Saved to your account.", "Sync is unconfirmed. This result is available in this browser.", "Retry saving"),
+}
+
 
 SPANISH_A1 = (
     (("introductions", "cafe", "a1-family", "a1-restaurant"),
@@ -77,12 +86,13 @@ def _receipt(language, level, unit):
     return f"{language}-{level}-{unit.key}"
 
 
-def checkpoint_links(request, language, level, units):
+def checkpoint_links(request, language, level, units, *, include_synced=True):
     saved = getattr(request, "session", {}).get(_session_key(request), ())
+    confirmed = load_checkpoint_completions(request, language) if units and include_synced else None
     title, _, badge, *_ = _copy()
     return [
         {"title": unit.title, "label": title, "badge": badge, "topics": unit.topics,
-         "passed": _receipt(language, level, unit) in saved,
+         "passed": _receipt(language, level, unit) in saved or (level, unit.key) in (confirmed or {}),
          "url": reverse("unit-checkpoint", args=[language, level.lower(), unit.key])}
         for unit in units
     ]
@@ -169,6 +179,9 @@ def unit_checkpoint(request, language, level, unit_id):
             )
     result = grade_checkpoint(questions, selections)
     passed = submitted and result["passed"]
+    completion_status, _ = checkpoint_completion_status(
+        request, language, level, unit_id, passed=passed, today=timezone.localdate(),
+    )
     if passed:
         session_key = _session_key(request)
         saved = set(request.session.get(session_key, ()))
@@ -176,9 +189,12 @@ def unit_checkpoint(request, language, level, unit_id):
         request.session[session_key] = sorted(saved)
 
     title, check, badge, retry, back = _copy()[:5]
+    saved_copy, unconfirmed_copy, retry_save_copy = SYNC_COPY.get(interface_language(), SYNC_COPY["ru"])
     return render(request, "unit_checkpoint.html", {
         "unit": unit, "level": level, "language": language, "questions": result["questions"],
         "score": result["score"], "submitted": submitted, "passed": passed, "title": title,
         "check": check, "badge": badge, "retry": retry, "back": back,
+        "completion_status": completion_status, "saved_copy": saved_copy, "unconfirmed_copy": unconfirmed_copy,
+        "retry_save_copy": retry_save_copy,
         "back_url": learn_level_url(level) if language == "es" else reverse("course") + f"?level={level}",
     })

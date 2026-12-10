@@ -45,6 +45,9 @@ MIDDLEWARE = [
     "polskiflow.study_mode.StudyModeMiddleware",
 ]
 ROOT_URLCONF = "polskiflow.urls"
+# Enable after checkpoint receipt migration; remove the server writer key to pause new writes.
+CHECKPOINT_ACCOUNT_SYNC_ENABLED = os.environ.get("CHECKPOINT_ACCOUNT_SYNC_ENABLED", "false").lower() == "true"
+SUPABASE_CHECKPOINT_WRITE_KEY = os.environ.get("SUPABASE_CHECKPOINT_WRITE_KEY", "")
 STUDY_ACCOUNT_SYNC_ENABLED = (
     os.environ.get("STUDY_ACCOUNT_SYNC_ENABLED", "false").lower() == "true"
 )

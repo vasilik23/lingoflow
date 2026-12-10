@@ -7,6 +7,8 @@
   <section class="card lesson-workspace">
     {% if submitted %}
       <p role="status" data-unit-result>{% if passed %}<strong>{{ badge }}</strong> · {% endif %}{{ score }} / {{ questions|length }}</p>
+      {% if completion_status == "saved" %}<p class="muted" data-checkpoint-sync="saved">{{ saved_copy }}</p>
+      {% elif completion_status == "unconfirmed" %}<p class="muted" data-checkpoint-sync="unconfirmed">{{ unconfirmed_copy }}</p>{% endif %}
     {% endif %}
     <form method="post">
       {% csrf_token %}
@@ -24,7 +26,9 @@
         </fieldset>
       {% endfor %}
       <div class="study-actions">
-        {% if passed %}<a class="compact-button" href="{{ back_url }}">{{ back }}</a>
+        {% if passed %}
+          {% if completion_status == "unconfirmed" %}<button type="submit" class="compact-button">{{ retry_save_copy }}</button>{% endif %}
+          <a class="compact-button{% if completion_status == "unconfirmed" %} secondary{% endif %}" href="{{ back_url }}">{{ back }}</a>
         {% elif submitted %}<a class="compact-button" href="{{ request.path }}">{{ retry }}</a>
         {% else %}<button type="submit" class="compact-button">{{ check }}</button>{% endif %}
       </div>
