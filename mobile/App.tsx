@@ -8,6 +8,7 @@ import { LoginScreen } from './src/components/LoginScreen';
 import { TodayScreen } from './src/components/TodayScreen';
 import { LearnScreen } from './src/components/LearnScreen';
 import { LessonScreen } from './src/components/LessonScreen';
+import { PackageLessonScreen } from './src/components/PackageLessonScreen';
 import { SpanishLessonScreen } from './src/components/SpanishLessonScreen';
 import { FeedbackScreen } from './src/components/FeedbackScreen';
 import { ReviewScreen } from './src/components/ReviewScreen';
@@ -24,7 +25,7 @@ import { PracticeScreen, type PracticeSectionId } from './src/components/Practic
 import { ExamB1Screen, ExamGrammarScreen, type ExamSkill } from './src/components/ExamB1Screen';
 import { SpanishInteractiveScreen } from './src/components/SpanishInteractiveScreen';
 import { t } from './src/lib/locale';
-import type { CourseLessonRef, NextCourseMaterial, ReviewCourse } from './src/lib/api';
+import type { CourseLessonRef, NextCourseMaterial, PackageActivity, PackageLaunch, ReviewCourse } from './src/lib/api';
 import { supabase } from './src/lib/supabase';
 import { palette, type Colors } from './src/theme';
 
@@ -76,6 +77,8 @@ export default function App() {
 // Owner-bound state survives token refresh, and is destroyed on logout/account change.
 function LearnerScreens({ session, colors }: { session: Session; colors: Colors }) {
   const [lessonLaunch, setLessonLaunch] = useState<{ lessonId: string; stepIndex: number; score: number } | null>(null);
+  const [packageMode, setPackageMode] = useState(false);
+  const [packageActivity, setPackageActivity] = useState<PackageActivity | null>(null);
   const [spanishLessonId, setSpanishLessonId] = useState<string | null>(null);
   const [drillKey, setDrillKey] = useState<string | null>(null);
   const [readingLaunch, setReadingLaunch] = useState<CourseLessonRef | null>(null);
@@ -133,6 +136,10 @@ function LearnerScreens({ session, colors }: { session: Session; colors: Colors 
         setLessonLaunch(null);
         return true;
       }
+      if (packageActivity) {
+        setPackageActivity(null);
+        return true;
+      }
       if (spanishLessonId) {
         setSpanishLessonId(null);
         return true;
@@ -154,9 +161,9 @@ function LearnerScreens({ session, colors }: { session: Session; colors: Colors 
       return true;
     });
     return () => subscription.remove();
-  }, [lessonLaunch, spanishLessonId, screen, returnScreen, historyFromReview]);
+  }, [lessonLaunch, packageActivity, spanishLessonId, screen, returnScreen, historyFromReview]);
 
-  const showTabBar = !lessonLaunch && !spanishLessonId && PRIMARY_TABS.some((tab) => tab.id === screen);
+  const showTabBar = !packageMode && !lessonLaunch && !packageActivity && !spanishLessonId && PRIMARY_TABS.some((tab) => tab.id === screen);
   const examLevel = returnScreen === 'exam' ? 'B1' : undefined;
   const openLesson = (lessonId: string) => {
     polishLaunchKey.current++;
@@ -197,12 +204,20 @@ function LearnerScreens({ session, colors }: { session: Session; colors: Colors 
   const childProps = { session, colors, onClose: closeChildScreen };
   const backToToday = () => openTab('today');
 
+  const openPackageLesson = (launch: PackageLaunch) => {
+    if (launch.kind === 'package' && launch.course_id !== 'pl' && launch.course_id !== 'es')
+      setPackageActivity({ course_id: launch.course_id, activity_id: launch.activity_id });
+  };
+
   function renderScreen() {
+    if (packageActivity) return <PackageLessonScreen key={`${packageActivity.course_id}:${packageActivity.activity_id}`}
+      session={session} colors={colors} activity={packageActivity} onClose={() => setPackageActivity(null)}
+      onOpenNext={next => { if (next.course_id === packageActivity.course_id) setPackageActivity(next); }} />;
     if (lessonLaunch) return <LessonScreen key={`${lessonLaunch.lessonId}:${polishLaunchKey.current}`} {...lessonLaunch} session={session} colors={colors} onOpenNext={screen === 'today' || screen === 'learn' ? openNextPolish : undefined} onClose={() => setLessonLaunch(null)} />;
     if (spanishLessonId) return <SpanishLessonScreen key={spanishLessonId} lessonId={spanishLessonId} session={session} colors={colors} fromToday={screen === 'today'} onOpenNext={openNextSpanish} onClose={() => setSpanishLessonId(null)} />;
 
     switch (screen) {
-      case 'today': return <TodayScreen session={session} colors={colors} onOpenLesson={openTodayLesson} onResumeLesson={setLessonLaunch} onOpenFeedback={() => openFromToday('feedback')} onOpenReview={(course) => { setReviewCourse(course ?? 'active'); openFromToday('review'); }} onOpenProfile={() => openFromToday('profile')} onOpenPractice={() => openTab('practice')} onOpenSpanishPractice={() => openFromToday('spanish-exercises')} />;
+      case 'today': return <TodayScreen session={session} colors={colors} onOpenLesson={openTodayLesson} onOpenPackageLesson={openPackageLesson} onPackageMode={setPackageMode} onResumeLesson={setLessonLaunch} onOpenFeedback={() => openFromToday('feedback')} onOpenReview={(course) => { setReviewCourse(course ?? 'active'); openFromToday('review'); }} onOpenProfile={() => openFromToday('profile')} onOpenPractice={() => openTab('practice')} onOpenSpanishPractice={() => openFromToday('spanish-exercises')} />;
       case 'learn': return <LearnScreen key={session.user.id} session={session} colors={colors} onOpenLesson={openLesson} onOpenSpanishLesson={setSpanishLessonId} onOpenReading={() => openFromLearn('reading')} />;
       case 'practice': return <PracticeScreen key={session.user.id} session={session} colors={colors} onClose={backToToday} onOpen={openFromPractice} />;
       case 'exam': return <ExamB1Screen colors={colors} onOpen={openFromExam} />;

@@ -11,6 +11,7 @@ from polskiflow.content import lesson_navigation, reading_texts, task
 from polskiflow.domain.lesson_continuation import continuation, material, next_mission_after
 from polskiflow.domain.lesson_followup import latest_completions, lesson_followup
 from polskiflow.learning.templatetags.ui import ui_text
+from polskiflow.package_courses import registered_package
 from polskiflow.parallel_reads import parallel_reads
 from polskiflow.progress_store import load_latest_lesson_completion
 from polskiflow.spanish_interactive import interactive_storage_key, next_lesson_drill
@@ -24,6 +25,10 @@ from polskiflow.study_review_store import load_study_rows
 def course_lesson_continuation_v1(request, course_id, lesson_id):
     if not _valid_bearer(request):
         return _error_response("bearer_required", "A valid Bearer token is required", 401)
+    if package := registered_package(course_id):
+        from polskiflow.package_course_views import package_continuation
+
+        return package_continuation(request, package, lesson_id)
     resolver = {"pl": _polish, "es": _spanish}.get(course_id)
     if resolver is None:
         return _not_found()

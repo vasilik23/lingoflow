@@ -6,6 +6,43 @@ const { harness, button, deferred, flush, text } = require('./component-harness.
 const lib = name => join(__dirname, '../src/lib', name + '.ts');
 const component = name => join(__dirname, '../src/components', name + '.tsx');
 
+test('a registered course uses the same native Today and choice screen independent of language code', async () => {
+  const ref = {course_id:'fr-demo',activity_id:'start'};
+  const lesson = {activity:ref,title:'Bonjour',level:'A1',completed:false,question:{prompt:'Bonjour?',options:['Salut','Merci']}};
+  const next = {course_id:'fr-demo',activity_id:'later',title:'Later'};
+  const choices = [], opened = [], continuation = deferred();
+  const today = harness(component('TodayScreen'),{'../lib/api':{loadBootstrap:async()=>({
+    course_kind:'package',course_id:'fr-demo',profile:{study_language:'fr-demo',course_title:'French fixture',level:'A1'},
+    progress:{completed_lesson_count:0},today:{course_id:'fr-demo',tasks:[{id:'start',title:'Bonjour',description:'Choice',activity:ref}]},
+  })}});
+  today.render({session:{access_token:'fixture'},colors:{},onOpenPackageLesson:item=>opened.push(item)},today.exports.TodayScreen);
+  await flush();today.render();
+  assert.match(text(today.tree),/French fixture · A1/);
+  button(today.tree,'Следующий урокBonjourChoice').onPress();
+  assert.equal(opened[0].kind,'package'); assert.equal(opened[0].course_id,'fr-demo');
+  const ui=harness(component('PackageLessonScreen'),{'../lib/api':{
+    loadPackageLesson:async()=>lesson,
+    answerPackageLesson(_lesson, index) {const result=deferred();choices.push({index,...result});return result.promise;},
+    loadPackageNext:async()=>continuation.promise,
+  }});
+  ui.render({activity:ref,session:{access_token:'fixture'},colors:{},onOpenNext:item=>opened.push(item)},ui.exports.PackageLessonScreen);
+  await flush();ui.render();
+  button(ui.tree,'Merci').onPress();ui.render();
+  const tap=button(ui.tree,'Проверить').onPress; tap();tap();ui.render();
+  assert.equal(choices.length,1);
+  choices[0].resolve({activity:ref,correct:false,correct_index:0,explanation:'Try again',completion_saved:false});
+  await flush();ui.render();
+  assert.match(text(ui.tree),/Try again/);assert.doesNotMatch(text(ui.tree),/Урок завершён/);
+  button(ui.tree,'Повторить').onPress();ui.render();
+  button(ui.tree,'Salut').onPress();ui.render();
+  button(ui.tree,'Проверить').onPress();
+  choices[1].resolve({activity:ref,correct:true,correct_index:0,explanation:'Great',completion_saved:true});
+  await flush();ui.render();
+  assert.match(text(ui.tree),/Урок завершён/);
+  continuation.resolve(next);await flush();ui.render();
+  button(ui.tree,'Следующий урок · Later').onPress();assert.equal(opened[1],next);
+});
+
 test('Spanish lesson uses acknowledged server feedback and lets a failed answer be retried', async () => {
   const calls = [];
   const lesson = {

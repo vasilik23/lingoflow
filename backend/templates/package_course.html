@@ -1,0 +1,54 @@
+{% extends "server_translated_base.html" %}
+{% load i18n %}
+{% block title %}{{ course.localized_title }} · LingoFlow{% endblock %}
+{% block toolbar_title %}<h1>{% if surface == 'today' %}{% translate "Сегодня" %}{% elif surface == 'practice' %}{% translate "Практика" %}{% else %}{% translate "Учиться" %}{% endif %}</h1>{% endblock %}
+{% block content %}
+<div class="lesson-shell" data-course-id="{{ course.id }}">
+  <section class="card lesson-workspace">
+    <p class="eyebrow">{{ course.localized_title }} · {{ course.level }}</p>
+    {% if unavailable %}
+      <p role="status">{{ study_mode.copy.learn_progress_unavailable }}</p>
+    {% endif %}
+    {% if lesson %}
+      <h2>{{ lesson.title }}</h2>
+      {% if invalid %}<p role="alert">{{ invalid }}</p>{% endif %}
+      {% if result %}
+        <p role="status" data-course-result>{% if result.completion_saved %}{% translate "Урок завершён" %}{% else %}{% translate "Попробовать снова" %}{% endif %}</p>
+        <p>{{ result.explanation }}</p>
+      {% endif %}
+      {% if result.completion_saved %}
+        {% if next_url %}<a class="primary-button" data-next-course-lesson href="{{ next_url }}">{{ study_mode.copy.next_lesson }}</a>
+        {% else %}<a class="primary-button" href="{% url 'learn-hub' %}">{{ study_mode.copy.back_to_lessons }}</a>{% endif %}
+      {% else %}
+        <form method="post">
+          {% csrf_token %}
+          <fieldset class="spanish-reading-question">
+            <legend>{{ lesson.question.prompt }}</legend>
+            {% for option in lesson.question.options %}
+              <label class="spanish-reading-option">
+                <input type="radio" name="selected_index" value="{{ forloop.counter0 }}" required{% if selected == forloop.counter0 %} checked{% endif %}>
+                <span lang="{{ course.learning_language }}">{{ option }}</span>
+              </label>
+            {% endfor %}
+          </fieldset>
+          <button type="submit" class="primary-button">{% translate "Проверить" %}</button>
+        </form>
+      {% endif %}
+    {% elif not unavailable %}
+      {% if surface == "today" and next_lesson %}
+        <h2>{{ next_lesson.title }}</h2>
+        <a class="primary-button" data-study-today-primary href="{{ next_lesson.url }}">{{ study_mode.copy.start }}</a>
+      {% elif surface == "today" %}
+        <p>{{ study_mode.copy.all_done }}</p>
+        <a class="primary-button" href="{% url 'learn-hub' %}">{{ study_mode.copy.back_to_lessons }}</a>
+      {% else %}
+        <ul>
+          {% for activity in activities %}
+            <li><a href="{{ activity.url }}">{{ activity.title }}</a>{% if activity.completed %} · {{ study_mode.copy.completed }}{% endif %}</li>
+          {% endfor %}
+        </ul>
+      {% endif %}
+    {% endif %}
+  </section>
+</div>
+{% endblock %}

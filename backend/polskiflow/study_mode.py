@@ -159,19 +159,26 @@ class StudyModeMiddleware:
 
     def process_view(self, request, view, args, kwargs):
         user = getattr(request, "supabase_user", None)
-        if not user or active_code(user) == "pl":
+        course_code = active_code(user) if user else "pl"
+        if course_code == "pl":
             return None
 
         route = request.resolver_match.url_name
         safe_read = request.method in {"GET", "HEAD"}
         if route in SURFACES and safe_read:
+            from polskiflow.package_courses import registered_package
+
+            if package := registered_package(course_code):
+                from polskiflow.package_course_views import package_surface
+
+                return private(package_surface(request, package, SURFACES[route]))
             interactive = None
             spanish_reading = None
             learn_level = ""
             learn_section = None
             learn_next = None
             practice_view = ""
-            if active_code(user) == "es":
+            if course_code == "es":
                 from polskiflow.spanish_pilot import spanish_study_state
                 state = spanish_study_state(request)
                 if SURFACES[route] == "practice":
