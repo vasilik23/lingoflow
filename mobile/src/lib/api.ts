@@ -70,7 +70,7 @@ export type ActiveBootstrapData = BootstrapData | {
   course_id: 'es';
   profile: { study_language: 'es'; level: string };
   progress: { completed_lesson_count: number };
-  today: { course_id: 'es'; tasks: { id: string; title: string; description: string; activity: CourseLessonRef }[] };
+  today: { course_id: 'es'; due_review_count?: number; tasks: { id: string; title: string; description: string; activity: CourseLessonRef }[] };
 };
 
 export async function loadBootstrap(accessToken: string): Promise<ActiveBootstrapData> {
@@ -143,6 +143,51 @@ export async function gradeSm2Review(wordId: string, quality: Sm2Quality, access
   if (!(expectedReviewedAt === null || (typeof expectedReviewedAt === 'string' && Number.isFinite(Date.parse(expectedReviewedAt))))) throw new Error('Missing review snapshot');
   const result = await apiRequest<{ word_id: string; quality: Sm2Quality; next_review_date: string }>(`/api/v1/me/sm2/${encodeURIComponent(wordId)}/review/`, accessToken, { quality, expected_reviewed_at: expectedReviewedAt }, 'POST');
   if (result.word_id !== wordId || result.quality !== quality || !/^\d{4}-\d{2}-\d{2}$/.test(result.next_review_date)) throw new Error('Invalid review acknowledgement');
+  return result;
+}
+
+export type ReviewCourse = 'pl' | 'es';
+export type CourseProgressSummary = {
+  completed_lesson_count: number;
+  completed_reading_count?: number;
+  completed_drill_count?: number;
+};
+type CourseReviewBase = { id: string; prompt: string; answer: string; context: string };
+export type CourseReviewCard = CourseReviewBase & (
+  | { course_id: 'pl'; reviewed_at: string | null; due_on: string | null }
+  | { course_id: 'es'; reviewed_on: string | null; due_on: string }
+);
+export type CourseProgressSnapshot = {
+  course_id: ReviewCourse; progress: CourseProgressSummary; cards: CourseReviewCard[]; due_count: number;
+};
+const simpleDate = (value: unknown) => typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value);
+export async function loadCourseProgress(accessToken: string, course: 'active' | ReviewCourse = 'active'): Promise<CourseProgressSnapshot> {
+  const snapshot = await apiRequest<CourseProgressSnapshot>(`/api/v1/courses/${course}/progress/`, accessToken);
+  if (!snapshot?.progress || !['pl', 'es'].includes(snapshot.course_id)
+      || (course !== 'active' && course !== snapshot.course_id) || !Array.isArray(snapshot.cards)
+      || snapshot.due_count !== snapshot.cards.length || !Number.isInteger(snapshot.progress.completed_lesson_count)
+      || snapshot.cards.some((card) => !card?.id || typeof card.prompt !== 'string' || typeof card.answer !== 'string'
+        || (snapshot.course_id === 'pl'
+          ? !('reviewed_at' in card && (card.reviewed_at === null || (typeof card.reviewed_at === 'string' && Number.isFinite(Date.parse(card.reviewed_at)))))
+          : !('reviewed_on' in card && simpleDate(card.due_on) && (card.reviewed_on === null || simpleDate(card.reviewed_on)))))) {
+    throw new Error(t("Сервер вернул неполный ответ."));
+  }
+  return { ...snapshot, cards: snapshot.cards.map((card) => ({ ...card, course_id: snapshot.course_id } as CourseReviewCard)) };
+}
+
+export async function gradeCourseReview(card: CourseReviewCard, quality: Sm2Quality | 'recalled', accessToken: string) {
+  if (card.course_id === 'pl') {
+    if (quality === 'recalled') throw new Error('Invalid Polish review rating');
+    return gradeSm2Review(card.id, quality, accessToken, card.reviewed_at);
+  }
+  if (quality !== 'hard' && quality !== 'recalled') throw new Error('Invalid Spanish review rating');
+  const result = await apiRequest<{ activity: CourseLessonRef; reviewed_on: string; next_review_date: string }>(
+    `/api/v1/courses/es/activities/${encodeURIComponent(card.id)}/review/`, accessToken,
+    { rating: quality, expected_due_on: card.due_on, expected_reviewed_on: card.reviewed_on }, 'POST',
+  );
+  if (result?.activity?.course_id !== 'es' || result.activity.activity_id !== card.id
+      || !simpleDate(result.reviewed_on) || !simpleDate(result.next_review_date)
+      || result.next_review_date <= result.reviewed_on) throw new Error('Invalid Spanish review acknowledgement');
   return result;
 }
 

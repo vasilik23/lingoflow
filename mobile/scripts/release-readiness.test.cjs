@@ -84,7 +84,7 @@ test('ListeningScreen hides transcript and fragment text by default and resets o
   assert(button(h.tree, 'Показать текст'));
 });
 
-test('PracticeScreen exposes SM-2 Review card wired to review section', async () => {
+test('PracticeScreen exposes course progress and review', async () => {
   const opened = [];
   const h = harness(path.join(__dirname, '../src/components/PracticeScreen.tsx'), {
     '../lib/api': {loadPracticePreferences: async () => ({preferences: {exclude_remote_work: false}, configured: false, recommendation: null})},
@@ -92,8 +92,8 @@ test('PracticeScreen exposes SM-2 Review card wired to review section', async ()
   h.render({session: {access_token: 'tok'}, colors: {}, onClose() {}, onOpen: id => opened.push(id)}, h.exports.PracticeScreen);
   await flush(); h.render();
 
-  const reviewCard = nodes(h.tree).find(n => n.type === 'Pressable' && text(n).includes('Повторение слов'));
-  assert(reviewCard, 'Expected Повторение слов card in PracticeScreen');
+  const reviewCard = nodes(h.tree).find(n => n.type === 'Pressable' && text(n).includes('Прогресс и повторения'));
+  assert(reviewCard, 'Expected Прогресс и повторения card in PracticeScreen');
   reviewCard.props.onPress();
   assert.deepEqual(opened, ['review']);
 });

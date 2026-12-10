@@ -329,3 +329,17 @@ test('Polish choice uses course dialogue, but mediation sequence keeps its exist
     ['https://example.test/api/v1/interaction/sequence/answer/',{block_ids:['a','b']},'Bearer token'],
   ]);
 });
+
+test('Spanish Today opens the pinned Spanish review queue even when there is no next lesson', async () => {
+  const courses=[];
+  const ui=harness(component('TodayScreen'),{'../lib/api':{
+    loadBootstrap:async()=>({course_id:'es',profile:{study_language:'es',level:'A2'},
+      progress:{completed_lesson_count:11},today:{tasks:[],due_review_count:2}}),
+    loadLatestDraft(){throw new Error('Spanish does not use a Polish draft');},
+  }});
+  ui.render({session:{access_token:'token'},colors:{},onOpenReview:course=>courses.push(course)},ui.exports.TodayScreen);
+  await flush();ui.render();
+  button(ui.tree,'Повторить · 2').onPress();
+  assert.deepEqual(courses,['es']);
+  assert.match(text(ui.tree),/Пройдено уроков: 11/);
+});
