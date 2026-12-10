@@ -120,22 +120,38 @@ def package_lesson(request, course_id, activity_id):
     if rows is None:
         return render(request, "package_course.html", {"unavailable": True, "course": course}, status=503)
     context = {"course": course, "lesson": _detail(course, activity_id, rows, web=True)}
+    question = context["lesson"]["question"]
+    locale = (get_language() or "ru").split("-", 1)[0]
+    labels = {
+        "ru": ("Обычный темп", "Медленный темп", "Твоя фраза", "Доступные части"),
+        "pl": ("Normalne tempo", "Wolne tempo", "Twoje zdanie", "Dostępne części"),
+        "en": ("Normal speed", "Slow speed", "Your sentence", "Available parts"),
+    }
+    context["audio_normal_label"], context["audio_slow_label"], context["order_selected_label"], context["order_bank_label"] = labels.get(locale, labels["ru"])
     status = 200
     if request.method == "POST":
         if limited := _mutation_rate_limit(request, "answer"):
             return limited
-        question = context["lesson"]["question"]
         try:
-            if question.get("typed"):
+            if parts := question.get("parts"):
+                values = request.POST.getlist("token_order")
+                positions = {str(i) for i in range(len(parts))}
+                if len(values) == len(parts):
+                    context["submitted_order"] = [int(value) if value in positions else None for value in values]
+                if (len(values) != len(parts) or any(value not in positions for value in values)
+                        or {"answer", "selected_index"} & request.POST.keys()):
+                    raise InvalidChoice
+                payload = {"token_order": [int(value) for value in values]}
+            elif question.get("typed"):
                 answers = request.POST.getlist("answer")
-                if len(answers) != 1 or "selected_index" in request.POST:
+                if len(answers) != 1 or {"selected_index", "token_order"} & request.POST.keys():
                     raise InvalidChoice
                 payload = {"answer": answers[0]}
                 if len(answers[0]) <= question["max_length"]:
                     context["submitted_answer"] = answers[0]
             else:
                 selected = request.POST.getlist("selected_index")
-                if (len(selected) != 1 or "answer" in request.POST
+                if (len(selected) != 1 or {"answer", "token_order"} & request.POST.keys()
                         or selected[0] not in {str(i) for i in range(len(question["options"]))}):
                     raise InvalidChoice
                 payload = {"position": 0, "selected_index": int(selected[0])}
@@ -143,12 +159,20 @@ def package_lesson(request, course_id, activity_id):
             result = _run_answer(request, course, activity_id, payload, web=True)
         except InvalidChoice:
             status = 400
-            locale = (get_language() or "ru").split("-", 1)[0]
-            messages = ({
-                "ru": "Введи короткий ответ.", "pl": "Wpisz krótką odpowiedź.", "en": "Enter a short answer.",
-            } if question.get("typed") else {
-                "ru": "Выбери один вариант.", "pl": "Wybierz jedną odpowiedź.", "en": "Choose one answer.",
-            })
+            if question.get("parts"):
+                messages = {
+                    "ru": "Используй каждую часть фразы один раз.",
+                    "pl": "Użyj każdej części zdania raz.",
+                    "en": "Use each phrase part exactly once.",
+                }
+            elif question.get("typed"):
+                messages = {
+                    "ru": "Введи короткий ответ.", "pl": "Wpisz krótką odpowiedź.", "en": "Enter a short answer.",
+                }
+            else:
+                messages = {
+                    "ru": "Выбери один вариант.", "pl": "Wybierz jedną odpowiedź.", "en": "Choose one answer.",
+                }
             context["invalid"] = messages.get(locale, messages["ru"])
         else:
             if result is None:
@@ -160,6 +184,8 @@ def package_lesson(request, course_id, activity_id):
                     done = course.completed(rows, web=True) | {activity_id}
                     next_id = course.next_id(done, after=activity_id, web=True)
                     context["next_url"] = _lesson_url(course.id, next_id) if next_id else ""
+    if parts := question.get("parts"):
+        context["order_slots"] = context.pop("submitted_order", [None] * len(parts))
     return render(request, "package_course.html", context, status=status)
 
 

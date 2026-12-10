@@ -1,5 +1,9 @@
 {% extends "server_translated_base.html" %}
-{% load i18n %}
+{% load i18n static %}
+{% block page_styles %}
+  {{ block.super }}
+  {% if lesson.question.audio or lesson.question.parts %}<link rel="stylesheet" href="{% static 'polskiflow/package-drills.css' %}?shell={{ pwa_shell_version }}">{% endif %}
+{% endblock %}
 {% block title %}{{ course.localized_title }} · LingoFlow{% endblock %}
 {% block toolbar_title %}<h1>{% if surface == 'today' %}{% translate "Сегодня" %}{% elif surface == 'practice' %}{% translate "Практика" %}{% else %}{% translate "Учиться" %}{% endif %}</h1>{% endblock %}
 {% block content %}
@@ -16,6 +20,19 @@
           {% for paragraph in lesson.question.paragraphs %}<p>{{ paragraph }}</p>{% endfor %}
         </div>
       {% endif %}
+      {% if lesson.question.audio %}
+        <div class="package-drill-audio" data-package-audio>
+          <div><span id="package-audio-normal">{{ audio_normal_label }}</span>
+            <audio controls preload="none" aria-labelledby="package-audio-normal" src="{% static lesson.question.audio.normal %}"></audio>
+          </div>
+          {% if lesson.question.audio.slow %}
+          <div><span id="package-audio-slow">{{ audio_slow_label }}</span>
+            <audio controls preload="none" aria-labelledby="package-audio-slow" src="{% static lesson.question.audio.slow %}"></audio>
+          </div>
+          {% endif %}
+        </div>
+        <p class="study-phrase-selection package-listening-line" lang="{{ course.learning_language }}">{{ lesson.question.gap.0 }}<strong>____</strong>{{ lesson.question.gap.1 }}</p>
+      {% endif %}
       {% if invalid %}<p role="alert" id="package-answer-error">{{ invalid }}</p>{% endif %}
       {% if result %}
         <p role="status" data-course-result>{% if result.completion_saved %}{% translate "Урок завершён" %}{% else %}{% translate "Попробовать снова" %}{% endif %}</p>
@@ -27,7 +44,9 @@
       {% else %}
         <form method="post">
           {% csrf_token %}
-          {% if lesson.question.typed %}
+          {% if lesson.question.parts %}
+            {% include "partials/package_phrase_builder.html" %}
+          {% elif lesson.question.typed %}
             <label class="typed-answer" for="package-text-answer">
               <span>{{ lesson.question.prompt }}</span>
               <input id="package-text-answer" type="text" name="answer" lang="{{ course.learning_language }}" value="{{ submitted_answer }}" maxlength="{{ lesson.question.max_length }}" autocomplete="off" autocapitalize="none" spellcheck="false" required{% if invalid %} aria-invalid="true" aria-describedby="package-answer-error"{% endif %}>
@@ -63,4 +82,8 @@
     {% endif %}
   </section>
 </div>
+{% endblock %}
+{% block scripts %}
+  {{ block.super }}
+  {% if lesson.question.audio or lesson.question.parts %}<script src="{% static 'polskiflow/package-drills.js' %}?shell={{ pwa_shell_version }}" defer></script>{% endif %}
 {% endblock %}

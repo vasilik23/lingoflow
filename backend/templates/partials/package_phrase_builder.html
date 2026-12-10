@@ -1,0 +1,32 @@
+{% load i18n %}
+<fieldset class="spanish-reading-question" data-package-phrase {% if invalid %}aria-describedby="package-answer-error"{% endif %}>
+  <legend>{{ lesson.question.prompt }}</legend>
+  <div data-package-order-fallback class="package-order-fallback">
+    {% for selection in order_slots %}
+      <label class="typed-answer">
+        <span>{{ order_selected_label }} · {{ forloop.counter }}</span>
+        <select name="token_order" lang="{{ course.learning_language }}" required>
+          <option value="">—</option>
+          {% for part in lesson.question.parts %}
+            <option value="{{ forloop.counter0 }}"{% if selection == forloop.counter0 %} selected{% endif %}>{{ part }}</option>
+          {% endfor %}
+        </select>
+      </label>
+    {% endfor %}
+  </div>
+  <div data-package-order-picker hidden>
+    <div class="study-phrase-area">
+      <strong id="package-order-selected">{{ order_selected_label }}</strong>
+      <div class="study-phrase-parts study-phrase-selection" role="group" aria-labelledby="package-order-selected" data-package-order-selected></div>
+    </div>
+    <div class="study-phrase-area">
+      <strong id="package-order-bank">{{ order_bank_label }}</strong>
+      <div class="study-phrase-parts" role="group" aria-labelledby="package-order-bank" data-package-order-bank>
+        {% for part in lesson.question.parts %}
+          <button type="button" class="compact-button secondary" data-package-part="{{ forloop.counter0 }}" lang="{{ course.learning_language }}" aria-pressed="false">{{ part }}</button>
+        {% endfor %}
+      </div>
+    </div>
+    <button type="button" class="compact-button secondary" data-package-order-reset>{% translate "Сбросить" %}</button>
+  </div>
+</fieldset>

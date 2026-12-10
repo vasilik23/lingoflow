@@ -53,3 +53,23 @@ in its completion count and continuation, and serves neither new format.
 The test-only registration is still scoped to the test process. No new
 production course, database migration, app build, reading audio or drills
 are enabled by this step.
+
+## Web extension: listening and phrase assembly
+
+The mixed test fixture has two additional catalogue activities:
+
+- `listening_gap` links to an existing lesson and uses the catalogue’s
+  recorded `normal` and optional `slow` audio. Its `web_text` entry contains a
+  two-part `gap`, accepted answers, and a translated retry hint. The form
+  contains the gap, never the missing word or transcript before success.
+- `phrase_builder` links to an existing lesson. Its `web_order` entry contains
+  parts in display order, their correct zero-based permutation, and translated
+  instructions and feedback. The correct order is not sent to the browser.
+  Tap or press the tiles to order them; if JavaScript is unavailable, the
+  same form works through labelled position selectors.
+
+Both use the same confirmed, course-and-owner-scoped completion as the other
+web activities. A retry preserves the typed answer or tile order. Native
+endpoints ignore these activities. The short Italian MP3s are synthetic
+test-only samples rendered locally with eSpeak NG; the slower version uses
+FFmpeg pitch-preserving tempo adjustment. No new course is registered.

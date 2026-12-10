@@ -13,6 +13,7 @@ from django.utils.translation import get_language
 
 from polskiflow.domain.choice_answers import InvalidChoice, grade_choice
 from polskiflow.domain.lesson_continuation import continuation, material
+from polskiflow.domain.phrase_order import InvalidPhraseOrder, grade_phrase_order
 from polskiflow.domain.today_activity import lesson_activity
 from polskiflow.domain.unified_catalog import CatalogError, CourseCatalog, INTERFACE_LOCALES
 
@@ -36,7 +37,7 @@ def _localized(value):
 class PackageCourse:
     def __init__(self, value):
         if (not isinstance(value, dict) or not {"catalog", "choices"} <= value.keys()
-                or set(value) - {"catalog", "choices", "web_text"}):
+                or set(value) - {"catalog", "choices", "web_text", "web_order"}):
             raise CatalogError("Runtime package requires a catalogue and choice content")
         self.catalog = CourseCatalog(value["catalog"])
         catalogue = self.catalog.as_dict()
@@ -56,20 +57,27 @@ class PackageCourse:
                 or any(not _STORAGE_ID.fullmatch(item["activity_id"]) for item in activities)):
             raise CatalogError("Runtime activities require unique source IDs and compatible storage IDs")
         choices, web_text = value["choices"], value.get("web_text", {})
-        if (not isinstance(choices, dict) or not choices or not isinstance(web_text, dict)
-                or choices.keys() & web_text.keys() or (choices.keys() | web_text.keys()) != sources):
-            raise CatalogError("Choice and web text content must match distinct catalogue source IDs")
+        web_order = value.get("web_order", {})
+        groups = (choices, web_text, web_order)
+        if not all(isinstance(group, dict) for group in groups) or not choices:
+            raise CatalogError("Runtime package requires choice content")
+        declared = set().union(*groups)
+        if declared != sources or sum(map(len, groups)) != len(declared):
+            raise CatalogError("Choice and web content must match distinct catalogue source IDs")
         self._native_ids = tuple(
             item["activity_id"] for item in activities if item["source_id"] in choices
         )
         for item in activities:
-            source = item["source_id"]
-            reading = item["kind"] == "reading"
-            quiz = item["kind"] == "lesson" and item["mode"] == "quiz"
-            if (source in choices and not quiz) or (source in web_text and not (quiz or reading)):
+            source, kind = item["source_id"], item["kind"]
+            quiz = kind == "lesson" and item["mode"] == "quiz"
+            if source in choices and quiz:
+                continue
+            if source in web_text and (quiz or kind in {"reading", "listening_gap"}):
+                self._validate_web_text(web_text[source], kind=kind)
+            elif source in web_order and kind == "phrase_builder":
+                self._validate_order(web_order[source])
+            else:
                 raise CatalogError("Unsupported runtime activity format")
-            if source in web_text:
-                self._validate_web_text(web_text[source], reading=reading)
         for choice in choices.values():
             if not isinstance(choice, dict) or set(choice) != {"prompt", "options", "correct_index", "explanation"}:
                 raise CatalogError("Choice requires a prompt, choices, correct index and explanation")
@@ -84,10 +92,16 @@ class PackageCourse:
                 raise CatalogError("Choice has an invalid correct index") from exc
         self._choices = deepcopy(choices)
         self._web_text = deepcopy(web_text)
+        self._web_order = deepcopy(web_order)
 
     @staticmethod
-    def _validate_web_text(content, *, reading):
-        fields = {"prompt", "answers", "explanation"} | ({"paragraphs"} if reading else set())
+    def _validate_web_text(content, *, kind):
+        fields = {"prompt", "answers", "explanation"}
+        if kind == "reading":
+            fields.add("paragraphs")
+        elif kind == "listening_gap":
+            fields.update(("gap", "retry"))
+
         if (not isinstance(content, dict) or set(content) != fields
                 or not _translation(content["prompt"]) or not _translation(content["explanation"])):
             raise CatalogError("Web text requires translated prompt and explanation")
@@ -96,39 +110,84 @@ class PackageCourse:
                 or any(not isinstance(text, str) or not text.strip() or len(text) > WEB_ANSWER_LIMIT
                        for text in answers)):
             raise CatalogError("Web text requires one to eight short accepted answers")
-        if reading:
+        if kind == "reading":
             paragraphs = content["paragraphs"]
             if (not isinstance(paragraphs, list) or not 1 <= len(paragraphs) <= 10
                     or any(not isinstance(text, str) or not text.strip() or len(text) > 1500
                            for text in paragraphs)):
                 raise CatalogError("Reading requires one to ten nonempty paragraphs")
 
+        if kind == "listening_gap":
+            gap = content["gap"]
+            if (not isinstance(gap, list) or len(gap) != 2 or not all(
+                    isinstance(piece, str) and len(piece) <= 160 for piece in gap
+                ) or not any(piece.strip() for piece in gap) or not _translation(content["retry"])):
+                raise CatalogError("Listening requires a sentence gap and translated retry hint")
+
+    @staticmethod
+    def _validate_order(content):
+        if (not isinstance(content, dict)
+                or set(content) != {"prompt", "parts", "order", "explanation", "retry"}
+                or not all(_translation(content[field]) for field in ("prompt", "explanation", "retry"))):
+            raise CatalogError("Phrase builder requires parts, order and translated feedback")
+        parts, order = content["parts"], content["order"]
+        if (not isinstance(parts, list) or not 2 <= len(parts) <= 8
+                or any(not isinstance(part, str) or not part.strip() or len(part) > 80 for part in parts)):
+            raise CatalogError("Phrase builder requires two to eight short parts")
+        try:
+            grade_phrase_order(parts, order, "")
+        except InvalidPhraseOrder as exc:
+            raise CatalogError("Phrase order must use each part exactly once") from exc
+        if grade_phrase_order(parts, list(range(len(parts))), " ".join(parts[i] for i in order)):
+            raise CatalogError("Phrase builder parts must be displayed out of order")
+
     def supports_native(self, activity_id):
         return activity_id in self._native_ids
 
     def web_question(self, activity_id):
-        item = self._web_text.get(self.activities[activity_id]["source_id"])
+        activity = self.activities[activity_id]
+        source = activity["source_id"]
+        ordering = self._web_order.get(source)
+        if ordering is not None:
+            return {"prompt": _localized(ordering["prompt"]), "parts": tuple(ordering["parts"])}
+        item = self._web_text.get(source)
         if item is None:
             return self.question(activity_id)
-        return {
+        question = {
             "prompt": _localized(item["prompt"]), "typed": True,
             "paragraphs": tuple(item.get("paragraphs", ())), "max_length": WEB_ANSWER_LIMIT,
         }
+        if activity["kind"] == "listening_gap":
+            question.update(audio=dict(activity["audio"]), gap=tuple(item["gap"]))
+        return question
 
     def evaluate_web(self, activity_id, payload):
-        item = self._web_text.get(self.activities[activity_id]["source_id"])
-        if item is None:
+        source = self.activities[activity_id]["source_id"]
+        ordering = self._web_order.get(source)
+        item = self._web_text.get(source)
+        if ordering is not None:
+            if set(payload) != {"token_order"}:
+                raise InvalidChoice("invalid_token_order")
+            parts = ordering["parts"]
+            try:
+                correct = grade_phrase_order(parts, payload["token_order"],
+                                             " ".join(parts[index] for index in ordering["order"]))
+            except InvalidPhraseOrder as exc:
+                raise InvalidChoice("invalid_token_order") from exc
+            item = ordering
+        elif item is not None:
+            answer = payload.get("answer")
+            if (set(payload) != {"answer"} or not isinstance(answer, str) or not answer.strip()
+                    or len(answer) > WEB_ANSWER_LIMIT):
+                raise InvalidChoice("invalid_text_answer")
+            correct = self.catalog.rules.accepts_text(answer, *item["answers"])
+        else:
             return self.evaluate(activity_id, payload)
-        answer = payload.get("answer")
-        if (set(payload) != {"answer"} or not isinstance(answer, str) or not answer.strip()
-                or len(answer) > WEB_ANSWER_LIMIT):
-            raise InvalidChoice("invalid_text_answer")
         return {
             "activity": lesson_activity(self.id, activity_id),
-            "correct": self.catalog.rules.accepts_text(answer, *item["answers"]),
-            "explanation": _localized(item["explanation"]),
+            "correct": correct,
+            "explanation": _localized(item["explanation"] if correct else item.get("retry", item["explanation"])),
         }
-
 
     @property
     def localized_title(self):
