@@ -1,10 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
 import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import type { Session } from '@supabase/supabase-js';
-import { completeSpanishInteractive, loadLessonContinuation, loadSpanishInteractive, type NextCourseMaterial, type SpanishInteractive } from '../lib/api';
+import { checkSpanishPhrase, completeSpanishInteractive, loadLessonContinuation, loadSpanishInteractive, type NextCourseMaterial, type SpanishInteractive } from '../lib/api';
 import { playAudioOrSpeech, stopPlayback } from '../lib/audio';
 import { t } from '../lib/locale';
 import { RequestGate } from '../lib/request-gate';
+import { PhraseBuilder } from './PhraseBuilder';
 import type { Colors } from '../theme';
 
 const exerciseKey = (exercise: SpanishInteractive) => `${exercise.lesson_id}:${exercise.kind}`;
@@ -54,6 +55,7 @@ export function SpanishInteractiveScreen({ session, colors, onClose, initialExer
 
 export function Exercise({ exercise, session, colors, onSaved, onOpenReading }: Omit<ScreenProps, 'onClose'> & { exercise: SpanishInteractive; onSaved: () => void; onOpenReading?: (target: NextCourseMaterial) => void }) {
   const [order, setOrder] = useState<number[]>([]);
+  const [phraseFeedback, setPhraseFeedback] = useState('');
   const [choice, setChoice] = useState<number | null>(null);
   const [nodeId, setNodeId] = useState('start');
   const [result, setResult] = useState<'success' | 'miss' | null>(null);
@@ -84,8 +86,23 @@ export function Exercise({ exercise, session, colors, onSaved, onOpenReading }: 
   }, [saved, correct, canOpenReading, exercise.lesson_id, session.access_token]);
 
   function reset() {
-    setOrder([]); setChoice(null); setNodeId('start'); setResult(null); setStatus('idle');
+    setOrder([]); setPhraseFeedback(''); setChoice(null); setNodeId('start'); setResult(null); setStatus('idle');
     setReading(null); setAudioFailed(false); stopPlayback();
+  }
+  async function checkPhrase() {
+    if (exercise.kind !== 'phrase_builder' || correct || order.length !== exercise.payload.parts.length) return;
+    const ticket = requests.begin();
+    if (ticket === null) return;
+    setStatus('saving');
+    try {
+      const feedback = await checkSpanishPhrase(exercise.lesson_id, order, session.access_token);
+      if (!requests.isCurrent(ticket)) return;
+      setPhraseFeedback(feedback.explanation);
+      setResult(feedback.correct ? 'success' : 'miss');
+      setStatus('idle');
+      if (feedback.correct) { setSaved(true); onSaved(); }
+    } catch { if (requests.isCurrent(ticket)) setStatus('failed'); }
+    finally { requests.finish(ticket); }
   }
   async function save() {
     if (!correct || saved) return;
@@ -105,12 +122,15 @@ export function Exercise({ exercise, session, colors, onSaved, onOpenReading }: 
     <Text style={{ color: colors.text }}>{payload.title}</Text>
     <Text style={{ color: colors.muted }}>{exercise.kind === 'roleplay' ? exercise.payload.goal : payload.instructions}</Text>
     {exercise.kind === 'phrase_builder' && <>
-      <View style={styles.row}>{order.map((index) => <Choice key={index} label={exercise.payload.parts.find(([id]) => id === index)?.[1] ?? ''} colors={colors} disabled={correct}
-        onPress={() => { setResult(null); setOrder((current) => current.filter((value) => value !== index)); }} />)}</View>
-      <View style={styles.row}>{exercise.payload.parts.filter(([index]) => !order.includes(index)).map(([index, part]) => <Choice key={index} label={part} colors={colors}
-        onPress={() => { setResult(null); setOrder((current) => current.includes(index) ? current : [...current, index]); }} />)}</View>
-      <Choice label={t('Проверить')} colors={colors} disabled={correct || order.length !== exercise.payload.parts.length}
-        onPress={() => setResult(order.every((value, index) => value === index) ? 'success' : 'miss')} />
+      <PhraseBuilder parts={exercise.payload.parts.map(([, part]) => part)} order={order} colors={colors}
+        disabled={correct || status === 'saving'} onToggle={(index) => {
+          setResult(null);
+          setPhraseFeedback('');
+          setStatus('idle');
+          setOrder((current) => current.includes(index) ? current.filter((value) => value !== index) : [...current, index]);
+        }} />
+      <Choice label={t('Проверить')} colors={colors} disabled={correct || status === 'saving' || order.length !== exercise.payload.parts.length}
+        onPress={() => { void checkPhrase(); }} />
     </>}
     {exercise.kind === 'listening_gap' && <>
       <Choice label={t('Слушать')} colors={colors} onPress={() => {
@@ -129,11 +149,11 @@ export function Exercise({ exercise, session, colors, onSaved, onOpenReading }: 
       {node.choices.map((item) => <Choice key={item.label} label={item.label} colors={colors} onPress={() => setNodeId(item.target)} />)}
       {node.result && <Text accessibilityLiveRegion="polite" style={{ color: colors.text }}>{flow?.results[node.result]}</Text>}
     </>}
-    {result && <Text accessibilityLiveRegion="polite" style={{ color: colors.text }}>{correct ? payload.correct : payload.wrong}</Text>}
-    {correct && !saved && <Choice label={t('Сохранить результат')} colors={colors} disabled={status === 'saving'} onPress={() => void save()} />}
+    {result && <Text accessibilityLiveRegion="polite" style={{ color: colors.text }}>{exercise.kind === 'phrase_builder' ? phraseFeedback : correct ? payload.correct : payload.wrong}</Text>}
+    {exercise.kind !== 'phrase_builder' && correct && !saved && <Choice label={t('Сохранить результат')} colors={colors} disabled={status === 'saving'} onPress={() => void save()} />}
     {correct && saved && <Text accessibilityLiveRegion="polite" style={{ color: colors.success }}>{t('Задание выполнено.')}</Text>}
     {correct && saved && reading && onOpenReading && <Choice label={`${t("К чтению")} · ${reading.title}`} colors={colors} onPress={() => onOpenReading(reading)} />}
-    {status === 'failed' && <Text accessibilityRole="alert" style={{ color: colors.danger }}>{t('Не удалось сохранить результат.')}</Text>}
+    {status === 'failed' && <Text accessibilityRole="alert" style={{ color: colors.danger }}>{t(exercise.kind === 'phrase_builder' ? 'Не удалось проверить ответ. Попробуйте снова.' : 'Не удалось сохранить результат.')}</Text>}
     <Choice label={t('Начать заново')} colors={colors} disabled={status === 'saving'} onPress={reset} />
   </>;
 }

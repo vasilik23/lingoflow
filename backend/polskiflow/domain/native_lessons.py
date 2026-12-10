@@ -5,6 +5,7 @@ from dataclasses import dataclass
 
 from polskiflow.content import flashcards, grammar, quiz, task
 from polskiflow.domain.choice_answers import InvalidChoice, grade_choice
+from polskiflow.domain.phrase_order import InvalidPhraseOrder, grade_phrase_order
 
 
 @dataclass(frozen=True)
@@ -61,13 +62,13 @@ def evaluate_native_answer(lesson_id: str, position: int, payload: dict) -> dict
     if _is_builder(question, lesson.metadata["kind"]):
         if set(payload) != {"position", "token_order"}:
             raise NativeLessonError("invalid_payload")
-        order = payload["token_order"]
         tokens = _builder_tokens(question, lesson_id, position)
-        if not isinstance(order, list) or any(isinstance(item, bool) or not isinstance(item, int) for item in order) or sorted(order) != list(range(len(tokens))):
-            raise NativeLessonError("invalid_token_order")
-        answer = " ".join(tokens[index] for index in order)
         correct_sentence = question["options"][correct_index]
-        return {"correct": answer == correct_sentence, "correct_sentence": correct_sentence, "explanation": explanation}
+        try:
+            correct = grade_phrase_order(tokens, payload["token_order"], correct_sentence)
+        except InvalidPhraseOrder as error:
+            raise NativeLessonError(str(error)) from error
+        return {"correct": correct, "correct_sentence": correct_sentence, "explanation": explanation}
     if set(payload) != {"position", "selected_index"}:
         raise NativeLessonError("invalid_payload")
     try:

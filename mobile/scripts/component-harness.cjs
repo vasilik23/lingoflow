@@ -36,6 +36,7 @@ function harness(filename, mocks = {}) {
         t: value => value, uiLanguage: () => 'ru',
         format: (value, ...args) => value.replace(/\{(\d+)\}/g, (_, index) => String(args[index])),
       };
+      if (name === './PhraseBuilder') return harness(require('node:path').join(require('node:path').dirname(filename), 'PhraseBuilder.tsx')).exports;
       if (name === './src/components/ExamB1Screen') return {ExamB1Screen: 'ExamB1Screen', ExamGrammarScreen: 'ExamGrammarScreen'};
       if (name === './src/components/SpanishInteractiveScreen') return {SpanishInteractiveScreen: 'SpanishInteractiveScreen'};
       throw Error('Unmocked module: ' + name);

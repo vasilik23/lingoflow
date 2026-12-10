@@ -6,6 +6,7 @@ from functools import partial, wraps
 import json
 import re
 
+from django.conf import settings
 from django.http import JsonResponse
 from django.utils import timezone
 from django.views.decorators.csrf import csrf_exempt
@@ -32,7 +33,7 @@ from polskiflow.domain.achievements import build_achievements
 from polskiflow.domain.api_rate_limit import consume_api_mutation
 from polskiflow.domain.openapi_v1 import build_openapi_v1
 from polskiflow.domain.native_lessons import NativeLessonError, build_native_lesson
-from polskiflow.domain.course_answers import evaluate_course_answer
+from polskiflow.domain.course_answers import evaluate_course_answer, is_spanish_phrase_activity
 from polskiflow.domain.today_activity import lesson_activity
 from polskiflow.spanish_today_api import spanish_today_snapshot
 from polskiflow.study_review_store import load_study_rows
@@ -249,12 +250,26 @@ def native_lesson_answer_v1(request, lesson_id, course_id="pl"):
         return _error_response("invalid_json", "Request body must be valid JSON", 400)
     if not isinstance(payload, dict):
         return _error_response("validation_error", "Request body must be an object", 400)
+    spanish_phrase = course_id == "es" and is_spanish_phrase_activity(lesson_id)
+    if spanish_phrase and not settings.SPANISH_CAFE_PILOT_OPEN_TO_LEARNERS:
+        return _error_response("lesson_not_found", "Active exercise was not found", 404)
     try:
         evaluation = evaluate_course_answer(course_id, lesson_id, payload)
     except NativeLessonError as error:
         if str(error) == "lesson_not_found":
             return _error_response("lesson_not_found", "Active lesson was not found", 404)
         return _error_response("validation_error", str(error), 400)
+    if spanish_phrase:
+        if evaluation["correct"]:
+            from polskiflow.spanish_pilot import _store_key
+            from polskiflow.study_review_store import finish_study_lesson
+
+            key = _store_key(request)
+            saved = finish_study_lesson(*key, lesson_id, timezone.localdate()) if key else None
+            if not saved or saved.completed_on is None:
+                return _unavailable_response("native-phrase-builder-answer")
+        evaluation["activity"] = {"course_id": "es", "activity_id": lesson_id}
+        evaluation["completion_saved"] = evaluation["correct"]
     return _private_response("native-lesson-answer", evaluation)
 
 

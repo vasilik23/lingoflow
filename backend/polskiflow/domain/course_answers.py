@@ -2,10 +2,39 @@
 
 from polskiflow.domain.choice_answers import InvalidChoice, grade_choice
 from polskiflow.domain.native_lessons import NativeLessonError, evaluate_native_answer
+from polskiflow.domain.phrase_order import InvalidPhraseOrder, grade_phrase_order
 from polskiflow.spanish_lessons import BY_ID, answer_feedback
+
+from polskiflow.spanish_phrase_builder import EXERCISES, phrase_builder_context
+
+_PHRASE_PREFIX = "int-"
+_PHRASE_SUFFIX = "-phrase-builder"
+
+
+def is_spanish_phrase_activity(activity_id: str) -> bool:
+    return activity_id.startswith(_PHRASE_PREFIX) and activity_id.endswith(_PHRASE_SUFFIX)
+
+
+def _evaluate_spanish_phrase(activity_id: str, position: int, payload: dict) -> dict:
+    lesson_id = activity_id[len(_PHRASE_PREFIX):-len(_PHRASE_SUFFIX)]
+    if lesson_id not in BY_ID or lesson_id not in EXERCISES:
+        raise NativeLessonError("lesson_not_found")
+    if type(position) is not int or position != 0:
+        raise NativeLessonError("invalid_position")
+    if set(payload) != {"position", "token_order"}:
+        raise NativeLessonError("invalid_payload")
+    authored, display_order = EXERCISES[lesson_id]
+    try:
+        correct = grade_phrase_order([authored[i] for i in display_order], payload["token_order"], " ".join(authored))
+    except InvalidPhraseOrder as error:
+        raise NativeLessonError(str(error)) from error
+    copy = phrase_builder_context(lesson_id, standalone=True)
+    return {"correct": correct, "explanation": copy["correct" if correct else "wrong"]}
 
 
 def _evaluate_spanish_answer(activity_id: str, position: int, payload: dict) -> dict:
+    if is_spanish_phrase_activity(activity_id):
+        return _evaluate_spanish_phrase(activity_id, position, payload)
     mission = BY_ID.get(activity_id)
     if mission is None:
         raise NativeLessonError("lesson_not_found")

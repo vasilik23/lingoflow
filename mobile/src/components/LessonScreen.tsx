@@ -6,6 +6,7 @@ import type { Session } from '@supabase/supabase-js';
 
 import { checkAnswer, deleteLessonDraft, loadLesson, loadLessonContinuation, saveLessonDraft, saveLessonResult, type AnswerResult, type NativeLesson, type NextCourseMaterial, type TheorySection } from '../lib/api';
 import { createLessonResult, type LessonResultPayload } from '../lib/lesson-result';
+import { PhraseBuilder } from './PhraseBuilder';
 import type { Colors } from '../theme';
 
 export function LessonScreen({ lessonId, stepIndex, score, session, colors, onClose, onOpenNext }: { lessonId: string; stepIndex: number; score: number; session: Session; colors: Colors; onClose: () => void; onOpenNext?: (target: NextCourseMaterial) => void }) {
@@ -52,7 +53,7 @@ export function LessonScreen({ lessonId, stepIndex, score, session, colors, onCl
   const step = lesson.steps[position];
   const stepCount = lesson.steps.length;
   async function submitAnswer() {
-    if (!step || operation.current || feedback) return;
+    if (!step || !answerReady || operation.current || feedback) return;
     operation.current = true;
     const answer = step.type === 'sentence_builder' ? { token_order: tokenOrder } : { selected_index: selected as number };
     setBusy(true); setError('');
@@ -102,7 +103,7 @@ export function LessonScreen({ lessonId, stepIndex, score, session, colors, onCl
     <Action title={t("К плану")} colors={colors} secondary onPress={onClose} />
   </View>;
 
-  const answerReady = step.type === 'sentence_builder' ? tokenOrder.length === (step.tokens?.length || 0) : selected !== null;
+  const answerReady = step.type === 'sentence_builder' ? Boolean(step.tokens?.length && tokenOrder.length === step.tokens.length) : selected !== null;
   const theorySections = normalizeTheorySections(lesson.theory?.sections);
   const hasTheory = Boolean(lesson.theory && (lesson.theory.title || theorySections.length > 0));
   return <ScrollView contentContainerStyle={styles.page}>
@@ -128,7 +129,9 @@ export function LessonScreen({ lessonId, stepIndex, score, session, colors, onCl
       {step.type === 'flashcard' ? <><Text style={[styles.word, { color: colors.text }]}>{step.polish}</Text><Text style={[styles.translation, { color: colors.primary }]}>{step.translation}</Text><Text style={[styles.example, { color: colors.muted }]}>{step.example}</Text><View style={styles.row}><Action title={t("Ещё учу")} colors={colors} grow disabled={busy} secondary onPress={() => advance(false)} /><Action title={t("Знаю")} colors={colors} grow disabled={busy} onPress={() => advance(true)} /></View></>
       : <><Text style={[styles.prompt, { color: colors.text }]}>{step.prompt}</Text>
         {step.type === 'choice' ? step.options?.map((option, index) => <Pressable key={option} disabled={busy || !!feedback} onPress={() => setSelected(index)} style={[styles.option, { borderColor: selected === index ? colors.primary : colors.border, backgroundColor: selected === index ? colors.selected : colors.surface }]}><Text style={{ color: colors.text }}>{option}</Text></Pressable>)
-        : <><View style={styles.tokens}>{step.tokens?.map((token, index) => <Pressable key={`${token}-${index}`} disabled={busy || tokenOrder.includes(index) || !!feedback} onPress={() => setTokenOrder([...tokenOrder, index])} style={[styles.token, { borderColor: colors.border, opacity: tokenOrder.includes(index) ? .35 : 1 }]}><Text style={{ color: colors.text }}>{token}</Text></Pressable>)}</View><Text style={[styles.assembled, { color: colors.text }]}>{tokenOrder.map((index) => step.tokens?.[index]).join(' ') || t("Соберите предложение")}</Text>{!feedback && tokenOrder.length > 0 && <Pressable disabled={busy} onPress={() => setTokenOrder([])}><Text style={{ color: colors.primary }}>{t("Сбросить")}</Text></Pressable>}</>}
+        : <PhraseBuilder parts={step.tokens ?? []} order={tokenOrder} colors={colors} disabled={busy || Boolean(feedback)}
+          onToggle={(index) => setTokenOrder((current) => current.includes(index) ? current.filter((value) => value !== index) : [...current, index])}
+          onReset={() => setTokenOrder([])} />}
         {feedback ? <View accessibilityRole="alert" style={[styles.feedback, { borderColor: feedback.correct ? colors.success : colors.danger }]}><Text style={{ color: feedback.correct ? colors.success : colors.danger, fontWeight: '800' }}>{feedback.correct ? t("Верно") : t("Нужно поправить")}</Text><Text style={{ color: colors.text }}>{feedback.correct_sentence || feedback.explanation}</Text>{feedback.correct_sentence && <Text style={{ color: colors.muted }}>{feedback.explanation}</Text>}<Action title={position + 1 === lesson.steps.length ? t("Завершить") : t("Дальше")} colors={colors} disabled={busy} onPress={() => advance(false)} /></View>
         : <Action title={t("Проверить")} colors={colors} disabled={!answerReady || busy} onPress={submitAnswer} />}</>}
     </View>
@@ -163,5 +166,5 @@ function Action({ title, colors, onPress, secondary = false, disabled = false, g
 const styles = StyleSheet.create({
   center: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: 24, gap: 14 }, page: { padding: 20, paddingBottom: 40, gap: 16 }, top: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }, back: { fontSize: 16, fontWeight: '800', paddingVertical: 8 }, progress: { height: 6, borderRadius: 8 }, progressFill: { height: 6, borderRadius: 8 }, heading: { fontSize: 28, fontWeight: '900' },
   theoryCard: { borderWidth: 1, borderRadius: 18, padding: 16, gap: 12 }, theoryHeader: { flexDirection: 'row', alignItems: 'flex-start', justifyContent: 'space-between', gap: 10 }, theoryHeaderText: { flex: 1, gap: 4 }, theoryEyebrow: { fontSize: 11, fontWeight: '900', letterSpacing: 0.8 }, theoryTitle: { fontSize: 18, fontWeight: '800', lineHeight: 24 }, theoryToggle: { borderWidth: 1, borderRadius: 10, paddingHorizontal: 10, paddingVertical: 7 }, theoryToggleText: { fontSize: 12, fontWeight: '800' }, theorySection: { gap: 4 }, theorySectionTitle: { fontSize: 15, fontWeight: '800', lineHeight: 21 }, theorySectionBody: { fontSize: 14, lineHeight: 21 },
-  card: { borderWidth: 1, borderRadius: 22, padding: 20, gap: 14 }, word: { fontSize: 36, fontWeight: '900', textAlign: 'center' }, translation: { fontSize: 21, fontWeight: '800', textAlign: 'center' }, example: { fontSize: 16, lineHeight: 24, textAlign: 'center' }, prompt: { fontSize: 21, lineHeight: 29, fontWeight: '800' }, option: { borderWidth: 2, borderRadius: 14, minHeight: 50, padding: 14, justifyContent: 'center' }, row: { flexDirection: 'row', gap: 10, marginTop: 8 }, action: { minHeight: 48, paddingHorizontal: 18, borderWidth: 1, borderRadius: 14, alignItems: 'center', justifyContent: 'center' }, feedback: { borderWidth: 1, borderRadius: 14, padding: 14, gap: 8 }, tokens: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 }, token: { borderWidth: 1, borderRadius: 10, padding: 10 }, assembled: { minHeight: 48, fontSize: 17, lineHeight: 24, fontWeight: '700' }, doneEmoji: { fontSize: 52 },
+  card: { borderWidth: 1, borderRadius: 22, padding: 20, gap: 14 }, word: { fontSize: 36, fontWeight: '900', textAlign: 'center' }, translation: { fontSize: 21, fontWeight: '800', textAlign: 'center' }, example: { fontSize: 16, lineHeight: 24, textAlign: 'center' }, prompt: { fontSize: 21, lineHeight: 29, fontWeight: '800' }, option: { borderWidth: 2, borderRadius: 14, minHeight: 50, padding: 14, justifyContent: 'center' }, row: { flexDirection: 'row', gap: 10, marginTop: 8 }, action: { minHeight: 48, paddingHorizontal: 18, borderWidth: 1, borderRadius: 14, alignItems: 'center', justifyContent: 'center' }, feedback: { borderWidth: 1, borderRadius: 14, padding: 14, gap: 8 }, doneEmoji: { fontSize: 52 },
 });
