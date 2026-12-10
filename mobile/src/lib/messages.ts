@@ -263,6 +263,8 @@ export const messages: Readonly<Record<string, readonly [string, string]>> = {
   "Попробовать ещё раз": ["Try again", "Spróbuj ponownie"],
   "Проверить ответы": ["Check answers", "Sprawdź odpowiedzi"],
   "Не удалось проверить ответы. Попробуй ещё раз.": ["Could not check the answers. Try again.", "Nie udało się sprawdzić odpowiedzi. Spróbuj ponownie."],
+  "Послушай запись и ответь на вопросы.": ["Listen to the recording and answer the questions.", "Posłuchaj nagrania i odpowiedz na pytania."],
+  "Обычная скорость": ["Normal speed", "Normalna prędkość"],
   "Слушать": ["Listen","Słuchaj"],
   "Не удалось воспроизвести запись.": ["Could not play the recording.","Nie udało się odtworzyć nagrania."],
   "Сохранить результат": ["Save result","Zapisz wynik"],

@@ -198,6 +198,31 @@ def build_openapi_v1():
                                   **{str(code): error_response for code in (400, 401, 404, 413, 415, 429, 503)}},
                 },
             },
+            "/api/v1/courses/{course_id}/listening/": {
+                "parameters": [
+                    {"name": "course_id", "in": "path", "required": True, "schema": {"type": "string", "enum": ["active", "pl", "es"]}},
+                ],
+                "get": {
+                    "operationId": "getCourseListening",
+                    "summary": "Get listening exercises for the selected or active course without quiz answer keys",
+                    "security": [{"supabaseBearer": []}],
+                    "responses": {"200": _json_response("Course ID and listening exercises"), **private_errors, "404": error_response},
+                },
+            },
+            "/api/v1/courses/{course_id}/activities/{activity_id}/listening/answer/": {
+                "parameters": [
+                    {"name": "course_id", "in": "path", "required": True, "schema": {"type": "string", "enum": ["pl", "es"]}},
+                    {"name": "activity_id", "in": "path", "required": True, "schema": {"type": "string"}},
+                ],
+                "post": {
+                    "operationId": "checkCourseListening",
+                    "summary": "Check a listening choice; save a correct Spanish gap result only",
+                    "security": [{"supabaseBearer": []}],
+                    "requestBody": {"required": True, "content": {"application/json": {"schema": {"$ref": "#/components/schemas/ListeningAnswerRequest"}}}},
+                    "responses": {"200": _json_response("Listening feedback and completion confirmation"),
+                                  **{str(code): error_response for code in (400, 401, 404, 413, 415, 429, 503)}},
+                },
+            },
             "/api/v1/listening/": {
                 "get": {
                     "operationId": "getNativeListeningExercises",

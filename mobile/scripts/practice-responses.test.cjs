@@ -61,3 +61,37 @@ test('writing: switching away and back still invalidates the old check', async()
   const {h,calls}=writer();await flush();h.render();input(h,'Text A');button(h.tree,'Проверить структуру').onPress();button(h.tree,'B1 · B').onPress();h.render();button(h.tree,'B1 · A').onPress();h.render();
   calls[0].resolve(writingResult('A'));await flush();h.render();assert(!nodes(h.tree).some(n=>n.type==='Text'&&text(n).includes('Old review')));assert.equal(nodes(h.tree).find(n=>n.type==='TextInput').props.value,'Text A');
 });
+
+test('shared listening uses the Spanish recording and course, retries a wrong gap, and confirms saved progress', async () => {
+  const calls = [];
+  let audio;
+  const row = {course_id:'es', id:'int-introductions-listening-gap', title:'Introductions', level:'A1',
+    delivery:'device_tts', transcript:'Me llamo Ana.', media:{full:'/normal.mp3', slow:'/slow.mp3'}, fragments:[],
+    questions:[{id:'gap', prompt:'Me llamo ___.', options:['Eva','Ana']}]};
+  const h = fixture('Listening', '../lib/api', {
+    async loadListening(...args) { calls.push(['list', ...args]); return [row]; },
+    async checkListeningAnswer(...args) {
+      calls.push(['answer', ...args]);
+      return {question_id:'gap', correct:args[2]===1, correct_index:args[2]===1?1:null,
+        explanation:args[2]===1?'Correct response':'Try again', completion_saved:args[2]===1};
+    },
+  }, {'../lib/audio': {stopPlayback(){}, playAudioOrSpeech(options){audio=options;return 'piper';}}});
+  await flush(); h.render();
+  assert.deepEqual(calls[0], ['list','fixture-token','active']);
+  const card = nodes(h.tree).find(n => n.type==='Pressable' && text(n).startsWith('Introductions'));
+  card.props.onPress(); h.render();
+  assert(!text(h.tree).includes('Me llamo Ana.'));
+  button(h.tree, 'Медленно').onPress(); h.render();
+  button(h.tree, 'Слушать').onPress();
+  assert.equal(audio.mediaPath,'/slow.mp3');
+  assert.equal(audio.rate,1);
+  assert.equal(audio.language,'es-ES');
+  button(h.tree, 'Eva').onPress(); await flush(); h.render();
+  assert.equal(button(h.tree,'Ana').disabled,false);
+  assert.deepEqual(calls[1], ['answer',row.id,'gap',0,'fixture-token','es']);
+  button(h.tree, 'Ana').onPress(); await flush(); h.render();
+  assert(text(h.tree).includes('Задание выполнено.'));
+  assert.equal(button(h.tree,'Eva').disabled,true);
+  button(h.tree, '‹ Все упражнения').onPress(); h.render();
+  assert(text(h.tree).includes('✓'));
+});
