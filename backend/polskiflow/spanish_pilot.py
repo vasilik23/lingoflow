@@ -831,6 +831,7 @@ def _render(
     followup = _completion_followup(request, lesson) if compact_completion else None
     lesson_bridge = None
     if compact_completion:
+        from polskiflow.course_navigation import ReadingOrigin
         from polskiflow.spanish_interactive import completed_interactive_keys, next_lesson_drill
         from polskiflow.spanish_reading import pending_lesson_reading
 
@@ -838,7 +839,7 @@ def _render(
         if drill:
             lesson_bridge = {**drill, "drill": True}
         else:
-            reading = pending_lesson_reading(request, lesson.id, remote)
+            reading = pending_lesson_reading(request, lesson.id, remote, origin=ReadingOrigin("lesson", lesson.id))
             if reading:
                 lesson_bridge = {"url": reading["url"], "title": reading["label"], "icon": "book"}
     vocab_items = []

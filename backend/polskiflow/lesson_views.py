@@ -16,6 +16,7 @@ from django.views.decorators.http import require_POST
 
 from polskiflow.auth_views import require_browser_user
 from polskiflow.content import flashcards, grammar, lesson_navigation, quiz, reading_texts, task
+from polskiflow.course_navigation import ReadingOrigin, reading_query
 from polskiflow.lesson_reference import lesson_reference
 from polskiflow.progress_store import save_lesson_completion_result
 from polskiflow.lesson_draft_store import delete_lesson_draft, load_lesson_draft, save_lesson_draft
@@ -397,7 +398,10 @@ def _complete(request: HttpRequest, lesson_id: str, score: int, total: int) -> H
     followup = lesson_followup(lesson_task, navigation, score, total, datetime.now(timezone.utc).date())
     if followup['kind'] == 'next':
         topic_id = (navigation or {}).get('topic_id')
-        followup['target'] = next_target(topic_id, lesson_id)
+        target = next_target(topic_id, lesson_id)
+        if target and target["kind"] == "reading":
+            target = {**target, "href": target["href"] + reading_query(origin=ReadingOrigin("topic", topic_id))}
+        followup["target"] = target
         if topic_id and not followup['target'] and not followup['lesson']:
             reading = next((item for item in reading_texts() if item["topic_id"] == topic_id), None)
             if reading:

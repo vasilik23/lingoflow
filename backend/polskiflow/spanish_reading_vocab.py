@@ -16,7 +16,8 @@ from polskiflow.spanish_pilot import (
     _owner_key, _read_vocab_local, _remote_rows, _store_key, _vocab_effective_state,
     finish_vocab_review, save_vocab_selection,
 )
-from polskiflow.spanish_reading import BY_ID, READINGS
+from polskiflow.course_navigation import reading_query
+from polskiflow.spanish_reading import linked_reading_origin, BY_ID, READINGS
 from polskiflow.study_mode import active_code
 
 COPY = {
@@ -80,10 +81,12 @@ def _reading_entry(request, reading_id, index):
 def save_reading_vocab(request, reading_id, index):
     reading = _reading_entry(request, reading_id, index)
     url = reverse("spanish-reading-detail", args=[reading.id])
-    level = f"level={reading.level}&" if request.POST.get("level") == reading.level else ""
+    level = reading.level if request.POST.get("level") == reading.level else ""
+    origin, _ = linked_reading_origin(request.GET, reading)
+    suffix = reading_query(level=level, vocab="1", origin=origin)
     return save_vocab_selection(
         request, reading_vocab_key(reading_id, index), reading_id, index,
-        f"{url}?{level}vocab=1#spanish-reading-text",
+        f"{url}{suffix}#spanish-reading-text",
     )
 
 

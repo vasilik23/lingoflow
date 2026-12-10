@@ -17,6 +17,7 @@ from django.views.decorators.http import require_POST
 
 from polskiflow.auth_views import require_browser_user, select_cefr_level
 from polskiflow.content import reading_text, reading_texts, task
+from polskiflow.course_navigation import origin_label, reading_origin
 from polskiflow.dictionary_store import (
     delete_personal_word,
     load_personal_words,
@@ -158,6 +159,25 @@ def news_library(request: HttpRequest) -> HttpResponse:
     )
 
 
+def _polish_topic_origin(params, text):
+    def resolve(origin):
+        pilot = PILOTS.get(origin.item_id)
+        if (
+            origin.kind == "topic" and not origin.variant and pilot
+            and origin.item_id == text.topic_id and pilot["reading_id"] == text.id
+        ):
+            return reverse("topic-journey", args=[origin.item_id])
+        return None
+
+    return reading_origin(params, resolve)
+
+
+def _reader_query(params, text, origin=None):
+    catalog_query = _reader_catalog_query(params, text)
+    origin_query = urlencode(origin.params()) if origin else ""
+    return "&".join(part for part in (catalog_query, origin_query) if part)
+
+
 @require_browser_user
 def reader(request: HttpRequest, text_id: str) -> HttpResponse:
     text = reading_text(text_id)
@@ -165,6 +185,8 @@ def reader(request: HttpRequest, text_id: str) -> HttpResponse:
         raise Http404
     pilot_id = next((key for key, value in PILOTS.items() if value['reading_id'] == text.id and key == text.topic_id), None)
     catalog_query = _reader_catalog_query(request.GET, text)
+    origin, origin_url = _polish_topic_origin(request.GET, text)
+    reader_query = _reader_query(request.GET, text, origin)
     level = text.level if text.level in READING_LEVELS else "A1"
     reading_back_href = (
         f"{reverse('reading-library')}?{catalog_query or urlencode({'level': level})}#texts-title"
@@ -199,11 +221,12 @@ def reader(request: HttpRequest, text_id: str) -> HttpResponse:
         "reading/reader.html",
         {
             "text": text,
-            "reading_back_href": (
-                f"/course/topic/{pilot_id}/" if pilot_id and not catalog_query else reading_back_href
+            "reading_back_href": origin_url or (
+                reverse("topic-journey", args=[pilot_id]) if pilot_id and not catalog_query else reading_back_href
             ),
-            "reader_context": f"?{catalog_query}" if catalog_query else "",
-            "reader_return_href": f"{reverse('reader', args=[text_id])}?{catalog_query}" if catalog_query else "",
+            "reading_back_label": origin_label(origin.kind) if origin else gettext("Назад"),
+            "reader_context": f"?{reader_query}" if reader_query else "",
+            "reader_return_href": f"{reverse('reader', args=[text_id])}?{reader_query}" if reader_query else "",
             "reading_audio_url": audio_url(f'reading-{text.id}', ' '.join(text.paragraphs)),
             "paragraphs": paragraphs,
             "glossary_words": glossary_words,
@@ -538,8 +561,9 @@ def add_dictionary_word(request: HttpRequest, text_id: str) -> HttpResponse:
             },
         )
     status = "saved" if saved else "error"
-    catalog_query = _reader_catalog_query(request.GET, text)
-    query = f"{catalog_query}&" if catalog_query else ""
+    origin, _ = _polish_topic_origin(request.GET, text)
+    reader_query = _reader_query(request.GET, text, origin)
+    query = f"{reader_query}&" if reader_query else ""
     return redirect(f"{reverse('reader', args=[text.id])}?{query}word={status}#dictionary-status")
 
 

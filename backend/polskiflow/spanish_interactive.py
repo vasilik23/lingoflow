@@ -14,6 +14,7 @@ from django.views.decorators.cache import never_cache
 from django.views.decorators.http import require_POST, require_safe
 
 from polskiflow.auth_views import require_browser_user
+from polskiflow.course_navigation import ReadingOrigin
 from polskiflow.spanish_lessons import BY_ID, LESSONS, interface_language, ui_copy
 from polskiflow.spanish_listening_gap import listening_gap_context
 from polskiflow.spanish_phrase_builder import phrase_builder_context
@@ -434,7 +435,10 @@ def spanish_interactive_practice(request, lesson_id, kind=None):
                 back_label = copy["back"]
             from polskiflow.spanish_reading import pending_lesson_reading, related_lesson_reading
 
-            reading = pending_lesson_reading(request, lesson.id) if from_lesson else related_lesson_reading(lesson.id)
+            reading = (
+                pending_lesson_reading(request, lesson.id, origin=ReadingOrigin("drill", lesson.id, key))
+                if from_lesson else related_lesson_reading(lesson.id)
+            )
             sequence = (
                 {} if from_lesson and reading else
                 _sequence_context(entries, index, level, copy, from_learn=from_learn, kind=key)

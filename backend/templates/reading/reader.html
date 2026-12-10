@@ -5,7 +5,7 @@
   <div class="reader-layout{% if has_inline_glossary or glossary_words %} reader-layout-with-words{% endif %}">
     <article class="reader-article">
       <header class="reader-header">
-        <a class="back-button" href="{{ reading_back_href }}" aria-label="{% translate 'Назад' %}">{% include 'components/icon.html' with name='back' %}</a>
+        <a class="back-button" href="{{ reading_back_href }}" aria-label="{{ reading_back_label }}">{% include 'components/icon.html' with name='back' %}</a>
         <div class="reader-meta">
           <h1>{{ text.title|ui_text }}</h1>
           <div class="reader-facts">

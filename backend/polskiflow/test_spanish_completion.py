@@ -71,7 +71,7 @@ class SpanishCompletionTests(TestCase):
             done_url = self.path("cafe") + "?phase=done"
             after_drill = self.client.get(done_url)
             self.assertNotContains(after_drill, "data-bridge-drill")
-            self.assertContains(after_drill, 'href="/learn/es/reading/a1-en-el-cafe/?level=A1"')
+            self.assertContains(after_drill, 'href="/learn/es/reading/a1-en-el-cafe/?level=A1&amp;origin=lesson&amp;origin_id=cafe"')
             self.assertContains(after_drill, "data-bridge-reading")
             with patch("polskiflow.spanish_reading.completed_reading_ids", return_value={"a1-en-el-cafe"}):
                 after_reading = self.client.get(done_url)
