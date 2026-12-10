@@ -1,4 +1,5 @@
 {% load i18n %}
+{% for url in study_state.audio_prefetch %}<span data-pwa-audio-url="{{ url }}" hidden></span>{% endfor %}
 {% url 'learn-hub' as lessons_url %}
 {% url 'practice-hub' as practice_url %}
 {% with copy=study_mode.copy lesson=study_state.next_lesson due=study_state.due_lessons.0 exercise=study_state.next_interactive %}

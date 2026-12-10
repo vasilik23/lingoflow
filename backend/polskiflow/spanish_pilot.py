@@ -417,6 +417,16 @@ def spanish_study_state(request):
             {**link, "lessons": [by_id[lesson_id] for lesson_id in unit.members if lesson_id in by_id]}
             for unit, link in zip(units, links, strict=True)
         ]
+    from polskiflow.audio_cdn import audio_static_url
+    from polskiflow.pwa_version import PWA_SHELL_VERSION
+
+    next_ids = [item["id"] for item in candidates if item != next_lesson]
+    audio_ids = [next_lesson["id"], *next_ids[:1]] if next_lesson else []
+    audio_prefetch = [
+        audio_static_url(f"polskiflow/audio/spanish/{lesson_id}{suffix}-normal.mp3",
+                         query=f"shell={PWA_SHELL_VERSION}")
+        for lesson_id in audio_ids for suffix in ("", "-phrase")
+    ]
     from polskiflow.domain.progress import streak_with_weekly_freeze
 
     active_dates = [
@@ -429,6 +439,7 @@ def spanish_study_state(request):
     ]
     streak_days, freeze_used = streak_with_weekly_freeze(active_dates, today)
     return {
+        "audio_prefetch": audio_prefetch,
         "streak_days": streak_days,
         "streak_freeze_used": freeze_used,
         "streak_freeze_label": {

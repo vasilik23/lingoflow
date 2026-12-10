@@ -6,6 +6,7 @@ from django.shortcuts import render
 from django.templatetags.static import static
 from django.utils.translation import gettext, override
 from django.utils.cache import patch_vary_headers
+from polskiflow.audio_cdn import audio_static_url
 from polskiflow.pwa_version import PWA_SHELL_VERSION
 
 
@@ -75,6 +76,9 @@ def service_worker(request):
         f'{static("polskiflow/lesson-feedback.js")}?shell={PWA_SHELL_VERSION}',
         f'{static("polskiflow/visible-focus.js")}?shell={PWA_SHELL_VERSION}',
     ]
+    prefix = "polskiflow/audio/"
+    audio_bases = list(dict.fromkeys((static(prefix), audio_static_url(prefix))))
+    audio_worker = f'{static("polskiflow/pwa-audio-worker.js")}?shell={PWA_SHELL_VERSION}'
     source = f'''"use strict";
 
 const CACHE_NAME = {json.dumps(PWA_CACHE_VERSION + '-' + language)};
@@ -83,6 +87,8 @@ const OFFLINE_URL = {json.dumps(offline_url)};
 // authenticated HTML, auth/API responses and lesson results are never cached.
 const PUBLIC_ASSETS = {json.dumps(public_assets)};
 const PRECACHE_URLS = [OFFLINE_URL, ...PUBLIC_ASSETS];
+const PUBLIC_AUDIO_PREFIXES = {json.dumps(audio_bases)}.map(path => new URL(path, self.location.origin).href);
+importScripts({json.dumps(audio_worker)});
 
 self.addEventListener("install", (event) => {{
   event.waitUntil(
@@ -95,7 +101,7 @@ self.addEventListener("install", (event) => {{
 self.addEventListener("activate", (event) => {{
   event.waitUntil(
     caches.keys()
-      .then((keys) => Promise.all(keys.filter((key) => key !== CACHE_NAME).map((key) => caches.delete(key))))
+      .then((keys) => Promise.all(keys.filter((key) => key.startsWith("polskiflow-shell-") && key !== CACHE_NAME).map((key) => caches.delete(key))))
       .then(() => self.clients.claim())
   );
 }});
