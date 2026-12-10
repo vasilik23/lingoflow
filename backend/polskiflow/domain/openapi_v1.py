@@ -220,6 +220,31 @@ def build_openapi_v1():
                                   **{str(code): error_response for code in (400, 401, 404, 413, 415, 429, 503)}},
                 },
             },
+            "/api/v1/courses/{course_id}/progress/": {
+                "parameters": [
+                    {"name": "course_id", "in": "path", "required": True, "schema": {"type": "string", "enum": ["active", "pl", "es"]}},
+                ],
+                "get": {
+                    "operationId": "getCourseProgress", "summary": "Read the active course progress and currently due review cards",
+                    "security": [{"supabaseBearer": []}],
+                    "responses": {"200": _json_response("Course summary and due review queue"), **private_errors, "404": error_response},
+                },
+            },
+            "/api/v1/courses/es/activities/{activity_id}/review/": {
+                "parameters": [{"name": "activity_id", "in": "path", "required": True, "schema": {"type": "string"}}],
+                "post": {
+                    "operationId": "gradeCourseSpanishReview", "summary": "Grade an owned due Spanish review without changing the existing spacing rules",
+                    "security": [{"supabaseBearer": []}],
+                    "requestBody": {"required": True, "content": {"application/json": {"schema": {
+                        "type": "object", "required": ["rating", "expected_due_on", "expected_reviewed_on"], "additionalProperties": False,
+                        "properties": {"rating": {"type": "string", "enum": ["hard", "recalled"]},
+                            "expected_due_on": {"type": "string", "format": "date"},
+                            "expected_reviewed_on": {"type": ["string", "null"], "format": "date"}},
+                    }}}},
+                    "responses": {"200": _json_response("Course activity and confirmed next review date"),
+                                  **{str(code): error_response for code in (400, 401, 404, 409, 413, 415, 429, 503)}},
+                },
+            },
             "/api/v1/courses/{course_id}/listening/": {
                 "parameters": [
                     {"name": "course_id", "in": "path", "required": True, "schema": {"type": "string", "enum": ["active", "pl", "es"]}},

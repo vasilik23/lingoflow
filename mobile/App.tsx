@@ -24,7 +24,7 @@ import { PracticeScreen, type PracticeSectionId } from './src/components/Practic
 import { ExamB1Screen, ExamGrammarScreen, type ExamSkill } from './src/components/ExamB1Screen';
 import { SpanishInteractiveScreen } from './src/components/SpanishInteractiveScreen';
 import { t } from './src/lib/locale';
-import type { CourseLessonRef, NextCourseMaterial } from './src/lib/api';
+import type { CourseLessonRef, NextCourseMaterial, ReviewCourse } from './src/lib/api';
 import { supabase } from './src/lib/supabase';
 import { palette, type Colors } from './src/theme';
 
@@ -79,6 +79,7 @@ function LearnerScreens({ session, colors }: { session: Session; colors: Colors 
   const [spanishLessonId, setSpanishLessonId] = useState<string | null>(null);
   const [drillKey, setDrillKey] = useState<string | null>(null);
   const [readingLaunch, setReadingLaunch] = useState<CourseLessonRef | null>(null);
+  const [reviewCourse, setReviewCourse] = useState<'active' | ReviewCourse>('active');
   const polishLaunchKey = useRef(0);
   const [screen, setScreen] = useState<ScreenId>('today');
   const [returnScreen, setReturnScreen] = useState<PrimaryTab>('today');
@@ -101,6 +102,7 @@ function LearnerScreens({ session, colors }: { session: Session; colors: Colors 
   }
 
   function openFromPractice(next: PracticeSectionId) {
+    if (next === 'review') setReviewCourse('active');
     setReturnScreen('practice');
     setScreen(next);
   }
@@ -187,14 +189,14 @@ function LearnerScreens({ session, colors }: { session: Session; colors: Colors 
     if (spanishLessonId) return <SpanishLessonScreen key={spanishLessonId} lessonId={spanishLessonId} session={session} colors={colors} fromToday={screen === 'today'} onOpenNext={openNextSpanish} onClose={() => setSpanishLessonId(null)} />;
 
     switch (screen) {
-      case 'today': return <TodayScreen session={session} colors={colors} onOpenLesson={openTodayLesson} onResumeLesson={setLessonLaunch} onOpenFeedback={() => openFromToday('feedback')} onOpenReview={() => openFromToday('review')} onOpenProfile={() => openFromToday('profile')} onOpenPractice={() => openTab('practice')} onOpenSpanishPractice={() => openFromToday('spanish-exercises')} />;
+      case 'today': return <TodayScreen session={session} colors={colors} onOpenLesson={openTodayLesson} onResumeLesson={setLessonLaunch} onOpenFeedback={() => openFromToday('feedback')} onOpenReview={(course) => { setReviewCourse(course ?? 'active'); openFromToday('review'); }} onOpenProfile={() => openFromToday('profile')} onOpenPractice={() => openTab('practice')} onOpenSpanishPractice={() => openFromToday('spanish-exercises')} />;
       case 'learn': return <LearnScreen key={session.user.id} session={session} colors={colors} onOpenLesson={openLesson} onOpenSpanishLesson={setSpanishLessonId} onOpenReading={() => openFromLearn('reading')} />;
       case 'practice': return <PracticeScreen key={session.user.id} session={session} colors={colors} onClose={backToToday} onOpen={openFromPractice} />;
       case 'exam': return <ExamB1Screen colors={colors} onOpen={openFromExam} />;
       case 'grammar': return <ExamGrammarScreen colors={colors} onClose={closeChildScreen} onOpenLesson={openLesson} />;
       case 'spanish-exercises': return <SpanishInteractiveScreen key={drillKey || 'list'} {...childProps} initialExerciseKey={drillKey} onOpenReading={(target) => { if (target.course_id === 'es') openReadingFrom(target, returnScreen); }} />;
       case 'feedback': return <FeedbackScreen {...childProps} onClose={backToToday} />;
-      case 'review': return <ReviewScreen {...childProps} />;
+      case 'review': return <ReviewScreen {...childProps} course={reviewCourse} fromPractice={returnScreen === 'practice'} />;
       case 'reading': return readingLaunch?.course_id === 'es'
         ? <SpanishReadingScreen key={readingLaunch.activity_id} {...childProps} activityId={readingLaunch.activity_id} />
         : <ReadingScreen key={readingLaunch?.activity_id || 'library'} {...childProps} initialLevel={examLevel} activityId={readingLaunch?.activity_id} onOpenLesson={openLesson} />;

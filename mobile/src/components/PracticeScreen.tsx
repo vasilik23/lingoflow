@@ -6,7 +6,7 @@ import { loadPracticePreferences, type PracticePreferences } from '../lib/api';
 import type { Colors } from '../theme';
 
 const sections = [
-  { id: 'review', emoji: '🔁', title: t("Повторение слов"), copy: t("Интервальное повторение SM‑2 по словарю") },
+  { id: 'review', emoji: '🔁', title: t("Прогресс и повторения"), copy: t("Пройденные задания и карточки выбранного курса") },
   { id: 'reading', emoji: '📖', title: t("Читать"), copy: t("Тексты A1–C2, закладки и словарь") },
   { id: 'listening', emoji: '🎧', title: t("Аудирование"), copy: t("Послушай запись и ответь на вопросы.") },
   { id: 'writing', emoji: '📝', title: t("Письмо"), copy: t("Задания B1–B2 и проверка структуры") },

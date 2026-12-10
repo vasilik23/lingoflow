@@ -1,5 +1,6 @@
 """Native Today reads only owner-scoped Spanish lesson state."""
 
+from polskiflow.domain.course_progress import spanish_due_keys
 from polskiflow.domain.today_activity import first_pending, lesson_activity, mission_candidates
 from polskiflow.spanish_lessons import BY_ID, LESSONS
 from polskiflow.spanish_level import SPANISH_LEVELS
@@ -30,6 +31,7 @@ def spanish_today_snapshot(rows, preferred_level, today):
     return {
         "course_id": "es", "date": today.isoformat(), "level": level or (selected["level"] if selected else ""),
         "tasks": [next_activity] if next_activity else [],
+        "due_review_count": len(spanish_due_keys(rows, today)),
         "completed_lesson_count": sum(mission["completed"] and (not level or mission["level"] == level)
                                       for mission in missions),
     }
