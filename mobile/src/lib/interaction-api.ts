@@ -31,6 +31,34 @@ export async function loadInteraction(accessToken: string): Promise<InteractionS
   return data.scenarios;
 }
 
-export function checkInteraction(scenarioId: string, answer: { option_id: string } | { block_ids: string[] }, accessToken: string) {
+type DialogueCourse = 'pl' | 'es';
+export type DialogueSnapshot = {
+  activity: { course_id: DialogueCourse; activity_id: string };
+  status: 'continue' | 'success' | 'miss';
+  turn: { line: string; choices: { id: string; text: string }[] } | null;
+  explanation: string;
+  completion_saved: boolean;
+  correct_option_id?: string;
+};
+
+export async function courseDialogue(course: DialogueCourse, activityId: string, accessToken: string, choices?: string[]) {
+  const data = await request<DialogueSnapshot>(
+    `/api/v1/courses/${course}/activities/${encodeURIComponent(activityId)}/dialogue/`, accessToken, choices ? { choices } : undefined,
+  );
+  if (data.activity?.course_id !== course || data.activity?.activity_id !== activityId
+      || !['continue', 'success', 'miss'].includes(data.status) || typeof data.explanation !== 'string'
+      || (data.status === 'continue' && (!data.turn || !data.turn.choices?.length))
+      || (course === 'es' && (!data.turn || data.completion_saved !== (data.status === 'success')))) {
+    throw new Error(t("Сервер вернул неполный ответ."));
+  }
+  return data;
+}
+
+export async function checkInteraction(scenarioId: string, answer: { option_id: string } | { block_ids: string[] }, accessToken: string): Promise<InteractionAnswer> {
+  if ('option_id' in answer) {
+    const result = await courseDialogue('pl', scenarioId, accessToken, [answer.option_id]);
+    if (result.status === 'continue') throw new Error(t("Сервер вернул неполный ответ."));
+    return { scenario_id: scenarioId, kind: 'choice', correct: result.status === 'success', correct_option_id: result.correct_option_id, explanation: result.explanation };
+  }
   return request<InteractionAnswer>(`/api/v1/interaction/${encodeURIComponent(scenarioId)}/answer/`, accessToken, answer);
 }

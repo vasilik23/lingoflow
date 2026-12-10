@@ -198,6 +198,28 @@ def build_openapi_v1():
                                   **{str(code): error_response for code in (400, 401, 404, 413, 415, 429, 503)}},
                 },
             },
+            "/api/v1/courses/{course_id}/activities/{activity_id}/dialogue/": {
+                "parameters": [
+                    {"name": "course_id", "in": "path", "required": True, "schema": {"type": "string", "enum": ["pl", "es"]}},
+                    {"name": "activity_id", "in": "path", "required": True, "schema": {"type": "string"}},
+                ],
+                "get": {
+                    "operationId": "getCourseDialogue", "summary": "Read the opening dialogue turn",
+                    "security": [{"supabaseBearer": []}],
+                    "responses": {"200": _json_response("Dialogue line and available choices"), **private_errors, "404": error_response},
+                },
+                "post": {
+                    "operationId": "advanceCourseDialogue", "summary": "Validate the choice history and return the next turn or result",
+                    "security": [{"supabaseBearer": []}],
+                    "requestBody": {"required": True, "content": {"application/json": {"schema": {
+                        "type": "object", "required": ["choices"], "additionalProperties": False,
+                        "properties": {"choices": {"type": "array", "minItems": 1, "maxItems": 16,
+                                                   "items": {"type": "string", "minLength": 1, "maxLength": 40}}},
+                    }}}},
+                    "responses": {"200": _json_response("Next turn or terminal result; Spanish success confirms persistence"),
+                                  **{str(code): error_response for code in (400, 401, 404, 413, 415, 429, 503)}},
+                },
+            },
             "/api/v1/courses/{course_id}/listening/": {
                 "parameters": [
                     {"name": "course_id", "in": "path", "required": True, "schema": {"type": "string", "enum": ["active", "pl", "es"]}},

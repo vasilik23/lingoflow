@@ -5,6 +5,8 @@ import { checkSpanishPhrase, completeSpanishInteractive, loadLessonContinuation,
 import { playAudioOrSpeech, stopPlayback } from '../lib/audio';
 import { t } from '../lib/locale';
 import { RequestGate } from '../lib/request-gate';
+import { DialogueChoices } from './DialogueChoices';
+import { courseDialogue, type DialogueSnapshot } from '../lib/interaction-api';
 import { PhraseBuilder } from './PhraseBuilder';
 import type { Colors } from '../theme';
 
@@ -57,7 +59,11 @@ export function Exercise({ exercise, session, colors, onSaved, onOpenReading }: 
   const [order, setOrder] = useState<number[]>([]);
   const [phraseFeedback, setPhraseFeedback] = useState('');
   const [choice, setChoice] = useState<number | null>(null);
-  const [nodeId, setNodeId] = useState('start');
+  const [opening, setOpening] = useState<DialogueSnapshot | null>(null);
+  const [dialogue, setDialogue] = useState<DialogueSnapshot | null>(null);
+  const [dialoguePath, setDialoguePath] = useState<string[]>([]);
+  const [loadAttempt, setLoadAttempt] = useState(0);
+  const [dialogueLoadError, setDialogueLoadError] = useState(false);
   const [result, setResult] = useState<'success' | 'miss' | null>(null);
   const [saved, setSaved] = useState(exercise.completed);
   const [status, setStatus] = useState<'idle' | 'saving' | 'failed'>('idle');
@@ -70,9 +76,19 @@ export function Exercise({ exercise, session, colors, onSaved, onOpenReading }: 
   }, [requests, session.access_token]);
 
   const { payload } = exercise;
-  const flow = exercise.kind === 'roleplay' ? exercise.payload.flow : null;
-  const node = flow?.nodes[nodeId];
-  const correct = result === 'success' || node?.result === 'success';
+  const roleplay = exercise.kind === 'roleplay';
+  const dialogueId = `int-${exercise.lesson_id}-roleplay`;
+  const currentDialogue = dialogue ?? opening;
+  const correct = result === 'success' || currentDialogue?.status === 'success';
+  useEffect(() => {
+    if (!roleplay) return;
+    let active = true;
+    setDialogueLoadError(false);
+    void courseDialogue('es', dialogueId, session.access_token).then((snapshot) => {
+      if (active) setOpening(snapshot);
+    }).catch(() => { if (active) setDialogueLoadError(true); });
+    return () => { active = false; };
+  }, [roleplay, dialogueId, session.access_token, loadAttempt]);
 
   const canOpenReading = Boolean(onOpenReading);
   useEffect(() => {
@@ -86,7 +102,7 @@ export function Exercise({ exercise, session, colors, onSaved, onOpenReading }: 
   }, [saved, correct, canOpenReading, exercise.lesson_id, session.access_token]);
 
   function reset() {
-    setOrder([]); setPhraseFeedback(''); setChoice(null); setNodeId('start'); setResult(null); setStatus('idle');
+    setOrder([]); setPhraseFeedback(''); setChoice(null); setDialogue(null); setDialoguePath([]); setResult(null); setStatus('idle');
     setReading(null); setAudioFailed(false); stopPlayback();
   }
   async function checkPhrase() {
@@ -101,6 +117,22 @@ export function Exercise({ exercise, session, colors, onSaved, onOpenReading }: 
       setResult(feedback.correct ? 'success' : 'miss');
       setStatus('idle');
       if (feedback.correct) { setSaved(true); onSaved(); }
+    } catch { if (requests.isCurrent(ticket)) setStatus('failed'); }
+    finally { requests.finish(ticket); }
+  }
+  async function chooseDialogue(id: string) {
+    if (!roleplay || currentDialogue?.status !== 'continue') return;
+    const ticket = requests.begin();
+    if (ticket === null) return;
+    const nextPath = [...dialoguePath, id];
+    setStatus('saving');
+    try {
+      const snapshot = await courseDialogue('es', dialogueId, session.access_token, nextPath);
+      if (!requests.isCurrent(ticket)) return;
+      setDialogue(snapshot);
+      setDialoguePath(nextPath);
+      setStatus('idle');
+      if (snapshot.completion_saved) { setSaved(true); onSaved(); }
     } catch { if (requests.isCurrent(ticket)) setStatus('failed'); }
     finally { requests.finish(ticket); }
   }
@@ -145,15 +177,21 @@ export function Exercise({ exercise, session, colors, onSaved, onOpenReading }: 
       <Choice label={t('Проверить')} colors={colors} disabled={correct || choice === null}
         onPress={() => setResult(choice === exercise.payload.answer_index ? 'success' : 'miss')} />
     </>}
-    {node && <><Text style={{ color: colors.text }}>{node.line}</Text>
-      {node.choices.map((item) => <Choice key={item.label} label={item.label} colors={colors} onPress={() => setNodeId(item.target)} />)}
-      {node.result && <Text accessibilityLiveRegion="polite" style={{ color: colors.text }}>{flow?.results[node.result]}</Text>}
-    </>}
+    {roleplay && (currentDialogue ? <>
+      {currentDialogue.turn && <Text accessibilityLiveRegion="polite" style={{ color: colors.text }}>{currentDialogue.turn.line}</Text>}
+      {currentDialogue.status === 'continue' && currentDialogue.turn &&
+        <DialogueChoices options={currentDialogue.turn.choices} disabled={status === 'saving'} colors={colors}
+          onChoose={(id) => { void chooseDialogue(id); }} />}
+      {currentDialogue.explanation && <Text accessibilityLiveRegion="polite" style={{ color: colors.text }}>{currentDialogue.explanation}</Text>}
+    </> : dialogueLoadError ? <>
+      <Text accessibilityRole="alert" style={{ color: colors.danger }}>{t("Не удалось открыть диалог.")}</Text>
+      <Choice label={t('Попробовать ещё раз')} colors={colors} onPress={() => setLoadAttempt((n) => n + 1)} />
+    </> : <ActivityIndicator color={colors.primary} />)}
     {result && <Text accessibilityLiveRegion="polite" style={{ color: colors.text }}>{exercise.kind === 'phrase_builder' ? phraseFeedback : correct ? payload.correct : payload.wrong}</Text>}
-    {exercise.kind !== 'phrase_builder' && correct && !saved && <Choice label={t('Сохранить результат')} colors={colors} disabled={status === 'saving'} onPress={() => void save()} />}
+    {exercise.kind === 'listening_gap' && correct && !saved && <Choice label={t('Сохранить результат')} colors={colors} disabled={status === 'saving'} onPress={() => void save()} />}
     {correct && saved && <Text accessibilityLiveRegion="polite" style={{ color: colors.success }}>{t('Задание выполнено.')}</Text>}
     {correct && saved && reading && onOpenReading && <Choice label={`${t("К чтению")} · ${reading.title}`} colors={colors} onPress={() => onOpenReading(reading)} />}
-    {status === 'failed' && <Text accessibilityRole="alert" style={{ color: colors.danger }}>{t(exercise.kind === 'phrase_builder' ? 'Не удалось проверить ответ. Попробуйте снова.' : 'Не удалось сохранить результат.')}</Text>}
+    {status === 'failed' && <Text accessibilityRole="alert" style={{ color: colors.danger }}>{t(roleplay ? 'Не удалось продолжить диалог. Повтори свой выбор.' : exercise.kind === 'phrase_builder' ? 'Не удалось проверить ответ. Попробуйте снова.' : 'Не удалось сохранить результат.')}</Text>}
     <Choice label={t('Начать заново')} colors={colors} disabled={status === 'saving'} onPress={reset} />
   </>;
 }
