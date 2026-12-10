@@ -38,6 +38,10 @@ class LearningNavigationTests(TestCase):
                         html = response.content.decode()
                         tabs = html.split('<nav class="learning-section-nav"', 1)[1].split('</nav>', 1)[0]
                         self.assertEqual(tabs.count('aria-current="page"'), 1)
+                        self.assertIn('data-course-learn-tabs="pl"', tabs)
+                        self.assertIn('data-tab-layout="wrap"', tabs)
+                        if lang == "pl":
+                            self.assertIn("<span>Czytanie</span>", tabs)
                         self.assertIn(f'href="{path}" aria-current="page"', tabs)
                         for href in destinations:
                             self.assertIn(f'href="{href}"', tabs)

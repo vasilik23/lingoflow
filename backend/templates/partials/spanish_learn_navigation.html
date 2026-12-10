@@ -1,13 +1,2 @@
-{% load i18n %}
-{% get_current_language as nav_language %}
-<nav class="learning-section-nav spanish-learn-tabs" aria-label="{% translate 'Учиться' %}">
-  <a href="{% url 'learn-hub' %}{% if explicit_level %}?level={{ explicit_level }}{% endif %}"{% if active == "course" %} aria-current="page"{% endif %}>
-    {% include 'components/icon.html' with name='book' %}<span>{% translate "Курс" %}</span>
-  </a>
-  <a href="{% url 'spanish-reading-library' %}{% if explicit_level %}?level={{ explicit_level }}{% endif %}"{% if active == "reading" %} aria-current="page"{% endif %} data-spanish-reading-entry>
-    {% include 'components/icon.html' with name='reading' %}<span>{% if nav_language == "pl" %}Czytanie{% elif nav_language == "en" %}Reading{% else %}Чтение{% endif %}</span>
-  </a>
-  <a href="{% url 'spanish-diagnostic' %}"{% if active == "diagnostic" %} aria-current="page"{% endif %} data-spanish-diagnostic-entry>
-    {% include 'components/icon.html' with name='target' %}<span>{% if nav_language == "pl" %}Poziom{% elif nav_language == "en" %}Level check{% else %}Уровень{% endif %}</span>
-  </a>
-</nav>
+{% load course_nav %}
+{% course_learn_tabs "es" active explicit_level %}
