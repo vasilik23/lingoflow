@@ -235,8 +235,11 @@ def study_es_lesson_action_v1(request, lesson_id):
     token, owner = request.supabase_access_token, request.supabase_user.id
     if action == "finish":
         row = finish_study_lesson(token, owner, "es", lesson.id, today)
-        if row is None:
+        if row is None or row.completed_on is None:
             return _unavailable_response("study-es-lesson-action")
+        from polskiflow.learning_funnel import observe_lesson_completion
+
+        observe_lesson_completion("es", lesson.id, acknowledged=True)
         state = _row_state(row, today)
     elif action == "save":
         row = save_study_phrase(token, owner, "es", lesson.id, today)

@@ -383,7 +383,7 @@ def _builder_is_correct(
 
 
 def _complete(request: HttpRequest, lesson_id: str, score: int, total: int) -> HttpResponse:
-    from polskiflow.learning_funnel import count
+    from polskiflow.learning_funnel import observe_lesson_completion
 
     save_result = save_lesson_completion_result(
         request.supabase_access_token,
@@ -395,8 +395,7 @@ def _complete(request: HttpRequest, lesson_id: str, score: int, total: int) -> H
     delete_lesson_draft(request.supabase_access_token, request.supabase_user.id, lesson_id)
     request.beta_finished = True
     request.beta_saved = save_result.saved
-    if save_result.saved:
-        count("lesson_complete", "pl", lesson_id)
+    observe_lesson_completion("pl", lesson_id, acknowledged=save_result.saved)
     request.beta_total, request.beta_known = total, score
     navigation = lesson_navigation(lesson_id)
     lesson_task = task(lesson_id)
