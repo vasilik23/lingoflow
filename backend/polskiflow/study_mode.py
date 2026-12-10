@@ -8,6 +8,7 @@ from django.urls import reverse
 from django.utils.cache import add_never_cache_headers
 from django.utils.translation import get_language
 
+from polskiflow.italian_pilot import ITALIAN_PILOT_ID, italian_pilot_allowed, italian_pilot_copy, italian_web_selected
 from polskiflow.study_languages import study_languages_context
 
 PREFERENCE_COPY = {
@@ -33,6 +34,9 @@ PREFERENCE_COPY = {
         "learn_progress_unavailable": "Прогресс пока не загрузился. Уроки можно открыть из списка.",
         "polish_route_title": "Это материал польского курса",
         "polish_route_body": "Сейчас активен другой язык. Чтобы открыть материал, переключись на польский.",
+        "inactive_title": "Материал другого курса",
+        "inactive_body": "Сейчас активен итальянский пилот. Чтобы открыть этот материал, выбери нужный курс в профиле.",
+        "change_course": "Выбрать курс",
         "open_polish": "Переключиться на польский", "stay": "Остаться в текущем курсе",
     },
     "pl": {
@@ -57,6 +61,9 @@ PREFERENCE_COPY = {
         "learn_progress_unavailable": "Nie udało się wczytać postępów. Nadal możesz otworzyć lekcje z listy.",
         "polish_route_title": "To materiał z kursu polskiego",
         "polish_route_body": "Uczysz się teraz innego języka. Przełącz się na polski, aby otworzyć ten materiał.",
+        "inactive_title": "Materiał z innego kursu",
+        "inactive_body": "Aktywny jest pilotaż włoskiego. Żeby otworzyć ten materiał, wybierz odpowiedni kurs w profilu.",
+        "change_course": "Wybierz kurs",
         "open_polish": "Przełącz na polski", "stay": "Zostań w bieżącym kursie",
     },
     "en": {
@@ -81,6 +88,9 @@ PREFERENCE_COPY = {
         "learn_progress_unavailable": "Progress could not be loaded. You can still open lessons from the list.",
         "polish_route_title": "This material belongs to the Polish course",
         "polish_route_body": "Another study language is active. Switch to Polish to open this material.",
+        "inactive_title": "Material from another course",
+        "inactive_body": "The Italian pilot is active. To open this material, choose the correct course in Profile.",
+        "change_course": "Choose a course",
         "open_polish": "Switch to Polish", "stay": "Stay in your current course",
     },
 }
@@ -128,11 +138,22 @@ def active_code(user):
     return value if enabled() and value in available_codes() else "pl"
 
 
-def preference_context(request, *, selected=None, error=""):
+def active_web_code(request):
+    if italian_web_selected(request):
+        return ITALIAN_PILOT_ID
+    return active_code(getattr(request, "supabase_user", None))
+
+
+def preference_context(request, *, selected=None, error="", web=False):
     catalogue = study_languages_context()["courses"]
+    if web and italian_pilot_allowed(getattr(request, "supabase_user", None)):
+        catalogue = [*catalogue, {
+            "code": ITALIAN_PILOT_ID, "name": italian_pilot_copy()["title"],
+            "level_range": "", "route": "italian-pilot-home",
+        }]
     locale = (get_language() or "ru").split("-", 1)[0]
     copy = PREFERENCE_COPY.get(locale, PREFERENCE_COPY["ru"])
-    code = selected or active_code(getattr(request, "supabase_user", None))
+    code = selected or (active_web_code(request) if web else active_code(getattr(request, "supabase_user", None)))
     selected_course = next((course for course in catalogue if course["code"] == code), catalogue[0])
     return {"copy": copy, "courses": catalogue, "selected": selected_course, "error": error}
 
@@ -140,7 +161,7 @@ def preference_context(request, *, selected=None, error=""):
 def study_mode_context(request):
     if not enabled() or not getattr(request, "supabase_user", None):
         return {}
-    return {"study_mode": preference_context(request)}
+    return {"study_mode": preference_context(request, web=True)}
 
 
 def private(response):
@@ -158,13 +179,26 @@ class StudyModeMiddleware:
         return self.get_response(request)
 
     def process_view(self, request, view, args, kwargs):
-        user = getattr(request, "supabase_user", None)
-        course_code = active_code(user) if user else "pl"
+        course_code = active_web_code(request)
         if course_code == "pl":
             return None
 
         route = request.resolver_match.url_name
         safe_read = request.method in {"GET", "HEAD"}
+        if course_code == ITALIAN_PILOT_ID:
+            surface = SURFACES.get(route) or ("progress" if route == "learning-history" else None)
+            if surface and safe_read:
+                from polskiflow.package_course_views import italian_pilot_surface
+
+                return italian_pilot_surface(request, surface, selected=True)
+            foreign_route = route in {
+                "package-course-lesson", "unit-checkpoint", "practice-pairs", "practice-shadowing",
+            } or bool(route and route.startswith("spanish-") and route != "spanish-guest-demo")
+            if foreign_route:
+                return private(render(
+                    request, "study_mode_polish_link.html", {"inactive_study_route": True},
+                    status=200 if safe_read else 409,
+                ))
         if route in SURFACES and safe_read:
             from polskiflow.package_courses import registered_package
 

@@ -5,18 +5,19 @@
   {% if lesson.question.audio or lesson.question.parts %}<link rel="stylesheet" href="{% static 'polskiflow/package-drills.css' %}?shell={{ pwa_shell_version }}">{% endif %}
 {% endblock %}
 {% block title %}{{ course.localized_title }} · LingoFlow{% endblock %}
-{% block toolbar_title %}<h1>{% if surface == 'today' %}{% translate "Сегодня" %}{% elif surface == 'practice' %}{% translate "Практика" %}{% else %}{% translate "Учиться" %}{% endif %}</h1>{% endblock %}
+{% block toolbar_title %}<h1>{% if surface == 'today' %}{% translate "Сегодня" %}{% elif surface == 'practice' %}{% translate "Практика" %}{% elif surface == 'progress' %}{% translate "Прогресс" %}{% else %}{% translate "Учиться" %}{% endif %}</h1>{% endblock %}
 {% block content %}
+{% if surface == "progress" %}{% include "partials/account_navigation.html" with active="progress" %}{% endif %}
 <div class="lesson-shell" data-course-id="{{ course.id }}">
   <section class="card lesson-workspace">
-    <p class="eyebrow">{{ course.localized_title }} · {{ course.level }}{% if pilot %} · {{ pilot.badge }}{% endif %}</p>
+    <p class="eyebrow">{% if pilot %}{{ pilot.badge }}{% if lesson %} · {{ pilot.title }}{% endif %}{% else %}{{ course.localized_title }} · {{ course.level }}{% endif %}</p>
     {% if pilot and not lesson %}
       <h2>{{ pilot.title }}</h2>
       <p class="muted">{{ pilot.note }}</p>
       {% if not unavailable %}
-        <p>{{ pilot.progress }}: {{ completed_count }} / {{ activities|length }}</p>
-        {% if next_lesson %}<a class="primary-button" data-study-today-primary href="{{ next_lesson.url }}">{% if completed_count %}{{ pilot.resume }}{% else %}{{ pilot.start }}{% endif %}</a>{% endif %}
-        <h3>{{ pilot.tasks }}</h3>
+        <p>{{ pilot.progress }}: {{ completed_count }} / {{ activity_count }}</p>
+        {% if next_lesson and surface != "progress" %}<a class="primary-button" data-study-today-primary href="{{ next_lesson.url }}">{% if completed_count %}{{ pilot.resume }}{% else %}{{ pilot.start }}{% endif %}</a>{% endif %}
+        {% if surface == "learn" or surface == "practice" %}<h3>{{ pilot.tasks }}</h3>{% endif %}
       {% endif %}
     {% endif %}
     {% if unavailable %}
@@ -76,7 +77,12 @@
         </form>
       {% endif %}
     {% elif not unavailable %}
-      {% if surface == "today" and next_lesson %}
+      {% if pilot and surface == "today" %}
+        {% if not next_lesson %}
+          <p>{{ study_mode.copy.all_done }}</p>
+          <a class="primary-button" href="{% url 'learn-hub' %}">{{ study_mode.copy.back_to_lessons }}</a>
+        {% endif %}
+      {% elif surface == "today" and next_lesson %}
         <h2>{{ next_lesson.title }}</h2>
         <a class="primary-button" data-study-today-primary href="{{ next_lesson.url }}">{{ study_mode.copy.start }}</a>
       {% elif surface == "today" %}
@@ -87,9 +93,11 @@
           {% for activity in activities %}
             <a class="task-card study-row" href="{{ activity.url }}">
               <span class="task-icon" aria-hidden="true">{{ forloop.counter }}</span>
-              <span class="task-copy"><strong>{{ activity.title }}</strong></span>
+              <span class="task-copy"><strong>{{ activity.title }}</strong>{% if surface == "progress" %}<small>{{ activity.completed_on|date:"j E Y" }}</small>{% endif %}</span>
               {% if activity.completed %}<span class="pill is-done">{{ study_mode.copy.completed }}</span>{% endif %}
             </a>
+          {% empty %}
+            {% if surface == "progress" %}<p class="muted">{{ pilot.progress_empty }}</p>{% endif %}
           {% endfor %}
         </div>
       {% else %}

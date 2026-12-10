@@ -78,7 +78,7 @@
                 <span class="user-menu-profile-copy"><span>{% translate "Профиль" %}</span><small class="user-email">{{ request.supabase_user.email|default:_("Пользователь") }}</small></span>
                 {% include 'components/icon.html' with name='chevron' %}
               </a>
-              {% if not study_mode or study_mode.selected.code == "pl" %}
+              {% if not study_mode or study_mode.selected.code == "pl" or study_mode.selected.code == "it-pilot" %}
                 <a class="user-menu-link" href="{% url 'learning-history' %}"{% if account_page == 'learning-history' %} aria-current="page"{% endif %}>{% include 'components/icon.html' with name='chart' %}<span>{% translate "Прогресс" %}</span></a>
               {% endif %}
               <a class="user-menu-link" href="{% url 'system-settings' %}"{% if account_page == 'system-settings' %} aria-current="page"{% endif %}>{% include 'components/icon.html' with name='settings' %}<span>{% translate "Настройки" %}</span></a>

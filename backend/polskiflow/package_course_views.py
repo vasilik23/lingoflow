@@ -133,7 +133,7 @@ def package_lesson(request, course_id, activity_id):
 def italian_pilot_home(request):
     if not italian_pilot_allowed(request.supabase_user):
         raise Http404
-    return _pilot_response(package_surface(request, italian_pilot_course(), "learn", pilot=True))
+    return italian_pilot_surface(request, "learn")
 
 
 @never_cache
@@ -148,9 +148,23 @@ def italian_pilot_activity(request, activity_id):
     return _pilot_response(_browser_lesson(request, course, activity_id, pilot=True))
 
 
+def italian_pilot_surface(request, surface, *, selected=False):
+    from polskiflow.study_mode import private
+
+    response = package_surface(request, italian_pilot_course(), surface, pilot=True, selected=selected)
+    return private(_pilot_response(response))
+
+
 def _browser_lesson(request, course, activity_id, *, pilot=False):
     rows = _rows(request, course)
-    context = {"course": course, **_pilot_context(pilot)}
+    from polskiflow.italian_pilot import italian_web_selected
+
+    selected = pilot and italian_web_selected(request)
+    section = "practice" if selected and course.activities[activity_id]["kind"] in _PRACTICE_KINDS else "learn"
+    context = {
+        "course": course,
+        **_pilot_context(pilot, section, selected=selected),
+    }
     if rows is None:
         return render(request, "package_course.html", {**context, "unavailable": True}, status=503)
     context["lesson"] = _detail(course, activity_id, rows, web=True)
@@ -223,21 +237,37 @@ def _browser_lesson(request, course, activity_id, *, pilot=False):
     return render(request, "package_course.html", context, status=status)
 
 
-def _pilot_context(pilot):
-    return {"pilot": italian_pilot_copy(), "navigation_section_override": "learn"} if pilot else {}
+_PRACTICE_KINDS = {"listening_gap", "phrase_builder"}
 
 
-def package_surface(request, course, surface, *, pilot=False):
+def _pilot_context(pilot, surface, *, selected=False):
+    if not pilot:
+        return {}
+    section = surface if surface != "progress" else ""
+    return {"pilot": italian_pilot_copy(selected=selected), "navigation_section_override": section}
+
+
+def package_surface(request, course, surface, *, pilot=False, selected=False):
     rows = _rows(request, course)
     done = course.completed(rows or {}, web=True)
     next_id = course.next_id(done, web=True)
     state = [
         {"id": key, "title": course.title_for(key), "url": _lesson_url(course.id, key, pilot=pilot),
-         "completed": key in done}
+         "completed": key in done, "completed_on": rows[key].completed_on if key in done else None}
         for key in course.activities
     ]
+    completed_count, activity_count = len(done), len(state)
+    next_lesson = next((item for item in state if item["id"] == next_id), None)
+    if pilot and surface == "practice":
+        state = [item for item in state if course.activities[item["id"]]["kind"] in _PRACTICE_KINDS]
+        next_lesson = next((item for item in state if not item["completed"]), None)
+        completed_count, activity_count = sum(item["completed"] for item in state), len(state)
+    elif pilot and surface == "progress":
+        state = sorted((item for item in state if item["completed"]),
+                       key=lambda item: item["completed_on"], reverse=True)
     return render(request, "package_course.html", {
         "course": course, "surface": surface, "unavailable": rows is None,
-        "activities": state, "next_lesson": next((item for item in state if item["id"] == next_id), None),
-        "completed_count": len(done), **_pilot_context(pilot),
+        "activities": state, "next_lesson": next_lesson,
+        "completed_count": completed_count, "activity_count": activity_count,
+        **_pilot_context(pilot, surface, selected=selected),
     }, status=503 if pilot and rows is None else 200)
