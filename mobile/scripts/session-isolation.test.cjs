@@ -15,7 +15,7 @@ function fixture() {
       BackHandler: {addEventListener(_event, fn) {backHandlers.add(fn); return {remove() {backHandlers.delete(fn);}};},},
     },
   };
-  for (const name of ['Login','Today','Learn','Lesson','SpanishLesson','Feedback','Review','Reading','Listening','Profile','Achievements','History','Diagnostic','Writing','Interaction','Practice']) mocks['./src/components/'+name+'Screen'] = {[name+'Screen']: name+'Screen'};
+  for (const name of ['Login','Today','Learn','Lesson','SpanishLesson','Feedback','Review','Reading','SpanishReading','Listening','Profile','Achievements','History','Diagnostic','Writing','Interaction','Practice']) mocks['./src/components/'+name+'Screen'] = {[name+'Screen']: name+'Screen'};
   const h = harness(path.join(__dirname, '../App.tsx'), mocks); h.render({}, h.exports.default);
   const safeArea = () => h.tree.props.children;
   const screen = () => safeArea().props.children[1];
@@ -114,4 +114,27 @@ test('Polish repeat opens the same lesson in a fresh screen instance', () => {
   initial.props.onOpenNext({course_id: 'pl', activity_id: 'grammar', kind: 'lesson', repeat: true}); learner.render();
   assert.equal(activeScreen(learner).props.lessonId, 'grammar');
   assert.notEqual(activeScreen(learner).key, initial.key);
+});
+
+test('reading continuation keeps the original tab and rejects a different course', () => {
+  const {h, notify, screen, activeScreen, pressBack} = fixture(); notify(session('A'));
+  const learner = h.instance(); learner.render(screen().props, screen().type);
+  const target = {course_id: 'es', activity_id: 'reading-a1-cafe', kind: 'reading'};
+  activeScreen(learner).props.onOpenPractice(); learner.render();
+  activeScreen(learner).props.onOpen('spanish-exercises'); learner.render();
+  activeScreen(learner).props.onOpenReading(target); learner.render();
+  assert.equal(activeScreen(learner).type, 'SpanishReadingScreen');
+  assert.equal(activeScreen(learner).props.activityId, target.activity_id);
+  assert.equal(pressBack(), true); learner.render();
+  assert.equal(activeScreen(learner).type, 'PracticeScreen');
+
+  assert.equal(pressBack(), true); learner.render();
+  activeScreen(learner).props.onOpenLesson({course_id: 'pl', activity_id: 'grammar'}); learner.render();
+  activeScreen(learner).props.onOpenNext(target); learner.render();
+  assert.equal(activeScreen(learner).type, 'LessonScreen');
+  activeScreen(learner).props.onOpenNext({...target, course_id: 'pl'}); learner.render();
+  assert.equal(activeScreen(learner).type, 'ReadingScreen');
+  assert.equal(activeScreen(learner).props.activityId, target.activity_id);
+  activeScreen(learner).props.onClose(); learner.render();
+  assert.equal(activeScreen(learner).type, 'TodayScreen');
 });

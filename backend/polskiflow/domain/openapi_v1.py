@@ -175,6 +175,29 @@ def build_openapi_v1():
                     "responses": {"200": _json_response("Completion status and typed next activity or null"), **private_errors, "404": error_response},
                 },
             },
+            "/api/v1/courses/{course_id}/activities/{activity_id}/reading/": {
+                "parameters": [
+                    {"name": "course_id", "in": "path", "required": True, "schema": {"type": "string", "enum": ["pl", "es"]}},
+                    {"name": "activity_id", "in": "path", "required": True, "schema": {"type": "string", "pattern": "^reading-"}},
+                ],
+                "get": {
+                    "operationId": "getCourseReading",
+                    "summary": "Open a reading using its course and activity identifiers",
+                    "security": [{"supabaseBearer": []}],
+                    "responses": {"200": _json_response("Reading text without Spanish answer keys"), **private_errors, "404": error_response},
+                },
+                "post": {
+                    "operationId": "checkCourseReading",
+                    "summary": "Grade a Spanish reading quiz and save a passing result",
+                    "security": [{"supabaseBearer": []}],
+                    "requestBody": {"required": True, "content": {"application/json": {"schema": {
+                        "type": "object", "required": ["answers"], "additionalProperties": False,
+                        "properties": {"answers": {"type": "object", "additionalProperties": {"type": "integer", "minimum": 0}}},
+                    }}}},
+                    "responses": {"200": _json_response("Quiz feedback and completion confirmation"),
+                                  **{str(code): error_response for code in (400, 401, 404, 413, 415, 429, 503)}},
+                },
+            },
             "/api/v1/listening/": {
                 "get": {
                     "operationId": "getNativeListeningExercises",

@@ -1031,6 +1031,10 @@ def native_reading_library_v1(request):
 def native_reading_detail_v1(request, text_id):
     if not _valid_bearer(request):
         return _error_response("bearer_required", "A valid Bearer token is required", 401)
+    return _native_reading_detail(request, text_id)
+
+
+def _native_reading_detail(request, text_id, activity=None):
     text = reading_text(text_id)
     if text is None:
         return _error_response("reading_text_not_found", "Active reading text was not found", 404)
@@ -1042,7 +1046,10 @@ def native_reading_detail_v1(request, text_id):
     detail["comprehension_api_path"] = (
         f"/api/v1/lessons/{comprehension_id}/" if comprehension_id and task(comprehension_id) else None
     )
-    return _private_response("native-reading-detail", {"text": detail})
+    data = {"text": detail}
+    if activity is not None:
+        data["activity"] = activity
+    return _private_response("native-reading-detail", data)
 
 
 @csrf_exempt

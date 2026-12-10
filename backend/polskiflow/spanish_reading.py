@@ -2419,6 +2419,23 @@ def spanish_reading_library(request):
     })
 
 
+def grade_reading_quiz(questions: list[dict], answers: dict[str, int]) -> tuple[list[dict], int, bool]:
+    """Grade a complete, validated reading attempt identically on web and native."""
+    results = []
+    for number, question in enumerate(questions, start=1):
+        choice = answers[question["id"]]
+        results.append({
+            **question,
+            "number": number,
+            "selected_text": question["options"][choice],
+            "selected": choice,
+            "is_correct": choice == question["correct"],
+            "correct_text": question["options"][question["correct"]],
+        })
+    correct = sum(row["is_correct"] for row in results)
+    return results, correct, correct >= max(1, len(questions) - 1)
+
+
 @never_cache
 @require_browser_user
 @require_http_methods(["GET", "HEAD", "POST"])
@@ -2464,19 +2481,7 @@ def spanish_reading_detail(request, reading_id):
         if len(selected_answers) < len(localized["questions"]):
             missing_answers = True
         else:
-            for number, question in enumerate(localized["questions"], start=1):
-                choice = selected_answers[question["id"]]
-                is_correct = choice == question["correct"]
-                if is_correct:
-                    correct_count += 1
-                results.append({
-                    **question,
-                    "number": number,
-                    "selected_text": question["options"][choice],
-                    "selected": choice,
-                    "is_correct": is_correct,
-                    "correct_text": question["options"][question["correct"]],
-                })
+            results, correct_count, passed = grade_reading_quiz(localized["questions"], selected_answers)
             from polskiflow.spanish_mistakes import (
                 apply_reading_quiz_results,
                 load_spanish_mistakes,
@@ -2490,7 +2495,6 @@ def spanish_reading_detail(request, reading_id):
             added = [mistake_key(reading.id, r["id"]) for r in results if not r["is_correct"]]
             removed = [mistake_key(reading.id, r["id"]) for r in results if r["is_correct"]]
             sync_mistake_changes(request, added=added, removed=removed)
-            passed = correct_count >= max(1, len(localized["questions"]) - 1)
             if passed:
                 storage_key = reading_storage_key(reading.id)
                 today = timezone.localdate()

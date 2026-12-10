@@ -223,10 +223,10 @@ export function SpanishLessonScreen({
               </Text>
             </Pressable>
           </View>
-          {lesson.state.completed && nextMaterial && nextMaterial.kind !== 'reading' && onOpenNext && (
+          {lesson.state.completed && nextMaterial && onOpenNext && (
             <Pressable accessibilityRole="button" onPress={() => onOpenNext(nextMaterial)} style={[styles.play, { backgroundColor: colors.primary }]}>
               <Text style={[styles.playText, { color: colors.onPrimary }]}>
-                {`${t(nextMaterial.kind === 'drill' ? "К тренажёру" : "Следующий урок")} · ${nextMaterial.title}`}
+                {`${t(nextMaterial.kind === 'drill' ? "К тренажёру" : nextMaterial.kind === 'reading' ? "К чтению" : "Следующий урок")} · ${nextMaterial.title}`}
               </Text>
             </Pressable>
           )}

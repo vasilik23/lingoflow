@@ -88,8 +88,8 @@ export function LessonScreen({ lessonId, stepIndex, score, session, colors, onCl
     finally { operation.current = false; setBusy(false); }
   }
 
-  if (saved) return <View style={styles.center}><Text style={styles.doneEmoji}>🎉</Text><Text style={[styles.heading, { color: colors.text }]}>{t("Урок завершён")}</Text><Text style={{ color: colors.muted }}>{finalKnown} {t("из")} {lesson.steps.length} {t("правильных ответов")}</Text>{nextMaterial?.kind === 'lesson' && onOpenNext &&
-    <Action title={`${t(nextMaterial.repeat ? "Повторить урок" : "Следующий урок")} · ${nextMaterial.title}`} colors={colors} onPress={() => onOpenNext(nextMaterial)} />}
+  if (saved) return <View style={styles.center}><Text style={styles.doneEmoji}>🎉</Text><Text style={[styles.heading, { color: colors.text }]}>{t("Урок завершён")}</Text><Text style={{ color: colors.muted }}>{finalKnown} {t("из")} {lesson.steps.length} {t("правильных ответов")}</Text>{nextMaterial && nextMaterial.kind !== 'drill' && onOpenNext &&
+    <Action title={`${t(nextMaterial.kind === 'reading' ? "К чтению" : nextMaterial.repeat ? "Повторить урок" : "Следующий урок")} · ${nextMaterial.title}`} colors={colors} onPress={() => onOpenNext(nextMaterial)} />}
     <Action title={t("Вернуться к плану")} colors={colors} onPress={onClose} /></View>;
 
   if (completion.current) return <View style={styles.center}>

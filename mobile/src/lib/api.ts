@@ -158,6 +158,36 @@ export type ReadingDetail = ReadingSummary & {
   self_check?: ReadingSelfCheck[];
   translations?: { en?: { title?: string; description?: string } };
 };
+export type SpanishCourseReading = {
+  id: string; title: string; title_es: string; description: string; level: string; minutes: number;
+  paragraphs: string[]; glossary: { term: string; translation: string }[];
+  questions: { id: string; prompt: string; options: string[] }[];
+  audio: Partial<Record<'normal' | 'slow', string>>; completed: boolean;
+};
+export type ReadingQuizResult = {
+  passed: boolean; score: number; total: number; completion_saved: boolean;
+  results: { id: string; prompt: string; selected_text: string; correct_text: string; is_correct: boolean; explanation: string }[];
+};
+
+function courseReadingPath(ref: CourseLessonRef) {
+  return `/api/v1/courses/${ref.course_id}/activities/${encodeURIComponent(ref.activity_id)}/reading/`;
+}
+function assertReadingIdentity(expected: CourseLessonRef, actual: CourseLessonRef) {
+  if (actual?.course_id !== expected.course_id || actual.activity_id !== expected.activity_id) {
+    throw new Error('Reading activity mismatch');
+  }
+}
+export async function loadCourseReading<C extends 'pl' | 'es'>(ref: CourseLessonRef & { course_id: C }, token: string) {
+  const result = await apiRequest<{ activity: CourseLessonRef; text: C extends 'pl' ? ReadingDetail : SpanishCourseReading }>(courseReadingPath(ref), token);
+  assertReadingIdentity(ref, result.activity);
+  return result.text;
+}
+export async function checkCourseReading(ref: CourseLessonRef & { course_id: 'es' }, answers: Record<string, number>, token: string) {
+  const result = await apiRequest<ReadingQuizResult & { activity: CourseLessonRef }>(courseReadingPath(ref), token, { answers }, 'POST');
+  assertReadingIdentity(ref, result.activity);
+  return result;
+}
+
 export async function loadReadingLibrary(level: string, accessToken: string): Promise<ReadingSummary[]> {
   const result = await apiRequest<{ texts: ReadingSummary[] }>(`/api/v1/reading/?level=${encodeURIComponent(level)}`, accessToken);
   return result.texts;
