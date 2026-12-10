@@ -17,8 +17,8 @@ const spanishGrades = [
   { id: 'recalled' as const, label: t("Вспомнил"), hint: '' },
 ];
 
-export function ReviewScreen({ session, colors, onClose, course = 'active', fromPractice = false }: {
-  session: Session; colors: Colors; onClose: () => void; course?: 'active' | ReviewCourse; fromPractice?: boolean;
+export function ReviewScreen({ session, colors, onClose, onOpenHistory, course = 'active', fromPractice = false }: {
+  session: Session; colors: Colors; onClose: () => void; course?: 'active' | ReviewCourse; fromPractice?: boolean; onOpenHistory?: (course: ReviewCourse) => void;
 }) {
   const [queue, setQueue] = useState<CourseReviewCard[]>([]);
   const [summary, setSummary] = useState<CourseProgressSummary | null>(null);
@@ -80,6 +80,9 @@ export function ReviewScreen({ session, colors, onClose, course = 'active', from
     <Text style={{ color: colors.primary, fontWeight: '800' }}>{languageLabel} · {t("Прогресс")}</Text>
     <Text style={{ color: colors.text }}>{format("Пройдено уроков: {0}", summary.completed_lesson_count)}</Text>
     {loadedCourse === 'es' && <Text style={{ color: colors.muted }}>{format("Текстов: {0} · Тренажёров: {1}", summary.completed_reading_count ?? 0, summary.completed_drill_count ?? 0)}</Text>}
+    {loadedCourse && onOpenHistory && <Pressable accessibilityRole="button" onPress={() => onOpenHistory(loadedCourse)} style={styles.historyLink}>
+      <Text style={{ color: colors.primary, fontWeight: '800' }}>{t("История обучения")}</Text>
+    </Pressable>}
   </View>;
   if (!ready) return <View style={styles.center}>
     {loading ? <><ActivityIndicator size="large" color={colors.primary} /><Text style={{ color: colors.muted }}>{t("Готовим повторение…")}</Text></>
@@ -113,5 +116,5 @@ function Action({ title, colors, onPress }: { title: string; colors: Colors; onP
 }
 
 const styles = StyleSheet.create({
-  summary: { borderWidth: 1, borderRadius: 16, padding: 14, gap: 5, alignSelf: 'stretch' }, page: { flexGrow: 1, padding: 20, gap: 16 }, center: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: 28, gap: 14 }, header: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }, back: { fontSize: 16, fontWeight: '800', paddingVertical: 8 }, eyebrow: { fontSize: 12, fontWeight: '900', letterSpacing: 1 }, card: { borderWidth: 1, borderRadius: 24, padding: 22, gap: 18 }, word: { fontSize: 36, fontWeight: '900', textAlign: 'center' }, context: { fontSize: 16, lineHeight: 24, textAlign: 'center' }, answer: { borderTopWidth: 1, paddingTop: 18 }, translation: { fontSize: 24, fontWeight: '900', textAlign: 'center' }, prompt: { fontWeight: '800', textAlign: 'center' }, grades: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 }, grade: { width: '48%', minHeight: 62, borderWidth: 1, borderRadius: 13, alignItems: 'center', justifyContent: 'center' }, gradeLabel: { fontWeight: '800' }, action: { minHeight: 50, borderRadius: 14, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 18 }, actionText: { fontWeight: '900' }, note: { fontSize: 12, lineHeight: 18 }, title: { fontSize: 28, fontWeight: '900', textAlign: 'center' }, copy: { fontSize: 15, lineHeight: 22, textAlign: 'center' }, emoji: { fontSize: 50 },
+  historyLink: { minHeight: 44, alignSelf: 'flex-start', justifyContent: 'center' }, summary: { borderWidth: 1, borderRadius: 16, padding: 14, gap: 5, alignSelf: 'stretch' }, page: { flexGrow: 1, padding: 20, gap: 16 }, center: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: 28, gap: 14 }, header: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }, back: { fontSize: 16, fontWeight: '800', paddingVertical: 8 }, eyebrow: { fontSize: 12, fontWeight: '900', letterSpacing: 1 }, card: { borderWidth: 1, borderRadius: 24, padding: 22, gap: 18 }, word: { fontSize: 36, fontWeight: '900', textAlign: 'center' }, context: { fontSize: 16, lineHeight: 24, textAlign: 'center' }, answer: { borderTopWidth: 1, paddingTop: 18 }, translation: { fontSize: 24, fontWeight: '900', textAlign: 'center' }, prompt: { fontWeight: '800', textAlign: 'center' }, grades: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 }, grade: { width: '48%', minHeight: 62, borderWidth: 1, borderRadius: 13, alignItems: 'center', justifyContent: 'center' }, gradeLabel: { fontWeight: '800' }, action: { minHeight: 50, borderRadius: 14, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 18 }, actionText: { fontWeight: '900' }, note: { fontSize: 12, lineHeight: 18 }, title: { fontSize: 28, fontWeight: '900', textAlign: 'center' }, copy: { fontSize: 15, lineHeight: 22, textAlign: 'center' }, emoji: { fontSize: 50 },
 });

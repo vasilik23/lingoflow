@@ -343,3 +343,26 @@ test('Spanish Today opens the pinned Spanish review queue even when there is no 
   assert.deepEqual(courses,['es']);
   assert.match(text(ui.tree),/Пройдено уроков: 11/);
 });
+
+test('history replaces older date-filter responses and does not invent a score for Spanish', async () => {
+  const calls = [];
+  const ui = harness(component('HistoryScreen'), {'../lib/history-api':{
+    loadLearningHistory(...args){const result=deferred();calls.push({args,...result});return result.promise;},
+  }});
+  ui.render({session:{access_token:'token'},colors:{},onClose(){},course:'es'},ui.exports.HistoryScreen);
+  const list=()=>ui.tree.props.children.props;
+  button(list().ListHeaderComponent,'7 дней').onPress();ui.render();
+  assert.deepEqual(calls.map(x=>x.args), [['token','30',1,'es'],['token','7',1,'es']]);
+  const reading={activity_id:'reading-cafe',title:'В кафе',completed_on:'2026-12-10',kind:'reading',level:'A1',score:null};
+  calls[1].resolve({course_id:'es',period:'7',page:1,has_previous:false,has_next:true,completions:[reading]});await flush();ui.render();
+  calls[0].resolve({course_id:'pl',period:'30',page:1,completions:[]});await flush();ui.render();
+  assert.match(text(list().ListHeaderComponent),/Испанский/);
+  const row=list().renderItem({item:reading});
+  assert.match(text(row),/В кафе/);
+  assert.match(text(row),/Чтение/);
+  assert.doesNotMatch(text(row),/100%/);
+  button(list().ListFooterComponent,'Далее').onPress();ui.render();
+  assert.deepEqual(calls[2].args,['token','7',2,'es']);
+  calls[2].resolve({course_id:'es',period:'7',page:2,has_previous:true,has_next:false,completions:[]});await flush();
+  ui.render();assert.equal(button(list().ListFooterComponent,'Назад').disabled,false);
+});
