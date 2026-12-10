@@ -4,6 +4,7 @@ from pathlib import Path
 from unittest.mock import patch
 from urllib.parse import parse_qs, urlsplit
 
+from django.contrib.staticfiles import finders
 from django.test import Client, SimpleTestCase, TestCase, override_settings
 from django.urls import reverse
 
@@ -239,8 +240,9 @@ class PackageCourseTests(TestCase):
             self.assertContains(self.browser.get("/"), f'href="{typed}"')
             self.assertContains(submit(typed, answer="PER FAVORE, UN CAFFÈ"), f'href="{goodbye}"')
             self.assertEqual(self.bootstrap()["progress"]["completed_lesson_count"], 1)
-            self.assertContains(submit(goodbye, selected_index=1), 'href="/learn/"')
-            self.assertNotContains(self.browser.get("/"), "data-study-today-primary")
+            listening = reverse("package-course-lesson", args=(_PACKAGE, "cafe-listening"))
+            self.assertContains(submit(goodbye, selected_index=1), f'data-next-course-lesson href="{listening}"')
+            self.assertContains(self.browser.get("/"), f'href="{listening}"')
             self.assertEqual(self.bootstrap()["progress"]["completed_lesson_count"], 2)
             self.assertEqual(self.bootstrap("b")["today"]["tasks"][0]["id"], "cafe")
             self.assertNotIn(("b", _PACKAGE, "reading-menu"), self.study_rows)
@@ -248,6 +250,57 @@ class PackageCourseTests(TestCase):
             self.assertEqual(self.select_web("es").status_code, 302)
             self.assertEqual(self.browser.get(reading).status_code, 404)
             self.assertEqual(self.bootstrap()["course_id"], "es")
+
+
+    def test_web_listening_and_phrase_builder_keep_the_solution_on_the_server(self):
+        course = load_package_course(_WEB_FIXTURE)
+        with patch.dict(PACKAGE_COURSES, {course.id: course}, clear=True):
+            self.select_web(_PACKAGE)
+            for activity in ("cafe", "reading-menu", "typed-order", "goodbye"):
+                self.study_rows["a", _PACKAGE, activity] = self.row("a", _PACKAGE, activity, "2026-12-09")
+            listen, order = (reverse("package-course-lesson", args=(_PACKAGE, key))
+                             for key in ("cafe-listening", "cafe-phrase"))
+            self.assertContains(self.browser.get("/"), f'href="{listen}"')
+            for key in ("cafe-listening", "cafe-phrase"):
+                for verb, suffix in (("get", ""), ("get", "continuation/"), ("post", "answer/")):
+                    data = _CHOICE if verb == "post" else None
+                    self.assertEqual(self.endpoint(verb, suffix, data=data, activity=key).status_code, 404)
+            self.assertFalse(self.bootstrap()["today"]["tasks"])
+            audio = self.browser.get(listen)
+            for suffix in ("", "-slow"):
+                name = f"polskiflow/audio/fixtures/it-cafe-gap{suffix}.mp3"
+                self.assertIsNotNone(finders.find(name))
+                self.assertContains(audio, f'src="/static/{name}"')
+            self.assertNotContains(audio, "caffè")
+            self.assertContains(audio, "<strong>____</strong>", html=True)
+            self.assertEqual(self.browser.post(listen, {"answer": "caffè"}).status_code, 403)
+            csrf = self.browser.cookies["csrftoken"].value
+            def submit(path, **data):
+                return self.browser.post(path, {**data, "csrfmiddlewaretoken": csrf})
+            self.assertContains(submit(listen, answer="caffe"), "Try the slower recording")
+            self.assertNotContains(submit(listen, answer="caffe"), "You heard caffè")
+            self.assertEqual(self.writes, [])
+            self.assertContains(submit(listen, answer="CAFFE\u0300"), f'data-next-course-lesson href="{order}"')
+            phrase = self.browser.get(order)
+            self.assertContains(phrase, 'name="token_order"', count=3)
+            self.assertNotContains(phrase, "Vorrei un tè, per favore.")
+            for data in ({"token_order": [0, 0, 1]}, {"token_order": [0, 1]}, {"token_order": [0, 1, 9]},
+                         {"token_order": [1, 2, 0], "answer": "extra"}):
+                self.assertContains(submit(order, **data), "Use each phrase part exactly once", status_code=400)
+            wrong = submit(order, token_order=[0, 1, 2])
+            self.assertContains(wrong, 'value="0" selected')
+            self.assertContains(wrong, "Start with the polite way")
+            self.assertNotContains(wrong, "Vorrei un tè, per favore.")
+            self.assertEqual(self.writes, [("a", _PACKAGE, "cafe-listening")])
+            self.fail_write = True
+            retry = submit(order, token_order=[1, 2, 0])
+            self.assertContains(retry, 'value="1" selected', status_code=503)
+            self.assertNotContains(retry, "data-next-course-lesson", status_code=503)
+            self.fail_write = False
+            self.assertContains(submit(order, token_order=[1, 2, 0]), 'href="/learn/"')
+            self.assertNotContains(self.browser.get("/"), "data-study-today-primary")
+            self.assertEqual(self.bootstrap()["progress"]["completed_lesson_count"], 2)
+            self.assertEqual(self.bootstrap("b")["today"]["tasks"][0]["id"], "cafe")
 
 
 class WebPackageValidationTests(SimpleTestCase):
@@ -272,5 +325,28 @@ class WebPackageValidationTests(SimpleTestCase):
                 else:
                     del web["sample-reading"]
                     payload["choices"]["sample-reading"] = payload["choices"]["sample-greeting"]
+                with self.assertRaises(CatalogError):
+                    PackageCourse(payload)
+
+
+    def test_bad_listening_and_phrase_packages_cannot_load(self):
+        for invalid in ("no_audio", "broken_gap", "no_retry", "duplicate_part", "bool_part", "unshuffled"):
+            with self.subTest(invalid=invalid):
+                payload = json.loads(_WEB_FIXTURE.read_text(encoding="utf-8"))
+                activities = payload["catalog"]["levels"][0]["topics"][0]["activities"]
+                text = payload["web_text"]["sample-listening"]
+                phrase = payload["web_order"]["sample-phrase"]
+                if invalid == "no_audio":
+                    del next(row for row in activities if row["kind"] == "listening_gap")["audio"]
+                elif invalid == "broken_gap":
+                    text["gap"] = ["", ""]
+                elif invalid == "no_retry":
+                    del text["retry"]
+                elif invalid == "duplicate_part":
+                    phrase["order"] = [1, 1, 0]
+                elif invalid == "bool_part":
+                    phrase["order"] = [True, 2, 0]
+                else:
+                    phrase["order"] = [0, 1, 2]
                 with self.assertRaises(CatalogError):
                     PackageCourse(payload)
