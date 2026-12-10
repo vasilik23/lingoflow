@@ -1,4 +1,4 @@
-"""One-level, choice-lesson runtime for a registered course data package.
+"""One-level course package with a backward-compatible choice-only native projection.
 
 The registry ships empty. A test registers its fixture for just that test;
 catalogue files cannot activate a course automatically.
@@ -19,6 +19,7 @@ from polskiflow.domain.unified_catalog import CatalogError, CourseCatalog, INTER
 _STORAGE_ID = re.compile(r"[a-z0-9][a-z0-9-]{0,63}")
 _COURSE_ID = re.compile(r"[a-z]{2,3}(?:-[a-z0-9]{2,8}){0,2}")
 PACKAGE_COURSES = {}
+WEB_ANSWER_LIMIT = 160
 
 
 def _translation(value):
@@ -34,7 +35,8 @@ def _localized(value):
 
 class PackageCourse:
     def __init__(self, value):
-        if not isinstance(value, dict) or set(value) != {"catalog", "choices"}:
+        if (not isinstance(value, dict) or not {"catalog", "choices"} <= value.keys()
+                or set(value) - {"catalog", "choices", "web_text"}):
             raise CatalogError("Runtime package requires a catalogue and choice content")
         self.catalog = CourseCatalog(value["catalog"])
         catalogue = self.catalog.as_dict()
@@ -49,12 +51,25 @@ class PackageCourse:
         self.level = levels[0]["id"]
         activities = [activity for topic in levels[0]["topics"] for activity in topic["activities"]]
         self.activities = {activity["activity_id"]: activity for activity in activities}
-        if any(activity["kind"] != "lesson" or activity["mode"] != "quiz" or
-               not _STORAGE_ID.fullmatch(activity["activity_id"]) for activity in activities):
-            raise CatalogError("Runtime package currently supports choice lessons with compatible storage IDs")
-        choices = value["choices"]
-        if not isinstance(choices, dict) or set(choices) != {item["source_id"] for item in activities}:
-            raise CatalogError("Choice content must match the catalogue source IDs")
+        sources = {item["source_id"] for item in activities}
+        if (len(sources) != len(activities)
+                or any(not _STORAGE_ID.fullmatch(item["activity_id"]) for item in activities)):
+            raise CatalogError("Runtime activities require unique source IDs and compatible storage IDs")
+        choices, web_text = value["choices"], value.get("web_text", {})
+        if (not isinstance(choices, dict) or not choices or not isinstance(web_text, dict)
+                or choices.keys() & web_text.keys() or (choices.keys() | web_text.keys()) != sources):
+            raise CatalogError("Choice and web text content must match distinct catalogue source IDs")
+        self._native_ids = tuple(
+            item["activity_id"] for item in activities if item["source_id"] in choices
+        )
+        for item in activities:
+            source = item["source_id"]
+            reading = item["kind"] == "reading"
+            quiz = item["kind"] == "lesson" and item["mode"] == "quiz"
+            if (source in choices and not quiz) or (source in web_text and not (quiz or reading)):
+                raise CatalogError("Unsupported runtime activity format")
+            if source in web_text:
+                self._validate_web_text(web_text[source], reading=reading)
         for choice in choices.values():
             if not isinstance(choice, dict) or set(choice) != {"prompt", "options", "correct_index", "explanation"}:
                 raise CatalogError("Choice requires a prompt, choices, correct index and explanation")
@@ -68,6 +83,52 @@ class PackageCourse:
             except InvalidChoice as exc:
                 raise CatalogError("Choice has an invalid correct index") from exc
         self._choices = deepcopy(choices)
+        self._web_text = deepcopy(web_text)
+
+    @staticmethod
+    def _validate_web_text(content, *, reading):
+        fields = {"prompt", "answers", "explanation"} | ({"paragraphs"} if reading else set())
+        if (not isinstance(content, dict) or set(content) != fields
+                or not _translation(content["prompt"]) or not _translation(content["explanation"])):
+            raise CatalogError("Web text requires translated prompt and explanation")
+        answers = content["answers"]
+        if (not isinstance(answers, list) or not 1 <= len(answers) <= 8
+                or any(not isinstance(text, str) or not text.strip() or len(text) > WEB_ANSWER_LIMIT
+                       for text in answers)):
+            raise CatalogError("Web text requires one to eight short accepted answers")
+        if reading:
+            paragraphs = content["paragraphs"]
+            if (not isinstance(paragraphs, list) or not 1 <= len(paragraphs) <= 10
+                    or any(not isinstance(text, str) or not text.strip() or len(text) > 1500
+                           for text in paragraphs)):
+                raise CatalogError("Reading requires one to ten nonempty paragraphs")
+
+    def supports_native(self, activity_id):
+        return activity_id in self._native_ids
+
+    def web_question(self, activity_id):
+        item = self._web_text.get(self.activities[activity_id]["source_id"])
+        if item is None:
+            return self.question(activity_id)
+        return {
+            "prompt": _localized(item["prompt"]), "typed": True,
+            "paragraphs": tuple(item.get("paragraphs", ())), "max_length": WEB_ANSWER_LIMIT,
+        }
+
+    def evaluate_web(self, activity_id, payload):
+        item = self._web_text.get(self.activities[activity_id]["source_id"])
+        if item is None:
+            return self.evaluate(activity_id, payload)
+        answer = payload.get("answer")
+        if (set(payload) != {"answer"} or not isinstance(answer, str) or not answer.strip()
+                or len(answer) > WEB_ANSWER_LIMIT):
+            raise InvalidChoice("invalid_text_answer")
+        return {
+            "activity": lesson_activity(self.id, activity_id),
+            "correct": self.catalog.rules.accepts_text(answer, *item["answers"]),
+            "explanation": _localized(item["explanation"]),
+        }
+
 
     @property
     def localized_title(self):
@@ -93,11 +154,12 @@ class PackageCourse:
             "explanation": _localized(choice["explanation"]),
         }
 
-    def completed(self, rows):
-        return {key for key, row in rows.items() if key in self.activities and row.completed_on is not None}
+    def completed(self, rows, *, web=False):
+        eligible = self.activities if web else self._native_ids
+        return {key for key, row in rows.items() if key in eligible and row.completed_on is not None}
 
-    def next_id(self, done, after=None):
-        ordered = tuple(self.activities)
+    def next_id(self, done, after=None, *, web=False):
+        ordered = tuple(self.activities) if web else self._native_ids
         if after is not None:
             current = ordered.index(after)
             ordered = ordered[current + 1:] + ordered[:current]

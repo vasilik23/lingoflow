@@ -34,3 +34,22 @@ course is active rather than opening Polish practice. Tests exercise the native
 screen handlers and wire validation, not a physical iPhone or a distributed
 build. The one-level package only validates choice lessons; it is not an Italian
 launch or a claim that every Polish/Spanish exercise type has package parity.
+
+## Web extension: reading and short written answers
+
+The baseline choice-only fixture above is unchanged. The separate
+`isolated-third-course-web.json` test fixture adds two browser activities in the
+same course order: a reading passage with a comprehension question, and a
+standalone short-answer exercise. Its `web_text` object keys match catalogue
+source IDs. A reading requires paragraphs in the learning language; both
+formats require translated prompts and explanations, and one to eight authored
+answers. The existing course rules govern typing, case and accents. Answers
+are checked on the server and are not included in the form. Wrong answers and
+unconfirmed saves can be retried without losing the text.
+
+Today and Learn include the full sequence on desktop and mobile web.
+The native API still returns only choices, skips both web-only activity IDs
+in its completion count and continuation, and serves neither new format.
+The test-only registration is still scoped to the test process. No new
+production course, database migration, app build, reading audio or drills
+are enabled by this step.
