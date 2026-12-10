@@ -228,7 +228,7 @@ def build_openapi_v1():
                 "get": {
                     "operationId": "getCourseCheckpoints", "summary": "List published checkpoints for one course level",
                     "security": [{"supabaseBearer": []}],
-                    "responses": {"200": _json_response("Checkpoint list"), **{str(code): error_response for code in (400, 401, 404)}},
+                    "responses": {"200": _json_response("Checkpoint list with optional owner completion dates and sync availability"), **{str(code): error_response for code in (400, 401, 404)}},
                 },
             },
             "/api/v1/courses/{course_id}/checkpoints/{level}/{unit_id}/": {
@@ -251,7 +251,7 @@ def build_openapi_v1():
                                        "answers": {"type": "object", "maxProperties": 4,
                                                    "additionalProperties": {"type": "integer", "minimum": 0}}},
                     }}}},
-                    "responses": {"200": _json_response("Attempt score and corrected choices"),
+                    "responses": {"200": _json_response("Attempt score, corrections, and owner-confirmed save status"),
                                   **{str(code): error_response for code in (400, 401, 404, 409, 413, 415, 429, 503)}},
                 },
             },

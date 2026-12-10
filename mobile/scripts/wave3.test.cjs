@@ -462,3 +462,30 @@ test('Learn launches the checkpoint with the displayed course and returns to it'
   assert.equal(current(),undefined);
   assert.equal(button(ui.tree,'Испанский A1–B2').accessibilityState.selected,true);
 });
+
+test('checkpoint badge is shown only after account save is confirmed, and retries preserve choices', async () => {
+  const ref = {course_id:'pl', level:'B2', unit_id:'block', title:'Блок 1', question_count:1, completed_on:null};
+  const item = { ...ref, version:'v1', questions:[{key:'one', prompt:'Gdzie?', subject:'Temat', options:['Tu', 'Tam']}]};
+  const result = { ...ref, passed:true, score:1,total:1, questions:[{key:'one',correct:true,correct_index:0}] };
+  let calls = 0;
+  const ui = harness(component('CheckpointScreen'), {'../lib/api': {
+    listCheckpoints: async () => ({course_id:'pl',level:'B2',completion_status:'available',checkpoints:[ref]}),
+    loadCheckpoint: async () => item,
+    gradeCheckpoint: async (detail, answers) => {
+      assert.equal(detail,item); assert.equal(answers.one,0);
+      return ++calls === 1 ? {...result,completion_status:'unconfirmed'}
+        : {...result,completion_status:'saved',completed_on:'2026-12-10'};
+    },
+  }});
+  ui.render({course:'pl',level:'B2',token:'fixture', colors:{}, onClose(){}},ui.exports.CheckpointScreen);
+  await flush();ui.render();
+  button(ui.tree,'Блок 1Вопросов: 1').onPress();await flush();ui.render();
+  button(ui.tree,'○ Tu').onPress();ui.render();
+  button(ui.tree,'Проверить ответы').onPress();await flush();ui.render();
+  assert.match(text(ui.tree), /Сохранение в аккаунте не подтверждено\./);
+  assert.doesNotMatch(text(ui.tree), /Сохранено в аккаунте\./);
+  button(ui.tree,'Повторить сохранение').onPress();await flush();ui.render();
+  assert.match(text(ui.tree), /Сохранено в аккаунте\./);
+  button(ui.tree,'Назад').onPress();ui.render();
+  assert.match(text(ui.tree), /Блок 1Вопросов: 1Блок освоен/);
+});

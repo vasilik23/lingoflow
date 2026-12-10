@@ -470,14 +470,15 @@ async function apiRequest<T>(path: string, accessToken: string, body?: object, m
 
 export type CheckpointCourse = 'pl' | 'es';
 export type CheckpointRef = { course_id: CheckpointCourse; level: string; unit_id: string; title: string };
-export type CheckpointList = { course_id: CheckpointCourse; level: string; checkpoints: (CheckpointRef & { question_count: number })[] };
+export type CheckpointList = { course_id: CheckpointCourse; level: string; completion_status?: 'available' | 'disabled' | 'unconfirmed'; checkpoints: (CheckpointRef & { question_count: number; completed_on?: string | null })[] };
 export type CheckpointDetail = CheckpointRef & { version: string; questions: { key: string; prompt: string; subject: string; options: string[] }[] };
-export type CheckpointResult = CheckpointRef & { passed: boolean; score: number; total: number; questions: { key: string; correct: boolean; correct_index: number }[] };
+export type CheckpointResult = CheckpointRef & { passed: boolean; score: number; total: number; completion_status?: 'saved' | 'unconfirmed' | 'disabled' | 'not_passed'; completed_on?: string | null; questions: { key: string; correct: boolean; correct_index: number }[] };
 
 const checkpointPath = (ref: CheckpointRef) =>
   `/api/v1/courses/${ref.course_id}/checkpoints/${encodeURIComponent(ref.level)}/${encodeURIComponent(ref.unit_id)}/`;
 const matchesCheckpoint = (ref: CheckpointRef, data: CheckpointRef) =>
   data?.course_id === ref.course_id && data.level === ref.level && data.unit_id === ref.unit_id;
+const checkpointDate = (value: unknown) => typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value);
 const checkpointResponseError = () => new Error(t("Сервер вернул неполный ответ."));
 
 export async function listCheckpoints(course: CheckpointCourse, level: string | undefined, accessToken: string): Promise<CheckpointList> {
@@ -485,9 +486,11 @@ export async function listCheckpoints(course: CheckpointCourse, level: string | 
     `/api/v1/courses/${course}/checkpoints/${level ? `?level=${encodeURIComponent(level)}` : ''}`, accessToken,
   );
   if (data?.course_id !== course || typeof data.level !== 'string' || (level && data.level !== level)
+      || (data.completion_status !== undefined && !['available', 'disabled', 'unconfirmed'].includes(data.completion_status))
       || !Array.isArray(data.checkpoints) || data.checkpoints.some(ref => ref?.course_id !== course
           || ref.level !== data.level || !ref.unit_id || typeof ref.title !== 'string'
-          || !Number.isInteger(ref.question_count) || ref.question_count < 1)) throw checkpointResponseError();
+          || !Number.isInteger(ref.question_count) || ref.question_count < 1
+          || (ref.completed_on != null && (data.completion_status !== 'available' || !checkpointDate(ref.completed_on))))) throw checkpointResponseError();
   return data;
 }
 
@@ -504,7 +507,11 @@ export async function gradeCheckpoint(detail: CheckpointDetail, answers: Record<
   const data = await apiRequest<CheckpointResult>(checkpointPath(detail), accessToken, { version: detail.version, answers }, 'POST');
   if (!matchesCheckpoint(detail, data) || !Number.isInteger(data.score) || data.score < 0
       || data.total !== detail.questions.length || data.score > data.total
-      || data.passed !== (data.score === data.total) || !Array.isArray(data.questions)
+      || data.passed !== (data.score === data.total)
+      || (data.completion_status !== undefined && !(data.passed
+          ? ['saved', 'unconfirmed', 'disabled'].includes(data.completion_status) : data.completion_status === 'not_passed'))
+      || (data.completion_status === 'saved' ? !checkpointDate(data.completed_on) : data.completed_on != null)
+      || !Array.isArray(data.questions)
       || data.questions.length !== data.total || data.questions.some((answer, i) => answer?.key !== detail.questions[i].key
           || !Number.isInteger(answer.correct_index) || answer.correct_index < 0
           || answer.correct_index >= detail.questions[i].options.length || typeof answer.correct !== 'boolean'
