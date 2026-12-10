@@ -6,6 +6,8 @@ from unittest.mock import patch
 from django.test import TestCase, override_settings
 
 from polskiflow.auth import SupabaseUser
+from polskiflow.domain.fsrs import schedule_next
+from polskiflow.domain.sm2 import Sm2State
 
 
 @override_settings(SUPABASE_URL="https://example.supabase.co", SUPABASE_ANON_KEY="anon")
@@ -42,21 +44,23 @@ class Sm2ReviewApiTests(TestCase):
             response = self._post({"quality": "good"})
         self.assertEqual(response.status_code, 200)
         data = response.json()["data"]
+        expected = schedule_next(Sm2State(2.5, 6, 2), "good", now.date())
         self.assertEqual(data["word_id"], str(self.word_id))
-        self.assertEqual(data["repetitions"], 3)
-        self.assertEqual(data["interval_days"], 15)
-        self.assertEqual(data["next_review_date"], "2026-10-01")
+        self.assertEqual(data["repetitions"], expected.repetitions)
+        self.assertEqual(data["interval_days"], expected.interval_days)
+        self.assertEqual(data["next_review_date"], expected.next_review_date.isoformat())
         load.assert_called_once_with("owner-token", "owner-1")
         self.assertEqual(save.call_args.args[0:3], ("owner-token", "owner-1", str(self.word_id)))
         self.assertNotIn("owner-1", str(response.json()))
 
+    @override_settings(FSRS_SCHEDULER_ENABLED=True)
     def test_again_resets_repetitions(self):
         with self._auth(), patch("polskiflow.api_views.load_personal_words", return_value=[self._word()]), patch(
             "polskiflow.api_views.save_personal_word_review", return_value=True
         ), patch("polskiflow.api_views.timezone.now", return_value=datetime(2026, 9, 16, tzinfo=timezone.utc)):
             response = self._post({"quality": "again"})
         self.assertEqual(response.json()["data"]["repetitions"], 0)
-        self.assertEqual(response.json()["data"]["next_review_date"], "2026-09-17")
+        self.assertEqual(response.json()["data"]["next_review_date"], "2026-09-18")
 
     def test_payload_is_strict_and_never_accepts_ownership_or_state(self):
         invalid = ({}, {"quality": "know"}, {"quality": "good", "user_id": "other"}, {"quality": "good", "repetitions": 99})

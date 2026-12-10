@@ -430,4 +430,7 @@ class TodayStreakAndIntroQuizTests(TestCase):
             self.assertEqual(res.status_code, 200)
             self.assertContains(res, "data-spanish-lesson-bridge")
             self.assertContains(res, 'href="/practice/es/interactive/a1-restaurant/"')
-            self.assertContains(res, "data-bridge-reading")
+            self.assertNotContains(res, "data-bridge-reading")
+            drill = self.client.get("/practice/es/interactive/a1-restaurant/")
+            self.assertContains(drill, "data-bridge-reading")
+            self.assertContains(drill, 'href="/learn/es/reading/a1-en-el-cafe/?level=A1"')

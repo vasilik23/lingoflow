@@ -23,7 +23,8 @@ from polskiflow.dictionary_store import (
     save_personal_word,
     compare_and_save_personal_word_review,
 )
-from polskiflow.domain.sm2 import DEFAULT_SM2_STATE, Sm2State, sm2_next, parse_reviewed_at
+from polskiflow.domain.fsrs import schedule_next
+from polskiflow.domain.sm2 import DEFAULT_SM2_STATE, Sm2State, parse_reviewed_at
 from polskiflow.domain.daily_plan import count_due_words
 from polskiflow.domain.dictionary_review import is_review_due, is_reviewable_word, read_review, sign_review
 from polskiflow.mistake_catalog import reviewable_mistake_prompts
@@ -409,9 +410,9 @@ def dictionary_practice_step(request: HttpRequest) -> HttpResponse:
             interval_days=int(question.get("interval_days", 0)),
             repetitions=int(question.get("repetitions", 0)),
         )
-        review = sm2_next(state, quality, now.date())
         try:
             previous = parse_reviewed_at(snapshot['reviewed_at'])
+            review = schedule_next(state, quality, now.date(), last_review=previous.date() if previous else None)
             reviewed_at = max(now, previous + timedelta(microseconds=1)) if previous else now
             outcome = compare_and_save_personal_word_review(
                 request.supabase_access_token, request.supabase_user.id, question['id'],

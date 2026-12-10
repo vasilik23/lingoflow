@@ -1,0 +1,34 @@
+{% extends "server_translated_base.html" %}
+{% load ui %}
+{% block title %}{{ title }} · LingoFlow{% endblock %}
+{% block content %}
+<div class="lesson-shell">
+  {% include "partials/practice_screen_header.html" with title=title eyebrow=level description=unit.title icon="checklist" back_url=back_url back_label=back only %}
+  <section class="card lesson-workspace">
+    {% if submitted %}
+      <p role="status" data-unit-result>{% if passed %}<strong>{{ badge }}</strong> · {% endif %}{{ score }} / {{ questions|length }}</p>
+    {% endif %}
+    <form method="post">
+      {% csrf_token %}
+      {% for question in questions %}
+        <fieldset class="spanish-reading-question">
+          <legend>{{ forloop.counter }}. {{ question.prompt|learning_markup }}</legend>
+          <p class="muted">{{ question.subject|ui_text }}</p>
+          {% for option in question.options %}
+            <label class="spanish-reading-option">
+              <input type="radio" name="{{ question.key }}" value="{{ forloop.counter0 }}"{% if question.selected == forloop.counter0 %} checked{% endif %} required>
+              <span lang="{{ language }}">{{ option|learning_markup }}</span>
+            </label>
+          {% endfor %}
+          {% if question.answer and not question.valid %}<p class="muted" lang="{{ language }}">{{ question.answer|learning_markup }}</p>{% endif %}
+        </fieldset>
+      {% endfor %}
+      <div class="study-actions">
+        {% if passed %}<a class="compact-button" href="{{ back_url }}">{{ back }}</a>
+        {% elif submitted %}<a class="compact-button" href="{{ request.path }}">{{ retry }}</a>
+        {% else %}<button type="submit" class="compact-button">{{ check }}</button>{% endif %}
+      </div>
+    </form>
+  </section>
+</div>
+{% endblock %}

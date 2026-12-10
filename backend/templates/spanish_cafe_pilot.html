@@ -145,8 +145,15 @@
             <h2{% if not due %} tabindex="-1" data-scroll-feedback{% endif %}>{% if compact_completion %}{% translate "Урок завершён" %}{% else %}{{ labels.result }}{% endif %}</h2>
           </header>
         {% endif %}
+        {% if lesson_bridge %}
+          <a class="complete-next" href="{% firstof lesson_bridge.drill_url lesson_bridge.reading_url %}" data-spanish-lesson-bridge {% if lesson_bridge.drill_url %}data-bridge-drill{% else %}data-bridge-reading{% endif %}>
+            <span class="complete-next-icon" aria-hidden="true">{% include 'components/icon.html' with name='target' %}</span>
+            <span class="complete-next-copy"><strong>{% if lesson_bridge.drill_url %}{{ lesson_bridge.drill_label }}{% else %}{{ lesson_bridge.reading_label }}{% endif %}</strong></span>
+            {% include 'components/icon.html' with name='chevron' %}
+          </a>
+        {% endif %}
         {% if completion_followup.continue_url %}
-          <a class="complete-next" href="{{ completion_followup.continue_url }}" data-spanish-followup>
+          <a class="{% if lesson_bridge %}compact-button secondary{% else %}complete-next{% endif %}" href="{{ completion_followup.continue_url }}" data-spanish-followup>
             <span class="complete-next-icon" aria-hidden="true">{% include 'components/icon.html' with name='book' %}</span>
             <span class="complete-next-copy">
               <small>{% if completion_followup.resuming %}{{ ui.resume_lesson }}{% else %}{{ ui.next_lesson }}{% endif %} · {{ completion_followup.level }}</small>
@@ -165,14 +172,6 @@
           </a>
         {% endif %}
         {% if compact_completion %}<p class="spanish-lesson-result-outcome">{{ labels.result }}</p>{% endif %}
-        {% if lesson_bridge %}
-          <div class="study-actions spanish-lesson-bridge" data-spanish-lesson-bridge>
-            <a class="compact-button secondary" href="{{ lesson_bridge.drill_url }}" data-bridge-drill>{% include 'components/icon.html' with name='target' %}<span>{{ lesson_bridge.drill_label }}</span></a>
-            {% if lesson_bridge.reading_url %}
-              <a class="compact-button secondary" href="{{ lesson_bridge.reading_url }}" data-bridge-reading>{% include 'components/icon.html' with name='reading' %}<span>{{ lesson_bridge.reading_label }}</span></a>
-            {% endif %}
-          </div>
-        {% endif %}
         {% if due and compact_completion %}
           <div class="lesson-result-phrase spanish-lesson-result-scheduled">
             <p role="status" class="muted">{{ ui.saved_date }} <strong>{{ due_label }}</strong></p>

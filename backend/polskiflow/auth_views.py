@@ -912,6 +912,10 @@ def home(request: HttpRequest) -> HttpResponse:
             "dashboard": dashboard,
             "recent_7_days": recent_7_days,
             "streak_strip_label": streak_strip_labels.get(locale_code, streak_strip_labels["ru"]),
+            "streak_freeze_label": {
+                "ru": "Заморозка сохранила серию", "pl": "Zamrożenie uratowało serię",
+                "en": "A freeze saved your streak",
+            }.get(locale_code, "Заморозка сохранила серию"),
             "level_progress": level_progress,
             "adaptive_recommendation": adaptive_recommendation,
             "tasks": lesson_tasks,
@@ -1660,6 +1664,10 @@ def course(request: HttpRequest) -> HttpResponse:
             suffix = forms[2]
         return f"{count} {suffix}"
     level_topics = [topic for topic in all_topics if topic["level"] == selected_level]
+    from polskiflow.unit_checkpoints import checkpoint_links, course_units
+
+    units = course_units("pl", selected_level, topics=level_topics)
+    checkpoints = checkpoint_links(request, "pl", selected_level, units)
     for position, topic in enumerate(level_topics, 1):
         topic["course_position"] = position
         pilot = journey(topic['id'], get_language())
@@ -1739,6 +1747,7 @@ def course(request: HttpRequest) -> HttpResponse:
             "dashboard": dashboard,
             "course_topics": [active_topic] if active_topic else [],
             "course_topic_index": course_topic_index,
+            "course_checkpoints": checkpoints if not catalog_filters_active else [],
             "active_topic_id": active_topic_id,
             "course_resume": course_resume,
             "catalog_filters_active": catalog_filters_active,

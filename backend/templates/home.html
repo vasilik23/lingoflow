@@ -30,7 +30,7 @@
         {% if tasks %}<p class="daily-time">~{{ completed_estimated_minutes|ui_text }} {% translate "из" %} {{ plan_estimated_minutes|ui_text }} {% translate "мин" %}</p>{% else %}<p class="muted daily-goal-summary">{% include 'components/icon.html' with name='clock' %}<span>{% translate "Цель на день" %} · {{ plan_minutes|ui_text }} {% translate "минут" %}</span></p>{% endif %}
         {% if dashboard.available and recent_7_days %}
           <div class="today-streak-strip" data-today-streak aria-label="{{ streak_strip_label }}">
-            <span class="today-streak-count"><strong>{{ dashboard.streak_days|ui_text }}</strong> {% translate "дн. подряд" %}</span>
+            <span class="today-streak-count"><strong>{{ dashboard.streak_days|ui_text }}</strong> {% translate "дн. подряд" %}{% if dashboard.streak_freeze_used %} <span class="streak-freeze-badge" data-streak-freeze>{{ streak_freeze_label }}</span>{% endif %}</span>
             <span class="today-streak-dots" aria-hidden="true">
               {% for day in recent_7_days %}
                 <span class="today-streak-dot{% if day.active %} is-active{% endif %}{% if day.is_today %} is-today{% endif %}"></span>

@@ -3,7 +3,7 @@ from pathlib import Path
 from unittest.mock import patch
 from copy import deepcopy
 
-from django.test import SimpleTestCase, TestCase
+from django.test import SimpleTestCase, TestCase, override_settings
 
 from polskiflow.auth import ACCESS_COOKIE, SupabaseUser
 from polskiflow.learning.models import Course, ReadingText, Topic
@@ -1116,6 +1116,7 @@ class ReadingViewsTests(TestCase):
     @patch("polskiflow.reading_views.compare_and_save_personal_word_review", return_value="saved")
     @patch("polskiflow.reading_views.save_lesson_completion", return_value=True)
     @patch("polskiflow.reading_views.load_personal_words")
+    @override_settings(FSRS_SCHEDULER_ENABLED=True)
     def test_practice_completion_is_saved(
         self, load_words, save_completion, save_review
     ):
@@ -1143,7 +1144,8 @@ class ReadingViewsTests(TestCase):
         )
         self.assertEqual(save_review.call_args.args[2], "word-4")
         self.assertEqual(save_review.call_args.args[3].repetitions, 1)
-        self.assertEqual(save_review.call_args.args[3].ease_factor, 2.6)
+        self.assertEqual(save_review.call_args.args[3].ease_factor, 2.4462)
+        self.assertEqual(save_review.call_args.args[3].interval_days, 14)
 
     @patch("polskiflow.reading_views.compare_and_save_personal_word_review", return_value="saved")
     @patch("polskiflow.reading_views.load_personal_words")

@@ -43,7 +43,13 @@
             <progress aria-labelledby="study-progress-{{ section.level }}" max="{{ section.lesson_count }}" value="{{ section.completed_count }}"></progress>
           </div>
         {% endif %}
-        {% include "partials/study_lesson_rows.html" with lessons=section.lessons %}
+        {% for unit in section.units %}
+          <section class="study-unit">
+            <h3>{{ unit.title }}</h3>
+            {% include "partials/study_lesson_rows.html" with lessons=unit.lessons %}
+            {% include "partials/unit_checkpoint_link.html" with checkpoint=unit only %}
+          </section>
+        {% endfor %}
       </div>
     </details>
   {% endwith %}

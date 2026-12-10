@@ -1,0 +1,151 @@
+"""Small course checkpoints assembled from existing, reviewed quiz questions."""
+
+from dataclasses import dataclass
+from zlib import crc32
+
+from django.http import Http404
+from django.shortcuts import redirect, render
+from django.urls import reverse
+from django.views.decorators.cache import never_cache
+from django.views.decorators.http import require_http_methods
+
+from polskiflow.auth_views import require_browser_user
+from polskiflow.content import course_topics, quiz
+from polskiflow.spanish_lessons import BY_ID, LESSONS, interface_language
+from polskiflow.study_mode import active_code, learn_level_url
+
+COPY = {
+    "ru": ("Проверка блока", "Проверить ответы", "Блок освоен", "Попробовать снова", "К урокам", "Блок"),
+    "pl": ("Sprawdź blok", "Sprawdź odpowiedzi", "Blok opanowany", "Spróbuj ponownie", "Do lekcji", "Blok"),
+    "en": ("Unit checkpoint", "Check answers", "Unit mastered", "Try again", "Back to lessons", "Unit"),
+}
+
+SPANISH_A1 = (
+    (("introductions", "cafe", "a1-family", "a1-restaurant"),
+     ("Знакомство и кафе", "Poznawanie ludzi i kawiarnia", "Introductions and cafés")),
+    (("directions", "time-transport", "a1-taxi-airport", "a1-hotel"),
+     ("Город и путешествия", "Miasto i podróże", "Getting around and travelling")),
+    (("shopping", "a1-numbers-prices", "a1-pharmacy", "a1-weather-plans"),
+     ("Покупки, здоровье и планы", "Zakupy, zdrowie i plany", "Shopping, health and plans")),
+)
+
+
+@dataclass(frozen=True)
+class Unit:
+    key: str
+    members: tuple[str, ...]
+    title: str
+
+
+def _copy():
+    return COPY.get(interface_language(), COPY["ru"])
+
+
+def _language_index():
+    return {"pl": 1, "en": 2}.get(interface_language(), 0)
+
+
+def course_units(language, level, *, topics=None):
+    if language == "es":
+        if level == "A1":
+            return [Unit(members[0], members, titles[_language_index()]) for members, titles in SPANISH_A1]
+        ids = [lesson.id for lesson in LESSONS if lesson.level == level]
+    else:
+        ids = [topic["id"] for topic in (course_topics() if topics is None else topics)
+               if topic["level"] == level]
+    return [
+        Unit(ids[start], tuple(ids[start:start + 4]), f"{_copy()[5]} {start // 4 + 1}")
+        for start in range(0, len(ids), 4)
+    ]
+
+
+def _session_key(request):
+    return f"unit-checkpoints:{request.supabase_user.id}"
+
+
+def _receipt(language, level, unit):
+    return f"{language}-{level}-{unit.key}"
+
+
+def checkpoint_links(request, language, level, units):
+    saved = getattr(request, "session", {}).get(_session_key(request), ())
+    title, _, badge, *_ = _copy()
+    return [
+        {"title": unit.title, "label": title, "badge": badge,
+         "passed": _receipt(language, level, unit) in saved,
+         "url": reverse("unit-checkpoint", args=[language, level.lower(), unit.key])}
+        for unit in units
+    ]
+
+
+def _question(row, key):
+    options = list(row["options"])
+    offset = crc32(key.encode()) % len(options)
+    return {
+        **row, "key": key, "options": options[offset:] + options[:offset],
+        "correct": (int(row["correct"]) - offset) % len(options),
+    }
+
+
+def _questions(language, unit, topics):
+    result = []
+    for key in unit.members:
+        if language == "es":
+            lesson = BY_ID[key]
+            result.append(_question({
+                "prompt": lesson.localized()["retry_question"], "options": lesson.choice_groups[1],
+                "correct": lesson.correct_answers[1], "subject": lesson.localized()["title"],
+            }, key))
+            continue
+        topic = topics[key]
+        for lesson in reversed(topic["lessons"]):
+            if lesson["kind"] not in {"quiz", "grammar"}:
+                continue
+            questions = quiz(lesson["id"])
+            if questions:
+                result.append(_question({**questions[0], "subject": topic["title"]}, key))
+                break
+    return result
+
+
+@never_cache
+@require_http_methods(["GET", "HEAD", "POST"])
+@require_browser_user
+def unit_checkpoint(request, language, level, unit_id):
+    if language not in {"pl", "es"}:
+        raise Http404
+    if active_code(request.supabase_user) != language:
+        return redirect("learn-hub")
+
+    level = level.upper()
+    topics = course_topics() if language == "pl" else []
+    units = course_units(language, level, topics=topics)
+    unit = next((item for item in units if item.key == unit_id), None)
+    if unit is None:
+        raise Http404
+
+    questions = _questions(language, unit, {topic["id"]: topic for topic in topics})
+    if not questions:
+        raise Http404
+    submitted = request.method == "POST"
+    for question in questions:
+        selected = request.POST.get(question["key"], "")
+        question["selected"] = next((i for i, _ in enumerate(question["options"]) if str(i) == selected), None)
+        question["valid"] = question["selected"] == question["correct"]
+        if submitted and question["selected"] is not None:
+            question["answer"] = question["options"][question["correct"]]
+    score = sum(question["valid"] for question in questions)
+    passed = submitted and score == len(questions)
+    if passed:
+        session_key = _session_key(request)
+        saved = set(request.session.get(session_key, ()))
+        saved.add(_receipt(language, level, unit))
+        request.session[session_key] = sorted(saved)
+
+    title, check, badge, retry, back = _copy()[:5]
+    return render(request, "unit_checkpoint.html", {
+        "unit": unit, "level": level, "language": language, "questions": questions,
+        "score": score, "submitted": submitted, "passed": passed, "title": title,
+        "check": check, "badge": badge, "retry": retry, "back": back,
+        "back_url": learn_level_url(level) if language == "es" else reverse("course") + f"?level={level}",
+    })

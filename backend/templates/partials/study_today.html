@@ -75,6 +75,8 @@
   {% endif %}
   {% if study_state.progress_summary or not due and study_state.upcoming_lessons %}
     <footer class="study-today-meta">
+      <p class="muted" data-es-streak>{{ study_state.streak_days }} {% translate "дн. подряд" %}{% if study_state.streak_freeze_used %} · <span data-streak-freeze>{{ study_state.streak_freeze_label }}</span>{% endif %}</p>
+      <p class="muted" data-mastered-reading-words>{{ study_state.mastered_reading_label }}: {{ study_state.mastered_reading_words }}</p>
       {% if study_state.progress_summary %}
         <div class="today-level-progress" data-study-level-progress>
           <p class="study-progress-summary" id="study-today-progress-label">{{ study_state.progress_summary }}</p>

@@ -24,14 +24,19 @@
     <p class="muted" data-es-speech-status role="status" hidden></p>
   </div>
 
-  <div class="es-word-popup" data-es-word-popup role="status" aria-live="polite" hidden>
-    <strong lang="es" data-es-word-term></strong>
-    <span data-es-word-def></span>
+  {% if vocab_updated %}<p role="status" class="save-success">{{ copy.vocab_updated }}</p>{% endif %}
+  <div class="es-word-popup" id="es-word-popup" data-es-word-popup hidden>
+    <div role="status"><strong lang="es" data-es-word-term></strong> <span data-es-word-def></span></div>
+    <form method="post" data-es-word-form data-save-label="{{ vocab_copy.save }}" data-remove-label="{{ vocab_copy.remove }}">
+      {% csrf_token %}
+      <input type="hidden" name="level" value="{{ vocab_level }}">
+      <button type="submit" class="compact-button secondary" name="saved" value="1">{{ vocab_copy.save }}</button>
+    </form>
   </div>
 
   <div class="spanish-reading-body" lang="es" data-es-speech-text>
     {% for segments in reading.annotated_paragraphs %}
-      <p>{% for seg in segments %}{% if seg.translation %}<button type="button" class="es-glossary-word" data-es-term="{{ seg.term }}" data-es-translation="{{ seg.translation }}">{{ seg.text }}</button>{% else %}{{ seg.text }}{% endif %}{% endfor %}</p>
+      <p>{% for seg in segments %}{% if seg.translation %}<button type="button" class="es-glossary-word" data-es-term="{{ seg.term }}" data-es-translation="{{ seg.translation }}" data-es-vocab-url="{{ seg.vocab_url }}" data-es-saved="{{ seg.saved|yesno:'1,0' }}" aria-controls="es-word-popup" aria-expanded="false">{{ seg.text }}</button>{% else %}{{ seg.text }}{% endif %}{% endfor %}</p>
     {% endfor %}
   </div>
 
@@ -45,7 +50,13 @@
       {% for entry in reading.glossary %}
         <div class="spanish-glossary-row">
           <dt lang="es">{{ entry.term }}</dt>
-          <dd>{{ entry.translation }}</dd>
+          <dd>{{ entry.translation }}
+            <form method="post" action="{{ entry.vocab_url }}">
+              {% csrf_token %}
+              <input type="hidden" name="level" value="{{ vocab_level }}">
+              <button type="submit" class="compact-button secondary" name="saved" value="{{ entry.saved|yesno:'0,1' }}">{% if entry.saved %}{{ vocab_copy.remove }}{% else %}{{ vocab_copy.save }}{% endif %}</button>
+            </form>
+          </dd>
         </div>
       {% endfor %}
     </dl>
