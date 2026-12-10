@@ -1,7 +1,2 @@
-{% load i18n %}
-<nav class="learning-section-nav" aria-label="{% translate 'Учиться' %}">
-  <a href="{% url 'course' %}"{% if active == 'course' %} aria-current="page"{% endif %}>{% include 'components/icon.html' with name='book' %}<span>{% translate "Курс" %}</span></a>
-  <a href="{% url 'reading-library' %}"{% if active == 'reading' %} aria-current="page"{% endif %}>{% include 'components/icon.html' with name='reading' %}<span>{% translate "Чтение" %}</span></a>
-  <a href="{% url 'dictionary' %}"{% if active == 'dictionary' %} aria-current="page"{% endif %}>{% include 'components/icon.html' with name='words' %}<span>{% translate "Словарь" %}</span></a>
-  <a href="{% url 'learning-space' %}"{% if active == 'materials' %} aria-current="page"{% endif %}>{% include 'components/icon.html' with name='bookmark' %}<span>{% translate "Мои материалы" %}</span></a>
-</nav>
+{% load course_nav %}
+{% course_learn_tabs "pl" active %}

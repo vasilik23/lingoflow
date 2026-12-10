@@ -37,19 +37,7 @@
   .spanish-learn-level-body .study-row > .task-arrow { display: none; }
 }
 
-/* Course, reading and level check share one three-item row. */
-.learning-section-nav.spanish-learn-tabs {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  margin-block-end: .65rem;
-}
-.spanish-learn > .spanish-learn-tabs { margin-block-end: 0; }
-.spanish-learn-tabs a {
-  min-height: 44px; padding-inline: .35rem; font-size: .8rem; line-height: 1.2;
-}
-.spanish-learn-tabs a span { overflow-wrap: normal; }
-@media (max-width: 420px) {
-  .spanish-learn-tabs .ui-icon { display: none; }
-}
+.spanish-learn > .learning-section-nav { margin-block-end: 0; }
 .study-overview.practice-design > .practice-section-nav { margin: 0; }
 
 .spanish-practice-focus {

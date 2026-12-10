@@ -101,6 +101,8 @@ class SpanishDiagnosticTests(TestCase):
                         nav = response.content.decode().split('class="learning-section-nav spanish-learn-tabs"', 1)[1]
                         nav = nav.split("</nav>", 1)[0]
                         self.assertEqual(nav.count("<a "), 3)
+                        self.assertIn('data-course-learn-tabs="es"', nav)
+                        self.assertIn('data-tab-layout="compact"', nav)
                         suffix = "?level=A2" if tab != "level" else ""
                         self.assertIn(f'href="{path}{suffix}" aria-current="page"', nav)
                         self.assertEqual(nav.count('aria-current="page"'), 1)
