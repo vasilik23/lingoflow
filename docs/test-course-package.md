@@ -89,3 +89,18 @@ Only the matching authenticated account sees the Profile link or can use
 either pilot route. Account study sync must already be enabled. Clear the
 owner setting and redeploy to close access while preserving saved activity
 receipts. Keep the owner identifier out of the repository.
+
+## Web rollout of the Italian A1 pilot
+
+Set `ITALIAN_PILOT_OPEN_TO_LEARNERS=true` on a deployment to show the same
+entry to authenticated web learners. They can open **Profile → Italian A1 ·
+Pilot** without changing their main course. The six activities are labeled
+early access, not a full A1 course. Guest links still require login, and the
+registration, native API and ordinary language selector are unchanged. The
+owner-only configuration is the fallback with the public rollout disabled;
+turning the rollout off does not erase any learner's receipts.
+
+The pilot demonstrates the shared web run from catalogue to grading to
+the saved next activity: choice, text, reading, audio and phrase assembly.
+It does not yet expose Italian dialogue, Today recommendations, reviews,
+streaks, history or checkpoints as an independent full course.

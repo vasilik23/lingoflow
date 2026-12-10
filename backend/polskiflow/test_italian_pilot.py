@@ -15,6 +15,7 @@ _OTHER = "20000000-0000-4000-8000-000000000002"
 
 @override_settings(STUDY_ACCOUNT_SYNC_ENABLED=True, STUDY_LANGUAGE_SWITCH_ENABLED=True,
                    SPANISH_CAFE_PILOT_OPEN_TO_LEARNERS=True, ITALIAN_PILOT_OWNER_ID=_OWNER,
+                   ITALIAN_PILOT_OPEN_TO_LEARNERS=False,
                    SUPABASE_URL="https://example.supabase.co", SUPABASE_ANON_KEY="test-fixture")
 class ItalianPilotTests(TestCase):
     def setUp(self):
@@ -131,3 +132,45 @@ class ItalianPilotTests(TestCase):
                                      "csrfmiddlewaretoken": owner.cookies["csrftoken"].value})
         self.assertContains(response, f'href="{home}"')
         self.assertNotContains(response, "data-next-course-lesson")
+
+    @override_settings(ITALIAN_PILOT_OPEN_TO_LEARNERS=True, ITALIAN_PILOT_OWNER_ID="")
+    def test_open_web_pilot_shows_profile_entry_and_keeps_account_progress_separate(self):
+        home = reverse("italian-pilot-home")
+        lesson = reverse("italian-pilot-activity", args=["cafe"])
+        other_rows = {}
+
+        def load(token, owner, course):
+            self.assertEqual(course, "it-pilot")
+            self.assertEqual(owner, self.token_users[token].id)
+            return self.rows if token == "owner" else other_rows
+
+        def finish(token, owner, course, lesson, day):
+            self.assertEqual((token, owner, course), ("other", _OTHER, "it-pilot"))
+            return other_rows.setdefault(lesson, StudyRow(lesson_id=lesson, completed_on=day))
+
+        with (patch("polskiflow.package_course_views.load_study_rows", side_effect=load),
+              patch("polskiflow.package_course_views.finish_study_lesson", side_effect=finish),
+              patch("polskiflow.spanish_pilot.spanish_study_state", return_value={})):
+            guest = self.client.get(home)
+            self.assertEqual(guest.status_code, 302)
+            self.assertIn("/login/", guest["Location"])
+            other = self.browser("other")
+            self.assertContains(other.get(reverse("profile")), f'href="{home}"')
+            self.assertNotContains(other.get(reverse("study-language-preferences")), 'value="it-pilot"')
+            landing = other.get(home)
+            self.assertContains(landing, "Ранний доступ")
+            self.assertNotContains(landing, "Закрытый пилот")
+            self.assertContains(landing, "Готово: 0 / 6")
+            self.assertEqual(landing["X-Robots-Tag"], "noindex, nofollow")
+            self.assertEqual(other.post(lesson, {"selected_index": 0}).status_code, 403)
+            csrf = other.cookies["csrftoken"].value
+            self.assertContains(other.post(lesson, {"selected_index": 0, "csrfmiddlewaretoken": csrf}),
+                                "data-next-course-lesson")
+            self.assertContains(other.get(home), "Готово: 1 / 6")
+            self.assertContains(self.browser("owner").get(home), "Готово: 0 / 6")
+            self.assertEqual(self.other.study_language, "es")
+            self.assertIsNone(registered_package("it-pilot"))
+            with self.settings(STUDY_ACCOUNT_SYNC_ENABLED=False):
+                self.assertEqual(other.get(home).status_code, 404)
+            with self.settings(STUDY_LANGUAGE_SWITCH_ENABLED=False):
+                self.assertEqual(other.get(home).status_code, 404)
