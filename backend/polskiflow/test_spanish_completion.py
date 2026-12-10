@@ -58,6 +58,26 @@ class SpanishCompletionTests(TestCase):
         self.assertEqual(lesson.context["phase"], "start")
         self.assertIsNone(self.client.get(reverse("practice-hub")).context["study_state"]["lessons"][0]["due"])
 
+    def test_return_to_summary_prefers_unfinished_followups(self):
+        from polskiflow.spanish_interactive import interactive_storage_key
+
+        start = self.finish("cafe")
+        self.assertIn("from=lesson", start.context["lesson_bridge"]["url"])
+        self.assertTrue(start.context["lesson_bridge"]["drill"])
+
+        with patch("polskiflow.spanish_interactive.completed_interactive_keys", return_value={
+            interactive_storage_key("cafe", "phrase_builder"),
+        }):
+            done_url = self.path("cafe") + "?phase=done"
+            after_drill = self.client.get(done_url)
+            self.assertNotContains(after_drill, "data-bridge-drill")
+            self.assertContains(after_drill, 'href="/learn/es/reading/a1-en-el-cafe/?level=A1"')
+            self.assertContains(after_drill, "data-bridge-reading")
+            with patch("polskiflow.spanish_reading.completed_reading_ids", return_value={"a1-en-el-cafe"}):
+                after_reading = self.client.get(done_url)
+                self.assertNotContains(after_reading, "data-spanish-lesson-bridge")
+                self.assert_followup(after_reading, self.path("introductions"))
+
     def test_completing_a1_offers_a2_and_skips_finished_lessons(self):
         self.finish("introductions")
         result = self.finish("cafe")

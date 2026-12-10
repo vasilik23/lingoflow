@@ -32,6 +32,7 @@ KINDS = (
 )
 COPY = {
     "ru": {
+        "back_to_result": "К итогам урока",
         "title": "Интерактивные упражнения",
         "summary": "Выбери короткое задание. Проходить урок заново не нужно.",
         "back": "К упражнениям", "back_to_learn": "К списку уроков", "full_lesson": "Открыть полный урок",
@@ -47,6 +48,7 @@ COPY = {
         "today_practice_cta": "Открыть практику",
     },
     "pl": {
+        "back_to_result": "Wróć do podsumowania lekcji",
         "title": "Ćwiczenia interaktywne",
         "summary": "Wybierz krótkie zadanie. Nie musisz powtarzać całej lekcji.",
         "back": "Wróć do ćwiczeń", "back_to_learn": "Wróć do listy lekcji", "full_lesson": "Otwórz całą lekcję",
@@ -62,6 +64,7 @@ COPY = {
         "today_practice_cta": "Przejdź do ćwiczeń",
     },
     "en": {
+        "back_to_result": "Back to lesson summary",
         "title": "Interactive exercises",
         "summary": "Pick a short exercise without retaking the lesson.",
         "back": "Back to exercises", "back_to_learn": "Back to lesson list", "full_lesson": "Open full lesson",
@@ -190,11 +193,13 @@ def _practice_url(*, group="", level=""):
     return f'{reverse("practice-hub")}{suffix}#spanish-interactive'
 
 
-def _exercise_url(lesson_id, level="", from_learn=False, kind="", explicit_kind=False):
+def _exercise_url(lesson_id, level="", from_learn=False, kind="", explicit_kind=False, *, from_lesson=False):
     params = {}
     if level:
         params["interactive_level"] = level
-    if from_learn:
+    if from_lesson:
+        params["from"] = "lesson"
+    elif from_learn:
         params["from"] = "learn"
     suffix = "?" + urlencode(params) if params else ""
     lesson = BY_ID.get(lesson_id)
@@ -227,6 +232,20 @@ def attach_learn_shortcuts(lessons):
         if items:
             row["interactive_shortcut"] = items[0]
             row["interactive_shortcuts"] = items
+
+
+def next_lesson_drill(lesson, completed_keys):
+    """Offer the first exercise for this lesson that is not already complete."""
+    for key, icon, build in KINDS:
+        if interactive_storage_key(lesson.id, key) in completed_keys:
+            continue
+        if exercise := build(lesson):
+            return {
+                "url": _exercise_url(lesson.id, kind=key, from_lesson=True),
+                "title": exercise["title"],
+                "icon": icon,
+            }
+    return None
 
 
 def _sequence_context(entries, index, level, copy, from_learn=False, kind=""):
@@ -392,8 +411,10 @@ def spanish_interactive_practice(request, lesson_id, kind=None):
         target_kind = normalize_kind(kind)
         if not target_kind:
             raise Http404
-    from_learn = request.GET.get("from") == "learn"
-    level = lesson.level if from_learn or request.GET.get("interactive_level") == lesson.level else ""
+    origin = request.GET.get("from")
+    from_lesson = origin == "lesson"
+    from_learn = origin == "learn"
+    level = lesson.level if from_lesson or from_learn or request.GET.get("interactive_level") == lesson.level else ""
     for key, icon, build_context in KINDS:
         if target_kind and key != target_kind:
             continue
@@ -402,15 +423,26 @@ def spanish_interactive_practice(request, lesson_id, kind=None):
             entries = _group_entries(build_context, level)
             index = next(i for i, (entry, _) in enumerate(entries) if entry.id == lesson.id)
             copy = _copy()
-            back_url = (
-                learn_level_url(lesson.level)
-                if from_learn else _practice_url(group=key, level=level)
-            )
-            from polskiflow.spanish_reading import related_lesson_reading
+            if from_lesson:
+                back_url = reverse(lesson.route) + "?phase=done"
+                back_label = copy["back_to_result"]
+            elif from_learn:
+                back_url = learn_level_url(lesson.level)
+                back_label = copy["back_to_learn"]
+            else:
+                back_url = _practice_url(group=key, level=level)
+                back_label = copy["back"]
+            from polskiflow.spanish_reading import pending_lesson_reading, related_lesson_reading
 
+            reading = pending_lesson_reading(request, lesson.id) if from_lesson else related_lesson_reading(lesson.id)
+            sequence = (
+                {} if from_lesson and reading else
+                _sequence_context(entries, index, level, copy, from_learn=from_learn, kind=key)
+            )
             return render(request, "spanish_interactive_practice.html", {
-                "related_reading": related_lesson_reading(lesson.id),
-                **_sequence_context(entries, index, level, copy, from_learn=from_learn, kind=key),
+                "related_reading": reading,
+                "from_lesson_result": from_lesson,
+                **sequence,
                 key: exercise,
                 "exercise_kind": key,
                 "exercise_title": exercise["title"],
@@ -420,12 +452,12 @@ def spanish_interactive_practice(request, lesson_id, kind=None):
                 "exercise_copy": copy,
                 "exercise_back_url": back_url,
                 "full_lesson_url": reverse(lesson.route) + "?resume=1",
-                "exercise_back_label": copy["back_to_learn" if from_learn else "back"],
+                "exercise_back_label": back_label,
                 "standalone_exercise": True,
                 "lesson": lesson,
                 "labels": lesson.localized(),
                 "ui": ui_copy(lesson),
-                "navigation_section_override": "learn" if from_learn else "practice",
+                "navigation_section_override": "learn" if from_lesson or from_learn else "practice",
             })
     raise Http404
 

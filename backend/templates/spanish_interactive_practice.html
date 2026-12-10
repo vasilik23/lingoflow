@@ -12,16 +12,20 @@
     {% if roleplay %}{% include "partials/spanish_roleplay.html" %}{% endif %}
     <noscript><p class="data-notice">{{ exercise_copy.unavailable }}</p></noscript>
     <div class="study-actions drill-navigation">
-      {% if related_reading %}<a class="compact-button secondary" href="{{ related_reading.url }}" data-bridge-reading>{{ related_reading.label }}</a>{% endif %}
-      {% if exercise_next_url %}
-        <div class="drill-next">
-          <a class="compact-button" href="{{ exercise_next_url }}" aria-describedby="exercise-next-preview">{{ exercise_copy.next }} {% include 'components/icon.html' with name='arrow' %}</a>
-          <p class="muted" id="exercise-next-preview">{{ exercise_next_preview }}</p>
-        </div>
+      {% if from_lesson_result and related_reading %}
+        <div class="drill-next"><a class="compact-button" href="{{ related_reading.url }}" data-bridge-reading>{{ related_reading.label }} {% include 'components/icon.html' with name='arrow' %}</a></div>
       {% else %}
-        <div class="drill-next"><a class="compact-button" href="{{ exercise_back_url }}">{{ exercise_back_label }}</a></div>
+        {% if related_reading %}<a class="compact-button secondary" href="{{ related_reading.url }}" data-bridge-reading>{{ related_reading.label }}</a>{% endif %}
+        {% if exercise_next_url %}
+          <div class="drill-next">
+            <a class="compact-button" href="{{ exercise_next_url }}" aria-describedby="exercise-next-preview">{{ exercise_copy.next }} {% include 'components/icon.html' with name='arrow' %}</a>
+            <p class="muted" id="exercise-next-preview">{{ exercise_next_preview }}</p>
+          </div>
+        {% else %}
+          <div class="drill-next"><a class="compact-button" href="{{ exercise_back_url }}">{{ exercise_back_label }}</a></div>
+        {% endif %}
       {% endif %}
-      <a class="compact-button secondary-link" href="{{ full_lesson_url }}">{% include 'components/icon.html' with name='book' %}{{ exercise_copy.full_lesson }}</a>
+      {% if not from_lesson_result %}<a class="compact-button secondary-link" href="{{ full_lesson_url }}">{% include 'components/icon.html' with name='book' %}{{ exercise_copy.full_lesson }}</a>{% endif %}
     </div>
   </section>
 </div>
