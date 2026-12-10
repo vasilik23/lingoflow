@@ -206,7 +206,7 @@ def _read_local(request, owner_key):
     legacy = _read_legacy(request, owner_key)
     if legacy and not known.get("cafe", LocalStudy()).due_on:
         older = known.get("cafe", LocalStudy())
-        known["cafe"] = LocalStudy(older.phase, older.completed_on, legacy, older.passed_question)
+        known["cafe"] = LocalStudy(older.phase, older.completed_on, legacy, older.passed_question, older.last_reviewed_on)
     return known
 
 
@@ -415,21 +415,18 @@ def spanish_study_state(request):
                          query=f"shell={PWA_SHELL_VERSION}")
         for lesson_id in audio_ids for suffix in ("", "-phrase")
     ]
-    from polskiflow.domain.progress import streak_with_weekly_freeze
+    from polskiflow.domain.course_progress import spanish_streak
+    from polskiflow.spanish_interactive import _read_interactive_local
+    from polskiflow.spanish_reading import _read_local as read_local_reading
 
-    active_dates = [
-        day for row in local.values() for day in (row.completed_on, row.last_reviewed_on) if day is not None
-    ]
-    active_dates += [
-        day for lesson_id, row in remote.items()
-        if lesson_id in BY_ID or lesson_id.startswith(("int-", "reading-", "vocab-"))
-        for day in (row.completed_on, row.last_reviewed_on) if day is not None
-    ]
-    streak_days, freeze_used = streak_with_weekly_freeze(active_dates, today)
     return {
         "audio_prefetch": audio_prefetch,
-        "streak_days": streak_days,
-        "streak_freeze_used": freeze_used,
+        **spanish_streak(
+            remote, today, browser_lessons=local, browser_vocabulary=vocab_local,
+            browser_completions=(
+                read_local_reading(request, owner_key), _read_interactive_local(request, owner_key),
+            ),
+        ),
         "streak_freeze_label": {
             "ru": "Заморозка сохранила серию", "pl": "Zamrożenie uratowało serię",
             "en": "A freeze saved your streak",

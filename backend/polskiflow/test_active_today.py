@@ -48,7 +48,7 @@ class ActiveTodayTests(TestCase):
             self.assertEqual(response["Cache-Control"], "private, no-store")
             launch = response.json()["data"]["today"]["tasks"][0]["activity"]
             self.assertEqual(launch, {"course_id": "es", "activity_id": CAFE.id})
-            self.assertNotIn("streak_days", response.json()["data"]["progress"])
+            self.assertEqual(response.json()["data"]["progress"]["streak_days"], 0)
             spanish.assert_called_once_with("fixture", "learner1", "es")
             answer = self.client.post(
                 f"/api/v1/courses/{launch['course_id']}/activities/{launch['activity_id']}/answer/",
@@ -67,6 +67,7 @@ class ActiveTodayTests(TestCase):
                 "course_id": "es", "activity_id": next(m.id for m in LESSONS if m.level == "A1" and m.id != CAFE.id),
             })
             self.assertEqual(after["progress"]["completed_lesson_count"], 1)
+            self.assertEqual(after["progress"]["streak_days"], 1)
             polish.assert_not_called()
         self.assertEqual(calls, [("fixture", "learner1", "es", CAFE.id)])
 

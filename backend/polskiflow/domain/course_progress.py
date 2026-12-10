@@ -1,5 +1,6 @@
 """Owner-scoped course summaries and adapters for the existing review schedules."""
 
+from polskiflow.domain.progress import streak_with_weekly_freeze
 from polskiflow.spanish_interactive import KINDS, interactive_storage_key
 from polskiflow.spanish_lessons import LESSONS, interface_language
 from polskiflow.spanish_pilot import vocab_storage_key
@@ -52,6 +53,21 @@ def spanish_completed_activities(rows):
         key = reading_storage_key(reading.id)
         if key in done:
             yield key, "reading", reading
+
+
+def spanish_streak(rows, today, *, browser_lessons=None, browser_vocabulary=None, browser_completions=()):
+    """Recognize catalogue completions and actual reviews, never saves or drafts."""
+    days = {rows[key].completed_on for key, _, _ in spanish_completed_activities(rows)}
+    cards = spanish_review_catalog()
+    days.update(row.last_reviewed_on for key, row in rows.items() if key in cards)
+    for row in (browser_lessons or {}).values():
+        days.update((row.completed_on, row.last_reviewed_on))
+    days.update(row.last_reviewed_on for row in (browser_vocabulary or {}).values())
+    for completed in browser_completions:
+        days.update(completed.values())
+    days.discard(None)
+    streak_days, freeze_used = streak_with_weekly_freeze(list(days), today)
+    return {"streak_days": streak_days, "streak_freeze_used": freeze_used}
 
 
 def spanish_progress_summary(rows):

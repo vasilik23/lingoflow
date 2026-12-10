@@ -33,6 +33,10 @@ export function TodayScreen({ session, colors, onOpenLesson, onResumeLesson, onO
     {!!error && <View style={[styles.alert, { borderColor: colors.danger }]}><Text accessibilityRole="alert" style={{ color: colors.danger }}>{error}</Text><Pressable onPress={refresh}><Text style={[styles.link, { color: colors.primary }]}>{t("Повторить")}</Text></Pressable></View>}
     {data?.course_id === 'es' && <>
       <Text style={[styles.greeting, { color: colors.text }]}>{t("Испанский")}{data.profile.level ? ` · ${data.profile.level}` : ''}</Text>
+      {typeof data.progress.streak_days === 'number' && <Text style={[styles.sub, { color: colors.muted }]}>
+        {format("Серия: {0} дн.", data.progress.streak_days)}
+        {data.progress.streak_freeze_used === true ? ` · ${t("Заморозка сохранила серию")}` : ''}
+      </Text>}
       {!!data.today.due_review_count && <Pressable accessibilityRole="button" onPress={() => onOpenReview('es')}
         style={[styles.task, { backgroundColor: colors.surface, borderColor: colors.border }]}>
         <Text style={[styles.taskTitle, { color: colors.primary }]}>{format("Повторить · {0}", data.today.due_review_count)}</Text>

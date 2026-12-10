@@ -69,7 +69,7 @@ export type AchievementsData = { unlocked_count: number; achievement_count: numb
 export type ActiveBootstrapData = BootstrapData | {
   course_id: 'es';
   profile: { study_language: 'es'; level: string };
-  progress: { completed_lesson_count: number };
+  progress: { completed_lesson_count: number; streak_days?: number; streak_freeze_used?: boolean };
   today: { course_id: 'es'; due_review_count?: number; tasks: { id: string; title: string; description: string; activity: CourseLessonRef }[] };
 };
 
