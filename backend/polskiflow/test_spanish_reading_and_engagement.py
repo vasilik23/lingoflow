@@ -192,6 +192,7 @@ class SpanishReadingTests(TestCase):
                     self.assertEqual(res.status_code, 200)
                     self.assertContains(res, expected)
                     self.assertContains(res, "data-es-speech-player")
+                    self.assertContains(res, 'data-voice-locale="es-ES"')
 
     def test_reading_shows_text_first_and_partial_post_keeps_the_valid_selection(self):
         path = "/learn/es/reading/a1-mercado/?level=A1"

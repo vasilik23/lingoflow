@@ -1,7 +1,6 @@
 """Reading library and personal dictionary browser flows."""
 
 import re
-import unicodedata
 from datetime import timedelta
 from functools import partial
 from django.core import signing
@@ -27,6 +26,7 @@ from polskiflow.dictionary_store import (
 from polskiflow.domain.fsrs import schedule_next
 from polskiflow.domain.sm2 import DEFAULT_SM2_STATE, Sm2State, parse_reviewed_at
 from polskiflow.domain.daily_plan import count_due_words
+from polskiflow.domain.course_rules import POLISH_WEB_RULES
 from polskiflow.domain.dictionary_review import is_review_due, is_reviewable_word, read_review, sign_review
 from polskiflow.mistake_catalog import reviewable_mistake_prompts
 from polskiflow.mistake_store import load_mistakes
@@ -388,9 +388,7 @@ def dictionary_practice_step(request: HttpRequest) -> HttpResponse:
             submitted_answer = request.POST.get("answer", "")
             if not submitted_answer.strip():
                 return HttpResponseBadRequest(gettext("Введите слово по-польски"))
-            answer_correct = _normalize_typed_answer(
-                submitted_answer
-            ) == _normalize_typed_answer(question["correct_answer"])
+            answer_correct = POLISH_WEB_RULES.accepts_text(submitted_answer, question["correct_answer"])
             request.session[PRACTICE_ANSWER_SESSION_KEY] = {
                 "index": index,
                 "word_id": question["id"],
@@ -777,7 +775,7 @@ def _filter_dictionary_words(
 
 def _normalize_typed_answer(value: str) -> str:
     """Normalize presentation differences while preserving Polish letters."""
-    return " ".join(unicodedata.normalize("NFC", value).strip().casefold().split())
+    return POLISH_WEB_RULES.normalize_text(value)
 
 
 def _context_with_gap(context: object, lemma: str) -> str:

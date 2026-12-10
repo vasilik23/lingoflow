@@ -5,6 +5,8 @@ import re
 from copy import deepcopy
 from pathlib import Path
 
+from polskiflow.domain.course_rules import CourseRules
+
 SCHEMA_VERSION = 1
 INTERFACE_LOCALES = ("ru", "pl", "en")
 LEVELS = ("A1", "A2", "B1", "B2", "C1", "C2")
@@ -49,13 +51,17 @@ class CourseCatalog:
     """Validated snapshot; callers look up activities inside a single course."""
 
     def __init__(self, package):
-        _mapping(package, "catalog", ("schema_version", "course_id", "learning_language", "title", "levels"))
+        _mapping(package, "catalog", ("schema_version", "course_id", "learning_language", "title", "levels"), ("rules",))
         _check(type(package["schema_version"]) is int and package["schema_version"] == SCHEMA_VERSION,
                "catalog.schema_version", "unsupported version")
         _id(package["course_id"], "catalog.course_id")
         language = package["learning_language"]
         _check(isinstance(language, str) and _LANGUAGE.fullmatch(language),
                "catalog.learning_language", "invalid learning language")
+        try:
+            self.rules = CourseRules.from_catalog(language, package.get("rules", {}))
+        except ValueError as exc:
+            raise CatalogError(f"catalog.rules: {exc}") from exc
         _title(package["title"], "catalog.title")
         _list(package["levels"], "catalog.levels", nonempty=True)
         self._package = deepcopy(package)

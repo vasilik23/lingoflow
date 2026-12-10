@@ -16,7 +16,7 @@ function element(extra = {}) {
   };
 }
 
-function fixture({api = true, voices = [], inResult = false, failCancel = false} = {}) {
+function fixture({api = true, voices = [], inResult = false, failCancel = false, voiceLocale = "es-ES"} = {}) {
   const toggle = element();
   const label = element({textContent: "Listen"});
   const status = element({hidden: true});
@@ -29,7 +29,7 @@ function fixture({api = true, voices = [], inResult = false, failCancel = false}
   const reread = inResult ? element({open: false}) : null;
   const root = element({
     hidden: true,
-    attrs: {"data-unavailable": "Audio unavailable", "data-stop-label": "Stop", "data-play-label": "Listen"},
+    attrs: {"data-voice-locale": voiceLocale, "data-unavailable": "Audio unavailable", "data-stop-label": "Stop", "data-play-label": "Listen"},
     closest: () => reread, querySelector: k => controls[k], querySelectorAll: () => speeds,
   });
   const queued = [];
@@ -44,8 +44,9 @@ function fixture({api = true, voices = [], inResult = false, failCancel = false}
       speak(u) { if (fail) throw Error("speak"); queued.push(u); },
     };
   }
+  const textBox = {querySelectorAll: () => [{textContent: "Un texto"}, {textContent: "en español."}]};
   vm.runInNewContext(code, {window, document: {querySelector: s =>
-    s === "[data-es-speech-player]" ? root : {textContent: "Un  texto\n en español."}}});
+    s === "[data-es-speech-player]" ? root : s === "[data-es-speech-text]" ? textBox : null}});
   return {toggle, label, status, group, speeds, reread, root, queued, window,
     fail: () => { fail = true; }, cancels: () => cancels};
 }
@@ -105,3 +106,11 @@ fallback.toggle.fire("click");
 assert.equal(fallback.label.textContent, "Listen");
 assert.equal(fallback.status.hidden, false);
 console.log("Spanish reader speech: voice selection, normal/slow, errors, stop, and reread passed");
+
+const regional = fixture({voices: [english, spanish, latinAmerican], voiceLocale: "es-MX"});
+regional.toggle.fire("click");
+assert.equal(regional.queued[0].voice, latinAmerican);
+const browserDefault = fixture({voices: [english], voiceLocale: "es-MX"});
+browserDefault.toggle.fire("click");
+assert.equal(browserDefault.queued[0].voice, undefined);
+assert.equal(browserDefault.queued[0].lang, "es-MX");

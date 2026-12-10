@@ -17,6 +17,7 @@ from django.utils.crypto import constant_time_compare
 from django.views.decorators.cache import never_cache
 from django.views.decorators.http import require_http_methods, require_safe
 
+from polskiflow.domain.course_rules import SPANISH_WEB_RULES
 from polskiflow.audio_cdn import audio_static_url
 from polskiflow.auth_views import require_browser_user
 from polskiflow.course_navigation import origin_label, reading_origin, reading_query
@@ -2569,6 +2570,7 @@ def spanish_reading_detail(request, reading_id):
         "copy": copy,
         "reading": localized,
         "reading_audio": reading_audio_urls(reading.id),
+        "reading_voice_locale": SPANISH_WEB_RULES.voice_locale,
         "completed": completed,
         "submitted": submitted,
         "missing_answers": missing_answers,
