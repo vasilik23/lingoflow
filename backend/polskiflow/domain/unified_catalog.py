@@ -12,6 +12,7 @@ LESSON_MODES = {"words", "review", "grammar", "quiz", "mission"}
 ACTIVITY_KINDS = {"lesson", "reading", "phrase_builder", "listening_gap", "roleplay"}
 _AUDIO_VARIANTS = {"normal", "slow", "phrase_normal", "phrase_slow"}
 _ID = re.compile(r"[a-zA-Z0-9][a-zA-Z0-9_-]{0,127}\Z")
+_LANGUAGE = re.compile(r"[a-z]{2,3}(?:-[a-zA-Z0-9]{2,8})*\Z")
 _AUDIO = re.compile(r"polskiflow/audio/(?:[a-zA-Z0-9_-]+/)*[a-zA-Z0-9_.-]+\.(?:mp3|m4a|aac|ogg|wav)\Z")
 
 
@@ -48,10 +49,13 @@ class CourseCatalog:
     """Validated snapshot; callers look up activities inside a single course."""
 
     def __init__(self, package):
-        _mapping(package, "catalog", ("schema_version", "course_id", "title", "levels"))
+        _mapping(package, "catalog", ("schema_version", "course_id", "learning_language", "title", "levels"))
         _check(type(package["schema_version"]) is int and package["schema_version"] == SCHEMA_VERSION,
                "catalog.schema_version", "unsupported version")
         _id(package["course_id"], "catalog.course_id")
+        language = package["learning_language"]
+        _check(isinstance(language, str) and _LANGUAGE.fullmatch(language),
+               "catalog.learning_language", "invalid learning language")
         _title(package["title"], "catalog.title")
         _list(package["levels"], "catalog.levels", nonempty=True)
         self._package = deepcopy(package)

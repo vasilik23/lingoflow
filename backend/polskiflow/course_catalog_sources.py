@@ -118,5 +118,6 @@ def load_existing_catalog(course_id):
         if group:
             levels.append({"id": level, "topics": group})
     return CourseCatalog({
-        "schema_version": SCHEMA_VERSION, "course_id": course_id, "title": _TITLES[course_id], "levels": levels,
+        "schema_version": SCHEMA_VERSION, "course_id": course_id, "learning_language": course_id,
+        "title": _TITLES[course_id], "levels": levels,
     })

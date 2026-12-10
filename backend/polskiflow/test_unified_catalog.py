@@ -17,10 +17,10 @@ from polskiflow.spanish_lessons import LESSONS
 from polskiflow.spanish_reading import READINGS, READING_BY_MISSION
 
 
-def fixture(course_id="it"):
+def fixture(course_id="it-demo", language="it"):
     title = {"ru": "Кафе", "pl": "Kawiarnia", "en": "Café"}
     return {
-        "course_id": course_id, "schema_version": 1, "title": title,
+        "course_id": course_id, "learning_language": language, "schema_version": 1, "title": title,
         "levels": [{"id": "A1", "topics": [{"id": "cafe", "title": title, "activities": [
             {"activity_id": "cafe", "kind": "lesson", "mode": "quiz", "source_id": "cafe", "title": title,
              "related": ["reading-menu"]},
@@ -38,10 +38,11 @@ class CatalogPackageTests(SimpleTestCase):
             italian = load_catalog_package(path)
             output = StringIO()
             call_command("validate_course_catalog", "--package", str(path), stdout=output)
-            self.assertIn("it: 1 levels, 2 activities", output.getvalue())
-        spanish = CourseCatalog(fixture("es"))
+            self.assertIn("it-demo: 1 levels, 2 activities", output.getvalue())
+        spanish = CourseCatalog(fixture("es", "es"))
         self.assertEqual(italian.as_dict(), manifest)
-        self.assertEqual(italian.activity("cafe")["course_id"], "it")
+        self.assertEqual(italian.as_dict()["learning_language"], "it")
+        self.assertEqual(italian.activity("cafe")["course_id"], "it-demo")
         self.assertEqual(spanish.activity("cafe")["course_id"], "es")
         self.assertEqual(italian.activity("cafe")["level"], "A1")
         self.assertEqual(italian.activity("cafe")["topic_id"], "cafe")
@@ -54,6 +55,7 @@ class CatalogPackageTests(SimpleTestCase):
         for edits, expected in (
             ({"schema_version": True}, "unsupported version"),
             ({"schema_version": 2}, "unsupported version"),
+            ({"learning_language": "not/valid"}, "invalid learning language"),
         ):
             with self.subTest(edits=edits), self.assertRaisesMessage(CatalogError, expected):
                 CourseCatalog({**fixture(), **edits})
