@@ -99,7 +99,7 @@ export function SpanishLessonScreen({
                     mediaPath: lesson.audio.dialogue_slow,
                     fallbackText: lesson.dialogue.join(' '),
                     language: 'es-ES',
-                    rate: 0.8,
+                    speechRate: 0.8,
                   })
                 }
                 style={[styles.secondaryBtn, { borderColor: colors.border }]}
