@@ -23,3 +23,16 @@
   .course-design .topic-lessons .task-card-row > .task-card { grid-template-columns: minmax(0, 1fr); }
   .course-design .topic-lessons .task-card-row > .task-card .task-icon { display: none; }
 }
+
+.course-checkpoints { margin-block: .55rem .65rem; }
+.course-checkpoints .course-checkpoint-list { list-style: none; margin: 0; padding: 0; }
+.course-checkpoints .course-checkpoint-list > li { margin: 0; padding: 0; }
+.course-checkpoint-row {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center;
+  min-height: 44px; gap: .55rem; padding: .55rem .75rem; border-top: 1px solid var(--line);
+  color: var(--text); text-decoration: none; overflow-wrap: anywhere;
+}
+.course-checkpoint-row:focus-visible { outline-offset: -3px; }
+.course-checkpoint-row:hover { background: var(--surface-soft); }
+.course-checkpoint-copy { display: grid; justify-items: start; gap: .2rem; }
+.course-checkpoint-row .ui-icon { width: .9rem; height: .9rem; color: var(--muted); }

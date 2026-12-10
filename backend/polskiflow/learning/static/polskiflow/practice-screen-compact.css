@@ -1,0 +1,51 @@
+.exercise-screen-listening .listening-other-levels {
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 0 .65rem;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.exercise-screen-listening .listening-other-levels > summary.compact-button {
+  display: inline-flex;
+  width: auto;
+  min-height: 44px;
+  padding: .35rem .7rem;
+  gap: .45rem;
+  border: 1px solid var(--line);
+  border-radius: var(--button-radius);
+  background: var(--surface);
+  color: var(--text);
+  font-size: .85rem;
+  text-align: start;
+}
+.exercise-screen-listening .listening-other-levels > summary .ui-icon {
+  width: 1rem;
+  height: 1rem;
+  flex: none;
+}
+.exercise-screen-listening .listening-other-levels > nav {
+  margin-block-start: .45rem;
+  padding: .25rem;
+  border: 1px solid var(--line);
+  border-radius: .8rem;
+  background: var(--surface);
+}
+.exercise-screen-listening .listening-other-levels > nav .compact-button {
+  min-width: 2.6rem;
+  min-height: 44px;
+  padding-inline: .55rem;
+}
+.exercise-screen-writing .writing-draft-meta .writing-reset {
+  min-height: 44px;
+  padding-inline: .15rem;
+  text-align: start;
+}
+.exercise-screen-writing .writing-draft-meta .writing-reset[hidden] { display: none; }
+.exercise-screen-listening .listening-other-settings {
+  display: flex;
+  padding-inline: .3rem;
+}
+.exercise-screen-listening .listening-other-settings .profile-level-link {
+  min-height: 44px;
+}

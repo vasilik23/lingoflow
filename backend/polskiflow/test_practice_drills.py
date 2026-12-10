@@ -50,6 +50,25 @@ class PracticeDrillsTests(TestCase):
             self.assertEqual(len(res.context["items"]), 8)
             self.assertContains(res, "https://audio.example.com/polskiflow/audio/spanish/")
 
+    def test_drills_use_the_course_profile_level_without_duplicate_controls(self):
+        routes = ("practice-pairs", "practice-shadowing")
+        for route in routes:
+            with self.subTest(route=route), self._login("pl"), patch(
+                "polskiflow.practice_drills.load_profile_level", return_value="B1"
+            ):
+                response = self.client.get(reverse(route))
+                self.assertEqual(response.context["level"], "B1")
+                self.assertContains(response, '<p class="eyebrow">B1</p>', count=1)
+                self.assertNotContains(response, '<nav class="listening-level-switcher"')
+                self.assertEqual(self.client.get(reverse(route) + "?level=A2").context["level"], "A2")
+        user = SupabaseUser(id="es-profile", email="es@example.com", study_language="es", spanish_level="A2")
+        with self._login("es"), patch("polskiflow.auth.authenticate_access_token", return_value=user):
+            for route in routes:
+                response = self.client.get(reverse(route))
+                self.assertEqual(response.context["level"], "A2")
+                self.assertContains(response, '<p class="eyebrow">A2</p>', count=1)
+                self.assertNotContains(response, '<nav class="listening-level-switcher"')
+
     def test_practice_hub_links_pairs_and_shadowing_in_all_locales(self):
         for lang, pairs_label, shadow_label in (
             ("ru", "Пары", "Слушай и повторяй"),

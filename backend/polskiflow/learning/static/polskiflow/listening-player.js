@@ -67,6 +67,11 @@
         if (!target) return;
         levels.forEach(section => { section.hidden = section !== target; });
         sync();
+        const chooser = link.closest?.(".listening-other-levels");
+        if (chooser) {
+          chooser.open = false;
+          target.focus?.({preventScroll: true});
+        }
       });
     });
     openLinked();

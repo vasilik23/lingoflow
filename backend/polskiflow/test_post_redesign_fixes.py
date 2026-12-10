@@ -299,10 +299,23 @@ class PostRedesignUxFlowTests(TestCase):
             for path in ("/listening/", "/interaction/", "/interaction/?level=A2"):
                 with self.subTest(lang=lang, path=path):
                     response = self.client.get(path)
-                    self.assertContains(response, '<details class="exercise-support level-exercise-options">', count=1)
-                    self.assertContains(response, f"<strong>{label}</strong>", html=True)
                     if path == "/listening/":
+                        self.assertContains(response, '<details class="exercise-support level-exercise-options listening-other-levels">', count=1)
+                        self.assertContains(response, f"<span>{label}</span>", html=True)
                         self.assertContains(response, 'class="listening-heading-text"', count=5)
+                        self.assertNotContains(response, 'class="practice-screen-links"')
+                        self.assertNotContains(response, '<p class="eyebrow">Аудирование</p>')
+                    else:
+                        self.assertContains(response, '<details class="exercise-support level-exercise-options">', count=1)
+                        self.assertContains(response, f"<strong>{label}</strong>", html=True)
+
+    def test_writing_keeps_draft_delete_next_to_editor_and_exam_out_of_workspace(self):
+        response = self.client.get("/writing/")
+        body = response.content.decode()
+        self.assertContains(response, "data-reset-draft hidden")
+        self.assertLess(body.index("data-writing-draft"), body.index("data-reset-draft"))
+        self.assertLess(body.index("data-reset-draft"), body.index("data-check-draft"))
+        self.assertNotContains(response, 'class="writing-exam-link"')
 
     def test_interaction_respects_profile_level_updates_headings_and_back_to_course_link(self):
         with patch("polskiflow.interaction_views.load_profile_level", return_value="A1"):

@@ -4,13 +4,7 @@
 {% block body_class %}exercise-screen{% if study_lang == "es" %} exercise-screen-es{% endif %}{% endblock %}
 {% block content %}
 <div class="lesson-shell pairs-shell">
-  {% include "partials/practice_screen_header.html" with title=copy.pairs_title eyebrow=level icon="words" back_url=practice_url back_label=copy.back %}
-
-  <nav class="listening-level-switcher" aria-label="{{ copy.pairs_title }}">
-    {% for lvl in levels %}
-      <a class="compact-button{% if lvl != level %} secondary{% endif %}" href="?level={{ lvl }}"{% if lvl == level %} aria-current="page"{% endif %}>{{ lvl }}</a>
-    {% endfor %}
-  </nav>
+  {% include "partials/practice_screen_header.html" with title=copy.pairs_title eyebrow=level level="" icon="words" back_url=practice_url back_label=copy.back %}
 
   <section class="card pairs-card" data-pairs-game data-total="{{ total_pairs }}">
     <div class="pairs-meta">

@@ -58,13 +58,28 @@ class PolishNavigationAuditTests(TestCase):
             self.assertContains(profile, '<option value="B2" selected>B2</option>', html=True)
             self.assertEqual(self.client.get("/course/?level=A2").context["selected_level"], "A2")
 
+    def test_b2_course_checkpoints_list_topics_once_and_link_to_the_quiz(self):
+        page = self.client.get("/course/?level=B2")
+        checkpoints = page.context["course_checkpoints"]
+        self.assertEqual(len(checkpoints), 3)
+        self.assertEqual(len(checkpoints[0]["topics"]), 4)
+        self.assertContains(page, 'class="exercise-support course-checkpoints">')
+        self.assertContains(page, 'class="course-checkpoint-row"', count=3)
+        self.assertContains(page, "Проверка блока", count=1)
+        for link in checkpoints:
+            quiz = self.client.get(link["url"])
+            self.assertEqual(quiz.status_code, 200)
+            self.assertTrue(quiz.context["questions"])
+
     def test_practice_defaults_to_profile_and_keeps_contextual_links(self):
         with patch("polskiflow.auth_views.load_profile_level", return_value="C1") as load:
             writing = self.client.get("/writing/")
             self.assertEqual(writing.context["selected_writing_level"], "C1")
             self.assertNotContains(writing, "writing-levels")
             self.assertContains(writing, 'href="/profile/?next=%2Fwriting%2F#profile-course-level"')
-            self.assertContains(writing, 'href="/writing/exam/b1/"')
+            self.assertNotContains(writing, 'href="/writing/exam/b1/"')
+            exam = self.client.get("/exam/b1/?mode=skill")
+            self.assertContains(exam, 'href="/writing/exam/b1/"')
             listening = self.client.get("/listening/")
             self.assertEqual(listening.context["listening_active_section"], "c1-listening")
             self.assertNotContains(listening, "listening-level-nav")
@@ -160,7 +175,7 @@ class PolishNavigationAuditTests(TestCase):
             )
             self.assertContains(self.client.get("/"), 'class="muted today-exam-link"')
             self.assertNotContains(self.client.get("/practice/"), 'name="polish_exam_goal"')
-            self.assertContains(self.client.get("/exam/b1/"), 'name="polish_exam_goal" value="off"')
+            self.assertContains(self.client.get("/exam/b1/?mode=skill"), 'name="polish_exam_goal" value="off"')
 
     @patch("polskiflow.auth_views.update_polish_exam_goal")
     def test_practice_uses_the_dedicated_exam_preference_submission(self, update):

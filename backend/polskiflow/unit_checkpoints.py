@@ -35,6 +35,7 @@ class Unit:
     key: str
     members: tuple[str, ...]
     title: str
+    topics: tuple[str, ...] = ()
 
 
 def _copy():
@@ -51,8 +52,14 @@ def course_units(language, level, *, topics=None):
             return [Unit(members[0], members, titles[_language_index()]) for members, titles in SPANISH_A1]
         ids = [lesson.id for lesson in LESSONS if lesson.level == level]
     else:
-        ids = [topic["id"] for topic in (course_topics() if topics is None else topics)
-               if topic["level"] == level]
+        level_topics = [topic for topic in (course_topics() if topics is None else topics)
+                        if topic["level"] == level]
+        return [
+            Unit(group[0]["id"], tuple(topic["id"] for topic in group),
+                 f"{_copy()[5]} {start // 4 + 1}", tuple(topic["title"] for topic in group))
+            for start in range(0, len(level_topics), 4)
+            if (group := level_topics[start:start + 4])
+        ]
     return [
         Unit(ids[start], tuple(ids[start:start + 4]), f"{_copy()[5]} {start // 4 + 1}")
         for start in range(0, len(ids), 4)
@@ -71,7 +78,7 @@ def checkpoint_links(request, language, level, units):
     saved = getattr(request, "session", {}).get(_session_key(request), ())
     title, _, badge, *_ = _copy()
     return [
-        {"title": unit.title, "label": title, "badge": badge,
+        {"title": unit.title, "label": title, "badge": badge, "topics": unit.topics,
          "passed": _receipt(language, level, unit) in saved,
          "url": reverse("unit-checkpoint", args=[language, level.lower(), unit.key])}
         for unit in units

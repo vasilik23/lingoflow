@@ -88,10 +88,23 @@
     </details>
   {% endif %}
   {% if course_checkpoints %}
-    <details class="exercise-support">
-      <summary>{{ course_checkpoints.0.label }}</summary>
-      <ul class="plain-list">
-        {% for checkpoint in course_checkpoints %}<li>{{ checkpoint.title }} · {% include "partials/unit_checkpoint_link.html" with checkpoint=checkpoint only %}</li>{% endfor %}
+    <details class="exercise-support course-checkpoints">
+      <summary>
+        {% include "components/icon.html" with name="checklist" %}
+        <strong>{{ course_checkpoints.0.label }} <span class="muted">· {{ course_checkpoints|length }}</span></strong>
+        {% include "components/icon.html" with name="chevron" %}
+      </summary>
+      <ul class="plain-list course-checkpoint-list">
+        {% for checkpoint in course_checkpoints %}
+          <li><a class="course-checkpoint-row" href="{{ checkpoint.url }}" data-unit-checkpoint>
+            <span class="course-checkpoint-copy">
+              <strong>{{ checkpoint.title }}</strong>
+              <small class="muted">{% for topic in checkpoint.topics %}{{ topic|ui_text }}{% if not forloop.last %} · {% endif %}{% endfor %}</small>
+              {% if checkpoint.passed %}<span class="pill is-done" data-unit-mastered>{{ checkpoint.badge }}</span>{% endif %}
+            </span>
+            {% include "components/icon.html" with name="chevron" %}
+          </a></li>
+        {% endfor %}
       </ul>
     </details>
   {% endif %}
