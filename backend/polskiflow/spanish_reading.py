@@ -19,6 +19,7 @@ from django.views.decorators.http import require_http_methods, require_safe
 
 from polskiflow.audio_cdn import audio_static_url
 from polskiflow.auth_views import require_browser_user
+from polskiflow.course_navigation import origin_label, reading_origin, reading_query
 from polskiflow.spanish_lessons import interface_language
 from polskiflow.study_mode import active_code
 
@@ -2203,21 +2204,44 @@ READING_BY_MISSION = {
 }
 
 
-def related_lesson_reading(lesson_id, *, completed_ids=()):
+def related_lesson_reading(lesson_id, *, completed_ids=(), origin=None):
     reading = BY_ID.get(READING_BY_MISSION.get(lesson_id))
     if reading is None or reading.id in completed_ids:
         return None
     label = {"ru": "Чтение", "pl": "Czytanie", "en": "Reading"}.get(interface_language(), "Чтение")
     return {
-        "url": reverse("spanish-reading-detail", args=[reading.id]) + f"?level={reading.level}",
+        "url": reverse("spanish-reading-detail", args=[reading.id]) + reading_query(level=reading.level, origin=origin),
         "label": f"{label} · {reading.title_es}",
     }
 
 
-def pending_lesson_reading(request, lesson_id, remote=None):
+def pending_lesson_reading(request, lesson_id, remote=None, *, origin=None):
     if lesson_id not in READING_BY_MISSION:
         return None
-    return related_lesson_reading(lesson_id, completed_ids=completed_reading_ids(request, remote))
+    return related_lesson_reading(lesson_id, completed_ids=completed_reading_ids(request, remote), origin=origin)
+
+
+def linked_reading_origin(params, reading):
+    def resolve(origin):
+        from polskiflow.spanish_lessons import BY_ID as MISSIONS
+
+        lesson = MISSIONS.get(origin.item_id)
+        if lesson is None or READING_BY_MISSION.get(lesson.id) != reading.id:
+            return None
+        summary_url = reverse(lesson.route) + "?phase=done"
+        if origin.kind == "lesson" and not origin.variant:
+            return {"back": summary_url, "summary": summary_url}
+        if origin.kind == "drill":
+            from polskiflow.spanish_interactive import _exercise_url, _lesson_kinds
+
+            if origin.variant in _lesson_kinds(lesson):
+                return {
+                    "back": _exercise_url(lesson.id, kind=origin.variant, from_lesson=True),
+                    "summary": summary_url,
+                }
+        return None
+
+    return reading_origin(params, resolve)
 
 
 def reading_storage_key(reading_id: str) -> str:
@@ -2415,7 +2439,8 @@ def spanish_reading_detail(request, reading_id):
     localized = reading.localized()
     done_ids = completed_reading_ids(request)
     completed = reading.id in done_ids
-    from_read = completed and request.GET.get("from_read") == "1"
+    origin, linked_return = linked_reading_origin(request.GET, reading)
+    from_read = completed and not origin and request.GET.get("from_read") == "1"
 
     submitted = False
     missing_answers = False
@@ -2485,7 +2510,7 @@ def spanish_reading_detail(request, reading_id):
     if selected_level != reading.level:
         selected_level = ""
     level_suffix = _reading_query(selected_level)
-    detail_suffix = _reading_query(selected_level, from_read="1") if from_read else level_suffix
+    detail_suffix = reading_query(level=selected_level, from_read="1" if from_read else "", origin=origin)
     library_url = reverse("spanish-reading-library") + level_suffix
     if from_read:
         library_url = (
@@ -2523,7 +2548,7 @@ def spanish_reading_detail(request, reading_id):
     saved = reading_vocab_state(request, reading.id, len(reading.glossary))
     glossary = {entry["term"]: entry for entry in localized["glossary"]}
     for index, entry in enumerate(glossary.values()):
-        entry["vocab_url"] = reverse("spanish-reading-vocab-save", args=[reading.id, index])
+        entry["vocab_url"] = reverse("spanish-reading-vocab-save", args=[reading.id, index]) + reading_query(origin=origin)
         entry["saved"] = saved[index]
     for paragraph in localized["annotated_paragraphs"]:
         for segment in paragraph:
@@ -2551,6 +2576,10 @@ def spanish_reading_detail(request, reading_id):
         "correct_results": [item for item in results if item["is_correct"]],
         "next_reading": next_reading_data,
         "library_url": library_url,
+        "reading_back_url": linked_return["back"] if linked_return else library_url,
+        "reading_back_label": origin_label(origin.kind) if origin else copy["back_to_library"],
+        "reading_summary_url": linked_return["summary"] if linked_return else "",
+        "reading_summary_label": origin_label("lesson"),
         "learn_url": reverse("learn-hub") + level_suffix,
         "navigation_section_override": "learn",
     })
