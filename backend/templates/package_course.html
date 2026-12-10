@@ -2,6 +2,7 @@
 {% load i18n static %}
 {% block page_styles %}
   {{ block.super }}
+  {% if pilot and not lesson and surface != "today" and not unavailable %}<link rel="stylesheet" href="{% static 'polskiflow/package-course.css' %}?shell={{ pwa_shell_version }}">{% endif %}
   {% if lesson.question.audio or lesson.question.parts %}<link rel="stylesheet" href="{% static 'polskiflow/package-drills.css' %}?shell={{ pwa_shell_version }}">{% endif %}
 {% endblock %}
 {% block title %}{{ course.localized_title }} · LingoFlow{% endblock %}
@@ -17,7 +18,6 @@
       {% if not unavailable %}
         <p>{{ pilot.progress }}: {{ completed_count }} / {{ activity_count }}</p>
         {% if next_lesson and surface != "progress" %}<a class="primary-button" data-study-today-primary href="{{ next_lesson.url }}">{% if completed_count %}{{ pilot.resume }}{% else %}{{ pilot.start }}{% endif %}</a>{% endif %}
-        {% if surface == "learn" or surface == "practice" %}<h3>{{ pilot.tasks }}</h3>{% endif %}
       {% endif %}
     {% endif %}
     {% if unavailable %}
@@ -89,7 +89,11 @@
         <p>{{ study_mode.copy.all_done }}</p>
         <a class="primary-button" href="{% url 'learn-hub' %}">{{ study_mode.copy.back_to_lessons }}</a>
       {% elif pilot %}
-        <div class="study-level-cards">
+        {% if surface == "learn" or surface == "practice" %}
+        <section class="package-course-tasks" aria-labelledby="package-course-tasks-title">
+          <h3 id="package-course-tasks-title">{{ pilot.tasks }}</h3>
+        {% endif %}
+        <div class="study-level-cards package-course-task-list">
           {% for activity in activities %}
             <a class="task-card study-row" href="{{ activity.url }}">
               <span class="task-icon" aria-hidden="true">{{ forloop.counter }}</span>
@@ -100,6 +104,7 @@
             {% if surface == "progress" %}<p class="muted">{{ pilot.progress_empty }}</p>{% endif %}
           {% endfor %}
         </div>
+        {% if surface == "learn" or surface == "practice" %}</section>{% endif %}
       {% else %}
         <ul>
           {% for activity in activities %}

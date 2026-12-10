@@ -1,0 +1,14 @@
+.package-course-tasks {
+  display: grid;
+  gap: .75rem;
+  margin-block-start: 1rem;
+}
+
+.package-course-tasks > h3 {
+  margin: 0;
+}
+
+.package-course-task-list {
+  display: grid;
+  gap: .5rem;
+}
