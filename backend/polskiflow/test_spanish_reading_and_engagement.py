@@ -455,4 +455,4 @@ class TodayStreakAndIntroQuizTests(TestCase):
             back = self.client.get(drill.context["exercise_back_url"])
             self.assertContains(back, "Урок завершён")
             self.assertContains(drill, "data-bridge-reading")
-            self.assertContains(drill, 'href="/learn/es/reading/a1-en-el-cafe/?level=A1"')
+            self.assertContains(drill, 'href="/learn/es/reading/a1-en-el-cafe/?level=A1&amp;origin=drill&amp;origin_id=a1-restaurant&amp;origin_variant=roleplay"')

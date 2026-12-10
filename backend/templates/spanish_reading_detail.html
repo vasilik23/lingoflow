@@ -5,7 +5,7 @@
 {% block page_styles %}<link rel="stylesheet" href="{% static 'polskiflow/spanish-reader-navigation.css' %}?shell={{ pwa_shell_version }}">{% endblock %}
 {% block content %}
 <div class="lesson-shell spanish-lesson spanish-reading-shell spanish-reader">
-  {% include "partials/practice_screen_header.html" with title=reading.title_es title_id="spanish-reading-title" eyebrow=reading.level icon="book" back_url=library_url back_label=copy.back_to_library %}
+  {% include "partials/practice_screen_header.html" with title=reading.title_es title_id="spanish-reading-title" eyebrow=reading.level icon="book" back_url=reading_back_url back_label=reading_back_label %}
 
   {% if not submitted %}{% include "partials/spanish_reading_article.html" %}{% endif %}
 
@@ -28,7 +28,10 @@
     {% if results %}
       <div class="study-actions">
         {% if passed %}
-          {% if next_reading %}
+          {% if reading_summary_url %}
+            <a class="compact-button" href="{{ reading_summary_url }}" data-reading-summary>{{ reading_summary_label }} {% include 'components/icon.html' with name='arrow' %}</a>
+            <a class="compact-button secondary-link" href="{{ library_url }}">{{ copy.back_to_library }}</a>
+          {% elif next_reading %}
             <a class="complete-next spanish-reading-next" href="{{ next_reading.url }}" data-next-reading>
               <span class="complete-next-copy">
                 <small>{{ copy.next_reading }} · {{ next_reading.level }}</small>
