@@ -2386,7 +2386,13 @@ section.run-review > h2, .run-review-source > h2 { font-size: 1.1rem; }
 .help-section-nav { max-width: 37rem; margin-top: .75rem; }
 .help-section-nav-beta { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 @media (min-width: 560px) {
-  .learning-section-nav { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .learning-section-nav { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
+}
+.learning-section-nav[data-tab-layout="compact"] {
+  grid-template-columns: none;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  margin-block-end: .65rem;
 }
 :is(.practice-section-nav, .learning-section-nav, .help-section-nav) a {
   display: flex; align-items: center; justify-content: center; min-width: 0;
@@ -2395,6 +2401,13 @@ section.run-review > h2, .run-review-source > h2 { font-size: 1.1rem; }
 }
 :is(.practice-section-nav, .learning-section-nav, .help-section-nav) a span { min-width: 0; overflow-wrap: anywhere; }
 :is(.practice-section-nav, .learning-section-nav, .help-section-nav) .ui-icon { flex: 0 0 .95rem; width: .95rem; height: .95rem; }
+.learning-section-nav[data-tab-layout="compact"] a {
+  min-height: 44px; padding-inline: .35rem; font-size: .8rem; line-height: 1.2;
+}
+.learning-section-nav[data-tab-layout="compact"] a span { overflow-wrap: normal; }
+@media (max-width: 420px) {
+  .learning-section-nav[data-tab-layout="compact"] .ui-icon { display: none; }
+}
 @media (max-width: 519px) {
   .help-section-nav a { flex-direction: column; min-height: 44px; }
 }

@@ -1,0 +1,10 @@
+{% load i18n %}
+{% if tabs %}
+<nav class="learning-section-nav{% if legacy_class %} {{ legacy_class }}{% endif %}" aria-label="{% translate 'Учиться' %}" data-course-learn-tabs="{{ course }}" data-tab-layout="{{ layout }}">
+  {% for tab in tabs %}
+    <a href="{{ tab.href }}"{% if tab.active %} aria-current="page"{% endif %} data-course-tab="{{ tab.key }}"{% if tab.legacy_marker == "reading" %} data-spanish-reading-entry{% elif tab.legacy_marker == "diagnostic" %} data-spanish-diagnostic-entry{% endif %}>
+      {% include 'components/icon.html' with name=tab.icon only %}<span>{{ tab.label }}</span>
+    </a>
+  {% endfor %}
+</nav>
+{% endif %}
