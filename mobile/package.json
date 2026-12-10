@@ -5,6 +5,8 @@
   "dependencies": {
     "@supabase/supabase-js": "2.116.0",
     "expo": "~57.0.24",
+    "expo-asset": "^57.0.18",
+    "expo-audio": "~57.0.5",
     "expo-crypto": "~57.0.3",
     "expo-secure-store": "~57.0.4",
     "expo-speech": "~57.0.3",
@@ -29,7 +31,7 @@
     "eas": "npx --yes eas-cli@24.14.0",
     "build:check": "node scripts/check-build-readiness.mjs",
     "test:build-readiness": "node --test scripts/build-readiness.test.mjs",
-    "test:learning": "node --test scripts/lesson-recovery.test.cjs scripts/session-isolation.test.cjs scripts/lesson-result-api.test.cjs scripts/practice-responses.test.cjs scripts/review-reliability.test.cjs scripts/release-readiness.test.cjs"
+    "test:learning": "node --test scripts/lesson-recovery.test.cjs scripts/session-isolation.test.cjs scripts/lesson-result-api.test.cjs scripts/practice-responses.test.cjs scripts/review-reliability.test.cjs scripts/release-readiness.test.cjs scripts/audio.test.cjs"
   },
   "private": true
 }
