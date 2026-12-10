@@ -9,7 +9,16 @@
 {% block content %}
 <div class="lesson-shell" data-course-id="{{ course.id }}">
   <section class="card lesson-workspace">
-    <p class="eyebrow">{{ course.localized_title }} · {{ course.level }}</p>
+    <p class="eyebrow">{{ course.localized_title }} · {{ course.level }}{% if pilot %} · {{ pilot.private }}{% endif %}</p>
+    {% if pilot and not lesson %}
+      <h2>{{ pilot.title }}</h2>
+      <p class="muted">{{ pilot.note }}</p>
+      {% if not unavailable %}
+        <p>{{ pilot.progress }}: {{ completed_count }} / {{ activities|length }}</p>
+        {% if next_lesson %}<a class="primary-button" data-study-today-primary href="{{ next_lesson.url }}">{% if completed_count %}{{ pilot.resume }}{% else %}{{ pilot.start }}{% endif %}</a>{% endif %}
+        <h3>{{ pilot.tasks }}</h3>
+      {% endif %}
+    {% endif %}
     {% if unavailable %}
       <p role="status">{{ study_mode.copy.learn_progress_unavailable }}</p>
     {% endif %}
@@ -40,6 +49,7 @@
       {% endif %}
       {% if result.completion_saved %}
         {% if next_url %}<a class="primary-button" data-next-course-lesson href="{{ next_url }}">{{ study_mode.copy.next_lesson }}</a>
+        {% elif pilot %}<a class="primary-button" href="{% url 'italian-pilot-home' %}">{{ pilot.home }}</a>
         {% else %}<a class="primary-button" href="{% url 'learn-hub' %}">{{ study_mode.copy.back_to_lessons }}</a>{% endif %}
       {% else %}
         <form method="post">
@@ -72,6 +82,16 @@
       {% elif surface == "today" %}
         <p>{{ study_mode.copy.all_done }}</p>
         <a class="primary-button" href="{% url 'learn-hub' %}">{{ study_mode.copy.back_to_lessons }}</a>
+      {% elif pilot %}
+        <div class="study-level-cards">
+          {% for activity in activities %}
+            <a class="task-card study-row" href="{{ activity.url }}">
+              <span class="task-icon" aria-hidden="true">{{ forloop.counter }}</span>
+              <span class="task-copy"><strong>{{ activity.title }}</strong></span>
+              {% if activity.completed %}<span class="pill is-done">{{ study_mode.copy.completed }}</span>{% endif %}
+            </a>
+          {% endfor %}
+        </div>
       {% else %}
         <ul>
           {% for activity in activities %}
@@ -81,6 +101,12 @@
       {% endif %}
     {% endif %}
   </section>
+  {% if pilot %}
+    <div class="study-phrase-parts">
+      {% if lesson %}<a class="compact-button secondary" href="{% url 'italian-pilot-home' %}">{{ pilot.home }}</a>{% endif %}
+      <a class="compact-button secondary" href="{% url 'profile' %}">{% translate "К профилю" %}</a>
+    </div>
+  {% endif %}
 </div>
 {% endblock %}
 {% block scripts %}

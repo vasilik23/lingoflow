@@ -12,7 +12,9 @@ from polskiflow.course_listening_api import course_listening_v1, course_listenin
 from polskiflow.course_history_api import course_history_v1
 from polskiflow.course_progress_api import course_progress_v1, course_spanish_review_v1
 from polskiflow.course_reading_api import course_reading_v1
-from polskiflow.package_course_views import package_activity_api, package_lesson
+from polskiflow.package_course_views import (
+    italian_pilot_activity, italian_pilot_home, package_activity_api, package_lesson,
+)
 from polskiflow.lesson_continuation_api import course_lesson_continuation_v1
 from polskiflow.spanish_api_views import study_es_interactive_complete_v1, study_es_interactive_v1, study_es_lesson_action_v1, study_es_lesson_v1, study_es_overview_v1
 from polskiflow.learning_funnel import observe as observe_learning_funnel
@@ -72,6 +74,8 @@ def current_user(request):
 urlpatterns = [
     path("learn/", learn_hub, name="learn-hub"),
     path("learn/courses/<slug:course_id>/<slug:activity_id>/", package_lesson, name="package-course-lesson"),
+    path("learn/italian-pilot/", italian_pilot_home, name="italian-pilot-home"),
+    path("learn/italian-pilot/<slug:activity_id>/", italian_pilot_activity, name="italian-pilot-activity"),
     path("learn/languages/", study_languages, name="study-languages"),
     path("language/", set_language, name="set-language"),
     path("admin/", admin.site.urls),

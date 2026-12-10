@@ -1,0 +1,74 @@
+{
+  "catalog": {
+    "schema_version": 1,
+    "course_id": "it-pilot",
+    "learning_language": "it",
+    "title": {"ru": "Итальянский", "pl": "Włoski", "en": "Italian"},
+    "rules": {"voice_locale": "it-IT", "tokenization": "whitespace", "ignore_marks": []},
+    "levels": [{
+      "id": "A1",
+      "topics": [{
+        "id": "cafe",
+        "title": {"ru": "Кафе", "pl": "Kawiarnia", "en": "Café"},
+        "activities": [
+          {"activity_id": "cafe", "source_id": "sample-greeting", "kind": "lesson", "mode": "quiz",
+            "title": {"ru": "Привет", "pl": "Cześć", "en": "Hello"}},
+          {"activity_id": "reading-menu", "source_id": "sample-reading", "kind": "reading",
+            "title": {"ru": "Заказ Марты", "pl": "Zamówienie Marty", "en": "Marta’s order"}},
+          {"activity_id": "typed-order", "source_id": "sample-order", "kind": "lesson", "mode": "quiz",
+            "title": {"ru": "Попроси кофе", "pl": "Poproś o kawę", "en": "Ask for coffee"}},
+          {"activity_id": "goodbye", "source_id": "sample-goodbye", "kind": "lesson", "mode": "quiz",
+            "title": {"ru": "До свидания", "pl": "Do widzenia", "en": "Goodbye"}},
+          {"activity_id": "cafe-listening", "source_id": "sample-listening", "kind": "listening_gap", "lesson_id": "cafe",
+            "title": {"ru": "Услышь слово", "pl": "Usłysz słowo", "en": "Listen for the word"},
+            "audio": {"normal": "polskiflow/audio/fixtures/it-cafe-gap.mp3", "slow": "polskiflow/audio/fixtures/it-cafe-gap-slow.mp3"}},
+          {"activity_id": "cafe-phrase", "source_id": "sample-phrase", "kind": "phrase_builder", "lesson_id": "cafe",
+            "title": {"ru": "Собери заказ", "pl": "Ułóż zamówienie", "en": "Build an order"}}
+        ]
+      }]
+    }]
+  },
+  "choices": {
+    "sample-greeting": {
+      "prompt": {"ru": "Как поприветствовать?", "pl": "Jak się przywitać?", "en": "How do you greet someone?"},
+      "options": ["Ciao", "Grazie"],
+      "correct_index": 0,
+      "explanation": {"ru": "Ciao — привет.", "pl": "Ciao to powitanie.", "en": "Ciao is a greeting."}
+    },
+    "sample-goodbye": {
+      "prompt": {"ru": "Как попрощаться?", "pl": "Jak się pożegnać?", "en": "How do you say goodbye?"},
+      "options": ["Grazie", "Arrivederci"],
+      "correct_index": 1,
+      "explanation": {"ru": "Arrivederci — до свидания.", "pl": "Arrivederci to pożegnanie.", "en": "Arrivederci means goodbye."}
+    }
+  },
+  "web_text": {
+    "sample-reading": {
+      "paragraphs": ["Marta entra in un bar vicino alla stazione. Ordina un tè e un cornetto.", "Poi paga alla cassa e va alla stazione."],
+      "prompt": {"ru": "Что заказала Марта из напитков? Ответь по-итальянски.", "pl": "Co Marta zamówiła do picia? Odpowiedz po włosku.", "en": "What did Marta order to drink? Answer in Italian."},
+      "answers": ["tè", "un tè"],
+      "explanation": {"ru": "В первом абзаце сказано, что Марта заказала чай.", "pl": "W pierwszym akapicie czytamy, że Marta zamówiła herbatę.", "en": "The first paragraph says Marta ordered tea."}
+    },
+    "sample-order": {
+      "prompt": {"ru": "Как по-итальянски попросить кофе и сказать «пожалуйста»?", "pl": "Jak poprosisz po włosku o kawę i powiesz «proszę»?", "en": "How do you ask for a coffee and say ‘please’ in Italian?"},
+      "answers": ["un caffè, per favore", "un caffè per favore", "per favore, un caffè"],
+      "explanation": {"ru": "Per favore означает «пожалуйста».", "pl": "Per favore oznacza «proszę».", "en": "Per favore means ‘please’."}
+    },
+    "sample-listening": {
+      "prompt": {"ru": "Послушай запись и впиши пропущенное слово.", "pl": "Posłuchaj nagrania i wpisz brakujące słowo.", "en": "Listen and type the missing word."},
+      "gap": ["Prendo un ", ", per favore."],
+      "answers": ["caffè"],
+      "retry": {"ru": "Послушай ещё раз. Можно включить медленный темп.", "pl": "Posłuchaj jeszcze raz. Możesz wybrać wolne tempo.", "en": "Listen again. Try the slower recording."},
+      "explanation": {"ru": "Ты услышал caffè, то есть кофе.", "pl": "W nagraniu słychać caffè, czyli kawę.", "en": "You heard caffè, meaning coffee."}
+    }
+  },
+  "web_order": {
+    "sample-phrase": {
+      "prompt": {"ru": "Собери фразу «Я бы хотел чай, пожалуйста».", "pl": "Ułóż zdanie «Poproszę herbatę».", "en": "Build ‘I would like a tea, please.’"},
+      "parts": ["per favore.", "Vorrei", "un tè,"],
+      "order": [1, 2, 0],
+      "retry": {"ru": "Начни с того, как вежливо сказать «я бы хотел».", "pl": "Zacznij od uprzejmego «chciałbym».", "en": "Start with the polite way to say ‘I would like’."},
+      "explanation": {"ru": "Vorrei un tè, per favore. Так можно вежливо заказать чай.", "pl": "Vorrei un tè, per favore. Tak uprzejmie zamówisz herbatę.", "en": "Vorrei un tè, per favore. This is a polite way to order tea."}
+    }
+  }
+}
