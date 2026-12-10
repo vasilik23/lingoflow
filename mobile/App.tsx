@@ -12,6 +12,7 @@ import { SpanishLessonScreen } from './src/components/SpanishLessonScreen';
 import { FeedbackScreen } from './src/components/FeedbackScreen';
 import { ReviewScreen } from './src/components/ReviewScreen';
 import { ReadingScreen } from './src/components/ReadingScreen';
+import { SpanishReadingScreen } from './src/components/SpanishReadingScreen';
 import { ListeningScreen } from './src/components/ListeningScreen';
 import { ProfileScreen } from './src/components/ProfileScreen';
 import { AchievementsScreen } from './src/components/AchievementsScreen';
@@ -77,6 +78,7 @@ function LearnerScreens({ session, colors }: { session: Session; colors: Colors 
   const [lessonLaunch, setLessonLaunch] = useState<{ lessonId: string; stepIndex: number; score: number } | null>(null);
   const [spanishLessonId, setSpanishLessonId] = useState<string | null>(null);
   const [drillKey, setDrillKey] = useState<string | null>(null);
+  const [readingLaunch, setReadingLaunch] = useState<CourseLessonRef | null>(null);
   const polishLaunchKey = useRef(0);
   const [screen, setScreen] = useState<ScreenId>('today');
   const [returnScreen, setReturnScreen] = useState<PrimaryTab>('today');
@@ -85,6 +87,7 @@ function LearnerScreens({ session, colors }: { session: Session; colors: Colors 
     setReturnScreen(tab);
     setScreen(tab);
     setDrillKey(null);
+    setReadingLaunch(null);
   }
 
   function openFromToday(next: ScreenId) {
@@ -110,6 +113,7 @@ function LearnerScreens({ session, colors }: { session: Session; colors: Colors 
   function closeChildScreen() {
     setScreen(returnScreen);
     setDrillKey(null);
+    setReadingLaunch(null);
     setReturnScreen('today');
   }
 
@@ -130,6 +134,7 @@ function LearnerScreens({ session, colors }: { session: Session; colors: Colors 
       }
       setScreen(returnScreen);
       setDrillKey(null);
+      setReadingLaunch(null);
       setReturnScreen('today');
       return true;
     });
@@ -147,12 +152,25 @@ function LearnerScreens({ session, colors }: { session: Session; colors: Colors 
     else if (course_id === 'pl') openLesson(activity_id);
   };
 
+  const openReadingFrom = (target: NextCourseMaterial, origin: PrimaryTab) => {
+    if (target.kind !== 'reading' || !target.activity_id.startsWith('reading-')) return;
+    setLessonLaunch(null);
+    setSpanishLessonId(null);
+    setDrillKey(null);
+    setReadingLaunch(target);
+    setReturnScreen(origin);
+    setScreen('reading');
+  };
+
   const openNextPolish = (target: NextCourseMaterial) => {
-    if (target.course_id === 'pl' && target.kind === 'lesson') openLesson(target.activity_id);
+    if (target.course_id !== 'pl') return;
+    if (target.kind === 'lesson') openLesson(target.activity_id);
+    else if (target.kind === 'reading') openReadingFrom(target, screen === 'learn' ? 'learn' : 'today');
   };
   const openNextSpanish = (target: NextCourseMaterial) => {
     if (target.course_id !== 'es') return;
     if (target.kind === 'lesson') setSpanishLessonId(target.activity_id);
+    else if (target.kind === 'reading') openReadingFrom(target, screen === 'learn' ? 'learn' : 'today');
     else if (target.kind === 'drill' && target.lesson_id === spanishLessonId) {
       setSpanishLessonId(null);
       setDrillKey(`${target.lesson_id}:${target.variant}`);
@@ -174,10 +192,12 @@ function LearnerScreens({ session, colors }: { session: Session; colors: Colors 
       case 'practice': return <PracticeScreen key={session.user.id} session={session} colors={colors} onClose={backToToday} onOpen={openFromPractice} />;
       case 'exam': return <ExamB1Screen colors={colors} onOpen={openFromExam} />;
       case 'grammar': return <ExamGrammarScreen colors={colors} onClose={closeChildScreen} onOpenLesson={openLesson} />;
-      case 'spanish-exercises': return <SpanishInteractiveScreen key={drillKey || 'list'} {...childProps} initialExerciseKey={drillKey} />;
+      case 'spanish-exercises': return <SpanishInteractiveScreen key={drillKey || 'list'} {...childProps} initialExerciseKey={drillKey} onOpenReading={(target) => { if (target.course_id === 'es') openReadingFrom(target, returnScreen); }} />;
       case 'feedback': return <FeedbackScreen {...childProps} onClose={backToToday} />;
       case 'review': return <ReviewScreen {...childProps} />;
-      case 'reading': return <ReadingScreen {...childProps} initialLevel={examLevel} onOpenLesson={openLesson} />;
+      case 'reading': return readingLaunch?.course_id === 'es'
+        ? <SpanishReadingScreen key={readingLaunch.activity_id} {...childProps} activityId={readingLaunch.activity_id} />
+        : <ReadingScreen key={readingLaunch?.activity_id || 'library'} {...childProps} initialLevel={examLevel} activityId={readingLaunch?.activity_id} onOpenLesson={openLesson} />;
       case 'listening': return <ListeningScreen {...childProps} onlyLevel={examLevel} />;
       case 'profile': return <ProfileScreen {...childProps} onClose={backToToday} />;
       case 'achievements': return <AchievementsScreen {...childProps} />;

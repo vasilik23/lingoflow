@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import type { Session } from '@supabase/supabase-js';
-import { completeSpanishInteractive, loadSpanishInteractive, type SpanishInteractive } from '../lib/api';
+import { completeSpanishInteractive, loadLessonContinuation, loadSpanishInteractive, type NextCourseMaterial, type SpanishInteractive } from '../lib/api';
 import { playAudioOrSpeech, stopPlayback } from '../lib/audio';
 import { t } from '../lib/locale';
 import { RequestGate } from '../lib/request-gate';
@@ -11,7 +11,7 @@ const exerciseKey = (exercise: SpanishInteractive) => `${exercise.lesson_id}:${e
 
 type ScreenProps = { session: Session; colors: Colors; onClose: () => void };
 
-export function SpanishInteractiveScreen({ session, colors, onClose, initialExerciseKey }: ScreenProps & { initialExerciseKey?: string | null }) {
+export function SpanishInteractiveScreen({ session, colors, onClose, initialExerciseKey, onOpenReading }: ScreenProps & { initialExerciseKey?: string | null; onOpenReading?: (target: NextCourseMaterial) => void }) {
   const [exercises, setExercises] = useState<SpanishInteractive[] | null>(null);
   const [selected, setSelected] = useState<SpanishInteractive | null>(null);
   const [level, setLevel] = useState('');
@@ -38,7 +38,7 @@ export function SpanishInteractiveScreen({ session, colors, onClose, initialExer
   return <ScrollView contentContainerStyle={styles.page}>
     <Choice label={t('‹ Назад')} colors={colors} onPress={selected ? () => setSelected(null) : onClose} />
     <Text accessibilityRole="header" style={[styles.title, { color: colors.text }]}>{t('Упражнения по испанскому')}</Text>
-    {selected ? <Exercise key={exerciseKey(selected)} exercise={selected} session={session} colors={colors}
+    {selected ? <Exercise key={exerciseKey(selected)} exercise={selected} session={session} colors={colors} onOpenReading={onOpenReading}
       onSaved={() => setExercises((list) => list?.map((row) => exerciseKey(row) === exerciseKey(selected) ? { ...row, completed: true } : row) ?? null)} /> : <>
       {failed ? <><Text accessibilityRole="alert" style={{ color: colors.danger }}>{t('Не удалось загрузить задания.')}</Text>
         <Choice label={t('Повторить')} colors={colors} onPress={() => setRetry((value) => value + 1)} /></>
@@ -52,13 +52,14 @@ export function SpanishInteractiveScreen({ session, colors, onClose, initialExer
   </ScrollView>;
 }
 
-export function Exercise({ exercise, session, colors, onSaved }: Omit<ScreenProps, 'onClose'> & { exercise: SpanishInteractive; onSaved: () => void }) {
+export function Exercise({ exercise, session, colors, onSaved, onOpenReading }: Omit<ScreenProps, 'onClose'> & { exercise: SpanishInteractive; onSaved: () => void; onOpenReading?: (target: NextCourseMaterial) => void }) {
   const [order, setOrder] = useState<number[]>([]);
   const [choice, setChoice] = useState<number | null>(null);
   const [nodeId, setNodeId] = useState('start');
   const [result, setResult] = useState<'success' | 'miss' | null>(null);
   const [saved, setSaved] = useState(exercise.completed);
   const [status, setStatus] = useState<'idle' | 'saving' | 'failed'>('idle');
+  const [reading, setReading] = useState<NextCourseMaterial | null>(null);
   const [audioFailed, setAudioFailed] = useState(false);
   const [requests] = useState(() => new RequestGate());
   useEffect(() => {
@@ -71,9 +72,20 @@ export function Exercise({ exercise, session, colors, onSaved }: Omit<ScreenProp
   const node = flow?.nodes[nodeId];
   const correct = result === 'success' || node?.result === 'success';
 
+  const canOpenReading = Boolean(onOpenReading);
+  useEffect(() => {
+    if (!saved || !correct || !canOpenReading) return;
+    let active = true;
+    setReading(null);
+    void loadLessonContinuation('es', exercise.lesson_id, session.access_token)
+      .then((target) => { if (active && target?.kind === 'reading') setReading(target); })
+      .catch(() => { /* An optional recommendation does not undo a saved drill. */ });
+    return () => { active = false; };
+  }, [saved, correct, canOpenReading, exercise.lesson_id, session.access_token]);
+
   function reset() {
     setOrder([]); setChoice(null); setNodeId('start'); setResult(null); setStatus('idle');
-    setAudioFailed(false); stopPlayback();
+    setReading(null); setAudioFailed(false); stopPlayback();
   }
   async function save() {
     if (!correct || saved) return;
@@ -120,6 +132,7 @@ export function Exercise({ exercise, session, colors, onSaved }: Omit<ScreenProp
     {result && <Text accessibilityLiveRegion="polite" style={{ color: colors.text }}>{correct ? payload.correct : payload.wrong}</Text>}
     {correct && !saved && <Choice label={t('Сохранить результат')} colors={colors} disabled={status === 'saving'} onPress={() => void save()} />}
     {correct && saved && <Text accessibilityLiveRegion="polite" style={{ color: colors.success }}>{t('Задание выполнено.')}</Text>}
+    {correct && saved && reading && onOpenReading && <Choice label={`${t("К чтению")} · ${reading.title}`} colors={colors} onPress={() => onOpenReading(reading)} />}
     {status === 'failed' && <Text accessibilityRole="alert" style={{ color: colors.danger }}>{t('Не удалось сохранить результат.')}</Text>}
     <Choice label={t('Начать заново')} colors={colors} disabled={status === 'saving'} onPress={reset} />
   </>;

@@ -183,3 +183,50 @@ test('Spanish exercise handoff opens the specified lesson and activity format', 
   const child = ui.tree.props.children[2];
   assert.equal(child.props.exercise, rows[0]);
 });
+
+test('Spanish course reading checks every answer, keeps choices on network failure, and confirms only a saved pass', async () => {
+  const calls = [];
+  let closed = 0;
+  let audio;
+  const content = {
+    id: 'a1-cafe', level: 'A1', minutes: 2, title_es: 'En el café', title: 'В кафе',
+    paragraphs: ['Un café, por favor.'], glossary: [{ term: 'café', translation: 'кофе' }],
+    questions: [{ id: 'q1', prompt: 'Что заказали?', options: ['Кофе', 'Чай'] },
+      { id: 'q2', prompt: 'Как попросили?', options: ['Gracias', 'Por favor'] }],
+    audio: { normal: '/fixture/normal.mp3', slow: '/fixture/slow.mp3' }, completed: false,
+  };
+  const ui = harness(component('SpanishReadingScreen'), {
+    '../lib/api': {
+      async loadCourseReading(ref, token) { calls.push(['open', ref, token]); return content; },
+      checkCourseReading(ref, answers, token) {
+        const response = deferred(); calls.push(['check', ref, answers, token, response]); return response.promise;
+      },
+    },
+    '../lib/audio': { stopPlayback() {}, playAudioOrSpeech(options) { audio = options; } },
+  });
+  const ref = { course_id: 'es', activity_id: 'reading-a1-cafe' };
+  ui.render({ activityId: ref.activity_id, session: { access_token: 'fixture' }, colors: {}, onClose() { closed++; } }, ui.exports.SpanishReadingScreen);
+  await flush(); ui.render();
+  assert.deepEqual(JSON.parse(JSON.stringify(calls[0])), ['open', ref, 'fixture']);
+  assert.match(text(ui.tree), /Un café, por favor/);
+  button(ui.tree, 'Медленно').onPress();
+  assert.equal(audio.mediaPath, '/fixture/slow.mp3');
+  assert.equal(audio.language, 'es-ES');
+  assert.equal(button(ui.tree, 'Проверить ответы').disabled, true);
+  button(ui.tree, 'Кофе').onPress(); ui.render();
+  assert.equal(button(ui.tree, 'Проверить ответы').disabled, true);
+  button(ui.tree, 'Por favor').onPress(); ui.render();
+  const tap = button(ui.tree, 'Проверить ответы').onPress;
+  tap(); tap(); assert.equal(calls.length, 2);
+  assert.deepEqual(JSON.parse(JSON.stringify(calls[1].slice(0, 4))), ['check', ref, { q1: 0, q2: 1 }, 'fixture']);
+  calls[1][4].reject(new Error('unavailable'));
+  await flush(); ui.render();
+  assert.match(text(ui.tree), /Не удалось проверить ответы/);
+  assert.equal(button(ui.tree, 'Кофе').accessibilityState.checked, true);
+  assert.equal(button(ui.tree, 'Por favor').accessibilityState.checked, true);
+  button(ui.tree, 'Проверить ответы').onPress();
+  calls[2][4].resolve({ passed: true, completion_saved: true, score: 2, total: 2, results: [] });
+  await flush(); ui.render();
+  assert.match(text(ui.tree), /Текст пройден · 2\/2/);
+  button(ui.tree, 'Назад').onPress(); assert.equal(closed, 1);
+});

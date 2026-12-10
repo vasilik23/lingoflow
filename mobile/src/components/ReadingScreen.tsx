@@ -3,29 +3,48 @@ import { useCallback, useEffect, useState } from 'react';
 import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import type { Session } from '@supabase/supabase-js';
 
-import { addReadingWord, loadReadingDetail, loadReadingLibrary, setReadingBookmark, type ReadingDetail, type ReadingSummary } from '../lib/api';
+import { addReadingWord, loadCourseReading, loadReadingDetail, loadReadingLibrary, setReadingBookmark, type ReadingDetail, type ReadingSummary } from '../lib/api';
 import type { Colors } from '../theme';
 
 const levels = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
 
-export function ReadingScreen({ session, colors, onClose, onOpenLesson, initialLevel = 'A1' }: { session: Session; colors: Colors; onClose: () => void; onOpenLesson: (lessonId: string) => void; initialLevel?: string }) {
+export function ReadingScreen({ session, colors, onClose, onOpenLesson, initialLevel = 'A1', activityId }: { session: Session; colors: Colors; onClose: () => void; onOpenLesson: (lessonId: string) => void; initialLevel?: string; activityId?: string }) {
   const [level, setLevel] = useState(initialLevel); const [items, setItems] = useState<ReadingSummary[]>([]);
   const [detail, setDetail] = useState<ReadingDetail | null>(null); const [savedWords, setSavedWords] = useState<Set<string>>(new Set());
   const [loading, setLoading] = useState(true); const [error, setError] = useState('');
   const loadLibrary = useCallback(async () => { setLoading(true); setError(''); try { setItems(await loadReadingLibrary(level, session.access_token)); } catch { setError(t("Не удалось загрузить библиотеку.")); } finally { setLoading(false); } }, [level, session.access_token]);
-  useEffect(() => { void loadLibrary(); }, [loadLibrary]);
+  useEffect(() => { if (!activityId) void loadLibrary(); }, [activityId, loadLibrary]);
+  const [attempt, setAttempt] = useState(0);
+  useEffect(() => {
+    if (!activityId) return;
+    let active = true;
+    setLoading(true);
+    setError('');
+    loadCourseReading({ course_id: 'pl', activity_id: activityId }, session.access_token)
+      .then((text) => { if (active) setDetail(text); })
+      .catch(() => { if (active) setError(t("Не удалось открыть текст.")); })
+      .finally(() => { if (active) setLoading(false); });
+    return () => { active = false; };
+  }, [activityId, attempt, session.access_token]);
 
   async function openText(textId: string) { setLoading(true); setError(''); try { setDetail(await loadReadingDetail(textId, session.access_token)); setSavedWords(new Set()); } catch { setError(t("Не удалось открыть текст.")); } finally { setLoading(false); } }
   async function toggleBookmark() { if (!detail) return; setLoading(true); setError(''); try { const next = !detail.saved; await setReadingBookmark(detail.id, next, session.access_token); setDetail({ ...detail, saved: next }); setItems((rows) => rows.map((row) => row.id === detail.id ? { ...row, saved: next } : row)); } catch { setError(t("Закладка не сохранилась.")); } finally { setLoading(false); } }
   async function saveWord(surface: string) { if (!detail || savedWords.has(surface)) return; setLoading(true); setError(''); try { await addReadingWord(detail.id, surface, session.access_token); setSavedWords((words) => new Set(words).add(surface)); } catch { setError(t("Слово не добавилось в словарь.")); } finally { setLoading(false); } }
 
   if (detail) return <ScrollView contentContainerStyle={styles.page}>
-    <View style={styles.header}><Pressable accessibilityRole="button" onPress={() => setDetail(null)}><Text style={[styles.back, { color: colors.primary }]}>{t("‹ Библиотека")}</Text></Pressable><Pressable accessibilityRole="button" disabled={loading} onPress={toggleBookmark}><Text style={[styles.back, { color: colors.primary }]}>{detail.saved ? t("★ Сохранено") : t("☆ В закладки")}</Text></Pressable></View>
+    <View style={styles.header}><Pressable accessibilityRole="button" onPress={activityId ? onClose : () => setDetail(null)}><Text style={[styles.back, { color: colors.primary }]}>{t(activityId ? "Назад" : "‹ Библиотека")}</Text></Pressable><Pressable accessibilityRole="button" disabled={loading} onPress={toggleBookmark}><Text style={[styles.back, { color: colors.primary }]}>{detail.saved ? t("★ Сохранено") : t("☆ В закладки")}</Text></Pressable></View>
     <Text style={[styles.level, { color: colors.primary }]}>{detail.level} · {detail.minutes} {t("мин.")}</Text><Text style={[styles.title, { color: colors.text }]}>{detail.emoji} {detail.title}</Text><Text style={[styles.description, { color: colors.muted }]}>{detail.description}</Text>
     {detail.paragraphs.map((paragraph, index) => <Text key={index} style={[styles.paragraph, { color: colors.text }]}>{paragraph}</Text>)}
     {!!detail.glossary.length && <><Text style={[styles.section, { color: colors.text }]}>{t("Слова из текста")}</Text>{detail.glossary.map((entry) => <View key={entry.surface} style={[styles.wordRow, { borderColor: colors.border }]}><View style={{ flex: 1 }}><Text style={[styles.word, { color: colors.text }]}>{entry.surface} → {entry.lemma}</Text><Text style={{ color: colors.muted }}>{entry.translation}{entry.part_of_speech ? ` · ${entry.part_of_speech}` : ''}</Text></View><Pressable accessibilityRole="button" disabled={loading || savedWords.has(entry.surface)} onPress={() => saveWord(entry.surface)}><Text style={[styles.add, { color: colors.primary }]}>{savedWords.has(entry.surface) ? '✓' : t("+ Словарь")}</Text></Pressable></View>)}</>}
     {detail.comprehension_lesson_id && <Action title={t("Проверить понимание")} colors={colors} onPress={() => onOpenLesson(detail.comprehension_lesson_id!)} />}
     {!!error && <Text accessibilityRole="alert" style={{ color: colors.danger }}>{error}</Text>}
+  </ScrollView>;
+
+  if (activityId) return <ScrollView contentContainerStyle={styles.page}>
+    <Pressable onPress={onClose} accessibilityRole="button"><Text style={[styles.back, { color: colors.primary }]}>{t("Назад")}</Text></Pressable>
+    {loading && <ActivityIndicator color={colors.primary} />}
+    {!!error && <><Text accessibilityRole="alert" style={{ color: colors.danger }}>{error}</Text>
+      <Action title={t("Попробовать ещё раз")} colors={colors} onPress={() => setAttempt((n) => n + 1)} /></>}
   </ScrollView>;
 
   return <ScrollView contentContainerStyle={styles.page}>
