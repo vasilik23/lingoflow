@@ -8,7 +8,7 @@ import type { Colors } from '../theme';
 const sections = [
   { id: 'review', emoji: '🔁', title: t("Повторение слов"), copy: t("Интервальное повторение SM‑2 по словарю") },
   { id: 'reading', emoji: '📖', title: t("Читать"), copy: t("Тексты A1–C2, закладки и словарь") },
-  { id: 'listening', emoji: '🎧', title: t("Аудирование"), copy: t("Диалоги A1–B2 и проверка понимания") },
+  { id: 'listening', emoji: '🎧', title: t("Аудирование"), copy: t("Послушай запись и ответь на вопросы.") },
   { id: 'writing', emoji: '📝', title: t("Письмо"), copy: t("Задания B1–B2 и проверка структуры") },
   { id: 'interaction', emoji: '💬', title: t("Общение"), copy: t("Взаимодействие и медиация B1–B2") },
   { id: 'diagnostic', emoji: '🧭', title: t("Диагностика"), copy: t("Самооценка и короткая проверяемая проба") },

@@ -208,19 +208,35 @@ export type ListeningExercise = {
   id: string;
   title: string;
   level: string;
+  course_id?: CourseLessonRef['course_id'];
+  speech_locale?: 'pl-PL' | 'es-ES';
+  completed?: boolean;
   delivery: 'device_tts' | 'audio_files';
   transcript: string;
   media?: Record<string, string>;
   fragments: { id: string; transcript: string; audio_path?: string }[];
   questions: ListeningQuestion[];
 };
-export type ListeningAnswer = { question_id: string; correct: boolean; correct_index: number; explanation: string };
-export async function loadListening(accessToken: string): Promise<ListeningExercise[]> {
-  const result = await apiRequest<{ exercises: ListeningExercise[] }>('/api/v1/listening/', accessToken);
-  return result.exercises;
+export type ListeningAnswer = {
+  question_id: string; correct: boolean; correct_index: number | null; explanation: string; completion_saved?: boolean;
+};
+export async function loadListening(accessToken: string, course: 'active' | CourseLessonRef['course_id'] = 'active'): Promise<ListeningExercise[]> {
+  const result = await apiRequest<{ course_id: CourseLessonRef['course_id']; exercises: ListeningExercise[] }>(
+    `/api/v1/courses/${course}/listening/`, accessToken,
+  );
+  if (!['pl', 'es'].includes(result.course_id) || (course !== 'active' && result.course_id !== course)) {
+    throw new Error('Listening course mismatch');
+  }
+  return result.exercises.map((exercise) => ({ ...exercise, course_id: result.course_id }));
 }
-export function checkListeningAnswer(exerciseId: string, questionId: string, selectedIndex: number, accessToken: string) {
-  return apiRequest<ListeningAnswer>(`/api/v1/listening/${encodeURIComponent(exerciseId)}/answer/`, accessToken, { question_id: questionId, selected_index: selectedIndex }, 'POST');
+export async function checkListeningAnswer(exerciseId: string, questionId: string, selectedIndex: number, accessToken: string, courseId: CourseLessonRef['course_id'] = 'pl') {
+  const result = await apiRequest<ListeningAnswer & { activity: CourseLessonRef }>(
+    `/api/v1/courses/${courseId}/activities/${encodeURIComponent(exerciseId)}/listening/answer/`, accessToken,
+    { question_id: questionId, selected_index: selectedIndex }, 'POST',
+  );
+  if (result.activity?.activity_id !== exerciseId || result.activity?.course_id !== courseId || result.question_id !== questionId
+      || (courseId === 'es' && result.correct && !result.completion_saved)) throw new Error('Listening result mismatch');
+  return result;
 }
 
 export function checkAnswer(lessonId: string, position: number, answer: { selected_index: number } | { token_order: number[] }, accessToken: string, courseId = 'pl'): Promise<AnswerResult> {
