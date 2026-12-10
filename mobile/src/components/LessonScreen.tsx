@@ -4,11 +4,11 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import type { Session } from '@supabase/supabase-js';
 
-import { checkAnswer, deleteLessonDraft, loadLesson, saveLessonDraft, saveLessonResult, type AnswerResult, type NativeLesson, type TheorySection } from '../lib/api';
+import { checkAnswer, deleteLessonDraft, loadLesson, loadLessonContinuation, saveLessonDraft, saveLessonResult, type AnswerResult, type NativeLesson, type NextCourseMaterial, type TheorySection } from '../lib/api';
 import { createLessonResult, type LessonResultPayload } from '../lib/lesson-result';
 import type { Colors } from '../theme';
 
-export function LessonScreen({ lessonId, stepIndex, score, session, colors, onClose }: { lessonId: string; stepIndex: number; score: number; session: Session; colors: Colors; onClose: () => void }) {
+export function LessonScreen({ lessonId, stepIndex, score, session, colors, onClose, onOpenNext }: { lessonId: string; stepIndex: number; score: number; session: Session; colors: Colors; onClose: () => void; onOpenNext?: (target: NextCourseMaterial) => void }) {
   const [lesson, setLesson] = useState<NativeLesson | null>(null);
   const [position, setPosition] = useState(stepIndex);
   const [known, setKnown] = useState(score);
@@ -18,6 +18,7 @@ export function LessonScreen({ lessonId, stepIndex, score, session, colors, onCl
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(true);
   const [saved, setSaved] = useState(false);
+  const [nextMaterial, setNextMaterial] = useState<NextCourseMaterial | null>(null);
   const [finalKnown, setFinalKnown] = useState(0);
   const [theoryOpen, setTheoryOpen] = useState(stepIndex === 0);
   const operation = useRef(false);
@@ -34,6 +35,16 @@ export function LessonScreen({ lessonId, stepIndex, score, session, colors, onCl
     finally { setBusy(false); }
   }, [lessonId, session.access_token, stepIndex, score]);
   useEffect(() => { void open(); }, [open]);
+  const canOpenNext = Boolean(onOpenNext);
+  useEffect(() => {
+    if (!saved || !canOpenNext) return;
+    let active = true;
+    void loadLessonContinuation('pl', lessonId, session.access_token).then(target => {
+      if (active) setNextMaterial(target);
+    }).catch(() => { /* An optional suggestion cannot invalidate a saved result. */ });
+    return () => { active = false; };
+  }, [saved, canOpenNext, lessonId, session.access_token]);
+
 
   if (busy && !lesson) return <View style={styles.center}><ActivityIndicator size="large" color={colors.primary} /><Text style={{ color: colors.muted }}>{t("Открываем урок…")}</Text></View>;
   if (!lesson) return <View style={styles.center}><Text accessibilityRole="alert" style={{ color: colors.danger }}>{error}</Text><Pressable onPress={open}><Text style={{ color: colors.primary, fontWeight: '800' }}>{t("Повторить")}</Text></Pressable><Pressable onPress={onClose}><Text style={{ color: colors.primary }}>{t("Назад")}</Text></Pressable></View>;
@@ -77,7 +88,9 @@ export function LessonScreen({ lessonId, stepIndex, score, session, colors, onCl
     finally { operation.current = false; setBusy(false); }
   }
 
-  if (saved) return <View style={styles.center}><Text style={styles.doneEmoji}>🎉</Text><Text style={[styles.heading, { color: colors.text }]}>{t("Урок завершён")}</Text><Text style={{ color: colors.muted }}>{finalKnown} {t("из")} {lesson.steps.length} {t("правильных ответов")}</Text><Action title={t("Вернуться к плану")} colors={colors} onPress={onClose} /></View>;
+  if (saved) return <View style={styles.center}><Text style={styles.doneEmoji}>🎉</Text><Text style={[styles.heading, { color: colors.text }]}>{t("Урок завершён")}</Text><Text style={{ color: colors.muted }}>{finalKnown} {t("из")} {lesson.steps.length} {t("правильных ответов")}</Text>{nextMaterial?.kind === 'lesson' && onOpenNext &&
+    <Action title={`${t(nextMaterial.repeat ? "Повторить урок" : "Следующий урок")} · ${nextMaterial.title}`} colors={colors} onPress={() => onOpenNext(nextMaterial)} />}
+    <Action title={t("Вернуться к плану")} colors={colors} onPress={onClose} /></View>;
 
   if (completion.current) return <View style={styles.center}>
     <Text style={[styles.heading, { color: colors.text }]}>{busy ? t("Сохраняем результат…") : t("Сохранение не подтверждено")}</Text>

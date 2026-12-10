@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import type { Session } from '@supabase/supabase-js';
 import { completeSpanishInteractive, loadSpanishInteractive, type SpanishInteractive } from '../lib/api';
@@ -11,21 +11,27 @@ const exerciseKey = (exercise: SpanishInteractive) => `${exercise.lesson_id}:${e
 
 type ScreenProps = { session: Session; colors: Colors; onClose: () => void };
 
-export function SpanishInteractiveScreen({ session, colors, onClose }: ScreenProps) {
+export function SpanishInteractiveScreen({ session, colors, onClose, initialExerciseKey }: ScreenProps & { initialExerciseKey?: string | null }) {
   const [exercises, setExercises] = useState<SpanishInteractive[] | null>(null);
   const [selected, setSelected] = useState<SpanishInteractive | null>(null);
   const [level, setLevel] = useState('');
   const [failed, setFailed] = useState(false);
   const [retry, setRetry] = useState(0);
+  const openedInitial = useRef(false);
   useEffect(() => {
     let mounted = true;
     setFailed(false);
     setExercises(null);
     void loadSpanishInteractive(session.access_token).then((list) => {
-      if (mounted) setExercises(list);
+      if (!mounted) return;
+      setExercises(list);
+      if (initialExerciseKey && !openedInitial.current) {
+        setSelected(list.find(item => exerciseKey(item) === initialExerciseKey) ?? null);
+        openedInitial.current = true;
+      }
     }).catch(() => { if (mounted) setFailed(true); });
     return () => { mounted = false; };
-  }, [session.access_token, retry]);
+  }, [session.access_token, retry, initialExerciseKey]);
 
   const levels = [...new Set((exercises ?? []).map((exercise) => exercise.level))];
   const visible = (exercises ?? []).filter((exercise) => !level || exercise.level === level);

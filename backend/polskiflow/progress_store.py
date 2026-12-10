@@ -157,6 +157,26 @@ class CompletionHistoryPage:
     page: int
 
 
+@dataclass(frozen=True)
+class LessonCompletionLookup:
+    available: bool
+    row: dict | None = None
+
+
+def load_latest_lesson_completion(access_token, user_id, lesson_id) -> LessonCompletionLookup:
+    """Only read the newest completion of this lesson for the verified owner."""
+    if not _configured(access_token):
+        return LessonCompletionLookup(False)
+    rows = _get_rows("lesson_completions", {
+        "select": "lesson_id,plan_date,cards_total,cards_known",
+        "user_id": f"eq.{user_id}", "lesson_id": f"eq.{lesson_id}",
+        "order": "plan_date.desc", "limit": "1",
+    }, access_token)
+    if rows is None or (rows and (not isinstance(rows[0], dict) or rows[0].get("lesson_id") != lesson_id)):
+        return LessonCompletionLookup(False)
+    return LessonCompletionLookup(True, rows[0] if rows else None)
+
+
 def load_profile_level(access_token: str | None, user_id: str) -> str | None:
     """Read only the caller's saved course level for standalone practice."""
     if not _configured(access_token):

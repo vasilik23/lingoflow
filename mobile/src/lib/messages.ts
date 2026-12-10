@@ -326,6 +326,8 @@ export const messages: Readonly<Record<string, readonly [string, string]>> = {
   "Слишком много проверок. Попробуйте чуть позже.": ["Too many checks. Try again in a moment.","Zbyt wiele sprawdzeń. Spróbuj ponownie za chwilę."],
   "Текст слишком длинный для проверки.": ["The text is too long to check.","Tekst jest za długi, aby go sprawdzić."],
   "Испанский": ["Spanish","Hiszpański"],
+  "Повторить урок": ["Repeat the lesson","Powtórz lekcję"],
+  "К тренажёру": ["Open exercise","Otwórz ćwiczenie"],
   "Следующий урок": ["Next lesson","Następna lekcja"],
   "Все уроки пройдены.": ["All lessons are complete.","Wszystkie lekcje są ukończone."],
   "Пройдено уроков: {0}": ["Lessons completed: {0}","Ukończone lekcje: {0}"],

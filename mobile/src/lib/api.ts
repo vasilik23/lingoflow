@@ -4,6 +4,25 @@ import { uiLanguage } from './locale';
 import type { LessonResultPayload } from './lesson-result';
 
 export type CourseLessonRef = { course_id: 'pl' | 'es'; activity_id: string };
+export type NextCourseMaterial = CourseLessonRef & {
+  title: string;
+  repeat: boolean;
+} & ({ kind: 'lesson' | 'reading' } | { kind: 'drill'; lesson_id: string; variant: SpanishInteractive['kind'] });
+
+export async function loadLessonContinuation(course: 'pl' | 'es', lessonId: string, accessToken: string): Promise<NextCourseMaterial | null> {
+  const snapshot = await apiRequest<{ activity: CourseLessonRef; status: string; next: NextCourseMaterial | null }>(
+    `/api/v1/courses/${course}/activities/${encodeURIComponent(lessonId)}/continuation/`, accessToken,
+  );
+  const target = snapshot?.next;
+  if (snapshot?.status !== 'completed' || snapshot.activity?.course_id !== course || snapshot.activity.activity_id !== lessonId
+      || target?.course_id !== course || !target.activity_id || typeof target.title !== 'string'
+      || (target.activity_id === lessonId && !(target.kind === 'lesson' && target.repeat === true))) return null;
+  if (target.kind === 'lesson' || target.kind === 'reading') return target;
+  if (target.kind === 'drill' && course === 'es' && target.lesson_id === lessonId
+      && ['phrase_builder', 'listening_gap', 'roleplay'].includes(target.variant)) return target;
+  return null;
+}
+
 export type TodayTask = { id: string; kind?: string; title: string; description: string; minutes: number; emoji: string; completed: boolean; plan_type: string; reinforcement_reason: string | null; activity?: CourseLessonRef };
 export type LessonStep = { position: number; type: 'flashcard' | 'choice' | 'sentence_builder'; polish?: string; translation?: string; example?: string; prompt?: string; options?: string[]; tokens?: string[] };
 export type TheorySection = [string, string] | { title?: string; heading?: string; body?: string; text?: string } | string;

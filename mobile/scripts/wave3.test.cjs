@@ -132,3 +132,54 @@ test('Spanish Today only offers returning to the plan after acknowledged complet
   button(ui.tree, 'К плану').onPress();
   assert.equal(closed, 1);
 });
+
+test('Spanish summary keeps its saved state while an optional next exercise loads', async () => {
+  const lesson = {
+    id: 'cafe', level: 'A1', title: 'Café', summary: '', dialogue: [], vocab: [], audio: {}, questions: [],
+    state: {completed: true, saved_for_review: false},
+  };
+  const lookup = deferred();
+  const next = {course_id: 'es', activity_id: 'int-cafe-phrase-builder', kind: 'drill',
+    title: 'Build', repeat: false, lesson_id: 'cafe', variant: 'phrase_builder'};
+  const opened = [];
+  const ui = harness(component('SpanishLessonScreen'), {
+    '../lib/api': {
+      loadSpanishLesson: async () => lesson,
+      loadLessonContinuation(...args) {
+        assert.deepEqual(args, ['es', 'cafe', 'fixture']);
+        return lookup.promise;
+      },
+    },
+    '../lib/audio': {stopPlayback() {}, playAudioOrSpeech() {}},
+    '../lib/request-gate': harness(lib('request-gate')).exports,
+  });
+  const props = {lessonId: 'cafe', session: {access_token: 'fixture'}, colors: {}, fromToday: true,
+    onOpenNext: item => opened.push(item), onClose() {}};
+  ui.render(props, ui.exports.SpanishLessonScreen); await flush(); ui.render();
+  assert.equal(button(ui.tree, '✓ Урок пройден').disabled, true);
+  assert.doesNotMatch(text(ui.tree), /К тренажёру/);
+  lookup.resolve(next); await flush(); ui.render();
+  button(ui.tree, 'К тренажёру · Build').onPress();
+  assert.deepEqual(opened, [next]);
+});
+
+test('Spanish exercise handoff opens the specified lesson and activity format', async () => {
+  const payload = {instructions: 'Try the exercise', title: 'Audio drill', choices: ['hola', 'adiós'],
+    answer_index: 0, before: 'Hola, ', after: '!'};
+  const rows = [
+    {lesson_id: 'cafe', kind: 'listening_gap', level: 'A1', title: 'Café', completed: false, payload},
+    {lesson_id: 'pharmacy', kind: 'listening_gap', level: 'A2', title: 'Farmacia', completed: false,
+      payload: {...payload, title: 'Wrong session'}},
+  ];
+  const ui = harness(component('SpanishInteractiveScreen'), {
+    '../lib/api': {loadSpanishInteractive: async () => rows, completeSpanishInteractive: async () => {}},
+    '../lib/audio': {stopPlayback() {}, playAudioOrSpeech() {}},
+    '../lib/request-gate': harness(lib('request-gate')).exports,
+  });
+  ui.render({session: {access_token: 'fixture'}, colors: {}, onClose() {}, initialExerciseKey: 'cafe:listening_gap'},
+    ui.exports.SpanishInteractiveScreen);
+  await flush(); ui.render();
+  // Check the child props directly; the exercise itself owns a separate hook instance.
+  const child = ui.tree.props.children[2];
+  assert.equal(child.props.exercise, rows[0]);
+});

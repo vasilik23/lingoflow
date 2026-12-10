@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { AppState, BackHandler, Pressable, StyleSheet, Text, useColorScheme, View } from 'react-native';
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 import type { Session } from '@supabase/supabase-js';
@@ -23,7 +23,7 @@ import { PracticeScreen, type PracticeSectionId } from './src/components/Practic
 import { ExamB1Screen, ExamGrammarScreen, type ExamSkill } from './src/components/ExamB1Screen';
 import { SpanishInteractiveScreen } from './src/components/SpanishInteractiveScreen';
 import { t } from './src/lib/locale';
-import type { CourseLessonRef } from './src/lib/api';
+import type { CourseLessonRef, NextCourseMaterial } from './src/lib/api';
 import { supabase } from './src/lib/supabase';
 import { palette, type Colors } from './src/theme';
 
@@ -76,12 +76,15 @@ export default function App() {
 function LearnerScreens({ session, colors }: { session: Session; colors: Colors }) {
   const [lessonLaunch, setLessonLaunch] = useState<{ lessonId: string; stepIndex: number; score: number } | null>(null);
   const [spanishLessonId, setSpanishLessonId] = useState<string | null>(null);
+  const [drillKey, setDrillKey] = useState<string | null>(null);
+  const polishLaunchKey = useRef(0);
   const [screen, setScreen] = useState<ScreenId>('today');
   const [returnScreen, setReturnScreen] = useState<PrimaryTab>('today');
 
   function openTab(tab: PrimaryTab) {
     setReturnScreen(tab);
     setScreen(tab);
+    setDrillKey(null);
   }
 
   function openFromToday(next: ScreenId) {
@@ -106,6 +109,7 @@ function LearnerScreens({ session, colors }: { session: Session; colors: Colors 
 
   function closeChildScreen() {
     setScreen(returnScreen);
+    setDrillKey(null);
     setReturnScreen('today');
   }
 
@@ -125,6 +129,7 @@ function LearnerScreens({ session, colors }: { session: Session; colors: Colors 
         return true;
       }
       setScreen(returnScreen);
+      setDrillKey(null);
       setReturnScreen('today');
       return true;
     });
@@ -133,18 +138,35 @@ function LearnerScreens({ session, colors }: { session: Session; colors: Colors 
 
   const showTabBar = !lessonLaunch && !spanishLessonId && PRIMARY_TABS.some((tab) => tab.id === screen);
   const examLevel = returnScreen === 'exam' ? 'B1' : undefined;
-  const openLesson = (lessonId: string) => setLessonLaunch({ lessonId, stepIndex: 0, score: 0 });
+  const openLesson = (lessonId: string) => {
+    polishLaunchKey.current++;
+    setLessonLaunch({ lessonId, stepIndex: 0, score: 0 });
+  };
   const openTodayLesson = ({ course_id, activity_id }: CourseLessonRef) => {
     if (course_id === 'es') setSpanishLessonId(activity_id);
     else if (course_id === 'pl') openLesson(activity_id);
+  };
+
+  const openNextPolish = (target: NextCourseMaterial) => {
+    if (target.course_id === 'pl' && target.kind === 'lesson') openLesson(target.activity_id);
+  };
+  const openNextSpanish = (target: NextCourseMaterial) => {
+    if (target.course_id !== 'es') return;
+    if (target.kind === 'lesson') setSpanishLessonId(target.activity_id);
+    else if (target.kind === 'drill' && target.lesson_id === spanishLessonId) {
+      setSpanishLessonId(null);
+      setDrillKey(`${target.lesson_id}:${target.variant}`);
+      if (screen === 'learn') openFromLearn('spanish-exercises');
+      else openFromToday('spanish-exercises');
+    }
   };
 
   const childProps = { session, colors, onClose: closeChildScreen };
   const backToToday = () => openTab('today');
 
   function renderScreen() {
-    if (lessonLaunch) return <LessonScreen key={lessonLaunch.lessonId} {...lessonLaunch} session={session} colors={colors} onClose={() => setLessonLaunch(null)} />;
-    if (spanishLessonId) return <SpanishLessonScreen key={spanishLessonId} lessonId={spanishLessonId} session={session} colors={colors} fromToday={screen === 'today'} onClose={() => setSpanishLessonId(null)} />;
+    if (lessonLaunch) return <LessonScreen key={`${lessonLaunch.lessonId}:${polishLaunchKey.current}`} {...lessonLaunch} session={session} colors={colors} onOpenNext={screen === 'today' || screen === 'learn' ? openNextPolish : undefined} onClose={() => setLessonLaunch(null)} />;
+    if (spanishLessonId) return <SpanishLessonScreen key={spanishLessonId} lessonId={spanishLessonId} session={session} colors={colors} fromToday={screen === 'today'} onOpenNext={openNextSpanish} onClose={() => setSpanishLessonId(null)} />;
 
     switch (screen) {
       case 'today': return <TodayScreen session={session} colors={colors} onOpenLesson={openTodayLesson} onResumeLesson={setLessonLaunch} onOpenFeedback={() => openFromToday('feedback')} onOpenReview={() => openFromToday('review')} onOpenProfile={() => openFromToday('profile')} onOpenPractice={() => openTab('practice')} onOpenSpanishPractice={() => openFromToday('spanish-exercises')} />;
@@ -152,7 +174,7 @@ function LearnerScreens({ session, colors }: { session: Session; colors: Colors 
       case 'practice': return <PracticeScreen key={session.user.id} session={session} colors={colors} onClose={backToToday} onOpen={openFromPractice} />;
       case 'exam': return <ExamB1Screen colors={colors} onOpen={openFromExam} />;
       case 'grammar': return <ExamGrammarScreen colors={colors} onClose={closeChildScreen} onOpenLesson={openLesson} />;
-      case 'spanish-exercises': return <SpanishInteractiveScreen {...childProps} />;
+      case 'spanish-exercises': return <SpanishInteractiveScreen key={drillKey || 'list'} {...childProps} initialExerciseKey={drillKey} />;
       case 'feedback': return <FeedbackScreen {...childProps} onClose={backToToday} />;
       case 'review': return <ReviewScreen {...childProps} />;
       case 'reading': return <ReadingScreen {...childProps} initialLevel={examLevel} onOpenLesson={openLesson} />;

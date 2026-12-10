@@ -163,6 +163,18 @@ def build_openapi_v1():
                     "responses": {"200": _json_response("Answer feedback"), **{str(code): error_response for code in (400, 401, 404, 413, 415, 429)}},
                 },
             },
+            "/api/v1/courses/{course_id}/activities/{lesson_id}/continuation/": {
+                "parameters": [
+                    {"name": "course_id", "in": "path", "required": True, "schema": {"type": "string", "enum": ["pl", "es"]}},
+                    {"name": "lesson_id", "in": "path", "required": True, "schema": {"type": "string"}},
+                ],
+                "get": {
+                    "operationId": "getCourseLessonContinuation",
+                    "summary": "Read the learner's saved lesson outcome and course-scoped next activity",
+                    "security": [{"supabaseBearer": []}],
+                    "responses": {"200": _json_response("Completion status and typed next activity or null"), **private_errors, "404": error_response},
+                },
+            },
             "/api/v1/listening/": {
                 "get": {
                     "operationId": "getNativeListeningExercises",

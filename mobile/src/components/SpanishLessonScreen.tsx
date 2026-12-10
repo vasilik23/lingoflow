@@ -7,7 +7,9 @@ import {
   applySpanishLessonAction,
   checkAnswer,
   loadSpanishLesson,
+  loadLessonContinuation,
   type AnswerResult,
+  type NextCourseMaterial,
   type SpanishLessonDetail,
 } from '../lib/api';
 import { playAudioOrSpeech, stopPlayback } from '../lib/audio';
@@ -20,17 +22,20 @@ export function SpanishLessonScreen({
   colors,
   onClose,
   fromToday = false,
+  onOpenNext,
 }: {
   lessonId: string;
   session: Session;
   colors: Colors;
   onClose: () => void;
   fromToday?: boolean;
+  onOpenNext?: (target: NextCourseMaterial) => void;
 }) {
   const [lesson, setLesson] = useState<SpanishLessonDetail | null>(null);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState('');
+  const [nextMaterial, setNextMaterial] = useState<NextCourseMaterial | null>(null);
   const [answers, setAnswers] = useState<Record<string, { selected: number; result: AnswerResult }>>({});
   const [checking, setChecking] = useState(false);
   const [answerRequests] = useState(() => new RequestGate());
@@ -52,6 +57,17 @@ export function SpanishLessonScreen({
     void load();
     return () => { answerRequests.invalidate(); stopPlayback(); };
   }, [load, answerRequests]);
+
+  const completed = Boolean(lesson?.state.completed);
+  const canOpenNext = Boolean(onOpenNext);
+  useEffect(() => {
+    if (!completed || !canOpenNext) return;
+    let active = true;
+    void loadLessonContinuation('es', lessonId, session.access_token).then(target => {
+      if (active) setNextMaterial(target);
+    }).catch(() => { /* The saved result remains valid if the next step cannot load. */ });
+    return () => { active = false; };
+  }, [completed, canOpenNext, lessonId, session.access_token]);
 
   async function submitAnswer(questionId: string, position: number, selected: number) {
     if (!lesson) return;
@@ -207,6 +223,13 @@ export function SpanishLessonScreen({
               </Text>
             </Pressable>
           </View>
+          {lesson.state.completed && nextMaterial && nextMaterial.kind !== 'reading' && onOpenNext && (
+            <Pressable accessibilityRole="button" onPress={() => onOpenNext(nextMaterial)} style={[styles.play, { backgroundColor: colors.primary }]}>
+              <Text style={[styles.playText, { color: colors.onPrimary }]}>
+                {`${t(nextMaterial.kind === 'drill' ? "К тренажёру" : "Следующий урок")} · ${nextMaterial.title}`}
+              </Text>
+            </Pressable>
+          )}
           {fromToday && lesson.state.completed && (
             <Pressable accessibilityRole="button" onPress={onClose} style={[styles.secondaryBtn, { borderColor: colors.border }]}>
               <Text style={{ color: colors.primary, fontWeight: '800' }}>{t("К плану")}</Text>
