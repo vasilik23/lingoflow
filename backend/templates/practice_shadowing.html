@@ -4,13 +4,7 @@
 {% block body_class %}exercise-screen{% if study_lang == "es" %} exercise-screen-es{% endif %}{% endblock %}
 {% block content %}
 <div class="lesson-shell shadowing-shell">
-  {% include "partials/practice_screen_header.html" with title=copy.shadowing_title eyebrow=level icon="audio" back_url=practice_url back_label=copy.back %}
-
-  <nav class="listening-level-switcher" aria-label="{{ copy.shadowing_title }}">
-    {% for lvl in levels %}
-      <a class="compact-button{% if lvl != level %} secondary{% endif %}" href="?level={{ lvl }}"{% if lvl == level %} aria-current="page"{% endif %}>{{ lvl }}</a>
-    {% endfor %}
-  </nav>
+  {% include "partials/practice_screen_header.html" with title=copy.shadowing_title eyebrow=level level="" icon="audio" back_url=practice_url back_label=copy.back %}
 
   <section class="card shadowing-card" data-shadowing-player
            data-start-label="{{ copy.shadowing_start }}"

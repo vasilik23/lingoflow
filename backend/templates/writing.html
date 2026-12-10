@@ -2,6 +2,7 @@
 {% load i18n ui static %}
 {% block title %}{% translate "Письменная практика" %} {{ selected_writing_level|ui_text }} · LingoFlow{% endblock %}
 {% block body_class %}exercise-screen exercise-screen-writing{% endblock %}
+{% block page_styles %}<link rel="stylesheet" href="{% static 'polskiflow/practice-screen-compact.css' %}?shell={{ pwa_shell_version }}">{% endblock %}
 {% block content %}
 {% get_current_language as study_ui_language %}
   {% url "practice-hub" as practice_url %}
@@ -45,6 +46,7 @@
         <div class="writing-draft-meta" id="draft-help-{{ prompt.id }}">
           <span data-word-count aria-live="polite">{% translate "0 слов" %}</span>
           <span data-save-status role="status">{% translate "Черновик сохраняется только в этом браузере" %}</span>
+          <button class="compact-button secondary-link writing-reset" type="button" data-reset-draft hidden>{% translate "Удалить этот черновик" %}</button>
         </div>
 
         <div class="writing-feedback-actions">
@@ -76,7 +78,6 @@
         </section>
         </section>
         {% include "partials/ai_writing_review.html" with ai_token=prompt.ai_token ai_editor="draft-"|add:prompt.id %}
-        <div class="writing-tools"><button class="secondary writing-reset" type="button" data-reset-draft>{% translate "Удалить этот черновик" %}</button></div>
         </div>
       </div>
     {% endfor %}
@@ -88,7 +89,6 @@
       <ol data-writing-focus-list hidden></ol>
     </div>
   </section>
-  <p class="writing-exam-link"><a class="compact-button secondary" href="{% url 'b1-exam-writing' %}">{% translate "Экзаменационное письмо B1" %} →</a></p>
 {% endblock %}
 {% block scripts %}
   {% csrf_token %}
@@ -195,10 +195,16 @@
         const status = panel.querySelector("[data-save-status]");
         const key = storagePrefix + textarea.dataset.writingDraft;
         const reviewKey = key + ":review";
+        const reset = panel.querySelector("[data-reset-draft]");
+        const reviewInputs = Array.from(panel.querySelectorAll("[data-writing-requirement], [data-writing-error]"));
+        function updateReset() {
+          reset.hidden = !textarea.value.length && !reviewInputs.some(input => input.checked);
+        }
         try { textarea.value = localStorage.getItem(key) || ""; } catch (error) { status.textContent = ui("Локальное сохранение недоступно"); }
         updateCount(panel, textarea.value);
         textarea.addEventListener("input", function () {
           updateCount(panel, textarea.value);
+          updateReset();
           panel.querySelector("[data-writing-feedback]").hidden = true;
           panel.querySelector("[data-writing-self-check]").hidden = true;
           const revision = panel.querySelector("[data-writing-revision]");
@@ -206,27 +212,29 @@
           try { localStorage.setItem(key, textarea.value); status.textContent = ui("Черновик сохранён в этом браузере"); }
           catch (error) { status.textContent = ui("Не удалось сохранить черновик локально"); }
         });
-        const reviewInputs = Array.from(panel.querySelectorAll("[data-writing-requirement], [data-writing-error]"));
         try {
           const savedReview = JSON.parse(localStorage.getItem(reviewKey) || "[]");
           reviewInputs.forEach(function (input, index) { input.checked = savedReview.includes(index); });
         } catch (error) { /* Повреждённые локальные отметки безопасно игнорируются. */ }
+        updateReset();
         reviewInputs.forEach(function (input) {
           input.addEventListener("change", function () {
             const checked = reviewInputs.flatMap(function (item, index) { return item.checked ? [index] : []; });
             try { localStorage.setItem(reviewKey, JSON.stringify(checked)); }
             catch (error) { status.textContent = ui("Не удалось сохранить отметки локально"); }
+            updateReset();
             updateFocusSummary();
           });
         });
         panel.querySelector("[data-check-draft]").addEventListener("click", function () { checkDraft(panel, textarea.value); });
-        panel.querySelector("[data-reset-draft]").addEventListener("click", function () {
+        reset.addEventListener("click", function () {
           if (!window.confirm(ui("Удалить черновик этого задания? Восстановить его не получится."))) return;
           textarea.value = "";
           panel.querySelectorAll('input[type="checkbox"]').forEach(function (checkbox) { checkbox.checked = false; });
           try { localStorage.removeItem(key); } catch (error) { /* Поле всё равно очищено. */ }
           try { localStorage.removeItem(reviewKey); } catch (error) { /* Отметки уже сняты в интерфейсе. */ }
           updateCount(panel, "");
+          updateReset();
           panel.querySelector("[data-writing-feedback]").hidden = true;
           panel.querySelector("[data-writing-self-check]").hidden = true;
           const revision = panel.querySelector("[data-writing-revision]");

@@ -15,6 +15,7 @@ from polskiflow.auth_views import require_browser_user
 from polskiflow.domain.flashcard_audio import flashcard_audio_url
 from polskiflow.learning.models import Flashcard
 from polskiflow.learning.templatetags.ui import ui_text
+from polskiflow.progress_store import load_profile_level
 from polskiflow.spanish_lessons import LESSONS as ES_LESSONS, interface_language
 from polskiflow.study_mode import active_code
 
@@ -87,7 +88,12 @@ def _selected_level(request, study_lang: str) -> tuple[str, tuple[str, ...]]:
     if raw in levels:
         return raw, levels
     user = getattr(request, "supabase_user", None)
-    preferred = str(getattr(user, "level", "") or "").upper()
+    if study_lang == "es":
+        from polskiflow.spanish_level import spanish_level_preference
+
+        preferred = spanish_level_preference(request)
+    else:
+        preferred = str(load_profile_level(request.supabase_access_token, user.id) or "").upper()
     if preferred in levels:
         return preferred, levels
     return "A1", levels
