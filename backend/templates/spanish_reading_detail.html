@@ -9,7 +9,7 @@
 
   {% if not submitted %}{% include "partials/spanish_reading_article.html" %}{% endif %}
 
-  <section class="card spanish-reading-quiz" aria-labelledby="spanish-reading-quiz-title">
+  <section class="card spanish-reading-quiz" aria-labelledby="spanish-reading-quiz-title" data-es-reading-quiz-draft="{{ quiz_draft_key }}">
     <div class="spanish-reading-quiz-heading">
       <h2 id="spanish-reading-quiz-title" tabindex="-1">{% if results %}{{ copy.result_title }}{% else %}{{ copy.quiz_title }}{% endif %}</h2>
       {% if not submitted %}
@@ -85,6 +85,7 @@
         </details>
       {% endif %}
     {% else %}
+      <p class="muted spanish-reading-draft-notice" data-es-reading-restored role="status" hidden>{{ quiz_restored_copy }}</p>
       <form method="post" action="{{ retry_url }}" class="spanish-reading-form">
         {% csrf_token %}
         {% for q in reading.questions %}
@@ -121,6 +122,7 @@
 {% endblock %}
 {% block scripts %}
 {{ block.super }}
+<script src="{% static 'polskiflow/spanish-reading-draft.js' %}?shell={{ pwa_shell_version }}" defer></script>
 <script>
 (function () {
   var root = document.querySelector("[data-es-speech-player]");

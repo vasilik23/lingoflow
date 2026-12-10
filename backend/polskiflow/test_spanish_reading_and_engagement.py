@@ -36,6 +36,20 @@ class SpanishReadingTests(TestCase):
         self.client.cookies[ACCESS_COOKIE] = "token-123"
         return patch("polskiflow.auth.authenticate_access_token", return_value=user)
 
+    def test_reading_draft_key_is_stable_across_retry_and_scoped_to_account_and_text(self):
+        path = "/learn/es/reading/a1-mercado/?level=A1"
+        with self._login(_es_user()), patch("polskiflow.study_review_store.load_study_rows", return_value={}):
+            initial = self.client.get(path)
+            key = initial.context["quiz_draft_key"]
+            self.assertNotIn(_es_user().id, key)
+            self.assertContains(initial, f'data-es-reading-quiz-draft="{key}"')
+            self.assertEqual(self.client.get(path + "&attempt=retry").context["quiz_draft_key"], key)
+            other = self.client.get("/learn/es/reading/a1-mi-dia/?level=A1")
+            self.assertNotEqual(other.context["quiz_draft_key"], key)
+        another_user = SupabaseUser(id="user-es-2", email="other@example.com", study_language="es")
+        with self._login(another_user), patch("polskiflow.study_review_store.load_study_rows", return_value={}):
+            self.assertNotEqual(self.client.get(path).context["quiz_draft_key"], key)
+
     def test_library_lists_readings_and_filters_by_level(self):
         with self._login(_es_user()), patch("polskiflow.study_review_store.load_study_rows", return_value={}):
             res = self.client.get("/learn/es/reading/")

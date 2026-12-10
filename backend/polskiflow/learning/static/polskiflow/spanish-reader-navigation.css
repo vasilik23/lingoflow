@@ -26,3 +26,13 @@
 }
 
 .spanish-reader .spanish-reading-audio > [hidden] { display: none; }
+
+.spanish-reading-draft-notice { margin: 0; font-size: .83rem; }
+
+/* Glossary triggers are part of the sentence, not full-width action buttons. */
+.spanish-reader .es-glossary-word {
+  width: auto;
+  min-height: 0;
+  text-align: start;
+  vertical-align: baseline;
+}
