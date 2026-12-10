@@ -1313,6 +1313,9 @@ def _store_lesson_result(request):
         return _error_response("idempotency_conflict", "event_id already has different data", 409)
     if status not in {"created", "duplicate"}:
         return _error_response("upstream_unavailable", "Unexpected storage response", 503)
+    from polskiflow.learning_funnel import observe_lesson_completion
+
+    observe_lesson_completion("pl", result.lesson_id, acknowledged=status == "created")
     response = JsonResponse(
         {
             "api_version": API_VERSION,

@@ -233,6 +233,41 @@ def build_openapi_v1():
                                   **{str(code): error_response for code in (400, 401, 404, 413, 415, 429, 503)}},
                 },
             },
+            "/api/v1/courses/{course_id}/checkpoints/": {
+                "parameters": [
+                    {"name": "course_id", "in": "path", "required": True, "schema": {"type": "string", "enum": ["active", "pl", "es"]}},
+                    {"name": "level", "in": "query", "schema": {"type": "string", "enum": ["A1", "A2", "B1", "B2", "C1", "C2"]}},
+                ],
+                "get": {
+                    "operationId": "getCourseCheckpoints", "summary": "List published checkpoints for one course level",
+                    "security": [{"supabaseBearer": []}],
+                    "responses": {"200": _json_response("Checkpoint list"), **{str(code): error_response for code in (400, 401, 404)}},
+                },
+            },
+            "/api/v1/courses/{course_id}/checkpoints/{level}/{unit_id}/": {
+                "parameters": [
+                    {"name": "course_id", "in": "path", "required": True, "schema": {"type": "string", "enum": ["pl", "es"]}},
+                    {"name": "level", "in": "path", "required": True, "schema": {"type": "string"}},
+                    {"name": "unit_id", "in": "path", "required": True, "schema": {"type": "string"}},
+                ],
+                "get": {
+                    "operationId": "getCourseCheckpoint", "summary": "Get a versioned checkpoint without its answer key",
+                    "security": [{"supabaseBearer": []}],
+                    "responses": {"200": _json_response("Checkpoint questions and version"), **{str(code): error_response for code in (401, 404)}},
+                },
+                "post": {
+                    "operationId": "gradeCourseCheckpoint", "summary": "Grade a complete attempt without recording a lesson completion",
+                    "security": [{"supabaseBearer": []}],
+                    "requestBody": {"required": True, "content": {"application/json": {"schema": {
+                        "type": "object", "required": ["version", "answers"], "additionalProperties": False,
+                        "properties": {"version": {"type": "string", "minLength": 64, "maxLength": 64},
+                                       "answers": {"type": "object", "maxProperties": 4,
+                                                   "additionalProperties": {"type": "integer", "minimum": 0}}},
+                    }}}},
+                    "responses": {"200": _json_response("Attempt score and corrected choices"),
+                                  **{str(code): error_response for code in (400, 401, 404, 409, 413, 415, 429, 503)}},
+                },
+            },
             "/api/v1/courses/{course_id}/history/": {
                 "parameters": [
                     {"name": "course_id", "in": "path", "required": True, "schema": {"type": "string", "enum": ["active", "pl", "es"]}},

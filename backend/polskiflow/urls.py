@@ -6,6 +6,7 @@ from django.contrib import admin
 from django.views.i18n import set_language
 
 from polskiflow.api_views import catalog_v1, learner_account_v1, learner_achievements_v1, learner_bootstrap_v1, learner_data_export_v1, learner_feedback_v1, learner_history_v1, learner_latest_lesson_draft_v1, learner_lesson_draft_v1, learner_profile_v1, learner_practice_preferences_v1, learner_progress_v1, learner_reading_bookmark_v1, learner_reading_bookmarks_v1, learner_reminder_preferences_v1, learner_sm2_review_v1, learner_sm2_v1, learner_today_v1, lesson_results_session_v1, lesson_results_v1, native_diagnostic_evaluate_v1, native_diagnostic_v1, native_dictionary_word_v1, native_interaction_answer_v1, native_interaction_v1, native_lesson_answer_v1, native_lesson_v1, native_listening_answer_v1, native_listening_v1, native_reading_detail_v1, native_reading_dictionary_v1, native_reading_library_v1, native_writing_check_v1, native_writing_v1, news_v1, openapi_v1
+from polskiflow.course_checkpoint_api import course_checkpoint_v1, course_checkpoints_v1
 from polskiflow.course_dialogue_api import course_dialogue_v1
 from polskiflow.course_listening_api import course_listening_v1, course_listening_answer_v1
 from polskiflow.course_history_api import course_history_v1
@@ -203,6 +204,8 @@ urlpatterns = [
     path("api/v1/courses/<slug:course_id>/activities/<slug:activity_id>/", package_activity_api, name="api-v1-course-activity"),
     path("api/v1/courses/<slug:course_id>/activities/<slug:lesson_id>/answer/", native_lesson_answer_v1, name="api-v1-course-activity-answer"),
     path("api/v1/courses/<slug:course_id>/activities/<slug:activity_id>/dialogue/", course_dialogue_v1, name="api-v1-course-dialogue"),
+    path("api/v1/courses/<slug:course_id>/checkpoints/", course_checkpoints_v1, name="api-v1-course-checkpoints"),
+    path("api/v1/courses/<slug:course_id>/checkpoints/<slug:level>/<slug:unit_id>/", course_checkpoint_v1, name="api-v1-course-checkpoint"),
     path("api/v1/courses/<slug:course_id>/history/", course_history_v1, name="api-v1-course-history"),
     path("api/v1/courses/<slug:course_id>/progress/", course_progress_v1, name="api-v1-course-progress"),
     path("api/v1/courses/es/activities/<slug:activity_id>/review/", course_spanish_review_v1, name="api-v1-course-spanish-review"),

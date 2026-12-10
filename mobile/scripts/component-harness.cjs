@@ -20,7 +20,7 @@ function harness(filename, mocks = {}) {
     Linking: {openURL: async () => {}},
     Share: {share: async () => ({action: 'sharedAction'})},
   };
-  for (const name of ['View', 'Text', 'ScrollView', 'FlatList', 'Pressable', 'ActivityIndicator', 'SafeAreaView', 'TextInput', 'KeyboardAvoidingView', 'Switch', 'RefreshControl']) native[name] = name;
+  for (const name of ['View', 'Text', 'ScrollView', 'FlatList', 'Pressable', 'ActivityIndicator', 'SafeAreaView', 'TextInput', 'KeyboardAvoidingView', 'Switch', 'RefreshControl', 'Modal']) native[name] = name;
   let uuid = 0;
   const module = {exports: {}};
   vm.runInNewContext(ts.transpileModule(fs.readFileSync(filename, 'utf8'), {compilerOptions: {module: ts.ModuleKind.CommonJS, jsx: ts.JsxEmit.ReactJSX}}).outputText, {
