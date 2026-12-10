@@ -69,6 +69,35 @@ class PracticeDrillsTests(TestCase):
                 self.assertContains(response, '<p class="eyebrow">A2</p>', count=1)
                 self.assertNotContains(response, '<nav class="listening-level-switcher"')
 
+    def test_pairs_never_offers_the_same_visible_translation_twice(self):
+        pool = [
+            {"id": 1, "term": "first", "translation": "Этот  ответ"},
+            {"id": 2, "term": "second", "translation": "этот ответ"},
+            {"id": 3, "term": "other", "translation": "Другой ответ"},
+            {"id": 4, "term": "empty", "translation": " "},
+        ]
+        with self._login("es"), patch("polskiflow.practice_drills._spanish_pairs_pool", return_value=pool):
+            response = self.client.get(reverse("practice-pairs"))
+        self.assertEqual(response.context["total_pairs"], 2)
+        self.assertEqual(len({card["id"] for card in response.context["left_cards"]} & {1, 2}), 1)
+        self.assertContains(response, 'aria-pressed="false" data-pair-side=', count=4)
+
+    def test_empty_drills_have_no_inert_game_controls(self):
+        for route, pool_path, control in (
+            ("practice-pairs", "_spanish_pairs_pool", '<div class="pairs-grid"'),
+            ("practice-shadowing", "_spanish_shadowing_pool", '<button type="button" class="compact-button" data-shadowing-toggle'),
+        ):
+            with self.subTest(route=route), self._login("es"), patch("polskiflow.practice_drills." + pool_path, return_value=[]):
+                response = self.client.get(reverse(route))
+            self.assertContains(response, "На этом уровне пока нет заданий.")
+            self.assertNotContains(response, control)
+
+    def test_spanish_shadowing_hints_match_the_phrases_not_the_lesson_titles(self):
+        with self._login("es"), patch("polskiflow.practice_drills.random.sample", side_effect=lambda pool, size: pool[:size]):
+            response = self.client.get(reverse("practice-shadowing") + "?level=A1")
+        self.assertEqual(response.context["items"][0]["translation"], "Как попросить кофе с молоком?")
+        self.assertContains(response, 'id="shadowing-items-data" type="application/json"')
+
     def test_practice_hub_links_pairs_and_shadowing_in_all_locales(self):
         for lang, pairs_label, shadow_label in (
             ("ru", "Пары", "Слушай и повторяй"),

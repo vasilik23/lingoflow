@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import json
 import random
 
 from django.shortcuts import render
@@ -24,6 +23,13 @@ ES_LEVELS = ("A1", "A2", "B1", "B2")
 
 COPY = {
     "ru": {
+        "pairs_instructions": "Выбери выражение и его перевод. Начать можно с любой колонки.",
+        "pairs_retry": "Попробуй другую пару.",
+        "shadowing_instructions": "Послушай фразу и повтори её вслух во время паузы.",
+        "shadowing_audio_error": "Запись не воспроизвелась. Попробуй ещё раз или перейди дальше.",
+        "empty": "На этом уровне пока нет заданий.",
+        "needs_js": "Для этого тренажёра нужен JavaScript.",
+        "speed_label": "Скорость воспроизведения",
         "back": "Практика",
         "pairs_title": "Пары",
         "pairs_done": "Раунд пройден!",
@@ -41,6 +47,13 @@ COPY = {
         "speed_slow": "0.8×",
     },
     "pl": {
+        "pairs_instructions": "Wybierz wyrażenie i jego tłumaczenie. Zacznij od dowolnej kolumny.",
+        "pairs_retry": "Spróbuj połączyć inną parę.",
+        "shadowing_instructions": "Posłuchaj zwrotu i powtórz go na głos podczas przerwy.",
+        "shadowing_audio_error": "Nie udało się odtworzyć nagrania. Spróbuj ponownie lub przejdź dalej.",
+        "empty": "Na tym poziomie nie ma jeszcze ćwiczeń.",
+        "needs_js": "To ćwiczenie wymaga JavaScriptu.",
+        "speed_label": "Tempo odtwarzania",
         "back": "Praktyka",
         "pairs_title": "Pary",
         "pairs_done": "Runda ukończona!",
@@ -58,6 +71,13 @@ COPY = {
         "speed_slow": "0.8×",
     },
     "en": {
+        "pairs_instructions": "Match each expression with its translation. Start in either column.",
+        "pairs_retry": "Try another pair.",
+        "shadowing_instructions": "Listen to the phrase and say it aloud during the pause.",
+        "shadowing_audio_error": "The recording didn’t play. Try again or move to the next phrase.",
+        "empty": "There are no exercises at this level yet.",
+        "needs_js": "This exercise requires JavaScript.",
+        "speed_label": "Playback speed",
         "back": "Practice",
         "pairs_title": "Matching pairs",
         "pairs_done": "Round complete!",
@@ -159,12 +179,27 @@ def _spanish_shadowing_pool(level: str, ui_lang: str) -> list[dict]:
         items.append({
             "id": lesson.id,
             "term": lesson.phrase,
-            "translation": copy[0],
+            "translation": copy[-1],  # Recall prompt for the recorded phrase, not the lesson title.
             "example": lesson.dialogue_es[0] if lesson.dialogue_es else "",
             "audio_normal": audio_static_url(f"polskiflow/audio/spanish/{lesson.id}-phrase-normal.mp3"),
             "audio_slow": audio_static_url(f"polskiflow/audio/spanish/{lesson.id}-phrase-slow.mp3"),
         })
     return items
+
+
+def _choose_unambiguous_pairs(pool: list[dict], limit: int = 5) -> list[dict]:
+    chosen = []
+    translations: set[str] = set()
+    for item in random.sample(pool, len(pool)):
+        # Identical visible answers must never have different match IDs in one round.
+        answer = " ".join(item["translation"].split()).casefold()
+        if not answer or answer in translations:
+            continue
+        translations.add(answer)
+        chosen.append(item)
+        if len(chosen) == limit:
+            break
+    return chosen
 
 
 @never_cache
@@ -176,8 +211,7 @@ def practice_pairs_view(request):
     level, levels = _selected_level(request, study_lang)
     pool = _spanish_pairs_pool(level, ui_lang) if study_lang == "es" else _polish_flashcard_pool(level, ui_lang)
 
-    sample_size = min(5, len(pool))
-    chosen = random.sample(pool, sample_size) if sample_size else []
+    chosen = _choose_unambiguous_pairs(pool)
     left_cards = [{"id": item["id"], "text": item["term"], "audio": item.get("audio_normal", "")} for item in chosen]
     right_cards = [{"id": item["id"], "text": item["translation"]} for item in chosen]
     random.shuffle(right_cards)
@@ -215,7 +249,6 @@ def practice_shadowing_view(request):
         "level": level,
         "levels": levels,
         "items": chosen,
-        "items_json": json.dumps(chosen, ensure_ascii=False),
         "practice_url": reverse("practice-hub"),
         "navigation_section_override": "practice",
     })

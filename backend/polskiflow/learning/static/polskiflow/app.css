@@ -2977,26 +2977,36 @@ section.run-review > h2, .run-review-source > h2 { font-size: 1.1rem; }
 .spanish-mistakes-shell .spanish-reading-card-meta { margin-bottom: .85rem; }
 
 /* Wave 1: Matching Pairs & Hands-free Shadowing */
-.pairs-card, .shadowing-card { display: grid; gap: 1rem; margin-top: .85rem; }
+.pairs-card, .shadowing-card { display: grid; gap: .75rem; margin-top: .85rem; }
+.quick-drill-hint, .quick-drill-status { margin: 0; font-size: .875rem; }
+.quick-drill-status:empty { margin-block: -.75rem 0; }
+.quick-drill-status:not(:empty) { color: var(--text); }
 .pairs-meta, .shadowing-top { display: flex; align-items: center; justify-content: space-between; gap: .75rem; flex-wrap: wrap; }
 .pairs-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .65rem; }
 .pairs-column { display: grid; gap: .55rem; align-content: start; }
 .pair-tile {
   width: 100%; min-height: 48px; padding: .65rem .75rem; border: 1px solid var(--control-border);
   border-radius: var(--radius-control); background: var(--surface); color: var(--text);
-  font: inherit; font-size: .92rem; font-weight: 500; text-align: left; cursor: pointer;
+  font: inherit; font-size: .92rem; font-weight: 500; text-align: left; overflow-wrap: anywhere; cursor: pointer;
   transition: transform .12s ease, border-color .15s ease, background-color .15s ease, opacity .2s ease;
 }
 .pair-tile.is-selected { border-color: var(--primary); background: var(--primary-soft); color: var(--primary-dark); }
-.pair-tile.is-matched { border-color: var(--green); background: var(--green-soft); opacity: .45; cursor: default; }
+.pair-tile.is-matched { border-color: var(--green); background: var(--green-soft); cursor: default; }
 .pair-tile.is-wrong { border-color: var(--red); background: var(--red-soft); transform: translateX(3px); }
+@media (prefers-reduced-motion: reduce) {
+  .pair-tile { transition: none; }
+  .pair-tile.is-wrong { transform: none; }
+}
 .pairs-complete { display: flex; align-items: center; justify-content: space-between; gap: .75rem; flex-wrap: wrap; }
-.shadowing-stage { text-align: center; padding: 1.15rem .5rem; display: grid; gap: .4rem; }
+.shadowing-stage { text-align: center; padding: .6rem .25rem; overflow-wrap: anywhere; display: grid; gap: .4rem; }
 .shadowing-term { margin: 0; font-size: 1.35rem; font-weight: 700; line-height: 1.35; }
 .shadowing-translation { margin: 0; font-size: .95rem; }
 .shadowing-status { margin: .35rem 0 0; min-height: 1.3rem; font-weight: 600; color: var(--primary-dark); }
 .shadowing-controls { display: flex; flex-wrap: wrap; gap: .55rem; justify-content: center; }
 .shadowing-speed { display: inline-flex; gap: .35rem; }
+.shadowing-speed .compact-button[aria-pressed="true"] {
+  border-color: var(--primary); background: var(--primary-soft); color: var(--primary-dark);
+}
 .spanish-quick-drills { margin-top: .75rem; }
 
 /* Wave 2: Spanish clickable glossary words & lesson completion bridge */
