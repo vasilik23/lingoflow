@@ -49,14 +49,18 @@ class CanonicalHostTests(SimpleTestCase):
         self.assertEqual(response.status_code, 200)
         recover.assert_called_once_with("learner@example.com", "https://polish-learn.vercel.app/reset-password/")
 
-    def test_migration_notice_is_collapsed_and_only_on_login(self):
+    def test_auth_entry_omits_retired_migration_announcement(self):
         from django.test import Client
-        login = Client().get('/login/')
-        self.assertContains(login, '<details class="migration-notice">')
-        self.assertNotContains(login, '<details class="migration-notice" open')
-        self.assertContains(login, 'https://lingoflow-learn.vercel.app/')
-        self.assertContains(login, 'не переносятся автоматически')
-        self.assertNotContains(Client().get('/register/'), 'class="migration-notice"')
+        for locale in ("ru", "pl", "en"):
+            with self.subTest(locale=locale):
+                client = Client()
+                client.cookies["django_language"] = locale
+                login = client.get("/login/")
+                self.assertNotContains(login, 'class="migration-notice"')
+                self.assertContains(login, 'href="/forgot-password/"')
+                self.assertContains(login, 'href="/register/"')
+                self.assertContains(login, 'class="auth-entry-links"')
+                self.assertNotContains(client.get("/register/"), 'class="migration-notice"')
 
     def test_manifest_stays_origin_relative_for_existing_installs(self):
         from django.test import Client
