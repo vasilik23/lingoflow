@@ -50,6 +50,7 @@ from polskiflow.content import course_topics, tasks
 from polskiflow.study_languages import study_languages_context
 from polskiflow import study_mode
 from polskiflow.dictionary_store import load_personal_words
+from polskiflow.italian_pilot import ITALIAN_PILOT_ID, clear_italian_web, italian_pilot_allowed, select_italian_web
 from polskiflow.lesson_draft_store import load_latest_lesson_draft
 from polskiflow.lesson_bookmark_store import load_lesson_bookmarks
 from polskiflow.domain.auth_rate_limit import consume_auth_attempt
@@ -766,6 +767,7 @@ def logout_view(request: HttpRequest) -> HttpResponse:
             pass
     response = redirect("login")
     clear_auth_cookies(response)
+    clear_italian_web(response, request)
     return response
 
 
@@ -1046,12 +1048,16 @@ def study_languages(request: HttpRequest) -> HttpResponse:
 def study_language_preferences(request: HttpRequest) -> HttpResponse:
     if not study_mode.enabled():
         raise Http404
-    context = study_mode.preference_context(request)
+    context = study_mode.preference_context(request, web=True)
     status = 200
     if request.method == "POST":
         language = request.POST.get("study_language")
         destination = _polish_mode_return_to(request) if language == "pl" else reverse("home")
-        if language not in study_mode.available_codes():
+        if language == ITALIAN_PILOT_ID and italian_pilot_allowed(request.supabase_user):
+            response = redirect("home")
+            select_italian_web(response, request.supabase_user)
+            return _no_store(response)
+        if language not in (course["code"] for course in context["courses"]):
             context["error"] = context["copy"]["invalid"]
             status = 400
         else:
@@ -1063,6 +1069,7 @@ def study_language_preferences(request: HttpRequest) -> HttpResponse:
             else:
                 response = redirect(destination)
                 set_study_language_receipt(response, request, language)
+                clear_italian_web(response, request)
                 return _no_store(response)
     return _no_store(render(request, "study_language_preferences.html", {
         "study_choice": context,
@@ -1175,10 +1182,11 @@ def onboarding(request: HttpRequest) -> HttpResponse:
 @require_browser_user
 @require_http_methods(["GET", "POST"])
 def profile(request: HttpRequest, section: str = "profile") -> HttpResponse:
-    if section == "profile" and study_mode.active_code(request.supabase_user) != "pl":
+    web_course = study_mode.active_web_code(request)
+    if section == "profile" and web_course != "pl":
         from polskiflow.spanish_level import SPANISH_LEVELS, set_spanish_level_receipt, spanish_level_preference
 
-        is_spanish = study_mode.active_code(request.supabase_user) == "es"
+        is_spanish = web_course == "es"
         study_state = None
         level = spanish_level_preference(request) if is_spanish else ""
         error = ""
@@ -1202,7 +1210,7 @@ def profile(request: HttpRequest, section: str = "profile") -> HttpResponse:
             from polskiflow.spanish_pilot import spanish_study_state
             study_state = spanish_study_state(request)
         return _no_store(render(request, "study_account_profile.html", {
-            "study_choice": study_mode.preference_context(request),
+            "study_choice": study_mode.preference_context(request, web=True),
             "study_state": study_state,
             "spanish_levels": SPANISH_LEVELS if is_spanish else (),
             "spanish_level": level,
@@ -1214,7 +1222,7 @@ def profile(request: HttpRequest, section: str = "profile") -> HttpResponse:
     if section == "settings" and request.method == "POST":
         settings_action = request.POST.get("form_action")
         if settings_action == "restore_practice_topics":
-            if study_mode.active_code(request.supabase_user) != "pl":
+            if web_course != "pl":
                 return _no_store(HttpResponse(status=409))
             response = redirect("system-settings")
             if not persist_practice_topics(response, request, exclude_remote_work=False):

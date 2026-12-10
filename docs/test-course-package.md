@@ -74,33 +74,31 @@ endpoints ignore these activities. The short Italian MP3s are synthetic
 test-only samples rendered locally with eSpeak NG; the slower version uses
 FFmpeg pitch-preserving tempo adjustment. No new course is registered.
 
-## Owner-only Italian A1 web pilot
+## Italian A1 web pilot
 
 The isolated test fixture remains unregistered. The browser pilot loads the
-small A1 sample separately, under a fixed `it-pilot` progress namespace. The
-configured owner finds it via Profile → Italian A1 · Pilot, or via
-`/learn/italian-pilot/` after signing in. The normal language selector,
-registration, native API and the learner's current Polish or Spanish course
-are unchanged. The six activities share the existing owner-scoped progress
-table and export path. No migration or backfill is required.
+six A1 sample activities under the fixed `it-pilot` namespace with the existing
+account-scoped completion store and export path. No migration or backfill is
+required.
 
-The server-side `ITALIAN_PILOT_OWNER_ID` is production-only and fail-closed.
-Only the matching authenticated account sees the Profile link or can use
-either pilot route. Account study sync must already be enabled. Clear the
-owner setting and redeploy to close access while preserving saved activity
-receipts. Keep the owner identifier out of the repository.
+An eligible learner opts in through **Profile → Study language → Italian A1 ·
+Pilot**, keeping the interface language. **Today** resumes the next incomplete
+activity, **Learn** lists all six, and **Practice** lists listening and phrase
+assembly. **Profile → Progress** shows completed pilot activities and dates.
+Existing `/learn/italian-pilot/` links remain available on a standalone basis
+and do not select Italian automatically.
 
-## Web rollout of the Italian A1 pilot
+The selected Italian mode is signed, bound to the current account and saved
+in the current browser for up to 180 days. Switching courses or signing out
+clears it; another browser can select it independently and see the same saved
+pilot progress. Italian does not replace the Polish or Spanish account
+preference, and it does not appear in registration or the native API.
 
-Set `ITALIAN_PILOT_OPEN_TO_LEARNERS=true` on a deployment to show the same
-entry to authenticated web learners. They can open **Profile → Italian A1 ·
-Pilot** without changing their main course. The six activities are labeled
-early access, not a full A1 course. Guest links still require login, and the
-registration, native API and ordinary language selector are unchanged. The
-owner-only configuration is the fallback with the public rollout disabled;
-turning the rollout off does not erase any learner's receipts.
+Only authenticated learners allowed by `ITALIAN_PILOT_OPEN_TO_LEARNERS` or
+the fallback `ITALIAN_PILOT_OWNER_ID` can select or open the pilot. Account
+study sync and study language switching must remain enabled. Disabling access
+does not erase completion receipts. Keep owner identifiers out of the repo.
 
-The pilot demonstrates the shared web run from catalogue to grading to
-the saved next activity: choice, text, reading, audio and phrase assembly.
-It does not yet expose Italian dialogue, Today recommendations, reviews,
-streaks, history or checkpoints as an independent full course.
+This pilot is not a full A1 course. It demonstrates choice, writing, reading,
+listening and phrase assembly; it does not include Italian dialogue,
+spaced repetition, streaks or checkpoints.

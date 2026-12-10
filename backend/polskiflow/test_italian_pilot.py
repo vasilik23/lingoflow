@@ -7,6 +7,7 @@ from django.urls import reverse
 from polskiflow.auth import ACCESS_COOKIE, SupabaseUser
 from polskiflow.italian_pilot import italian_pilot_course
 from polskiflow.package_courses import registered_package
+from polskiflow.progress_store import DashboardProgress
 from polskiflow.study_review_store import StudyRow
 
 _OWNER = "10000000-0000-4000-8000-000000000001"
@@ -53,7 +54,7 @@ class ItalianPilotTests(TestCase):
         browser.cookies["django_language"] = "ru"
         return browser
 
-    def test_owner_only_and_not_registered_for_course_switch_or_native_api(self):
+    def test_owner_only_and_not_registered_for_native_api(self):
         home = reverse("italian-pilot-home")
         lesson = reverse("italian-pilot-activity", args=["cafe"])
         guest = self.client.get(home)
@@ -66,7 +67,7 @@ class ItalianPilotTests(TestCase):
         self.assertIsNone(registered_package("it-pilot"))
         owner = self.browser("owner")
         chooser = owner.get(reverse("study-language-preferences"))
-        self.assertNotContains(chooser, 'value="it-pilot"')
+        self.assertContains(chooser, 'value="it-pilot"')
         self.assertEqual(owner.get("/learn/courses/it-pilot/cafe/").status_code, 404)
         self.assertEqual(self.client.get("/api/v1/courses/it-pilot/activities/cafe/", headers={
             "Authorization": "Bearer owner",
@@ -156,7 +157,7 @@ class ItalianPilotTests(TestCase):
             self.assertIn("/login/", guest["Location"])
             other = self.browser("other")
             self.assertContains(other.get(reverse("profile")), f'href="{home}"')
-            self.assertNotContains(other.get(reverse("study-language-preferences")), 'value="it-pilot"')
+            self.assertContains(other.get(reverse("study-language-preferences")), 'value="it-pilot"')
             landing = other.get(home)
             self.assertContains(landing, "Ранний доступ")
             self.assertNotContains(landing, "Закрытый пилот")
@@ -174,3 +175,139 @@ class ItalianPilotTests(TestCase):
                 self.assertEqual(other.get(home).status_code, 404)
             with self.settings(STUDY_LANGUAGE_SWITCH_ENABLED=False):
                 self.assertEqual(other.get(home).status_code, 404)
+
+
+    def select_course(self, browser, code):
+        url = reverse("study-language-preferences")
+        browser.get(url)
+        return browser.post(url, {
+            "study_language": code, "csrfmiddlewaretoken": browser.cookies["csrftoken"].value,
+        })
+
+    def test_select_from_profile_then_advance_across_italian_sections(self):
+        owner = self.browser("owner")
+        with patch("polskiflow.spanish_pilot.spanish_study_state", return_value={}):
+            self.assertContains(owner.get(reverse("profile")), reverse("study-language-preferences"))
+        with patch("polskiflow.auth_views.update_study_language") as update:
+            selected = self.select_course(owner, "it-pilot")
+            self.assertRedirects(selected, reverse("home"), fetch_redirect_response=False)
+            update.assert_not_called()
+        cookie = selected.cookies["web_italian_pilot"]
+        self.assertTrue(cookie["httponly"])
+        self.assertEqual(cookie["samesite"], "Lax")
+        self.assertEqual(cookie["path"], "/")
+        first = reverse("italian-pilot-activity", args=["cafe"])
+        second = reverse("italian-pilot-activity", args=["reading-menu"])
+
+        today = owner.get(reverse("home"))
+        self.assertContains(today, 'data-course-id="it-pilot"')
+        self.assertContains(today, f'data-study-today-primary href="{first}"', count=1)
+        self.assertNotContains(today, "Твой основной курс не переключается.")
+        self.assertNotContains(today, f'href="{second}"')
+        self.assertIn("no-store", today["Cache-Control"])
+        self.assertEqual(today["X-Robots-Tag"], "noindex, nofollow")
+
+        learn = owner.get(reverse("learn-hub"))
+        self.assertContains(learn, "Готово: 0 / 6")
+        self.assertContains(learn, f'href="{second}"')
+        practice = owner.get(reverse("practice-hub"))
+        for key in ("cafe-listening", "cafe-phrase"):
+            self.assertContains(practice, reverse("italian-pilot-activity", args=[key]))
+        self.assertContains(practice, "Готово: 0 / 2")
+        self.assertNotContains(practice, f'href="{first}"')
+        self.assertContains(owner.get(reverse("learning-history")), "Здесь появятся пройденные задания.")
+        self.assertContains(owner.get(reverse("profile")), reverse("learning-history"))
+        self.assertNotContains(owner.get(reverse("profile")), "profile-spanish-level")
+        self.assertContains(owner.get(reverse("study-language-preferences")), 'value="it-pilot" selected')
+
+        owner.get(first)
+        complete = owner.post(first, {
+            "csrfmiddlewaretoken": owner.cookies["csrftoken"].value, "selected_index": 0,
+        })
+        self.assertContains(complete, f'data-next-course-lesson href="{second}"')
+        progress = owner.get(reverse("learning-history"))
+        self.assertContains(progress, "Готово: 1 / 6")
+        self.assertContains(progress, f'href="{first}"')
+        self.assertNotContains(progress, f'href="{second}"')
+        self.assertContains(owner.get(reverse("home")), f'data-study-today-primary href="{second}"')
+        self.assertEqual(self.saved, ["cafe"])
+
+        with patch("polskiflow.auth_views.update_study_language") as update:
+            moved = self.select_course(owner, "es")
+            self.assertRedirects(moved, reverse("home"), fetch_redirect_response=False)
+            update.assert_called_once_with("owner", "es")
+            self.assertEqual(moved.cookies["web_italian_pilot"]["max-age"], 0)
+        with patch("polskiflow.spanish_pilot.spanish_study_state", return_value={}):
+            self.assertNotContains(owner.get(reverse("home")), 'data-course-id="it-pilot"')
+        self.assertRedirects(self.select_course(owner, "it-pilot"), reverse("home"), fetch_redirect_response=False)
+        self.assertContains(owner.get(reverse("learning-history")), "Готово: 1 / 6")
+
+    def test_inactive_course_deep_links_never_serve_foreign_content(self):
+        owner = self.browser("owner")
+        self.select_course(owner, "it-pilot")
+        spanish = reverse("spanish-reading-library")
+        polish = reverse("reading-library")
+        foreign_routes = (
+            spanish, reverse("practice-pairs"), reverse("practice-shadowing"),
+            reverse("unit-checkpoint", args=["pl", "a1", "unit-1"]),
+            reverse("unit-checkpoint", args=["es", "a1", "unit-1"]),
+        )
+        for path in foreign_routes:
+            with self.subTest(path=path):
+                self.assertContains(owner.get(path), "Материал другого курса")
+        self.assertContains(owner.get(polish), "Это материал польского курса")
+        self.assertContains(owner.post(spanish, {
+            "csrfmiddlewaretoken": owner.cookies["csrftoken"].value,
+        }), "Материал другого курса", status_code=409)
+        # Guest demos are intentionally a separate preview, not part of active course navigation.
+        self.assertNotContains(owner.get(reverse("learn-hub")), f'href="{spanish}"')
+        self.assertEqual(self.saved, [])
+
+    @override_settings(ITALIAN_PILOT_OPEN_TO_LEARNERS=True)
+    def test_selection_rejects_tampered_cookies_and_other_accounts_even_during_open_rollout(self):
+        owner = self.browser("owner")
+        selected = self.select_course(owner, "it-pilot")
+        visitor = self.browser("other")
+        visitor.cookies["web_italian_pilot"] = selected.cookies["web_italian_pilot"].value
+        chooser = visitor.get(reverse("study-language-preferences"))
+        self.assertContains(chooser, 'value="es" selected')
+        self.assertNotContains(chooser, 'value="it-pilot" selected')
+        owner.cookies["web_italian_pilot"] = selected.cookies["web_italian_pilot"].value + "tampered"
+        self.assertContains(owner.get(reverse("study-language-preferences")), 'value="es" selected')
+
+    def test_revocation_and_logout_clear_or_ignore_active_web_course(self):
+        owner = self.browser("owner")
+        self.select_course(owner, "it-pilot")
+        with self.settings(ITALIAN_PILOT_OWNER_ID=""):
+            chooser = owner.get(reverse("study-language-preferences"))
+            self.assertNotContains(chooser, 'value="it-pilot"')
+            self.assertContains(chooser, 'value="es" selected')
+            self.assertEqual(self.select_course(owner, "it-pilot").status_code, 400)
+        visitor = self.browser("other")
+        self.assertEqual(self.select_course(visitor, "it-pilot").status_code, 400)
+        with patch("polskiflow.auth_views.sign_out") as sign_out:
+            logout = owner.post(reverse("logout"), {
+                "csrfmiddlewaretoken": owner.cookies["csrftoken"].value,
+            })
+        sign_out.assert_called_once_with("owner")
+        self.assertEqual(logout.cookies["web_italian_pilot"]["max-age"], 0)
+
+    def test_native_profile_and_bootstrap_ignore_web_pilot_preference(self):
+        owner = self.browser("owner")
+        self.select_course(owner, "it-pilot")
+        headers = {"Authorization": "Bearer owner"}
+        dashboard = DashboardProgress("Learner", "A1", 6, frozenset(), True)
+        with patch("polskiflow.api_views.load_dashboard_progress", return_value=dashboard):
+            profile = owner.get("/api/v1/me/profile/", headers=headers)
+        spanish_rows = {"cafe": StudyRow("cafe", completed_on=date(2026, 12, 10))}
+        with patch("polskiflow.api_views.load_study_rows", return_value=spanish_rows) as load:
+            bootstrap = owner.get("/api/v1/me/bootstrap/?course=active", headers=headers)
+        self.assertEqual(bootstrap.status_code, 200)
+        self.assertEqual(bootstrap.json()["data"]["course_id"], "es")
+        self.assertEqual(bootstrap.json()["data"]["progress"]["completed_lesson_count"], 1)
+        load.assert_called_once_with("owner", _OWNER, "es")
+        self.assertEqual(profile.status_code, 200)
+        data = profile.json()["data"]["profile"]
+        self.assertEqual(data["study_language"], "es")
+        self.assertNotIn("it-pilot", data["available_study_languages"])
+        self.assertNotIn("package_courses", data)
