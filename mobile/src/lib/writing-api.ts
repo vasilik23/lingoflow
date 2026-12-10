@@ -1,3 +1,4 @@
+import { t, uiLanguage } from './locale';
 import { config } from './config';
 
 export type WritingPrompt = {
@@ -41,7 +42,7 @@ async function writingRequest<T>(path: string, accessToken: string, text?: strin
     const response = await fetch(`${config.apiBaseUrl}${path}`, {
       method: text === undefined ? 'GET' : 'POST',
       headers: {
-        Accept: 'application/json',
+        Accept: 'application/json', 'Accept-Language': uiLanguage(),
         Authorization: `Bearer ${accessToken}`,
         ...(text === undefined ? {} : { 'Content-Type': 'application/json' }),
       },
@@ -49,15 +50,15 @@ async function writingRequest<T>(path: string, accessToken: string, text?: strin
       signal: controller.signal,
     });
     if (!response.ok) {
-      if (response.status === 401) throw new Error('Сессия истекла. Войдите снова.');
-      if (response.status === 429) throw new Error('Слишком много проверок. Попробуйте чуть позже.');
-      throw new Error(response.status === 413 ? 'Текст слишком длинный для проверки.' : 'Не удалось выполнить запрос.');
+      if (response.status === 401) throw new Error(t("Сессия истекла. Войдите снова."));
+      if (response.status === 429) throw new Error(t("Слишком много проверок. Попробуйте чуть позже."));
+      throw new Error(response.status === 413 ? t("Текст слишком длинный для проверки.") : t("Не удалось выполнить запрос."));
     }
     const payload = (await response.json()) as { data?: T };
-    if (!payload.data) throw new Error('Сервер вернул неполный ответ.');
+    if (!payload.data) throw new Error(t("Сервер вернул неполный ответ."));
     return payload.data;
   } catch (error) {
-    if (error instanceof Error && error.name === 'AbortError') throw new Error('Сервер не ответил вовремя.');
+    if (error instanceof Error && error.name === 'AbortError') throw new Error(t("Сервер не ответил вовремя."));
     throw error;
   } finally {
     clearTimeout(timeout);

@@ -32,6 +32,12 @@ function harness(filename, mocks = {}) {
       if (name === 'react-native') return native;
       if (name === 'react-native-safe-area-context') return {SafeAreaProvider: 'SafeAreaProvider', SafeAreaView: 'SafeAreaView', useSafeAreaInsets: () => ({top: 0, right: 0, bottom: 0, left: 0})};
       if (name === 'expo-crypto') return {randomUUID: () => `00000000-0000-4000-8000-${String(++uuid).padStart(12, '0')}`};
+      if (['./src/lib/locale', './locale', '../lib/locale'].includes(name)) return {
+        t: value => value, uiLanguage: () => 'ru',
+        format: (value, ...args) => value.replace(/\{(\d+)\}/g, (_, index) => String(args[index])),
+      };
+      if (name === './src/components/ExamB1Screen') return {ExamB1Screen: 'ExamB1Screen', ExamGrammarScreen: 'ExamGrammarScreen'};
+      if (name === './src/components/SpanishInteractiveScreen') return {SpanishInteractiveScreen: 'SpanishInteractiveScreen'};
       throw Error('Unmocked module: ' + name);
     }, ...mocks.$globals,
   }, {filename});

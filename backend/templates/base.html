@@ -112,6 +112,10 @@
     <script src="{% static 'polskiflow/visible-focus.js' %}?shell={{ pwa_shell_version }}" defer></script>
     <script src="{% static 'polskiflow/lesson-feedback.js' %}?shell={{ pwa_shell_version }}" defer></script>
     {% block scripts %}{% endblock %}
+    {% if learning_funnel_enabled %}
+      <span hidden data-learning-funnel-url="{% url 'learning-funnel' %}" data-csrf="{{ csrf_token }}"></span>
+      <script src="{% static 'polskiflow/learning-funnel.js' %}?shell={{ pwa_shell_version }}" defer></script>
+    {% endif %}
     <script>
       (function () {
         const menu = document.querySelector(".app-user-menu");

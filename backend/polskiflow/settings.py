@@ -71,6 +71,8 @@ SPANISH_CAFE_PILOT_USERS = frozenset(
 BETA_METRICS_ENABLED = os.environ.get("BETA_METRICS_ENABLED", "false").lower() == "true"
 BETA_METRICS_SERVICE_KEY = os.environ.get("BETA_METRICS_SERVICE_KEY", "")
 BETA_METRICS_RELEASE = os.environ.get("VERCEL_GIT_COMMIT_SHA", "")
+LEARNING_FUNNEL_ENABLED = os.environ.get("LEARNING_FUNNEL_ENABLED", "false").lower() == "true"
+LEARNING_FUNNEL_SERVICE_KEY = os.environ.get("LEARNING_FUNNEL_SERVICE_KEY", "")
 TEMPLATES = [
     {
         "BACKEND": "django.template.backends.django.DjangoTemplates",
@@ -83,6 +85,7 @@ TEMPLATES = [
                 "django.template.context_processors.i18n",
                 "polskiflow.pwa_version.pwa_shell_context",
                 "polskiflow.browser_reminders.reminder_context",
+                "polskiflow.learning_funnel.context",
                 "django.contrib.auth.context_processors.auth",
                 "django.contrib.messages.context_processors.messages",
             ]

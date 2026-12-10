@@ -4,7 +4,6 @@ from __future__ import annotations
 
 import json
 
-from django.templatetags.static import static
 from django.utils import timezone
 from django.views.decorators.csrf import csrf_exempt
 from django.views.decorators.http import require_POST, require_safe
@@ -32,6 +31,8 @@ from polskiflow.study_review_store import (
     save_study_phrase,
     unsave_study_phrase,
 )
+
+LEVELS = tuple(dict.fromkeys(lesson.level for lesson in LESSONS))
 
 
 def _audio_urls(lesson_id: str) -> dict[str, str]:
@@ -84,6 +85,8 @@ def _interactive_items(rows: dict[str, StudyRow]) -> list[dict]:
                     "completed": bool(row and row.completed_on is not None),
                     "completed_on": row.completed_on.isoformat() if row and row.completed_on else None,
                     "payload": ctx,
+                    **({"audio_url": _audio_urls(lesson.id)["phrase_normal"], "transcript": lesson.phrase}
+                       if kind == "listening_gap" else {}),
                 }
             )
     return items
@@ -127,7 +130,7 @@ def study_es_overview_v1(request):
         "study-es-overview",
         {
             "language": "es",
-            "levels": ["A1", "A2"],
+            "levels": list(LEVELS),
             "lesson_count": len(lessons),
             "completed_lesson_count": completed_count,
             "due_review_count": due_review_count,
@@ -265,8 +268,8 @@ def study_es_interactive_v1(request):
     if not _valid_bearer(request):
         return _error_response("bearer_required", "A valid Bearer token is required", 401)
     level = request.GET.get("level") or None
-    if level is not None and level not in {"A1", "A2"}:
-        return _error_response("validation_error", "level must be A1 or A2", 400)
+    if level is not None and level not in LEVELS:
+        return _error_response("validation_error", f"level must be one of {', '.join(LEVELS)}", 400)
     rows = load_study_rows(request.supabase_access_token, request.supabase_user.id, "es")
     if rows is None:
         return _unavailable_response("study-es-interactive")

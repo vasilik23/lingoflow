@@ -1,4 +1,6 @@
+import { t } from './locale';
 import { config } from './config';
+import { uiLanguage } from './locale';
 import type { LessonResultPayload } from './lesson-result';
 
 export type TodayTask = { id: string; title: string; description: string; minutes: number; emoji: string; completed: boolean; plan_type: string; reinforcement_reason: string | null };
@@ -162,7 +164,7 @@ export function checkAnswer(lessonId: string, position: number, answer: { select
 export async function saveLessonResult(event: LessonResultPayload, accessToken: string) {
   const receipt = await apiRequest<{ event_id: string; status: string }>('/api/v1/me/lesson-results/', accessToken, event, 'POST');
   if (receipt?.event_id !== event.event_id || !['created', 'duplicate'].includes(receipt.status)) {
-    throw new Error('Сервер не подтвердил сохранение результата. Повторите отправку.');
+    throw new Error(t("Сервер не подтвердил сохранение результата. Повторите отправку."));
   }
   return receipt;
 }
@@ -187,7 +189,7 @@ export async function loadCourseCatalog(): Promise<CatalogCourse[]> {
   const timeout = setTimeout(() => controller.abort(), 12_000);
   try {
     const response = await fetch(`${config.apiBaseUrl}/api/v1/catalog/`, { headers: { Accept: 'application/json' }, signal: controller.signal });
-    if (!response.ok) throw new Error('Не удалось загрузить каталог курса.');
+    if (!response.ok) throw new Error(t("Не удалось загрузить каталог курса."));
     const payload = (await response.json()) as { data?: { courses?: CatalogCourse[] } };
     return Array.isArray(payload?.data?.courses) ? payload.data.courses : [];
   } finally { clearTimeout(timeout); }
@@ -253,6 +255,26 @@ export async function applySpanishLessonAction(
   return result.state;
 }
 
+type InteractiveCopy = { instructions?: string; title: string; correct?: string; wrong?: string };
+type RoleplayNode = { line: string; choices: { label: string; target: string }[]; result?: 'success' | 'miss' };
+export type SpanishInteractive = { level: string; title: string; lesson_id: string; completed: boolean } & (
+  | { kind: 'phrase_builder'; payload: InteractiveCopy & { parts: [number, string][] } }
+  | { kind: 'listening_gap'; audio_url?: string; transcript?: string; payload: InteractiveCopy & { choices: string[]; answer_index: number; before: string; after: string } }
+  | { kind: 'roleplay'; payload: InteractiveCopy & { goal: string; flow: { nodes: Record<string, RoleplayNode>; results: Record<'success' | 'miss', string> } } }
+);
+
+export async function loadSpanishInteractive(accessToken: string) {
+  return (await apiRequest<{ exercises: SpanishInteractive[] }>('/api/v1/study/es/interactive/', accessToken)).exercises;
+}
+
+export async function completeSpanishInteractive(exercise: SpanishInteractive, accessToken: string) {
+  const { lesson_id, kind } = exercise;
+  const result = await apiRequest<{ completed: boolean; lesson_id: string; kind: string }>(
+    `/api/v1/study/es/interactive/${encodeURIComponent(lesson_id)}/${kind}/complete/`, accessToken, {}, 'POST',
+  );
+  if (!result.completed || result.lesson_id !== lesson_id || result.kind !== kind) throw new Error('Invalid exercise receipt');
+}
+
 export type LearnerDataExport = {
   schema_version: string;
   account: { email: string | null };
@@ -265,7 +287,7 @@ export function exportLearnerData(accessToken: string): Promise<LearnerDataExpor
 
 export async function deleteLearnerAccount(password: string, accessToken: string): Promise<{ deleted: true }> {
   if (!password || password.length > 1024) {
-    throw new Error('Введите текущий пароль для подтверждения.');
+    throw new Error(t("Введите текущий пароль для подтверждения."));
   }
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), 12_000);
@@ -277,15 +299,15 @@ export async function deleteLearnerAccount(password: string, accessToken: string
       signal: controller.signal,
     });
     if (!response.ok) {
-      if (response.status === 401) throw new Error('Сессия истекла. Войдите снова.');
-      if (response.status === 403) throw new Error('Неверный пароль. Проверьте пароль и попробуйте снова.');
-      if (response.status === 429) throw new Error('Слишком много попыток. Попробуйте немного позже.');
-      if (response.status === 503) throw new Error('Удаление аккаунта временно недоступно. Попробуйте позже.');
-      throw new Error('Не удалось удалить аккаунт.');
+      if (response.status === 401) throw new Error(t("Сессия истекла. Войдите снова."));
+      if (response.status === 403) throw new Error(t("Неверный пароль. Проверьте пароль и попробуйте снова."));
+      if (response.status === 429) throw new Error(t("Слишком много попыток. Попробуйте немного позже."));
+      if (response.status === 503) throw new Error(t("Удаление аккаунта временно недоступно. Попробуйте позже."));
+      throw new Error(t("Не удалось удалить аккаунт."));
     }
     const payload = (await response.json()) as { data?: { deleted?: boolean } };
     if (!payload?.data || payload.data.deleted !== true) {
-      throw new Error('Сервер не подтвердил удаление аккаунта.');
+      throw new Error(t("Сервер не подтвердил удаление аккаунта."));
     }
     return { deleted: true };
   } finally { clearTimeout(timeout); }
@@ -297,13 +319,13 @@ async function apiRequest<T>(path: string, accessToken: string, body?: object, m
   try {
     const response = await fetch(`${config.apiBaseUrl}${path}`, {
       method,
-      headers: { Accept: 'application/json', Authorization: `Bearer ${accessToken}`, ...(body ? { 'Content-Type': 'application/json' } : {}) },
+      headers: { Accept: 'application/json', 'Accept-Language': uiLanguage(), Authorization: `Bearer ${accessToken}`, ...(body ? { 'Content-Type': 'application/json' } : {}) },
       body: body ? JSON.stringify(body) : undefined,
       signal: controller.signal,
     });
-    if (!response.ok) throw new Error(response.status === 401 ? 'Сессия истекла. Войдите снова.' : 'Не удалось выполнить запрос.');
+    if (!response.ok) throw new Error(response.status === 401 ? t("Сессия истекла. Войдите снова.") : t("Не удалось выполнить запрос."));
     const payload = (await response.json()) as { data: T };
-    if (!payload || !('data' in payload)) throw new Error('Сервер вернул неполный ответ.');
+    if (!payload || !('data' in payload)) throw new Error(t("Сервер вернул неполный ответ."));
     return payload.data;
   } finally { clearTimeout(timeout); }
 }

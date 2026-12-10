@@ -7,6 +7,7 @@ from django.views.i18n import set_language
 
 from polskiflow.api_views import catalog_v1, learner_account_v1, learner_achievements_v1, learner_bootstrap_v1, learner_data_export_v1, learner_feedback_v1, learner_history_v1, learner_latest_lesson_draft_v1, learner_lesson_draft_v1, learner_profile_v1, learner_practice_preferences_v1, learner_progress_v1, learner_reading_bookmark_v1, learner_reading_bookmarks_v1, learner_reminder_preferences_v1, learner_sm2_review_v1, learner_sm2_v1, learner_today_v1, lesson_results_session_v1, lesson_results_v1, native_diagnostic_evaluate_v1, native_diagnostic_v1, native_dictionary_word_v1, native_interaction_answer_v1, native_interaction_v1, native_lesson_answer_v1, native_lesson_v1, native_listening_answer_v1, native_listening_v1, native_reading_detail_v1, native_reading_dictionary_v1, native_reading_library_v1, native_writing_check_v1, native_writing_v1, news_v1, openapi_v1
 from polskiflow.spanish_api_views import study_es_interactive_complete_v1, study_es_interactive_v1, study_es_lesson_action_v1, study_es_lesson_v1, study_es_overview_v1
+from polskiflow.learning_funnel import observe as observe_learning_funnel
 from polskiflow.account_views import account_delete, account_security
 from polskiflow.auth import require_supabase_user
 from polskiflow.auth_views import b1_exam_prep, course, daily_tasks, forgot_password, home, listening_practice, login_view, logout_view, onboarding, practice_hub, privacy, profile, profile_data_export, register_view, resend_confirmation, reset_password, sources, writing_practice
@@ -186,6 +187,7 @@ urlpatterns = [
     path("health/", health, name="health"),
     path("ready/", readiness, name="readiness"),
     path("api/auth/me/", current_user, name="current-user"),
+    path("metrics/learning/", observe_learning_funnel, name="learning-funnel"),
     path("api/v1/catalog/", catalog_v1, name="api-v1-catalog"),
     path("api/v1/news/", news_v1, name="api-v1-news"),
     path("api/v1/lessons/<slug:lesson_id>/", native_lesson_v1, name="api-v1-native-lesson"),

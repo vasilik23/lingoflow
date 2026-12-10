@@ -1,6 +1,6 @@
 {
   "name": "lingoflow-mobile",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "main": "index.ts",
   "dependencies": {
     "@supabase/supabase-js": "2.116.0",
@@ -31,7 +31,7 @@
     "eas": "npx --yes eas-cli@24.14.0",
     "build:check": "node scripts/check-build-readiness.mjs",
     "test:build-readiness": "node --test scripts/build-readiness.test.mjs",
-    "test:learning": "node --test scripts/lesson-recovery.test.cjs scripts/session-isolation.test.cjs scripts/lesson-result-api.test.cjs scripts/practice-responses.test.cjs scripts/review-reliability.test.cjs scripts/release-readiness.test.cjs scripts/audio.test.cjs"
+    "test:learning": "node --test scripts/lesson-recovery.test.cjs scripts/session-isolation.test.cjs scripts/lesson-result-api.test.cjs scripts/practice-responses.test.cjs scripts/review-reliability.test.cjs scripts/release-readiness.test.cjs scripts/audio.test.cjs scripts/wave3.test.cjs"
   },
   "private": true
 }

@@ -4,6 +4,7 @@
 {% block toolbar_title %}{% if phase == "review" or practice_review or review_ready or compact_lesson_start or compact_writing or compact_completion %}<span>LingoFlow</span>{% else %}<h1 id="cafe-title">{{ labels.title }}</h1>{% endif %}{% endblock %}
 {% block page_styles %}{% if phase == "done" and review_ready %}<link rel="stylesheet" href="{% static 'polskiflow/spanish-review.css' %}?shell={{ pwa_shell_version }}">{% elif compact_lesson_start %}<link rel="stylesheet" href="{% static 'polskiflow/spanish-lesson-start.css' %}?shell={{ pwa_shell_version }}">{% elif compact_writing %}<link rel="stylesheet" href="{% static 'polskiflow/spanish-writing-step.css' %}?shell={{ pwa_shell_version }}">{% elif compact_completion %}<link rel="stylesheet" href="{% static 'polskiflow/spanish-lesson-result.css' %}?shell={{ pwa_shell_version }}">{% endif %}{% endblock %}
 {% block content %}
+{% if learning_funnel_enabled and phase != 'done' and phase != 'review' %}<span hidden data-learning-event="lesson_open" data-learning-language="es" data-learning-lesson="{{ lesson.id }}"></span>{% endif %}
 <div class="lesson-shell spanish-lesson lesson-session{% if phase == "review" or practice_review or review_ready %} review-screen spanish-review-screen{% elif compact_lesson_start %} spanish-lesson-start{% elif compact_writing %} spanish-writing-step{% elif compact_completion %} spanish-lesson-result{% endif %}">
   {% if phase == "review" or practice_review or review_ready %}
     {% if practice_review %}

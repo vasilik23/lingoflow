@@ -1,3 +1,4 @@
+import { t, uiLanguage } from './locale';
 import { config } from './config';
 
 export type HistoryPeriod = '7' | '30' | '90' | 'all';
@@ -28,15 +29,15 @@ export async function loadLearningHistory(
   try {
     const query = new URLSearchParams({ period, page: String(page) });
     const response = await fetch(`${config.apiBaseUrl}/api/v1/me/history/?${query}`, {
-      headers: { Accept: 'application/json', Authorization: `Bearer ${accessToken}` },
+      headers: { Accept: 'application/json', 'Accept-Language': uiLanguage(), Authorization: `Bearer ${accessToken}` },
       signal: controller.signal,
     });
     if (!response.ok) {
-      throw new Error(response.status === 401 ? 'Сессия истекла. Войдите снова.' : 'Не удалось загрузить историю.');
+      throw new Error(response.status === 401 ? t("Сессия истекла. Войдите снова.") : t("Не удалось загрузить историю."));
     }
     const payload = (await response.json()) as { data?: HistoryPage };
     if (!payload.data || !Array.isArray(payload.data.completions)) {
-      throw new Error('Сервер вернул неполный ответ.');
+      throw new Error(t("Сервер вернул неполный ответ."));
     }
     return payload.data;
   } finally {

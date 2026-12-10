@@ -20,16 +20,20 @@ import { DiagnosticScreen } from './src/components/DiagnosticScreen';
 import { WritingScreen } from './src/components/WritingScreen';
 import { InteractionScreen } from './src/components/InteractionScreen';
 import { PracticeScreen, type PracticeSectionId } from './src/components/PracticeScreen';
+import { ExamB1Screen, ExamGrammarScreen, type ExamSkill } from './src/components/ExamB1Screen';
+import { SpanishInteractiveScreen } from './src/components/SpanishInteractiveScreen';
+import { t } from './src/lib/locale';
 import { supabase } from './src/lib/supabase';
 import { palette, type Colors } from './src/theme';
 
-type PrimaryTab = 'today' | 'learn' | 'practice';
-type ScreenId = PrimaryTab | 'feedback' | 'review' | 'reading' | 'listening' | 'profile' | 'achievements' | 'history' | 'diagnostic' | 'writing' | 'interaction';
+type PrimaryTab = 'today' | 'learn' | 'practice' | 'exam';
+type ScreenId = PrimaryTab | 'feedback' | 'review' | 'reading' | 'listening' | 'profile' | 'achievements' | 'history' | 'diagnostic' | 'writing' | 'interaction' | 'spanish-exercises' | 'grammar';
 
 const PRIMARY_TABS: { id: PrimaryTab; label: string }[] = [
   { id: 'today', label: 'Сегодня' },
   { id: 'learn', label: 'Учиться' },
   { id: 'practice', label: 'Практика' },
+  { id: 'exam', label: 'Экзамен B1' },
 ];
 
 export default function App() {
@@ -94,6 +98,11 @@ function LearnerScreens({ session, colors }: { session: Session; colors: Colors 
     setScreen(next);
   }
 
+  function openFromExam(next: ExamSkill) {
+    setReturnScreen('exam');
+    setScreen(next);
+  }
+
   function closeChildScreen() {
     setScreen(returnScreen);
     setReturnScreen('today');
@@ -110,7 +119,7 @@ function LearnerScreens({ session, colors }: { session: Session; colors: Colors 
         return true;
       }
       if (screen === 'today') return false;
-      if (screen === 'learn' || screen === 'practice' || screen === 'feedback' || screen === 'profile') {
+      if (screen === 'learn' || screen === 'practice' || screen === 'exam' || screen === 'feedback' || screen === 'profile') {
         openTab('today');
         return true;
       }
@@ -121,41 +130,40 @@ function LearnerScreens({ session, colors }: { session: Session; colors: Colors 
     return () => subscription.remove();
   }, [lessonLaunch, spanishLessonId, screen, returnScreen]);
 
-  const showTabBar = !lessonLaunch && !spanishLessonId && (screen === 'today' || screen === 'learn' || screen === 'practice');
+  const showTabBar = !lessonLaunch && !spanishLessonId && PRIMARY_TABS.some((tab) => tab.id === screen);
+  const examLevel = returnScreen === 'exam' ? 'B1' : undefined;
+  const openLesson = (lessonId: string) => setLessonLaunch({ lessonId, stepIndex: 0, score: 0 });
 
-  const content = lessonLaunch
-    ? <LessonScreen key={lessonLaunch.lessonId} {...lessonLaunch} session={session} colors={colors} onClose={() => setLessonLaunch(null)} />
-    : spanishLessonId
-      ? <SpanishLessonScreen key={spanishLessonId} lessonId={spanishLessonId} session={session} colors={colors} onClose={() => setSpanishLessonId(null)} />
-      : screen === 'feedback'
-        ? <FeedbackScreen session={session} colors={colors} onClose={() => openTab('today')} />
-        : screen === 'learn'
-          ? <LearnScreen key={session.user.id} session={session} colors={colors} onOpenLesson={(lessonId) => setLessonLaunch({ lessonId, stepIndex: 0, score: 0 })} onOpenSpanishLesson={setSpanishLessonId} onOpenReading={() => openFromLearn('reading')} />
-          : screen === 'practice'
-            ? <PracticeScreen key={session.user.id} session={session} colors={colors} onClose={() => openTab('today')} onOpen={openFromPractice} />
-            : screen === 'review'
-              ? <ReviewScreen session={session} colors={colors} onClose={closeChildScreen} />
-              : screen === 'reading'
-                ? <ReadingScreen session={session} colors={colors} onClose={closeChildScreen} onOpenLesson={(lessonId) => setLessonLaunch({ lessonId, stepIndex: 0, score: 0 })} />
-                : screen === 'listening'
-                  ? <ListeningScreen session={session} colors={colors} onClose={closeChildScreen} />
-                  : screen === 'profile'
-                    ? <ProfileScreen session={session} colors={colors} onClose={() => openTab('today')} />
-                    : screen === 'achievements'
-                      ? <AchievementsScreen session={session} colors={colors} onClose={closeChildScreen} />
-                      : screen === 'history'
-                        ? <HistoryScreen session={session} colors={colors} onClose={closeChildScreen} />
-                        : screen === 'diagnostic'
-                          ? <DiagnosticScreen session={session} colors={colors} onClose={closeChildScreen} />
-                          : screen === 'writing'
-                            ? <WritingScreen session={session} colors={colors} onClose={closeChildScreen} />
-                            : screen === 'interaction'
-                              ? <InteractionScreen session={session} colors={colors} onClose={closeChildScreen} />
-                              : <TodayScreen session={session} colors={colors} onOpenLesson={(lessonId) => setLessonLaunch({ lessonId, stepIndex: 0, score: 0 })} onResumeLesson={setLessonLaunch} onOpenFeedback={() => openFromToday('feedback')} onOpenReview={() => openFromToday('review')} onOpenProfile={() => openFromToday('profile')} onOpenPractice={() => openTab('practice')} />;
+  const childProps = { session, colors, onClose: closeChildScreen };
+  const backToToday = () => openTab('today');
+
+  function renderScreen() {
+    if (lessonLaunch) return <LessonScreen key={lessonLaunch.lessonId} {...lessonLaunch} session={session} colors={colors} onClose={() => setLessonLaunch(null)} />;
+    if (spanishLessonId) return <SpanishLessonScreen key={spanishLessonId} lessonId={spanishLessonId} session={session} colors={colors} onClose={() => setSpanishLessonId(null)} />;
+
+    switch (screen) {
+      case 'today': return <TodayScreen session={session} colors={colors} onOpenLesson={openLesson} onResumeLesson={setLessonLaunch} onOpenFeedback={() => openFromToday('feedback')} onOpenReview={() => openFromToday('review')} onOpenProfile={() => openFromToday('profile')} onOpenPractice={() => openTab('practice')} />;
+      case 'learn': return <LearnScreen key={session.user.id} session={session} colors={colors} onOpenLesson={openLesson} onOpenSpanishLesson={setSpanishLessonId} onOpenReading={() => openFromLearn('reading')} />;
+      case 'practice': return <PracticeScreen key={session.user.id} session={session} colors={colors} onClose={backToToday} onOpen={openFromPractice} />;
+      case 'exam': return <ExamB1Screen colors={colors} onOpen={openFromExam} />;
+      case 'grammar': return <ExamGrammarScreen colors={colors} onClose={closeChildScreen} onOpenLesson={openLesson} />;
+      case 'spanish-exercises': return <SpanishInteractiveScreen {...childProps} />;
+      case 'feedback': return <FeedbackScreen {...childProps} onClose={backToToday} />;
+      case 'review': return <ReviewScreen {...childProps} />;
+      case 'reading': return <ReadingScreen {...childProps} initialLevel={examLevel} onOpenLesson={openLesson} />;
+      case 'listening': return <ListeningScreen {...childProps} onlyLevel={examLevel} />;
+      case 'profile': return <ProfileScreen {...childProps} onClose={backToToday} />;
+      case 'achievements': return <AchievementsScreen {...childProps} />;
+      case 'history': return <HistoryScreen {...childProps} />;
+      case 'diagnostic': return <DiagnosticScreen {...childProps} />;
+      case 'writing': return <WritingScreen {...childProps} onlyLevel={examLevel} />;
+      case 'interaction': return <InteractionScreen {...childProps} onlyLevel={examLevel} />;
+    }
+  }
 
   return (
     <View style={styles.shell}>
-      <View style={styles.content}>{content}</View>
+      <View style={styles.content}>{renderScreen()}</View>
       {showTabBar && (
         <View style={[styles.tabBar, { backgroundColor: colors.surface, borderColor: colors.border }]}>
           {PRIMARY_TABS.map((tab) => {
@@ -168,7 +176,7 @@ function LearnerScreens({ session, colors }: { session: Session; colors: Colors 
                 onPress={() => openTab(tab.id)}
                 style={[styles.tabItem, active && { backgroundColor: colors.primary }]}
               >
-                <Text style={[styles.tabLabel, { color: active ? colors.onPrimary : colors.text }]}>{tab.label}</Text>
+                <Text style={[styles.tabLabel, { color: active ? colors.onPrimary : colors.text }]}>{t(tab.label)}</Text>
               </Pressable>
             );
           })}
@@ -183,5 +191,5 @@ const styles = StyleSheet.create({
   content: { flex: 1 },
   tabBar: { flexDirection: 'row', borderTopWidth: 1, paddingHorizontal: 12, paddingVertical: 8, gap: 8 },
   tabItem: { flex: 1, minHeight: 42, borderRadius: 14, alignItems: 'center', justifyContent: 'center' },
-  tabLabel: { fontSize: 14, fontWeight: '800' },
+  tabLabel: { fontSize: 14, fontWeight: '800', textAlign: 'center' },
 });

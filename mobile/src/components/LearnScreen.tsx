@@ -1,3 +1,4 @@
+import { t } from '../lib/locale';
 import { useCallback, useEffect, useState } from 'react';
 import { ActivityIndicator, Pressable, RefreshControl, ScrollView, StyleSheet, Text, View } from 'react-native';
 import type { Session } from '@supabase/supabase-js';
@@ -43,7 +44,7 @@ export function LearnScreen({
         setSpanish(await loadSpanishOverview(session.access_token));
       }
     } catch (reason) {
-      setError(reason instanceof Error ? reason.message : 'Не удалось загрузить каталог.');
+      setError(reason instanceof Error ? reason.message : t("Не удалось загрузить каталог."));
     } finally {
       setLoading(false);
     }
@@ -62,7 +63,7 @@ export function LearnScreen({
       refreshControl={<RefreshControl refreshing={loading} onRefresh={refresh} tintColor={colors.primary} />}
     >
       <Text style={[styles.eyebrow, { color: colors.primary }]}>LINGOFLOW</Text>
-      <Text style={[styles.title, { color: colors.text }]}>Учиться</Text>
+      <Text style={[styles.title, { color: colors.text }]}>{t("Учиться")}</Text>
 
       <View style={styles.segmentRow}>
         {(['pl', 'es'] as const).map((code) => (
@@ -80,7 +81,7 @@ export function LearnScreen({
             ]}
           >
             <Text style={[styles.segmentText, { color: courseLang === code ? colors.onPrimary : colors.text }]}>
-              {code === 'pl' ? 'Польский A1–C2' : 'Испанский A1–A2'}
+              {code === 'pl' ? t("Польский A1–C2") : t("Испанский A1–B2")}
             </Text>
           </Pressable>
         ))}
@@ -89,7 +90,7 @@ export function LearnScreen({
       {!!error && (
         <View style={[styles.alert, { borderColor: colors.danger }]}>
           <Text accessibilityRole="alert" style={{ color: colors.danger }}>{error}</Text>
-          <Pressable onPress={refresh}><Text style={[styles.link, { color: colors.primary }]}>Повторить</Text></Pressable>
+          <Pressable onPress={refresh}><Text style={[styles.link, { color: colors.primary }]}>{t("Повторить")}</Text></Pressable>
         </View>
       )}
 
@@ -122,9 +123,9 @@ export function LearnScreen({
             onPress={onOpenReading}
             style={[styles.card, { backgroundColor: colors.surface, borderColor: colors.border }]}
           >
-            <Text style={[styles.cardTitle, { color: colors.text }]}>Библиотека чтения</Text>
-            <Text style={[styles.cardCopy, { color: colors.muted }]}>Тексты A1–C2 с озвучкой, словарём и вопросами.</Text>
-            <Text style={[styles.meta, { color: colors.primary }]}>Открыть чтение →</Text>
+            <Text style={[styles.cardTitle, { color: colors.text }]}>{t("Библиотека чтения")}</Text>
+            <Text style={[styles.cardCopy, { color: colors.muted }]}>{t("Тексты A1–C2 с озвучкой, словарём и вопросами.")}</Text>
+            <Text style={[styles.meta, { color: colors.primary }]}>{t("Открыть чтение →")}</Text>
           </Pressable>
 
           {topics.map((topic) => (
@@ -150,9 +151,8 @@ export function LearnScreen({
       {courseLang === 'es' && !loading && spanish && (
         <>
           <View style={[styles.card, { backgroundColor: colors.surface, borderColor: colors.border }]}>
-            <Text style={[styles.cardTitle, { color: colors.text }]}>Прогресс испанского</Text>
-            <Text style={[styles.cardCopy, { color: colors.muted }]}>
-              Уроки: {spanish.completed_lesson_count} / {spanish.lesson_count} · Интерактив: {spanish.interactive_completed_count} / {spanish.interactive_count}
+            <Text style={[styles.cardTitle, { color: colors.text }]}>{t("Прогресс испанского")}</Text>
+            <Text style={[styles.cardCopy, { color: colors.muted }]}>{t("Уроки:")} {spanish.completed_lesson_count} / {spanish.lesson_count} {t("· Интерактив:")} {spanish.interactive_completed_count} / {spanish.interactive_count}
             </Text>
           </View>
 
@@ -164,7 +164,7 @@ export function LearnScreen({
               style={[styles.card, { backgroundColor: colors.surface, borderColor: colors.border }]}
             >
               <Text style={[styles.meta, { color: colors.primary }]}>
-                {lesson.level}{lesson.state.completed ? ' · ✓ Пройден' : ''}{lesson.state.review_due ? ' · К повторению' : ''}
+                {lesson.level}{lesson.state.completed ? t(" · ✓ Пройден") : ''}{lesson.state.review_due ? t(" · К повторению") : ''}
               </Text>
               <Text style={[styles.cardTitle, { color: colors.text }]}>{lesson.title}</Text>
               <Text style={[styles.cardCopy, { color: colors.muted }]}>{lesson.summary}</Text>

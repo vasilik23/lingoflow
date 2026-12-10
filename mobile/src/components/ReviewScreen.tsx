@@ -1,3 +1,4 @@
+import { format, t } from '../lib/locale';
 import { useCallback, useEffect, useState } from 'react';
 import { ActivityIndicator, Pressable, StyleSheet, Text, View, ScrollView } from 'react-native';
 import type { Session } from '@supabase/supabase-js';
@@ -7,8 +8,8 @@ import { RequestGate } from '../lib/request-gate';
 import type { Colors } from '../theme';
 
 const grades: { id: Sm2Quality; label: string; hint: string }[] = [
-  { id: 'again', label: 'Снова', hint: 'не вспомнил' }, { id: 'hard', label: 'Трудно', hint: 'с подсказкой' },
-  { id: 'good', label: 'Хорошо', hint: 'вспомнил' }, { id: 'easy', label: 'Легко', hint: 'сразу' },
+  { id: 'again', label: t("Снова"), hint: t("не вспомнил") }, { id: 'hard', label: t("Трудно"), hint: t("с подсказкой") },
+  { id: 'good', label: t("Хорошо"), hint: t("вспомнил") }, { id: 'easy', label: t("Легко"), hint: t("сразу") },
 ];
 
 export function ReviewScreen({ session, colors, onClose }: { session: Session; colors: Colors; onClose: () => void }) {
@@ -32,7 +33,7 @@ export function ReviewScreen({ session, colors, onClose }: { session: Session; c
       setQueue(data.reviews.filter(item => item.due));
       setRefreshRequired(false); setReady(true);
     } catch {
-      if (gate.isCurrent(ticket)) setError('Не удалось загрузить слова для повторения.');
+      if (gate.isCurrent(ticket)) setError(t("Не удалось загрузить слова для повторения."));
     } finally {
       if (gate.finish(ticket)) setLoading(false);
     }
@@ -56,7 +57,7 @@ export function ReviewScreen({ session, colors, onClose }: { session: Session; c
     } catch {
       if (!gate.isCurrent(ticket)) return;
       setRefreshRequired(true);
-      setError('Не удалось подтвердить оценку. Она могла сохраниться. Обнови очередь перед следующей оценкой.');
+      setError(t("Не удалось подтвердить оценку. Она могла сохраниться. Обнови очередь перед следующей оценкой."));
     } finally {
       if (gate.finish(ticket)) setLoading(false);
     }
@@ -64,29 +65,29 @@ export function ReviewScreen({ session, colors, onClose }: { session: Session; c
 
   const current = queue[0];
   if (!ready) return <View style={styles.center}>
-    {loading ? <><ActivityIndicator size="large" color={colors.primary} /><Text style={{ color: colors.muted }}>Готовим повторение…</Text></>
-      : <><Text style={[styles.title, { color: colors.text }]}>Повторение недоступно</Text><Text accessibilityRole="alert" style={{ color: colors.danger }}>{error}</Text><Action title="Повторить загрузку" colors={colors} onPress={() => void load()} /></>}
-    <Action title="Вернуться в Сегодня" colors={colors} onPress={close} />
+    {loading ? <><ActivityIndicator size="large" color={colors.primary} /><Text style={{ color: colors.muted }}>{t("Готовим повторение…")}</Text></>
+      : <><Text style={[styles.title, { color: colors.text }]}>{t("Повторение недоступно")}</Text><Text accessibilityRole="alert" style={{ color: colors.danger }}>{error}</Text><Action title={t("Повторить загрузку")} colors={colors} onPress={() => void load()} /></>}
+    <Action title={t("Вернуться в Сегодня")} colors={colors} onPress={close} />
   </View>;
   if (!current) return <View style={styles.center}>
     <Text style={styles.emoji}>✅</Text>
-    <Text style={[styles.title, { color: colors.text }]}>{confirmedCount ? 'Повторение завершено' : 'На сегодня всё'}</Text>
-    <Text style={[styles.copy, { color: colors.muted }]}>{confirmedCount ? `Оценок подтверждено: ${confirmedCount}` : 'Карточек по расписанию SM‑2 сейчас нет.'}</Text>
-    <Action title="Вернуться в Сегодня" colors={colors} onPress={close} />
+    <Text style={[styles.title, { color: colors.text }]}>{confirmedCount ? t("Повторение завершено") : t("На сегодня всё")}</Text>
+    <Text style={[styles.copy, { color: colors.muted }]}>{confirmedCount ? format("Оценок подтверждено: {0}", confirmedCount) : t("Карточек по расписанию SM‑2 сейчас нет.")}</Text>
+    <Action title={t("Вернуться в Сегодня")} colors={colors} onPress={close} />
   </View>;
 
   return <ScrollView contentContainerStyle={styles.page}>
-    <View style={styles.header}><Pressable accessibilityRole="button" onPress={close}><Text style={[styles.back, { color: colors.primary }]}>‹ Сегодня</Text></Pressable><Text style={{ color: colors.muted }}>Осталось: {queue.length}</Text></View>
-    <Text style={[styles.eyebrow, { color: colors.primary }]}>SM‑2 ПОВТОРЕНИЕ</Text>
+    <View style={styles.header}><Pressable accessibilityRole="button" onPress={close}><Text style={[styles.back, { color: colors.primary }]}>{t("‹ Сегодня")}</Text></Pressable><Text style={{ color: colors.muted }}>{t("Осталось:")} {queue.length}</Text></View>
+    <Text style={[styles.eyebrow, { color: colors.primary }]}>{t("SM‑2 ПОВТОРЕНИЕ")}</Text>
     <View style={[styles.card, { backgroundColor: colors.surface, borderColor: colors.border }]}>
       <Text style={[styles.word, { color: colors.text }]}>{current.word}</Text>
       {current.context ? <Text style={[styles.context, { color: colors.muted }]}>{current.context}</Text> : null}
-      {revealed ? <><View style={[styles.answer, { borderTopColor: colors.border }]}><Text style={[styles.translation, { color: colors.primary }]}>{current.translation}</Text></View><Text style={[styles.prompt, { color: colors.text }]}>Насколько легко вспомнилось?</Text><View style={styles.grades}>{grades.map(item => <Pressable key={item.id} accessibilityRole="button" accessibilityState={{ disabled: loading || refreshRequired }} disabled={loading || refreshRequired} onPress={() => grade(item.id)} style={({ pressed }) => [styles.grade, { borderColor: colors.border, opacity: pressed || loading || refreshRequired ? .55 : 1 }]}><Text style={[styles.gradeLabel, { color: colors.text }]}>{item.label}</Text><Text style={{ color: colors.muted, fontSize: 11 }}>{item.hint}</Text></Pressable>)}</View></>
-      : <Action title="Показать перевод" colors={colors} onPress={() => setRevealed(true)} />}
+      {revealed ? <><View style={[styles.answer, { borderTopColor: colors.border }]}><Text style={[styles.translation, { color: colors.primary }]}>{current.translation}</Text></View><Text style={[styles.prompt, { color: colors.text }]}>{t("Насколько легко вспомнилось?")}</Text><View style={styles.grades}>{grades.map(item => <Pressable key={item.id} accessibilityRole="button" accessibilityState={{ disabled: loading || refreshRequired }} disabled={loading || refreshRequired} onPress={() => grade(item.id)} style={({ pressed }) => [styles.grade, { borderColor: colors.border, opacity: pressed || loading || refreshRequired ? .55 : 1 }]}><Text style={[styles.gradeLabel, { color: colors.text }]}>{item.label}</Text><Text style={{ color: colors.muted, fontSize: 11 }}>{item.hint}</Text></Pressable>)}</View></>
+      : <Action title={t("Показать перевод")} colors={colors} onPress={() => setRevealed(true)} />}
     </View>
     {!!error && <Text accessibilityRole="alert" style={{ color: colors.danger }}>{error}</Text>}
-    {refreshRequired && <Action title="Обновить очередь" colors={colors} onPress={() => void load()} />}
-    <Text style={[styles.note, { color: colors.muted }]}>Оценка меняет дату следующего повторения. До показа ответа выбрать её нельзя.</Text>
+    {refreshRequired && <Action title={t("Обновить очередь")} colors={colors} onPress={() => void load()} />}
+    <Text style={[styles.note, { color: colors.muted }]}>{t("Оценка меняет дату следующего повторения. До показа ответа выбрать её нельзя.")}</Text>
   </ScrollView>;
 }
 

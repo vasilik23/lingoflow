@@ -1,3 +1,4 @@
+import { t } from '../lib/locale';
 import { useEffect, useRef, useState } from 'react';
 import { ActivityIndicator, Pressable, StyleSheet, Switch, Text, View } from 'react-native';
 import { loadPracticePreferences, updatePracticePreferences } from '../lib/api';
@@ -19,7 +20,7 @@ export function PracticePreferencesCard({ accessToken, colors }: { accessToken: 
       if (generation.current !== current) return;
       setExcluded(result.preferences.exclude_remote_work); setAvailable(true);
     }).catch(() => {
-      if (generation.current === current) setError('Темы не загружены. Повторите запрос, чтобы не перезаписать прежний выбор.');
+      if (generation.current === current) setError(t("Темы не загружены. Повторите запрос, чтобы не перезаписать прежний выбор."));
     }).finally(() => { if (generation.current === current) setLoading(false); });
     return () => { generation.current++; };
   }, [accessToken, retry]);
@@ -31,21 +32,21 @@ export function PracticePreferencesCard({ accessToken, colors }: { accessToken: 
       const result = await updatePracticePreferences(excluded, accessToken);
       if (generation.current === current) {
         setExcluded(result.preferences.exclude_remote_work);
-        setMessage('Темы сохранены для всех устройств.');
+        setMessage(t("Темы сохранены для всех устройств."));
       }
-    } catch { if (generation.current === current) setError('Не удалось синхронизировать темы. Попробуйте ещё раз.'); }
+    } catch { if (generation.current === current) setError(t("Не удалось синхронизировать темы. Попробуйте ещё раз.")); }
     finally { if (generation.current === current) setSaving(false); }
   }
   return <View style={[styles.card, { backgroundColor: colors.surface, borderColor: colors.border }]}>
-    <Text accessibilityRole="header" style={[styles.title, { color: colors.text }]}>Темы практики</Text>
-    <Text style={[styles.copy, { color: colors.muted }]}>Новые варианты B1 и рекомендации B2 учитывают этот выбор на всех устройствах. Начатые задания не меняются.</Text>
+    <Text accessibilityRole="header" style={[styles.title, { color: colors.text }]}>{t("Темы практики")}</Text>
+    <Text style={[styles.copy, { color: colors.muted }]}>{t("Новые варианты B1 и рекомендации B2 учитывают этот выбор на всех устройствах. Начатые задания не меняются.")}</Text>
     {loading ? <ActivityIndicator color={colors.primary} /> : available ? <View style={styles.row}>
-      <Text style={[styles.label, { color: colors.text }]}>Не предлагать удалённую и гибридную работу</Text>
-      <Switch accessibilityLabel="Не предлагать удалённую и гибридную работу" disabled={saving} value={excluded} onValueChange={(value) => { setExcluded(value); setMessage(''); }} trackColor={{ true: colors.primary }} />
-    </View> : <Pressable accessibilityRole="button" onPress={() => setRetry((value) => value + 1)}><Text style={{ color: colors.primary }}>Повторить загрузку тем</Text></Pressable>}
+      <Text style={[styles.label, { color: colors.text }]}>{t("Не предлагать удалённую и гибридную работу")}</Text>
+      <Switch accessibilityLabel={t("Не предлагать удалённую и гибридную работу")} disabled={saving} value={excluded} onValueChange={(value) => { setExcluded(value); setMessage(''); }} trackColor={{ true: colors.primary }} />
+    </View> : <Pressable accessibilityRole="button" onPress={() => setRetry((value) => value + 1)}><Text style={{ color: colors.primary }}>{t("Повторить загрузку тем")}</Text></Pressable>}
     {!!error && <Text accessibilityRole="alert" style={{ color: colors.danger }}>{error}</Text>}
     {!!message && <Text accessibilityLiveRegion="polite" style={{ color: colors.primary }}>{message}</Text>}
-    {available && <Pressable accessibilityRole="button" accessibilityState={{ disabled: saving }} disabled={saving} onPress={save} style={[styles.button, { borderColor: colors.primary, opacity: saving ? .5 : 1 }]}><Text style={{ color: colors.primary, fontWeight: '800' }}>{saving ? 'Сохраняем темы…' : 'Сохранить темы'}</Text></Pressable>}
+    {available && <Pressable accessibilityRole="button" accessibilityState={{ disabled: saving }} disabled={saving} onPress={save} style={[styles.button, { borderColor: colors.primary, opacity: saving ? .5 : 1 }]}><Text style={{ color: colors.primary, fontWeight: '800' }}>{saving ? t("Сохраняем темы…") : t("Сохранить темы")}</Text></Pressable>}
   </View>;
 }
 

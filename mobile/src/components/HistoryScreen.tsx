@@ -1,3 +1,4 @@
+import { format, t } from '../lib/locale';
 import { useCallback, useEffect, useState } from 'react';
 import { ActivityIndicator, FlatList, Pressable, StyleSheet, Text, View } from 'react-native';
 import type { Session } from '@supabase/supabase-js';
@@ -6,15 +7,15 @@ import { loadLearningHistory, type HistoryCompletion, type HistoryPage, type His
 import type { Colors } from '../theme';
 
 const periods: { id: HistoryPeriod; label: string }[] = [
-  { id: '7', label: '7 дней' },
-  { id: '30', label: '30 дней' },
-  { id: '90', label: '90 дней' },
-  { id: 'all', label: 'Всё время' },
+  { id: '7', label: t("7 дней") },
+  { id: '30', label: t("30 дней") },
+  { id: '90', label: t("90 дней") },
+  { id: 'all', label: t("Всё время") },
 ];
 
 function lessonTitle(id: string) {
   const title = id.replace(/[-_]+/g, ' ').trim();
-  return title ? title.charAt(0).toUpperCase() + title.slice(1) : 'Урок';
+  return title ? title.charAt(0).toUpperCase() + title.slice(1) : t("Урок");
 }
 
 function displayDate(value: string) {
@@ -34,7 +35,7 @@ export function HistoryScreen({ session, colors, onClose }: { session: Session; 
     try {
       setHistory(await loadLearningHistory(session.access_token, nextPeriod, page));
     } catch (requestError) {
-      setError(requestError instanceof Error ? requestError.message : 'Не удалось загрузить историю.');
+      setError(requestError instanceof Error ? requestError.message : t("Не удалось загрузить историю."));
     } finally {
       setLoading(false);
     }
@@ -45,13 +46,13 @@ export function HistoryScreen({ session, colors, onClose }: { session: Session; 
   const renderCompletion = ({ item }: { item: HistoryCompletion }) => {
     const hasScore = item.cards_total > 0;
     const percent = hasScore ? Math.round((item.cards_known / item.cards_total) * 100) : 100;
-    return <View accessible accessibilityLabel={`${lessonTitle(item.lesson_id)}, ${displayDate(item.plan_date)}, ${hasScore ? `${item.cards_known} из ${item.cards_total}` : 'завершён'}`} style={[styles.card, { backgroundColor: colors.surface, borderColor: colors.border }]}>
+    return <View accessible accessibilityLabel={`${lessonTitle(item.lesson_id)}, ${displayDate(item.plan_date)}, ${hasScore ? format("{0} из {1}", item.cards_known, item.cards_total) : t("завершён")}`} style={[styles.card, { backgroundColor: colors.surface, borderColor: colors.border }]}>
       <View style={styles.cardHeader}>
         <Text style={[styles.lessonTitle, { color: colors.text }]}>{lessonTitle(item.lesson_id)}</Text>
         <Text style={[styles.date, { color: colors.muted }]}>{displayDate(item.plan_date)}</Text>
       </View>
       <View style={styles.scoreRow}>
-        <Text style={[styles.score, { color: colors.primary }]}>{hasScore ? `${item.cards_known} / ${item.cards_total}` : 'Завершён'}</Text>
+        <Text style={[styles.score, { color: colors.primary }]}>{hasScore ? `${item.cards_known} / ${item.cards_total}` : t("Завершён")}</Text>
         <Text style={[styles.percent, { color: colors.muted }]}>{percent}%</Text>
       </View>
       <View style={[styles.track, { backgroundColor: colors.border }]}><View style={[styles.fill, { backgroundColor: colors.primary, width: `${Math.max(0, Math.min(100, percent))}%` }]} /></View>
@@ -67,18 +68,18 @@ export function HistoryScreen({ session, colors, onClose }: { session: Session; 
       refreshing={loading && !!history}
       onRefresh={() => void load(period, history?.page ?? 1)}
       ListHeaderComponent={<View style={styles.header}>
-        <Pressable accessibilityRole="button" onPress={onClose} hitSlop={8}><Text style={[styles.back, { color: colors.primary }]}>‹ Сегодня</Text></Pressable>
-        <Text accessibilityRole="header" style={[styles.title, { color: colors.text }]}>История обучения</Text>
-        <Text style={[styles.subtitle, { color: colors.muted }]}>Завершённые уроки и результаты</Text>
+        <Pressable accessibilityRole="button" onPress={onClose} hitSlop={8}><Text style={[styles.back, { color: colors.primary }]}>{t("‹ Сегодня")}</Text></Pressable>
+        <Text accessibilityRole="header" style={[styles.title, { color: colors.text }]}>{t("История обучения")}</Text>
+        <Text style={[styles.subtitle, { color: colors.muted }]}>{t("Завершённые уроки и результаты")}</Text>
         <View accessibilityRole="radiogroup" style={styles.periods}>{periods.map((option) => <Pressable key={option.id} accessibilityRole="radio" accessibilityState={{ checked: period === option.id }} onPress={() => setPeriod(option.id)} style={[styles.chip, { borderColor: period === option.id ? colors.primary : colors.border, backgroundColor: period === option.id ? colors.surface : 'transparent' }]}><Text style={{ color: period === option.id ? colors.primary : colors.text, fontWeight: '800' }}>{option.label}</Text></Pressable>)}</View>
-        {!!error && <View style={[styles.stateCard, { borderColor: colors.danger }]}><Text accessibilityRole="alert" style={{ color: colors.danger }}>{error}</Text><Pressable accessibilityRole="button" onPress={() => void load(period, history?.page ?? 1)}><Text style={[styles.retry, { color: colors.primary }]}>Повторить</Text></Pressable></View>}
-        {loading && !history && <View style={styles.loading}><ActivityIndicator color={colors.primary} /><Text style={{ color: colors.muted }}>Загружаем историю…</Text></View>}
+        {!!error && <View style={[styles.stateCard, { borderColor: colors.danger }]}><Text accessibilityRole="alert" style={{ color: colors.danger }}>{error}</Text><Pressable accessibilityRole="button" onPress={() => void load(period, history?.page ?? 1)}><Text style={[styles.retry, { color: colors.primary }]}>{t("Повторить")}</Text></Pressable></View>}
+        {loading && !history && <View style={styles.loading}><ActivityIndicator color={colors.primary} /><Text style={{ color: colors.muted }}>{t("Загружаем историю…")}</Text></View>}
       </View>}
-      ListEmptyComponent={!loading && !error ? <View style={[styles.stateCard, { borderColor: colors.border }]}><Text style={[styles.emptyTitle, { color: colors.text }]}>Пока нет завершённых уроков</Text><Text style={{ color: colors.muted, lineHeight: 20 }}>Завершите первый урок — результат появится здесь.</Text></View> : null}
+      ListEmptyComponent={!loading && !error ? <View style={[styles.stateCard, { borderColor: colors.border }]}><Text style={[styles.emptyTitle, { color: colors.text }]}>{t("Пока нет завершённых уроков")}</Text><Text style={{ color: colors.muted, lineHeight: 20 }}>{t("Завершите первый урок — результат появится здесь.")}</Text></View> : null}
       ListFooterComponent={history && history.completions.length ? <View style={styles.pagination}>
-        <Pressable accessibilityRole="button" accessibilityState={{ disabled: !history.has_previous || loading }} disabled={!history.has_previous || loading} onPress={() => void load(period, history.page - 1)} style={[styles.pageButton, { borderColor: colors.border, opacity: !history.has_previous || loading ? .45 : 1 }]}><Text style={{ color: colors.text, fontWeight: '800' }}>Назад</Text></Pressable>
-        <Text accessibilityLabel={`Страница ${history.page}`} style={{ color: colors.muted }}>Страница {history.page}</Text>
-        <Pressable accessibilityRole="button" accessibilityState={{ disabled: !history.has_next || loading }} disabled={!history.has_next || loading} onPress={() => void load(period, history.page + 1)} style={[styles.pageButton, { borderColor: colors.border, opacity: !history.has_next || loading ? .45 : 1 }]}><Text style={{ color: colors.text, fontWeight: '800' }}>Далее</Text></Pressable>
+        <Pressable accessibilityRole="button" accessibilityState={{ disabled: !history.has_previous || loading }} disabled={!history.has_previous || loading} onPress={() => void load(period, history.page - 1)} style={[styles.pageButton, { borderColor: colors.border, opacity: !history.has_previous || loading ? .45 : 1 }]}><Text style={{ color: colors.text, fontWeight: '800' }}>{t("Назад")}</Text></Pressable>
+        <Text accessibilityLabel={format("Страница {0}", history.page)} style={{ color: colors.muted }}>{t("Страница")} {history.page}</Text>
+        <Pressable accessibilityRole="button" accessibilityState={{ disabled: !history.has_next || loading }} disabled={!history.has_next || loading} onPress={() => void load(period, history.page + 1)} style={[styles.pageButton, { borderColor: colors.border, opacity: !history.has_next || loading ? .45 : 1 }]}><Text style={{ color: colors.text, fontWeight: '800' }}>{t("Далее")}</Text></Pressable>
       </View> : null}
     />
   </View>;
