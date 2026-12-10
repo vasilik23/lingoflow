@@ -7,32 +7,37 @@
   {% include "partials/practice_screen_header.html" with title=copy.pairs_title eyebrow=level level="" icon="words" back_url=practice_url back_label=copy.back %}
 
   <section class="card pairs-card" data-pairs-game data-total="{{ total_pairs }}">
+    {% if total_pairs %}
+    <p class="muted quick-drill-hint">{{ copy.pairs_instructions }}</p>
     <div class="pairs-meta">
-      <strong data-pairs-progress>0 / {{ total_pairs }}</strong>
+      <strong data-pairs-progress aria-live="polite" aria-atomic="true">0 / {{ total_pairs }}</strong>
       <span class="muted" data-pairs-misses hidden>{{ copy.pairs_errors }}: <b data-pairs-miss-count>0</b></span>
     </div>
 
-    <div class="pairs-grid">
+    <div class="pairs-grid" hidden>
       <div class="pairs-column" data-pairs-left>
         {% for card in left_cards %}
-          <button type="button" class="pair-tile" data-pair-side="left" data-pair-id="{{ card.id }}"{% if card.audio %} data-pair-audio="{{ card.audio }}"{% endif %} lang="{{ study_lang }}">
+          <button type="button" class="pair-tile" aria-pressed="false" data-pair-side="left" data-pair-id="{{ card.id }}"{% if card.audio %} data-pair-audio="{{ card.audio }}"{% endif %} lang="{{ study_lang }}">
             <span>{{ card.text }}</span>
           </button>
         {% endfor %}
       </div>
       <div class="pairs-column" data-pairs-right>
         {% for card in right_cards %}
-          <button type="button" class="pair-tile" data-pair-side="right" data-pair-id="{{ card.id }}">
+          <button type="button" class="pair-tile" aria-pressed="false" data-pair-side="right" data-pair-id="{{ card.id }}">
             <span>{{ card.text }}</span>
           </button>
         {% endfor %}
       </div>
     </div>
 
+    <p class="quick-drill-status" data-pairs-feedback data-retry-label="{{ copy.pairs_retry }}" role="status"></p>
+    <noscript><p class="muted">{{ copy.needs_js }}</p></noscript>
     <div class="pairs-complete" data-pairs-complete hidden role="status">
       <p class="save-success">{{ copy.pairs_done }}</p>
       <a class="compact-button" href="?level={{ level }}" data-pairs-next>{{ copy.pairs_next }} {% include 'components/icon.html' with name='arrow' %}</a>
     </div>
+    {% else %}<p class="muted">{{ copy.empty }}</p>{% endif %}
   </section>
 </div>
 {% endblock %}
@@ -43,10 +48,12 @@
   var root = document.querySelector("[data-pairs-game]");
   if (!root) return;
   var total = parseInt(root.getAttribute("data-total"), 10) || 0;
+  if (!total) return;
   var progressEl = root.querySelector("[data-pairs-progress]");
   var missesWrap = root.querySelector("[data-pairs-misses]");
   var missCountEl = root.querySelector("[data-pairs-miss-count]");
   var completeEl = root.querySelector("[data-pairs-complete]");
+  var feedback = root.querySelector("[data-pairs-feedback]");
   var selectedLeft = null;
   var selectedRight = null;
   var matched = 0;
@@ -63,20 +70,20 @@
     } catch (_) {}
   }
 
-  function clearSelection() {
-    if (selectedLeft) selectedLeft.classList.remove("is-selected");
-    if (selectedRight) selectedRight.classList.remove("is-selected");
-    selectedLeft = null;
-    selectedRight = null;
+  function setSelected(btn, state) {
+    if (!btn) return;
+    btn.classList.toggle("is-selected", state);
+    btn.setAttribute("aria-pressed", String(state));
   }
 
-  function checkMatch() {
+  function checkMatch(keyboard) {
     if (!selectedLeft || !selectedRight) return;
     var leftBtn = selectedLeft;
     var rightBtn = selectedRight;
     if (leftBtn.getAttribute("data-pair-id") === rightBtn.getAttribute("data-pair-id")) {
-      leftBtn.classList.remove("is-selected");
-      rightBtn.classList.remove("is-selected");
+      setSelected(leftBtn, false);
+      setSelected(rightBtn, false);
+      feedback.textContent = "";
       leftBtn.classList.add("is-matched");
       rightBtn.classList.add("is-matched");
       leftBtn.disabled = true;
@@ -86,8 +93,16 @@
       matched += 1;
       if (progressEl) progressEl.textContent = matched + " / " + total;
       if (window.LingoFlowSound) window.LingoFlowSound.play(matched === total ? "complete" : "correct");
-      if (matched === total && completeEl) completeEl.hidden = false;
+      if (matched === total && completeEl) {
+        completeEl.hidden = false;
+        completeEl.querySelector("[data-pairs-next]").focus();
+      } else if (keyboard) {
+        root.querySelector("[data-pairs-left] button:not(:disabled)").focus();
+      }
     } else {
+      setSelected(leftBtn, false);
+      setSelected(rightBtn, false);
+      feedback.textContent = feedback.getAttribute("data-retry-label");
       misses += 1;
       if (missesWrap) missesWrap.hidden = false;
       if (missCountEl) missCountEl.textContent = String(misses);
@@ -95,8 +110,8 @@
       rightBtn.classList.add("is-wrong");
       if (window.LingoFlowSound) window.LingoFlowSound.play("wrong");
       setTimeout(function () {
-        leftBtn.classList.remove("is-wrong", "is-selected");
-        rightBtn.classList.remove("is-wrong", "is-selected");
+        leftBtn.classList.remove("is-wrong");
+        rightBtn.classList.remove("is-wrong");
       }, 360);
       selectedLeft = null;
       selectedRight = null;
@@ -104,25 +119,29 @@
   }
 
   root.querySelectorAll("[data-pair-side]").forEach(function (btn) {
-    btn.addEventListener("click", function () {
+    btn.addEventListener("click", function (event) {
       if (btn.disabled) return;
       var side = btn.getAttribute("data-pair-side");
       var audioUrl = btn.getAttribute("data-pair-audio");
       if (audioUrl) playAudio(audioUrl);
+      feedback.textContent = "";
+      btn.classList.remove("is-wrong");
       if (side === "left") {
-        if (selectedLeft === btn) { clearSelection(); return; }
-        if (selectedLeft) selectedLeft.classList.remove("is-selected");
-        selectedLeft = btn;
-        btn.classList.add("is-selected");
+        var nextLeft = selectedLeft === btn ? null : btn;
+        setSelected(selectedLeft, false);
+        selectedLeft = nextLeft;
+        setSelected(selectedLeft, true);
       } else {
-        if (selectedRight === btn) { clearSelection(); return; }
-        if (selectedRight) selectedRight.classList.remove("is-selected");
-        selectedRight = btn;
-        btn.classList.add("is-selected");
+        var nextRight = selectedRight === btn ? null : btn;
+        setSelected(selectedRight, false);
+        selectedRight = nextRight;
+        setSelected(selectedRight, true);
       }
-      checkMatch();
+      checkMatch(event.detail === 0);
     });
   });
+
+  root.querySelector(".pairs-grid").hidden = false;
 
   window.addEventListener("pagehide", function () {
     if (activeAudio) { activeAudio.pause(); activeAudio = null; }
