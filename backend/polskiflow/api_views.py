@@ -31,7 +31,8 @@ from polskiflow.domain.daily_plan import DAILY_TIME_MODES, build_daily_plan, dai
 from polskiflow.domain.achievements import build_achievements
 from polskiflow.domain.api_rate_limit import consume_api_mutation
 from polskiflow.domain.openapi_v1 import build_openapi_v1
-from polskiflow.domain.native_lessons import NativeLessonError, build_native_lesson, evaluate_native_answer
+from polskiflow.domain.native_lessons import NativeLessonError, build_native_lesson
+from polskiflow.domain.course_answers import evaluate_course_answer
 from polskiflow.domain.native_listening import NativeListeningError, build_native_listening, evaluate_native_listening_answer
 from polskiflow.domain.native_interaction import NativeInteractionError, build_native_interaction, evaluate_native_interaction
 from polskiflow.domain.native_diagnostic import NativeDiagnosticError, build_native_diagnostic, evaluate_native_diagnostic
@@ -230,7 +231,7 @@ def native_lesson_v1(request, lesson_id):
 @csrf_exempt
 @require_POST
 @require_supabase_user
-def native_lesson_answer_v1(request, lesson_id):
+def native_lesson_answer_v1(request, lesson_id, course_id="pl"):
     if not _valid_bearer(request):
         return _error_response("bearer_required", "A valid Bearer token is required", 401)
     if limited := _mutation_rate_limit(request, "answer"):
@@ -246,7 +247,7 @@ def native_lesson_answer_v1(request, lesson_id):
     if not isinstance(payload, dict):
         return _error_response("validation_error", "Request body must be an object", 400)
     try:
-        evaluation = evaluate_native_answer(lesson_id, payload.get("position"), payload)
+        evaluation = evaluate_course_answer(course_id, lesson_id, payload)
     except NativeLessonError as error:
         if str(error) == "lesson_not_found":
             return _error_response("lesson_not_found", "Active lesson was not found", 404)

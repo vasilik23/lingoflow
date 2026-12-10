@@ -17,6 +17,7 @@ from django.views.decorators.http import require_POST
 from polskiflow.auth_views import require_browser_user
 from polskiflow.content import flashcards, grammar, lesson_navigation, quiz, reading_texts, task
 from polskiflow.course_navigation import ReadingOrigin, reading_query
+from polskiflow.domain.choice_answers import InvalidChoice, grade_choice
 from polskiflow.lesson_reference import lesson_reference
 from polskiflow.progress_store import save_lesson_completion_result
 from polskiflow.lesson_draft_store import delete_lesson_draft, load_lesson_draft, save_lesson_draft
@@ -156,9 +157,13 @@ def lesson_step(request: HttpRequest, lesson_id: str) -> HttpResponse:
             selected = int(request.POST["choice"])
         except (KeyError, ValueError):
             return HttpResponseBadRequest(gettext("Выберите ответ"))
-        if not 0 <= selected < len(questions[index]["options"]):
+        question = questions[index]
+        try:
+            is_correct = grade_choice(
+                selected, option_count=len(question["options"]), correct_index=question["correct"],
+            )
+        except InvalidChoice:
             return HttpResponseBadRequest(gettext("Некорректный ответ"))
-        is_correct = selected == questions[index]["correct"]
         set_mistake(request.supabase_access_token, request.supabase_user.id, lesson_id, index, not is_correct)
         context = _question_context(
             lesson_id, lesson_kind, index,

@@ -157,8 +157,8 @@ export function checkListeningAnswer(exerciseId: string, questionId: string, sel
   return apiRequest<ListeningAnswer>(`/api/v1/listening/${encodeURIComponent(exerciseId)}/answer/`, accessToken, { question_id: questionId, selected_index: selectedIndex }, 'POST');
 }
 
-export function checkAnswer(lessonId: string, position: number, answer: { selected_index: number } | { token_order: number[] }, accessToken: string): Promise<AnswerResult> {
-  return apiRequest(`/api/v1/lessons/${encodeURIComponent(lessonId)}/answer/`, accessToken, { position, ...answer }, 'POST');
+export function checkAnswer(lessonId: string, position: number, answer: { selected_index: number } | { token_order: number[] }, accessToken: string, courseId = 'pl'): Promise<AnswerResult> {
+  return apiRequest(`/api/v1/courses/${encodeURIComponent(courseId)}/activities/${encodeURIComponent(lessonId)}/answer/`, accessToken, { position, ...answer }, 'POST');
 }
 
 export async function saveLessonResult(event: LessonResultPayload, accessToken: string) {
@@ -233,7 +233,7 @@ export type SpanishLessonDetail = SpanishLessonSummary & {
   dialogue_guide: string;
   grammar_note: string;
   vocab: { phrase: string; translation: string }[];
-  questions: { id: string; prompt: string; hint?: string; options: string[]; correct_index: number }[];
+  questions: { id: string; prompt: string; hint?: string; options: string[] }[];
   writing: { prompt: string; check: string; sample_answer: string; checklist: string[] };
   recall: string;
 };

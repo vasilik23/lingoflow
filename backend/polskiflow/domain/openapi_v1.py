@@ -1,5 +1,7 @@
 """Static, deterministic API v1 description for separate clients."""
 
+from polskiflow.domain.course_answers import COURSE_ANSWERERS
+
 
 def build_openapi_v1():
     error_response = {
@@ -143,6 +145,19 @@ def build_openapi_v1():
                 "post": {
                     "operationId": "evaluateNativeLessonAnswer",
                     "summary": "Evaluate one choice or sentence-builder answer server-side",
+                    "security": [{"supabaseBearer": []}],
+                    "requestBody": {"required": True, "content": {"application/json": {"schema": {"$ref": "#/components/schemas/LessonAnswerRequest"}}}},
+                    "responses": {"200": _json_response("Answer feedback"), **{str(code): error_response for code in (400, 401, 404, 413, 415, 429)}},
+                },
+            },
+            "/api/v1/courses/{course_id}/activities/{lesson_id}/answer/": {
+                "parameters": [
+                    {"name": "course_id", "in": "path", "required": True, "schema": {"type": "string", "enum": sorted(COURSE_ANSWERERS)}},
+                    {"name": "lesson_id", "in": "path", "required": True, "schema": {"type": "string"}},
+                ],
+                "post": {
+                    "operationId": "evaluateCourseActivityAnswer",
+                    "summary": "Evaluate one answer in the specified course",
                     "security": [{"supabaseBearer": []}],
                     "requestBody": {"required": True, "content": {"application/json": {"schema": {"$ref": "#/components/schemas/LessonAnswerRequest"}}}},
                     "responses": {"200": _json_response("Answer feedback"), **{str(code): error_response for code in (400, 401, 404, 413, 415, 429)}},

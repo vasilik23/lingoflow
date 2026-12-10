@@ -4,6 +4,7 @@ import random
 from dataclasses import dataclass
 
 from polskiflow.content import flashcards, grammar, quiz, task
+from polskiflow.domain.choice_answers import InvalidChoice, grade_choice
 
 
 @dataclass(frozen=True)
@@ -69,10 +70,13 @@ def evaluate_native_answer(lesson_id: str, position: int, payload: dict) -> dict
         return {"correct": answer == correct_sentence, "correct_sentence": correct_sentence, "explanation": explanation}
     if set(payload) != {"position", "selected_index"}:
         raise NativeLessonError("invalid_payload")
-    selected = payload["selected_index"]
-    if isinstance(selected, bool) or not isinstance(selected, int) or not 0 <= selected < len(question["options"]):
-        raise NativeLessonError("invalid_selected_index")
-    return {"correct": selected == correct_index, "correct_index": correct_index, "explanation": explanation}
+    try:
+        correct = grade_choice(
+            payload["selected_index"], option_count=len(question["options"]), correct_index=correct_index,
+        )
+    except InvalidChoice as error:
+        raise NativeLessonError(str(error)) from error
+    return {"correct": correct, "correct_index": correct_index, "explanation": explanation}
 
 
 def _questions(lesson_id: str, kind: str) -> list[dict]:

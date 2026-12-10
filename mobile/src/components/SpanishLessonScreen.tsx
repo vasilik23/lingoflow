@@ -5,10 +5,13 @@ import type { Session } from '@supabase/supabase-js';
 
 import {
   applySpanishLessonAction,
+  checkAnswer,
   loadSpanishLesson,
+  type AnswerResult,
   type SpanishLessonDetail,
 } from '../lib/api';
 import { playAudioOrSpeech, stopPlayback } from '../lib/audio';
+import { RequestGate } from '../lib/request-gate';
 import type { Colors } from '../theme';
 
 export function SpanishLessonScreen({
@@ -26,7 +29,9 @@ export function SpanishLessonScreen({
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState('');
-  const [answers, setAnswers] = useState<Record<string, number>>({});
+  const [answers, setAnswers] = useState<Record<string, { selected: number; result: AnswerResult }>>({});
+  const [checking, setChecking] = useState(false);
+  const [answerRequests] = useState(() => new RequestGate());
 
   const load = useCallback(async () => {
     setLoading(true);
@@ -41,9 +46,26 @@ export function SpanishLessonScreen({
   }, [lessonId, session.access_token]);
 
   useEffect(() => {
+    setChecking(false);
     void load();
-    return () => stopPlayback();
-  }, [load]);
+    return () => { answerRequests.invalidate(); stopPlayback(); };
+  }, [load, answerRequests]);
+
+  async function submitAnswer(questionId: string, position: number, selected: number) {
+    if (!lesson) return;
+    const ticket = answerRequests.begin();
+    if (ticket === null) return;
+    setChecking(true);
+    setError('');
+    try {
+      const result = await checkAnswer(lesson.id, position, { selected_index: selected }, session.access_token, 'es');
+      if (answerRequests.isCurrent(ticket)) setAnswers((current) => ({ ...current, [questionId]: { selected, result } }));
+    } catch {
+      if (answerRequests.isCurrent(ticket)) setError(t("Не удалось проверить ответ."));
+    } finally {
+      if (answerRequests.finish(ticket)) setChecking(false);
+    }
+  }
 
   async function runAction(action: 'finish' | 'save' | 'unsave' | 'review') {
     if (!lesson || saving) return;
@@ -128,18 +150,20 @@ export function SpanishLessonScreen({
             </View>
           )}
 
-          {lesson.questions.map((q) => (
+          {lesson.questions.map((q, position) => (
             <View key={q.id} style={[styles.card, { backgroundColor: colors.surface, borderColor: colors.border }]}>
               <Text style={[styles.section, { color: colors.text }]}>{q.prompt}</Text>
               {q.options.map((option, idx) => {
-                const chosen = answers[q.id];
-                const isSelected = chosen === idx;
-                const isRight = chosen !== undefined && idx === q.correct_index;
+                const answer = answers[q.id];
+                const isSelected = answer?.selected === idx;
+                const isRight = answer?.result.correct_index === idx;
                 return (
                   <Pressable
                     key={option}
                     accessibilityRole="button"
-                    onPress={() => setAnswers((cur) => ({ ...cur, [q.id]: idx }))}
+                    accessibilityState={{ selected: isSelected, disabled: checking }}
+                    disabled={checking}
+                    onPress={() => void submitAnswer(q.id, position, idx)}
                     style={[
                       styles.option,
                       {
@@ -151,6 +175,11 @@ export function SpanishLessonScreen({
                   </Pressable>
                 );
               })}
+              {answers[q.id] && (
+                <Text accessibilityLiveRegion="polite" style={{ color: colors.text }}>
+                  {answers[q.id].result.correct ? t("Верно") : t("Неверно")}. {answers[q.id].result.explanation}
+                </Text>
+              )}
             </View>
           ))}
 

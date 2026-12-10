@@ -1,10 +1,41 @@
 const assert = require('node:assert/strict');
 const { join } = require('node:path');
 const { test } = require('node:test');
-const { harness, button, flush, text } = require('./component-harness.cjs');
+const { harness, button, deferred, flush, text } = require('./component-harness.cjs');
 
 const lib = name => join(__dirname, '../src/lib', name + '.ts');
 const component = name => join(__dirname, '../src/components', name + '.tsx');
+
+test('Spanish lesson uses acknowledged server feedback and lets a failed answer be retried', async () => {
+  const calls = [];
+  const lesson = {
+    id: 'cafe', level: 'A1', title: 'Café', summary: '', dialogue: [], vocab: [],
+    audio: {}, state: { completed: false, saved_for_review: false },
+    questions: [{ id: 'start', prompt: 'Elige', options: ['Hola', 'Adiós'], correct_index: 0 }],
+  };
+  const ui = harness(component('SpanishLessonScreen'), {
+    '../lib/api': {
+      loadSpanishLesson: async () => lesson,
+      checkAnswer(...args) { const result = deferred(); calls.push({ args, ...result }); return result.promise; },
+    },
+    '../lib/audio': { stopPlayback() {}, playAudioOrSpeech() {} },
+    '../lib/request-gate': harness(lib('request-gate')).exports,
+  });
+  ui.render({ lessonId: 'cafe', session: { access_token: 'fixture' }, colors: {}, onClose() {} }, ui.exports.SpanishLessonScreen);
+  await flush(); ui.render();
+  const tap = button(ui.tree, 'Adiós').onPress;
+  tap(); tap(); ui.render();
+  assert.equal(calls.length, 1);
+  assert.deepEqual(JSON.parse(JSON.stringify(calls[0].args)), ['cafe', 0, { selected_index: 1 }, 'fixture', 'es']);
+  assert.equal(button(ui.tree, 'Hola').disabled, true);
+  calls[0].reject(new Error('network')); await flush(); ui.render();
+  assert.match(text(ui.tree), /Не удалось проверить ответ/);
+  button(ui.tree, 'Adiós').onPress();
+  calls[1].resolve({ correct: true, correct_index: 1, explanation: 'Server feedback' });
+  await flush(); ui.render();
+  assert.match(text(ui.tree), /Server feedback/);
+  assert.equal(button(ui.tree, 'Adiós').accessibilityState.selected, true);
+});
 
 test('native UI follows Polish and English phone locales and keeps Russian support', () => {
   const messages = harness(lib('messages')).exports;

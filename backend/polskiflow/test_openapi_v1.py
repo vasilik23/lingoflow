@@ -29,6 +29,7 @@ class OpenApiV1Tests(SimpleTestCase):
                 "/api/v1/me/sm2/{word_id}/review/",
                 "/api/v1/lessons/{lesson_id}/",
                 "/api/v1/lessons/{lesson_id}/answer/",
+                "/api/v1/courses/{course_id}/activities/{lesson_id}/answer/",
                 "/api/v1/listening/",
                 "/api/v1/listening/{exercise_id}/answer/",
                 "/api/v1/interaction/",
