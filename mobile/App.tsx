@@ -23,6 +23,7 @@ import { PracticeScreen, type PracticeSectionId } from './src/components/Practic
 import { ExamB1Screen, ExamGrammarScreen, type ExamSkill } from './src/components/ExamB1Screen';
 import { SpanishInteractiveScreen } from './src/components/SpanishInteractiveScreen';
 import { t } from './src/lib/locale';
+import type { CourseLessonRef } from './src/lib/api';
 import { supabase } from './src/lib/supabase';
 import { palette, type Colors } from './src/theme';
 
@@ -133,16 +134,20 @@ function LearnerScreens({ session, colors }: { session: Session; colors: Colors 
   const showTabBar = !lessonLaunch && !spanishLessonId && PRIMARY_TABS.some((tab) => tab.id === screen);
   const examLevel = returnScreen === 'exam' ? 'B1' : undefined;
   const openLesson = (lessonId: string) => setLessonLaunch({ lessonId, stepIndex: 0, score: 0 });
+  const openTodayLesson = ({ course_id, activity_id }: CourseLessonRef) => {
+    if (course_id === 'es') setSpanishLessonId(activity_id);
+    else if (course_id === 'pl') openLesson(activity_id);
+  };
 
   const childProps = { session, colors, onClose: closeChildScreen };
   const backToToday = () => openTab('today');
 
   function renderScreen() {
     if (lessonLaunch) return <LessonScreen key={lessonLaunch.lessonId} {...lessonLaunch} session={session} colors={colors} onClose={() => setLessonLaunch(null)} />;
-    if (spanishLessonId) return <SpanishLessonScreen key={spanishLessonId} lessonId={spanishLessonId} session={session} colors={colors} onClose={() => setSpanishLessonId(null)} />;
+    if (spanishLessonId) return <SpanishLessonScreen key={spanishLessonId} lessonId={spanishLessonId} session={session} colors={colors} fromToday={screen === 'today'} onClose={() => setSpanishLessonId(null)} />;
 
     switch (screen) {
-      case 'today': return <TodayScreen session={session} colors={colors} onOpenLesson={openLesson} onResumeLesson={setLessonLaunch} onOpenFeedback={() => openFromToday('feedback')} onOpenReview={() => openFromToday('review')} onOpenProfile={() => openFromToday('profile')} onOpenPractice={() => openTab('practice')} />;
+      case 'today': return <TodayScreen session={session} colors={colors} onOpenLesson={openTodayLesson} onResumeLesson={setLessonLaunch} onOpenFeedback={() => openFromToday('feedback')} onOpenReview={() => openFromToday('review')} onOpenProfile={() => openFromToday('profile')} onOpenPractice={() => openTab('practice')} onOpenSpanishPractice={() => openFromToday('spanish-exercises')} />;
       case 'learn': return <LearnScreen key={session.user.id} session={session} colors={colors} onOpenLesson={openLesson} onOpenSpanishLesson={setSpanishLessonId} onOpenReading={() => openFromLearn('reading')} />;
       case 'practice': return <PracticeScreen key={session.user.id} session={session} colors={colors} onClose={backToToday} onOpen={openFromPractice} />;
       case 'exam': return <ExamB1Screen colors={colors} onOpen={openFromExam} />;

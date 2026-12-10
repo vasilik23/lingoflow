@@ -84,3 +84,51 @@ test('Spanish catalogue renders all three formats and saves only a correct compl
   assert.deepEqual(saved, ['phrase_builder']);
   assert.match(text(active.tree), /Задание выполнено/);
 });
+
+test('Spanish Today renders the selected course and refreshes the next activity', async () => {
+  const calls = [];
+  let activeId = 'cafe';
+  const api = {
+    loadBootstrap: async () => ({
+      course_id: 'es',
+      profile: {level: 'A2', study_language: 'es'},
+      progress: {completed_lesson_count: Number(activeId !== 'cafe')},
+      today: {tasks: [{id: activeId, title: activeId, description: 'Dialogue',
+        activity: {course_id: 'es', activity_id: activeId}}]},
+    }),
+    loadLatestDraft: () => { throw Error('Polish draft must not be loaded'); },
+  };
+  const ui = harness(component('TodayScreen'), {'../lib/api': api});
+  const props = {session: {access_token: 'fixture'}, colors: {}, onOpenLesson: item => calls.push(item)};
+  ui.render(props, ui.exports.TodayScreen); await flush(); ui.render();
+  assert.match(text(ui.tree), /Испанский · A2/);
+  assert.doesNotMatch(text(ui.tree), /серия|Цель на день/);
+  button(ui.tree, 'Следующий урокcafeDialogue').onPress();
+  activeId = 'next';
+  ui.unmount();
+  const after = ui.instance(); after.render(props, ui.exports.TodayScreen); await flush(); after.render();
+  button(after.tree, 'Следующий урокnextDialogue').onPress();
+  assert.deepEqual(calls, [{course_id: 'es', activity_id: 'cafe'}, {course_id: 'es', activity_id: 'next'}]);
+});
+
+test('Spanish Today only offers returning to the plan after acknowledged completion', async () => {
+  const lesson = {
+    id: 'cafe', level: 'A1', title: 'Café', summary: '', dialogue: [], vocab: [], audio: {}, questions: [],
+    state: {completed: false, saved_for_review: false},
+  };
+  const completion = deferred();
+  let closed = 0;
+  const ui = harness(component('SpanishLessonScreen'), {
+    '../lib/api': {loadSpanishLesson: async () => lesson, applySpanishLessonAction: () => completion.promise},
+    '../lib/audio': {stopPlayback() {}, playAudioOrSpeech() {}},
+    '../lib/request-gate': harness(lib('request-gate')).exports,
+  });
+  const props = {lessonId: 'cafe', session: {access_token: 'fixture'}, colors: {}, fromToday: true, onClose: () => closed++};
+  ui.render(props, ui.exports.SpanishLessonScreen); await flush(); ui.render();
+  button(ui.tree, 'Завершить урок').onPress(); ui.render();
+  assert.doesNotMatch(text(ui.tree), /К плану/);
+  completion.resolve({completed: true, saved_for_review: false}); await flush(); ui.render();
+  assert.equal(button(ui.tree, '✓ Урок пройден').disabled, true);
+  button(ui.tree, 'К плану').onPress();
+  assert.equal(closed, 1);
+});

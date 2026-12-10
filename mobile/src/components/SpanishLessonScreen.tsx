@@ -19,11 +19,13 @@ export function SpanishLessonScreen({
   session,
   colors,
   onClose,
+  fromToday = false,
 }: {
   lessonId: string;
   session: Session;
   colors: Colors;
   onClose: () => void;
+  fromToday?: boolean;
 }) {
   const [lesson, setLesson] = useState<SpanishLessonDetail | null>(null);
   const [loading, setLoading] = useState(true);
@@ -84,7 +86,7 @@ export function SpanishLessonScreen({
   return (
     <ScrollView contentContainerStyle={styles.page}>
       <Pressable accessibilityRole="button" onPress={onClose}>
-        <Text style={[styles.back, { color: colors.primary }]}>{t("‹ К урокам")}</Text>
+        <Text style={[styles.back, { color: colors.primary }]}>{fromToday ? t("‹ Сегодня") : t("‹ К урокам")}</Text>
       </Pressable>
 
       {loading && <ActivityIndicator color={colors.primary} />}
@@ -186,7 +188,7 @@ export function SpanishLessonScreen({
           <View style={styles.controls}>
             <Pressable
               accessibilityRole="button"
-              disabled={saving}
+              disabled={saving || checking || lesson.state.completed}
               onPress={() => void runAction('finish')}
               style={[styles.play, { backgroundColor: colors.primary }]}
             >
@@ -205,6 +207,11 @@ export function SpanishLessonScreen({
               </Text>
             </Pressable>
           </View>
+          {fromToday && lesson.state.completed && (
+            <Pressable accessibilityRole="button" onPress={onClose} style={[styles.secondaryBtn, { borderColor: colors.border }]}>
+              <Text style={{ color: colors.primary, fontWeight: '800' }}>{t("К плану")}</Text>
+            </Pressable>
+          )}
         </>
       )}
     </ScrollView>
