@@ -1,5 +1,5 @@
 const {test} = require('node:test'), assert = require('node:assert/strict'), path = require('node:path');
-const {harness, button, nodes, text, flush} = require('./component-harness.cjs');
+const {harness, button, nodes, text, deferred, flush} = require('./component-harness.cjs');
 
 test('LessonScreen renders grammar theory sections and toggles visibility cleanly', async () => {
   const api = {
@@ -213,4 +213,35 @@ test('LoginScreen includes registration, password reset, and privacy links witho
     'https://lingoflow-learn.vercel.app/forgot-password/',
     'https://lingoflow-learn.vercel.app/privacy/',
   ]);
+});
+
+test('Profile holds navigation until a course change succeeds or fails', async () => {
+  const requests = [], pending = [];
+  const h = harness(path.join(__dirname, '../src/components/ProfileScreen.tsx'), {
+    '../lib/api': {
+      loadLearnerProfile: async () => ({display_name: 'Anna', level: 'A2', daily_goal_minutes: 15,
+        study_language: 'pl', available_study_languages: ['pl', 'es']}),
+      loadReminderPreferences: async () => ({preferences: {daily_reminder_enabled: false, reminder_time: '19:00'}}),
+      updateStudyCourse(course) { const result = deferred(); requests.push({course, ...result}); return result.promise; },
+    },
+    '../lib/supabase': {},
+    './PracticePreferencesCard': {PracticePreferencesCard: 'PracticePreferencesCard'},
+  });
+  const clickCourse = label => nodes(h.tree).find(n => n.props.accessibilityRole === 'radio' && text(n).includes(label)).props;
+  h.render({session: {user: {id: 'u1'}, access_token: 'fixture'}, colors: {}, onClose() {},
+    onCourseSwitchPending: value => pending.push(value)}, h.exports.ProfileScreen);
+  await flush(); h.render();
+  clickCourse('Испанский').onPress(); h.render();
+  assert.equal(requests[0].course, 'es');
+  assert.equal(button(h.tree, '‹ Сегодня').disabled, true);
+  requests[0].resolve({study_language: 'es', available_study_languages: ['pl', 'es']});
+  await flush(); h.render();
+  assert.equal(clickCourse('Испанский').accessibilityState.checked, true);
+  assert.equal(button(h.tree, '‹ Сегодня').disabled, false);
+  clickCourse('Польский').onPress(); h.render();
+  requests[1].reject(Error('offline'));
+  await flush(); h.render();
+  assert.equal(clickCourse('Испанский').accessibilityState.checked, true);
+  assert.equal(button(h.tree, '‹ Сегодня').disabled, false);
+  assert.deepEqual(pending, [true, false, true, false]);
 });

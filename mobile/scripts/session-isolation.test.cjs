@@ -1,5 +1,5 @@
 const {test} = require('node:test'), assert = require('node:assert/strict'), path = require('node:path');
-const {harness, deferred, flush} = require('./component-harness.cjs');
+const {harness, deferred, flush, text} = require('./component-harness.cjs');
 const session = (id, token = id) => ({user: {id}, access_token: token});
 function fixture() {
   const initial = deferred(); let notify;
@@ -156,7 +156,7 @@ test('history from progress pins the displayed course and returns to progress', 
 test('package course routes stay owner-scoped and cannot continue into PL/ES', () => {
   const {h, notify, screen, activeScreen, pressBack}=fixture(); notify(session('A'));
   const current=screen(), learner=h.instance(); learner.render(current.props,current.type);
-  activeScreen(learner).props.onPackageMode(true); learner.render();
+  activeScreen(learner).props.onCourseNavigationMode("package"); learner.render();
   assert.equal(learner.tree.props.children[1], false);
   activeScreen(learner).props.onOpenPackageLesson({kind:'package',course_id:'it-demo',activity_id:'start'});
   learner.render();
@@ -169,4 +169,42 @@ test('package course routes stay owner-scoped and cannot continue into PL/ES', (
   learner.render();notify(session('B'));learner.unmount();
   const next=screen(), replacement=h.instance();replacement.render(next.props,next.type);
   assert.equal(activeScreen(replacement).type,'TodayScreen');
+});
+
+test('B1 exam navigation requires Polish confirmation and stays hidden across profile course changes', () => {
+  const {h, notify, screen, activeScreen, pressBack} = fixture(); notify(session('A'));
+  const learner = h.instance(); learner.render(screen().props, screen().type);
+  const mode = next => { activeScreen(learner).props.onCourseNavigationMode(next); learner.render(); };
+  const tabs = () => learner.tree.props.children[1]?.props?.children ?? [];
+  const labels = () => tabs().map(text);
+  const noExam = () => assert.deepEqual(Array.from(labels()), ['Сегодня', 'Учиться', 'Практика']);
+  const exam = () => tabs().find(tab => text(tab) === 'Экзамен B1');
+  noExam();
+  mode('es'); noExam();
+  mode('pl');
+  assert.equal(exam().props.accessibilityRole, 'tab');
+  exam().props.onPress(); learner.render();
+  assert.equal(activeScreen(learner).type, 'ExamB1Screen');
+  activeScreen(learner).props.onOpen('listening'); learner.render();
+  assert.equal(activeScreen(learner).props.onlyLevel, 'B1');
+  assert(pressBack()); learner.render();
+  assert.equal(activeScreen(learner).type, 'ExamB1Screen');
+  assert(pressBack()); learner.render();
+
+  activeScreen(learner).props.onOpenProfile(); learner.render();
+  const profile = activeScreen(learner);
+  profile.props.onCourseSwitchPending(true);
+  assert(pressBack()); learner.render();
+  profile.props.onClose(); learner.render();
+  assert.equal(activeScreen(learner).type, 'ProfileScreen');
+  profile.props.onCourseSwitchPending(false);
+  profile.props.onClose(); learner.render();
+  noExam();
+  mode('es'); noExam();
+  mode(null); noExam();
+  mode('pl'); assert(exam());
+  mode('package'); assert.equal(learner.tree.props.children[1], false);
+  mode(null); assert.equal(learner.tree.props.children[1], false);
+  mode('es'); noExam();
+  learner.unmount();
 });
