@@ -30,3 +30,26 @@ test('Today negotiates scoped data and never treats legacy Spanish preference as
   reply = {course_id: 'es', profile: {study_language: 'es'}, today: {course_id: 'es', tasks: []}};
   assert.equal(await loadBootstrap('owner-token'), reply);
 });
+
+test('continuation accepts only the confirmed result and same-course next activity', async () => {
+  let reply;
+  const {loadLessonContinuation} = harness(path.join(__dirname, '../src/lib/api.ts'), {
+    './config': {config: {apiBaseUrl: 'https://fixture.invalid'}},
+    $globals: {fetch: async (url, options) => {
+      assert.equal(url, 'https://fixture.invalid/api/v1/courses/es/activities/cafe/continuation/');
+      assert.equal(options.method, 'GET');
+      return {ok: true, json: async () => ({data: reply})};
+    }},
+  }).exports;
+  const next = {course_id: 'es', activity_id: 'int-cafe-phrase-builder', kind: 'drill', title: 'Build', repeat: false,
+    lesson_id: 'cafe', variant: 'phrase_builder'};
+  const base = {activity: {course_id: 'es', activity_id: 'cafe'}, status: 'completed', next};
+  for (const invalid of [{...base, status: 'incomplete'}, {...base, activity: {...base.activity, activity_id: 'another'}},
+      {...base, next: {...next, course_id: 'pl'}}, {...base, next: {...next, lesson_id: 'other'}},
+      {...base, next: {...next, variant: 'unsupported'}}, {...base, next: null}]) {
+    reply = invalid;
+    assert.equal(await loadLessonContinuation('es', 'cafe', 'owner-token'), null);
+  }
+  reply = base;
+  assert.equal(await loadLessonContinuation('es', 'cafe', 'owner-token'), next);
+});

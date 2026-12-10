@@ -22,6 +22,7 @@ from polskiflow.auth_views import require_browser_user
 from polskiflow.spanish_lessons import BY_ID, CAFE, LESSONS, answer_feedback, progress_summary, ui_copy
 from polskiflow.domain.choice_answers import grade_choice
 from polskiflow.domain.today_activity import first_pending as _first_pending, mission_candidates
+from polskiflow.domain.lesson_continuation import next_mission_after
 from polskiflow.spanish_listening_gap import listening_gap_context
 from polskiflow.spanish_phrase_builder import phrase_builder_context
 from polskiflow.spanish_roleplay import roleplay_context
@@ -779,18 +780,9 @@ def _completion_followup(request, lesson):
     state = spanish_study_state(request)
     if state["unavailable"]:
         return None
-    groups = state["lesson_groups"]
-    levels = (state["preferred_level"],) if state["preferred_level"] else (
-        ("A1", "A2") if lesson.level == "A1" else (lesson.level,)
-    )
-    for level in levels:
-        pending = [
-            item for item in groups.get(level, ())
-            if item["id"] != lesson.id and not item["completed"]
-        ]
-        if pending:
-            target = next((item for item in pending if item["progress_started"]), pending[0])
-            return {**target, "resuming": target["progress_started"]}
+    target = next_mission_after(lesson, state["lesson_groups"], state["preferred_level"])
+    if target:
+        return {**target, "resuming": target["progress_started"]}
     return {"practice_url": reverse("practice-hub")}
 
 

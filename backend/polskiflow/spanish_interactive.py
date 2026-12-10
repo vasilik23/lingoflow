@@ -242,6 +242,7 @@ def next_lesson_drill(lesson, completed_keys):
             continue
         if exercise := build(lesson):
             return {
+                "kind": key,
                 "url": _exercise_url(lesson.id, kind=key, from_lesson=True),
                 "title": exercise["title"],
                 "icon": icon,

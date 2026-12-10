@@ -93,3 +93,25 @@ test('Today opens the referenced course even when activity IDs match', () => {
   activeScreen(learner).props.onOpenLesson({course_id: 'pl', activity_id: 'shared-id'}); learner.render();
   assert.equal(activeScreen(learner).type, 'LessonScreen');
 });
+
+test('next Spanish drill opens with a typed key, and back returns to Today', () => {
+  const {h, notify, screen, activeScreen, pressBack} = fixture(); notify(session('A'));
+  const learner = h.instance(); learner.render(screen().props, screen().type);
+  activeScreen(learner).props.onOpenLesson({course_id: 'es', activity_id: 'cafe'}); learner.render();
+  activeScreen(learner).props.onOpenNext({course_id: 'es', kind: 'drill', lesson_id: 'cafe',
+    activity_id: 'int-cafe-phrase-builder', variant: 'phrase_builder'}); learner.render();
+  assert.equal(activeScreen(learner).type, 'SpanishInteractiveScreen');
+  assert.equal(activeScreen(learner).props.initialExerciseKey, 'cafe:phrase_builder');
+  assert.equal(pressBack(), true); learner.render();
+  assert.equal(activeScreen(learner).type, 'TodayScreen');
+});
+
+test('Polish repeat opens the same lesson in a fresh screen instance', () => {
+  const {h, notify, screen, activeScreen} = fixture(); notify(session('A'));
+  const learner = h.instance(); learner.render(screen().props, screen().type);
+  activeScreen(learner).props.onOpenLesson({course_id: 'pl', activity_id: 'grammar'}); learner.render();
+  const initial = activeScreen(learner);
+  initial.props.onOpenNext({course_id: 'pl', activity_id: 'grammar', kind: 'lesson', repeat: true}); learner.render();
+  assert.equal(activeScreen(learner).props.lessonId, 'grammar');
+  assert.notEqual(activeScreen(learner).key, initial.key);
+});
