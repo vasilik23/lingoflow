@@ -192,6 +192,7 @@ urlpatterns = [
     path("api/v1/news/", news_v1, name="api-v1-news"),
     path("api/v1/lessons/<slug:lesson_id>/", native_lesson_v1, name="api-v1-native-lesson"),
     path("api/v1/lessons/<slug:lesson_id>/answer/", native_lesson_answer_v1, name="api-v1-native-lesson-answer"),
+    path("api/v1/courses/<slug:course_id>/activities/<slug:lesson_id>/answer/", native_lesson_answer_v1, name="api-v1-course-activity-answer"),
     path("api/v1/listening/", native_listening_v1, name="api-v1-native-listening"),
     path("api/v1/listening/<slug:exercise_id>/answer/", native_listening_answer_v1, name="api-v1-native-listening-answer"),
     path("api/v1/interaction/", native_interaction_v1, name="api-v1-native-interaction"),

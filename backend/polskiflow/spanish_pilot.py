@@ -20,6 +20,7 @@ from django.views.decorators.http import require_POST, require_http_methods
 
 from polskiflow.auth_views import require_browser_user
 from polskiflow.spanish_lessons import BY_ID, CAFE, LESSONS, answer_feedback, progress_summary, ui_copy
+from polskiflow.domain.choice_answers import grade_choice
 from polskiflow.spanish_listening_gap import listening_gap_context
 from polskiflow.spanish_phrase_builder import phrase_builder_context
 from polskiflow.spanish_roleplay import roleplay_context
@@ -560,8 +561,10 @@ def _spanish_mission(request, lesson):
             answer = request.POST.get("answer")
             if answer not in valid_answers:
                 return HttpResponseBadRequest(ui_copy()["check"])
-            expected = lesson.correct_answers[question_idx]
-            target = "write" if answer == expected else "retry" if action == "start" else "retry-again"
+            correct = grade_choice(
+                int(answer), option_count=len(choices), correct_index=int(lesson.correct_answers[question_idx]),
+            )
+            target = "write" if correct else "retry" if action == "start" else "retry-again"
             local[lesson.id] = LocalStudy(
                 target, completed_on, due, action if target == "write" else "", last_reviewed_on,
             )

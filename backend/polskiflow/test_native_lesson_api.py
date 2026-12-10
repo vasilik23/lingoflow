@@ -5,6 +5,7 @@ from django.test import TestCase, override_settings
 
 from polskiflow.auth import SupabaseUser
 from polskiflow.domain.native_lessons import build_native_lesson
+from polskiflow.spanish_lessons import CAFE
 
 
 GRAMMAR = {
@@ -49,16 +50,57 @@ class NativeLessonApiTests(TestCase):
     @patch("polskiflow.domain.native_lessons.task", return_value={"id": "grammar-1", "kind": "grammar", "title": "Gramatyka"})
     @patch("polskiflow.domain.native_lessons.grammar", return_value=GRAMMAR)
     def test_answer_evaluates_choice_and_reveals_feedback_after_submission(self, _grammar, _task):
+        payload = json.dumps({"position": 0, "selected_index": 1})
         with self._auth():
             response = self.client.post(
                 "/api/v1/lessons/grammar-1/answer/",
-                data=json.dumps({"position": 0, "selected_index": 1}),
+                data=payload,
+                content_type="application/json", **self.authorization,
+            )
+            scoped = self.client.post(
+                "/api/v1/courses/pl/activities/grammar-1/answer/", data=payload,
                 content_type="application/json", **self.authorization,
             )
         self.assertEqual(response.status_code, 200)
         self.assertFalse(response.json()["data"]["correct"])
         self.assertEqual(response.json()["data"]["correct_index"], 0)
         self.assertIn("kontekstu", response.json()["data"]["explanation"])
+        self.assertEqual(scoped.status_code, 200)
+        self.assertEqual(scoped.json()["data"], response.json()["data"])
+
+    def test_spanish_choice_is_course_scoped_and_checks_indices(self):
+        path = "/api/v1/courses/es/activities/cafe/answer/"
+
+        def submit(url, **values):
+            return self.client.post(url, json.dumps(values), content_type="application/json", **self.authorization)
+
+        with self._auth():
+            for position, options in enumerate(CAFE.choice_groups):
+                correct_index = int(CAFE.correct_answers[position])
+                with self.subTest(position=position):
+                    accepted = submit(path, position=position, selected_index=correct_index)
+                    wrong = submit(path, position=position, selected_index=(correct_index + 1) % len(options))
+                    self.assertEqual(accepted.status_code, 200)
+                    self.assertTrue(accepted.json()["data"]["correct"])
+                    self.assertTrue(accepted.json()["data"]["explanation"])
+                    self.assertEqual(wrong.status_code, 200)
+                    self.assertFalse(wrong.json()["data"]["correct"])
+            for invalid in (False, "0", -1, len(CAFE.choice_groups[0])):
+                with self.subTest(invalid=invalid):
+                    self.assertEqual(submit(path, position=0, selected_index=invalid).status_code, 400)
+            self.assertEqual(submit(path, position=True, selected_index=0).status_code, 400)
+            self.assertEqual(submit(path, position=0, token_order=[0]).status_code, 400)
+            other_course = submit(path.replace("/es/", "/de/"), position=0, selected_index=0)
+            self.assertEqual(other_course.status_code, 404)
+
+    def test_course_answer_requires_bearer_even_with_browser_session(self):
+        self.client.cookies["polskiflow_access_token"] = "cookie-token"
+        with self._auth():
+            response = self.client.post(
+                "/api/v1/courses/es/activities/cafe/answer/",
+                json.dumps({"position": 0, "selected_index": 0}), content_type="application/json",
+            )
+        self.assertEqual(response.status_code, 401)
 
     @patch("polskiflow.domain.native_lessons.task", return_value={"id": "grammar-1", "kind": "grammar", "title": "Gramatyka"})
     @patch("polskiflow.domain.native_lessons.grammar", return_value=GRAMMAR)
