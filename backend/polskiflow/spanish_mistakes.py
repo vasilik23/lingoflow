@@ -24,7 +24,7 @@ MAX_MISTAKES = 30
 
 COPY = {
     "ru": {
-        "title": "Работа над ошибками",
+        "title": "Ошибки в чтении",
         "back": "Практика",
         "check": "Проверить",
         "fixed": "Исправлено — убрано из очереди.",
@@ -36,7 +36,7 @@ COPY = {
         "remaining": "В очереди",
     },
     "pl": {
-        "title": "Praca nad błędami",
+        "title": "Błędy w czytaniu",
         "back": "Praktyka",
         "check": "Sprawdź",
         "fixed": "Poprawiono — usunięto z kolejki.",
@@ -48,7 +48,7 @@ COPY = {
         "remaining": "W kolejce",
     },
     "en": {
-        "title": "Mistake review",
+        "title": "Reading mistakes",
         "back": "Practice",
         "check": "Check",
         "fixed": "Fixed — removed from the queue.",
@@ -271,7 +271,7 @@ def spanish_mistakes_view(request):
         "items": items,
         "current": items[0] if items else None,
         "feedback": feedback,
-        "practice_url": reverse("practice-hub"),
+        "practice_url": reverse("practice-hub") + "?view=reviews",
         "reading_url": reverse("spanish-reading-library"),
         "navigation_section_override": "practice",
     })

@@ -43,7 +43,7 @@ class SpanishMistakesTests(TestCase):
             today = self.client.get("/")
             self.assertEqual(today.status_code, 200)
             self.assertContains(today, "data-study-mistakes")
-            self.assertContains(today, "Работа над ошибками · 1")
+            self.assertContains(today, "Ошибки в чтении · 1")
 
             drills = self.client.get("/practice/")
             self.assertNotContains(drills, "data-spanish-practice-mistakes")
@@ -52,13 +52,15 @@ class SpanishMistakesTests(TestCase):
             self.assertNotContains(practice, "data-practice-shadowing-link")
             self.assertEqual(practice.status_code, 200)
             self.assertContains(practice, "data-spanish-practice-mistakes")
-            self.assertContains(practice, "Работа над ошибками · 1")
+            self.assertContains(practice, "Ошибки в чтении · 1")
 
             # Practice mistake screen shows the wrong question
             page = self.client.get(reverse("spanish-mistakes"))
             self.assertEqual(page.status_code, 200)
             self.assertContains(page, "data-es-mistake-card")
             self.assertContains(page, q0.prompt["ru"])
+            self.assertContains(page, 'href="/practice/?view=reviews"')
+            self.assertEqual(self.client.get("/practice/").context["practice_view"], "exercises")
 
             # Wrong answer keeps it in the queue
             wrong_post = self.client.post(reverse("spanish-mistakes"), {
@@ -92,7 +94,7 @@ class SpanishMistakesTests(TestCase):
 
         with self._login(_es_user("owner-a")), patch("polskiflow.study_review_store.load_study_rows", return_value={}):
             self.client.post(f"/learn/es/reading/{reading.id}/", post_data)
-            for lang, expected_title in (("ru", "Работа над ошибками"), ("pl", "Praca nad błędami"), ("en", "Mistake review")):
+            for lang, expected_title in (("ru", "Ошибки в чтении"), ("pl", "Błędy w czytaniu"), ("en", "Reading mistakes")):
                 with self.subTest(lang=lang):
                     self.client.cookies["django_language"] = lang
                     res = self.client.get(reverse("spanish-mistakes"))

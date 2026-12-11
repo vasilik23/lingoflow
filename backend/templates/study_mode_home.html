@@ -29,10 +29,10 @@
   {% elif surface == "practice" %}
     {% if interactive %}
       <nav class="practice-section-nav" aria-label="{% translate 'Практика' %}">
-        <a href="?view=exercises{% if request.GET.catalog_level %}&amp;catalog_level={{ interactive.selected_level|default:'all' }}{% elif interactive.selected_level %}&amp;interactive_level={{ interactive.selected_level }}{% endif %}"{% if practice_view == "exercises" %} aria-current="page"{% endif %}>
+        <a href="?view=exercises&amp;remember_tab=1{% if request.GET.catalog_level %}&amp;catalog_level={{ interactive.selected_level|default:'all' }}{% elif interactive.selected_level %}&amp;interactive_level={{ interactive.selected_level }}{% endif %}"{% if practice_view == "exercises" %} aria-current="page"{% endif %}>
           {% include 'components/icon.html' with name='target' %}<span>{% translate "Тренажёры" %}</span>
         </a>
-        <a href="?view=reviews{% if request.GET.catalog_level %}&amp;catalog_level={{ interactive.selected_level|default:'all' }}{% elif interactive.selected_level %}&amp;interactive_level={{ interactive.selected_level }}{% endif %}"{% if practice_view == "reviews" %} aria-current="page"{% endif %}>
+        <a href="?view=reviews&amp;remember_tab=1{% if request.GET.catalog_level %}&amp;catalog_level={{ interactive.selected_level|default:'all' }}{% elif interactive.selected_level %}&amp;interactive_level={{ interactive.selected_level }}{% endif %}"{% if practice_view == "reviews" %} aria-current="page"{% endif %}>
           {% include 'components/icon.html' with name='repeat' %}<span>{% translate "Повторение" %}{% if not study_state.unavailable and study_state.due_lessons %} · {{ study_state.due_lessons|length }}{% elif study_state.mistake_count %} · {{ study_state.mistake_count }}{% endif %}</span>
         </a>
       </nav>

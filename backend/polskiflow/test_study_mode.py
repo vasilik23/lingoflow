@@ -49,6 +49,53 @@ class StudyModeTests(TestCase):
             self.assertEqual(self.client.get("/practice/?view=unknown").context["practice_view"], "exercises")
             self.assertEqual(self.client.get("/practice/?view=reviews").context["practice_view"], "reviews")
 
+    @override_settings(AUTH_COOKIE_SECURE=True)
+    def test_spanish_practice_remembers_only_an_explicit_tab_click(self):
+        from polskiflow.study_mode import SPANISH_PRACTICE_TAB_COOKIE
+
+        self.signed_in()
+        self.user_from_token.return_value = ES_USER
+        practice = reverse("practice-hub")
+        cookie = SPANISH_PRACTICE_TAB_COOKIE
+
+        deep_link = self.client.get(practice, {"view": "reviews"}, secure=True)
+        self.assertEqual(deep_link.context["practice_view"], "reviews")
+        self.assertNotIn(cookie, deep_link.cookies)
+        self.assertEqual(self.client.get(practice, secure=True).context["practice_view"], "exercises")
+
+        choice = self.client.get(practice, {
+            "view": "reviews", "remember_tab": "1", "catalog_level": "A2",
+        }, secure=True)
+        self.assertRedirects(choice, practice + "?view=reviews&catalog_level=A2",
+                             fetch_redirect_response=False)
+        self.assertEqual(choice.cookies[cookie]["path"], practice)
+        self.assertTrue(choice.cookies[cookie]["secure"])
+        self.assertTrue(choice.cookies[cookie]["httponly"])
+        self.assertEqual(choice.cookies[cookie]["samesite"], "Lax")
+        self.assertIn("no-store", choice.headers["Cache-Control"])
+
+        # Links from lessons/drills and browser reloads never change the tab selection.
+        drills = self.client.get(practice, {"view": "exercises"}, secure=True)
+        self.assertEqual(drills.context["practice_view"], "exercises")
+        self.assertNotIn(cookie, drills.cookies)
+        legacy = self.client.get(practice, {"interactive": "listening"}, secure=True)
+        self.assertEqual(legacy.context["practice_view"], "exercises")
+        self.assertEqual(self.client.get(practice, secure=True).context["practice_view"], "reviews")
+        head = self.client.head(practice, {"view": "exercises", "remember_tab": "1"}, secure=True)
+        self.assertNotIn(cookie, head.cookies)
+        self.assertEqual(self.client.get(practice, secure=True).context["practice_view"], "reviews")
+
+        self.user_from_token.return_value = SupabaseUser("other-owner", "other@example.test", "es")
+        self.assertEqual(self.client.get(practice, secure=True).context["practice_view"], "exercises")
+        self.user_from_token.return_value = PL_USER
+        polish = self.client.get(practice, {"view": "exercises", "remember_tab": "1"}, secure=True)
+        self.assertNotIn(cookie, polish.cookies)
+        self.user_from_token.return_value = ES_USER
+        self.assertEqual(self.client.get(practice, secure=True).context["practice_view"], "reviews")
+
+        self.client.get(practice, {"view": "exercises", "remember_tab": "1"}, secure=True)
+        self.assertEqual(self.client.get(practice, secure=True).context["practice_view"], "exercises")
+
     def test_spanish_today_explains_the_recommendation_without_duplicate_action(self):
         self.signed_in()
         self.user_from_token.return_value = ES_USER
