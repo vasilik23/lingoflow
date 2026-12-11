@@ -51,6 +51,19 @@
           {"activity_id": "market-apples-dialogue", "source_id": "market-apples-roleplay", "kind": "roleplay", "lesson_id": "market-card-request",
             "title": {"ru": "Купи яблоки и заплати картой", "pl": "Kup jabłka i zapłać kartą", "en": "Buy apples and pay by card"}}
         ]
+      }, {
+        "id": "directions",
+        "title": {"ru": "Как пройти", "pl": "Pytanie o drogę", "en": "Asking for directions"},
+        "activities": [
+          {"activity_id": "reading-directions", "source_id": "directions-reading", "kind": "reading",
+            "title": {"ru": "Дорога к музею", "pl": "Droga do muzeum", "en": "The way to the museum"}},
+          {"activity_id": "directions-museum-phrase", "source_id": "directions-museum-order", "kind": "phrase_builder", "lesson_id": "directions-museum-request",
+            "title": {"ru": "Собери вопрос о музее", "pl": "Ułóż pytanie o muzeum", "en": "Build a question about the museum"}},
+          {"activity_id": "directions-museum-request", "source_id": "directions-museum-writing", "kind": "lesson", "mode": "quiz",
+            "title": {"ru": "Спроси, где музей", "pl": "Zapytaj, gdzie jest muzeum", "en": "Ask where the museum is"}},
+          {"activity_id": "directions-museum-dialogue", "source_id": "directions-museum-roleplay", "kind": "roleplay", "lesson_id": "directions-museum-request",
+            "title": {"ru": "Уточни дорогу до музея", "pl": "Dopytaj o drogę do muzeum", "en": "Check the directions to the museum"}}
+        ]
       }]
     }]
   },
@@ -69,6 +82,20 @@
     }
   },
   "web_text": {
+    "directions-reading": {
+      "paragraphs": ["Elena è in piazza Garibaldi. Cerca il museo. Un passante dice: «Vada dritto fino al semaforo. Poi giri a sinistra.»", "Il museo è sulla destra, accanto alla farmacia."],
+      "prompt": {"ru": "Куда нужно повернуть у светофора? Ответь по-итальянски.", "pl": "W którą stronę trzeba skręcić przy światłach? Odpowiedz po włosku.", "en": "Which way should you turn at the traffic lights? Answer in Italian."},
+      "answers": ["a sinistra", "sinistra", "giri a sinistra", "girare a sinistra"],
+      "explanation": {"ru": "У светофора нужно повернуть налево: giri a sinistra. Сам музей будет справа.", "pl": "Przy światłach trzeba skręcić w lewo: giri a sinistra. Samo muzeum będzie po prawej.", "en": "Turn left at the traffic lights: giri a sinistra. The museum itself is on the right."}
+    },
+    "directions-museum-writing": {
+      "prompt": {"ru": "Напиши вопрос «Извините, где музей?». Используй Scusi и dov’è.", "pl": "Napisz pytanie „Przepraszam, gdzie jest muzeum?”. Użyj Scusi i dov’è.", "en": "Write ‘Excuse me, where is the museum?’ Use Scusi and dov’è."},
+      "answers": [
+        "Scusi, dov’è il museo?", "Scusi, dov’è il museo", "Scusi dov’è il museo?", "Scusi dov’è il museo",
+        "Scusi, dov'è il museo?", "Scusi, dov'è il museo", "Scusi dov'è il museo?", "Scusi dov'è il museo"
+      ],
+      "explanation": {"ru": "Scusi — вежливое «извините». Dov’è il museo? — «Где музей?»", "pl": "Scusi to uprzejme „przepraszam”. Dov’è il museo? znaczy „Gdzie jest muzeum?”", "en": "Scusi is a polite way to say ‘excuse me.’ Dov’è il museo? means ‘Where is the museum?’"}
+    },
     "sample-reading": {
       "paragraphs": ["Marta entra in un bar vicino alla stazione. Ordina un tè e un cornetto.", "Poi paga alla cassa e va alla stazione."],
       "prompt": {"ru": "Что заказала Марта из напитков? Ответь по-итальянски.", "pl": "Co Marta zamówiła do picia? Odpowiedz po włosku.", "en": "What did Marta order to drink? Answer in Italian."},
@@ -111,6 +138,13 @@
     }
   },
   "web_order": {
+    "directions-museum-order": {
+      "prompt": {"ru": "Собери вопрос «Извините, где музей?»", "pl": "Ułóż pytanie „Przepraszam, gdzie jest muzeum?”", "en": "Build the question ‘Excuse me, where is the museum?’"},
+      "parts": ["il museo?", "Scusi,", "dov’è"],
+      "order": [1, 2, 0],
+      "retry": {"ru": "Начни с обращения Scusi, затем поставь dov’è.", "pl": "Zacznij od Scusi, a potem wstaw dov’è.", "en": "Start with Scusi, then put dov’è."},
+      "explanation": {"ru": "Scusi, dov’è il museo? Вопросительное dov’è стоит перед il museo.", "pl": "Scusi, dov’è il museo? Pytające dov’è stoi przed il museo.", "en": "Scusi, dov’è il museo? Put the question word dov’è before il museo."}
+    },
     "market-price-order": {
       "prompt": {"ru": "Собери вопрос «Сколько стоит килограмм яблок?»", "pl": "Ułóż pytanie „Ile kosztuje kilogram jabłek?”", "en": "Build the question ‘How much does a kilo of apples cost?’"},
       "parts": ["di mele?", "un chilo", "Quanto costa"],
@@ -127,6 +161,27 @@
     }
   },
   "web_dialogue": {
+    "directions-museum-roleplay": {
+      "prompt": {"ru": "Спроси прохожего, где музей, и уточни, куда повернуть у светофора.", "pl": "Zapytaj przechodnia, gdzie jest muzeum, i upewnij się, w którą stronę skręcić przy światłach.", "en": "Ask a passer-by where the museum is and confirm which way to turn at the lights."},
+      "nodes": {
+        "start": {"line": "Buongiorno! Ha bisogno di aiuto?", "choices": [
+          {"label": "Scusi, dov’è la stazione?", "target": "wrong-place"},
+          {"label": "Scusi, dov’è il museo?", "target": "lights"},
+          {"label": "Mi scusi, dove si trova il museo?", "target": "lights"}
+        ]},
+        "lights": {"line": "Vada dritto fino al semaforo. Poi giri a sinistra.", "choices": [
+          {"label": "Quindi al semaforo giro a sinistra, giusto?", "target": "done"},
+          {"label": "Quindi al semaforo giro a destra, giusto?", "target": "wrong-turn"}
+        ]},
+        "wrong-place": {"line": "Cerca la stazione o il museo?", "choices": [], "result": "miss"},
+        "wrong-turn": {"line": "Al semaforo giri a sinistra.", "choices": [], "result": "miss"},
+        "done": {"line": "Esatto! Il museo è sulla destra, accanto alla farmacia.", "choices": [], "result": "success"}
+      },
+      "results": {
+        "miss": {"ru": "Ты ищешь il museo. У светофора нужно повернуть a sinistra, налево.", "pl": "Szukasz il museo. Przy światłach trzeba skręcić a sinistra, czyli w lewo.", "en": "You are looking for il museo. At the lights, turn a sinistra, to the left."},
+        "success": {"ru": "Ты уточнил маршрут: у светофора налево, музей справа рядом с аптекой.", "pl": "Droga jest jasna: przy światłach w lewo, muzeum po prawej obok apteki.", "en": "You confirmed the route: turn left at the lights. The museum is on the right, next to the pharmacy."}
+      }
+    },
     "takeaway-roleplay": {
       "prompt": {"ru": "Ты в кафе. Закажи кофе и уточни, что берёшь его с собой.", "pl": "Jesteś w kawiarni. Zamów kawę i powiedz, że bierzesz ją na wynos.", "en": "You’re in a café. Order a coffee and say you want it to go."},
       "nodes": {

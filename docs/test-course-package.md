@@ -83,8 +83,8 @@ required.
 
 An eligible learner opts in through **Profile → Study language → Italian A1 ·
 Pilot**, keeping the interface language. **Today** resumes the next incomplete
-activity, **Learn** lists all fourteen, and **Practice** lists listening, phrase
-assembly, and branching roleplays at the café, station, and market. **Profile → Progress** shows completed
+activity, **Learn** lists all eighteen, and **Practice** lists listening, phrase
+assembly, and branching roleplays. **Profile → Progress** shows completed
 pilot activities and dates.
 Existing `/learn/italian-pilot/` links remain available on a standalone basis
 and do not select Italian automatically.
@@ -106,7 +106,9 @@ the shared server-side choice-history contract, allows retry on the same turn,
 and saves only a confirmed success. The station topic moves from a short reading to a typed
 ticket request and a three-turn ticket-office roleplay. The market topic moves
 from reading a price to building a price question, writing a request to pay by
-card, and buying apples in a two-turn roleplay. Six finished activities offer one phrase each for recall. Save a phrase from
+card, and buying apples in a two-turn roleplay. The directions topic moves from
+reading a route to building and writing a question, then checking the turn in a
+dialogue. Seven finished activities offer one phrase each for recall. Save a phrase from
 the activity and review it under Practice or via the due count on Today. The
 existing account-scoped store schedules the first review for tomorrow and
 returns successfully reviewed cards tomorrow; Italian does not use Spanish
