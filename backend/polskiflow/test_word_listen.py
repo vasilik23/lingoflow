@@ -1,5 +1,6 @@
+from datetime import date, timedelta
 import json
-from urllib.parse import urlsplit
+from urllib.parse import parse_qs, urlsplit
 from unittest.mock import patch
 from zipfile import ZipFile
 
@@ -9,7 +10,7 @@ from django.urls import reverse
 from polskiflow.auth import ACCESS_COOKIE, SupabaseUser
 from polskiflow.progress_store import DashboardProgress
 from polskiflow.word_deck_data import COURSE_COLUMNS, DECKS
-from polskiflow.word_listen import _AUDIO_DIR, _choices, daily_word_training
+from polskiflow.word_listen import _AUDIO_DIR, _audio, _choices, daily_word_training
 from polskiflow.word_deck_views import _gloss_column
 from polskiflow.word_translation import matches_translation
 
@@ -90,7 +91,53 @@ class WordListenTests(TestCase):
             url = daily_word_training(course, preferred)["url"]
             self.assertIn(f"/{course}/{level}/", url)
             self.assertContains(response, f'href="{url}"')
-            self.assertContains(self.client.get(urlsplit(url).path), 'name="answer"', count=4)
+            self.assertContains(response, "5 слов")
+            entry = self.client.get(url)
+            self.assertContains(entry, 'name="answer"', count=4)
+            self.assertContains(entry, "Карточка 1 / 5")
+
+    def test_daily_rotates_each_theme_and_uses_both_halves_before_repeating(self):
+        for level, topics in DECKS.items():
+            first_day = date(2026, 12, 11)
+            urls = []
+            for offset in range(2 * len(topics) + 1):
+                with patch("polskiflow.word_listen.timezone.localdate",
+                           return_value=first_day + timedelta(days=offset)):
+                    urls.append(urlsplit(daily_word_training("es", level)["url"]))
+            self.assertEqual(len(set(urls[:-1])), 2 * len(topics))
+            self.assertEqual(urls[0], urls[-1])
+            for i, url in enumerate(urls[:len(topics)]):
+                other_half = urls[i + len(topics)]
+                self.assertEqual(url.path, other_half.path)
+                self.assertNotEqual(parse_qs(url.query)["batch"], parse_qs(other_half.query)["batch"])
+
+    def test_short_round_preserves_real_words_and_audio_when_switching_modes(self):
+        for course in COURSE_COLUMNS:
+            with self.subTest(course=course):
+                self.signin(course)
+                path = reverse("word-listen", args=(course, "a1", "food"))
+                link = f"{path}?from=today&batch=2"
+                first = self.client.get(link)
+                self.assertContains(first, 'name="batch" value="2"')
+                self.assertContains(first, "Карточка 1 / 5")
+                self.assertEqual(first.context["audio_url"], _audio(course, "a1", "food", 6))
+                checked = self.client.get(link + "&answer=6")
+                self.assertTrue(checked.context["correct"])
+                self.assertContains(checked, "?card=2&amp;from=today&amp;batch=2")
+                typed = self.client.post(link + "&mode=write", {"translation": "яйцо"})
+                self.assertTrue(typed.context["correct"])
+                self.assertEqual(first.context["front"], typed.context["front"])
+                self.assertContains(typed, "?card=2&amp;from=today&amp;batch=2&amp;mode=write")
+                self.assertContains(self.client.get(link + "&card=5&answer=10"), "Завершить")
+                done = self.client.get(link + "&card=6")
+                self.assertContains(done, "Тренировка пройдена")
+                self.assertContains(done, f'href="{path}">Вся колода')
+                self.assertContains(done, 'href="/">К плану дня')
+                self.assertNotContains(done, "data-deck-next")
+                self.assertContains(self.client.get(path), "Карточка 1 / 10")
+                for invalid in ("?batch=1", "?from=today&batch=0", "?from=today&batch=3",
+                                "?from=today&batch=1&card=7"):
+                    self.assertEqual(self.client.get(path + invalid).status_code, 404)
 
     def test_writing_route_prefers_a_translation_and_keeps_today_context(self):
         for course, ui, target, answer in (

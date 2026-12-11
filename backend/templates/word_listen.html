@@ -19,11 +19,15 @@
       <a href="{{ write_url }}"{% if writing %} aria-current="page"{% endif %}>{{ labels.type }}</a>
     </nav>
     {% if finished %}
-      <h3 data-word-listen-complete>{{ labels.complete }}</h3>
+      <h3 data-word-listen-complete>{% if batch %}{{ listen.round_complete }}{% else %}{{ labels.complete }}{% endif %}</h3>
       <p class="muted">{{ total }} {{ labels.words }}</p>
       <div class="word-deck-actions">
         {% if from_today %}<a class="primary-button" href="{% url 'home' %}">{{ listen.today }}</a>{% endif %}
-        <a class="{% if from_today %}compact-button secondary{% else %}primary-button{% endif %}" href="{{ deck_url }}">{{ labels.restart }}</a>
+        {% if batch %}
+          <a class="compact-button secondary" href="{{ full_url }}">{{ listen.full_deck }}</a>
+        {% else %}
+          <a class="{% if from_today %}compact-button secondary{% else %}primary-button{% endif %}" href="{{ deck_url }}">{{ labels.restart }}</a>
+        {% endif %}
       </div>
     {% else %}
       <p class="muted word-deck-position">{{ labels.card }} {{ position }} / {{ total }}</p>
@@ -71,6 +75,7 @@
         <form method="get" class="word-listen-form">
           {% if position != 1 %}<input type="hidden" name="card" value="{{ position }}">{% endif %}
           {% if from_today %}<input type="hidden" name="from" value="today">{% endif %}
+          {% if batch %}<input type="hidden" name="batch" value="{{ batch }}">{% endif %}
           <fieldset>
             <legend>{{ listen.prompt }}</legend>
             <div class="word-listen-choices">
