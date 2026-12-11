@@ -1,0 +1,50 @@
+{% extends "server_translated_base.html" %}
+{% load static %}
+{% block page_styles %}
+  {{ block.super }}
+  <link rel="stylesheet" href="{% static 'polskiflow/package-course.css' %}?shell={{ pwa_shell_version }}">
+{% endblock %}
+{% block title %}{{ labels.title }} · LingoFlow{% endblock %}
+{% block toolbar_title %}<h1>{{ labels.title }}</h1>{% endblock %}
+{% block content %}
+<div class="lesson-shell" data-course-id="it-pilot">
+  <section class="card lesson-workspace package-review-card">
+    <p class="eyebrow">{{ course_title }} · A1</p>
+    {% if save_failed %}
+      <p role="alert">{{ labels.save_error }}</p>
+      <form method="post" action="{% url 'italian-phrase-save' save_failed %}">
+        {% csrf_token %}
+        <button class="primary-button" type="submit">{{ labels.retry }}</button>
+      </form>
+    {% elif unavailable %}
+      <p role="alert">{{ labels.load_error }}</p>
+    {% elif saved_card %}
+      <h2>{{ labels.saved }}</h2>
+      <p lang="it">{{ saved_card.phrase }}</p>
+      <p class="muted">{{ labels.next }}: {{ saved_due|date:"j E" }}</p>
+      <a class="primary-button" href="{{ continue_url }}">{{ labels.continue_course }}</a>
+      {% if card %}<a class="compact-button secondary" href="{% url 'italian-phrase-review' %}">{{ labels.title }} · {{ due_count }}</a>{% endif %}
+    {% elif card %}
+      <h2>{{ card.prompt }}</h2>
+      <p class="muted">{{ labels.recall }} <span class="pill">{{ due_count }}</span></p>
+      {% if review_failed %}<p role="alert">{{ labels.save_error }}</p>{% endif %}
+      <details class="study-phrase-selection package-review-reveal"{% if review_failed %} open{% endif %}>
+        <summary>{{ labels.reveal }}</summary>
+        <p lang="it">{{ card.phrase }}</p>
+        <form method="post">
+          {% csrf_token %}
+          <input type="hidden" name="card" value="{{ card_key }}">
+          <button class="primary-button" type="submit">{{ labels.reviewed }}</button>
+        </form>
+      </details>
+    {% elif next_review %}
+      <h2>{{ labels.done }}</h2>
+      <p>{{ labels.next }}: {{ next_review|date:"j E" }}</p>
+    {% else %}
+      <p>{{ labels.empty }}</p>
+      <a class="primary-button" href="{% url 'learn-hub' %}">{{ labels.continue_course }}</a>
+    {% endif %}
+  </section>
+  <div class="package-course-actions"><a class="compact-button secondary" href="{% url 'practice-hub' %}">{{ labels.back }}</a></div>
+</div>
+{% endblock %}
