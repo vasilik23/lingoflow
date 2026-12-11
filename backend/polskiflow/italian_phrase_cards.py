@@ -49,6 +49,13 @@ PHRASES = {
     "directions-museum-request": PhraseCard("Scusi, dov’è il museo?", (
         "Извините, где музей?", "Przepraszam, gdzie jest muzeum?", "Excuse me, where is the museum?",
     )),
+    "hotel-breakfast-request": PhraseCard("A che ora è la colazione?", (
+        "Во сколько завтрак?", "O której jest śniadanie?", "What time is breakfast?",
+    )),
+    "doctor-symptom-request": PhraseCard("Ho mal di testa da ieri.", (
+        "У меня со вчерашнего дня болит голова.", "Od wczoraj boli mnie głowa.",
+        "I’ve had a headache since yesterday.",
+    )),
 }
 
 

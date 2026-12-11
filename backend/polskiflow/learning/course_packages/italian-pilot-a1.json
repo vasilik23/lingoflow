@@ -64,6 +64,32 @@
           {"activity_id": "directions-museum-dialogue", "source_id": "directions-museum-roleplay", "kind": "roleplay", "lesson_id": "directions-museum-request",
             "title": {"ru": "Уточни дорогу до музея", "pl": "Dopytaj o drogę do muzeum", "en": "Check the directions to the museum"}}
         ]
+      }, {
+        "id": "hotel",
+        "title": {"ru": "В гостинице", "pl": "W hotelu", "en": "At the hotel"},
+        "activities": [
+          {"activity_id": "reading-hotel", "source_id": "hotel-reading", "kind": "reading",
+            "title": {"ru": "Заселение и завтрак", "pl": "Zameldowanie i śniadanie", "en": "Check-in and breakfast"}},
+          {"activity_id": "hotel-reservation-phrase", "source_id": "hotel-reservation-order", "kind": "phrase_builder", "lesson_id": "hotel-breakfast-request",
+            "title": {"ru": "Сообщи о брони", "pl": "Powiedz, że masz rezerwację", "en": "Say you have a reservation"}},
+          {"activity_id": "hotel-breakfast-request", "source_id": "hotel-breakfast-writing", "kind": "lesson", "mode": "quiz",
+            "title": {"ru": "Спроси, во сколько завтрак", "pl": "Zapytaj, o której jest śniadanie", "en": "Ask what time breakfast is"}},
+          {"activity_id": "hotel-check-in-dialogue", "source_id": "hotel-check-in-roleplay", "kind": "roleplay", "lesson_id": "hotel-breakfast-request",
+            "title": {"ru": "Заселись и уточни время завтрака", "pl": "Zamelduj się i zapytaj o śniadanie", "en": "Check in and ask about breakfast"}}
+        ]
+      }, {
+        "id": "doctor",
+        "title": {"ru": "На приёме у врача", "pl": "U lekarza", "en": "At the doctor’s"},
+        "activities": [
+          {"activity_id": "reading-doctor", "source_id": "doctor-reading", "kind": "reading",
+            "title": {"ru": "Запись на приём", "pl": "Wizyta u lekarza", "en": "A doctor’s appointment"}},
+          {"activity_id": "doctor-headache-phrase", "source_id": "doctor-headache-order", "kind": "phrase_builder", "lesson_id": "doctor-symptom-request",
+            "title": {"ru": "Скажи, что болит голова", "pl": "Powiedz, że boli cię głowa", "en": "Say you have a headache"}},
+          {"activity_id": "doctor-symptom-request", "source_id": "doctor-symptom-writing", "kind": "lesson", "mode": "quiz",
+            "title": {"ru": "Скажи, с какого дня болит голова", "pl": "Powiedz, od kiedy boli cię głowa", "en": "Say when the headache started"}},
+          {"activity_id": "doctor-symptom-dialogue", "source_id": "doctor-symptom-roleplay", "kind": "roleplay", "lesson_id": "doctor-symptom-request",
+            "title": {"ru": "Ответь на вопросы врача", "pl": "Odpowiedz na pytania lekarza", "en": "Answer the doctor’s questions"}}
+        ]
       }]
     }]
   },
@@ -82,6 +108,28 @@
     }
   },
   "web_text": {
+    "hotel-reading": {
+      "paragraphs": ["Sara arriva all’hotel la sera. Ha una prenotazione per due notti. Alla reception dice il suo nome e mostra un documento.", "La sua camera è al secondo piano. La colazione è dalle sette alle dieci, al piano terra."],
+      "prompt": {"ru": "Со скольких начинается завтрак? Напиши только цифру или число по-итальянски.", "pl": "Od której jest śniadanie? Podaj tylko cyfrę lub liczbę po włosku.", "en": "What time does breakfast start? Write only the digit or the number in Italian."},
+      "answers": ["7", "sette", "alle sette", "dalle sette"],
+      "explanation": {"ru": "Dalle sette alle dieci означает «с семи до десяти».", "pl": "Dalle sette alle dieci znaczy „od siódmej do dziesiątej”.", "en": "Dalle sette alle dieci means ‘from seven to ten’."}
+    },
+    "hotel-breakfast-writing": {
+      "prompt": {"ru": "Спроси «Во сколько завтрак?». Начни с A che ora è.", "pl": "Zapytaj „O której jest śniadanie?”. Zacznij od A che ora è.", "en": "Ask ‘What time is breakfast?’ Start with A che ora è."},
+      "answers": ["A che ora è la colazione?", "A che ora è la colazione"],
+      "explanation": {"ru": "A che ora è la colazione? Выражение a che ora спрашивает о времени.", "pl": "A che ora è la colazione? Wyrażenie a che ora służy do pytania o godzinę.", "en": "A che ora è la colazione? Use a che ora to ask what time something is."}
+    },
+    "doctor-reading": {
+      "paragraphs": ["Paolo chiama lo studio medico e prende un appuntamento per martedì alle undici. Martedì arriva dieci minuti prima.", "Alla reception dice il suo nome. L’impiegata gli chiede di aspettare in sala d’attesa."],
+      "prompt": {"ru": "На какой день записался Паоло? Напиши день недели по-итальянски.", "pl": "Na jaki dzień umówił się Paolo? Podaj dzień tygodnia po włosku.", "en": "Which day is Paolo’s appointment? Write the day in Italian."},
+      "answers": ["martedì", "per martedì"],
+      "explanation": {"ru": "Per martedì alle undici — «на вторник в одиннадцать».", "pl": "Per martedì alle undici znaczy „na wtorek na jedenastą”.", "en": "Per martedì alle undici means ‘for Tuesday at eleven’."}
+    },
+    "doctor-symptom-writing": {
+      "prompt": {"ru": "Напиши «У меня со вчерашнего дня болит голова». Используй mal di testa и da ieri.", "pl": "Napisz „Od wczoraj boli mnie głowa”. Użyj mal di testa i da ieri.", "en": "Write ‘I’ve had a headache since yesterday.’ Use mal di testa and da ieri."},
+      "answers": ["Ho mal di testa da ieri", "Ho mal di testa da ieri.", "Da ieri ho mal di testa", "Da ieri ho mal di testa."],
+      "explanation": {"ru": "Ho mal di testa da ieri. Da ieri означает «со вчерашнего дня».", "pl": "Ho mal di testa da ieri. Da ieri znaczy „od wczoraj”.", "en": "Ho mal di testa da ieri. Da ieri means ‘since yesterday’."}
+    },
     "directions-reading": {
       "paragraphs": ["Elena è in piazza Garibaldi. Cerca il museo. Un passante dice: «Vada dritto fino al semaforo. Poi giri a sinistra.»", "Il museo è sulla destra, accanto alla farmacia."],
       "prompt": {"ru": "Куда нужно повернуть у светофора? Ответь по-итальянски.", "pl": "W którą stronę trzeba skręcić przy światłach? Odpowiedz po włosku.", "en": "Which way should you turn at the traffic lights? Answer in Italian."},
@@ -138,6 +186,20 @@
     }
   },
   "web_order": {
+    "hotel-reservation-order": {
+      "prompt": {"ru": "Собери фразу «У меня бронь на две ночи».", "pl": "Ułóż zdanie „Mam rezerwację na dwie noce”.", "en": "Build the sentence ‘I have a reservation for two nights.’"},
+      "parts": ["per due notti.", "Ho", "una prenotazione"],
+      "order": [1, 2, 0],
+      "retry": {"ru": "Начни с Ho, затем назови, что у тебя есть.", "pl": "Zacznij od Ho, a potem powiedz, co masz.", "en": "Start with Ho, then say what you have."},
+      "explanation": {"ru": "Ho una prenotazione per due notti. Per due notti — «на две ночи».", "pl": "Ho una prenotazione per due notti. Per due notti znaczy „na dwie noce”.", "en": "Ho una prenotazione per due notti. Per due notti means ‘for two nights’."}
+    },
+    "doctor-headache-order": {
+      "prompt": {"ru": "Собери фразу «У меня болит голова».", "pl": "Ułóż zdanie „Boli mnie głowa”.", "en": "Build the sentence ‘I have a headache.’"},
+      "parts": ["di testa.", "mal", "Ho"],
+      "order": [2, 1, 0],
+      "retry": {"ru": "Начни с Ho. Выражение mal di testa означает «головная боль».", "pl": "Zacznij od Ho. Wyrażenie mal di testa znaczy „ból głowy”.", "en": "Start with Ho. Mal di testa means ‘headache’."},
+      "explanation": {"ru": "Ho mal di testa — «У меня болит голова».", "pl": "Ho mal di testa znaczy „Boli mnie głowa”.", "en": "Ho mal di testa means ‘I have a headache’."}
+    },
     "directions-museum-order": {
       "prompt": {"ru": "Собери вопрос «Извините, где музей?»", "pl": "Ułóż pytanie „Przepraszam, gdzie jest muzeum?”", "en": "Build the question ‘Excuse me, where is the museum?’"},
       "parts": ["il museo?", "Scusi,", "dov’è"],
@@ -161,6 +223,47 @@
     }
   },
   "web_dialogue": {
+    "hotel-check-in-roleplay": {
+      "prompt": {"ru": "Сообщи, что у тебя бронь на две ночи, и спроси, во сколько завтрак.", "pl": "Powiedz, że masz rezerwację na dwie noce, i zapytaj, o której jest śniadanie.", "en": "Say you have a reservation for two nights and ask what time breakfast is."},
+      "nodes": {
+        "start": {"line": "Buonasera! Ha una prenotazione?", "choices": [
+          {"label": "Sì, per una notte.", "target": "wrong-stay"},
+          {"label": "Sì, ho una prenotazione per due notti.", "target": "breakfast"},
+          {"label": "Sì, a nome Rossi, per due notti.", "target": "breakfast"}
+        ]},
+        "breakfast": {"line": "Ecco la chiave. La camera è al secondo piano.", "choices": [
+          {"label": "Grazie. A che ora è la colazione?", "target": "done"},
+          {"label": "Grazie. A che ora è la cena?", "target": "wrong-meal"}
+        ]},
+        "wrong-stay": {"line": "Una notte soltanto?", "choices": [], "result": "miss"},
+        "wrong-meal": {"line": "Vuole sapere l’orario della cena o della colazione?", "choices": [], "result": "miss"},
+        "done": {"line": "La colazione è dalle sette alle dieci, al piano terra.", "choices": [], "result": "success"}
+      },
+      "results": {
+        "miss": {"ru": "У тебя бронь на due notti, две ночи. Colazione — завтрак, cena — ужин.", "pl": "Masz rezerwację na due notti, czyli dwie noce. Colazione to śniadanie, a cena to kolacja.", "en": "Your reservation is for due notti, two nights. Colazione is breakfast, and cena is dinner."},
+        "success": {"ru": "Ты заселился на две ночи. Завтрак с семи до десяти на первом этаже.", "pl": "Masz pokój na dwie noce. Śniadanie jest od siódmej do dziesiątej na parterze.", "en": "You’ve checked in for two nights. Breakfast is from seven to ten on the ground floor."}
+      }
+    },
+    "doctor-symptom-roleplay": {
+      "prompt": {"ru": "Скажи врачу, что со вчерашнего дня болит голова, а температуры нет.", "pl": "Powiedz lekarzowi, że od wczoraj boli cię głowa i że nie masz gorączki.", "en": "Tell the doctor you’ve had a headache since yesterday and don’t have a fever."},
+      "nodes": {
+        "start": {"line": "Buongiorno. Come si sente?", "choices": [
+          {"label": "Ho mal di gola da ieri.", "target": "wrong-symptom"},
+          {"label": "Ho mal di testa da ieri.", "target": "fever"}
+        ]},
+        "fever": {"line": "Capisco. Ha la febbre?", "choices": [
+          {"label": "Sì, ho la febbre.", "target": "wrong-fever"},
+          {"label": "No, non ho la febbre.", "target": "done"}
+        ]},
+        "wrong-symptom": {"line": "Ha mal di gola o mal di testa?", "choices": [], "result": "miss"},
+        "wrong-fever": {"line": "Ha detto che ha la febbre?", "choices": [], "result": "miss"},
+        "done": {"line": "Va bene, grazie. Mi racconti qualcosa di più.", "choices": [], "result": "success"}
+      },
+      "results": {
+        "miss": {"ru": "Mal di testa — головная боль. Non ho la febbre значит «У меня нет температуры».", "pl": "Mal di testa to ból głowy. Non ho la febbre znaczy „Nie mam gorączki”.", "en": "Mal di testa is a headache. Non ho la febbre means ‘I don’t have a fever’."},
+        "success": {"ru": "Ты назвал симптом, уточнил, когда он появился, и ответил на вопрос о температуре.", "pl": "Udało ci się opisać objaw, powiedzieć, od kiedy trwa, i odpowiedzieć na pytanie o gorączkę.", "en": "You described the symptom, said when it started, and answered the question about fever."}
+      }
+    },
     "directions-museum-roleplay": {
       "prompt": {"ru": "Спроси прохожего, где музей, и уточни, куда повернуть у светофора.", "pl": "Zapytaj przechodnia, gdzie jest muzeum, i upewnij się, w którą stronę skręcić przy światłach.", "en": "Ask a passer-by where the museum is and confirm which way to turn at the lights."},
       "nodes": {
