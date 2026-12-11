@@ -3,7 +3,7 @@
 {% block content %}
 <div class="lesson-shell review-screen spanish-review-screen">
   {% url 'practice-hub' as practice_url %}
-  {% include "partials/practice_screen_header.html" with title=ui.review_title icon="repeat" back_url=practice_url back_label=ui.to_practice only %}
+  {% include "partials/practice_screen_header.html" with title=ui.review_title icon="repeat" back_url=practice_url|add:"?view=reviews" back_label=ui.to_practice only %}
   <section class="card lesson-workspace">
     {% if sync_error %}<p role="alert" class="form-error">{{ ui.sync_error }}</p>{% endif %}
     {% if ready %}

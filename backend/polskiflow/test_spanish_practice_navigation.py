@@ -27,6 +27,7 @@ class SpanishPracticeNavigationTests(TestCase):
         auth.start()
         self.client.cookies[ACCESS_COOKIE] = "es"
         self.practice = reverse("practice-hub")
+        self.reviews = self.practice + "?view=reviews"
         self.cafe = reverse("spanish-cafe-pilot")
         self.intro = reverse("spanish-introductions-pilot")
 
@@ -39,7 +40,7 @@ class SpanishPracticeNavigationTests(TestCase):
     def test_due_review_gets_one_primary_action_and_other_phrases_are_disclosed(self):
         self.save(self.cafe, self.intro)
         with patch("polskiflow.spanish_pilot.timezone.localdate", return_value=DUE):
-            response = self.client.get(self.practice)
+            response = self.client.get(self.reviews)
         self.assertContains(response, f'href="{self.cafe}?phase=review" data-spanish-review-start', count=1)
         self.assertContains(response, f'href="{self.intro}?phase=review"', count=1)
         self.assertContains(response, '<details class="exercise-support spanish-practice-disclosure">')
@@ -72,17 +73,18 @@ class SpanishPracticeNavigationTests(TestCase):
     def test_from_practice_review_returns_to_updated_queue(self):
         self.save(self.cafe, self.intro)
         with patch("polskiflow.spanish_pilot.timezone.localdate", return_value=DUE):
-            queue = self.client.get(self.practice)
+            queue = self.client.get(self.reviews)
             self.assertEqual(len(queue.context["study_state"]["due_lessons"]), 2)
             review_url = queue.context["study_state"]["due_lessons"][0]["review_url"]
             self.assertEqual(review_url, self.cafe + "?phase=review")
             review = self.client.get(review_url)
             self.assertContains(review, 'href="/practice/" class="nav-link active" aria-current="true"')
             self.assertContains(review, 'aria-label="К практике"')
+            self.assertContains(review, 'href="/practice/?view=reviews"')
             self.assertContains(review, 'value="reviewed"')
             self.assertNotContains(review, "data-spanish-finish-draft")
             done = self.client.post(review_url, {"action": "reviewed"}, follow=True)
-            self.assertRedirects(done, self.practice)
+            self.assertRedirects(done, self.reviews)
             self.assertEqual([x["id"] for x in done.context["study_state"]["due_lessons"]], ["introductions"])
             self.assertEqual(done.context["study_state"]["upcoming_lessons"][0]["due"], NEXT_DUE)
             last_url = done.context["study_state"]["due_lessons"][0]["review_url"]
@@ -95,7 +97,7 @@ class SpanishPracticeNavigationTests(TestCase):
         with patch("polskiflow.spanish_pilot.timezone.localdate", return_value=SAVED):
             self.assertEqual(self.client.post(path, {"action": "save"}).status_code, 400)
             self.client.post(self.cafe + "?phase=write", {"action": "finish"})
-            queue = self.client.get(self.practice)
+            queue = self.client.get(self.reviews)
             self.assertContains(queue, "Сохранить фразу из пройденного урока")
             self.assertEqual([x["id"] for x in queue.context["study_state"]["phrases_to_save"]], ["cafe"])
             phrase = self.client.get(path)
@@ -104,7 +106,7 @@ class SpanishPracticeNavigationTests(TestCase):
             self.assertNotContains(phrase, 'name="answer"')
             self.assertNotContains(phrase, "data-spanish-finish-draft")
             saved = self.client.post(path, {"action": "save"}, follow=True)
-            self.assertRedirects(saved, self.practice)
+            self.assertRedirects(saved, self.reviews)
             self.assertEqual(saved.context["study_state"]["phrases_to_save"], [])
             self.assertEqual([x["id"] for x in saved.context["study_state"]["upcoming_lessons"]], ["cafe"])
 
@@ -175,7 +177,7 @@ class SpanishPracticeNavigationTests(TestCase):
                 self.assertContains(review, 'value="review_hard"')
                 next_due = today + timedelta(days=days)
                 result = self.client.post(path, {"action": action}, follow=True)
-                self.assertRedirects(result, self.practice)
+                self.assertRedirects(result, self.reviews)
                 self.assertEqual(result.context["study_state"]["upcoming_lessons"][0]["due"], next_due)
                 self.assertEqual(self.client.post(path, {"action": action}).status_code, 400)
                 today = next_due
@@ -195,7 +197,7 @@ class SpanishPracticeNavigationTests(TestCase):
         with patch("polskiflow.spanish_pilot.timezone.localdate", return_value=DUE):
             self.assertContains(self.client.get(path), 'value="reviewed"')
             self.assertEqual(self.client.post(path, {"action": "review_hard"}).status_code, 400)
-            self.assertRedirects(self.client.post(path, {"action": "reviewed"}), self.practice)
+            self.assertRedirects(self.client.post(path, {"action": "reviewed"}), self.reviews)
 
     @override_settings(SPANISH_SPACED_REVIEW_ENABLED=True, STUDY_ACCOUNT_SYNC_ENABLED=True,
                        SUPABASE_URL="https://example.test", SUPABASE_ANON_KEY="fixture")
@@ -213,6 +215,6 @@ class SpanishPracticeNavigationTests(TestCase):
             self.assertContains(failed, 'value="review_recalled"', status_code=503)
             self.assertFalse(any(name.startswith("lingoflow_es_study") for name in failed.cookies))
             finished = self.client.post(path, {"action": "review_recalled"})
-            self.assertRedirects(finished, self.practice, fetch_redirect_response=False)
+            self.assertRedirects(finished, self.reviews, fetch_redirect_response=False)
             review.assert_called_with("es", "00000000-0000-4000-8000-000000000001", "es",
                                       "cafe", DUE, rating="recalled")

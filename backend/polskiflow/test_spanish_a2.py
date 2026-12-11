@@ -133,7 +133,7 @@ class SpanishA2Tests(TestCase):
                     self.assertContains(self.client.get(path + "?phase=done"), 'value="save"')
                     self.assertRedirects(self.client.post(path + "?phase=done", {"action": "save"}),
                                          path + "?phase=done")
-                    practice = self.client.get(reverse("practice-hub"))
+                    practice = self.client.get(reverse("practice-hub"), {"view": "reviews"})
                     upcoming = practice.context["study_state"]["upcoming_lessons"]
                     self.assertTrue(any(x["id"] == study_id and x["due"] == TOMORROW for x in upcoming))
                     self.assertContains(practice, f'href="{path}?phase=review"')

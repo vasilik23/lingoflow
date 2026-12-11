@@ -103,7 +103,7 @@ def review_reading_vocab(request, reading_id, index):
     vkey = reading_vocab_key(reading_id, index)
     due, reviewed, _ = _vocab_effective_state(vkey, local, remote)
     if due is None:
-        return redirect("practice-hub")
+        return redirect(reverse("practice-hub") + "?view=reviews")
     today = timezone.localdate()
     ready = due <= today
     ui = ui_copy()

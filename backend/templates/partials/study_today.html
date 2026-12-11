@@ -2,7 +2,7 @@
 {% for url in study_state.audio_prefetch %}<span data-pwa-audio-url="{{ url }}" hidden></span>{% endfor %}
 {% url 'learn-hub' as lessons_url %}
 {% url 'practice-hub' as practice_url %}
-{% with copy=study_mode.copy lesson=study_state.next_lesson due=study_state.due_lessons.0 exercise=study_state.next_interactive %}
+{% with copy=study_mode.copy lesson=study_state.next_lesson due=study_state.due_lessons.0 exercise=study_state.next_interactive adaptation=study_state.adaptive_recommendation %}
 <section class="card study-today-card today-focus-card">
   {% if study_state.unavailable %}
     <p role="status" class="data-notice">{{ copy.learn_progress_unavailable }}</p>
@@ -40,6 +40,9 @@
     {% elif exercise.progress_label %}
       <p class="muted study-today-hint">{{ exercise.progress_label }}</p>
     {% endif %}
+    {% if adaptation and adaptation.url == exercise.url %}
+      <p class="muted study-today-hint" data-study-adaptive-plan data-adaptive-kind="{{ adaptation.kind }}">{{ adaptation.reason }}</p>
+    {% endif %}
   {% else %}
     <h2>{% if study_state.preferred_level %}{{ copy.level_done }}{% else %}{{ copy.all_done }}{% endif %}</h2>
     <a class="primary-button" data-study-today-primary href="{{ lessons_url }}">{{ copy.back_to_lessons }} {% include 'components/icon.html' with name='arrow' %}</a>
@@ -66,7 +69,8 @@
       {% include 'components/icon.html' with name='chevron' %}
     </a>
   {% endif %}
-  {% if study_state.adaptive_recommendation %}
+  {% if adaptation %}
+    {% if due or lesson or not exercise or adaptation.url != exercise.url %}
     <aside class="adaptive-plan-banner" data-study-adaptive-plan data-adaptive-kind="{{ study_state.adaptive_recommendation.kind }}" aria-label="{{ study_state.adaptive_recommendation.badge }}">
       <div class="adaptive-plan-copy">
         <span class="adaptive-plan-badge">{{ study_state.adaptive_recommendation.badge }}</span>
@@ -74,6 +78,7 @@
       </div>
       <a class="compact-button secondary" href="{{ study_state.adaptive_recommendation.url }}">{{ study_state.adaptive_recommendation.cta }}</a>
     </aside>
+    {% endif %}
   {% endif %}
   {% if study_state.progress_summary or not due and study_state.upcoming_lessons %}
     <footer class="study-today-meta">

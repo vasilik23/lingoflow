@@ -247,11 +247,11 @@ class SpanishInteractivePracticeTests(TestCase):
 
     @override_settings(STUDY_ACCOUNT_SYNC_ENABLED=True, SUPABASE_URL="https://project.invalid",
                        SUPABASE_ANON_KEY="test-key")
-    def test_due_review_stays_first_and_standalone_does_not_read_account_progress(self):
+    def test_explicit_review_tab_and_standalone_does_not_read_account_progress(self):
         with patch("polskiflow.study_review_store.load_study_rows", return_value={
             "cafe": StudyRow("cafe", completed_on=date(2026, 12, 1), due_on=date(2026, 12, 2)),
         }) as load:
-            practice = self.client.get(reverse("practice-hub"))
+            practice = self.client.get(reverse("practice-hub"), {"view": "reviews"})
             self.assertContains(practice, 'id="study-due-title"')
             self.assertContains(practice, 'href="?view=reviews" aria-current="page"')
             self.assertNotContains(practice, 'id="spanish-interactive"')

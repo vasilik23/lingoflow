@@ -268,7 +268,7 @@ class SpanishInteractiveProgressTests(TestCase):
             self.assertContains(ref_page, "✓ Сохранено")
             self.assertContains(ref_page, 'aria-pressed="true" data-vocab-toggle="1"')
 
-            practice = self.client.get(reverse("practice-hub"))
+            practice = self.client.get(reverse("practice-hub"), {"view": "reviews"})
             self.assertEqual(practice.context["study_state"]["completed_count"], 0)
             self.assertEqual(practice.context["study_state"]["total_lessons"], 35)
             self.assertEqual([x["id"] for x in practice.context["study_state"]["upcoming_lessons"]], ["vocab-cafe-1"])
@@ -303,7 +303,7 @@ class SpanishInteractiveProgressTests(TestCase):
 
                 next_due = today + timedelta(days=days)
                 after = self.client.post(review_url, {"action": action}, follow=True)
-                self.assertRedirects(after, reverse("practice-hub"))
+                self.assertRedirects(after, reverse("practice-hub") + "?view=reviews")
                 self.assertEqual(after.context["study_state"]["due_lessons"], [])
                 self.assertEqual(after.context["study_state"]["upcoming_lessons"][0]["due"], next_due)
                 self.assertEqual(after.context["study_state"]["completed_count"], 0)
@@ -358,7 +358,7 @@ class SpanishInteractiveProgressTests(TestCase):
             due_day = DAY + timedelta(days=1)
             with patch("polskiflow.spanish_pilot.timezone.localdate", return_value=due_day):
                 res = fresh.post(review_url, {"action": "review_recalled"})
-                self.assertRedirects(res, reverse("practice-hub"), fetch_redirect_response=False)
+                self.assertRedirects(res, reverse("practice-hub") + "?view=reviews", fetch_redirect_response=False)
                 review_mock.assert_called_once_with("es", OWNER, "es", vkey, due_day, rating="recalled")
 
             # Unsave clears remote schedule via PATCH helper.

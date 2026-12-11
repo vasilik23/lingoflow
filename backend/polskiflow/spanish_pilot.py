@@ -568,7 +568,7 @@ def _spanish_mission(request, lesson):
             suffix = f"#finished-{receipt}" if re.fullmatch(r"[a-f0-9]{32}", receipt) else ""
             return _write_local(redirect(_url(lesson, "done") + suffix), owner_key, local)
         if action == "save" and action_phase == "done" and (completed_on or due):
-            destination = redirect("practice-hub") if practice_review else _go(lesson, "done")
+            destination = redirect(reverse("practice-hub") + "?view=reviews") if practice_review else _go(lesson, "done")
             if due is not None:
                 return destination
             saved = save_study_phrase(*key, lesson.id, today) if remote is not None else None
@@ -595,7 +595,7 @@ def _spanish_mission(request, lesson):
             due = saved.due_on if saved else today + timedelta(days=_next_review_days(rating, due, last_reviewed_on))
             reviewed = saved.last_reviewed_on if saved else today
             local[lesson.id] = LocalStudy("done", completed_on or today, due, last_reviewed_on=reviewed)
-            destination = redirect("practice-hub") if practice_review else _go(lesson, "done")
+            destination = redirect(reverse("practice-hub") + "?view=reviews") if practice_review else _go(lesson, "done")
             return _write_local(destination, owner_key, local)
         return HttpResponseBadRequest(ui_copy()["sync_error"])
 
@@ -769,7 +769,7 @@ def finish_vocab_review(request, owner_key, vocab_local, remote, key, vkey, due,
         return None
     next_due = saved.due_on if saved else today + timedelta(days=_next_review_days(rating, due, last_reviewed))
     vocab_local[vkey] = LocalVocab(next_due, saved.last_reviewed_on if saved else today)
-    return _write_vocab_local(redirect("practice-hub"), owner_key, vocab_local)
+    return _write_vocab_local(redirect(reverse("practice-hub") + "?view=reviews"), owner_key, vocab_local)
 
 
 def _completion_followup(request, lesson):

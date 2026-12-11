@@ -8,7 +8,8 @@
 <div class="lesson-shell spanish-lesson lesson-session{% if phase == "review" or practice_review or review_ready %} review-screen spanish-review-screen{% elif compact_lesson_start %} spanish-lesson-start{% elif compact_writing %} spanish-writing-step{% elif compact_completion %} spanish-lesson-result{% endif %}">
   {% if phase == "review" or practice_review or review_ready %}
     {% if practice_review %}
-      {% url 'practice-hub' as review_back_url %}
+      {% url 'practice-hub' as practice_url %}
+      {% firstof practice_url|add:'?view=reviews' as review_back_url %}
       {% firstof ui.to_practice as review_back_label %}
     {% elif study_mode.selected.code == 'es' %}
       {% firstof study_learn_url as review_back_url %}
@@ -24,7 +25,7 @@
     {% include "partials/practice_screen_header.html" with title=labels.title title_id="cafe-title" eyebrow=ui.lesson_title icon="speak" back_url=study_learn_url back_label=ui.back only %}
   {% else %}
   <header class="lesson-header">
-    <a class="back-button" href="{% if practice_review %}{% url 'practice-hub' %}{% elif study_mode.selected.code == 'es' %}{{ study_learn_url }}{% else %}{% url 'home' %}{% endif %}" aria-label="{% if practice_review %}{{ ui.to_practice }}{% elif study_mode.selected.code == 'es' %}{{ ui.back }}{% else %}{% translate 'Вернуться к польскому' %}{% endif %}">{% include 'components/icon.html' with name='back' %}</a>
+    <a class="back-button" href="{% if practice_review %}{% url 'practice-hub' %}?view=reviews{% elif study_mode.selected.code == 'es' %}{{ study_learn_url }}{% else %}{% url 'home' %}{% endif %}" aria-label="{% if practice_review %}{{ ui.to_practice }}{% elif study_mode.selected.code == 'es' %}{{ ui.back }}{% else %}{% translate 'Вернуться к польскому' %}{% endif %}">{% include 'components/icon.html' with name='back' %}</a>
     {% if study_mode.selected.code == "es" and open_to_learners %}
       {% include "partials/study_course_badge.html" with level=lesson.level label=ui.lesson_title %}
     {% else %}
