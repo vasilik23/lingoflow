@@ -1,0 +1,3 @@
+.trial-next { display: grid; gap: var(--ui-gap-small); padding: .75rem; border-radius: var(--radius-control); background: var(--primary-soft); overflow-wrap: anywhere; }
+.trial-next > * { min-width: 0; margin: 0; }
+.trial-next h3 { font-size: 1rem; line-height: 1.3; }

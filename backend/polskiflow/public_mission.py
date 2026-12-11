@@ -4,6 +4,7 @@ from django.core import signing
 from django.shortcuts import render
 
 from polskiflow.public_demo_store import load_demo_lesson
+from polskiflow.public_trial_next import trial_next
 
 COPY = {
     "ru": {
@@ -136,5 +137,7 @@ def meeting_mission(request):
         "mission": copy, "step": step, "feedback": copy.get(RESUME_FEEDBACK.get(step)),
         "next_lesson": load_demo_lesson("B1", lesson_id="b1work-grammar") if step == 3 else None,
         "listening_transcript": LISTENING_TRANSCRIPT if step == 3 else None,
+        "trial_next": trial_next(getattr(request, "LANGUAGE_CODE", "ru"), "B1")
+        if step == 3 and not request.supabase_user else None,
         "options": QUESTIONS[step] if step < len(QUESTIONS) else (),
     }, status=status)

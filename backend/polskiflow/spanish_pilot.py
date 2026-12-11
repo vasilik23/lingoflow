@@ -19,6 +19,7 @@ from django.views.decorators.cache import never_cache
 from django.views.decorators.http import require_POST, require_http_methods
 
 from polskiflow.auth_views import require_browser_user
+from polskiflow.public_trial_next import trial_next
 from polskiflow.spanish_lessons import (
     BY_ID, CAFE, LESSONS, answer_feedback, interface_language, progress_summary, ui_copy,
 )
@@ -919,6 +920,7 @@ def spanish_guest_demo(request):
         "result": "correct" if passed else "wrong" if answer in valid_answers else "",
         "answer_feedback": answer_feedback(CAFE, "start") if passed else "",
         "phrase_builder": phrase_builder_context(CAFE.id, standalone=True) if passed else None,
+        "trial_next": trial_next(interface_language(), "es") if passed and not request.supabase_user else None,
         "continue_url": _url(CAFE, "write") if passed else _url(CAFE),
     })
     response["X-Robots-Tag"] = "noindex, nofollow"
