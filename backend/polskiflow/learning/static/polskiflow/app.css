@@ -38,6 +38,7 @@
   --ui-gap-small: .5rem;
   --ui-gap: .75rem;
   --ui-gap-large: 1.25rem;
+  --practice-tile-gap: .65rem;
   --ui-section-title: 1.25rem;
   --ui-screen-title: clamp(1.3rem, 3.8vw, 2rem);
   --ui-supporting-text: .875rem;
@@ -1298,7 +1299,7 @@ button:disabled { cursor: not-allowed; }
 /* Fit tracks to their content area, not to the viewport or a fixed tile count. */
 .practice-quick-links {
   display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17.5rem), 1fr));
-  gap: .65rem; margin-bottom: 1rem;
+  gap: var(--practice-tile-gap); margin-bottom: 1rem;
 }
 .practice-quick-links a { display: flex; align-items: center; gap: .6rem; min-width: 0; min-height: 3.5rem; padding: .75rem; border: 1px solid var(--line); border-radius: .9rem; background: var(--surface); color: var(--text); font-size: .9rem; font-weight: 700; line-height: 1.4; text-decoration: none; overflow-wrap: anywhere; }
 .practice-quick-links a:hover { border-color: var(--primary); background: var(--primary-soft); }
@@ -2161,7 +2162,9 @@ section.run-review > h2, .run-review-source > h2 { font-size: 1.1rem; }
   .lesson-tools-disclosure .content-tools-toggle { transition: none; }
 }
 
-.practice-design .practice-focus-row { margin-block: .75rem; }
+.practice-design :is(#daily-review > .practice-quick-links, .practice-focus-row) {
+  margin-block: 0 var(--practice-tile-gap);
+}
 
 /* Make the result and the next step fit naturally at phone widths. */
 .lesson-completion-card {
@@ -2344,7 +2347,7 @@ section.run-review > h2, .run-review-source > h2 { font-size: 1.1rem; }
 .exam-utility .content-tools-toggle .ui-icon { width: 1rem; height: 1rem; transform: rotate(90deg); }
 .exam-utility-body { padding: .85rem; border-top: 1px solid var(--line); }
 .exam-utility .exam-source-note { margin-bottom: 0; }
-.exam-results-panel { margin-top: 1.25rem; }
+.exam-results-panel .exam-section-heading .eyebrow { margin: 0; }
 .exam-preference { margin: .55rem 0 .85rem; scroll-margin-top: .5rem; }
 .exam-preference .exam-preference-switch {
   display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center;
