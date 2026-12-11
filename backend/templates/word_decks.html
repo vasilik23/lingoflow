@@ -13,6 +13,7 @@
       <header class="word-deck-header">
         <p class="eyebrow">{{ course_name }} · {{ selected_level }}</p>
         <h2>{{ deck_title }}</h2>
+        {% if scope_note %}<p class="muted" data-word-scope>{{ scope_note }}</p>{% endif %}
       </header>
       <nav class="practice-section-nav" aria-label="{{ labels.title }}">
         <a href="{{ deck_url }}" aria-current="page">{{ labels.flashcards }}</a>
@@ -42,6 +43,7 @@
       <header class="word-deck-header">
         <p class="eyebrow">{{ course_name }}</p>
         <p class="muted">{{ labels.intro }}</p>
+        {% if scope_note %}<p class="muted" data-word-scope>{{ scope_note }}</p>{% endif %}
       </header>
       <nav class="practice-section-nav" aria-label="{{ labels.level }}">
         {% for level in levels %}<a href="{{ level.url }}"{% if selected_level == level.label %} aria-current="page"{% endif %}>{{ level.label }}</a>{% endfor %}
