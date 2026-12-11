@@ -56,6 +56,13 @@ PHRASES = {
         "У меня со вчерашнего дня болит голова.", "Od wczoraj boli mnie głowa.",
         "I’ve had a headache since yesterday.",
     )),
+    "introductions-name-phrase": PhraseCard("Mi chiamo Anna e abito a Roma.", (
+        "Меня зовут Анна, и я живу в Риме.", "Mam na imię Anna i mieszkam w Rzymie.",
+        "My name is Anna and I live in Rome.",
+    )),
+    "daily-routine-time-phrase": PhraseCard("Faccio colazione alle sette.", (
+        "Я завтракаю в семь.", "Jem śniadanie o siódmej.", "I have breakfast at seven.",
+    )),
 }
 
 

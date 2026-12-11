@@ -83,7 +83,7 @@ required.
 
 An eligible learner opts in through **Profile → Study language → Italian A1 ·
 Pilot**, keeping the interface language. **Today** resumes the next incomplete
-activity, **Learn** lists all 29, and **Practice** lists listening, phrase
+activity, **Learn** lists all 39, and **Practice** lists listening, phrase
 assembly, and branching roleplays. **Profile → Progress** shows completed
 pilot activities and dates.
 Existing `/learn/italian-pilot/` links remain available on a standalone basis
@@ -111,14 +111,17 @@ reading a route to building and writing a question, then checking the turn in a
 dialogue. The hotel topic covers checking in and asking about breakfast.
 The doctor topic covers reading an appointment and describing a symptom
 and its onset. Both lead from reading through phrase assembly and writing
-to a branching dialogue. The directions, hotel and doctor topics also have a
-listening gap to reinforce the turn, breakfast start time and symptom onset.
+to a branching dialogue. Every topic now includes listening with normal and
+slow recordings. Station and market listening check the platform number and a
+quantity. Introductions and My day each move through a short text with a
+comprehension question, a listening gap, phrase assembly and a dialogue.
+For these two topics the reading is the lesson that the three drills build on.
 The [Piper Paola voice](https://huggingface.co/rhasspy/piper-voices/blob/6b9cfaa/it/it_IT/paola/medium/MODEL_CARD)
 reads the same Italian sentence in both versions. The normal MP3 uses the
 synthesizer’s default pace. FFmpeg `atempo=0.8` creates the slower version
-while preserving pitch. All six MP3s are bundled with the web static assets.
+while preserving pitch. The MP3s are bundled with the web static assets.
 
-Nine finished activities offer one phrase each for recall. Save a phrase from
+Eleven finished activities offer one phrase each for recall. Save a phrase from
 the activity and review it under Practice or via the due count on Today. The
 existing account-scoped store schedules the first review for tomorrow and
 returns successfully reviewed cards tomorrow; Italian does not use Spanish
@@ -126,7 +129,6 @@ adaptive intervals. No migration or native release is required. **Today** and **
 activity completion dates, using the shared rest-day rule and seven-day strip.
 Saving, repeating or reopening a phrase doesn't create a new completion day;
 the review store retains the most recent review, not a daily history.
-**Practice → A1 topic check** offers six situations covering the café,
-station, market, street directions, hotel, and doctor’s office. It grades complete attempts using the shared checkpoint
+**Practice → A1 topic check** offers eight situations, one per topic. It grades complete attempts using the shared checkpoint
 grader and links mistakes to the relevant activity. It is optional and
 repeatable; it does not save scores, award badges or affect progress.

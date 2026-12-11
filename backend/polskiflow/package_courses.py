@@ -103,7 +103,10 @@ class PackageCourse:
     @staticmethod
     def _validate_web_text(content, *, kind):
         fields = {"prompt", "answers", "explanation"}
-        if kind == "reading":
+        has_reading = kind == "reading" or (
+            kind == "lesson" and isinstance(content, dict) and "paragraphs" in content
+        )
+        if has_reading:
             fields.add("paragraphs")
         elif kind == "listening_gap":
             fields.update(("gap", "retry"))
@@ -116,7 +119,7 @@ class PackageCourse:
                 or any(not isinstance(text, str) or not text.strip() or len(text) > WEB_ANSWER_LIMIT
                        for text in answers)):
             raise CatalogError("Web text requires one to eight short accepted answers")
-        if kind == "reading":
+        if has_reading:
             paragraphs = content["paragraphs"]
             if (not isinstance(paragraphs, list) or not 1 <= len(paragraphs) <= 10
                     or any(not isinstance(text, str) or not text.strip() or len(text) > 1500

@@ -36,7 +36,10 @@
           {"activity_id": "station-ticket-phrase", "source_id": "station-ticket-request", "kind": "lesson", "mode": "quiz",
             "title": {"ru": "Попроси билет до Флоренции", "pl": "Poproś o bilet do Florencji", "en": "Ask for a ticket to Florence"}},
           {"activity_id": "station-ticket-dialogue", "source_id": "station-ticket-roleplay", "kind": "roleplay", "lesson_id": "station-ticket-phrase",
-            "title": {"ru": "Билет в одну сторону", "pl": "Bilet w jedną stronę", "en": "A one-way ticket"}}
+            "title": {"ru": "Билет в одну сторону", "pl": "Bilet w jedną stronę", "en": "A one-way ticket"}},
+          {"activity_id": "station-listening", "source_id": "station-listening-gap", "kind": "listening_gap", "lesson_id": "station-ticket-phrase",
+            "title": {"ru": "Услышь номер пути", "pl": "Usłysz numer toru", "en": "Listen for the platform number"},
+            "audio": {"normal": "polskiflow/audio/italian/a1/station-normal.mp3", "slow": "polskiflow/audio/italian/a1/station-slow.mp3"}}
         ]
       }, {
         "id": "market",
@@ -49,7 +52,10 @@
           {"activity_id": "market-card-request", "source_id": "market-card-writing", "kind": "lesson", "mode": "quiz",
             "title": {"ru": "Попроси оплатить картой", "pl": "Poproś o płatność kartą", "en": "Ask to pay by card"}},
           {"activity_id": "market-apples-dialogue", "source_id": "market-apples-roleplay", "kind": "roleplay", "lesson_id": "market-card-request",
-            "title": {"ru": "Купи яблоки и заплати картой", "pl": "Kup jabłka i zapłać kartą", "en": "Buy apples and pay by card"}}
+            "title": {"ru": "Купи яблоки и заплати картой", "pl": "Kup jabłka i zapłać kartą", "en": "Buy apples and pay by card"}},
+          {"activity_id": "market-listening", "source_id": "market-listening-gap", "kind": "listening_gap", "lesson_id": "market-card-request",
+            "title": {"ru": "Услышь, сколько яблок заказали", "pl": "Usłysz, ile jabłek zamówiono", "en": "Listen for the amount of apples"},
+            "audio": {"normal": "polskiflow/audio/italian/a1/market-normal.mp3", "slow": "polskiflow/audio/italian/a1/market-slow.mp3"}}
         ]
       }, {
         "id": "directions",
@@ -99,6 +105,34 @@
             "title": {"ru": "Услышь, когда появилась боль", "pl": "Usłysz, od kiedy boli głowa", "en": "Listen for when the headache started"},
             "audio": {"normal": "polskiflow/audio/italian/a1/doctor-normal.mp3", "slow": "polskiflow/audio/italian/a1/doctor-slow.mp3"}}
         ]
+      }, {
+        "id": "introductions",
+        "title": {"ru": "Знакомство", "pl": "Przedstawianie się", "en": "Introductions"},
+        "activities": [
+          {"activity_id": "reading-introductions", "source_id": "introductions-reading", "kind": "lesson", "mode": "quiz",
+            "title": {"ru": "Нина представляется", "pl": "Nina się przedstawia", "en": "Nina introduces herself"}},
+          {"activity_id": "introductions-listening", "source_id": "introductions-listening-gap", "kind": "listening_gap", "lesson_id": "reading-introductions",
+            "title": {"ru": "Услышь, где живёт Лука", "pl": "Usłysz, gdzie mieszka Luca", "en": "Listen for where Luca lives"},
+            "audio": {"normal": "polskiflow/audio/italian/a1/introductions-normal.mp3", "slow": "polskiflow/audio/italian/a1/introductions-slow.mp3"}},
+          {"activity_id": "introductions-name-phrase", "source_id": "introductions-name-order", "kind": "phrase_builder", "lesson_id": "reading-introductions",
+            "title": {"ru": "Представься и назови город", "pl": "Przedstaw się i podaj miasto", "en": "Introduce yourself and name your city"}},
+          {"activity_id": "introductions-dialogue", "source_id": "introductions-roleplay", "kind": "roleplay", "lesson_id": "reading-introductions",
+            "title": {"ru": "Познакомься с одногруппником", "pl": "Poznaj kolegę z kursu", "en": "Meet a classmate"}}
+        ]
+      }, {
+        "id": "daily-routine",
+        "title": {"ru": "Мой день", "pl": "Mój dzień", "en": "My day"},
+        "activities": [
+          {"activity_id": "reading-daily-routine", "source_id": "daily-routine-reading", "kind": "lesson", "mode": "quiz",
+            "title": {"ru": "Утро Лауры", "pl": "Poranek Laury", "en": "Laura’s morning"}},
+          {"activity_id": "daily-routine-listening", "source_id": "daily-routine-listening-gap", "kind": "listening_gap", "lesson_id": "reading-daily-routine",
+            "title": {"ru": "Услышь, во сколько выходят из дома", "pl": "Usłysz, o której ktoś wychodzi z domu", "en": "Listen for when someone leaves home"},
+            "audio": {"normal": "polskiflow/audio/italian/a1/daily-routine-normal.mp3", "slow": "polskiflow/audio/italian/a1/daily-routine-slow.mp3"}},
+          {"activity_id": "daily-routine-time-phrase", "source_id": "daily-routine-time-order", "kind": "phrase_builder", "lesson_id": "reading-daily-routine",
+            "title": {"ru": "Скажи, во сколько завтракаешь", "pl": "Powiedz, o której jesz śniadanie", "en": "Say what time you have breakfast"}},
+          {"activity_id": "daily-routine-dialogue", "source_id": "daily-routine-roleplay", "kind": "roleplay", "lesson_id": "reading-daily-routine",
+            "title": {"ru": "Расскажи о своём утре", "pl": "Opowiedz o swoim poranku", "en": "Talk about your morning"}}
+        ]
       }]
     }]
   },
@@ -117,6 +151,46 @@
     }
   },
   "web_text": {
+    "station-listening-gap": {
+      "prompt": {"ru": "Послушай и напиши номер пути цифрой или словом по-итальянски.", "pl": "Posłuchaj i wpisz numer toru cyfrą lub słownie po włosku.", "en": "Listen and write the platform number as a digit or in Italian."},
+      "gap": ["Il treno per Firenze parte dal binario ", "."],
+      "answers": ["quattro", "4"],
+      "retry": {"ru": "Послушай число после binario в обычном или медленном темпе.", "pl": "Posłuchaj liczby po binario w normalnym lub wolnym tempie.", "en": "Listen for the number after binario at either speed."},
+      "explanation": {"ru": "Il treno per Firenze parte dal binario quattro. Поезд во Флоренцию отправляется с четвёртого пути.", "pl": "Il treno per Firenze parte dal binario quattro. Pociąg do Florencji odjeżdża z toru czwartego.", "en": "Il treno per Firenze parte dal binario quattro. The train to Florence leaves from platform four."}
+    },
+    "market-listening-gap": {
+      "prompt": {"ru": "Послушай и напиши, сколько килограммов яблок заказали. Подойдёт цифра или слово по-итальянски.", "pl": "Posłuchaj i wpisz, ile kilogramów jabłek zamówiono. Użyj cyfry albo włoskiego słowa.", "en": "Listen and write how many kilos of apples were ordered. Use a digit or the Italian word."},
+      "gap": ["Vorrei ", " chili di mele, per favore."],
+      "answers": ["due", "2"],
+      "retry": {"ru": "Послушай число между vorrei и chili. Можно включить медленный темп.", "pl": "Posłuchaj liczby między vorrei a chili. Możesz włączyć wolne tempo.", "en": "Listen for the number between vorrei and chili. Try the slower recording."},
+      "explanation": {"ru": "Vorrei due chili di mele, per favore. «Мне два килограмма яблок, пожалуйста».", "pl": "Vorrei due chili di mele, per favore. „Poproszę dwa kilogramy jabłek”.", "en": "Vorrei due chili di mele, per favore. ‘I’d like two kilos of apples, please.’"}
+    },
+    "introductions-reading": {
+      "paragraphs": ["Ciao! Mi chiamo Nina. Sono di Cracovia, ma abito a Roma.", "Studio italiano. A lezione incontro Luca. Lui è di Torino."],
+      "prompt": {"ru": "В каком городе сейчас живёт Нина? Напиши только название по-итальянски.", "pl": "W którym mieście mieszka teraz Nina? Wpisz tylko włoską nazwę miasta.", "en": "Which city does Nina live in now? Write just the Italian city name."},
+      "answers": ["Roma", "a Roma"],
+      "explanation": {"ru": "Sono di Cracovia означает «я из Кракова». Abito a Roma означает «я живу в Риме».", "pl": "Sono di Cracovia znaczy „jestem z Krakowa”. Abito a Roma znaczy „mieszkam w Rzymie”.", "en": "Sono di Cracovia means ‘I’m from Krakow’. Abito a Roma means ‘I live in Rome’."}
+    },
+    "introductions-listening-gap": {
+      "prompt": {"ru": "Послушай и впиши город по-итальянски.", "pl": "Posłuchaj i wpisz włoską nazwę miasta.", "en": "Listen and type the city’s Italian name."},
+      "gap": ["Mi chiamo Luca e abito a ", "."],
+      "answers": ["Torino"],
+      "retry": {"ru": "Послушай название города после abito a. Можно выбрать медленный темп.", "pl": "Posłuchaj nazwy miasta po abito a. Możesz wybrać wolne tempo.", "en": "Listen for the city name after abito a. Try the slower recording."},
+      "explanation": {"ru": "Mi chiamo Luca e abito a Torino. «Меня зовут Лука, я живу в Турине».", "pl": "Mi chiamo Luca e abito a Torino. „Mam na imię Luca i mieszkam w Turynie”.", "en": "Mi chiamo Luca e abito a Torino. ‘My name is Luca and I live in Turin.’"}
+    },
+    "daily-routine-reading": {
+      "paragraphs": ["Ogni mattina Laura si alza alle sette. Fa colazione alle sette e mezza: beve un caffè e mangia del pane.", "Alle otto esce di casa. Va al lavoro in autobus."],
+      "prompt": {"ru": "Во сколько Лаура завтракает? Напиши время цифрами или по-итальянски.", "pl": "O której Laura je śniadanie? Wpisz godzinę cyframi lub po włosku.", "en": "What time does Laura have breakfast? Write the time in digits or in Italian."},
+      "answers": ["7:30", "07:30", "7.30", "sette e mezza", "alle sette e mezza"],
+      "explanation": {"ru": "Fa colazione alle sette e mezza. Лаура завтракает в половине восьмого.", "pl": "Fa colazione alle sette e mezza. Laura je śniadanie o wpół do ósmej.", "en": "Fa colazione alle sette e mezza. Laura has breakfast at half past seven."}
+    },
+    "daily-routine-listening-gap": {
+      "prompt": {"ru": "Послушай и впиши час цифрой или словом по-итальянски.", "pl": "Posłuchaj i wpisz godzinę cyfrą lub włoskim słowem.", "en": "Listen and write the hour as a digit or in Italian."},
+      "gap": ["Alle ", " esco di casa."],
+      "answers": ["otto", "8"],
+      "retry": {"ru": "Послушай начало фразы. Можно включить медленный темп.", "pl": "Posłuchaj początku zdania. Możesz włączyć wolne tempo.", "en": "Listen again to the start of the sentence. Try the slower recording."},
+      "explanation": {"ru": "Alle otto esco di casa. «Я выхожу из дома в восемь».", "pl": "Alle otto esco di casa. „Wychodzę z domu o ósmej”.", "en": "Alle otto esco di casa. ‘I leave home at eight.’"}
+    },
     "directions-listening-gap": {
       "prompt": {"ru": "Послушай и впиши пропущенное направление по-итальянски.", "pl": "Posłuchaj i wpisz po włosku brakujące słowo określające kierunek.", "en": "Listen and type the missing direction word in Italian."},
       "gap": ["Al semaforo giri a ", "."],
@@ -216,6 +290,20 @@
     }
   },
   "web_order": {
+    "introductions-name-order": {
+      "prompt": {"ru": "Собери фразу «Меня зовут Анна, и я живу в Риме».", "pl": "Ułóż zdanie „Mam na imię Anna i mieszkam w Rzymie”.", "en": "Build the sentence ‘My name is Anna and I live in Rome.’"},
+      "parts": ["abito a Roma.", "Mi chiamo", "e", "Anna"],
+      "order": [1, 3, 2, 0],
+      "retry": {"ru": "Начни с Mi chiamo, потом назови имя.", "pl": "Zacznij od Mi chiamo, a potem podaj imię.", "en": "Start with Mi chiamo, then give your name."},
+      "explanation": {"ru": "Mi chiamo Anna e abito a Roma. Abito a ставят перед названием города.", "pl": "Mi chiamo Anna e abito a Roma. Po abito a podaj nazwę miasta.", "en": "Mi chiamo Anna e abito a Roma. Put the city name after abito a."}
+    },
+    "daily-routine-time-order": {
+      "prompt": {"ru": "Собери фразу «Я завтракаю в семь».", "pl": "Ułóż zdanie „Jem śniadanie o siódmej”.", "en": "Build the sentence ‘I have breakfast at seven.’"},
+      "parts": ["alle sette.", "Faccio", "colazione"],
+      "order": [1, 2, 0],
+      "retry": {"ru": "Начни с Faccio colazione, а время поставь в конец.", "pl": "Zacznij od Faccio colazione, a godzinę podaj na końcu.", "en": "Start with Faccio colazione and put the time at the end."},
+      "explanation": {"ru": "Faccio colazione alle sette. Alle sette значит «в семь».", "pl": "Faccio colazione alle sette. Alle sette znaczy „o siódmej”.", "en": "Faccio colazione alle sette. Alle sette means ‘at seven’."}
+    },
     "hotel-reservation-order": {
       "prompt": {"ru": "Собери фразу «У меня бронь на две ночи».", "pl": "Ułóż zdanie „Mam rezerwację na dwie noce”.", "en": "Build the sentence ‘I have a reservation for two nights.’"},
       "parts": ["per due notti.", "Ho", "una prenotazione"],
@@ -253,6 +341,46 @@
     }
   },
   "web_dialogue": {
+    "introductions-roleplay": {
+      "prompt": {"ru": "Познакомься с одногруппником. Тебя зовут Элена, ты из Милана.", "pl": "Poznaj kolegę z kursu. Masz na imię Elena i jesteś z Mediolanu.", "en": "Meet a classmate. Your name is Elena, and you’re from Milan."},
+      "nodes": {
+        "start": {"line": "Ciao! Io sono Marco. Come ti chiami?", "choices": [
+          {"label": "Sono di Milano.", "target": "wrong-name"},
+          {"label": "Mi chiamo Elena. Piacere!", "target": "origin"}
+        ]},
+        "origin": {"line": "Piacere, Elena! Di dove sei?", "choices": [
+          {"label": "Sono di Milano.", "target": "done"},
+          {"label": "Sono di Bologna.", "target": "wrong-place"}
+        ]},
+        "wrong-name": {"line": "E come ti chiami?", "choices": [], "result": "miss"},
+        "wrong-place": {"line": "Di Bologna o di Milano?", "choices": [], "result": "miss"},
+        "done": {"line": "Che bello! Io sono di Bologna.", "choices": [], "result": "success"}
+      },
+      "results": {
+        "miss": {"ru": "Come ti chiami? спрашивает имя. Di dove sei? спрашивает, откуда ты.", "pl": "Come ti chiami? to pytanie o imię. Di dove sei? to pytanie o pochodzenie.", "en": "Come ti chiami? asks your name. Di dove sei? asks where you’re from."},
+        "success": {"ru": "Ты представился и сказал, что ты из Милана.", "pl": "Przedstawiłeś się i powiedziałeś, że jesteś z Mediolanu.", "en": "You introduced yourself and said you’re from Milan."}
+      }
+    },
+    "daily-routine-roleplay": {
+      "prompt": {"ru": "Расскажи о своём утре. Ты встаёшь в семь и выходишь из дома в восемь.", "pl": "Opowiedz o swoim poranku. Wstajesz o siódmej i wychodzisz z domu o ósmej.", "en": "Talk about your morning. You get up at seven and leave home at eight."},
+      "nodes": {
+        "start": {"line": "A che ora ti alzi la mattina?", "choices": [
+          {"label": "Mi alzo alle otto.", "target": "wrong-wake"},
+          {"label": "Mi alzo alle sette.", "target": "leave"}
+        ]},
+        "leave": {"line": "E a che ora esci di casa?", "choices": [
+          {"label": "Esco di casa alle sette.", "target": "wrong-leave"},
+          {"label": "Esco di casa alle otto.", "target": "done"}
+        ]},
+        "wrong-wake": {"line": "Alle otto? Pensavo alle sette.", "choices": [], "result": "miss"},
+        "wrong-leave": {"line": "Esci subito, alle sette?", "choices": [], "result": "miss"},
+        "done": {"line": "Capito! Io invece esco alle nove.", "choices": [], "result": "success"}
+      },
+      "results": {
+        "miss": {"ru": "Mi alzo — «я встаю», esco di casa — «я выхожу из дома». Сверь время каждого действия.", "pl": "Mi alzo znaczy „wstaję”, esco di casa — „wychodzę z domu”. Sprawdź godzinę każdej czynności.", "en": "Mi alzo means ‘I get up’ and esco di casa means ‘I leave home’. Check the time of each action."},
+        "success": {"ru": "Ты рассказал о своём утре: подъём в семь, выход из дома в восемь.", "pl": "Udało ci się opowiedzieć o poranku: wstajesz o siódmej i wychodzisz z domu o ósmej.", "en": "You described your morning: up at seven and out of the house at eight."}
+      }
+    },
     "hotel-check-in-roleplay": {
       "prompt": {"ru": "Сообщи, что у тебя бронь на две ночи, и спроси, во сколько завтрак.", "pl": "Powiedz, że masz rezerwację na dwie noce, i zapytaj, o której jest śniadanie.", "en": "Say you have a reservation for two nights and ask what time breakfast is."},
       "nodes": {
