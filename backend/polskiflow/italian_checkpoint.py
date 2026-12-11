@@ -12,15 +12,15 @@ from polskiflow.unit_checkpoints import grade_checkpoint
 
 
 _COPY = {
-    "ru": ("Проверка тем A1", "Шесть ситуаций из курса. Без таймера и без записи в прогресс.",
+    "ru": ("Проверка тем A1", "Восемь ситуаций из курса. Без таймера и без записи в прогресс.",
            "Проверить ответы", "Выбери один ответ в каждом вопросе.", "Твой результат",
            "Всё верно. Можно продолжать курс.", "Что стоит повторить", "Твой ответ", "Верный ответ",
            "К заданию", "Пройти ещё раз", "К практике", "Продолжить курс"),
-    "pl": ("Sprawdź tematy A1", "Sześć sytuacji z kursu. Bez limitu czasu i bez zapisu w postępach.",
+    "pl": ("Sprawdź tematy A1", "Osiem sytuacji z kursu. Bez limitu czasu i bez zapisu w postępach.",
            "Sprawdź odpowiedzi", "Wybierz po jednej odpowiedzi w każdym pytaniu.", "Twój wynik",
            "Wszystkie odpowiedzi są poprawne. Możesz kontynuować kurs.", "Co warto powtórzyć", "Twoja odpowiedź",
            "Poprawna odpowiedź", "Przejdź do zadania", "Spróbuj ponownie", "Wróć do ćwiczeń", "Kontynuuj kurs"),
-    "en": ("A1 topic check", "Six situations from the course. Untimed and not saved to progress.",
+    "en": ("A1 topic check", "Eight situations from the course. Untimed and not saved to progress.",
            "Check answers", "Choose one answer for each question.", "Your score",
            "All correct. You can continue the course.", "What to review", "Your answer", "Correct answer",
            "Open activity", "Try again", "Back to practice", "Continue course"),
@@ -81,6 +81,22 @@ _QUESTIONS = (
         ("At the doctor’s", "You’ve had a sore throat since yesterday. What do you tell the doctor?",
          "Mal di gola is a sore throat. Da ieri means ‘since yesterday’."),
     ), ("Ho mal di testa da ieri.", "Ho mal di gola da stamattina.", "Ho mal di gola da ieri."), 2),
+    ("reading-introductions", (
+        ("Знакомство", "Кьяра говорит: «Sono di Bari, ma abito a Genova.» Где она сейчас живёт?",
+         "Sono di Bari — «я из Бари». Abito a Genova — «я живу в Генуе»."),
+        ("Przedstawianie się", "Chiara mówi: „Sono di Bari, ma abito a Genova.” Gdzie teraz mieszka?",
+         "Sono di Bari znaczy „jestem z Bari”. Abito a Genova znaczy „mieszkam w Genui”."),
+        ("Introductions", "Chiara says ‘Sono di Bari, ma abito a Genova.’ Where does she live now?",
+         "Sono di Bari means ‘I’m from Bari’. Abito a Genova means ‘I live in Genoa’."),
+    ), ("A Bari.", "A Roma.", "A Genova."), 2),
+    ("daily-routine-dialogue", (
+        ("Мой день", "Томмазо говорит: «Mi alzo alle sei e faccio colazione alle sette.» Во сколько он встаёт?",
+         "Mi alzo — «я встаю». Alle sei — «в шесть»."),
+        ("Mój dzień", "Tommaso mówi: „Mi alzo alle sei e faccio colazione alle sette.” O której wstaje?",
+         "Mi alzo znaczy „wstaję”. Alle sei znaczy „o szóstej”."),
+        ("My day", "Tommaso says ‘Mi alzo alle sei e faccio colazione alle sette.’ What time does he get up?",
+         "Mi alzo means ‘I get up’. Alle sei means ‘at six’."),
+    ), ("Alle sette.", "Alle sei.", "Alle otto."), 1),
 )
 
 

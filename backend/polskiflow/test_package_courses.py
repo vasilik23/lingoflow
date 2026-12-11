@@ -306,7 +306,7 @@ class PackageCourseTests(TestCase):
 class WebPackageValidationTests(SimpleTestCase):
     def test_bad_web_content_cannot_be_loaded(self):
         for invalid in ("missing_source", "overlap", "empty_answers", "too_long", "missing_passage",
-                        "passage_on_quiz", "choice_only_reading"):
+                        "invalid_quiz_passage", "choice_only_reading"):
             with self.subTest(invalid=invalid):
                 payload = json.loads(_WEB_FIXTURE.read_text(encoding="utf-8"))
                 web = payload["web_text"]
@@ -320,8 +320,8 @@ class WebPackageValidationTests(SimpleTestCase):
                     web["sample-order"]["answers"] = ["x" * 161]
                 elif invalid == "missing_passage":
                     del web["sample-reading"]["paragraphs"]
-                elif invalid == "passage_on_quiz":
-                    web["sample-order"]["paragraphs"] = ["Extra"]
+                elif invalid == "invalid_quiz_passage":
+                    web["sample-order"]["paragraphs"] = [" "]
                 else:
                     del web["sample-reading"]
                     payload["choices"]["sample-reading"] = payload["choices"]["sample-greeting"]
