@@ -45,6 +45,26 @@ class SpanishA2Tests(TestCase):
         self.assertNotIn("name=", draft_tag)
         self.assertContains(page, 'data-phrase-builder')
 
+    def test_a1_writing_uses_optional_self_check_and_not_an_automatic_grade(self):
+        for locale, summary in (
+            ("ru", "Образец и самопроверка"),
+            ("pl", "Przykład i samodzielne sprawdzenie"),
+            ("en", "Example and self-check"),
+        ):
+            with self.subTest(locale=locale):
+                self.client.cookies["django_language"] = locale
+                lesson = BY_ID["cafe"]
+                page = self.client.get(reverse(lesson.route), {"phase": "write"})
+                self.assertContains(page, f"<summary>{summary}</summary>")
+                self.assertContains(page, '<details class="study-answer" data-spanish-writing-self-check>')
+                self.assertContains(page, f'<p lang="es">{lesson.answer}</p>')
+                check = page.context["writing_self_check"]
+                self.assertEqual(len(check["checks"]), 3)
+                for item in check["checks"]:
+                    self.assertContains(page, f"<li>{item}</li>", html=True)
+                self.assertContains(page, f'<p class="muted" id="cafe-draft-self-check">{check["note"]}</p>', html=True)
+                self.assertIn("cafe-draft-self-check", page.content.decode().split('<textarea id="cafe-draft"')[1].split(">")[0])
+
     def test_signed_in_spanish_lesson_starts_with_one_compact_header(self):
         for lesson_id in ("cafe", "a2-order-mixup", "b1-job-interview", "b2-budget-negotiation"):
             with self.subTest(lesson_id=lesson_id):

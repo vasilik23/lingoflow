@@ -19,7 +19,9 @@ from django.views.decorators.cache import never_cache
 from django.views.decorators.http import require_POST, require_http_methods
 
 from polskiflow.auth_views import require_browser_user
-from polskiflow.spanish_lessons import BY_ID, CAFE, LESSONS, answer_feedback, progress_summary, ui_copy
+from polskiflow.spanish_lessons import (
+    BY_ID, CAFE, LESSONS, answer_feedback, interface_language, progress_summary, ui_copy,
+)
 from polskiflow.domain.choice_answers import grade_choice
 from polskiflow.domain.today_activity import first_pending as _first_pending, mission_candidates
 from polskiflow.domain.lesson_continuation import next_mission_after
@@ -782,6 +784,25 @@ def _completion_followup(request, lesson):
     return {"practice_url": reverse("practice-hub")}
 
 
+_WRITING_SELF_CHECK = {
+    "ru": {
+        "note": "Приложение не оценивает черновик. Сравни свой вариант с примером: совпадать дословно не нужно.",
+        "title": "Образец и самопроверка",
+        "fallback": ("Понятно, чего ты хочешь или о чём сообщаешь?", "Проверь слова по образцу и перечитай фразу."),
+    },
+    "pl": {
+        "note": "Aplikacja nie ocenia szkicu. Porównaj z przykładem: nie musi brzmieć identycznie.",
+        "title": "Przykład i samodzielne sprawdzenie",
+        "fallback": ("Czy wiadomo, o co prosisz lub co chcesz przekazać?", "Porównaj słowa z przykładem i przeczytaj zdanie jeszcze raz."),
+    },
+    "en": {
+        "note": "The app doesn't grade this draft. Compare it with the example; it doesn't need to match word for word.",
+        "title": "Example and self-check",
+        "fallback": ("Is it clear what you're asking or telling someone?", "Check your words against the example and reread the sentence."),
+    },
+}
+
+
 def _render(
     request, lesson, phase, due, owner_key, *,
     account=False, passed_question="", practice_review=False, sync_error=False, status=200,
@@ -789,6 +810,13 @@ def _render(
 ):
     labels = lesson.localized()
     ui = ui_copy(lesson)
+    self_check = None
+    if phase == "write":
+        copy = _WRITING_SELF_CHECK.get(interface_language(), _WRITING_SELF_CHECK["ru"])
+        self_check = {
+            **copy,
+            "checks": labels["write_checklist"] or (labels["write_check"], *copy["fallback"]),
+        }
     question_key = "retry" if phase == "retry-again" else phase
     question_index = {"start": 0, "retry": 1}.get(question_key)
     review_ready = due is not None and due <= timezone.localdate()
@@ -835,6 +863,7 @@ def _render(
         "study_learn_url": learn_level_url(lesson.level),
         "compact_lesson_start": compact_lesson_start,
         "compact_writing": compact_writing,
+        "writing_self_check": self_check,
         "compact_completion": compact_completion,
         "phase": phase,
         "answer_feedback": answer_feedback(lesson, passed_question) if phase == "write" else "",
