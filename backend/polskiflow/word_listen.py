@@ -56,6 +56,18 @@ _ROUND_COPY = {
 }
 
 
+_SELF_CHECK_CONFIRMED = "self-confirmed"
+_SELF_CHECK_COPY = {
+    "ru": ("Мой перевод подходит", "По твоей оценке", "Совпало автоматически",
+           "Другой перевод может подойти. Если смысл тот же, отметь это сам."),
+    "pl": ("Moje tłumaczenie pasuje", "Według Twojej oceny", "Dopasowano automatycznie",
+           "Inne tłumaczenie może pasować. Jeśli ma to samo znaczenie, zaznacz to samodzielnie."),
+    "en": ("My translation fits", "Self-confirmed", "Automatically matched",
+           "Another translation may fit. If the meaning is the same, you can mark it yourself."),
+}
+_SELF_CHECK_KEYS = ("confirm", "count", "auto", "hint")
+
+
 def _labels(locale):
     return dict(zip(_KEYS, _LABELS.get(locale, _LABELS["en"]), strict=True))
 
@@ -86,7 +98,8 @@ def _load_round(token, batch_items, salt):
     except signing.BadSignature as error:
         raise Http404 from error
     if (not items or items != [item for item in batch_items if item in items]
-            or len(results) > len(items) or any(type(result) is not bool for result in results)):
+            or len(results) > len(items)
+            or any(type(result) is not bool and result != _SELF_CHECK_CONFIRMED for result in results)):
         raise Http404
     return items, results
 
@@ -181,7 +194,9 @@ def word_listen(request, course_id, level, topic):
     if request.method == "POST" and (not writing or pos > total):
         return HttpResponseNotAllowed(["GET", "HEAD"])
     labels = _labels(locale)
+    self_check_copy = dict(zip(_SELF_CHECK_KEYS, _SELF_CHECK_COPY[locale], strict=True))
     context.update(
+        self_check_copy=self_check_copy,
         listen=labels, deck_title=titles[index], selected_level=level.upper(),
         catalog_url=f"{reverse('word-decks')}?level={level}", position=pos,
         deck_url=_listen_url(course, level, topic, from_today=from_today, writing=writing, batch=batch),
@@ -195,9 +210,14 @@ def word_listen(request, course_id, level, topic):
         daily_scope=_DAILY_SCOPE[locale] if batch else "",
     )
     if round_token and pos > total:
-        missed = [item for item, correct in zip(item_numbers, round_results, strict=True) if not correct]
+        missed = [item for item, result in zip(item_numbers, round_results, strict=True) if result is False]
         score_label, retry_label = _ROUND_COPY[locale]
-        context.update(round_score=sum(round_results), round_score_label=score_label, round_retry_label=retry_label)
+        self_confirmed = round_results.count(_SELF_CHECK_CONFIRMED)
+        context.update(
+            round_score=round_results.count(True), round_self_confirmed=self_confirmed,
+            round_score_label=self_check_copy["auto"] if self_confirmed else score_label,
+            round_retry_label=retry_label,
+        )
         if missed:
             retry_token = signing.dumps([missed, []], salt=round_salt)
             context["round_retry_url"] = _listen_url(course, level, topic, from_today=True, writing=writing,
@@ -241,5 +261,11 @@ def word_listen(request, course_id, level, topic):
             next_token = signing.dumps([list(item_numbers), [*round_results, context["correct"]]], salt=round_salt)
             context["next_url"] = _listen_url(course, level, topic, pos=pos + 1, from_today=True,
                                               writing=writing, batch=batch, round_token=next_token)
+            if writing and not context["revealed"] and not context["correct"]:
+                # A learner may accept a semantically equivalent answer without changing the automatic score.
+                # The signed URL contains only the result category, never the typed answer.
+                self_token = signing.dumps([list(item_numbers), [*round_results, _SELF_CHECK_CONFIRMED]], salt=round_salt)
+                context["self_next_url"] = _listen_url(course, level, topic, pos=pos + 1, from_today=True,
+                                                       writing=True, batch=batch, round_token=self_token)
     context["writing"] = writing
     return render(request, "word_listen.html", context)
