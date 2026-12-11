@@ -38,6 +38,19 @@
           {"activity_id": "station-ticket-dialogue", "source_id": "station-ticket-roleplay", "kind": "roleplay", "lesson_id": "station-ticket-phrase",
             "title": {"ru": "Билет в одну сторону", "pl": "Bilet w jedną stronę", "en": "A one-way ticket"}}
         ]
+      }, {
+        "id": "market",
+        "title": {"ru": "Рынок", "pl": "Targ", "en": "Market"},
+        "activities": [
+          {"activity_id": "reading-market", "source_id": "market-reading", "kind": "reading",
+            "title": {"ru": "Яблоки на рынке", "pl": "Jabłka na targu", "en": "Apples at the market"}},
+          {"activity_id": "market-price-phrase", "source_id": "market-price-order", "kind": "phrase_builder", "lesson_id": "market-card-request",
+            "title": {"ru": "Спроси цену яблок", "pl": "Zapytaj o cenę jabłek", "en": "Ask how much apples cost"}},
+          {"activity_id": "market-card-request", "source_id": "market-card-writing", "kind": "lesson", "mode": "quiz",
+            "title": {"ru": "Попроси оплатить картой", "pl": "Poproś o płatność kartą", "en": "Ask to pay by card"}},
+          {"activity_id": "market-apples-dialogue", "source_id": "market-apples-roleplay", "kind": "roleplay", "lesson_id": "market-card-request",
+            "title": {"ru": "Купи яблоки и заплати картой", "pl": "Kup jabłka i zapłać kartą", "en": "Buy apples and pay by card"}}
+        ]
       }]
     }]
   },
@@ -73,6 +86,17 @@
       "answers": ["Un biglietto per Firenze, per favore", "Un biglietto per Firenze per favore", "Vorrei un biglietto per Firenze, per favore", "Vorrei un biglietto per Firenze per favore", "Per favore, un biglietto per Firenze", "Per favore un biglietto per Firenze", "Un biglietto per Firenze, per favore.", "Vorrei un biglietto per Firenze, per favore."],
       "explanation": {"ru": "Un biglietto per Firenze, per favore. В билете направление передаётся через per: per Firenze.", "pl": "Un biglietto per Firenze, per favore. Przy kierunku podróży używamy per: per Firenze.", "en": "Un biglietto per Firenze, per favore. Use per before the destination: per Firenze."}
     },
+    "market-card-writing": {
+      "prompt": {"ru": "Напиши по-итальянски: «Можно оплатить картой?»", "pl": "Napisz po włosku: „Czy mogę zapłacić kartą?”", "en": "Write in Italian: ‘Can I pay by card?’"},
+      "answers": ["Posso pagare con la carta?", "Posso pagare con la carta", "Posso pagare con carta?", "Posso pagare con carta", "Si può pagare con la carta?", "Si può pagare con la carta"],
+      "explanation": {"ru": "Posso pagare con la carta? Posso pagare — «могу оплатить», con la carta — «картой».", "pl": "Posso pagare con la carta? Posso pagare oznacza „mogę zapłacić”, a con la carta — „kartą”.", "en": "Posso pagare con la carta? Posso pagare means ‘can I pay,’ and con la carta means ‘by card.’"}
+    },
+    "market-reading": {
+      "paragraphs": ["Sabato mattina Luca va al mercato. Vuole comprare un po’ di frutta.", "Le mele costano tre euro al chilo. Luca prende un chilo di mele e due pere. Alla fine paga con la carta."],
+      "prompt": {"ru": "Сколько стоит килограмм яблок? Ответь цифрой или по-итальянски.", "pl": "Ile kosztuje kilogram jabłek? Odpowiedz cyfrą lub po włosku.", "en": "How much does a kilo of apples cost? Answer with a digit or in Italian."},
+      "answers": ["3", "tre", "3 euro", "tre euro", "3 €", "3€"],
+      "explanation": {"ru": "Le mele costano tre euro al chilo: яблоки стоят три евро за килограмм.", "pl": "Le mele costano tre euro al chilo: jabłka kosztują trzy euro za kilogram.", "en": "Le mele costano tre euro al chilo: apples cost three euros per kilo."}
+    },
     "sample-order": {
       "prompt": {"ru": "Как по-итальянски попросить кофе и сказать «пожалуйста»?", "pl": "Jak poprosisz po włosku o kawę i powiesz «proszę»?", "en": "How do you ask for a coffee and say ‘please’ in Italian?"},
       "answers": ["un caffè, per favore", "un caffè per favore", "per favore, un caffè"],
@@ -87,6 +111,13 @@
     }
   },
   "web_order": {
+    "market-price-order": {
+      "prompt": {"ru": "Собери вопрос «Сколько стоит килограмм яблок?»", "pl": "Ułóż pytanie „Ile kosztuje kilogram jabłek?”", "en": "Build the question ‘How much does a kilo of apples cost?’"},
+      "parts": ["di mele?", "un chilo", "Quanto costa"],
+      "order": [2, 1, 0],
+      "retry": {"ru": "Начни с Quanto costa: «Сколько стоит?»", "pl": "Zacznij od Quanto costa: „Ile kosztuje?”", "en": "Start with Quanto costa: ‘How much does it cost?’"},
+      "explanation": {"ru": "Quanto costa un chilo di mele? Un chilo di — килограмм чего-либо.", "pl": "Quanto costa un chilo di mele? Un chilo di oznacza kilogram czegoś.", "en": "Quanto costa un chilo di mele? Un chilo di means ‘a kilo of.’"}
+    },
     "sample-phrase": {
       "prompt": {"ru": "Собери фразу «Я бы хотел чай, пожалуйста».", "pl": "Ułóż zdanie «Poproszę herbatę».", "en": "Build ‘I would like a tea, please.’"},
       "parts": ["per favore.", "Vorrei", "un tè,"],
@@ -119,6 +150,31 @@
       "results": {
         "miss": {"ru": "Сверься с задачей: caffè — кофе, da portare via — с собой.", "pl": "Wróć do celu: caffè to kawa, a da portare via oznacza „na wynos”.", "en": "Check the goal: caffè is coffee; da portare via means ‘to go.’"},
         "success": {"ru": "Кофе заказан. Da portare via означает «с собой».", "pl": "Kawa zamówiona. Da portare via oznacza „na wynos”.", "en": "Coffee ordered. Da portare via means ‘to go.’"}
+      }
+    },
+    "market-apples-roleplay": {
+      "prompt": {"ru": "На рынке купи килограмм яблок и попроси оплатить картой.", "pl": "Na targu kup kilogram jabłek i poproś o płatność kartą.", "en": "At the market, buy a kilo of apples and ask to pay by card."},
+      "nodes": {
+        "start": {"line": "Buongiorno! Che cosa le do?", "choices": [
+          {"label": "Mezzo chilo di mele, per favore.", "target": "wrong-quantity"},
+          {"label": "Un chilo di mele, per favore.", "target": "pay"},
+          {"label": "Vorrei un chilo di mele, per favore.", "target": "card"}
+        ]},
+        "pay": {"line": "Ecco le mele. Sono tre euro. Come paga?", "choices": [
+          {"label": "Posso pagare con la carta?", "target": "done"},
+          {"label": "Pago in contanti.", "target": "wrong-payment"}
+        ]},
+        "card": {"line": "Sono tre euro. Paga con la carta o in contanti?", "choices": [
+          {"label": "In contanti, grazie.", "target": "wrong-payment"},
+          {"label": "Con la carta, grazie.", "target": "done"}
+        ]},
+        "wrong-quantity": {"line": "Mezzo chilo, non un chilo?", "choices": [], "result": "miss"},
+        "wrong-payment": {"line": "In contanti, non con la carta?", "choices": [], "result": "miss"},
+        "done": {"line": "Certo. Può avvicinare la carta qui.", "choices": [], "result": "success"}
+      },
+      "results": {
+        "miss": {"ru": "Un chilo — килограмм, mezzo chilo — полкило. Con la carta — картой, in contanti — наличными.", "pl": "Un chilo to kilogram, mezzo chilo to pół kilograma. Con la carta znaczy kartą, in contanti — gotówką.", "en": "Un chilo is a kilo; mezzo chilo is half a kilo. Con la carta means by card; in contanti means in cash."},
+        "success": {"ru": "У тебя килограмм яблок, и продавец принимает карту. Posso pagare con la carta? — «Можно оплатить картой?»", "pl": "Masz kilogram jabłek, a sprzedawca przyjmuje kartę. Posso pagare con la carta? to „Czy mogę zapłacić kartą?”", "en": "You have a kilo of apples, and the seller takes cards. Posso pagare con la carta? means ‘Can I pay by card?’"}
       }
     },
     "station-ticket-roleplay": {
