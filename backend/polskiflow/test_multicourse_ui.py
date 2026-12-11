@@ -31,8 +31,13 @@ class MulticourseUITests(TestCase):
 
     def test_spanish_reuses_course_badge_and_audio_control_row(self):
         self.sign_in("es")
-        for name in ("home", "learn-hub", "practice-hub", "profile"):
-            self.assertContains(self.client.get(reverse(name)), 'class="pill study-course-badge"', count=1)
+        home = self.client.get(reverse("home"))
+        self.assertContains(home, 'class="pill study-course-badge study-course-picker"', count=1)
+        self.assertContains(home, f'href="{reverse("study-language-preferences")}" data-study-course-picker', count=1)
+        for name in ("learn-hub", "practice-hub", "profile"):
+            page = self.client.get(reverse(name))
+            self.assertContains(page, 'class="pill study-course-badge"', count=1)
+            self.assertNotContains(page, 'data-study-course-picker')
         lesson = self.client.get(reverse("spanish-cafe-pilot"))
         self.assertContains(lesson, '<p class="eyebrow">Испанский A1</p>', html=True)
         self.assertNotContains(lesson, 'class="pill study-course-badge"')
@@ -58,7 +63,8 @@ class MulticourseUITests(TestCase):
     def test_polish_primary_daily_action_has_no_separate_duration_column(self):
         self.sign_in("pl")
         screen = self.client.get(reverse("home"))
-        self.assertContains(screen, 'class="pill study-course-badge"', count=1)
+        self.assertContains(screen, 'class="pill study-course-badge study-course-picker"', count=1)
+        self.assertContains(screen, f'href="{reverse("study-language-preferences")}" data-study-course-picker', count=1)
         self.assertContains(screen, 'class="compact-button daily-action"')
         self.assertNotContains(screen, "daily-action-duration")
         self.assertContains(screen, "daily-secondary-actions")
