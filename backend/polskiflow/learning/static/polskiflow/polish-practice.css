@@ -1,0 +1,7 @@
+.polish-practice-focus { display: grid; justify-items: start; gap: var(--ui-gap-small); margin-block-end: var(--ui-gap); }
+.polish-practice-focus h2 { margin: 0; font-size: 1.05rem; }
+.polish-practice-focus .primary-button { max-width: 100%; height: auto; white-space: normal; overflow-wrap: anywhere; }
+.polish-practice-tools > .practice-quick-links { margin: 0; padding: 0 .65rem .65rem; }
+@media (max-width: 600px) {
+  .polish-practice-focus .primary-button { justify-self: stretch; }
+}
