@@ -91,14 +91,16 @@ class WordDeckTests(TestCase):
 
     def test_new_topics_and_b1_level_work_in_each_course(self):
         for course, expected_words in (
-            ("pl", ("woda", "apteka", "umowa najmu", "termin wykonania")),
-            ("es", ("el agua", "la farmacia", "el contrato de alquiler", "la fecha límite")),
-            ("it-pilot", ("l’acqua", "la farmacia", "il contratto di locazione", "la scadenza")),
+            ("pl", ("woda", "menu", "apteka", "umówić wizytę", "umowa najmu", "termin wykonania")),
+            ("es", ("el agua", "el menú", "la farmacia", "pedir cita", "el contrato de alquiler", "la fecha límite")),
+            ("it-pilot", ("l’acqua", "il menù", "la farmacia", "prenotare una visita", "il contratto di locazione", "la scadenza")),
         ):
             self.sign_in(course)
             for (level, topic, title), word in zip((
                 ("a1", "food", "Еда и напитки"),
+                ("a1", "cafe", "В кафе"),
                 ("a2", "pharmacy", "В аптеке"),
+                ("a2", "medical-visit", "На приёме у врача"),
                 ("b1", "renting", "Аренда жилья"),
                 ("b1", "work-planning", "Рабочие задачи и сроки"),
             ), expected_words, strict=True):
@@ -117,7 +119,10 @@ class WordDeckTests(TestCase):
     def test_every_level_has_complete_topics_with_unique_words(self):
         self.assertEqual(LEVELS, ("A1", "A2", "B1"))
         self.assertEqual(tuple(DECKS), tuple(level.lower() for level in LEVELS))
-        self.assertEqual(sum(map(len, DECKS.values())), 8)
+        self.assertEqual({level: len(topics) for level, topics in DECKS.items()}, {"a1": 4, "a2": 4, "b1": 2})
+        for column in COURSE_COLUMNS.values():
+            words = [row[column].casefold() for topics in DECKS.values() for _, rows in topics.values() for row in rows]
+            self.assertEqual(len(set(words)), len(words))
         for level, topics in DECKS.items():
             self.assertGreaterEqual(len(topics), 2)
             for topic, (titles, words) in topics.items():

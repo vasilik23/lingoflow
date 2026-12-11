@@ -49,6 +49,18 @@ DECKS = {
             ("kawa", "el café", "il caffè", "кофе", "coffee", "Ciemny napój z palonych ziaren, często pity rano."),
             ("herbata", "el té", "il tè", "чай", "tea", "Napój, który robisz, zalewając suszone liście gorącą wodą."),
         )),
+        "cafe": (("В кафе", "W kawiarni", "At the café"), (
+            ("menu", "el menú", "il menù", "меню", "menu", "Lista potraw i napojów, które można zamówić."),
+            ("rachunek", "la cuenta", "il conto", "счёт в кафе", "bill (at a café)", "Kelner go przynosi, żeby było wiadomo, ile trzeba zapłacić."),
+            ("stolik dla dwojga", "la mesa para dos", "il tavolo per due", "столик на двоих", "table for two", "Miejsce w lokalu przygotowane dla dwóch gości."),
+            ("kelner", "el camarero", "il cameriere", "официант", "waiter", "W lokalu przyjmuje zamówienia i podaje jedzenie."),
+            ("deser", "el postre", "il dolce", "десерт", "dessert", "Słodka potrawa, którą często je się po głównym daniu."),
+            ("kanapka", "el bocadillo", "il panino", "бутерброд", "sandwich", "Pieczywo z dodatkami, na przykład serem i warzywami."),
+            ("sok pomarańczowy", "el jugo de naranja", "il succo d’arancia", "апельсиновый сок", "orange juice", "Napój z wyciśniętych pomarańczy."),
+            ("na wynos", "para llevar", "da portare via", "с собой", "to go", "Zabierasz jedzenie ze sobą, zamiast jeść w lokalu."),
+            ("na miejscu", "para tomar aquí", "da consumare qui", "здесь, в заведении", "for here", "Jesz lub pijesz w lokalu, zamiast zabierać zamówienie ze sobą."),
+            ("poproszę", "quisiera", "vorrei", "я бы хотел(а)", "I’d like", "Grzeczny zwrot, od którego można zacząć zamówienie."),
+        )),
     },
     "a2": {
         "shopping": (("Покупки и возврат", "Zakupy i zwroty", "Shopping and returns"), (
@@ -86,6 +98,18 @@ DECKS = {
             ("gorączka", "la fiebre", "la febbre", "повышенная температура", "fever", "Stan, w którym temperatura ciała jest wyższa niż normalnie."),
             ("krople do oczu", "las gotas para los ojos", "il collirio", "глазные капли", "eye drops", "Płyn, który wkraplasz do oczu."),
             ("ulotka", "el prospecto", "il foglietto illustrativo", "инструкция к лекарству", "medicine leaflet", "Kartka w opakowaniu leku z informacjami o jego stosowaniu."),
+        )),
+        "medical-visit": (("На приёме у врача", "U lekarza", "At the doctor’s"), (
+            ("umówić wizytę", "pedir cita", "prenotare una visita", "записаться на приём", "make an appointment", "Ustalić dzień i godzinę spotkania z lekarzem."),
+            ("odwołać wizytę", "cancelar la cita", "disdire la visita", "отменить приём", "cancel the appointment", "Poinformować z wyprzedzeniem, że nie przyjdzie się do lekarza."),
+            ("poczekalnia", "la sala de espera", "la sala d’attesa", "зал ожидания", "waiting room", "Pomieszczenie, w którym pacjenci czekają na swoją kolej."),
+            ("objaw", "el síntoma", "il sintomo", "симптом", "symptom", "Oznaka choroby, na przykład ból lub kaszel."),
+            ("ból gardła", "el dolor de garganta", "il mal di gola", "боль в горле", "sore throat", "Dolegliwość, którą można odczuwać podczas przełykania."),
+            ("zawroty głowy", "los mareos", "i capogiri", "головокружение", "dizziness", "Uczucie, że wszystko wokół się kręci albo że traci się równowagę."),
+            ("wziąć głęboki oddech", "respirar hondo", "fare un respiro profondo", "глубоко вдохнуть", "take a deep breath", "Nabrać dużo powietrza do płuc za jednym razem."),
+            ("badanie krwi", "el análisis de sangre", "l’esame del sangue", "анализ крови", "blood test", "Sprawdzenie w laboratorium próbki pobranej od pacjenta."),
+            ("wyniki badań", "los resultados de las pruebas", "i risultati degli esami", "результаты анализов", "test results", "Informacje, które lekarz otrzymuje po wykonaniu testów."),
+            ("wizyta kontrolna", "la consulta de seguimiento", "la visita di controllo", "повторный приём", "follow-up appointment", "Kolejne spotkanie z lekarzem, żeby sprawdzić, czy stan pacjenta się poprawił."),
         )),
     },
     "b1": {

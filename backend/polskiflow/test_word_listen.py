@@ -190,6 +190,24 @@ class WordListenTests(TestCase):
         strict.cookies.update(self.client.cookies)
         self.assertEqual(strict.post(url, {"translation": "чек"}).status_code, 403)
 
+    def test_new_topics_share_audio_in_both_modes_and_accept_natural_answers(self):
+        for course in COURSE_COLUMNS:
+            self.signin(course)
+            for level, topic, answer in (
+                ("a1", "cafe", "счёт"),
+                ("a2", "medical-visit", "записаться к врачу"),
+            ):
+                with self.subTest(course=course, topic=topic):
+                    url = reverse("word-listen", args=(course, level, topic))
+                    position = 2 if topic == "cafe" else 1
+                    query = f"?card={position}"
+                    choose = self.client.get(url + query)
+                    self.assertContains(choose, 'src="data:audio/mpeg;base64,')
+                    self.assertEqual(len(choose.context["choices"]), 4)
+                    write = self.client.post(url + query + "&mode=write", {"translation": answer})
+                    self.assertEqual(choose.context["audio_url"], write.context["audio_url"])
+                    self.assertTrue(write.context["correct"])
+
     def test_all_recordings_match_inventory_and_choices_are_distinct(self):
         manifest = json.loads((_AUDIO_DIR / "manifest.json").read_text())
         for course, column in COURSE_COLUMNS.items():
