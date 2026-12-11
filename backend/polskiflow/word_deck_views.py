@@ -26,6 +26,17 @@ _KEYS = ("title", "intro", "level", "words", "reveal", "previous", "next", "fini
          "restart", "catalog", "practice", "card", "listening", "flashcards", "type")
 
 
+_ITALIAN_SUPPLEMENTAL = {
+    "ru": "Это дополнительные слова. Курс итальянского пока доступен только на A1.",
+    "pl": "To dodatkowe słownictwo. Kurs włoskiego jest na razie dostępny tylko na A1.",
+    "en": "This is extra vocabulary. The Italian course is currently available only at A1.",
+}
+
+
+def _scope_note(course, level, locale):
+    return _ITALIAN_SUPPLEMENTAL[locale] if course == "it-pilot" and level != "a1" else ""
+
+
 def _context(request):
     code = active_web_code(request)
     if code not in COURSE_COLUMNS:
@@ -53,12 +64,12 @@ def _gloss_column(course, locale):
 @require_safe
 @require_browser_user
 def word_decks(request):
-    course, _, index, context = _context(request)
+    course, locale, index, context = _context(request)
     level = request.GET.get("level", "a1").lower()
     if level not in DECKS:
         return redirect("word-decks")
     context.update(
-        selected_level=level.upper(),
+        selected_level=level.upper(), scope_note=_scope_note(course, level, locale),
         levels=[{"label": item, "url": f"?level={item.lower()}"} for item in LEVELS],
         decks=[{"title": titles[index], "count": len(words), "url": _url(course, level, topic)}
                for topic, (titles, words) in DECKS[level].items()],
@@ -83,6 +94,7 @@ def word_deck(request, course_id, level, topic):
         raise Http404
     context.update(
         deck_title=titles[index], selected_level=level.upper(), total=len(words),
+        scope_note=_scope_note(course, level, locale),
         catalog_url=f"{reverse('word-decks')}?level={level}", position=pos,
         deck_url=_url(course, level, topic), finished=pos > len(words),
         listen_url=reverse("word-listen", args=(course, level, topic)),

@@ -13,6 +13,10 @@
   gap: .5rem;
 }
 
+.package-topic[open] > .package-course-task-list {
+  margin-block-start: .5rem;
+}
+
 .package-dialogue {
   display: grid;
   gap: .75rem;

@@ -14,7 +14,7 @@ from django.views.decorators.http import require_http_methods
 
 from polskiflow.auth_views import require_browser_user
 from polskiflow.word_deck_data import COURSE_COLUMNS, DECKS
-from polskiflow.word_deck_views import _context, _gloss_column, _url
+from polskiflow.word_deck_views import _context, _gloss_column, _scope_note, _url
 from polskiflow.word_translation import matches_translation, normalise_translation
 
 
@@ -139,6 +139,7 @@ def word_listen(request, course_id, level, topic):
     if item is None:
         raise Http404
     titles, words = item
+    context["scope_note"] = _scope_note(course, level, locale)
     from_today = request.GET.get("from") == "today"
     batch_param = request.GET.get("batch")
     batch = None

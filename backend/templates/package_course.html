@@ -129,6 +129,24 @@
       {% elif surface == "today" %}
         <p>{{ study_mode.copy.all_done }}</p>
         <a class="primary-button" href="{% url 'learn-hub' %}">{{ study_mode.copy.back_to_lessons }}</a>
+      {% elif topic_groups %}
+        <section class="package-course-tasks" aria-labelledby="package-course-tasks-title">
+          <h3 id="package-course-tasks-title">{{ pilot.tasks }}</h3>
+          {% for topic in topic_groups %}
+            <details class="exercise-support package-topic" data-package-topic="{{ topic.id }}">
+              <summary>{{ topic.title }} · {{ topic.done }} / {{ topic.activities|length }}</summary>
+              <div class="study-level-cards package-course-task-list">
+                {% for activity in topic.activities %}
+                  <a class="task-card study-row" href="{{ activity.url }}">
+                    <span class="task-icon" aria-hidden="true">{{ forloop.counter }}</span>
+                    <span class="task-copy"><strong>{{ activity.title }}</strong></span>
+                    {% if activity.completed %}<span class="pill is-done">{{ study_mode.copy.completed }}</span>{% endif %}
+                  </a>
+                {% endfor %}
+              </div>
+            </details>
+          {% endfor %}
+        </section>
       {% elif pilot %}
         {% if surface == "practice" %}
         <details class="exercise-support package-course-tasks">

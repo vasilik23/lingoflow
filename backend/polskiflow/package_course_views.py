@@ -317,6 +317,21 @@ def _pilot_context(pilot, surface, *, selected=False):
     return {"pilot": italian_pilot_copy(selected=selected), "navigation_section_override": section}
 
 
+def _web_topic_groups(course, state, locale):
+    # Project the existing catalogue onto visible activities; keep its order and IDs.
+    by_id = {item["id"]: item for item in state}
+    groups = []
+    for topic in course.catalog.as_dict()["levels"][0]["topics"]:
+        activities = [by_id[key] for entry in topic["activities"]
+                      if (key := entry["activity_id"]) in by_id]
+        if activities:
+            groups.append({
+                "id": topic["id"], "title": topic["title"].get(locale, topic["title"]["ru"]),
+                "activities": activities, "done": sum(item["completed"] for item in activities),
+            })
+    return groups
+
+
 def package_surface(request, course, surface, *, pilot=False, selected=False):
     rows = _rows(request, course)
     done = course.completed(rows or {}, web=True)
@@ -335,6 +350,10 @@ def package_surface(request, course, surface, *, pilot=False, selected=False):
     elif pilot and surface == "progress":
         state = sorted((item for item in state if item["completed"]),
                        key=lambda item: item["completed_on"], reverse=True)
+    locale = (get_language() or "ru").split("-", 1)[0].lower()
+    topic_groups = _web_topic_groups(course, state, locale) if (
+        pilot and selected and surface in {"learn", "practice"} and rows is not None
+    ) else []
     review, streak = {}, None
     if pilot and selected and rows is not None:
         today = timezone.localdate()
@@ -348,7 +367,7 @@ def package_surface(request, course, surface, *, pilot=False, selected=False):
         "course": course, "surface": surface, "unavailable": rows is None,
         **review, "streak": streak,
         "checkpoint_title": italian_checkpoint_title() if pilot and selected and surface == "practice" else "",
-        "activities": state, "next_lesson": next_lesson,
+        "activities": state, "next_lesson": next_lesson, "topic_groups": topic_groups,
         "completed_count": completed_count, "activity_count": activity_count,
         **_pilot_context(pilot, surface, selected=selected),
     }, status=503 if pilot and rows is None else 200)
