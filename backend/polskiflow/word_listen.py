@@ -1,5 +1,6 @@
 """Small listen-and-choose rounds shared by web courses."""
 from base64 import b64encode
+from hashlib import blake2s
 from pathlib import Path
 from zipfile import BadZipFile, ZipFile
 
@@ -21,13 +22,13 @@ from polskiflow.word_translation import matches_translation, normalise_translati
 _LABELS = {
     "ru": ("На слух", "Послушай и выбери значение", "Озвучка слова", "Показать слово",
            "Звук недоступен. Можно прочитать слово.", "Верно", "Не совсем", "Правильное значение",
-           "К плану дня", "Слова на слух", "Тренировка пройдена", "Вся колода"),
+           "К плану дня", "Слова дня", "Тренировка пройдена", "Вся колода"),
     "pl": ("Na słuch", "Posłuchaj i wybierz znaczenie", "Nagranie słowa", "Pokaż słowo",
            "Nagranie jest niedostępne. Możesz przeczytać słowo.", "Dobrze", "Nie tym razem",
-           "Poprawne znaczenie", "Wróć do planu dnia", "Słowa ze słuchu", "Ćwiczenie ukończone", "Cały zestaw"),
+           "Poprawne znaczenie", "Wróć do planu dnia", "Słowa dnia", "Ćwiczenie ukończone", "Cały zestaw"),
     "en": ("Listening", "Listen and choose the meaning", "Word audio", "Show the word",
            "Audio is unavailable. You can read the word instead.", "Correct", "Not quite",
-           "Correct meaning", "Back to today’s plan", "Vocabulary listening", "Practice complete", "Full deck"),
+           "Correct meaning", "Back to today’s plan", "Words of the day", "Practice complete", "Full deck"),
 }
 _KEYS = ("mode", "prompt", "audio", "transcript", "unavailable", "correct", "incorrect", "meaning",
          "today", "daily", "round_complete", "full_deck")
@@ -43,6 +44,11 @@ _WRITING = {
            "Correct", "Compare your translation", "Deck translation", "Your answer", "Try again"),
 }
 _WRITING_KEYS = ("prompt", "check", "reveal", "empty", "correct", "compare", "meaning", "submitted", "retry")
+_DAILY_SCOPE = {
+    "ru": "Подборка меняется каждый день. Этот раунд не меняет очередь повторений.",
+    "pl": "Zestaw zmienia się codziennie. Ta runda nie zmienia kolejki powtórek.",
+    "en": "This set changes daily. This round does not change your review queue.",
+}
 _ROUND_COPY = {
     "ru": ("Верных ответов", "Повторить ошибки"),
     "pl": ("Poprawne odpowiedzi", "Powtórz błędy"),
@@ -120,11 +126,18 @@ def _audio(course, level, topic, pos):
     return "data:audio/mpeg;base64," + b64encode(mp3).decode("ascii")
 
 
-def _choices(words, pos, column):
-    # Only use meanings from this deck; keep IDs stable through reload/Back.
-    # Vary the right answer's position over the round.
+def _choice_rank(deck_key, context, candidate):
+    return blake2s(f"{deck_key}:{context}:{candidate}".encode(), digest_size=8).digest()
+
+
+def _choices(words, pos, column, deck_key):
+    # Keep the existing option IDs (including links already opened before deploy).
     indices = [((pos - 1 + gap) % len(words)) for gap in (3, 6, 8)]
-    indices.insert((pos * 3 + pos // 3) % 4, pos - 1)
+    indices.sort(key=lambda i: _choice_rank(deck_key, f"card-{pos}", i))
+    # Use each correct slot once per four consecutive cards, in a deck-specific order.
+    block, step = divmod(pos - 1, 4)
+    slots = sorted(range(4), key=lambda i: _choice_rank(deck_key, f"block-{block}", i))
+    indices.insert(slots[step], pos - 1)
     return [{"id": str(i + 1), "text": words[i][column]} for i in indices]
 
 
@@ -179,6 +192,7 @@ def word_listen(request, course_id, level, topic):
         full_url=_listen_url(course, level, topic, writing=writing),
         cards_url=_url(course, level, topic), finished=pos > total, total=total,
         from_today=from_today, batch=batch, round_token=round_token,
+        daily_scope=_DAILY_SCOPE[locale] if batch else "",
     )
     if round_token and pos > total:
         missed = [item for item, correct in zip(item_numbers, round_results, strict=True) if not correct]
@@ -216,7 +230,7 @@ def word_listen(request, course_id, level, topic):
             )
         else:
             column = _gloss_column(course, locale)
-            choices = _choices(words, item_number, column)
+            choices = _choices(words, item_number, column, f"{course}:{level}:{topic}")
             by_id = {choice["id"]: choice["text"] for choice in choices}
             answer = request.GET.get("answer")
             if answer is not None and answer not in by_id:

@@ -50,7 +50,7 @@ class WordListenTests(TestCase):
             self.assertNotContains(first, 'data-deck-next')
             self.assertIn("no-store", first["Cache-Control"])
             choices = first.context["choices"]
-            wrong = self.client.get(url, {"answer": choices[0]["id"], "from": "today"})
+            wrong = self.client.get(url, {"answer": next(choice["id"] for choice in choices if choice["id"] != "1"), "from": "today"})
             self.assertContains(wrong, "Не совсем")
             self.assertContains(wrong, "Правильное значение: <strong>вода</strong>")
             self.assertContains(wrong, '?card=2&amp;from=today')
@@ -93,9 +93,12 @@ class WordListenTests(TestCase):
             self.assertIn(f"/{course}/{level}/", url)
             self.assertContains(response, f'href="{escape(url)}"')
             self.assertContains(response, "5 слов")
+            self.assertContains(response, "Слова дня", count=1)
             entry = self.client.get(url)
             self.assertContains(entry, 'name="answer"', count=4)
             self.assertContains(entry, "Карточка 1 / 5")
+            self.assertContains(entry, "Этот раунд не меняет очередь повторений.")
+            self.assertNotContains(self.client.get(urlsplit(url).path), "data-word-daily-scope")
 
     def test_daily_rotates_each_theme_and_uses_both_halves_before_repeating(self):
         for level, topics in DECKS.items():
@@ -278,6 +281,22 @@ class WordListenTests(TestCase):
                     self.assertEqual(choose.context["audio_url"], write.context["audio_url"])
                     self.assertTrue(write.context["correct"])
 
+    def test_correct_slots_are_stable_but_not_identical_across_decks(self):
+        schedules = set()
+        for topic, (_, words) in DECKS["a1"].items():
+            key = f"es:a1:{topic}"
+            slots = []
+            for pos in range(1, len(words) + 1):
+                choices = _choices(words, pos, 3, key)
+                self.assertEqual(choices, _choices(words, pos, 3, key))
+                self.assertEqual({int(item["id"]) for item in choices},
+                                 {pos, *((pos - 1 + gap) % len(words) + 1 for gap in (3, 6, 8))})
+                slots.append(next(i for i, option in enumerate(choices) if option["id"] == str(pos)))
+            for start in range(0, len(slots) - 3, 4):
+                self.assertCountEqual(slots[start:start + 4], (0, 1, 2, 3))
+            schedules.add(tuple(slots))
+        self.assertGreater(len(schedules), 1)
+
     def test_all_recordings_match_inventory_and_choices_are_distinct(self):
         manifest = json.loads((_AUDIO_DIR / "manifest.json").read_text())
         for course, column in COURSE_COLUMNS.items():
@@ -293,7 +312,7 @@ class WordListenTests(TestCase):
                             self.assertGreater(len(bank.read(clip)), 1200)
                             for locale in ("ru", "pl", "en"):
                                 gloss = _gloss_column(course, locale)
-                                choices = _choices(words, pos, gloss)
+                                choices = _choices(words, pos, gloss, f"{course}:{level}:{topic}")
                                 self.assertEqual(len({entry["text"] for entry in choices}), 4)
                                 self.assertIn({"id": str(pos), "text": word[gloss]}, choices)
                                 buckets.add(next(i for i, entry in enumerate(choices) if entry["id"] == str(pos)))
