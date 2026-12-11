@@ -3,9 +3,10 @@
   {% csrf_token %}<input type="hidden" name="next" value="{{ request.get_full_path }}">
   <label for="interface-language"{% if hide_label %} class="visually-hidden"{% endif %}>{% translate "Язык интерфейса" %}</label>
   <select id="interface-language" name="language">
-    <option value="ru"{% if LANGUAGE_CODE == 'ru' %} selected{% endif %}>Русский</option>
-    <option value="pl"{% if LANGUAGE_CODE == 'pl' %} selected{% endif %}>Polski</option>
-    <option value="en"{% if LANGUAGE_CODE == 'en' %} selected{% endif %}>English</option>
+    <option value="system"{% if not interface_language_override %} selected{% endif %}>{% translate "Как в системе" %}</option>
+    <option value="ru"{% if interface_language_override == 'ru' %} selected{% endif %}>Русский</option>
+    <option value="pl"{% if interface_language_override == 'pl' %} selected{% endif %}>Polski</option>
+    <option value="en"{% if interface_language_override == 'en' %} selected{% endif %}>English</option>
   </select>
   <button type="submit">{% translate "Применить" %}</button>
 </form>

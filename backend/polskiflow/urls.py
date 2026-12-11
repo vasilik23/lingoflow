@@ -3,7 +3,6 @@ from django.urls import path
 from polskiflow.browser_reminders import browser_reminder
 from polskiflow.topic_journey_views import topic_journey
 from django.contrib import admin
-from django.views.i18n import set_language
 
 from polskiflow.api_views import catalog_v1, learner_account_v1, learner_achievements_v1, learner_bootstrap_v1, learner_data_export_v1, learner_feedback_v1, learner_history_v1, learner_latest_lesson_draft_v1, learner_lesson_draft_v1, learner_profile_v1, learner_practice_preferences_v1, learner_progress_v1, learner_reading_bookmark_v1, learner_reading_bookmarks_v1, learner_reminder_preferences_v1, learner_sm2_review_v1, learner_sm2_v1, learner_today_v1, lesson_results_session_v1, lesson_results_v1, native_diagnostic_evaluate_v1, native_diagnostic_v1, native_dictionary_word_v1, native_interaction_answer_v1, native_interaction_v1, native_lesson_answer_v1, native_lesson_v1, native_listening_answer_v1, native_listening_v1, native_reading_detail_v1, native_reading_dictionary_v1, native_reading_library_v1, native_writing_check_v1, native_writing_v1, news_v1, openapi_v1
 from polskiflow.course_checkpoint_api import course_checkpoint_v1, course_checkpoints_v1
@@ -28,7 +27,7 @@ from polskiflow.auth_views import b1_exam_prep, course, daily_tasks, forgot_pass
 from polskiflow.diagnostic_views import diagnostic
 from polskiflow.auth_views import learn_hub, study_language_preferences, study_languages
 from polskiflow.placement_views import placement_check
-from polskiflow.public_views import public_intro, public_demo
+from polskiflow.public_views import public_about, public_demo, set_interface_language
 from polskiflow.practice_drills import practice_pairs_view, practice_shadowing_view
 from polskiflow.spanish_interactive import spanish_interactive_complete, spanish_interactive_practice
 from polskiflow.spanish_mistakes import spanish_mistakes_view
@@ -81,7 +80,7 @@ urlpatterns = [
     path("learn/italian-pilot/", italian_pilot_home, name="italian-pilot-home"),
     path("learn/italian-pilot/<slug:activity_id>/", italian_pilot_activity, name="italian-pilot-activity"),
     path("learn/languages/", study_languages, name="study-languages"),
-    path("language/", set_language, name="set-language"),
+    path("language/", set_interface_language, name="set-language"),
     path("admin/", admin.site.urls),
     path("manifest.webmanifest", web_app_manifest, name="web-app-manifest"),
     path("service-worker.js", service_worker, name="service-worker"),
@@ -112,7 +111,7 @@ urlpatterns = [
     path("my-learning/", learning_space, name="learning-space"),
     path("welcome/", onboarding, name="onboarding"),
     path("welcome/check/", placement_check, name="placement-check"),
-    path("start/", public_intro, name="public-intro"),
+    path("start/", public_about, name="public-intro"),
     path("demo/", public_demo, name="public-demo"),
     path("pilot/es/a1/cafe/", spanish_cafe_pilot, name="spanish-cafe-pilot"),
     path("pilot/es/a1/introductions/", spanish_cafe_pilot, {"lesson_id": "introductions"}, name="spanish-introductions-pilot"),

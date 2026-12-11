@@ -6,6 +6,7 @@ from django.core import signing
 from django.shortcuts import redirect, render
 from django.urls import reverse
 from django.views.decorators.http import require_http_methods
+from django.views.i18n import set_language
 
 from polskiflow.content import lesson_navigation
 from polskiflow.domain.lesson_feedback_hint import feedback_hint
@@ -22,6 +23,7 @@ COURSE_INTRO = {
         "pl_trial": "Попробовать польский · A1", "es_trial": "Попробовать испанский · A1",
         "pl_body": "Начни с основ или потренируй польский для жизни в Польше.",
         "es_body": "Послушай диалог и потренируй фразы для повседневных ситуаций.",
+        "it": "Итальянский", "it_body": "Начни с коротких текстов, аудирования и диалогов.",
         "steps": "На регистрации выбери язык обучения. Позже его можно сменить в профиле.",
         "sample": "Польский · A2",
     },
@@ -32,6 +34,7 @@ COURSE_INTRO = {
         "pl_trial": "Wypróbuj polski · A1", "es_trial": "Wypróbuj hiszpański · A1",
         "pl_body": "Zacznij od podstaw lub poćwicz polski przydatny w życiu w Polsce.",
         "es_body": "Posłuchaj dialogu i przećwicz zwroty przydatne na co dzień.",
+        "it": "Włoski", "it_body": "Zacznij od krótkich tekstów, nagrań i dialogów.",
         "steps": "Wybierz język nauki podczas rejestracji. Później możesz go zmienić w profilu.",
         "sample": "Polski · A2",
     },
@@ -42,6 +45,7 @@ COURSE_INTRO = {
         "pl_trial": "Try Polish · A1", "es_trial": "Try Spanish · A1",
         "pl_body": "Start with the basics or practise Polish for everyday life in Poland.",
         "es_body": "Listen to a dialogue and practise phrases for everyday situations.",
+        "it": "Italian", "it_body": "Start with short readings, listening exercises and dialogues.",
         "steps": "Choose a study language when you sign up. You can change it later in your profile.",
         "sample": "Polish · A2",
     },
@@ -93,6 +97,33 @@ INTRO_MINI_QUIZ = {
 def _private(response):
     response['Cache-Control'] = 'private, no-store'
     return response
+
+
+def set_interface_language(request):
+    response = set_language(request)
+    if request.method == 'POST' and request.POST.get('language') == 'system':
+        response.delete_cookie(
+            settings.LANGUAGE_COOKIE_NAME,
+            path=settings.LANGUAGE_COOKIE_PATH,
+            domain=settings.LANGUAGE_COOKIE_DOMAIN,
+            samesite=settings.LANGUAGE_COOKIE_SAMESITE,
+        )
+    return response
+
+
+@require_http_methods(['GET', 'HEAD'])
+def public_about(request):
+    copy = COURSE_INTRO[interface_language()]
+    levels = {"pl": "A1–C2"}
+    if settings.SPANISH_CAFE_PILOT_OPEN_TO_LEARNERS:
+        levels["es"] = "A1–B2"
+    if settings.ITALIAN_PILOT_OPEN_TO_LEARNERS:
+        levels["it"] = "A1"
+    courses = [
+        {"name": copy[code], "level": level, "description": copy[f"{code}_body"]}
+        for code, level in levels.items()
+    ]
+    return _private(render(request, 'public_about.html', {"courses": courses}))
 
 
 @require_http_methods(['GET', 'HEAD'])

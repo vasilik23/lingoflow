@@ -258,7 +258,10 @@ class Scope2TemplateAndViewFixesTests(TestCase):
             with self.subTest(mode="guest", path=path):
                 guest = self.client.get(path)
                 self.assertContains(guest, '<header class="public-heading')
-                self.assertContains(guest, 'href="/login/"')
+                if path == "/start/":
+                    self.assertNotContains(guest, 'href="/login/"')
+                else:
+                    self.assertContains(guest, 'href="/login/"')
         self.sign_in()
         for path in paths:
             with self.subTest(mode="signed_in", path=path):

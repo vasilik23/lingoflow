@@ -1,25 +1,7 @@
 {% load i18n %}
 {% if not request.supabase_user %}
-<header class="public-heading{% if entry_heading %} public-entry-heading{% endif %}">
-  <a class="brand" href="{% url 'public-intro' %}"><span class="brand-mark">L</span> LingoFlow</a>
-  {% if entry_heading %}<a class="compact-button secondary entry-login-link" href="{% url 'login' %}">{% translate "Войти" %}</a>{% endif %}
-  <div class="public-heading-actions">
-    <form method="post" action="{% url 'set-language' %}" class="public-languages" aria-label="{% translate 'Язык интерфейса' %}">
-      {% csrf_token %}<input type="hidden" name="next" value="{% if language_next %}{{ language_next }}{% else %}{{ request.get_full_path }}{% endif %}">
-      {% get_current_language as current_language %}
-      <button type="submit" name="language"{% if hold_language_controls %} disabled{% endif %} value="ru" lang="ru" aria-label="Русский" aria-pressed="{% if current_language == 'ru' %}true{% else %}false{% endif %}">RU</button>
-      <button type="submit" name="language"{% if hold_language_controls %} disabled{% endif %} value="pl" lang="pl" aria-label="Polski" aria-pressed="{% if current_language == 'pl' %}true{% else %}false{% endif %}">PL</button>
-      <button type="submit" name="language"{% if hold_language_controls %} disabled{% endif %} value="en" lang="en" aria-label="English" aria-pressed="{% if current_language == 'en' %}true{% else %}false{% endif %}">EN</button>
-    </form>
-    <label class="public-theme-control">
-      <span class="visually-hidden">{% translate "Цветовая тема" %}</span>
-      <select data-theme-select aria-label="{% translate 'Цветовая тема' %}">
-        <option value="system">{% translate "Системная тема" %}</option>
-        <option value="light">{% translate "Светлая тема" %}</option>
-        <option value="dark">{% translate "Тёмная тема" %}</option>
-      </select>
-    </label>
-    {% if not entry_heading %}<a href="{% url 'login' %}">{% translate "Войти" %}</a>{% endif %}
-  </div>
+<header class="public-heading public-entry-heading">
+  <a class="brand" href="{% url 'home' %}"><span class="brand-mark">L</span> LingoFlow</a>
+  <a class="compact-button secondary entry-login-link" href="{% url 'login' %}">{% translate "Войти" %}</a>
 </header>
 {% endif %}

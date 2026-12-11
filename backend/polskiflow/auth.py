@@ -63,9 +63,10 @@ class SupabaseSession:
 class SupabaseAuthError(Exception):
     """A safe, user-facing Supabase Auth failure."""
 
-    def __init__(self, message: str, *, status_code: int | None = None):
+    def __init__(self, message: str, *, status_code: int | None = None, code: str | None = None):
         super().__init__(message)
         self.status_code = status_code
+        self.code = code
 
 
 class SupabaseAuthMiddleware:
@@ -600,9 +601,7 @@ def _auth_request(
                     return {}
                 result = json.load(response)
         except HTTPError as error:
-            raise SupabaseAuthError(
-                _http_error_message(error), status_code=error.code
-            ) from error
+            raise _http_auth_error(error) from error
         except json.JSONDecodeError as error:
             raise SupabaseAuthError("Сервис авторизации вернул некорректный ответ") from error
         except (URLError, TimeoutError) as error:
@@ -626,13 +625,20 @@ def _auth_request(
 
 
 
-def _http_error_message(error: HTTPError) -> str:
+def _http_auth_error(error: HTTPError) -> SupabaseAuthError:
     try:
         payload = json.load(error)
     except (json.JSONDecodeError, AttributeError):
-        return "Не удалось выполнить авторизацию"
+        payload = {}
+    if not isinstance(payload, dict):
+        payload = {}
     message = payload.get("msg") or payload.get("message") or payload.get("error_description")
-    return message if isinstance(message, str) else "Не удалось выполнить авторизацию"
+    code = payload.get("error_code") or payload.get("code")
+    return SupabaseAuthError(
+        message if isinstance(message, str) else "Не удалось выполнить авторизацию",
+        status_code=error.code,
+        code=code if isinstance(code, str) else None,
+    )
 
 
 def _parse_session(payload: dict) -> SupabaseSession:

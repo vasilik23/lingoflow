@@ -392,7 +392,7 @@ class TodayStreakAndIntroQuizTests(TestCase):
             self.assertEqual(res.status_code, 200)
             self.assertNotContains(res, "data-today-streak")
 
-    def test_start_renders_interactive_mini_quiz_in_all_locales(self):
+    def test_guest_home_renders_interactive_mini_quiz_in_all_locales(self):
         for lang, title in (
             ("ru", "Попробуй один вопрос прямо сейчас"),
             ("pl", "Wypróbuj jedno pytanie od razu"),
@@ -400,7 +400,7 @@ class TodayStreakAndIntroQuizTests(TestCase):
         ):
             with self.subTest(lang=lang):
                 self.client.cookies["django_language"] = lang
-                res = self.client.get("/start/")
+                res = self.client.get("/")
                 self.assertEqual(res.status_code, 200)
                 self.assertEqual(res["Cache-Control"], "private, no-store")
                 self.assertContains(res, "data-intro-quiz")

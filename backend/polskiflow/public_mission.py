@@ -1,10 +1,7 @@
 """Guest B1 mini-mission. The learner's free response stays in the browser."""
 
-from urllib.parse import urlencode
-
 from django.core import signing
 from django.shortcuts import render
-from django.urls import reverse
 
 from polskiflow.public_demo_store import load_demo_lesson
 
@@ -135,16 +132,8 @@ def meeting_mission(request):
         if type(resumed) is int and resumed in RESUME_FEEDBACK:
             step = resumed
 
-    language_next = None
-    if step:
-        query = urlencode({
-            "level": "B1", "mission": "meeting",
-            "resume": signing.dumps(step, salt=RESUME_SALT),
-        })
-        language_next = reverse("public-demo") + "?" + query
     return render(request, "public_mission.html", {
         "mission": copy, "step": step, "feedback": copy.get(RESUME_FEEDBACK.get(step)),
-        "language_next": language_next, "hold_language_controls": step == 3,
         "next_lesson": load_demo_lesson("B1", lesson_id="b1work-grammar") if step == 3 else None,
         "listening_transcript": LISTENING_TRANSCRIPT if step == 3 else None,
         "options": QUESTIONS[step] if step < len(QUESTIONS) else (),

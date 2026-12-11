@@ -261,16 +261,16 @@ class BrowserAuthTests(SimpleTestCase):
         self.assertContains(response, "/static/polskiflow/app.css")
         self.assertContains(response, 'href="/forgot-password/"')
 
-    def test_auth_entry_uses_one_inline_theme_control_and_keeps_context(self):
+    def test_auth_entry_keeps_context_without_appearance_controls(self):
         lesson_path = "/demo/es/?phase=write"
         for path, alternate in (("/login/", "/register/"), ("/register/", "/login/")):
             with self.subTest(path=path):
                 response = self.client.get(path, {"next": lesson_path})
-                self.assertContains(response, "data-theme-select aria-label=", count=1)
+                self.assertNotContains(response, "data-theme-select aria-label=")
                 self.assertContains(response, 'class="auth-entry-heading"')
                 self.assertContains(response, f'name="next" value="{lesson_path}"')
                 self.assertContains(response, f'href="{alternate}?next=%2Fdemo%2Fes%2F%3Fphase%3Dwrite"')
-                self.assertContains(response, 'name="language"')
+                self.assertNotContains(response, 'name="language"')
 
     @patch("polskiflow.auth_views.request_password_reset")
     def test_password_recovery_request_is_generic_and_not_cached(self, recover):
@@ -383,6 +383,20 @@ class BrowserAuthTests(SimpleTestCase):
         )
         self.assertEqual(response.status_code, 200)
         self.assertContains(response, "Invalid login credentials")
+        self.assertNotContains(response, 'href="/resend-confirmation/')
+
+    @override_settings(SUPABASE_URL="https://project.supabase.co", SUPABASE_ANON_KEY="public-anon-key")
+    @patch("polskiflow.auth.urlopen")
+    def test_unconfirmed_login_offers_to_resend_with_the_same_destination(self, urlopen):
+        urlopen.side_effect = HTTPError(
+            "https://project.supabase.co/auth/v1/token", 400, "Bad Request", None,
+            io.BytesIO(b'{"code":400,"error_code":"email_not_confirmed","msg":"Email confirmation is required"}'),
+        )
+        response = self.client.post("/login/?next=/profile/", {
+            "email": "learner@example.com", "password": "Bezpieczne2026",
+        })
+        self.assertContains(response, 'href="/resend-confirmation/?next=%2Fprofile%2F"')
+        self.assertContains(response, 'value="learner@example.com"')
 
     def test_protected_page_redirects_guest_to_login(self):
         response = self.client.get("/course/")
@@ -390,11 +404,13 @@ class BrowserAuthTests(SimpleTestCase):
 
     @patch("polskiflow.auth_views.sign_up")
     def test_registration_waits_for_email_confirmation(self, signup):
+        self.assertNotContains(self.client.get("/register/"), 'href="/resend-confirmation/')
         signup.return_value = None
         response = self.client.post(
             "/register/", {"email": "new@example.com", "password": "Bezpieczne2026"}
         )
         self.assertContains(response, "Подтвердите email")
+        self.assertContains(response, 'href="/resend-confirmation/"')
         signup.assert_called_once_with(
             "new@example.com",
             "Bezpieczne2026",

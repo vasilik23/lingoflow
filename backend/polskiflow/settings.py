@@ -34,7 +34,7 @@ MIDDLEWARE = [
     "polskiflow.request_id.RequestIdMiddleware",
     "polskiflow.beta_metrics.BetaMetricsMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",
-    "django.middleware.locale.LocaleMiddleware",
+    "polskiflow.locale_middleware.InterfaceLocaleMiddleware",
     "django.middleware.common.CommonMiddleware",
     "polskiflow.ai_speaking.SpeechUploadMiddleware",
     "django.middleware.csrf.CsrfViewMiddleware",
@@ -122,6 +122,8 @@ if database_url := os.environ.get("DATABASE_URL"):
 
 LANGUAGE_CODE = "ru"
 LANGUAGES = [("ru", "Русский"), ("pl", "Polski"), ("en", "English")]
+INTERFACE_LANGUAGE_FALLBACK = "en"
+TEST_RUNNER = "polskiflow.testing.SourceLanguageTestRunner"
 LOCALE_PATHS = [BASE_DIR / "locale"]
 LANGUAGE_COOKIE_AGE = 365 * 24 * 60 * 60
 LANGUAGE_COOKIE_HTTPONLY = True

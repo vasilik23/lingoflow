@@ -12,6 +12,7 @@ from polskiflow.learning.templatetags.ui import ui_text
 from polskiflow.auth import ACCESS_COOKIE, SupabaseUser
 from polskiflow.domain.public_demo import DEMO_SALT, demo_version
 from polskiflow.public_demo_store import load_demo_lesson
+from polskiflow.public_mission import RESUME_SALT
 from polskiflow.learning.models import Lesson, Question
 
 
@@ -26,12 +27,11 @@ class PublicDemoTests(TestCase):
     @patch('polskiflow.auth_views._daily_plan')
     @patch('polskiflow.auth_views.load_latest_lesson_draft')
     def test_guest_root_is_intro_without_loading_account_data(self, draft, plan):
-        for path in ('/', '/start/'):
-            response = self.client.get(path)
-            self.assertTemplateUsed(response, 'public_intro.html')
-            self.assertContains(response, 'href="/demo/"')
-            self.assertContains(response, 'href="/login/"')
-            self.assertEqual(response['Cache-Control'], 'private, no-store')
+        response = self.client.get('/')
+        self.assertTemplateUsed(response, 'public_intro.html')
+        self.assertContains(response, 'href="/demo/"')
+        self.assertContains(response, 'href="/login/"')
+        self.assertEqual(response['Cache-Control'], 'private, no-store')
         draft.assert_not_called()
         plan.assert_not_called()
         self.assertEqual(self.client.head('/').status_code, 200)
@@ -41,10 +41,21 @@ class PublicDemoTests(TestCase):
         for language in ("ru", "pl", "en"):
             with self.subTest(language=language):
                 self.client.cookies["django_language"] = language
-                page = self.client.get("/start/")
+                page = self.client.get("/")
                 self.assertContains(page, '<footer class="entry-quick-links">', count=1)
                 self.assertNotContains(page, 'class="compact-button" href="/demo/"')
                 self.assertContains(page, 'class="compact-button secondary" href="/privacy/"')
+
+    @override_settings(SPANISH_CAFE_PILOT_OPEN_TO_LEARNERS=True, ITALIAN_PILOT_OPEN_TO_LEARNERS=True)
+    def test_about_describes_the_courses_without_trial_actions(self):
+        page = self.client.get("/start/", headers={"Accept-Language": "en"})
+        self.assertTemplateUsed(page, "public_about.html")
+        self.assertContains(page, "Polish · A1–C2")
+        self.assertContains(page, "Spanish · A1–B2")
+        self.assertContains(page, "Italian · A1")
+        self.assertNotContains(page, 'href="/demo/')
+        self.assertNotContains(page, 'href="/register/"')
+        self.assertNotContains(page, 'data-intro-quiz')
 
     @override_settings(SPANISH_CAFE_PILOT_OPEN_TO_LEARNERS=True)
     def test_start_keeps_both_course_demos_and_account_entry_points(self):
@@ -55,7 +66,7 @@ class PublicDemoTests(TestCase):
         ):
             with self.subTest(language=language):
                 self.client.cookies['django_language'] = language
-                page = self.client.get('/start/')
+                page = self.client.get('/')
                 for code, name, url, levels in zip(
                     ('pl', 'es'), names, ('/demo/', '/demo/es/'), ('A1–C2', 'A1–B2')
                 ):
@@ -67,7 +78,7 @@ class PublicDemoTests(TestCase):
                 self.assertContains(page, 'href="/demo/?level=B1&amp;mission=meeting"')
 
     @override_settings(SPANISH_CAFE_PILOT_OPEN_TO_LEARNERS=True)
-    def test_guest_trial_frame_keeps_one_theme_control_and_a_start_link(self):
+    def test_guest_trial_frame_keeps_about_link_without_theme_control(self):
         for path, course in (
             ('/demo/?level=A1', 'pl'),
             ('/demo/?level=A2&step=exercise', 'pl'),
@@ -79,12 +90,12 @@ class PublicDemoTests(TestCase):
                 self.assertTemplateUsed(page, 'partials/public_trial_header.html')
                 self.assertContains(page, f'class="trial-course-icon trial-course-{course}"')
                 self.assertContains(page, 'id="trial-lesson-title"', count=1)
-                self.assertContains(page, 'data-theme-select aria-label=', count=1)
+                self.assertNotContains(page, 'data-theme-select aria-label=')
                 self.assertContains(page, 'class="compact-button secondary" href="/start/"')
 
     def test_intro_shows_real_course_question_and_explanation_in_shared_components(self):
         lesson = load_demo_lesson('A2')
-        page = self.client.get('/start/')
+        page = self.client.get('/')
         self.assertContains(page, lesson['question']['prompt'])
         self.assertContains(page, lesson['question']['explanation'])
         self.assertContains(page, 'href="/demo/?level=A2"')
@@ -182,7 +193,7 @@ class PublicDemoTests(TestCase):
     def test_inactive_or_missing_materials_degrade_without_hiding_intro(self):
         Lesson.objects.filter(id='past-grammar').update(is_active=False)
         self.assertContains(self.client.get('/demo/?level=A2'), 'временно недоступно', status_code=503)
-        page = self.client.get('/start/')
+        page = self.client.get('/')
         self.assertEqual(page.status_code, 200)
         self.assertNotContains(page, 'public-example-selected')
         self.assertContains(page, 'href="/demo/"')
@@ -218,11 +229,11 @@ class PublicDemoTests(TestCase):
             ):
                 with self.subTest(language=language):
                     self.client.cookies['django_language'] = language
-                    page = self.client.get('/start/')
+                    page = self.client.get('/')
                     self.assertContains(page, 'href="/demo/es/"')
                     self.assertContains(page, label)
         with self.settings(SPANISH_CAFE_PILOT_OPEN_TO_LEARNERS=False):
-            self.assertNotContains(self.client.get('/start/'), 'href="/demo/es/"')
+            self.assertNotContains(self.client.get('/'), 'href="/demo/es/"')
 
     def test_contextual_login_and_registration_use_spanish_guest_demo_without_javascript(self):
         target = "/pilot/es/a1/cafe/?phase=write"
@@ -240,7 +251,7 @@ class PublicDemoTests(TestCase):
 
     def test_start_keeps_polish_only_fallback(self):
         with self.settings(SPANISH_CAFE_PILOT_OPEN_TO_LEARNERS=False):
-            page = self.client.get("/start/")
+            page = self.client.get("/")
             self.assertContains(page, "Польский для жизни в Польше")
             self.assertNotContains(page, 'href="/demo/es/"')
 
@@ -325,13 +336,13 @@ class PublicMeetingMissionTests(TestCase):
         self.assertContains(resumed, anchor)
         self.assertTrue(resumed.context["resume_practice"])
 
-    def test_language_switch_resumes_the_current_mission_step(self):
+    def test_existing_signed_resume_links_survive_language_change(self):
         for attempted, answer, expected_step in (("0", "1", 1), ("1", "1", 2), ("2", "0", 3)):
             with self.subTest(step=expected_step):
                 result = self.client.post(self.url, {"step": attempted, "answer": answer})
                 self.assertContains(result, '<p role="status" tabindex="-1" data-scroll-feedback>')
-                destination = result.context["language_next"]
-                self.assertIn("resume=", destination)
+                resume = signing.dumps(expected_step, salt=RESUME_SALT)
+                destination = f"{self.url}&resume={resume}"
                 switched = self.client.post("/language/", {"language": "en", "next": destination}, follow=True)
                 self.assertEqual(switched.context["step"], expected_step)
                 self.assertContains(switched, "Reschedule a meeting")
