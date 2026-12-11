@@ -12,3 +12,26 @@
   display: grid;
   gap: .5rem;
 }
+
+.package-dialogue {
+  display: grid;
+  gap: .75rem;
+  margin-block-end: 1rem;
+}
+
+.package-dialogue > p,
+.package-dialogue-feedback > p {
+  margin: 0;
+}
+
+.package-dialogue-feedback,
+.package-dialogue-line {
+  padding: .75rem;
+  border-radius: .75rem;
+  background: var(--surface-soft);
+}
+
+.package-dialogue-feedback {
+  display: grid;
+  gap: .35rem;
+}

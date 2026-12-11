@@ -77,14 +77,14 @@ FFmpeg pitch-preserving tempo adjustment. No new course is registered.
 ## Italian A1 web pilot
 
 The isolated test fixture remains unregistered. The browser pilot loads the
-six A1 sample activities under the fixed `it-pilot` namespace with the existing
+eight A1 sample activities under the fixed `it-pilot` namespace with the existing
 account-scoped completion store and export path. No migration or backfill is
 required.
 
 An eligible learner opts in through **Profile → Study language → Italian A1 ·
 Pilot**, keeping the interface language. **Today** resumes the next incomplete
-activity, **Learn** lists all six, and **Practice** lists listening and phrase
-assembly. **Profile → Progress** shows completed pilot activities and dates.
+activity, **Learn** lists all eight, and **Practice** lists listening, phrase
+assembly, and a branching café roleplay. **Profile → Progress** shows completed pilot activities and dates.
 Existing `/learn/italian-pilot/` links remain available on a standalone basis
 and do not select Italian automatically.
 
@@ -100,5 +100,8 @@ study sync and study language switching must remain enabled. Disabling access
 does not erase completion receipts. Keep owner identifiers out of the repo.
 
 This pilot is not a full A1 course. It demonstrates choice, writing, reading,
-listening and phrase assembly; it does not include Italian dialogue,
-spaced repetition, streaks or checkpoints.
+listening, phrase assembly and a two-turn Italian dialogue. The dialogue reuses
+the shared server-side choice-history contract, allows retry on the same turn,
+and saves only a confirmed success. A separate station reading gives learners
+another practical A1 situation. The pilot has no spaced repetition, streaks
+or checkpoints.

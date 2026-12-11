@@ -23,7 +23,16 @@
             "title": {"ru": "Услышь слово", "pl": "Usłysz słowo", "en": "Listen for the word"},
             "audio": {"normal": "polskiflow/audio/fixtures/it-cafe-gap.mp3", "slow": "polskiflow/audio/fixtures/it-cafe-gap-slow.mp3"}},
           {"activity_id": "cafe-phrase", "source_id": "sample-phrase", "kind": "phrase_builder", "lesson_id": "cafe",
-            "title": {"ru": "Собери заказ", "pl": "Ułóż zamówienie", "en": "Build an order"}}
+            "title": {"ru": "Собери заказ", "pl": "Ułóż zamówienie", "en": "Build an order"}},
+          {"activity_id": "cafe-takeaway", "source_id": "takeaway-roleplay", "kind": "roleplay", "lesson_id": "cafe",
+            "title": {"ru": "Кофе с собой", "pl": "Kawa na wynos", "en": "Coffee to go"}}
+        ]
+      }, {
+        "id": "station",
+        "title": {"ru": "Вокзал", "pl": "Dworzec", "en": "Train station"},
+        "activities": [
+          {"activity_id": "reading-station", "source_id": "station-reading", "kind": "reading",
+            "title": {"ru": "Поезд во Флоренцию", "pl": "Pociąg do Florencji", "en": "The train to Florence"}}
         ]
       }]
     }]
@@ -49,6 +58,12 @@
       "answers": ["tè", "un tè"],
       "explanation": {"ru": "В первом абзаце сказано, что Марта заказала чай.", "pl": "W pierwszym akapicie czytamy, że Marta zamówiła herbatę.", "en": "The first paragraph says Marta ordered tea."}
     },
+    "station-reading": {
+      "paragraphs": ["Giulia è alla stazione di Bologna. Ha un biglietto per Firenze. Il suo treno parte alle nove e venti. Sul tabellone legge: «Firenze, binario 3».", "Il binario 3 è vicino al bar. Giulia compra una bottiglia d’acqua e aspetta il treno."],
+      "prompt": {"ru": "С какого пути отправляется поезд Джулии? Напиши только номер цифрой или словом по-итальянски.", "pl": "Z którego toru odjeżdża pociąg Giulii? Podaj tylko numer cyfrą lub słownie po włosku.", "en": "Which platform does Giulia’s train leave from? Write only the number, as a digit or in Italian."},
+      "answers": ["3", "tre", "binario 3", "binario tre"],
+      "explanation": {"ru": "На табло написано «Firenze, binario 3»: Флоренция, путь 3.", "pl": "Na tablicy jest napis „Firenze, binario 3”: Florencja, tor 3.", "en": "The departure board says ‘Firenze, binario 3’: Florence, platform 3."}
+    },
     "sample-order": {
       "prompt": {"ru": "Как по-итальянски попросить кофе и сказать «пожалуйста»?", "pl": "Jak poprosisz po włosku o kawę i powiesz «proszę»?", "en": "How do you ask for a coffee and say ‘please’ in Italian?"},
       "answers": ["un caffè, per favore", "un caffè per favore", "per favore, un caffè"],
@@ -69,6 +84,33 @@
       "order": [1, 2, 0],
       "retry": {"ru": "Начни с того, как вежливо сказать «я бы хотел».", "pl": "Zacznij od uprzejmego «chciałbym».", "en": "Start with the polite way to say ‘I would like’."},
       "explanation": {"ru": "Vorrei un tè, per favore. Так можно вежливо заказать чай.", "pl": "Vorrei un tè, per favore. Tak uprzejmie zamówisz herbatę.", "en": "Vorrei un tè, per favore. This is a polite way to order tea."}
+    }
+  },
+  "web_dialogue": {
+    "takeaway-roleplay": {
+      "prompt": {"ru": "Ты в кафе. Закажи кофе и уточни, что берёшь его с собой.", "pl": "Jesteś w kawiarni. Zamów kawę i powiedz, że bierzesz ją na wynos.", "en": "You’re in a café. Order a coffee and say you want it to go."},
+      "nodes": {
+        "start": {"line": "Buongiorno! Che cosa prende?", "choices": [
+          {"label": "Un caffè, per favore.", "target": "where"},
+          {"label": "Vorrei un caffè, per favore.", "target": "here"},
+          {"label": "Un tè, per favore.", "target": "try-order"}
+        ]},
+        "where": {"line": "Va bene. Qui o da portare via?", "choices": [
+          {"label": "Qui, grazie.", "target": "try-takeaway"},
+          {"label": "Da portare via, grazie.", "target": "done"}
+        ]},
+        "here": {"line": "Certo. Lo prende qui?", "choices": [
+          {"label": "No, da portare via, grazie.", "target": "done"},
+          {"label": "Sì, qui. Grazie.", "target": "try-takeaway"}
+        ]},
+        "try-order": {"line": "Un tè?", "choices": [], "result": "miss"},
+        "try-takeaway": {"line": "Qui al bar?", "choices": [], "result": "miss"},
+        "done": {"line": "Perfetto, un caffè da portare via.", "choices": [], "result": "success"}
+      },
+      "results": {
+        "miss": {"ru": "Сверься с задачей: caffè — кофе, da portare via — с собой.", "pl": "Wróć do celu: caffè to kawa, a da portare via oznacza „na wynos”.", "en": "Check the goal: caffè is coffee; da portare via means ‘to go.’"},
+        "success": {"ru": "Кофе заказан. Da portare via означает «с собой».", "pl": "Kawa zamówiona. Da portare via oznacza „na wynos”.", "en": "Coffee ordered. Da portare via means ‘to go.’"}
+      }
     }
   }
 }
