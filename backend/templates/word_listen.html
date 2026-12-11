@@ -13,6 +13,7 @@
       <p class="eyebrow">{{ course_name }} · {{ selected_level }}</p>
       <h2>{{ deck_title }}</h2>
       {% if scope_note %}<p class="muted" data-word-scope>{{ scope_note }}</p>{% endif %}
+      {% if daily_scope %}<p class="muted" data-word-daily-scope>{{ daily_scope }}</p>{% endif %}
     </header>
     <nav class="practice-section-nav" aria-label="{{ labels.title }}">
       <a href="{{ cards_url }}">{{ labels.flashcards }}</a>
