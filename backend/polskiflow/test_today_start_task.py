@@ -152,7 +152,7 @@ class TodayStartTaskTests(TestCase):
                 self.assertEqual(page.context["weekly_mock_score"], {"correct": 3, "total": 7} if shown else None)
                 self.assertContains(page, "Есть попытка за эту неделю · 3 из 7", count=int(shown))
                 self.assertContains(page, "Есть попытка за эту неделю", count=int(shown))
-                self.assertContains(page, 'href="/exam/b1/#exam-results-title"', count=int(shown))
+                self.assertContains(page, 'href="/exam/b1/?results=1#exam-results-title"', count=int(shown))
         load.assert_any_call("fixture", "learner", limit=1)
         load.reset_mock()
         self.page([self.task("next")], level="A2")

@@ -195,6 +195,22 @@ class B1ExamPrepViewTests(TestCase):
         invalid = self.client.get("/exam/b1/?mode=exam")
         self.assertEqual(invalid.context["b1_mode"], "")
 
+    @patch("polskiflow.auth_views.load_b1_mock_attempts", return_value=[
+        {"listening_correct": 2, "reading_correct": 1, "grammar_correct": 3},
+    ])
+    @patch("polskiflow.auth_views.load_dashboard_progress", return_value=DashboardProgress(
+        "Learner", "B1", 0, frozenset(), True,
+    ))
+    def test_module_results_are_closed_unless_opened_from_today(self, progress, attempts):
+        panel = '<details class="card content-tools exam-utility exam-results-panel"'
+        for path, is_open in (("/exam/b1/", False), ("/exam/b1/?mode=skill", False),
+                              ("/exam/b1/?results=1", True)):
+            with self.subTest(path=path):
+                page = self.client.get(path)
+                self.assertContains(page, panel + (" open>" if is_open else ">"), count=1)
+                self.assertContains(page, 'aria-valuenow="100"')
+                self.assertContains(page, 'href="/history/?view=exam#b1-run-history"')
+
     def test_exam_preference_shows_off_state_and_save_error(self):
         with patch("polskiflow.auth.authenticate_access_token", return_value=SupabaseUser(
             "user-123", "learner@example.com", polish_exam_goal=False,

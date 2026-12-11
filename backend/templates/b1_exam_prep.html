@@ -94,10 +94,11 @@
   </aside>
     </div>
   </details>
-  <div class="exam-results-panel">
-  <section class="exam-results" aria-labelledby="exam-results-title">
+  <details class="card content-tools exam-utility exam-results-panel"{% if open_results %} open{% endif %}>
+    <summary id="exam-results-title"><strong>{% translate "Результаты по модулям" %}</strong><span class="content-tools-toggle" aria-hidden="true">{% include 'components/icon.html' with name='chevron' %}</span></summary>
+    <section class="exam-results exam-utility-body" aria-labelledby="exam-results-title">
     <div class="section-heading exam-section-heading">
-      <div><p class="eyebrow">{% translate "Последние 30 дней" %}</p><h2 id="exam-results-title" tabindex="-1">{% translate "Результаты по модулям" %}</h2></div>
+      <p class="eyebrow">{% translate "Последние 30 дней" %}</p>
       <span>{% translate "это тренировки, не прогноз экзамена" %}</span>
     </div>
     <div class="exam-history-actions">{% include "partials/b1_run_history_action.html" %}</div>
@@ -127,7 +128,6 @@
       <p class="muted b1-entry-note">{% translate "Это учебная подготовка LingoFlow. Объём прогона отличается от официального экзамена; письмо и речь не получают автоматического балла прогона." %}</p>
       <p class="exam-results-note">{% if has_mock_result %}{% translate "Для аудирования, чтения и грамматики показана последняя завершённая мини‑попытка и изменение относительно предыдущей; обычные уроки не смешиваются с ней. Рекомендация в ежедневном плане использует средний балл по 3–5 последним попыткам; до трёх попыток мини‑модуль не меняет приоритет. Выборка мала: 2–3 вопроса на навык, поэтому уверенность в выводах низкая. Процент и изменение не доказывают устойчивое владение навыком." %}{% else %}{% translate "Процент считается только по сохранённым заданиям чтения и грамматики B1." %}{% endif %} {% translate "Для письма и говорения числовая динамика не создаётся. Результат не подтверждает уровень CEFR и не заменяет официальный пробный экзамен." %}</p>
     </details>
-  </section>
-
-  </div>
+    </section>
+  </details>
 {% endblock %}
