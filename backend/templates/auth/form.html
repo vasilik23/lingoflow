@@ -30,11 +30,7 @@
         {% if mode == 'register' %}<p class="field-hint" id="password-hint">{% translate "Используйте строчные и заглавные буквы и хотя бы одну цифру." %}</p>{% endif %}
         {% if mode == 'register' %}
           {% if study_choice %}{% include "partials/study_language_select.html" %}{% endif %}
-          <label class="registration-adult" for="adult-confirmation">
-            <input id="adult-confirmation" type="checkbox" name="adult_confirmation" required aria-describedby="registration-privacy">
-            <span>{% translate "Мне исполнилось 18 лет. Я участвую во взрослой beta LingoFlow." %}</span>
-          </label>
-          <p class="field-hint" id="registration-privacy"><a href="{% url 'privacy' %}">{% translate "Как обрабатываются мои данные" %}</a></p>
+          <p class="field-hint"><a href="{% url 'privacy' %}">{% translate "Как обрабатываются мои данные" %}</a></p>
         {% endif %}
         <button type="submit">{% if mode == "login" %}{% translate "Войти в LingoFlow" %}{% else %}{% translate "Создать аккаунт" %}{% endif %}</button>
       </form>

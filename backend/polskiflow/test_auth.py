@@ -392,7 +392,7 @@ class BrowserAuthTests(SimpleTestCase):
     def test_registration_waits_for_email_confirmation(self, signup):
         signup.return_value = None
         response = self.client.post(
-            "/register/", {"email": "new@example.com", "password": "Bezpieczne2026", "adult_confirmation": "on"}
+            "/register/", {"email": "new@example.com", "password": "Bezpieczne2026"}
         )
         self.assertContains(response, "Подтвердите email")
         signup.assert_called_once_with(
@@ -407,7 +407,7 @@ class BrowserAuthTests(SimpleTestCase):
             "access", "refresh", 3600, SupabaseUser("user-123", "new@example.com")
         )
         response = self.client.post(
-            "/register/", {"email": "new@example.com", "password": "Bezpieczne2026", "adult_confirmation": "on"}
+            "/register/", {"email": "new@example.com", "password": "Bezpieczne2026"}
         )
         self.assertRedirects(response, "/welcome/", fetch_redirect_response=False)
         self.assertTrue(response.cookies[ACCESS_COOKIE]["httponly"])
@@ -420,7 +420,7 @@ class BrowserAuthTests(SimpleTestCase):
         self.assertContains(page, 'href="/login/?next=%2Flesson%2Freview%2F"')
 
         data = {"email": "new@example.com", "password": "Bezpieczne2026",
-                "adult_confirmation": "on", "next": target}
+                "next": target}
         signup.return_value = None
         self.assertEqual(self.client.post("/register/", data).status_code, 200)
         self.assertEqual(signup.call_args.kwargs["email_redirect_to"],

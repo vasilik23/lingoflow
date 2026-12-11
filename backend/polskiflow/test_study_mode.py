@@ -45,7 +45,6 @@ class StudyModeTests(TestCase):
             response = self.client.post(reverse("register"), {
                 "email": "new-learner@example.test",
                 "password": "SamplePassword875",
-                "adult_confirmation": "on",
                 "study_language": "es",
             })
         self.assertEqual(response.status_code, 200)
