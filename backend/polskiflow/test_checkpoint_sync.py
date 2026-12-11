@@ -79,7 +79,7 @@ class CheckpointStoreTests(SimpleTestCase):
     def test_export_contains_checkpoint_completions_with_an_owner_filter(self, fetch):
         fetch.side_effect = lambda request, **kwargs: BytesIO(
             json.dumps([{"course_id": "es", "level": "A1", "unit_id": "cafe", "completed_on": DAY.isoformat()}]).encode()
-            if "checkpoint_completions?" in request.full_url else b"[]"
+            if "checkpoint_completions?" in request.full_url and "offset=0" in request.full_url else b"[]"
         )
         result = load_privacy_export("token", "owner")
         self.assertTrue(result.available)
