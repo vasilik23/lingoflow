@@ -38,6 +38,7 @@
   <section aria-labelledby="practice-skills-title">
   <h2 id="practice-skills-title">{% translate "Тренажёры" %}</h2>
   <nav class="practice-quick-links" aria-labelledby="practice-skills-title">
+      {% include "partials/word_decks_link.html" %}
       <a class="practice-tile" href="{% url 'listening-practice' %}">
         <span class="practice-tile-icon" aria-hidden="true">{% include 'components/icon.html' with name='audio' %}</span>
         <strong>{% translate "Аудирование" %}</strong>

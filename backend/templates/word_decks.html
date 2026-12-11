@@ -1,0 +1,59 @@
+{% extends "server_translated_base.html" %}
+{% load static %}
+{% block page_styles %}
+  {{ block.super }}
+  <link rel="stylesheet" href="{% static 'polskiflow/word-decks.css' %}?shell={{ pwa_shell_version }}">
+{% endblock %}
+{% block title %}{{ labels.title }} · {{ course_name }} · LingoFlow{% endblock %}
+{% block toolbar_title %}<h1>{{ labels.title }}</h1>{% endblock %}
+{% block content %}
+<div class="lesson-shell word-decks" data-word-language="{{ word_language }}">
+  {% if deck_title %}
+    <section class="card lesson-workspace word-deck-card">
+      <header class="word-deck-header">
+        <p class="eyebrow">{{ course_name }} · {{ selected_level }}</p>
+        <h2>{{ deck_title }}</h2>
+      </header>
+      {% if finished %}
+        <h3 data-word-deck-complete>{{ labels.complete }}</h3>
+        <p class="muted">{{ total }} {{ labels.words }}</p>
+        <a class="primary-button" href="{{ deck_url }}">{{ labels.restart }}</a>
+      {% else %}
+        <p class="muted word-deck-position">{{ labels.card }} {{ position }} / {{ total }}</p>
+        <p class="word-deck-front" lang="{{ word_language }}">{{ front }}</p>
+        <details class="word-deck-reveal">
+          <summary>{{ labels.reveal }}</summary>
+          <p>{{ back }}</p>
+        </details>
+        <div class="word-deck-actions">
+          {% if previous_url %}<a class="compact-button secondary" href="{{ previous_url }}">{{ labels.previous }}</a>{% endif %}
+          <a class="primary-button" data-deck-next href="{{ next_url }}">{% if position == total %}{{ labels.finish }}{% else %}{{ labels.next }}{% endif %}</a>
+        </div>
+      {% endif %}
+    </section>
+    <div><a class="compact-button secondary" href="{{ catalog_url }}">{{ labels.catalog }}</a></div>
+  {% else %}
+    <section class="card lesson-workspace word-deck-card">
+      <header class="word-deck-header">
+        <p class="eyebrow">{{ course_name }}</p>
+        <p class="muted">{{ labels.intro }}</p>
+      </header>
+      <nav class="practice-section-nav" aria-label="{{ labels.level }}">
+        {% for level in levels %}<a href="{{ level.url }}"{% if selected_level == level.label %} aria-current="page"{% endif %}>{{ level.label }}</a>{% endfor %}
+      </nav>
+      <div class="practice-quick-links word-deck-list">
+        {% for deck in decks %}
+          <a class="practice-tile" href="{{ deck.url }}">
+            <span class="practice-tile-icon" aria-hidden="true">{% include 'components/icon.html' with name='words' %}</span>
+            <strong>{{ deck.title }}</strong>
+            <span class="practice-tile-count">{{ deck.count }}</span>
+            <span class="visually-hidden">{{ labels.words }}</span>
+            <span class="practice-tile-direction" aria-hidden="true">{% include 'components/icon.html' with name='chevron' %}</span>
+          </a>
+        {% endfor %}
+      </div>
+    </section>
+    <div><a class="compact-button secondary" href="{% url 'practice-hub' %}">{{ labels.practice }}</a></div>
+  {% endif %}
+</div>
+{% endblock %}

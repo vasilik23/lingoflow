@@ -1,0 +1,7 @@
+{% load i18n %}
+{% get_current_language as deck_locale %}
+<a class="practice-tile" data-word-decks-link href="{% url 'word-decks' %}">
+  <span class="practice-tile-icon" aria-hidden="true">{% include 'components/icon.html' with name='words' %}</span>
+  <strong>{% if deck_locale == 'pl' %}Fiszki ze słowami{% elif deck_locale == 'ru' %}Карточки слов{% else %}Word flashcards{% endif %}</strong>
+  <span class="practice-tile-direction" aria-hidden="true">{% include 'components/icon.html' with name='chevron' %}</span>
+</a>
