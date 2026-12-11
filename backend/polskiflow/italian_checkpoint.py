@@ -12,15 +12,15 @@ from polskiflow.unit_checkpoints import grade_checkpoint
 
 
 _COPY = {
-    "ru": ("Проверка тем A1", "Три ситуации: кафе, вокзал и рынок. Без таймера и без записи в прогресс.",
+    "ru": ("Проверка тем A1", "Кафе, вокзал, рынок и вопросы о дороге. Без таймера и без записи в прогресс.",
            "Проверить ответы", "Выбери один ответ в каждом вопросе.", "Твой результат",
            "Всё верно. Можно продолжать курс.", "Что стоит повторить", "Твой ответ", "Верный ответ",
            "К заданию", "Пройти ещё раз", "К практике", "Продолжить курс"),
-    "pl": ("Sprawdź tematy A1", "Trzy sytuacje: kawiarnia, dworzec i targ. Bez limitu czasu i bez zapisu w postępach.",
+    "pl": ("Sprawdź tematy A1", "Kawiarnia, dworzec, targ i pytanie o drogę. Bez limitu czasu i bez zapisu w postępach.",
            "Sprawdź odpowiedzi", "Wybierz po jednej odpowiedzi w każdym pytaniu.", "Twój wynik",
            "Wszystkie odpowiedzi są poprawne. Możesz kontynuować kurs.", "Co warto powtórzyć", "Twoja odpowiedź",
            "Poprawna odpowiedź", "Przejdź do zadania", "Spróbuj ponownie", "Wróć do ćwiczeń", "Kontynuuj kurs"),
-    "en": ("A1 topic check", "Three situations: the café, the station, and the market. Untimed and not saved to progress.",
+    "en": ("A1 topic check", "The café, the station, the market, and asking for directions. Untimed and not saved to progress.",
            "Check answers", "Choose one answer for each question.", "Your score",
            "All correct. You can continue the course.", "What to review", "Your answer", "Correct answer",
            "Open activity", "Try again", "Back to practice", "Continue course"),
@@ -55,6 +55,15 @@ _QUESTIONS = (
         ("Market", "You’re buying pears. You don’t have cash. How do you ask if you can pay by card?",
          "Con la carta means ‘by card’, while in contanti means ‘in cash’."),
     ), ("Posso pagare in contanti?", "Quanto costano le pere?", "Posso pagare con la carta?"), 2),
+    ("directions-museum-dialogue", (
+        ("Как пройти", "Ты ищешь аптеку. Прохожий говорит: «Vada dritto fino al semaforo. Poi giri a destra.» Как уточнить, куда нужно повернуть у светофора?",
+         "A destra значит «направо», a sinistra — «налево». Dritto значит «прямо»."),
+        ("Pytanie o drogę", "Szukasz apteki. Przechodzień mówi: „Vada dritto fino al semaforo. Poi giri a destra.” Jak sprawdzisz, czy dobrze rozumiesz, w którą stronę skręcić przy światłach?",
+         "A destra oznacza „w prawo”, a sinistra — „w lewo”, a dritto — „prosto”."),
+        ("Asking for directions", "You’re looking for a pharmacy. A passer-by says ‘Vada dritto fino al semaforo. Poi giri a destra.’ How do you confirm which way to turn at the lights?",
+         "A destra means ‘right’, a sinistra means ‘left’, and dritto means ‘straight ahead’."),
+    ), ("Al semaforo giro a sinistra, giusto?", "Al semaforo giro a destra, giusto?",
+        "Al semaforo vado dritto, giusto?"), 1),
 )
 
 

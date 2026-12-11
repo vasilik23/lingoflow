@@ -116,7 +116,7 @@ adaptive intervals. No migration or native release is required. **Today** and **
 activity completion dates, using the shared rest-day rule and seven-day strip.
 Saving, repeating or reopening a phrase doesn't create a new completion day;
 the review store retains the most recent review, not a daily history.
-**Practice → A1 topic check** offers three new situations from the café,
-station, and market. It grades complete attempts using the shared checkpoint
+**Practice → A1 topic check** offers four situations covering the café,
+station, market, and street directions. It grades complete attempts using the shared checkpoint
 grader and links mistakes to the relevant activity. It is optional and
 repeatable; it does not save scores, award badges or affect progress.
