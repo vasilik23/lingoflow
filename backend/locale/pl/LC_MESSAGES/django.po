@@ -18681,8 +18681,8 @@ msgstr "Administrator danych"
 msgid "Vasili Kamisarau, физическое лицо, Польша. Контакт по вопросам приватности, поддержки и реализации прав:"
 msgstr "Vasili Kamisarau, osoba fizyczna, Polska. Kontakt w sprawach prywatności, wsparcia i realizacji praw:"
 
-msgid "Beta предназначена для участников от 18 лет. При регистрации мы просим подтвердить совершеннолетие, не собирая дату рождения или документы."
-msgstr "Beta jest przeznaczona dla osób pełnoletnich (18+). Przy rejestracji prosimy o potwierdzenie pełnoletności, bez zbierania daty urodzenia ani dokumentów."
+msgid "Для создания аккаунта нужны email и пароль. Мы не запрашиваем дату рождения или документы. С вопросами о данных по этому адресу могут обратиться ученики, их родители или опекуны."
+msgstr "Do założenia konta potrzebujesz adresu e-mail i hasła. Nie prosimy o datę urodzenia ani dokumenty tożsamości. Uczniowie, rodzice i opiekunowie mogą skorzystać z powyższego adresu, jeśli mają pytania dotyczące danych osobowych."
 
 msgid "Для чего и на каком основании"
 msgstr "Cele i podstawy przetwarzania"
@@ -18729,17 +18729,11 @@ msgstr "Google służy do poczty wsparcia i przechowywania zaszyfrowanych kopii;
 msgid "Запросы по данным можно отправлять напрямую на email выше. Мы отвечаем без неоправданной задержки, обычно в течение одного месяца; при допустимом продлении сообщаем причину в течение первого месяца. При необходимости уточним личность соразмерным способом. Можно подать жалобу в польский UODO или другой компетентный надзорный орган."
 msgstr "Wnioski dotyczące danych można kierować bezpośrednio na powyższy adres. Odpowiadamy bez zbędnej zwłoki, zwykle w ciągu miesiąca; o dopuszczalnym przedłużeniu i jego przyczynie informujemy w pierwszym miesiącu. W razie potrzeby proporcjonalnie weryfikujemy tożsamość. Skargę można złożyć do polskiego UODO lub innego właściwego organu nadzorczego."
 
-msgid "Обновлено 23 октября 2026 года. Описанные ограничения автоматизации сохраняются до её отдельного включения и проверки."
-msgstr "Aktualizacja: 23 października 2026 r. Opisane ograniczenia automatyzacji obowiązują do jej oddzielnego uruchomienia i weryfikacji."
-
-msgid "Мне исполнилось 18 лет. Я участвую во взрослой beta LingoFlow."
-msgstr "Mam ukończone 18 lat. Uczestniczę w becie LingoFlow dla dorosłych."
+msgid "Обновлено 11 декабря 2026 года. Описанные ограничения автоматизации сохраняются до её отдельного включения и проверки."
+msgstr "Aktualizacja: 11 grudnia 2026 r. Opisane ograniczenia automatyzacji obowiązują do jej oddzielnego uruchomienia i weryfikacji."
 
 msgid "Как обрабатываются мои данные"
 msgstr "Jak są przetwarzane moje dane"
-
-msgid "Beta LingoFlow доступна только с 18 лет. Подтверди возраст, чтобы создать аккаунт."
-msgstr "Beta LingoFlow jest dostępna od 18 lat. Potwierdź pełnoletność, aby utworzyć konto."
 
 msgid "Для проверки сроков хранения в профиле сохраняются время последнего обращения к приложению и начало наблюдения. Запросы объединяются в пределах 15 минут; пути страниц, тексты и токены не записываются. Это не полный журнал использования: сбои и прежняя активность не объявляются подтверждённой историей."
 msgstr "Na potrzeby kontroli okresów przechowywania profil zapisuje czas ostatniego żądania do aplikacji i początek obserwacji. Żądania są grupowane w oknach 15-minutowych; ścieżki stron, teksty i tokeny nie są zapisywane. Nie jest to pełny dziennik korzystania: awarie i wcześniejsza aktywność nie są uznawane za potwierdzoną historię."

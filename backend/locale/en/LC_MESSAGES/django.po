@@ -2020,7 +2020,7 @@ msgid "Аккаунт и связанные учебные данные удал
 msgstr "Your account and its learning data have been deleted."
 
 msgid "Аккаунт создан. Подтвердите email, затем войдите."
-msgstr "The account has been created. email, Then come in."
+msgstr "Account created. Confirm your email, then sign in."
 
 msgid "Активное вспоминание:"
 msgstr "Actively remembering:"
@@ -17824,8 +17824,8 @@ msgstr "Who is responsible for your data"
 msgid "Vasili Kamisarau, физическое лицо, Польша. Контакт по вопросам приватности, поддержки и реализации прав:"
 msgstr "Vasili Kamisarau, an individual based in Poland. Contact for privacy, support and exercising your rights:"
 
-msgid "Beta предназначена для участников от 18 лет. При регистрации мы просим подтвердить совершеннолетие, не собирая дату рождения или документы."
-msgstr "The beta is for adults aged 18 and over. Registration asks you to confirm that you are an adult without collecting your date of birth or identity documents."
+msgid "Для создания аккаунта нужны email и пароль. Мы не запрашиваем дату рождения или документы. С вопросами о данных по этому адресу могут обратиться ученики, их родители или опекуны."
+msgstr "You need an email address and a password to create an account. We do not ask for your date of birth or identity documents. Learners, parents and guardians can use the address above to ask questions about personal data."
 
 msgid "Для чего и на каком основании"
 msgstr "Purposes and legal bases"
@@ -17872,17 +17872,11 @@ msgstr "Google is used for support email and encrypted backups; Apple is used to
 msgid "Запросы по данным можно отправлять напрямую на email выше. Мы отвечаем без неоправданной задержки, обычно в течение одного месяца; при допустимом продлении сообщаем причину в течение первого месяца. При необходимости уточним личность соразмерным способом. Можно подать жалобу в польский UODO или другой компетентный надзорный орган."
 msgstr "You may send data requests directly to the email above. We respond without undue delay, normally within one month; where an extension is permitted, we explain it within the first month. If necessary, we verify identity proportionately. You may complain to the Polish UODO or another competent supervisory authority."
 
-msgid "Обновлено 23 октября 2026 года. Описанные ограничения автоматизации сохраняются до её отдельного включения и проверки."
-msgstr "Updated 23 October 2026. The stated automation limits remain until it is separately enabled and verified."
-
-msgid "Мне исполнилось 18 лет. Я участвую во взрослой beta LingoFlow."
-msgstr "I am at least 18 years old. I am joining the LingoFlow beta for adults."
+msgid "Обновлено 11 декабря 2026 года. Описанные ограничения автоматизации сохраняются до её отдельного включения и проверки."
+msgstr "Updated 11 December 2026. The stated automation limits remain until it is separately enabled and verified."
 
 msgid "Как обрабатываются мои данные"
 msgstr "How my data is processed"
-
-msgid "Beta LingoFlow доступна только с 18 лет. Подтверди возраст, чтобы создать аккаунт."
-msgstr "The LingoFlow beta is for ages 18 and over. Confirm that you are an adult to create an account."
 
 msgid "Для проверки сроков хранения в профиле сохраняются время последнего обращения к приложению и начало наблюдения. Запросы объединяются в пределах 15 минут; пути страниц, тексты и токены не записываются. Это не полный журнал использования: сбои и прежняя активность не объявляются подтверждённой историей."
 msgstr "For retention review, the profile stores the last request time and when observation began. Requests are coalesced within 15-minute windows; page paths, text and tokens are not recorded. This is not a complete usage log: outages and earlier activity are not treated as verified history."
