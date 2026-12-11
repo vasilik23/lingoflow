@@ -75,21 +75,18 @@
       {% endif %}
       <label for="cafe-draft">{{ labels.write_prompt }}</label>
       <p class="muted" id="cafe-draft-privacy">{% if compact_writing %}{{ ui.draft_privacy }}{% else %}{{ ui.privacy }}{% endif %}</p>
-      <textarea id="cafe-draft" rows="3" lang="es" autocomplete="off" maxlength="400" data-spanish-draft="{{ draft_key }}" aria-describedby="cafe-draft-privacy{% if compact_writing %} cafe-draft-status{% endif %}" placeholder="{{ ui.placeholder }}"></textarea>
+      <textarea id="cafe-draft" rows="3" lang="es" autocomplete="off" maxlength="400" data-spanish-draft="{{ draft_key }}" aria-describedby="cafe-draft-privacy cafe-draft-self-check{% if compact_writing %} cafe-draft-status{% endif %}" placeholder="{{ ui.placeholder }}"></textarea>
       {% if compact_writing %}
         <p id="cafe-draft-status" class="muted" role="status" data-spanish-draft-status data-saved-label="{{ ui.draft_saved }}" data-unavailable-label="{{ ui.draft_unavailable }}"></p>
         <noscript><p class="muted">{{ ui.draft_unavailable }}</p></noscript>
       {% endif %}
-      <details class="study-answer">
-        <summary>{{ ui.compare }}</summary>
+      <p class="muted" id="cafe-draft-self-check">{{ writing_self_check.note }}</p>
+      <details class="study-answer" data-spanish-writing-self-check>
+        <summary>{{ writing_self_check.title }}</summary>
         <p lang="es">{{ lesson.answer }}</p>
-        {% if labels.write_checklist %}
         <ul class="study-write-checklist">
-          {% for item in labels.write_checklist %}<li>{{ item }}</li>{% endfor %}
+          {% for item in writing_self_check.checks %}<li>{{ item }}</li>{% endfor %}
         </ul>
-        {% else %}
-        <p>{{ labels.write_check }}</p>
-        {% endif %}
       </details>
       {% if compact_writing and phrase_builder or compact_writing and listening_gap or compact_writing and roleplay %}
         <details class="exercise-support spanish-writing-optional">

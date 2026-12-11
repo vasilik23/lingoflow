@@ -42,16 +42,17 @@ class SpanishDiagnosticTests(TestCase):
             learn = self.client.get(reverse("learn-hub"))
             self.assertContains(learn, 'data-spanish-diagnostic-entry')
 
-            for locale, heading in (
-                ("ru", "Диагностика испанского"),
-                ("pl", "Diagnostyka hiszpańskiego"),
-                ("en", "Spanish level check"),
+            for locale, heading, limitation in (
+                ("ru", "Диагностика испанского", "Устную речь, аудирование и письмо тест не проверяет."),
+                ("pl", "Diagnostyka hiszpańskiego", "Test nie sprawdza mówienia, rozumienia ze słuchu ani pisania."),
+                ("en", "Spanish level check", "The test does not assess speaking, listening or writing."),
             ):
                 with self.subTest(locale=locale):
                     self.client.cookies["django_language"] = locale
                     page = self.client.get(reverse("spanish-diagnostic"))
                     self.assertEqual(page.status_code, 200)
                     self.assertContains(page, heading)
+                    self.assertContains(page, limitation, count=1)
                     self.assertContains(page, "data-spanish-diagnostic-form")
                     self.assertContains(page, "spanish-diagnostic.css")
                     self.assertContains(page, 'type="radio"', count=24)
@@ -75,6 +76,7 @@ class SpanishDiagnosticTests(TestCase):
             self.assertContains(done, f'href="{reverse("learn-hub")}?level=B2"')
             self.assertContains(done, '<details class="study-answer spanish-diagnostic-review">')
             self.assertContains(done, '<summary>Review answers</summary>')
+            self.assertContains(done, "The test does not assess speaking, listening or writing.", count=1)
             selected = self.client.get(f'{reverse("learn-hub")}?level=B2')
             self.assertEqual(selected.context["learn_level"], "B2")
 

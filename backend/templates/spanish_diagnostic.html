@@ -35,6 +35,7 @@
   {% else %}
     <form method="post" class="card spanish-diagnostic-form" data-spanish-diagnostic-form aria-labelledby="spanish-diagnostic-title">
       <p class="muted spanish-diagnostic-lead">{{ copy.lead }}</p>
+      <p class="muted spanish-diagnostic-note">{{ copy.disclaimer }}</p>
       {% if first_missing %}
         <div class="data-notice spanish-diagnostic-error">
           <p role="status">{{ copy.missing }}</p>
@@ -57,7 +58,6 @@
         </fieldset>
       {% endfor %}
       <button type="submit" class="primary-button">{{ copy.submit }}</button>
-      <p class="muted spanish-diagnostic-note">{{ copy.disclaimer }}</p>
     </form>
   {% endif %}
 </div>
