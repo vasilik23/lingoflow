@@ -62,7 +62,7 @@ class StudyModeTests(TestCase):
             result = self.client.post(self.selector, {"study_language": "es"}, follow=True)
             update.assert_called_once_with("fixture", "es")
             self.assertContains(result, "Испанский · A1")
-            self.assertNotContains(result, 'href="/history/"')
+            self.assertContains(result, 'href="/history/"')
             self.assertContains(self.client.get(reverse("learn-hub")), reverse("spanish-cafe-pilot"))
             practice = self.client.get(reverse("practice-hub"))
             self.assertContains(practice, 'id="spanish-interactive"')

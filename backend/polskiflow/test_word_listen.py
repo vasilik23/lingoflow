@@ -167,6 +167,39 @@ class WordListenTests(TestCase):
                 self.assertContains(done, "data-word-listen-complete")
                 self.assertContains(done, "from=today&amp;mode=write")
 
+    def test_round_reports_score_and_retries_only_missed_positions(self):
+        self.signin("pl")
+        path = reverse("word-listen", args=("pl", "a1", "food"))
+        start = path + "?from=today&batch=1"
+        url = start
+        missed_positions = (2, 4)
+        for pos in range(1, 6):
+            page = self.client.get(url)
+            options = page.context["choices"]
+            answer = (next(option["id"] for option in options if option["id"] != str(pos))
+                      if pos in missed_positions else str(pos))
+            submitted = self.client.get(url + "&answer=" + answer)
+            url = submitted.context["next_url"]
+        end = self.client.get(url)
+        self.assertContains(end, 'data-deck-score')
+        self.assertEqual(end.context["round_score"], 3)
+        retry = end.context["round_retry_url"]
+        parsed = parse_qs(urlsplit(retry).query)
+        self.assertIn("round", parsed)
+        self.assertContains(self.client.get(start), "Карточка 1 / 5")
+        for pos, original in enumerate(missed_positions, 1):
+            page = self.client.get(retry)
+            self.assertContains(page, f"Карточка {pos} / 2")
+            self.assertEqual(page.context["audio_url"], _audio("pl", "a1", "food", original))
+            retry = self.client.get(retry + f"&answer={original}").context["next_url"]
+        retried = self.client.get(retry)
+        self.assertEqual(retried.context["round_score"], 2)
+        self.assertNotContains(retried, "data-deck-retry")
+        self.assertEqual(self.client.get(url + "bad").status_code, 404)
+        self.owner = "20000000-0000-4000-8000-000000000002"
+        self.signin("pl")
+        self.assertEqual(self.client.get(url).status_code, 404)
+
     def test_writing_accepts_known_aliases_compares_unknown_and_checks_input(self):
         self.signin("es")
         url = reverse("word-listen", args=("es", "a2", "shopping")) + "?mode=write"

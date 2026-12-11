@@ -1,5 +1,7 @@
 """Owner-scoped course summaries and adapters for the existing review schedules."""
 
+from datetime import timedelta
+
 from polskiflow.domain.progress import streak_with_weekly_freeze
 from polskiflow.spanish_interactive import KINDS, interactive_storage_key
 from polskiflow.spanish_lessons import LESSONS, interface_language
@@ -53,6 +55,19 @@ def spanish_completed_activities(rows):
         key = reading_storage_key(reading.id)
         if key in done:
             yield key, "reading", reading
+
+
+def spanish_history_page(rows, today, *, days, page, page_size):
+    """Keep the same completion IDs, dates and ordering on web and Expo."""
+    start = today - timedelta(days=days - 1) if days is not None else None
+    entries = [
+        (key, kind, content, rows[key].completed_on)
+        for key, kind, content in spanish_completed_activities(rows)
+        if rows[key].completed_on <= today and (start is None or rows[key].completed_on >= start)
+    ]
+    entries.sort(key=lambda item: (-item[3].toordinal(), item[0]))
+    offset = (page - 1) * page_size
+    return entries[offset:offset + page_size], len(entries) > offset + page_size
 
 
 def spanish_streak(rows, today, *, browser_lessons=None, browser_vocabulary=None, browser_completions=()):

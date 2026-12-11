@@ -1,13 +1,11 @@
 """Paginated course history using existing completion records."""
-from datetime import timedelta
-
 from django.conf import settings
 from django.utils import timezone
 from django.views.decorators.http import require_safe
 
 from polskiflow.api_views import _error_response, _private_response, _unavailable_response, _valid_bearer, require_supabase_user
 from polskiflow.content import tasks
-from polskiflow.domain.course_progress import spanish_completed_activities
+from polskiflow.domain.course_progress import spanish_history_page
 from polskiflow.learning.templatetags.ui import ui_text
 from polskiflow.progress_store import load_completion_history
 from polskiflow.spanish_pilot import _store_key
@@ -49,17 +47,11 @@ def course_history_v1(request, course_id):
         rows = load_study_rows(*key) if key else None
         if rows is None:
             return _unavailable_response(_RESOURCE)
-        today = timezone.localdate()
-        start = today - timedelta(days=days - 1) if days is not None else None
-        completed = [(key, kind, content, rows[key].completed_on) for key, kind, content in spanish_completed_activities(rows)]
-        filtered = [item for item in completed if item[3] <= today and (start is None or item[3] >= start)]
-        filtered.sort(key=lambda item: (-item[3].toordinal(), item[0]))
-        offset = (page - 1) * _PAGE_SIZE
-        has_next = len(filtered) > offset + _PAGE_SIZE
+        history, has_next = spanish_history_page(rows, timezone.localdate(), days=days, page=page, page_size=_PAGE_SIZE)
         entries = [
             {"activity_id": key, "completed_on": day.isoformat(), "kind": kind, "title": content.localized()["title"],
              "level": content.level, "score": None}
-            for key, kind, content, day in filtered[offset:offset + _PAGE_SIZE]
+            for key, kind, content, day in history
         ]
     else:
         return _error_response("course_not_found", "Course was not found", 404)

@@ -5335,7 +5335,7 @@ msgid "Начать заново"
 msgstr "Start over"
 
 msgid "Начать занятия"
-msgstr "Start classes"
+msgstr "Start lesson"
 
 msgid "Начать подготовку"
 msgstr "Start training"
@@ -9313,10 +9313,10 @@ msgid "Сохраняй интересные уроки из курса, пои�
 msgstr "Save interesting lessons from the course, search or right during the class."
 
 msgid "Сохранённое"
-msgstr "Preserved"
+msgstr "Saved"
 
 msgid "Сохранённое · LingoFlow"
-msgstr "Preserved. LingoFlow"
+msgstr "Saved · LingoFlow"
 
 msgid "Сохранённое и личные подборки"
 msgstr "Saved items and personal collections"
@@ -9709,7 +9709,7 @@ msgid "Тренажёр экзаменационного времени"
 msgstr "Exam time simulator"
 
 msgid "Тренажёры"
-msgstr "Exercisers"
+msgstr "Practice"
 
 msgid "Тренировать слова текста →"
 msgstr "Train words of text"

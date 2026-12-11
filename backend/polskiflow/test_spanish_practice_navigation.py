@@ -59,6 +59,16 @@ class SpanishPracticeNavigationTests(TestCase):
             self.assertLess(drills.content.index(b"data-study-quick-exercise"), drills.content.index(b"data-interactive-progress"))
         self.assertNotContains(response, "data-spanish-review-start")
 
+    def test_level_filter_can_override_profile_and_catalog_stays_collapsed(self):
+        with patch("polskiflow.spanish_pilot.spanish_study_state", return_value={"preferred_level": "A1"}):
+            page = self.client.get(self.practice, {"catalog_level": "B2"})
+            self.assertEqual(page.context["interactive"]["selected_level"], "B2")
+            self.assertContains(page, 'data-study-quick-exercise', count=1)
+            self.assertNotContains(page, '<details class="card study-interactive-group" open>')
+            self.assertContains(page, 'catalog_level=all#spanish-interactive')
+            all_levels = self.client.get(self.practice, {"catalog_level": "all"})
+            self.assertEqual(all_levels.context["interactive"]["selected_level"], "")
+
     def test_from_practice_review_returns_to_updated_queue(self):
         self.save(self.cafe, self.intro)
         with patch("polskiflow.spanish_pilot.timezone.localdate", return_value=DUE):

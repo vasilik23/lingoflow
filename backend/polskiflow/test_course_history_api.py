@@ -73,6 +73,30 @@ class CourseHistoryTests(TestCase):
             self.assertTrue(second["has_previous"])
             self.assertEqual([x["activity_id"] for x in first["completions"] + second["completions"]], sorted(identifiers)[:100])
 
+    def test_spanish_browser_history_links_completed_activities_without_polish_fallback(self):
+        day = timezone.localdate()
+        reading = reading_storage_key(READINGS[0].id)
+        drill = interactive_storage_key("cafe", "phrase_builder")
+        word = vocab_storage_key("cafe", 0)
+        rows = {key: StudyRow(key, completed_on=day) for key in ("cafe", reading, drill, word)}
+        rows["a1-family"] = StudyRow("a1-family", completed_on=day - timedelta(days=8))
+        self.client.cookies["polskiflow_access_token"] = self.owner[0]
+        with self.auth(), patch("polskiflow.study_review_store.load_study_rows", return_value=rows) as store, patch(
+            "polskiflow.history_views.load_completion_history",
+        ) as pl:
+            response = self.client.get("/history/?period=7&view=exam")
+            self.assertTemplateUsed(response, "spanish_history.html")
+            self.assertIn("no-store", response.headers["Cache-Control"])
+            self.assertContains(response, f'datetime="{day.isoformat()}"', count=3)
+            self.assertContains(response, 'href="/pilot/es/a1/cafe/"')
+            self.assertContains(response, f'href="/learn/es/reading/{READINGS[0].id}/"')
+            self.assertContains(response, 'href="/practice/es/interactive/cafe/')
+            store.assert_called_once_with(*self.owner)
+            store.return_value = None
+            unavailable = self.client.get("/history/")
+            self.assertFalse(unavailable.context["available"])
+            pl.assert_not_called()
+
     def test_polish_uses_existing_store_and_keeps_real_scores(self):
         raw = {"lesson_id": "former-lesson", "plan_date": "2026-12-10", "cards_known": 2, "cards_total": 3}
         with self.auth("pl"), patch("polskiflow.course_history_api.load_study_rows") as es, patch(

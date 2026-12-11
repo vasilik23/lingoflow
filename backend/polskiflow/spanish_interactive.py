@@ -188,8 +188,10 @@ def _lesson_kinds(lesson):
     return [key for key, _, build in KINDS if build(lesson)]
 
 
-def _practice_url(*, group="", level=""):
-    query = urlencode({key: value for key, value in (("interactive", group), ("interactive_level", level)) if value})
+def _practice_url(*, group="", level="", catalog_level=""):
+    query = urlencode({key: value for key, value in (
+        ("interactive", group), ("interactive_level", level), ("catalog_level", catalog_level),
+    ) if value})
     suffix = f"?{query}" if query else "?view=exercises"
     return f'{reverse("practice-hub")}{suffix}#spanish-interactive'
 
@@ -275,7 +277,8 @@ def interactive_catalog(open_group="", selected_level="", completed_keys=None):
     selected_level = selected_level if selected_level in levels else ""
     copy = _copy()
     filters = [
-        {"label": level or copy["all_levels"], "url": _practice_url(level=level), "current": level == selected_level}
+        {"label": level or copy["all_levels"], "url": _practice_url(catalog_level=level or "all"),
+         "current": level == selected_level}
         for level in ("", *levels)
     ]
     groups = []
@@ -331,6 +334,7 @@ def interactive_catalog(open_group="", selected_level="", completed_keys=None):
     return {
         **copy,
         "quick_start": quick_start,
+        "open_group": open_group,
         "groups": groups,
         "filters": filters,
         "selected_level": selected_level,
