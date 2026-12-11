@@ -23,6 +23,7 @@
     {% if finished %}
       <h3 data-word-listen-complete>{% if batch %}{{ listen.round_complete }}{% else %}{{ labels.complete }}{% endif %}</h3>
       {% if round_score_label %}<p data-deck-score>{{ round_score_label }}: <strong>{{ round_score }} / {{ total }}</strong></p>
+      {% if round_self_confirmed %}<p class="muted" data-deck-self-score>{{ self_check_copy.count }}: <strong>{{ round_self_confirmed }}</strong></p>{% endif %}
       {% else %}<p class="muted">{{ total }} {{ labels.words }}</p>{% endif %}
       <div class="word-deck-actions">
         {% if round_retry_url %}<a class="primary-button" data-deck-retry href="{{ round_retry_url }}">{{ round_retry_label }}</a>{% endif %}
@@ -46,8 +47,10 @@
           <p><strong lang="{{ word_language }}">{{ front }}</strong></p>
           {% if typed and not revealed and not correct %}<p class="muted">{{ writing_labels.submitted }}: <span lang="{{ answer_language }}">{{ typed }}</span></p>{% endif %}
           <p>{% if not revealed %}{{ writing_labels.meaning }}: {% endif %}<strong lang="{{ answer_language }}">{{ meaning }}</strong></p>
+          {% if self_next_url %}<p class="muted">{{ self_check_copy.hint }}</p>{% endif %}
         </div>
         <div class="word-deck-actions">
+          {% if self_next_url %}<a class="compact-button secondary" data-deck-self-check href="{{ self_next_url }}">{{ self_check_copy.confirm }}</a>{% endif %}
           {% if not correct %}<a class="compact-button secondary" href="{{ write_url }}">{{ writing_labels.retry }}</a>{% endif %}
           <a class="primary-button" data-deck-next href="{{ next_url }}">{% if position == total %}{{ labels.finish }}{% else %}{{ labels.next }}{% endif %}</a>
         </div>

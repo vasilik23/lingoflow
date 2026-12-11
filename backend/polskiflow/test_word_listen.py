@@ -5,6 +5,7 @@ from urllib.parse import parse_qs, urlsplit
 from unittest.mock import patch
 from zipfile import ZipFile
 
+from django.core import signing
 from django.test import Client, TestCase, override_settings
 from django.urls import reverse
 
@@ -228,6 +229,40 @@ class WordListenTests(TestCase):
                     result = self.client.post(retry, {"translation": "здесь", "intent": "check"})
                     self.assertTrue(result.context["correct"])
                     self.assertContains(self.client.get(result.context["next_url"]), "<strong>1 / 1</strong>")
+
+    def test_self_check_distinguishes_daily_typed_matches_and_keeps_only_actual_misses(self):
+        words = DECKS["a1"]["food"][1]
+        for course in COURSE_COLUMNS:
+            with self.subTest(course=course):
+                self.signin(course)
+                path = reverse("word-listen", args=(course, "a1", "food"))
+                start = path + "?from=today&batch=1&mode=write"
+                first = self.client.post(start, {"intent": "check", "translation": "питьевая вода без добавок"})
+                self.assertFalse(first.context["correct"])
+                self.assertContains(first, "Мой перевод подходит")
+                check_url = first.context["self_next_url"]
+                token = parse_qs(urlsplit(check_url).query)["round"][0]
+                self.assertEqual(signing.loads(token, salt=f"lingoflow.word-round.v1:{self.owner}:{course}:a1:food:1"),
+                                 [[1, 2, 3, 4, 5], ["self-confirmed"]])
+                second = self.client.post(check_url, {"intent": "check", "translation": "другое слово"})
+                third = self.client.post(second.context["next_url"], {"intent": "reveal"})
+                self.assertNotContains(third, "data-deck-self-check")
+                url = third.context["next_url"]
+                for word in words[3:5]:
+                    submitted = self.client.post(url, {"intent": "check", "translation": word[3]})
+                    self.assertTrue(submitted.context["correct"])
+                    self.assertNotContains(submitted, "data-deck-self-check")
+                    url = submitted.context["next_url"]
+                result = self.client.get(url)
+                self.assertContains(result, "Совпало автоматически: <strong>2 / 5</strong>")
+                self.assertContains(result, "По твоей оценке: <strong>1</strong>")
+                retry = self.client.get(result.context["round_retry_url"])
+                self.assertContains(retry, "Карточка 1 / 2")
+                self.assertEqual(retry.context["audio_url"], _audio(course, "a1", "food", 2))
+                unscored = self.client.post(path + "?mode=write", {
+                    "intent": "check", "translation": "питьевая вода без добавок",
+                })
+                self.assertNotContains(unscored, "data-deck-self-check")
 
     def test_common_brief_translations_keep_the_original_meaning(self):
         for candidate, gloss, matches in (
