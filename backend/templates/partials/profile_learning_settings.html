@@ -1,7 +1,7 @@
 {% load i18n ui %}
   <section class="profile-settings" aria-labelledby="settings-title">
-    <div class="section-heading"><div><h2 id="settings-title">{% translate "Настройки обучения" %}</h2></div></div>
     <form class="card profile-form" method="post" action="{% url 'system-settings' %}">
+      <h2 id="settings-title">{% translate "Настройки обучения" %}</h2>
       {% csrf_token %}
       <input type="hidden" name="form_action" value="profile">
       {% if return_next %}<input type="hidden" name="next" value="{{ return_next }}">{% endif %}
