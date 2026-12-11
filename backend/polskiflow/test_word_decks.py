@@ -1,0 +1,101 @@
+from unittest.mock import patch
+
+from django.test import TestCase, override_settings
+from django.urls import reverse
+
+from polskiflow.auth import ACCESS_COOKIE, SupabaseUser
+from polskiflow.word_deck_data import COURSE_COLUMNS, DECKS
+
+
+@override_settings(STUDY_LANGUAGE_SWITCH_ENABLED=True, STUDY_ACCOUNT_SYNC_ENABLED=True,
+                   SPANISH_CAFE_PILOT_OPEN_TO_LEARNERS=True, ITALIAN_PILOT_OPEN_TO_LEARNERS=True,
+                   SUPABASE_URL="https://example.supabase.co", SUPABASE_ANON_KEY="test-fixture")
+class WordDeckTests(TestCase):
+    def setUp(self):
+        super().setUp()
+        self.user = SupabaseUser("10000000-0000-4000-8000-000000000001", "fixture@example.test",
+                                 study_language="pl")
+        self.client.cookies["django_language"] = "ru"
+        patcher = patch("polskiflow.auth.authenticate_access_token", side_effect=lambda _: self.user)
+        patcher.start()
+        self.addCleanup(patcher.stop)
+        self.catalog = reverse("word-decks")
+
+    def sign_in(self, course):
+        saved = course if course != "it-pilot" else "es"
+        self.user = SupabaseUser(self.user.id, self.user.email, study_language=saved)
+        self.client.cookies[ACCESS_COOKIE] = "fixture"
+        self.client.cookies.pop("web_italian_pilot", None)
+        if course == "it-pilot":
+            self.assertEqual(self.client.post(reverse("study-language-preferences"),
+                                              {"study_language": "it-pilot"}).status_code, 302)
+
+    def test_decks_are_discoverable_and_isolated_for_each_course(self):
+        self.assertEqual(self.client.get(self.catalog).status_code, 302)
+        for course, word, old_url in (
+            ("pl", "stół", "/practice/words/es/a1/home/"),
+            ("es", "la mesa", "/practice/words/it-pilot/a1/home/"),
+            ("it-pilot", "il tavolo", "/practice/words/pl/a1/home/"),
+        ):
+            with self.subTest(course=course):
+                self.sign_in(course)
+                with (patch("polskiflow.auth_views.load_dashboard_progress") as dashboard,
+                      patch("polskiflow.auth_views.load_personal_words", return_value=[]),
+                      patch("polskiflow.auth_views.load_mistakes", return_value=[]),
+                      patch("polskiflow.spanish_pilot.spanish_study_state", return_value={}),
+                      patch("polskiflow.package_course_views.load_study_rows", return_value={})):
+                    dashboard.return_value.level = "A1"
+                    self.assertContains(self.client.get(reverse("practice-hub")), f'href="{self.catalog}"')
+                self.assertRedirects(self.client.get(old_url), self.catalog, fetch_redirect_response=False)
+                url = reverse("word-deck", args=(course, "a1", "home"))
+                a1 = self.client.get(self.catalog)
+                self.assertContains(a1, f'href="{url}"')
+                self.assertContains(a1, "Работа")
+                self.assertNotContains(a1, "Покупки и возврат")
+                a2 = self.client.get(self.catalog, {"level": "a2"})
+                self.assertContains(a2, "Покупки и возврат")
+                self.assertContains(a2, "Транспорт и поездки")
+                self.assertNotContains(a2, "Работа")
+                first = self.client.get(url)
+                for label in (word, "стол", "Карточка 1 / 10"):
+                    self.assertContains(first, label)
+                self.assertIn("no-store", first["Cache-Control"])
+
+    def test_card_walkthrough_back_finish_restart_and_level_preservation(self):
+        self.sign_in("es")
+        url = reverse("word-deck", args=("es", "a2", "transport"))
+        self.assertContains(self.client.get(url), 'lang="es">el andén')
+        second = self.client.get(url, {"card": "2"})
+        self.assertContains(second, 'lang="es">la vía')
+        self.assertContains(second, f'href="{url}"')
+        self.assertContains(second, f'href="{self.catalog}?level=a2"')
+        self.assertContains(self.client.get(url, {"card": "10"}), "Завершить")
+        done = self.client.get(url, {"card": "11"})
+        self.assertContains(done, "Колода пройдена")
+        self.assertContains(done, f'href="{url}"')
+        self.assertNotContains(done, "data-deck-next")
+        for value in ("0", "12", "-1", "x", "9999999999999999999999999999999"):
+            self.assertEqual(self.client.get(url, {"card": value}).status_code, 404)
+        self.assertEqual(self.client.post(url).status_code, 405)
+
+    def test_polish_interface_gloss_is_a_definition_for_polish_words(self):
+        self.sign_in("pl")
+        self.client.cookies["django_language"] = "pl"
+        url = reverse("word-deck", args=("pl", "a1", "home"))
+        self.assertContains(self.client.get(url), "Mebel z blatem, przy którym można jeść.")
+        self.assertContains(self.client.get(url), "Pokaż znaczenie")
+        self.sign_in("it-pilot")
+        url = reverse("word-deck", args=("it-pilot", "a1", "home"))
+        self.assertContains(self.client.get(url), "<p>stół</p>")
+        self.assertContains(self.client.get(url), 'lang="it">il tavolo')
+
+    def test_inventory_has_two_distinct_topics_per_level_with_unique_words(self):
+        for level, topics in DECKS.items():
+            self.assertEqual(len(topics), 2)
+            for topic, (titles, words) in topics.items():
+                with self.subTest(level=level, topic=topic):
+                    self.assertEqual(len(titles), 3)
+                    self.assertEqual(len(words), 10)
+                    self.assertTrue(all(len(row) == 6 and all(row) for row in words))
+                    for column in COURSE_COLUMNS.values():
+                        self.assertEqual(len({word[column] for word in words}), len(words))

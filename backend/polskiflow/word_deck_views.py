@@ -1,0 +1,93 @@
+"""Practice words by topic without changing course level or stored progress."""
+from django.http import Http404
+from django.shortcuts import redirect, render
+from django.urls import reverse
+from django.utils.translation import get_language
+from django.views.decorators.cache import never_cache
+from django.views.decorators.http import require_safe
+
+from polskiflow.auth_views import require_browser_user
+from polskiflow.study_mode import active_web_code
+from polskiflow.word_deck_data import COURSE_COLUMNS, COURSE_LOCALES, COURSE_NAMES, DECKS, LEVELS
+
+
+_COPY = {
+    "ru": ("Карточки слов", "Выбери уровень и тему. Здесь только слова, без уроков и тестов.",
+           "Уровень колоды", "слов", "Показать значение", "Назад", "Следующее слово", "Завершить",
+           "Колода пройдена", "Повторить колоду", "К колодам", "К практике", "Карточка"),
+    "pl": ("Fiszki ze słowami", "Wybierz poziom i temat. Tu są tylko słowa, bez lekcji i testów.",
+           "Poziom zestawu", "słów", "Pokaż znaczenie", "Wstecz", "Następne słowo", "Zakończ",
+           "Zestaw ukończony", "Powtórz zestaw", "Wróć do zestawów", "Wróć do ćwiczeń", "Fiszka"),
+    "en": ("Word flashcards", "Choose a level and topic. Just vocabulary, no lessons or tests.",
+           "Deck level", "words", "Show meaning", "Back", "Next word", "Finish",
+           "Deck complete", "Repeat deck", "Back to decks", "Back to practice", "Card"),
+}
+_KEYS = ("title", "intro", "level", "words", "reveal", "previous", "next", "finish", "complete",
+         "restart", "catalog", "practice", "card")
+
+
+def _context(request):
+    code = active_web_code(request)
+    if code not in COURSE_COLUMNS:
+        raise Http404
+    locale = (get_language() or "ru").split("-", 1)[0]
+    locale = locale if locale in _COPY else "en"
+    index = {"ru": 0, "pl": 1, "en": 2}[locale]
+    return code, locale, index, {
+        "labels": dict(zip(_KEYS, _COPY[locale], strict=True)),
+        "course_name": COURSE_NAMES[code][index], "word_language": COURSE_LOCALES[code],
+        "navigation_section_override": "practice",
+    }
+
+
+def _url(course, level, topic, step=1):
+    path = reverse("word-deck", args=(course, level, topic))
+    return f"{path}?card={step}" if step != 1 else path
+
+
+@never_cache
+@require_safe
+@require_browser_user
+def word_decks(request):
+    course, _, index, context = _context(request)
+    level = request.GET.get("level", "a1").lower()
+    if level not in DECKS:
+        return redirect("word-decks")
+    context.update(
+        selected_level=level.upper(),
+        levels=[{"label": item, "url": f"?level={item.lower()}"} for item in LEVELS],
+        decks=[{"title": titles[index], "count": len(words), "url": _url(course, level, topic)}
+               for topic, (titles, words) in DECKS[level].items()],
+    )
+    return render(request, "word_decks.html", context)
+
+
+@never_cache
+@require_safe
+@require_browser_user
+def word_deck(request, course_id, level, topic):
+    course, locale, index, context = _context(request)
+    if course_id != course:
+        return redirect("word-decks")
+    item = DECKS.get(level, {}).get(topic)
+    if item is None:
+        raise Http404
+    titles, words = item
+    sizes = {str(i): i for i in range(1, len(words) + 2)}
+    pos = sizes.get(request.GET.get("card", "1"))
+    if pos is None:
+        raise Http404
+    context.update(
+        deck_title=titles[index], selected_level=level.upper(), total=len(words),
+        catalog_url=f"{reverse('word-decks')}?level={level}", position=pos,
+        deck_url=_url(course, level, topic), finished=pos > len(words),
+    )
+    if pos <= len(words):
+        word = words[pos - 1]
+        gloss = {"ru": 3, "pl": 5 if course == "pl" else 0, "en": 4}[locale]
+        context.update(
+            front=word[COURSE_COLUMNS[course]], back=word[gloss],
+            next_url=_url(course, level, topic, pos + 1),
+            previous_url=_url(course, level, topic, pos - 1) if pos > 1 else "",
+        )
+    return render(request, "word_decks.html", context)

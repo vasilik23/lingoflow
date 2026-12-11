@@ -12,6 +12,7 @@ from polskiflow.course_listening_api import course_listening_v1, course_listenin
 from polskiflow.course_history_api import course_history_v1
 from polskiflow.course_progress_api import course_progress_v1, course_spanish_review_v1
 from polskiflow.course_reading_api import course_reading_v1
+from polskiflow.word_deck_views import word_deck, word_decks
 from polskiflow.package_course_views import (
     italian_pilot_activity, italian_pilot_home, package_activity_api, package_lesson,
 )
@@ -94,13 +95,12 @@ urlpatterns = [
     path("practice/es/interactive/<slug:lesson_id>/", spanish_interactive_practice, name="spanish-interactive-practice"),
     path("practice/es/interactive/<slug:lesson_id>/<slug:kind>/", spanish_interactive_practice, name="spanish-interactive-practice-kind"),
     path("practice/es/interactive/<slug:lesson_id>/<slug:kind>/complete/", spanish_interactive_complete, name="spanish-interactive-complete"),
+    path("practice/words/", word_decks, name="word-decks"),
+    path("practice/words/<slug:course_id>/<slug:level>/<slug:topic>/", word_deck, name="word-deck"),
     path("practice/it/topic-check/", italian_checkpoint, name="italian-topic-check"),
     path("practice/it/review/", italian_phrase_review, name="italian-phrase-review"),
     path("practice/it/review/save/<slug:activity_id>/", italian_phrase_save, name="italian-phrase-save"),
     path("practice/es/vocab/<slug:lesson_id>/<int:index>/", spanish_vocab_review, name="spanish-vocab-review"),
-    path("practice/it/topic-check/", italian_checkpoint, name="italian-topic-check"),
-    path("practice/it/review/", italian_phrase_review, name="italian-phrase-review"),
-    path("practice/it/review/save/<slug:activity_id>/", italian_phrase_save, name="italian-phrase-save"),
     path("practice/es/vocab/<slug:lesson_id>/<int:index>/toggle/", spanish_vocab_toggle, name="spanish-vocab-toggle"),
     path("practice/", practice_hub, name="practice-hub"),
     path("exam/b1/run/", b1_training_run, name="b1-training-run"),

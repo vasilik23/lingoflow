@@ -1,0 +1,71 @@
+.word-decks {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: .75rem;
+}
+
+.word-deck-card {
+  min-inline-size: 0;
+  display: grid;
+  gap: .85rem;
+}
+
+.word-deck-header > *,
+.word-deck-card > :is(h3, p) {
+  margin-block: 0;
+}
+
+.word-deck-header {
+  display: grid;
+  gap: .35rem;
+}
+
+.word-deck-front {
+  padding: clamp(1.1rem, 5vw, 2rem) .5rem;
+  font-size: clamp(1.5rem, 6vw, 2.4rem);
+  font-weight: 700;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.word-deck-reveal {
+  border-radius: .9rem;
+  border: 1px solid var(--line);
+  background: var(--surface-soft);
+  padding: .15rem .85rem;
+}
+
+.word-deck-reveal summary {
+  cursor: pointer;
+  min-block-size: 44px;
+  align-content: center;
+  font-weight: 600;
+}
+
+.word-deck-reveal p {
+  margin: 0 0 .85rem;
+  overflow-wrap: anywhere;
+}
+
+.word-deck-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+}
+
+.word-deck-actions .primary-button {
+  flex: 1 1 10rem;
+}
+
+.word-deck-actions a,
+.word-deck-list .practice-tile {
+  min-block-size: 44px;
+}
+
+.word-deck-card :is(.practice-section-nav, .word-deck-list) {
+  margin-block: 0;
+}
+
+.word-deck-list .practice-tile strong {
+  overflow-wrap: anywhere;
+}

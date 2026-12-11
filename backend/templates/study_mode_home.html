@@ -41,6 +41,7 @@
       </a>
     {% endif %}
     <div class="practice-quick-links spanish-quick-drills">
+      {% if study_mode.selected.code == "es" %}{% include "partials/word_decks_link.html" %}{% endif %}
       <a class="practice-tile" href="{{ study_state.pairs_url }}" data-practice-pairs-link>
         <span class="practice-tile-icon" aria-hidden="true">{% include 'components/icon.html' with name='words' %}</span>
         <strong>{{ study_state.pairs_label }}</strong>

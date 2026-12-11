@@ -109,6 +109,9 @@
           {% if checkpoint_title %}<a class="compact-button secondary" href="{% url 'italian-topic-check' %}">{{ checkpoint_title }}</a>{% endif %}
         </div>
       {% endif %}
+      {% if phrase_controls and surface == "practice" %}
+        <div class="practice-quick-links package-course-actions">{% include "partials/word_decks_link.html" %}</div>
+      {% endif %}
       {% if pilot and surface == "today" %}
         {% if not next_lesson %}
           <p>{{ study_mode.copy.all_done }}</p>
