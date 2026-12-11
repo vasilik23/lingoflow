@@ -37,6 +37,40 @@ class StudyModeTests(TestCase):
                 self.assertContains(response, 'class="user-menu app-user-menu"', count=1)
                 self.assertContains(response, 'class="mobile-search-shortcut"', count=search_count)
 
+    def test_spanish_practice_keeps_the_same_default_with_reviews(self):
+        self.signed_in()
+        self.user_from_token.return_value = ES_USER
+        state = {
+            "due_lessons": [], "upcoming_lessons": [{"title": "Scheduled"}],
+            "phrases_to_save": [], "unavailable": False,
+        }
+        with patch("polskiflow.spanish_pilot.spanish_study_state", return_value=state):
+            self.assertEqual(self.client.get("/practice/").context["practice_view"], "exercises")
+            self.assertEqual(self.client.get("/practice/?view=unknown").context["practice_view"], "exercises")
+            self.assertEqual(self.client.get("/practice/?view=reviews").context["practice_view"], "reviews")
+
+    def test_spanish_today_explains_the_recommendation_without_duplicate_action(self):
+        self.signed_in()
+        self.user_from_token.return_value = ES_USER
+        url = "/practice/es/interactive/cafe/phrase-builder/"
+        state = {
+            "next_lesson": None, "due_lessons": [], "unavailable": False,
+            "next_interactive": {"url": url, "icon": "target", "cta": "Тренировать"},
+            "adaptive_recommendation": {
+                "url": url, "kind": "interactive", "badge": "Рекомендация",
+                "reason": "Потренируй тему ещё раз", "cta": "Открыть упражнение",
+            },
+        }
+        with patch("polskiflow.spanish_pilot.spanish_study_state", return_value=state):
+            page = self.client.get("/")
+            self.assertContains(page, f'href="{url}"', count=1)
+            self.assertContains(page, "Потренируй тему ещё раз", count=1)
+            self.assertNotContains(page, 'class="adaptive-plan-banner"')
+            state["adaptive_recommendation"]["url"] = "/learn/es/reading/"
+            distinct = self.client.get("/")
+            self.assertContains(distinct, 'class="adaptive-plan-banner"', count=1)
+            self.assertContains(distinct, f'href="{url}"', count=1)
+
     def test_registration_persists_language_even_if_email_confirmation_prevents_session(self):
         response = self.client.get(reverse("register"))
         self.assertContains(response, 'name="study_language"')
@@ -190,7 +224,7 @@ class StudyModeTests(TestCase):
             "lessons": [mock_lesson], "due_lessons": [mock_lesson], "upcoming_lessons": [], "next_lesson": None,
         }):
             self.assertContains(self.client.get(reverse("home")), "Повторить · 1")
-            self.assertContains(self.client.get(reverse("practice-hub")), "?phase=review")
+            self.assertContains(self.client.get(reverse("practice-hub"), {"view": "reviews"}), "?phase=review")
 
     def test_spanish_today_explains_primary_action_when_review_and_lesson_are_both_available(self):
         self.signed_in()

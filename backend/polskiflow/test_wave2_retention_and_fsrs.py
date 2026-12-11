@@ -138,12 +138,12 @@ class WaveTwoSpanishFlowTests(TestCase):
         for days in (1, 4):
             with patch("polskiflow.spanish_pilot.timezone.localdate", return_value=start + timedelta(days=days)):
                 self.assertContains(self.client.get(review), 'value="review_recalled"')
-                self.assertRedirects(self.client.post(review, {"action": "review_recalled"}), "/practice/",
+                self.assertRedirects(self.client.post(review, {"action": "review_recalled"}), "/practice/?view=reviews",
                                      fetch_redirect_response=False)
                 if days == 4:
                     self.assertContains(self.client.get("/"), 'data-mastered-reading-words>Освоено слов: 1')
         self.authenticate.return_value = SupabaseUser("learner-b", "learner-b@example.test", study_language="es")
-        self.assertRedirects(self.client.get(review), "/practice/", fetch_redirect_response=False)
+        self.assertRedirects(self.client.get(review), "/practice/?view=reviews", fetch_redirect_response=False)
 
     def test_spanish_a1_checkpoint_reports_score_and_remembers_owner_badge(self):
         from django.urls import reverse

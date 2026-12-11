@@ -35,7 +35,7 @@ PREFERENCE_COPY = {
         "polish_route_title": "Это материал польского курса",
         "polish_route_body": "Сейчас активен другой язык. Чтобы открыть материал, переключись на польский.",
         "inactive_title": "Материал другого курса",
-        "inactive_body": "Сейчас активен итальянский пилот. Чтобы открыть этот материал, выбери нужный курс в профиле.",
+        "inactive_body": "Сейчас активен итальянский пилот. Чтобы открыть этот материал, выбери нужный курс в настройках.",
         "change_course": "Выбрать курс",
         "open_polish": "Переключиться на польский", "stay": "Остаться в текущем курсе",
     },
@@ -62,7 +62,7 @@ PREFERENCE_COPY = {
         "polish_route_title": "To materiał z kursu polskiego",
         "polish_route_body": "Uczysz się teraz innego języka. Przełącz się na polski, aby otworzyć ten materiał.",
         "inactive_title": "Materiał z innego kursu",
-        "inactive_body": "Aktywny jest pilotaż włoskiego. Żeby otworzyć ten materiał, wybierz odpowiedni kurs w profilu.",
+        "inactive_body": "Aktywny jest pilotaż włoskiego. Żeby otworzyć ten materiał, wybierz odpowiedni kurs w ustawieniach.",
         "change_course": "Wybierz kurs",
         "open_polish": "Przełącz na polski", "stay": "Zostań w bieżącym kursie",
     },
@@ -89,7 +89,7 @@ PREFERENCE_COPY = {
         "polish_route_title": "This material belongs to the Polish course",
         "polish_route_body": "Another study language is active. Switch to Polish to open this material.",
         "inactive_title": "Material from another course",
-        "inactive_body": "The Italian pilot is active. To open this material, choose the correct course in Profile.",
+        "inactive_body": "The Italian pilot is active. To open this material, choose the correct course in Settings.",
         "change_course": "Choose a course",
         "open_polish": "Switch to Polish", "stay": "Stay in your current course",
     },
@@ -221,9 +221,7 @@ class StudyModeMiddleware:
                     from polskiflow.spanish_interactive import completed_interactive_keys, interactive_catalog
                     practice_view = request.GET.get("view", "")
                     if practice_view not in {"exercises", "reviews"}:
-                        has_reviews = any(state.get(key) for key in ("due_lessons", "upcoming_lessons", "phrases_to_save"))
-                        filtered = any(key in request.GET for key in ("interactive", "interactive_level", "catalog_level"))
-                        practice_view = "reviews" if has_reviews and not filtered else "exercises"
+                        practice_view = "exercises"
                     remote_rows = getattr(request, "_es_study_rows", None)
                     group = request.GET.get("interactive", "")
                     legacy_level = request.GET.get("interactive_level", "")
