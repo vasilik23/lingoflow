@@ -19,6 +19,22 @@ class AuthRateLimitTests(SimpleTestCase):
         self.assertTrue(consume_auth_attempt(self.request, "login", "other@example.com")[0])
 
 
+    def test_account_budget_is_shared_across_sources_in_the_cache(self):
+        for i in range(1, 5):
+            request = RequestFactory().post("/login/", HTTP_X_FORWARDED_FOR=f"203.0.113.{i}")
+            self.assertTrue(consume_auth_attempt(request, "login", "Target@example.test")[0])
+        another = RequestFactory().post("/login/", HTTP_X_FORWARDED_FOR="203.0.113.5")
+        self.assertFalse(consume_auth_attempt(another, "login", " target@example.TEST ")[0])
+        self.assertTrue(consume_auth_attempt(another, "login", "unrelated@example.test")[0])
+
+    def test_address_budget_is_shared_across_accounts_in_the_cache(self):
+        for i in range(10):
+            self.assertTrue(consume_auth_attempt(self.request, "login", f"fixture{i}@example.test")[0])
+        self.assertFalse(consume_auth_attempt(self.request, "login", "next@example.test")[0])
+        another = RequestFactory().post("/login/", HTTP_X_FORWARDED_FOR="203.0.113.2")
+        self.assertTrue(consume_auth_attempt(another, "login", "next@example.test")[0])
+
+
 @override_settings(AUTH_FORM_RATE_LIMITS={"login": (1, 60), "register": (5, 60), "forgot": (5, 60), "resend": (5, 60)})
 class AuthRateLimitViewTests(TestCase):
     def setUp(self):

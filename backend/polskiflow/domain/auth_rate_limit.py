@@ -9,17 +9,36 @@ def consume_auth_attempt(request, action: str, email: str) -> tuple[bool, int]:
     limits = settings.AUTH_FORM_RATE_LIMITS
     limit, window = limits[action]
     address = _client_address(request)
-    identity = f"{action}\0{address}\0{email.strip().casefold()}"
+    account = email.strip().casefold()
+
+    # Retain the stricter account+address limit, and also bound each axis
+    # independently. Broader limits leave room for shared networks and retries.
+    if not _allow(action, "pair", f"{address}\0{account}", limit, window):
+        return False, window
+    if not _allow(action, "source", address, max(10, limit * 5), window):
+        return False, window
+    return _allow(action, "account", account, max(4, limit * 2), window), window
+
+
+def _allow(action: str, scope: str, value: str, limit: int, window: int) -> bool:
+    # Count opaque identities only; raw emails and addresses never enter keys.
+    identity = f"{action}\0{scope}\0{value}"
     digest = salted_hmac("polskiflow.auth-rate-limit", identity).hexdigest()
     key = f"auth-rate:{action}:{digest}"
     if cache.add(key, 1, timeout=window):
-        return True, window
+        return True
     try:
         attempts = cache.incr(key)
     except ValueError:
-        cache.set(key, 1, timeout=window)
-        attempts = 1
-    return attempts <= limit, window
+        # The entry can expire between add and incr. Don't overwrite a
+        # counter that a concurrent request already recreated.
+        if cache.add(key, 1, timeout=window):
+            return True
+        try:
+            attempts = cache.incr(key)
+        except ValueError:
+            return False
+    return attempts <= limit
 
 
 def _client_address(request) -> str:
