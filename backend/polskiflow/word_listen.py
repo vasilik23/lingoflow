@@ -3,17 +3,18 @@ from base64 import b64encode
 from pathlib import Path
 from zipfile import BadZipFile, ZipFile
 
-from django.http import Http404
+from django.http import Http404, HttpResponseNotAllowed
 from django.shortcuts import redirect, render
 from django.urls import reverse
 from django.utils import timezone
 from django.utils.translation import get_language
 from django.views.decorators.cache import never_cache
-from django.views.decorators.http import require_safe
+from django.views.decorators.http import require_http_methods
 
 from polskiflow.auth_views import require_browser_user
 from polskiflow.word_deck_data import COURSE_COLUMNS, DECKS
 from polskiflow.word_deck_views import _context, _gloss_column, _url
+from polskiflow.word_translation import matches_translation, normalise_translation
 
 
 _LABELS = {
@@ -30,17 +31,29 @@ _LABELS = {
 _KEYS = ("mode", "prompt", "audio", "transcript", "unavailable", "correct", "incorrect", "meaning",
          "today", "daily")
 _AUDIO_DIR = Path(__file__).with_name("word_audio")
+_MAX_ANSWER = 160
+_WRITING = {
+    "ru": ("Послушай и напиши перевод по-русски", "Проверить", "Показать перевод", "Введи перевод.",
+           "Совпало", "Сверь свой перевод", "Перевод в колоде", "Твой ответ", "Написать ещё раз"),
+    "pl": ("Posłuchaj i wpisz polskie tłumaczenie", "Sprawdź", "Pokaż tłumaczenie", "Wpisz tłumaczenie.",
+           "Dobrze", "Porównaj swoje tłumaczenie", "Tłumaczenie z zestawu", "Twoja odpowiedź", "Spróbuj ponownie"),
+    "en": ("Listen and type the English translation", "Check", "Show translation", "Enter a translation.",
+           "Correct", "Compare your translation", "Deck translation", "Your answer", "Try again"),
+}
+_WRITING_KEYS = ("prompt", "check", "reveal", "empty", "correct", "compare", "meaning", "submitted", "retry")
 
 
 def _labels(locale):
     return dict(zip(_KEYS, _LABELS.get(locale, _LABELS["en"]), strict=True))
 
 
-def _listen_url(course, level, topic, *, pos=1, from_today=False):
+def _listen_url(course, level, topic, *, pos=1, from_today=False, writing=False):
     path = reverse("word-listen", args=(course, level, topic))
     query = [f"card={pos}"] if pos != 1 else []
     if from_today:
         query.append("from=today")
+    if writing:
+        query.append("mode=write")
     return f"{path}?{'&'.join(query)}" if query else path
 
 
@@ -82,7 +95,7 @@ def _choices(words, pos, column):
 
 
 @never_cache
-@require_safe
+@require_http_methods(["GET", "HEAD", "POST"])
 @require_browser_user
 def word_listen(request, course_id, level, topic):
     course, locale, index, context = _context(request)
@@ -97,26 +110,52 @@ def word_listen(request, course_id, level, topic):
     if pos is None:
         raise Http404
     from_today = request.GET.get("from") == "today"
+    writing = request.GET.get("mode") == "write"
+    if request.method == "POST" and (not writing or pos > len(words)):
+        return HttpResponseNotAllowed(["GET", "HEAD"])
     labels = _labels(locale)
     context.update(
         listen=labels, deck_title=titles[index], selected_level=level.upper(),
         catalog_url=f"{reverse('word-decks')}?level={level}", position=pos,
-        deck_url=_listen_url(course, level, topic, from_today=from_today),
+        deck_url=_listen_url(course, level, topic, from_today=from_today, writing=writing),
+        choose_url=_listen_url(course, level, topic, pos=pos, from_today=from_today),
+        write_url=_listen_url(course, level, topic, pos=pos, from_today=from_today, writing=True),
         cards_url=_url(course, level, topic), finished=pos > len(words), total=len(words),
         from_today=from_today,
     )
     if pos <= len(words):
-        column = _gloss_column(course, locale)
-        choices = _choices(words, pos, column)
-        by_id = {choice["id"]: choice["text"] for choice in choices}
-        answer = request.GET.get("answer")
-        if answer is not None and answer not in by_id:
-            raise Http404
         word = words[pos - 1]
         context.update(
             front=word[COURSE_COLUMNS[course]], audio_url=_audio(course, level, topic, pos),
-            choices=choices, answered=answer is not None, chosen=by_id.get(answer),
-            correct=answer == str(pos), meaning=word[column],
-            next_url=_listen_url(course, level, topic, pos=pos + 1, from_today=from_today),
+            next_url=_listen_url(course, level, topic, pos=pos + 1, from_today=from_today, writing=writing),
         )
+        if writing:
+            # Polish explanations suit recognition but cannot be graded by string match.
+            # Name English explicitly as the answer language when Polish is both UI and course.
+            answer_language = "en" if course == locale == "pl" else locale
+            column = _gloss_column(course, answer_language)
+            write_labels = dict(zip(_WRITING_KEYS, _WRITING[locale], strict=True))
+            if course == locale == "pl":
+                write_labels["prompt"] = "Posłuchaj i wpisz angielskie tłumaczenie"
+            raw = request.POST.get("translation", "")
+            typed = raw.strip()[:_MAX_ANSWER]
+            submitted = request.method == "POST"
+            revealed = submitted and request.POST.get("intent") == "reveal"
+            has_answer = (len(raw) <= _MAX_ANSWER and bool(normalise_translation(typed, answer_language)))
+            context.update(
+                writing_labels=write_labels, write_max=_MAX_ANSWER, typed=typed, answer_language=answer_language,
+                answered=submitted and (revealed or has_answer), write_error=submitted and not (revealed or has_answer),
+                correct=submitted and not revealed and has_answer and matches_translation(typed, word[column], answer_language),
+                revealed=revealed, meaning=word[column],
+            )
+        else:
+            column = _gloss_column(course, locale)
+            choices = _choices(words, pos, column)
+            by_id = {choice["id"]: choice["text"] for choice in choices}
+            answer = request.GET.get("answer")
+            if answer is not None and answer not in by_id:
+                raise Http404
+            context.update(choices=choices, answered=answer is not None, chosen=by_id.get(answer),
+                           correct=answer == str(pos), meaning=word[column])
+    context["writing"] = writing
     return render(request, "word_listen.html", context)

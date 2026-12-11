@@ -4,7 +4,7 @@
   {{ block.super }}
   <link rel="stylesheet" href="{% static 'polskiflow/word-decks.css' %}?shell={{ pwa_shell_version }}">
 {% endblock %}
-{% block title %}{{ listen.mode }} · {{ deck_title }} · LingoFlow{% endblock %}
+{% block title %}{% if writing %}{{ labels.type }}{% else %}{{ listen.mode }}{% endif %} · {{ deck_title }} · LingoFlow{% endblock %}
 {% block toolbar_title %}<h1>{{ labels.title }}</h1>{% endblock %}
 {% block content %}
 <div class="lesson-shell word-decks" data-word-language="{{ word_language }}">
@@ -15,7 +15,8 @@
     </header>
     <nav class="practice-section-nav" aria-label="{{ labels.title }}">
       <a href="{{ cards_url }}">{{ labels.flashcards }}</a>
-      <a href="{{ deck_url }}" aria-current="page">{{ labels.listening }}</a>
+      <a href="{{ choose_url }}"{% if not writing %} aria-current="page"{% endif %}>{{ labels.listening }}</a>
+      <a href="{{ write_url }}"{% if writing %} aria-current="page"{% endif %}>{{ labels.type }}</a>
     </nav>
     {% if finished %}
       <h3 data-word-listen-complete>{{ labels.complete }}</h3>
@@ -31,7 +32,18 @@
       {% elif not answered %}
         <p class="muted">{{ listen.unavailable }}</p>
       {% endif %}
-      {% if answered %}
+      {% if answered and writing %}
+        <div class="word-listen-feedback" role="status">
+          <h3>{% if revealed %}{{ writing_labels.meaning }}{% elif correct %}{{ writing_labels.correct }}{% else %}{{ writing_labels.compare }}{% endif %}</h3>
+          <p><strong lang="{{ word_language }}">{{ front }}</strong></p>
+          {% if typed and not revealed and not correct %}<p class="muted">{{ writing_labels.submitted }}: <span lang="{{ answer_language }}">{{ typed }}</span></p>{% endif %}
+          <p>{% if not revealed %}{{ writing_labels.meaning }}: {% endif %}<strong lang="{{ answer_language }}">{{ meaning }}</strong></p>
+        </div>
+        <div class="word-deck-actions">
+          {% if not correct %}<a class="compact-button secondary" href="{{ write_url }}">{{ writing_labels.retry }}</a>{% endif %}
+          <a class="primary-button" data-deck-next href="{{ next_url }}">{% if position == total %}{{ labels.finish }}{% else %}{{ labels.next }}{% endif %}</a>
+        </div>
+      {% elif answered %}
         <div class="word-listen-feedback" role="status">
           <h3>{% if correct %}{{ listen.correct }}{% else %}{{ listen.incorrect }}{% endif %}</h3>
           <p><strong lang="{{ word_language }}">{{ front }}</strong></p>
@@ -44,6 +56,18 @@
           <summary>{{ listen.transcript }}</summary>
           <p lang="{{ word_language }}">{{ front }}</p>
         </details>
+        {% if writing %}
+        <form method="post" action="{{ write_url }}" class="word-listen-form word-listen-write">
+          {% csrf_token %}
+          <label for="word-translation">{{ writing_labels.prompt }}</label>
+          <input id="word-translation" lang="{{ answer_language }}" type="text" name="translation" maxlength="{{ write_max }}" autocomplete="off" autocapitalize="off" spellcheck="false" required value="{{ typed }}"{% if write_error %} aria-invalid="true" aria-describedby="word-translation-error"{% endif %}>
+          {% if write_error %}<p id="word-translation-error" role="alert">{{ writing_labels.empty }}</p>{% endif %}
+          <div class="word-deck-actions">
+            <button type="submit" class="primary-button" name="intent" value="check">{{ writing_labels.check }}</button>
+            <button type="submit" class="compact-button secondary" name="intent" value="reveal" formnovalidate>{{ writing_labels.reveal }}</button>
+          </div>
+        </form>
+        {% else %}
         <form method="get" class="word-listen-form">
           {% if position != 1 %}<input type="hidden" name="card" value="{{ position }}">{% endif %}
           {% if from_today %}<input type="hidden" name="from" value="today">{% endif %}
@@ -54,6 +78,7 @@
             </div>
           </fieldset>
         </form>
+        {% endif %}
       {% endif %}
     {% endif %}
   </section>

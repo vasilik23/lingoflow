@@ -3,7 +3,7 @@ from urllib.parse import urlsplit
 from unittest.mock import patch
 from zipfile import ZipFile
 
-from django.test import TestCase, override_settings
+from django.test import Client, TestCase, override_settings
 from django.urls import reverse
 
 from polskiflow.auth import ACCESS_COOKIE, SupabaseUser
@@ -11,6 +11,7 @@ from polskiflow.progress_store import DashboardProgress
 from polskiflow.word_deck_data import COURSE_COLUMNS, DECKS
 from polskiflow.word_listen import _AUDIO_DIR, _choices, daily_word_training
 from polskiflow.word_deck_views import _gloss_column
+from polskiflow.word_translation import matches_translation
 
 
 @override_settings(STUDY_LANGUAGE_SWITCH_ENABLED=True, STUDY_ACCOUNT_SYNC_ENABLED=True,
@@ -90,6 +91,56 @@ class WordListenTests(TestCase):
             self.assertIn(f"/{course}/{level}/", url)
             self.assertContains(response, f'href="{url}"')
             self.assertContains(self.client.get(urlsplit(url).path), 'name="answer"', count=4)
+
+    def test_writing_route_prefers_a_translation_and_keeps_today_context(self):
+        for course, ui, target, answer in (
+            ("pl", "pl", "en", "  THE water!  "),
+            ("es", "ru", "ru", "  ВоДа!  "),
+            ("it-pilot", "pl", "pl", "  WoDa!  "),
+        ):
+            with self.subTest(course=course, ui=ui):
+                self.signin(course)
+                self.client.cookies["django_language"] = ui
+                path = reverse("word-listen", args=(course, "a1", "food"))
+                link = f"{path}?from=today&mode=write"
+                first = self.client.get(link)
+                self.assertContains(first, 'name="translation"')
+                self.assertContains(first, 'src="data:audio/mpeg;base64,')
+                self.assertContains(first, f'id="word-translation" lang="{target}"')
+                self.assertNotContains(first, 'name="answer"')
+                self.assertContains(self.client.get(reverse("word-deck", args=(course, "a1", "food"))),
+                                    f'href="{path}?mode=write"')
+                right = self.client.post(link, {"translation": answer, "intent": "check"})
+                self.assertTrue(right.context["correct"])
+                self.assertIn("no-store", right["Cache-Control"])
+                self.assertContains(right, '?card=2&amp;from=today&amp;mode=write')
+                self.assertContains(self.client.get(f"{path}?card=2&from=today&mode=write"), 'name="translation"')
+                done = self.client.get(f"{path}?card=11&from=today&mode=write")
+                self.assertContains(done, "data-word-listen-complete")
+                self.assertContains(done, "from=today&amp;mode=write")
+
+    def test_writing_accepts_known_aliases_compares_unknown_and_checks_input(self):
+        self.signin("es")
+        url = reverse("word-listen", args=("es", "a2", "shopping")) + "?mode=write"
+        self.assertTrue(self.client.post(url, {"translation": "Кассовый чек."}).context["correct"])
+        self.assertTrue(matches_translation("счетчик электроэнергии", "электросчётчик", "ru"))
+        self.assertFalse(matches_translation("lód", "łódź", "pl"))
+        different = self.client.post(url, {"translation": "квитанция <b>тест</b>"})
+        self.assertContains(different, "Сверь свой перевод")
+        self.assertContains(different, "Перевод в колоде")
+        self.assertContains(different, "квитанция &lt;b&gt;тест&lt;/b&gt;")
+        self.assertNotContains(different, "Не совсем")
+        for value in ("   ", "?!", "x" * 161):
+            with self.subTest(value=value):
+                invalid = self.client.post(url, {"translation": value})
+                self.assertContains(invalid, 'aria-invalid="true"')
+                self.assertNotContains(invalid, "Правильное значение")
+                self.assertNotContains(invalid, "Перевод в колоде")
+        self.assertContains(self.client.post(url, {"intent": "reveal"}), "Перевод в колоде")
+        self.assertNotContains(self.client.get(url, {"translation": "чек"}), "Перевод в колоде")
+        strict = Client(enforce_csrf_checks=True)
+        strict.cookies.update(self.client.cookies)
+        self.assertEqual(strict.post(url, {"translation": "чек"}).status_code, 403)
 
     def test_all_recordings_match_inventory_and_choices_are_distinct(self):
         manifest = json.loads((_AUDIO_DIR / "manifest.json").read_text())

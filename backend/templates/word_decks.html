@@ -17,6 +17,7 @@
       <nav class="practice-section-nav" aria-label="{{ labels.title }}">
         <a href="{{ deck_url }}" aria-current="page">{{ labels.flashcards }}</a>
         <a href="{{ listen_url }}">{{ labels.listening }}</a>
+        <a href="{{ listen_url }}?mode=write">{{ labels.type }}</a>
       </nav>
       {% if finished %}
         <h3 data-word-deck-complete>{{ labels.complete }}</h3>

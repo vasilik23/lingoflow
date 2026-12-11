@@ -14,16 +14,16 @@ from polskiflow.word_deck_data import COURSE_COLUMNS, COURSE_LOCALES, COURSE_NAM
 _COPY = {
     "ru": ("Карточки слов", "Выбери уровень и тему. Здесь только слова, без уроков и тестов.",
            "Уровень колоды", "слов", "Показать значение", "Назад", "Следующее слово", "Завершить",
-           "Колода пройдена", "Повторить колоду", "К колодам", "К практике", "Карточка", "На слух", "Карточки"),
+           "Колода пройдена", "Повторить колоду", "К колодам", "К практике", "Карточка", "На слух", "Карточки", "Написать"),
     "pl": ("Fiszki ze słowami", "Wybierz poziom i temat. Tu są tylko słowa, bez lekcji i testów.",
            "Poziom zestawu", "słów", "Pokaż znaczenie", "Wstecz", "Następne słowo", "Zakończ",
-           "Zestaw ukończony", "Powtórz zestaw", "Wróć do zestawów", "Wróć do ćwiczeń", "Fiszka", "Na słuch", "Fiszki"),
+           "Zestaw ukończony", "Powtórz zestaw", "Wróć do zestawów", "Wróć do ćwiczeń", "Fiszka", "Na słuch", "Fiszki", "Wpisz"),
     "en": ("Word flashcards", "Choose a level and topic. Just vocabulary, no lessons or tests.",
            "Deck level", "words", "Show meaning", "Back", "Next word", "Finish",
-           "Deck complete", "Repeat deck", "Back to decks", "Back to practice", "Card", "Listening", "Flashcards"),
+           "Deck complete", "Repeat deck", "Back to decks", "Back to practice", "Card", "Listening", "Flashcards", "Type it"),
 }
 _KEYS = ("title", "intro", "level", "words", "reveal", "previous", "next", "finish", "complete",
-         "restart", "catalog", "practice", "card", "listening", "flashcards")
+         "restart", "catalog", "practice", "card", "listening", "flashcards", "type")
 
 
 def _context(request):

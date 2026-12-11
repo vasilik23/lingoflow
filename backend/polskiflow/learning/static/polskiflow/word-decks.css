@@ -113,3 +113,31 @@
   margin: 0;
   overflow-wrap: anywhere;
 }
+
+.word-listen-write {
+  display: grid;
+  gap: .55rem;
+  min-inline-size: 0;
+}
+
+.word-listen-write label {
+  font-weight: 650;
+}
+
+.word-listen-write input {
+  box-sizing: border-box;
+  min-inline-size: 0;
+  inline-size: 100%;
+  min-block-size: 44px;
+  padding: .6rem .75rem;
+  border: 1px solid var(--line);
+  border-radius: .8rem;
+  background: var(--surface-soft);
+  color: inherit;
+  font: inherit;
+  font-size: max(16px, 1em);
+}
+
+.word-listen-write :is(button, input) {
+  min-block-size: 44px;
+}
