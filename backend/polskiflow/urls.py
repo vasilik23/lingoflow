@@ -36,7 +36,7 @@ from polskiflow.spanish_diagnostic import spanish_diagnostic
 from polskiflow.spanish_reading import spanish_reading_detail, spanish_reading_library
 from polskiflow.spanish_reading_vocab import review_reading_vocab, save_reading_vocab
 from polskiflow.unit_checkpoints import unit_checkpoint
-from polskiflow.feedback_views import feedback, help_center
+from polskiflow.feedback_views import feedback, help_center, retired_beta
 from polskiflow.ai_speaking_views import ai_speech_transcribe, ai_speech_review
 from polskiflow.ai_writing_views import ai_writing_review
 from polskiflow.b1_writing_views import exam_writing, writing_history_save
@@ -62,7 +62,6 @@ from polskiflow.saved_views import saved_learning, toggle_lesson_bookmark
 from polskiflow.mistake_views import mistake_notebook, mistake_practice
 from polskiflow.note_views import delete_lesson_note, lesson_notes
 from polskiflow.collection_views import add_material_to_collection, collection_action, collections, create_collection_view, remove_collection_item
-from polskiflow.beta_views import beta_center
 from polskiflow.b1_mock_views import b1_exam_simulation, b1_weekly_mock
 from polskiflow.b1_run_views import b1_training_run
 
@@ -174,7 +173,7 @@ urlpatterns = [
     path("account/security/", account_security, name="account-security"),
     path("account/delete/", account_delete, name="account-delete"),
     path("feedback/", feedback, name="feedback"),
-    path("beta/", beta_center, name="beta-center"),
+    path("beta/", retired_beta, name="beta-center"),
     path("history/", learning_history, name="learning-history"),
     path("profile/export/", profile_data_export, name="profile-data-export"),
     path("speaking/ai-transcribe/", ai_speech_transcribe, name="ai-speech-transcribe"),

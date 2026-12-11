@@ -1,4 +1,7 @@
+from urllib.parse import urlencode
+
 from django.shortcuts import redirect, render
+from django.urls import reverse
 from django.views.decorators.http import require_GET, require_http_methods
 from polskiflow.auth_views import _no_store, require_browser_user
 from polskiflow.feedback_store import load_feedback, save_feedback
@@ -7,6 +10,19 @@ CATEGORIES = (("content", "Ошибка в уроке"), ("translation", "Пер
 PRIORITIES = (("normal", "Можно продолжать заниматься"), ("high", "Сильно мешает"), ("blocking", "Не могу продолжить"))
 STATUS_LABELS = {"new": "Получено", "in_review": "На рассмотрении", "resolved": "Исправлено", "closed": "Закрыто"}
 PRIORITY_LABELS = dict(PRIORITIES)
+
+@require_GET
+def retired_beta(request):
+    """Keep old bookmarks useful without reviving the closed checklist."""
+    origin = _feedback_origin(request.GET.get("from", ""))
+    suffix = "?" + urlencode({"from": origin}, safe="/") if origin else ""
+    return _no_store(redirect(reverse("help-center") + suffix))
+
+
+def _feedback_origin(path):
+    path = path.strip()[:300]
+    return path if path.startswith("/") and not path.startswith("//") and "\\" not in path else ""
+
 
 @require_browser_user
 @require_GET
@@ -21,9 +37,8 @@ def feedback(request):
 
 
 def _feedback_page(request):
-    form = {"category": request.POST.get("category", "content"), "priority": request.POST.get("priority", "normal"), "message": request.POST.get("message", "").strip(), "page_url": request.POST.get("page_url", request.GET.get("from", "")).strip()[:300]}
+    form = {"category": request.POST.get("category", "content"), "priority": request.POST.get("priority", "normal"), "message": request.POST.get("message", "").strip(), "page_url": _feedback_origin(request.POST.get("page_url", request.GET.get("from", "")))}
     error = ""
-    if form["page_url"] and (not form["page_url"].startswith("/") or form["page_url"].startswith("//")): form["page_url"] = ""
     if request.method == "POST":
         if form["category"] not in dict(CATEGORIES): error = "Выберите категорию."
         elif form["priority"] not in PRIORITY_LABELS: error = "Выберите, насколько проблема мешает обучению."

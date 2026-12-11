@@ -27,7 +27,7 @@ class MulticourseUITests(TestCase):
             self.assertContains(screen, 'name="answer"', count=3)
             self.assertContains(screen, '<span lang="es">', count=3)
         self.assertNotContains(self.client.get(reverse("help-center")), 'href="/beta/"')
-        self.assertContains(self.client.get(reverse("beta-center")), 'name="return_to" value="/beta/"')
+        self.assertRedirects(self.client.get(reverse("beta-center")), "/help/", fetch_redirect_response=False)
 
     def test_spanish_reuses_course_badge_and_audio_control_row(self):
         self.sign_in("es")

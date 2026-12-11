@@ -30,13 +30,15 @@ class FeedbackTests(TestCase):
         self.assertEqual(response["Cache-Control"], "private, no-store")
         self.assertContains(response, 'action="/feedback/?from=/reading/"')
         self.assertContains(response, 'value="/reading/"')
-        for path, current in (("/help/", "/feedback/"), ("/sources/", "/sources/"), ("/beta/", "/beta/")):
+        for path, current in (("/help/", "/feedback/"), ("/sources/", "/sources/")):
             with self.subTest(path=path):
                 page = self.client.get(path + origin)
                 nav = page.content.decode().split('<nav class="help-section-nav', 1)[1].split('</nav>', 1)[0]
                 self.assertIn(f'href="{current}{origin}" aria-current="page"', nav)
                 self.assertEqual(nav.count('aria-current="page"'), 1)
-                for target in ("/feedback/", "/sources/", "/beta/"):
+                self.assertNotIn("/beta/", nav)
+                self.assertNotIn("Закрытая beta", nav)
+                for target in ("/feedback/", "/sources/"):
                     self.assertIn(f'href="{target}{origin}"', nav)
 
     def test_public_sources_does_not_expose_signed_in_help_tabs(self):

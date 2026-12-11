@@ -1,47 +1,17 @@
-from unittest.mock import patch
-
-from django.test import TestCase
-
-from polskiflow.auth import ACCESS_COOKIE, SupabaseUser
-from polskiflow.progress_store import DashboardProgress
+from django.test import SimpleTestCase
+from django.urls import reverse
 
 
-class BetaCenterTests(TestCase):
-    def setUp(self):
-        self.client.cookies[ACCESS_COOKIE] = "access"
-        self.auth_patch = patch(
-            "polskiflow.auth.authenticate_access_token",
-            return_value=SupabaseUser("user-123", "learner@example.com"),
-        )
-        self.auth_patch.start()
-        self.addCleanup(self.auth_patch.stop)
+class RetiredBetaTests(SimpleTestCase):
+    def test_old_bookmarks_lead_to_help_without_loading_the_closed_checklist(self):
+        for origin, target in (
+            ("", "/help/"), ("/reading/", "/help/?from=/reading/"),
+            ("//example.test", "/help/"), ("https://example.test", "/help/"),
+        ):
+            with self.subTest(origin=origin):
+                response = self.client.get(reverse("beta-center"), {"from": origin})
+                self.assertRedirects(response, target, fetch_redirect_response=False)
+                self.assertIn("no-store", response["Cache-Control"])
 
-    @patch("polskiflow.beta_views.load_dashboard_progress")
-    def test_beta_center_shows_milestones_scenarios_and_feedback(self, load_progress):
-        load_progress.return_value = DashboardProgress(
-            "Learner",
-            "A1",
-            2,
-            frozenset(),
-            True,
-            all_completed_lesson_ids=frozenset({"one", "two", "three"}),
-            active_days=3,
-        )
-
-        response = self.client.get("/beta/")
-
-        self.assertEqual(response.status_code, 200)
-        self.assertContains(response, "Закрытая beta")
-        self.assertContains(response, "2 / 3")
-        self.assertContains(response, "Основные сценарии")
-        self.assertContains(response, "5 маршрутов")
-        self.assertContains(response, 'href="/feedback/?from=/beta/"')
-        self.assertContains(response, 'href="/reading/"')
-
-    def test_beta_center_requires_authentication(self):
-        self.client.cookies.clear()
-
-        response = self.client.get("/beta/")
-
-        self.assertEqual(response.status_code, 302)
-        self.assertIn("/login/", response["Location"])
+    def test_old_route_is_read_only(self):
+        self.assertEqual(self.client.post(reverse("beta-center")).status_code, 405)
