@@ -1,5 +1,15 @@
 {% if study_mode %}
-  <span class="pill study-course-badge">
+  {% if show_course_picker %}
+    <a class="pill study-course-badge study-course-picker" href="{% url 'study-language-preferences' %}" data-study-course-picker>
+      <span class="visually-hidden">{{ study_mode.copy.heading }}: </span>
+  {% else %}
+    <span class="pill study-course-badge">
+  {% endif %}
     {% if not hide_icon %}{% include 'components/icon.html' with name='book' %}{% endif %}<span>{% if label %}{{ label }}{% else %}{{ study_mode.selected.name }}{% if level %} · {{ level }}{% endif %}{% endif %}</span>
-  </span>
+  {% if show_course_picker %}
+      {% include 'components/icon.html' with name='chevron' %}
+    </a>
+  {% else %}
+    </span>
+  {% endif %}
 {% endif %}

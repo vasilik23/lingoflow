@@ -14,7 +14,7 @@
     </section>
   </div>
   <header class="study-overview-meta">
-    {% if study_mode %}{% include "partials/study_course_badge.html" with level=dashboard.level %}
+    {% if study_mode %}{% include "partials/study_course_badge.html" with level=dashboard.level show_course_picker=True %}
     {% else %}<span class="pill">{% translate "Уровень" %} {{ dashboard.level|ui_text }}</span>{% endif %}
   </header>
 

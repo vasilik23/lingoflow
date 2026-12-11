@@ -1,5 +1,5 @@
 <label for="study-language">{{ study_choice.copy.heading }}</label>
-<select id="study-language" name="study_language" required>
+<select id="study-language" name="study_language" required{% if study_choice.italian_available %} aria-describedby="italian-selection-scope"{% endif %}>
   {% for language in study_choice.courses %}
     <option value="{{ language.code }}"{% if language.code == study_choice.selected.code %} selected{% endif %}>{{ language.name }}{% if language.level_range %} · {{ language.level_range }}{% endif %}</option>
   {% endfor %}

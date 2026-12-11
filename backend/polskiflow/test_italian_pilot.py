@@ -668,6 +668,8 @@ class ItalianPilotTests(TestCase):
 
         today = owner.get(reverse("home"))
         self.assertContains(today, 'data-course-id="it-pilot"')
+        picker = reverse("study-language-preferences")
+        self.assertContains(today, f'href="{picker}" data-study-course-picker', count=1)
         self.assertContains(today, f'data-study-today-primary href="{first}"', count=1)
         self.assertNotContains(today, "Твой основной курс не переключается.")
         self.assertNotContains(today, f'href="{second}"')
@@ -708,6 +710,18 @@ class ItalianPilotTests(TestCase):
         self.assertContains(progress, f'href="{first}"')
         self.assertNotContains(progress, f'href="{second}"')
         self.assertContains(owner.get(reverse("home")), f'data-study-today-primary href="{second}"')
+        self.assertEqual(self.saved, ["cafe"])
+
+        fresh_browser = self.browser("owner")
+        with patch("polskiflow.spanish_pilot.spanish_study_state", return_value={}):
+            fresh_today = fresh_browser.get(reverse("home"))
+            self.assertNotContains(fresh_today, 'data-course-id="it-pilot"')
+            self.assertContains(fresh_today, f'href="{picker}" data-study-course-picker', count=1)
+        chooser = fresh_browser.get(picker)
+        self.assertContains(chooser, "Выбор итальянского сохраняется в этом браузере")
+        self.assertContains(chooser, 'aria-describedby="italian-selection-scope"')
+        self.assertRedirects(self.select_course(fresh_browser, "it-pilot"), reverse("home"), fetch_redirect_response=False)
+        self.assertContains(fresh_browser.get(reverse("home")), f'data-study-today-primary href="{second}"')
         self.assertEqual(self.saved, ["cafe"])
 
         with patch("polskiflow.auth_views.update_study_language") as update:

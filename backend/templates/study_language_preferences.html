@@ -13,6 +13,9 @@
     </div>
     {% if study_choice.error %}<p role="alert" class="form-error">{{ study_choice.error }}</p>{% endif %}
     <div>{% include "partials/study_language_select.html" %}</div>
+    {% if study_choice.italian_available %}
+      <p class="muted" id="italian-selection-scope">{{ study_choice.copy.italian_browser_hint }}</p>
+    {% endif %}
     <button type="submit">{{ study_choice.copy.save }}</button>
   </form>
 </div>

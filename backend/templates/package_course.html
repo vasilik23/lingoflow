@@ -15,9 +15,15 @@
 {% if surface == "progress" %}{% include "partials/account_navigation.html" with active="progress" %}{% endif %}
 <div class="lesson-shell" data-course-id="{{ course.id }}">
   <section class="card lesson-workspace">
+    {% if pilot and surface == "today" and study_mode.selected.code == course.id %}
+      {% include "partials/study_course_badge.html" with show_course_picker=True %}
+    {% endif %}
     <p class="eyebrow">{% if pilot %}{{ pilot.badge }}{% if lesson %} · {{ pilot.title }}{% endif %}{% else %}{{ course.localized_title }} · {{ course.level }}{% endif %}</p>
     {% if pilot and not lesson %}
-      {% if surface != "practice" %}<h2>{{ pilot.title }}</h2><p class="muted">{{ pilot.note }}</p>{% endif %}
+      {% if surface != "practice" %}
+        {% if surface != "today" or study_mode.selected.code != course.id %}<h2>{{ pilot.title }}</h2>{% endif %}
+        <p class="muted">{{ pilot.note }}</p>
+      {% endif %}
       {% if not unavailable and surface != "practice" %}
         <p>{{ pilot.progress }}: {{ completed_count }} / {{ activity_count }}</p>
         {% if next_lesson and surface != "progress" %}<a class="primary-button" data-study-today-primary href="{{ next_lesson.url }}">{% if completed_count %}{{ pilot.resume }}{% else %}{{ pilot.start }}{% endif %}</a>{% endif %}

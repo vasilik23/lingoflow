@@ -1643,6 +1643,7 @@ section.run-review > h2, .run-review-source > h2 { font-size: 1.1rem; }
   padding: .35rem .65rem; gap: .4rem; border: 1px solid var(--line); border-radius: var(--button-radius);
   background: var(--surface); color: var(--primary-dark); line-height: 1.35;
 }
+.study-course-picker { min-block-size: 44px; }
 .study-course-badge .ui-icon { flex: 0 0 1rem; width: 1rem; height: 1rem; }
 .study-course-badge > span { min-width: 0; overflow-wrap: anywhere; }
 .study-overview > section > h2 { margin: 0 0 .65rem; }

@@ -32,6 +32,7 @@ class SpanishProfileLevelTests(TestCase):
                 self.assertContains(profile, 'for="profile-spanish-level"')
                 self.assertContains(profile, 'aria-describedby="spanish-level-help"')
                 self.assertContains(profile, 'name="spanish_level"')
+                self.assertContains(profile, 'href="/learn/es/diagnostic/"', count=1)
                 self.assertContains(profile, 'value="" selected')
 
     @patch("polskiflow.auth_views.update_spanish_level")
