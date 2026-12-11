@@ -20,9 +20,11 @@
     </nav>
     {% if finished %}
       <h3 data-word-listen-complete>{% if batch %}{{ listen.round_complete }}{% else %}{{ labels.complete }}{% endif %}</h3>
-      <p class="muted">{{ total }} {{ labels.words }}</p>
+      {% if round_score_label %}<p data-deck-score>{{ round_score_label }}: <strong>{{ round_score }} / {{ total }}</strong></p>
+      {% else %}<p class="muted">{{ total }} {{ labels.words }}</p>{% endif %}
       <div class="word-deck-actions">
-        {% if from_today %}<a class="primary-button" href="{% url 'home' %}">{{ listen.today }}</a>{% endif %}
+        {% if round_retry_url %}<a class="primary-button" data-deck-retry href="{{ round_retry_url }}">{{ round_retry_label }}</a>{% endif %}
+        {% if from_today %}<a class="{% if round_retry_url %}compact-button secondary{% else %}primary-button{% endif %}" href="{% url 'home' %}">{{ listen.today }}</a>{% endif %}
         {% if batch %}
           <a class="compact-button secondary" href="{{ full_url }}">{{ listen.full_deck }}</a>
         {% else %}
@@ -76,6 +78,7 @@
           {% if position != 1 %}<input type="hidden" name="card" value="{{ position }}">{% endif %}
           {% if from_today %}<input type="hidden" name="from" value="today">{% endif %}
           {% if batch %}<input type="hidden" name="batch" value="{{ batch }}">{% endif %}
+          {% if round_token %}<input type="hidden" name="round" value="{{ round_token }}">{% endif %}
           <fieldset>
             <legend>{{ listen.prompt }}</legend>
             <div class="word-listen-choices">

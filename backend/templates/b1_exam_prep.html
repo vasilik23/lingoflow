@@ -46,7 +46,7 @@
         <li class="card exam-daily-item exam-accent-{{ item.accent }}">
           <span class="exam-step-number">{{ forloop.counter|ui_text }}</span>
           <div><small>{{ item.module_title|ui_text }} · {{ item.minutes|ui_text }} {% translate "минут" %}{% if item.is_focus %} {% translate "· фокус дня" %}{% endif %}</small><strong>{{ item.action|ui_text }}</strong>{% if item.focus_reason %}<span class="exam-focus-reason">{{ item.focus_reason|ui_text }}</span>{% endif %}</div>
-          <a href="{{ item.href }}" aria-label="{{ item.action|ui_text }}">{% translate "Начать" %}</a>
+          <a class="compact-button secondary" href="{{ item.href }}" aria-label="{{ item.action|ui_text }}">{% translate "Начать" %}</a>
         </li>
       {% endfor %}
     </ol>
@@ -87,7 +87,6 @@
           <p class="eyebrow" lang="pl">{{ module.polish_title|ui_text }}</p>
           <h3>{{ module.title|ui_text }}</h3>
           <p class="muted">{{ module.task_count|ui_text }}</p>
-          <a href="{{ module.href }}">{{ module.action|ui_text }}</a>
         </article>
       {% endfor %}
     </div>
@@ -128,7 +127,6 @@
           {% else %}
             <p class="muted">{% translate "Пока без автоматического балла. Выполни практику и оцени себя по чек-листу." %}</p>
           {% endif %}
-          <a href="{{ result.href }}">{% translate "Перейти к практике" %}</a>
         </article>
       {% endfor %}
     </div>

@@ -96,11 +96,7 @@ class LearningNavigationTests(TestCase):
                 self.assertNotContains(response, f'href="{picker}"')
                 self.assertNotContains(response, f'href="{switcher}"')
                 menu = response.content.decode().split('class="user-menu-popover">', 1)[1].split('</details>', 1)[0]
-                sections = ["profile", "system-settings", "account-security"]
-                if code == "pl":
-                    sections.insert(1, "learning-history")
-                else:
-                    self.assertNotIn(f'href="{reverse("learning-history")}"', menu)
+                sections = ["profile", "learning-history", "system-settings", "account-security"]
                 self.assertEqual(menu.count('class="user-menu-link"'), len(sections))
                 indexes = [menu.index(f'href="{reverse(name)}"') for name in sections]
                 self.assertEqual(indexes, sorted(indexes))
@@ -112,8 +108,8 @@ class LearningNavigationTests(TestCase):
                 profile = self.client.get(reverse("profile"))
                 self.assertContains(profile, f'class="task-card study-row study-course-setting" href="{switcher}"', count=1)
                 self.assertContains(profile, f'href="{switcher}"', count=1)
+                self.assertContains(profile, f'href="{reverse("learning-history")}"', count=2)
                 if code == "pl":
-                    self.assertContains(profile, f'href="{reverse("learning-history")}"', count=2)
                     self.assertContains(response, f'href="{reverse("learning-space")}"', count=1)
                     self.assertEqual(response.redirect_chain, [(reverse(destination), 302)])
                 else:

@@ -40,7 +40,7 @@ class MulticourseUITests(TestCase):
         self.assertContains(lesson, 'data-spanish-rate="0.72"')
 
     def test_profile_keeps_study_language_and_interface_language_separate(self):
-        for code, name, tabs in (("pl", "Польский", 4), ("es", "Испанский", 3)):
+        for code, name, tabs in (("pl", "Польский", 4), ("es", "Испанский", 4)):
             with self.subTest(code=code):
                 self.sign_in(code)
                 profile = self.client.get(reverse("profile"))
@@ -68,7 +68,7 @@ class MulticourseUITests(TestCase):
             screen = self.client.get(reverse(name))
             self.assertContains(screen, "account-navigation")
             self.assertContains(screen, f'href="{reverse(name)}" aria-current="page"')
-            self.assertNotContains(screen, f'href="{reverse("learning-history")}"')
+            self.assertContains(screen, f'href="{reverse("learning-history")}"')
         self.assertContains(self.client.get(reverse("profile")), "study-course-setting")
         self.assertNotContains(self.client.get(reverse("system-settings")), 'name="daily_reminder_enabled"')
 

@@ -2,6 +2,8 @@
 
 from django.http import HttpRequest, HttpResponse
 from django.shortcuts import render
+from django.urls import reverse
+from django.utils import timezone
 from django.views.decorators.http import require_GET
 
 from polskiflow.auth_views import require_browser_user
@@ -29,6 +31,10 @@ def learning_history(request: HttpRequest) -> HttpResponse:
         page_number = int(request.GET.get("page", "1"))
     except (TypeError, ValueError):
         page_number = 1
+    from polskiflow.study_mode import active_web_code
+
+    if active_web_code(request) == "es":
+        return _spanish_history(request, period, max(1, min(500, page_number)))
     view = request.GET.get("view", "")
     open_panel = view if view in {"journal", "exam"} else ""
     if not open_panel and ("period" in request.GET or "page" in request.GET):
@@ -78,5 +84,33 @@ def learning_history(request: HttpRequest) -> HttpResponse:
         "b1_runs": load_b1_run_attempts(request.supabase_access_token, request.supabase_user.id, days=PERIODS[period]),
     })
 
+    response["Cache-Control"] = "private, no-store"
+    return response
+
+
+def _spanish_history(request, period, page):
+    from polskiflow.domain.course_progress import spanish_history_page
+    from polskiflow.spanish_interactive import _exercise_url
+    from polskiflow.spanish_pilot import _remote_rows, _store_key
+
+    rows = _remote_rows(request, _store_key(request))
+    entries = []
+    has_next = False
+    if rows is not None:
+        completions, has_next = spanish_history_page(rows, timezone.localdate(), days=PERIODS[period],
+                                                     page=page, page_size=50)
+        for _, kind, material, day in completions:
+            if kind == "lesson":
+                url = reverse(material.route)
+            elif kind == "reading":
+                url = reverse("spanish-reading-detail", args=(material.id,))
+            else:
+                url = _exercise_url(material.id, kind=kind)
+            entries.append({"title": material.localized()["title"], "level": material.level, "kind": kind,
+                            "completed_on": day, "url": url})
+    response = render(request, "spanish_history.html", {
+        "entries": entries, "available": rows is not None, "page": page, "period": period,
+        "has_next": has_next, "has_previous": page > 1 and rows is not None,
+    })
     response["Cache-Control"] = "private, no-store"
     return response

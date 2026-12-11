@@ -1,0 +1,13 @@
+<div class="card spanish-practice-focus">
+  <div class="spanish-practice-focus-heading">
+    <span class="task-icon practice-tile-icon" aria-hidden="true">{% include 'components/icon.html' with name=interactive.quick_start.icon %}</span>
+    <div>
+      <p class="eyebrow">{{ interactive.next }} · {{ interactive.quick_start.level }}</p>
+      <h2 id="spanish-practice-next-title">{{ interactive.quick_start.title }}</h2>
+      <p class="muted">{{ interactive.quick_start.exercise_title }}</p>
+    </div>
+  </div>
+  <a class="compact-button" href="{{ interactive.quick_start.url }}" data-study-quick-exercise aria-describedby="spanish-practice-next-title">
+    {{ interactive.today_cta }} {% include 'components/icon.html' with name='arrow' %}
+  </a>
+</div>

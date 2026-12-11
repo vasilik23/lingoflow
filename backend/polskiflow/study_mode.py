@@ -185,6 +185,8 @@ class StudyModeMiddleware:
 
         route = request.resolver_match.url_name
         safe_read = request.method in {"GET", "HEAD"}
+        if course_code == "es" and route == "learning-history":
+            return None
         if course_code == ITALIAN_PILOT_ID:
             surface = SURFACES.get(route) or ("progress" if route == "learning-history" else None)
             if surface and safe_read:
@@ -220,12 +222,15 @@ class StudyModeMiddleware:
                     practice_view = request.GET.get("view", "")
                     if practice_view not in {"exercises", "reviews"}:
                         has_reviews = any(state.get(key) for key in ("due_lessons", "upcoming_lessons", "phrases_to_save"))
-                        filtered = "interactive" in request.GET or "interactive_level" in request.GET
+                        filtered = any(key in request.GET for key in ("interactive", "interactive_level", "catalog_level"))
                         practice_view = "reviews" if has_reviews and not filtered else "exercises"
                     remote_rows = getattr(request, "_es_study_rows", None)
+                    group = request.GET.get("interactive", "")
+                    legacy_level = request.GET.get("interactive_level", "")
+                    catalog_level = request.GET.get("catalog_level") or (legacy_level if group else "")
                     interactive = interactive_catalog(
-                        request.GET.get("interactive", ""),
-                        state.get("preferred_level") or request.GET.get("interactive_level", ""),
+                        group,
+                        catalog_level or state.get("preferred_level") or legacy_level,
                         completed_keys=completed_interactive_keys(request, remote_rows),
                     )
                 elif SURFACES[route] == "learn":

@@ -3,6 +3,7 @@ from base64 import b64encode
 from pathlib import Path
 from zipfile import BadZipFile, ZipFile
 
+from django.core import signing
 from django.http import Http404, HttpResponseNotAllowed
 from django.shortcuts import redirect, render
 from django.urls import reverse
@@ -42,13 +43,18 @@ _WRITING = {
            "Correct", "Compare your translation", "Deck translation", "Your answer", "Try again"),
 }
 _WRITING_KEYS = ("prompt", "check", "reveal", "empty", "correct", "compare", "meaning", "submitted", "retry")
+_ROUND_COPY = {
+    "ru": ("Верных ответов", "Повторить ошибки"),
+    "pl": ("Poprawne odpowiedzi", "Powtórz błędy"),
+    "en": ("Correct answers", "Retry missed words"),
+}
 
 
 def _labels(locale):
     return dict(zip(_KEYS, _LABELS.get(locale, _LABELS["en"]), strict=True))
 
 
-def _listen_url(course, level, topic, *, pos=1, from_today=False, writing=False, batch=None):
+def _listen_url(course, level, topic, *, pos=1, from_today=False, writing=False, batch=None, round_token=""):
     path = reverse("word-listen", args=(course, level, topic))
     query = [f"card={pos}"] if pos != 1 else []
     if from_today:
@@ -57,12 +63,26 @@ def _listen_url(course, level, topic, *, pos=1, from_today=False, writing=False,
         query.append(f"batch={batch}")
     if writing:
         query.append("mode=write")
+    if round_token:
+        query.append(f"round={round_token}")
     return f"{path}?{'&'.join(query)}" if query else path
 
 
 def _daily_batches(total):
     return tuple(range(start, min(start + _DAILY_SIZE, total + 1))
                  for start in range(1, total + 1, _DAILY_SIZE))
+
+
+def _load_round(token, batch_items, salt):
+    """Keep the short round in the link so refreshes and tabs remain independent."""
+    try:
+        items, results = signing.loads(token, salt=salt, max_age=86400)
+    except signing.BadSignature as error:
+        raise Http404 from error
+    if (not items or items != [item for item in batch_items if item in items]
+            or len(results) > len(items) or any(type(result) is not bool for result in results)):
+        raise Http404
+    return items, results
 
 
 def daily_word_training(course, preferred_level=""):
@@ -123,15 +143,25 @@ def word_listen(request, course_id, level, topic):
     batch_param = request.GET.get("batch")
     batch = None
     item_numbers = range(1, len(words) + 1)
+    round_token = request.GET.get("round", "")
+    round_results = []
+    round_salt = ""
     if batch_param is not None:
         batches = {str(i): (i, rows) for i, rows in enumerate(_daily_batches(len(words)), 1)}
         if not from_today or batch_param not in batches:
             raise Http404
         batch, item_numbers = batches[batch_param]
+        round_salt = f"lingoflow.word-round.v1:{request.supabase_user.id}:{course}:{level}:{topic}:{batch}"
+        if round_token:
+            item_numbers, round_results = _load_round(round_token, item_numbers, round_salt)
+    elif round_token:
+        raise Http404
     total = len(item_numbers)
     sizes = {str(i): i for i in range(1, total + 2)}
     pos = sizes.get(request.GET.get("card", "1"))
     if pos is None:
+        raise Http404
+    if round_token and pos != len(round_results) + 1:
         raise Http404
     writing = request.GET.get("mode") == "write"
     if request.method == "POST" and (not writing or pos > total):
@@ -141,12 +171,22 @@ def word_listen(request, course_id, level, topic):
         listen=labels, deck_title=titles[index], selected_level=level.upper(),
         catalog_url=f"{reverse('word-decks')}?level={level}", position=pos,
         deck_url=_listen_url(course, level, topic, from_today=from_today, writing=writing, batch=batch),
-        choose_url=_listen_url(course, level, topic, pos=pos, from_today=from_today, batch=batch),
-        write_url=_listen_url(course, level, topic, pos=pos, from_today=from_today, writing=True, batch=batch),
+        choose_url=_listen_url(course, level, topic, pos=pos, from_today=from_today, batch=batch,
+                               round_token=round_token),
+        write_url=_listen_url(course, level, topic, pos=pos, from_today=from_today, writing=True, batch=batch,
+                              round_token=round_token),
         full_url=_listen_url(course, level, topic, writing=writing),
         cards_url=_url(course, level, topic), finished=pos > total, total=total,
-        from_today=from_today, batch=batch,
+        from_today=from_today, batch=batch, round_token=round_token,
     )
+    if round_token and pos > total:
+        missed = [item for item, correct in zip(item_numbers, round_results, strict=True) if not correct]
+        score_label, retry_label = _ROUND_COPY[locale]
+        context.update(round_score=sum(round_results), round_score_label=score_label, round_retry_label=retry_label)
+        if missed:
+            retry_token = signing.dumps([missed, []], salt=round_salt)
+            context["round_retry_url"] = _listen_url(course, level, topic, from_today=True, writing=writing,
+                                                     batch=batch, round_token=retry_token)
     if pos <= total:
         item_number = item_numbers[pos - 1]
         word = words[item_number - 1]
@@ -182,5 +222,9 @@ def word_listen(request, course_id, level, topic):
                 raise Http404
             context.update(choices=choices, answered=answer is not None, chosen=by_id.get(answer),
                            correct=answer == str(item_number), meaning=word[column])
+        if batch and context["answered"] and len(round_results) == pos - 1:
+            next_token = signing.dumps([list(item_numbers), [*round_results, context["correct"]]], salt=round_salt)
+            context["next_url"] = _listen_url(course, level, topic, pos=pos + 1, from_today=True,
+                                              writing=writing, batch=batch, round_token=next_token)
     context["writing"] = writing
     return render(request, "word_listen.html", context)
