@@ -14,6 +14,7 @@ from polskiflow.auth_views import require_browser_user
 from polskiflow.domain.choice_answers import InvalidChoice
 from polskiflow.domain.dialogue_flow import InvalidDialogueChoice
 from polskiflow.domain.today_activity import lesson_activity
+from polskiflow.italian_checkpoint import italian_checkpoint_title
 from polskiflow.italian_phrase_cards import PHRASES, phrase_controls, scheduled_phrases
 from polskiflow.italian_pilot import italian_pilot_allowed, italian_pilot_copy, italian_pilot_course, italian_web_selected
 from polskiflow.package_activity_streak import italian_activity_streak
@@ -341,6 +342,7 @@ def package_surface(request, course, surface, *, pilot=False, selected=False):
     return render(request, "package_course.html", {
         "course": course, "surface": surface, "unavailable": rows is None,
         **review, "streak": streak,
+        "checkpoint_title": italian_checkpoint_title() if pilot and selected and surface == "practice" else "",
         "activities": state, "next_lesson": next_lesson,
         "completed_count": completed_count, "activity_count": activity_count,
         **_pilot_context(pilot, surface, selected=selected),

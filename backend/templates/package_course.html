@@ -106,6 +106,7 @@
       {% if phrase_controls and surface == "practice" or phrase_due_count and surface == "today" %}
         <div class="study-phrase-parts package-course-actions">
           <a class="compact-button secondary" href="{% url 'italian-phrase-review' %}">{{ phrase_controls.title }}{% if phrase_due_count %} · {{ phrase_due_count }}{% endif %}</a>
+          {% if checkpoint_title %}<a class="compact-button secondary" href="{% url 'italian-topic-check' %}">{{ checkpoint_title }}</a>{% endif %}
         </div>
       {% endif %}
       {% if pilot and surface == "today" %}

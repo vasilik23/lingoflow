@@ -72,3 +72,11 @@
 .package-streak-help {
   margin: 0;
 }
+
+.package-check-mistake {
+  margin-block: .75rem;
+}
+
+.package-check-mistake > h4 {
+  margin: 0;
+}
