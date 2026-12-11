@@ -61,3 +61,14 @@
   margin-block: .5rem .75rem;
   font-weight: 650;
 }
+
+.package-activity-streak {
+  margin-block-start: .75rem;
+  flex-wrap: wrap;
+  row-gap: .35rem;
+}
+
+.package-course-tasks > .package-activity-streak,
+.package-streak-help {
+  margin: 0;
+}

@@ -110,5 +110,8 @@ card, and buying apples in a two-turn roleplay. Six finished activities offer on
 the activity and review it under Practice or via the due count on Today. The
 existing account-scoped store schedules the first review for tomorrow and
 returns successfully reviewed cards tomorrow; Italian does not use Spanish
-adaptive intervals. No migration or native release is required. The pilot has
-no streaks or checkpoints.
+adaptive intervals. No migration or native release is required. **Today** and **Profile → Progress** show the Italian streak from stable
+activity completion dates, using the shared rest-day rule and seven-day strip.
+Saving, repeating or reopening a phrase doesn't create a new completion day;
+the review store retains the most recent review, not a daily history. The
+pilot has no checkpoints.

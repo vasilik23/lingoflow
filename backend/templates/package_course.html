@@ -2,7 +2,7 @@
 {% load i18n static %}
 {% block page_styles %}
   {{ block.super }}
-  {% if lesson.question.dialogue or pilot and not lesson and surface != "today" and not unavailable or phrase_due_count or phrase_activity %}<link rel="stylesheet" href="{% static 'polskiflow/package-course.css' %}?shell={{ pwa_shell_version }}">{% endif %}
+  {% if lesson.question.dialogue or pilot and not lesson and surface != "today" and not unavailable or phrase_due_count or phrase_activity or streak %}<link rel="stylesheet" href="{% static 'polskiflow/package-course.css' %}?shell={{ pwa_shell_version }}">{% endif %}
   {% if lesson.question.audio or lesson.question.parts %}<link rel="stylesheet" href="{% static 'polskiflow/package-drills.css' %}?shell={{ pwa_shell_version }}">{% endif %}
 {% endblock %}
 {% block title %}{{ course.localized_title }} · LingoFlow{% endblock %}
@@ -94,6 +94,15 @@
         {% endif %}
       {% endif %}
     {% elif not unavailable %}
+      {% if surface == "today" and streak.count %}
+        {% include "partials/package_activity_streak.html" %}
+      {% elif surface == "progress" and streak %}
+        <section class="package-course-tasks" aria-labelledby="package-streak-title">
+          <h3 id="package-streak-title">{{ streak.title }}</h3>
+          {% include "partials/package_activity_streak.html" %}
+          <p class="muted package-streak-help">{{ streak.help_text }}</p>
+        </section>
+      {% endif %}
       {% if phrase_controls and surface == "practice" or phrase_due_count and surface == "today" %}
         <div class="study-phrase-parts package-course-actions">
           <a class="compact-button secondary" href="{% url 'italian-phrase-review' %}">{{ phrase_controls.title }}{% if phrase_due_count %} · {{ phrase_due_count }}{% endif %}</a>
