@@ -2,10 +2,9 @@
 {% load i18n %}
 {% block title %}LingoFlow · {% translate "Познакомься с обучением" %}{% endblock %}
 {% block body_class %}public-page{% endblock %}
-{% block guest_theme_control %}{% endblock %}
 {% block content %}
 <div class="public-shell public-entry">
-  {% include "partials/public_heading.html" with entry_heading=True %}
+  {% include "partials/public_heading.html" %}
   {% if course_intro %}
   <section class="entry-intro" aria-labelledby="entry-title">
     <h1 id="entry-title">{{ course_intro.heading }}</h1>
@@ -80,6 +79,7 @@
   </section>
   <p class="muted">{% translate "Уровни A1–C2 — ориентиры курса. Приложение не выдаёт сертификаты CEFR." %}</p>
   <footer class="entry-quick-links">
+    <a class="compact-button secondary" href="{% url 'public-intro' %}">{% translate "О приложении" %}</a>
     <a class="compact-button secondary" href="{% url 'privacy' %}">{% translate "Приватность" %}</a>
   </footer>
 </div>

@@ -34,7 +34,6 @@
         {% endif %}
       </form>
       <p class="auth-switch muted"><a href="{% url 'login' %}">{% translate "Вернуться ко входу" %}</a></p>
-      {% include "partials/language_settings.html" %}
     </section>
   </div>
   {% if mode == "reset" %}

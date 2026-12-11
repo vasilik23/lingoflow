@@ -2,10 +2,9 @@
 {% load static %}
 {% block title %}{{ labels.title }} · LingoFlow{% endblock %}
 {% block body_class %}public-page{% endblock %}
-{% block guest_theme_control %}{% endblock %}
 {% block content %}
 <div class="public-shell trial-shell">
-  {% include "partials/public_heading.html" with entry_heading=True %}
+  {% include "partials/public_heading.html" %}
   <section class="card onboarding-form trial-lesson spanish-demo" aria-labelledby="trial-lesson-title">
     {% include "partials/public_trial_header.html" with course="ES" badge=ui.lesson_title title=labels.title description=ui.guest %}
     {% if result == "correct" %}<p class="study-feedback study-feedback-correct" role="status" tabindex="-1" data-scroll-feedback>{{ ui.guest_done }} {{ answer_feedback }}</p>{% endif %}

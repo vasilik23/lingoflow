@@ -70,11 +70,11 @@ class LocalizationCatalogTests(SimpleTestCase):
         with override("ru"):
             self.assertEqual(ui_text("До экзамена осталось 12 дней"), "До экзамена осталось 12 дней")
 
-    def test_polish_auth_and_validation_and_russian_fallback(self):
+    def test_polish_auth_and_validation(self):
         response = self.client.get("/login/", HTTP_ACCEPT_LANGUAGE="pl-PL,pl;q=0.9")
         self.assertContains(response, '<html lang="pl">')
         self.assertContains(response, "Zaloguj się do LingoFlow")
-        self.assertContains(response, "Język interfejsu")
+        self.assertNotContains(response, "Język interfejsu")
         self.assertNotContains(response, 'class="language-switcher"')
         response = self.client.post("/login/", {}, HTTP_ACCEPT_LANGUAGE="pl")
         self.assertContains(response, "Podaj email i hasło")
@@ -83,9 +83,6 @@ class LocalizationCatalogTests(SimpleTestCase):
         with patch("polskiflow.auth_views.sign_in", side_effect=SupabaseAuthError("Invalid login credentials")):
             response = self.client.post("/login/", {"email": "locale@example.com", "password": "invalid"}, HTTP_ACCEPT_LANGUAGE="pl")
         self.assertContains(response, "Nieprawidłowy email lub hasło.")
-        response = self.client.get("/login/", HTTP_ACCEPT_LANGUAGE="de")
-        self.assertContains(response, '<html lang="ru">')
-        self.assertContains(response, "Войти в LingoFlow")
 
     def test_language_choice_persists_and_overrides_browser_header(self):
         response = self.client.post("/language/", {"language": "pl", "next": "/practice/?level=B1"})

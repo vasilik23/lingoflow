@@ -31,7 +31,7 @@ class EnglishInterfaceTests(SimpleTestCase):
         page = self.client.get('/login/', HTTP_ACCEPT_LANGUAGE='en-US,en;q=0.9')
         self.assertContains(page, '<html lang="en">')
         self.assertContains(page, 'Sign in to LingoFlow')
-        self.assertContains(page, '<option value="en" selected>English</option>')
+        self.assertNotContains(page, 'name="language"')
         self.assertNotContains(page, 'class="language-switcher"')
         response = self.client.post('/language/', {'language': 'en', 'next': '/login/'})
         self.assertEqual(response.status_code, 302)

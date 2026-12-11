@@ -1,0 +1,21 @@
+{% extends "server_translated_base.html" %}
+{% load i18n %}
+{% block title %}{% translate "О приложении" %} · LingoFlow{% endblock %}
+{% block body_class %}public-page{% endblock %}
+{% block content %}
+<div class="public-shell public-entry">
+  {% if not request.supabase_user %}
+  <header class="public-heading public-entry-heading">
+    <a class="brand" href="{% url 'home' %}"><span class="brand-mark">L</span> LingoFlow</a>
+  </header>
+  {% endif %}
+  <section class="card reading-copy" aria-labelledby="about-title">
+    <h1 id="about-title">{% translate "О приложении" %}</h1>
+    <p>{% translate "Проходи уроки, читай тексты и повторяй словарь. В аккаунте сохраняются результаты и место продолжения." %}</p>
+    <p>{% translate "Цель 10, 15 или 30 минут помогает подобрать задания по длительности материалов." %}</p>
+    <ul>
+      {% for course in courses %}<li><strong>{{ course.name }} · {{ course.level }}</strong> {{ course.description }}</li>{% endfor %}
+    </ul>
+  </section>
+</div>
+{% endblock %}

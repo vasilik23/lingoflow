@@ -116,8 +116,6 @@ p { line-height: 1.65; }
 .theme-control { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: .7rem; min-height: 2.65rem; margin: 0; padding: .55rem .45rem .65rem; border-top: 1px solid var(--line); color: var(--text); font-size: .84rem; font-weight: 700; }
 .theme-control select { width: auto; min-width: 7.8rem; padding: .5rem 1.8rem .5rem .65rem; border: 1px solid var(--line); border-radius: .65rem; background: var(--surface); color: var(--text); font: inherit; font-size: .72rem; }
 .theme-control select:focus-visible { outline: 3px solid var(--focus); border-color: var(--primary); }
-.theme-control-guest { position: fixed; z-index: 40; top: max(1rem, env(safe-area-inset-top)); right: max(1rem, env(safe-area-inset-right)); display: block; padding: 0; border: 0; }
-.theme-control-guest select { min-width: 8.8rem; box-shadow: var(--shadow); }
 
 .hero { padding: .75rem 0 1rem; margin-bottom: .5rem; color: var(--text); }
 .hero::after { content: none; }
@@ -1190,7 +1188,6 @@ button:disabled { cursor: not-allowed; }
 .public-shell { width: min(100%, 48rem); margin-inline: auto; display: grid; gap: 1.25rem; }
 .public-heading { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
 .public-heading .brand { display: flex; align-items: center; gap: .7rem; margin: 0; color: var(--text); font-weight: 800; text-decoration: none; }
-.public-page .theme-control-guest { display: none; }
 .public-steps { padding-left: 1.4rem; display: grid; gap: .8rem; }
 .public-steps p { margin-block: .3rem 0; }
 .public-demo-form fieldset { margin-bottom: 1rem; }
@@ -1266,12 +1263,6 @@ button:disabled { cursor: not-allowed; }
 .daily-actions { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; }
 .daily-actions .daily-action { flex: 1; margin: 0; }
 
-.public-heading-actions { display: flex; align-items: center; gap: .75rem; flex-wrap: wrap; }
-.public-languages { display: flex; gap: .125rem; margin: 0; padding: .125rem; border: 1px solid var(--line); border-radius: .65rem; }
-.public-languages button { width: auto; min-width: 2.4rem; min-height: 2.5rem; padding: .35rem .4rem; border: 0; border-radius: .4rem; background: transparent; color: var(--muted); font-size: .75rem; font-weight: 700; box-shadow: none; }
-.public-languages button[aria-pressed="true"] { background: var(--action); color: var(--on-action); }
-.public-languages button:hover { color: var(--text); background: var(--surface); }
-.public-languages button[aria-pressed="true"]:hover { color: var(--on-action); background: var(--action-hover); }
 
 .public-levels { display: flex; gap: var(--segment-gap); }
 .public-levels a { flex: 1; padding: .65rem; text-align: center; }
@@ -1474,16 +1465,6 @@ input::placeholder, textarea::placeholder { color: var(--muted); opacity: 1; }
 .run-review-filters button:hover { background: var(--surface-soft); color: var(--primary); }
 .run-review-filters button[aria-pressed="true"] { background: var(--primary-soft); border-color: var(--primary); color: var(--primary); }
 
-/* Public controls stay in normal header flow, including narrow phones. */
-.public-heading-actions { min-width: 0; flex-wrap: wrap; }
-.public-theme-control { margin: 0; }
-.public-theme-control select { width: auto; max-width: 100%; min-height: 44px; margin: 0; font-size: .8rem; }
-@media (max-width: 480px) {
-  .public-heading-actions { width: 100%; justify-content: space-between; gap: .5rem; }
-  .public-heading { gap: .75rem; }
-  .public-theme-control select { max-width: 9rem; }
-}
-
 /* Essential learning content uses headings, never disclosure controls. */
 .daily-tasks-panel .daily-tasks-heading { margin-top: 0; }
 .practice-catalog > h2, .b1-entry-details > h2 { margin-bottom: 1rem; }
@@ -1610,14 +1591,12 @@ section.run-review > h2, .run-review-source > h2 { font-size: 1.1rem; }
 .bookmark-icon-button.is-saved, .lesson-save-button.is-saved { background: var(--primary-soft); color: var(--primary-dark); border-color: var(--primary); }
 .word-delete { border: 1px solid var(--red); background: var(--red-soft); }
 .word-delete:hover { background: var(--red); color: var(--on-danger); }
-:where(.public-heading-actions) > a,
 :where(.practice-intro-row, .today-exam-link, .content-tool-panel .muted) > a {
   display: inline-flex; align-items: center; justify-content: center; min-height: var(--button-height);
   padding: var(--button-padding); border: 1px solid var(--control-border); border-radius: var(--button-radius);
   background: var(--surface); color: var(--text); font-size: var(--button-font-size);
   font-weight: var(--button-font-weight); line-height: 1.35; text-align: center; text-decoration: none;
 }
-:where(.public-heading-actions) > a:hover { background: var(--surface-soft); border-color: var(--primary); }
 :is(.reading-level-tabs, .exam-question-navigation, .exam-text-navigation) a {
   align-content: center; box-sizing: border-box; min-height: var(--button-height);
   border-radius: var(--button-radius); border-color: var(--control-border);
@@ -1625,7 +1604,6 @@ section.run-review > h2, .run-review-source > h2 { font-size: 1.1rem; }
 :is(.reading-level-tabs, .exam-question-navigation, .exam-text-navigation) a:hover { border-color: var(--primary); }
 .reading-level-tabs a[aria-current="page"] { border-color: var(--primary); background: var(--primary-soft); color: var(--primary-dark); }
 .course-levels a[aria-current="page"] small { color: var(--primary-dark); }
-.public-languages button { min-height: var(--button-height); border-radius: var(--button-radius); }
 .bookmark-button { min-height: var(--button-height); border-radius: var(--button-radius); }
 
 /* Spanish levels keep the same lesson rows and respond to in-page jump links. */
@@ -1902,9 +1880,6 @@ section.run-review > h2, .run-review-source > h2 { font-size: 1.1rem; }
   }
   .app-toolbar { width: min(calc(100% - 18rem), 70rem); margin-left: max(17rem, calc((100% + 13rem - 70rem) / 2)); }
 }
-:where(.auth-entry-heading, .public-entry-heading, .trial-shell) :is(.public-theme-control select, .language-settings select) {
-  border-radius: var(--button-radius);
-}
 .account-navigation-no-progress a { border-radius: var(--button-radius); }
 :where(.with-nav, .auth-entry-page) :is(input[type="email"], input[type="password"], input[type="search"], textarea) {
   border-radius: var(--radius-control);
@@ -1940,7 +1915,7 @@ section.run-review > h2, .run-review-source > h2 { font-size: 1.1rem; }
   .nav-link.active, .user-menu-popover .user-menu-link[aria-current="page"],
   :is(.practice-section-nav, .account-navigation, .learning-section-nav, .help-section-nav, .personal-learning-nav, .news-filters, .history-periods, .practice-mode-tabs, .public-levels, .course-levels) a[aria-current="page"],
   .listening-level-switcher a[aria-current="location"],
-  :is(.public-languages, .run-review-filters) button[aria-pressed="true"] {
+  .run-review-filters button[aria-pressed="true"] {
     outline: 1px solid Highlight; color: Highlight;
   }
   .app-toolbar::before, .toolbar-actions::before, .app-toolbar .app-user-menu .user-menu-popover { border-color: ButtonText; }
@@ -2256,17 +2231,12 @@ section.run-review > h2, .run-review-source > h2 { font-size: 1.1rem; }
 .lesson-result-phrase > p { margin: 0 0 .45rem; }
 .lesson-result-phrase button { margin-top: .3rem; }
 
-/* Public entry: the two courses are peers; interface controls are separate. */
+/* Public entry and course descriptions. */
 .public-entry { gap: clamp(1.25rem, 3vw, 2rem); }
 .public-entry-heading {
   display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center;
   padding-bottom: .85rem; border-bottom: 1px solid var(--line);
 }
-.public-entry-heading .public-heading-actions {
-  grid-column: 1 / -1; width: auto; justify-content: flex-start; gap: .5rem;
-}
-.public-entry-heading .public-languages { border-radius: var(--button-radius); }
-.public-entry-heading .public-languages button { margin: 0; min-height: 44px; border-radius: var(--button-radius); }
 .public-entry-heading .entry-login-link { justify-self: end; }
 .entry-intro h1 { max-width: 22ch; font-size: clamp(1.55rem, 7vw, 3rem); overflow-wrap: break-word; }
 .entry-intro > p { margin-bottom: 1rem; line-height: 1.5; }
@@ -2294,13 +2264,7 @@ section.run-review > h2, .run-review-source > h2 { font-size: 1.1rem; }
 .entry-quick-links, .auth-entry-links { display: flex; flex-wrap: wrap; gap: .55rem; }
 .entry-quick-links { margin-top: .75rem; }
 .entry-steps-card { box-shadow: none; }
-@media (min-width: 650px) {
-  .public-entry-heading { grid-template-columns: minmax(0, 1fr) auto auto; }
-  .public-entry-heading .public-heading-actions { grid-column: 3; grid-row: 1; }
-  .public-entry-heading .entry-login-link { grid-column: 2; grid-row: 1; }
-}
 
-/* Login and account creation keep the form first, with optional links below. */
 .auth-entry-page .page-shell:not(.with-nav) { padding-block: clamp(1rem, 5vw, 3rem); }
 .auth-entry-page .auth-layout { border: 1px solid var(--line); box-shadow: var(--shadow); }
 .auth-entry-page .auth-panel { padding: clamp(.95rem, 4vw, 2rem); }
@@ -2309,26 +2273,12 @@ section.run-review > h2, .run-review-source > h2 { font-size: 1.1rem; }
   gap: .55rem; margin-bottom: 1rem;
 }
 .auth-entry-heading .brand { margin: 0; }
-.auth-entry-heading .public-theme-control select { max-width: 10rem; }
-:is(.auth-entry-heading, .public-entry-heading) .public-theme-control select,
-.auth-entry-footer .language-settings select {
-  padding: .45rem .65rem; border: 1px solid var(--control-border);
-  border-radius: var(--button-radius); background: var(--surface); color: var(--text);
-}
 .auth-entry-page h1 { margin-bottom: .35rem; }
 .auth-entry-form :is(input:not([type="checkbox"]):not([type="hidden"]), select) { min-width: 0; font-size: max(16px, 1rem); }
 .auth-entry-form button[type="submit"] { font-size: var(--button-font-size); }
 .auth-entry-page .auth-switch { margin-top: .8rem; }
 .auth-entry-footer { margin-top: 1.15rem; padding-top: .85rem; border-top: 1px solid var(--line); }
 .auth-entry-links a { flex: 1 1 9rem; }
-.auth-entry-footer .language-settings { margin: .8rem 0 0; }
-.auth-entry-footer .language-settings label { flex-basis: 100%; margin: 0; font-size: .78rem; color: var(--muted); }
-.auth-entry-footer .language-settings select { flex: 1 1 7rem; margin: 0; min-height: 44px; }
-.auth-entry-footer .language-settings button {
-  margin: 0; background: var(--surface); color: var(--text); border-color: var(--control-border);
-}
-.auth-entry-footer .language-settings button:hover { background: var(--surface-soft); border-color: var(--primary); }
-
 /* A shared lesson frame for the guest exercises. */
 .trial-shell { gap: .85rem; }
 .trial-lesson { min-width: 0; gap: .85rem; padding: clamp(.85rem, 3.5vw, 1.6rem); }

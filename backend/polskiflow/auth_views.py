@@ -622,6 +622,10 @@ def login_view(request: HttpRequest) -> HttpResponse:
                 session = sign_in(email, password)
             except SupabaseAuthError as error:
                 context["error"] = str(error)
+                context["email"] = email
+                context["confirmation_pending"] = (
+                    error.code == "email_not_confirmed" or str(error) == "Email not confirmed"
+                )
             else:
                 response = redirect(next_url)
                 set_auth_cookies(response, session)
@@ -679,6 +683,7 @@ def register_view(request: HttpRequest) -> HttpResponse:
                     context["message"] = (
                         "Аккаунт создан. Подтвердите email, затем войдите."
                     )
+                    context["confirmation_pending"] = True
                 else:
                     response = redirect(destination)
                     set_auth_cookies(response, session)
@@ -1351,6 +1356,7 @@ def profile(request: HttpRequest, section: str = "profile") -> HttpResponse:
             "reminder_available": reminder_available,
             "reminder_message": reminder_message,
             "reminder_error": reminder_error,
+            "interface_language_override": request.COOKIES.get(settings.LANGUAGE_COOKIE_NAME),
         },
     )
     if profile_message and request.POST.get("practice_topics_present") == "1":

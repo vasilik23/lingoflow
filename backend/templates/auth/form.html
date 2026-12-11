@@ -2,24 +2,18 @@
 {% load i18n static ui %}
 {% block title %}{% if mode == "login" %}{% translate "Вход" %}{% else %}{% translate "Регистрация" %}{% endif %} — LingoFlow{% endblock %}
 {% block body_class %}auth-page auth-entry-page{% endblock %}
-{% block guest_theme_control %}{% endblock %}
 {% block content %}
   <div class="auth-layout">
     <section class="auth-panel">
       <header class="auth-entry-heading">
         <a class="brand" href="{% url 'public-intro' %}"><span class="brand-mark">L</span> LingoFlow</a>
-        <label class="public-theme-control">
-          <span class="visually-hidden">{% translate "Цветовая тема" %}</span>
-          <select data-theme-select aria-label="{% translate 'Цветовая тема' %}">
-            <option value="system">{% translate "Системная тема" %}</option>
-            <option value="light">{% translate "Светлая тема" %}</option>
-            <option value="dark">{% translate "Тёмная тема" %}</option>
-          </select>
-        </label>
       </header>
       <h1>{% if mode == "login" %}{% translate "Рады видеть!" %}{% else %}{% translate "Начнём учиться" %}{% endif %}</h1>
       {% if error %}<p class="error" role="alert">{{ error|ui_text }}</p>{% endif %}
-      {% if message %}<p class="message">{{ message|ui_text }}</p>{% endif %}
+      {% if message %}<p class="message" role="status">{{ message|ui_text }}</p>{% endif %}
+      {% if confirmation_pending %}
+        <p class="auth-switch muted"><a href="{% url 'resend-confirmation' %}{% if next and next != "/" %}?next={{ next|urlencode:"" }}{% endif %}">{% translate "Отправить подтверждение ещё раз" %}</a></p>
+      {% endif %}
       <form method="post" class="auth-entry-form">
         {% csrf_token %}
         <input type="hidden" name="next" value="{{ next }}">
@@ -40,13 +34,11 @@
         <p class="auth-switch muted"><a href="{% url 'forgot-password' %}">{% translate "Не помню пароль" %}</a></p>
         <p class="auth-switch muted">{% translate "Нет аккаунта?" %} <a href="{% url 'register' %}{% if next and next != "/" %}?next={{ next|urlencode:"" }}{% endif %}">{% translate "Зарегистрироваться" %}</a></p>
       {% else %}
-        <p class="auth-switch muted"><a href="{% url 'resend-confirmation' %}{% if next and next != "/" %}?next={{ next|urlencode:"" }}{% endif %}">{% translate "Отправить подтверждение ещё раз" %}</a></p>
         <p class="auth-switch muted">{% translate "Уже есть аккаунт?" %} <a href="{% url 'login' %}{% if next and next != "/" %}?next={{ next|urlencode:"" }}{% endif %}">{% translate "Войти" %}</a></p>
       {% endif %}
       <footer class="auth-entry-footer">
         <div class="auth-entry-links"><a class="compact-button secondary" href="{% url 'public-intro' %}">{% translate "О приложении" %}</a><a class="compact-button secondary" href="{% if guest_demo_url %}{{ guest_demo_url }}{% else %}{% url 'public-demo' %}{% endif %}"{% if spanish_guest_available %} data-study-demo-polish="{% url 'public-demo' %}" data-study-demo-spanish="{% url 'spanish-guest-demo' %}"{% endif %}>{% translate "Попробовать без регистрации" %}</a></div>
         {% if spanish_guest_available %}<noscript><p class="auth-switch"><a href="{% url 'spanish-guest-demo' %}" lang="es">Español A1</a></p></noscript>{% endif %}
-        {% include "partials/language_settings.html" %}
       </footer>
     </section>
   </div>
