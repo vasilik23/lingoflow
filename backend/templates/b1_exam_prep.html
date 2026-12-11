@@ -8,16 +8,8 @@
   <header class="b1-entry-header">
     <p class="exam-date-note">{% include 'components/icon.html' with name='clock' %}<span>{{ exam_prep.countdown.label|ui_text }}{% if exam_prep.countdown.available %} · {{ exam_prep.countdown.starts_on|date:"d.m.Y" }}–{{ exam_prep.countdown.ends_on|date:"d.m.Y" }}{% endif %}</span></p>
   </header>
-  <form class="exam-preference" id="exam-preference" method="post" action="{% url 'practice-hub' %}">
-    {% csrf_token %}
-    <input type="hidden" name="form_action" value="polish_exam_goal">
-    <input type="hidden" name="return_to" value="b1-exam-prep">
-    <button class="exam-preference-switch" type="submit" role="switch" aria-checked="{% if polish_exam_goal %}true{% else %}false{% endif %}" name="polish_exam_goal" value="{% if polish_exam_goal %}off{% else %}on{% endif %}">
-      <span>{% if LANGUAGE_CODE == "en" %}B1 recommendations in Today’s plan{% elif LANGUAGE_CODE == "pl" %}Rekomendacje B1 w planie na dziś{% else %}Рекомендации B1 в плане на сегодня{% endif %}</span>
-      <span class="exam-preference-track" aria-hidden="true"></span>
-    </button>
-    {% if polish_exam_goal_error %}<p role="alert" class="error">{% translate "Не удалось сохранить настройки. Попробуй ещё раз." %}</p>{% endif %}
-  </form>
+  <p id="exam-preference" class="practice-intro-row"><a href="{% url 'system-settings' %}#exam-preference">{% translate "Настройки обучения" %}</a></p>
+  {% if polish_exam_goal_error %}<p role="alert" class="error">{% translate "Не удалось сохранить настройки. Попробуй ещё раз." %}</p>{% endif %}
   <nav class="b1-entry-grid" aria-label="{% translate "Три способа подготовки B1" %}">
     <a class="card b1-entry-action" href="?mode=today#exam-today-title"{% if b1_mode == 'today' %} aria-current="page"{% endif %}>
       <span class="practice-tile-icon" aria-hidden="true">{% include 'components/icon.html' with name='clock' %}</span>

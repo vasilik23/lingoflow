@@ -41,8 +41,8 @@ class MenuSectionTests(TestCase):
             "/profile/", "/settings/", "/history/", "/account/security/", "/help/",
         )}
         owners = {
-            'name="display_name"': "/profile/",
-            'name="level"': "/profile/",
+            'name="display_name"': "/settings/",
+            'name="level"': "/settings/",
             'id="interface-language"': "/settings/",
             'data-theme-select aria-label=': "/settings/",
             'name="daily_reminder_enabled"': "/settings/",
@@ -86,8 +86,24 @@ class MenuSectionTests(TestCase):
         self.assertContains(response, "Настройки напоминаний сохранены")
         reminders.assert_called_once_with("access", "user-1", True, "08:30", "Europe/Warsaw")
         profile.assert_not_called()
-        self.assertEqual(self.client.post("/settings/", {"form_action": "profile"}).status_code, 405)
+        self.assertEqual(self.client.post("/settings/", {"form_action": "unknown"}).status_code, 405)
         profile.assert_not_called()
+
+    @patch("polskiflow.auth_views.update_polish_exam_goal")
+    def test_exam_recommendations_have_one_control_and_validate_before_saving(self, update):
+        response = self.client.get("/settings/")
+        self.assertContains(response, 'name="polish_exam_goal"', count=1)
+        self.assertContains(response, 'id="exam-preference"')
+        self.assertNotContains(self.client.get("/profile/"), 'name="polish_exam_goal"')
+        self.assertEqual(self.client.post("/settings/", {
+            "form_action": "polish_exam_goal", "polish_exam_goal": "invalid",
+        }).status_code, 400)
+        update.assert_not_called()
+        response = self.client.post("/settings/", {
+            "form_action": "polish_exam_goal", "polish_exam_goal": "on",
+        })
+        self.assertRedirects(response, "/settings/#exam-preference", fetch_redirect_response=False)
+        update.assert_called_once_with("access", True)
 
     def test_new_sections_require_login(self):
         self.client.cookies.clear()

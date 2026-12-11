@@ -1,9 +1,5 @@
 {% extends "base.html" %}
-{% load i18n static %}
-{% block page_styles %}
-  {{ block.super }}
-  {% if spanish_levels %}<link rel="stylesheet" href="{% static 'polskiflow/study-profile-level.css' %}?shell={{ pwa_shell_version }}">{% endif %}
-{% endblock %}
+{% load i18n %}
 {% block title %}{% translate "Профиль" %} · LingoFlow{% endblock %}
 {% block toolbar_title %}<h1>{% translate "Профиль" %}</h1>{% endblock %}
 {% block content %}
@@ -11,29 +7,8 @@
   <header class="profile-header profile-header-simple profile-header-course">
     <div class="profile-avatar" aria-hidden="true">{{ request.supabase_user.email|first|upper|default:"U" }}</div>
     <div>
-      <h2>{% translate "Твой профиль" %}</h2>
       {% if request.supabase_user.email %}<p class="muted">{{ request.supabase_user.email }}</p>{% endif %}
-      {% if study_state and study_state.progress_summary and not study_state.unavailable %}<p class="muted study-progress-summary">{{ study_state.progress_summary }}</p>{% endif %}
+      {% include "partials/study_course_badge.html" with level=profile_course_level|default:study_mode.selected.level_range hide_icon=True %}
     </div>
   </header>
-  {% include "partials/study_course_setting.html" with level=study_mode.selected.level_range %}
-  {% if spanish_levels %}
-    <form method="post" class="card study-preference-form" id="spanish-level-setting" aria-labelledby="spanish-level-title">
-      {% csrf_token %}
-      <input type="hidden" name="form_action" value="spanish_level">
-      <h2 id="spanish-level-title">{% translate "Уровень курса" %}</h2>
-      {% if spanish_level_saved %}<p role="status" class="form-message success">{{ study_mode.copy.level_saved }}</p>{% endif %}
-      {% if spanish_level_error %}<p role="alert" class="form-message error">{% if spanish_level_error == "invalid" %}{{ study_mode.copy.level_invalid }}{% else %}{{ study_mode.copy.level_error }}{% endif %}</p>{% endif %}
-      <label for="profile-spanish-level" class="visually-hidden">{% translate "Уровень курса" %}</label>
-      <div class="study-profile-level-select">
-        <select id="profile-spanish-level" name="spanish_level" aria-describedby="spanish-level-help">
-          <option value=""{% if not spanish_level %} selected{% endif %}>{{ study_mode.copy.level_auto }}</option>
-          {% for level in spanish_levels %}<option value="{{ level }}"{% if spanish_level == level %} selected{% endif %}>{{ level }}</option>{% endfor %}
-        </select>
-        <span class="study-profile-level-chevron" aria-hidden="true">{% include 'components/icon.html' with name='chevron' %}</span>
-      </div>
-      <p class="muted" id="spanish-level-help">{{ study_mode.copy.level_hint }}</p>
-      <button type="submit">{% translate "Сохранить" %}</button>
-    </form>
-  {% endif %}
 {% endblock %}

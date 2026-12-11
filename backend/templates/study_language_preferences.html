@@ -4,7 +4,7 @@
 {% block toolbar_title %}<h1>{{ study_choice.copy.heading }}</h1>{% endblock %}
 {% block content %}
 <div class="lesson-shell">
-  <header class="lesson-header"><a class="back-button" href="{% url 'profile' %}" aria-label="{% translate 'К профилю' %}">{% include 'components/icon.html' with name='back' %}</a></header>
+  <header class="lesson-header"><a class="back-button" href="{% url 'system-settings' %}" aria-label="{% translate 'Настройки' %}">{% include 'components/icon.html' with name='back' %}</a></header>
   <form method="post" class="card onboarding-form study-preference-form" aria-describedby="study-language-hint">
     {% csrf_token %}
     <div class="study-language-current">

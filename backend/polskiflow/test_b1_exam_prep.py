@@ -180,7 +180,9 @@ class B1ExamPrepViewTests(TestCase):
         self.assertContains(response, 'id="exam-results-title"')
         self.assertContains(response, 'class="compact-button secondary-link exam-history-action" href="/history/?view=exam#b1-run-history"')
         self.assertContains(response, 'id="exam-preference"')
-        self.assertContains(response, 'role="switch" aria-checked="true" name="polish_exam_goal" value="off"')
+        self.assertNotContains(response, 'name="polish_exam_goal"')
+        self.assertContains(response, 'href="/settings/#exam-preference"')
+        self.assertContains(self.client.get("/settings/"), 'role="switch" aria-checked="true" name="polish_exam_goal" value="off"')
         self.assertLess(response.content.index(b'id="exam-preference"'),
                         response.content.index(b'class="b1-entry-grid"'))
         self.assertLess(response.content.index(b'id="exam-preference"'),
@@ -197,7 +199,7 @@ class B1ExamPrepViewTests(TestCase):
         with patch("polskiflow.auth.authenticate_access_token", return_value=SupabaseUser(
             "user-123", "learner@example.com", polish_exam_goal=False,
         )):
-            response = self.client.get("/exam/b1/?exam_goal_error=1")
+            response = self.client.get("/settings/?exam_goal_error=1")
         self.assertContains(response, 'role="switch" aria-checked="false" name="polish_exam_goal" value="on"')
         self.assertContains(response, 'name="csrfmiddlewaretoken"')
         self.assertContains(response, "Не удалось сохранить настройки.")

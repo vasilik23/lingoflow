@@ -1,0 +1,10 @@
+{% load i18n %}
+  <form class="exam-preference" id="exam-preference" method="post" action="{% url 'system-settings' %}">
+    {% csrf_token %}
+    <input type="hidden" name="form_action" value="polish_exam_goal">
+    <button class="exam-preference-switch" type="submit" role="switch" aria-checked="{% if polish_exam_goal %}true{% else %}false{% endif %}" name="polish_exam_goal" value="{% if polish_exam_goal %}off{% else %}on{% endif %}">
+      <span>{% if LANGUAGE_CODE == "en" %}B1 recommendations in Today’s plan{% elif LANGUAGE_CODE == "pl" %}Rekomendacje B1 w planie na dziś{% else %}Рекомендации B1 в плане на сегодня{% endif %}</span>
+      <span class="exam-preference-track" aria-hidden="true"></span>
+    </button>
+    {% if polish_exam_goal_error %}<p role="alert" class="error">{% translate "Не удалось сохранить настройки. Попробуй ещё раз." %}</p>{% endif %}
+  </form>

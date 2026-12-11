@@ -29,20 +29,21 @@
           {% include 'components/icon.html' with name='target' %}<span>{% translate "Тренажёры" %}</span>
         </a>
         <a href="?view=reviews{% if request.GET.catalog_level %}&amp;catalog_level={{ interactive.selected_level|default:'all' }}{% elif interactive.selected_level %}&amp;interactive_level={{ interactive.selected_level }}{% endif %}"{% if practice_view == "reviews" %} aria-current="page"{% endif %}>
-          {% include 'components/icon.html' with name='repeat' %}<span>{% translate "Повторение" %}{% if not study_state.unavailable and study_state.due_lessons %} · {{ study_state.due_lessons|length }}{% endif %}</span>
+          {% include 'components/icon.html' with name='repeat' %}<span>{% translate "Повторение" %}{% if not study_state.unavailable and study_state.due_lessons %} · {{ study_state.due_lessons|length }}{% elif study_state.mistake_count %} · {{ study_state.mistake_count }}{% endif %}</span>
         </a>
       </nav>
     {% endif %}
     {% if interactive and practice_view == "exercises" and interactive.quick_start and not interactive.open_group and not study_state.unavailable %}
       {% include "partials/spanish_practice_focus.html" %}
     {% endif %}
-    {% if study_state.mistake_count %}
+    {% if study_state.mistake_count and practice_view != "exercises" %}
       <a class="study-today-secondary" data-spanish-practice-mistakes href="{{ study_state.mistakes_url }}">
         <span class="task-icon" aria-hidden="true">{% include 'components/icon.html' with name='target' %}</span>
         <span><strong>{{ study_state.mistakes_label }} · {{ study_state.mistake_count }}</strong></span>
         {% include 'components/icon.html' with name='chevron' %}
       </a>
     {% endif %}
+    {% if practice_view != "reviews" or not interactive %}
     <div class="practice-quick-links spanish-quick-drills">
       {% if study_mode.selected.code == "es" %}{% include "partials/word_decks_link.html" %}{% endif %}
       <a class="practice-tile" href="{{ study_state.pairs_url }}" data-practice-pairs-link>
@@ -56,6 +57,7 @@
         <span class="practice-tile-direction" aria-hidden="true">{% include 'components/icon.html' with name='chevron' %}</span>
       </a>
     </div>
+    {% endif %}
     {% if interactive and practice_view == "exercises" %}
       {% include "partials/spanish_interactive_catalog.html" %}
     {% else %}

@@ -44,12 +44,13 @@ class MulticourseUITests(TestCase):
             with self.subTest(code=code):
                 self.sign_in(code)
                 profile = self.client.get(reverse("profile"))
-                self.assertContains(profile, f'class="task-card study-row study-course-setting" href="{reverse("study-language-preferences")}"', count=1)
+                self.assertNotContains(profile, "study-course-setting")
                 self.assertContains(profile, f"{name} ·")
                 self.assertNotContains(profile, 'id="interface-language"')
                 account_nav = profile.content.decode().split('<nav class="account-navigation', 1)[1].split('</nav>', 1)[0]
                 self.assertEqual(account_nav.count('class="ui-icon"'), tabs)
                 settings = self.client.get(reverse("system-settings"))
+                self.assertContains(settings, f'class="task-card study-row study-course-setting" href="{reverse("study-language-preferences")}"', count=1)
                 self.assertContains(settings, 'class="settings-interface-grid"')
                 self.assertContains(settings, 'id="interface-language"')
                 self.assertNotContains(settings, 'name="study_language"')
@@ -69,11 +70,11 @@ class MulticourseUITests(TestCase):
             self.assertContains(screen, "account-navigation")
             self.assertContains(screen, f'href="{reverse(name)}" aria-current="page"')
             self.assertContains(screen, f'href="{reverse("learning-history")}"')
-        self.assertContains(self.client.get(reverse("profile")), "study-course-setting")
+        self.assertContains(self.client.get(reverse("system-settings")), "study-course-setting")
         self.assertNotContains(self.client.get(reverse("system-settings")), 'name="daily_reminder_enabled"')
 
     def test_polish_keeps_progress_and_reminders_with_same_account_navigation(self):
         self.sign_in("pl")
-        self.assertContains(self.client.get(reverse("profile")), "study-course-setting")
+        self.assertContains(self.client.get(reverse("system-settings")), "study-course-setting")
         self.assertContains(self.client.get(reverse("profile")), f'href="{reverse("learning-history")}"')
         self.assertContains(self.client.get(reverse("system-settings")), 'name="daily_reminder_enabled"')

@@ -1,10 +1,21 @@
 {% extends "base.html" %}
 {% load static i18n ui %}
+{% block page_styles %}
+  {{ block.super }}
+  {% if spanish_levels %}<link rel="stylesheet" href="{% static 'polskiflow/study-profile-level.css' %}?shell={{ pwa_shell_version }}">{% endif %}
+{% endblock %}
 {% block title %}{% translate "Системные настройки" %} · LingoFlow{% endblock %}
 {% block toolbar_title %}<h1>{% translate "Системные настройки" %}</h1>{% endblock %}
 {% block content %}
   {% include "partials/account_navigation.html" with active="settings" %}
   <div class="settings-page">
+  {% if study_mode %}{% include "partials/study_course_setting.html" with level=settings_course_level|default:study_mode.selected.level_range %}{% endif %}
+  {% if not study_mode or study_mode.selected.code == "pl" %}
+    {% include "partials/profile_learning_settings.html" %}
+    {% include "partials/exam_goal_setting.html" %}
+  {% elif spanish_levels %}
+    {% include "partials/spanish_level_settings.html" %}
+  {% endif %}
   <div class="settings-interface-grid">
   <section class="card settings-interface-card" aria-labelledby="interface-language-title">
     <h2 id="interface-language-title">{% include 'components/icon.html' with name='language' %}{% translate "Язык интерфейса" %}</h2>
@@ -22,10 +33,10 @@
   </section>
   </div>
   {% if not study_mode or study_mode.selected.code == "pl" %}
-  {% if exclude_remote_work or profile_error %}
+  {% if exclude_remote_work or practice_topics_error %}
   <section class="card settings-interface-card" id="practice-topics-settings" aria-labelledby="practice-topics-title">
     <h2 id="practice-topics-title">{% include 'components/icon.html' with name='target' %}{% translate "Персонализация" %}</h2>
-    {% if profile_error %}<p class="form-error" role="alert">{{ profile_error|ui_text }}</p>{% endif %}
+    {% if practice_topics_error %}<p class="form-error" role="alert">{{ practice_topics_error|ui_text }}</p>{% endif %}
     {% if exclude_remote_work %}
       <p class="muted">{% translate "Не предлагать удалённую и гибридную работу" %}</p>
       <form method="post">
@@ -38,7 +49,6 @@
   <section class="settings-reminders" aria-labelledby="reminders-title">
     <form class="card profile-form settings-reminder-form" method="post">
       <header class="settings-reminder-heading">
-        <p class="eyebrow">{% translate "Ритм занятий" %}</p>
         <h2 id="reminders-title">{% translate "Напоминания" %}</h2>
       </header>
       {% csrf_token %}

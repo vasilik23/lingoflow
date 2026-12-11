@@ -429,7 +429,7 @@ class SpanishCafePilotTests(TestCase):
                     self.assertContains(page, lesson.vocab[locale][0][0])
 
     @override_settings(STUDY_LANGUAGE_SWITCH_ENABLED=True, SPANISH_CAFE_PILOT_OPEN_TO_LEARNERS=True)
-    def test_spanish_progress_counter_displays_on_today_and_profile_in_all_locales(self):
+    def test_spanish_progress_counter_displays_once_on_today_in_all_locales(self):
         with patch(
             "polskiflow.auth.authenticate_access_token",
             side_effect=lambda token: SupabaseUser(token, "learner@example.test", "es"),
@@ -447,7 +447,7 @@ class SpanishCafePilotTests(TestCase):
                     self.assertEqual(today_page.context["study_state"]["total_lessons"], 35)
                     self.assertContains(today_page, expected)
                     profile_page = self.client.get(reverse("profile"), HTTP_AUTHORIZATION=f"Bearer {OWNER}")
-                    self.assertContains(profile_page, expected)
+                    self.assertNotContains(profile_page, expected)
 
     @override_settings(STUDY_LANGUAGE_SWITCH_ENABLED=True, SPANISH_CAFE_PILOT_OPEN_TO_LEARNERS=True)
     def test_completed_spanish_lesson_offers_direct_next_lesson_and_polish_switch(self):

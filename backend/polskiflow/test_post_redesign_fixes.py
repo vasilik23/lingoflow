@@ -240,20 +240,22 @@ class PostRedesignUxFlowTests(TestCase):
             with self.subTest(route=route):
                 response = self.client.get(route)
                 encoded = route.replace("/", "%2F")
-                self.assertContains(response, f'href="/profile/?next={encoded}#profile-course-level"')
+                self.assertContains(response, f'href="/settings/?next={encoded}#profile-course-level"')
 
         for lang, back_label in (("ru", "Вернуться"), ("pl", "Wróć"), ("en", "Go back")):
             with self.subTest(lang=lang):
                 self.client.cookies[settings.LANGUAGE_COOKIE_NAME] = lang
-                get_resp = self.client.get("/profile/?next=/writing/")
+                get_resp = self.client.get("/settings/?next=/writing/")
                 self.assertContains(get_resp, '<input type="hidden" name="next" value="/writing/">', html=True)
                 self.assertContains(get_resp, 'href="/writing/"')
                 self.assertContains(get_resp, back_label)
 
+        self.assertRedirects(self.client.get("/profile/?next=/writing/"),
+                             "/settings/?next=%2Fwriting%2F#profile-course-level", fetch_redirect_response=False)
         self.client.cookies[settings.LANGUAGE_COOKIE_NAME] = "ru"
         post_ok = self.client.post(
-            "/profile/",
-            {"display_name": "Anna", "level": "B1", "daily_goal_minutes": "15", "next": "/writing/"},
+            "/settings/",
+            {"form_action": "profile", "display_name": "Anna", "level": "B1", "daily_goal_minutes": "15", "next": "/writing/"},
         )
         self.assertRedirects(post_ok, "/writing/", fetch_redirect_response=False)
         mocked_save.assert_called()
@@ -266,12 +268,12 @@ class PostRedesignUxFlowTests(TestCase):
             "javascript:alert(1)",
         ):
             with self.subTest(unsafe_next=unsafe_next):
-                bad_get = self.client.get("/profile/", {"next": unsafe_next})
-                self.assertNotContains(bad_get, 'name="next"')
+                bad_get = self.client.get("/settings/", {"next": unsafe_next})
+                self.assertEqual(bad_get.context["return_next"], "")
                 self.assertNotContains(bad_get, unsafe_next)
                 bad_post = self.client.post(
-                    "/profile/",
-                    {"display_name": "Anna", "level": "B1", "daily_goal_minutes": "15", "next": unsafe_next},
+                    "/settings/",
+                    {"form_action": "profile", "display_name": "Anna", "level": "B1", "daily_goal_minutes": "15", "next": unsafe_next},
                 )
                 self.assertEqual(bad_post.status_code, 200)
                 self.assertContains(bad_post, "Профиль сохранён")
@@ -368,4 +370,4 @@ class PostRedesignUxFlowTests(TestCase):
                 response = self.client.get("/reading/?level=C2")
                 self.assertContains(response, message)
                 self.assertNotContains(response, "Выбери другой уровень или загляни позже.")
-                self.assertContains(response, 'href="/profile/?next=%2Freading%2F#profile-course-level"')
+                self.assertContains(response, 'href="/settings/?next=%2Freading%2F#profile-course-level"')
