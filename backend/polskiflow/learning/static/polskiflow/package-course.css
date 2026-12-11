@@ -35,3 +35,29 @@
   display: grid;
   gap: .35rem;
 }
+
+.package-course-actions {
+  margin-block-start: .75rem;
+}
+
+.package-review-card > p,
+.package-review-card > h2 {
+  margin-block: 0 .75rem;
+}
+
+.package-review-reveal {
+  padding: .5rem .75rem;
+}
+
+.package-review-reveal > summary {
+  display: list-item;
+  cursor: pointer;
+  min-block-size: 44px;
+  align-content: center;
+  font-weight: 600;
+}
+
+.package-review-reveal > p[lang="it"] {
+  margin-block: .5rem .75rem;
+  font-weight: 650;
+}

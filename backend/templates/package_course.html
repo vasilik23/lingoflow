@@ -2,7 +2,7 @@
 {% load i18n static %}
 {% block page_styles %}
   {{ block.super }}
-  {% if lesson.question.dialogue or pilot and not lesson and surface != "today" and not unavailable %}<link rel="stylesheet" href="{% static 'polskiflow/package-course.css' %}?shell={{ pwa_shell_version }}">{% endif %}
+  {% if lesson.question.dialogue or pilot and not lesson and surface != "today" and not unavailable or phrase_due_count or phrase_activity %}<link rel="stylesheet" href="{% static 'polskiflow/package-course.css' %}?shell={{ pwa_shell_version }}">{% endif %}
   {% if lesson.question.audio or lesson.question.parts %}<link rel="stylesheet" href="{% static 'polskiflow/package-drills.css' %}?shell={{ pwa_shell_version }}">{% endif %}
 {% endblock %}
 {% block title %}{{ course.localized_title }} · LingoFlow{% endblock %}
@@ -79,7 +79,26 @@
           <button type="submit" class="primary-button">{% if lesson.question.dialogue %}{{ dialogue_reply }}{% else %}{% translate "Проверить" %}{% endif %}</button>
         </form>
       {% endif %}
+      {% if phrase_activity and not unavailable and not invalid %}
+        {% if result.completion_saved or lesson.completed %}
+          <div class="study-phrase-parts package-course-actions">
+            {% if phrase_is_saved %}
+              <a class="compact-button secondary" href="{% url 'italian-phrase-review' %}">{{ phrase_controls.saved }}</a>
+            {% else %}
+              <form method="post" action="{% url 'italian-phrase-save' phrase_activity %}">
+                {% csrf_token %}
+                <button class="compact-button secondary" type="submit">{{ phrase_controls.save }}</button>
+              </form>
+            {% endif %}
+          </div>
+        {% endif %}
+      {% endif %}
     {% elif not unavailable %}
+      {% if phrase_controls and surface == "practice" or phrase_due_count and surface == "today" %}
+        <div class="study-phrase-parts package-course-actions">
+          <a class="compact-button secondary" href="{% url 'italian-phrase-review' %}">{{ phrase_controls.title }}{% if phrase_due_count %} · {{ phrase_due_count }}{% endif %}</a>
+        </div>
+      {% endif %}
       {% if pilot and surface == "today" %}
         {% if not next_lesson %}
           <p>{{ study_mode.copy.all_done }}</p>

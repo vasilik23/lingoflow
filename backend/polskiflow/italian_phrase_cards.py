@@ -1,0 +1,57 @@
+"""One practical recall prompt per supported Italian A1 activity."""
+from dataclasses import dataclass
+
+from django.utils.translation import get_language
+
+
+def _localized(values):
+    locale = (get_language() or "ru").split("-", 1)[0]
+    return values[{"ru": 0, "pl": 1, "en": 2}.get(locale, 2)]
+
+
+def phrase_controls():
+    return {
+        "title": _localized(("Повторение фраз", "Powtórka zwrotów", "Phrase review")),
+        "save": _localized(("Сохранить фразу", "Zapisz zwrot", "Save phrase")),
+        "saved": _localized(("Фраза сохранена", "Zwrot zapisany", "Phrase saved")),
+    }
+
+
+@dataclass(frozen=True)
+class PhraseCard:
+    phrase: str
+    prompts: tuple[str, str, str]
+
+    @property
+    def prompt(self):
+        return _localized(self.prompts)
+
+
+PHRASES = {
+    "typed-order": PhraseCard("Un caffè, per favore.", (
+        "Один кофе, пожалуйста.", "Poproszę kawę.", "A coffee, please.",
+    )),
+    "cafe-takeaway": PhraseCard("Da portare via, grazie.", (
+        "С собой, спасибо.", "Na wynos, dziękuję.", "To go, thank you.",
+    )),
+    "station-ticket-phrase": PhraseCard("Un biglietto per Firenze, per favore.", (
+        "Один билет до Флоренции, пожалуйста.", "Poproszę bilet do Florencji.", "A ticket to Florence, please.",
+    )),
+    "station-ticket-dialogue": PhraseCard("Solo andata, grazie.", (
+        "Только в одну сторону, спасибо.", "Tylko w jedną stronę, dziękuję.", "One way, thank you.",
+    )),
+    "market-price-phrase": PhraseCard("Quanto costa un chilo di mele?", (
+        "Сколько стоит килограмм яблок?", "Ile kosztuje kilogram jabłek?", "How much does a kilo of apples cost?",
+    )),
+    "market-card-request": PhraseCard("Posso pagare con la carta?", (
+        "Можно оплатить картой?", "Czy mogę zapłacić kartą?", "Can I pay by card?",
+    )),
+}
+
+
+def scheduled_phrases(rows):
+    return sorted(
+        ((row.due_on, key) for key in PHRASES
+         if (row := rows.get(key)) is not None and row.completed_on and row.due_on),
+        key=lambda item: item[0],
+    )

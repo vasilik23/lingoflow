@@ -240,6 +240,104 @@ class ItalianPilotTests(TestCase):
         for key in keys:
             self.assertFalse(italian_pilot_course().supports_native(key))
 
+    def test_phrase_review_reuses_existing_account_schedule_and_preserves_receipt(self):
+        from dataclasses import replace
+        from datetime import timedelta
+
+        from polskiflow.italian_phrase_cards import PHRASES
+
+        owner = self.browser("owner")
+        key = "market-card-request"
+        activity = reverse("italian-pilot-activity", args=[key])
+        queue = reverse("italian-phrase-review")
+        save = reverse("italian-phrase-save", args=[key])
+        day = date(2026, 12, 11)
+        tomorrow = day + timedelta(days=1)
+        self.assertTrue(PHRASES.keys() <= italian_pilot_course().activities.keys())
+        self.assertEqual(self.client.get(queue).status_code, 302)
+        self.assertEqual(owner.get(queue).status_code, 404)
+        self.select_course(owner, "it-pilot")
+        token = {"csrfmiddlewaretoken": owner.cookies["csrftoken"].value}
+        self._mock("polskiflow.italian_review_views.load_study_rows", side_effect=self.load)
+        self.assertContains(owner.get(queue), "Сохраняй фразы")
+        self.assertNotContains(owner.get(activity), 'action="' + save + '"')
+        self.assertEqual(owner.post(save, token).status_code, 404)
+        self.assertEqual(owner.post(queue, {**token, "card": "cafe"}).status_code, 404)
+
+        def rpc(path, auth, payload):
+            self.assertEqual((path, auth), ("rpc/apply_study_lesson_action", "owner"))
+            self.assertEqual(payload["p_study_language"], "it-pilot")
+            self.assertEqual(payload["p_lesson_id"], key)
+            today = date.fromisoformat(payload["p_today"])
+            row = self.rows[key]
+            if payload["p_action"] == "save":
+                self.assertEqual(today, day)
+                row = replace(row, due_on=tomorrow)
+            else:
+                self.assertEqual(payload["p_action"], "review")
+                self.assertEqual(today, tomorrow)
+                row = replace(row, due_on=today + timedelta(days=1), last_reviewed_on=today)
+            self.rows[key] = row
+            return [{"user_id": _OWNER, "study_language": "it-pilot", "lesson_id": key,
+                     "completed_on": row.completed_on.isoformat(), "due_on": row.due_on.isoformat(),
+                     "last_reviewed_on": row.last_reviewed_on.isoformat() if row.last_reviewed_on else None}]
+
+        store = self._mock("polskiflow.study_review_store._request", side_effect=rpc)
+        with patch("polskiflow.italian_review_views.timezone.localdate", return_value=day):
+            self.assertContains(owner.post(activity, {**token, "answer": "Posso pagare con la carta?"}),
+                                f'action="{save}"')
+            self.assertEqual(self.rows[key].completed_on, day)
+            self.assertEqual(owner.get(save).status_code, 405)
+            self.assertEqual(owner.post(save, {}).status_code, 403)
+            saved = owner.post(save, token, follow=True)
+            self.assertContains(saved, "Фраза сохранена")
+            self.assertContains(saved, reverse("italian-pilot-activity", args=["market-apples-dialogue"]))
+            self.assertContains(owner.get(activity), "Фраза сохранена")
+            self.assertContains(owner.get(reverse("practice-hub")), f'href="{queue}"')
+            self.assertNotContains(owner.get(reverse("home")), f'href="{queue}"')
+            self.assertContains(owner.get(queue), "На сегодня всё.")
+            self.assertEqual(owner.post(save, token).status_code, 302)
+            self.assertEqual(owner.post(queue, {**token, "card": key}).status_code, 302)
+            self.assertEqual(store.call_count, 1)
+        with patch("polskiflow.italian_review_views.timezone.localdate", return_value=tomorrow):
+            self.assertContains(owner.get(reverse("home")), "Повторение фраз · 1")
+            card = owner.get(queue)
+            self.assertContains(card, "Можно оплатить картой?")
+            self.assertContains(card, 'lang="it">Posso pagare con la carta?')
+            self.assertIn("no-store", card["Cache-Control"])
+            self.assertContains(owner.post(queue, {**token, "card": key}, follow=True), "На сегодня всё.")
+            self.assertEqual(owner.post(queue, {**token, "card": key}).status_code, 302)
+            self.assertEqual(store.call_count, 2)
+            self.assertEqual(self.rows[key].completed_on, day)
+            self.assertEqual(self.rows[key].due_on, date(2026, 12, 13))
+            self.assertContains(owner.get(reverse("learning-history")), f'href="{activity}"', count=1)
+
+    def test_phrase_review_keeps_retry_and_never_confirms_failed_write(self):
+        owner = self.browser("owner")
+        self.select_course(owner, "it-pilot")
+        token = {"csrfmiddlewaretoken": owner.cookies["csrftoken"].value}
+        day = date(2026, 12, 11)
+        key = "cafe-takeaway"
+        queue = reverse("italian-phrase-review")
+        save = reverse("italian-phrase-save", args=[key])
+        self.rows[key] = StudyRow(key, completed_on=day)
+        load = self._mock("polskiflow.italian_review_views.load_study_rows", side_effect=self.load)
+        self._mock("polskiflow.italian_review_views.save_study_phrase", return_value=None)
+        self._mock("polskiflow.italian_review_views.complete_study_review", return_value=None)
+        with patch("polskiflow.italian_review_views.timezone.localdate", return_value=day):
+            failed = owner.post(save, token)
+            self.assertContains(failed, "Не удалось сохранить", status_code=503)
+            self.assertNotContains(failed, "Фраза сохранена", status_code=503)
+            self.assertContains(failed, f'action="{save}"', status_code=503)
+            self.rows[key] = StudyRow(key, completed_on=day, due_on=day)
+            failed = owner.post(queue, {**token, "card": key})
+            self.assertContains(failed, "Не удалось сохранить", status_code=503)
+            self.assertContains(failed, 'value="cafe-takeaway"', status_code=503)
+            self.assertEqual(self.rows[key].due_on, day)
+            load.side_effect = None
+            load.return_value = None
+            self.assertContains(owner.get(queue), "Не удалось загрузить повторение", status_code=503)
+
     def test_completed_pilot_links_back_to_pilot_not_the_active_language(self):
         owner = self.browser("owner")
         for lesson in italian_pilot_course().activities:

@@ -106,5 +106,9 @@ the shared server-side choice-history contract, allows retry on the same turn,
 and saves only a confirmed success. The station topic moves from a short reading to a typed
 ticket request and a three-turn ticket-office roleplay. The market topic moves
 from reading a price to building a price question, writing a request to pay by
-card, and buying apples in a two-turn roleplay. The pilot has no
-spaced repetition, streaks or checkpoints.
+card, and buying apples in a two-turn roleplay. Six finished activities offer one phrase each for recall. Save a phrase from
+the activity and review it under Practice or via the due count on Today. The
+existing account-scoped store schedules the first review for tomorrow and
+returns successfully reviewed cards tomorrow; Italian does not use Spanish
+adaptive intervals. No migration or native release is required. The pilot has
+no streaks or checkpoints.

@@ -14,7 +14,8 @@ from polskiflow.auth_views import require_browser_user
 from polskiflow.domain.choice_answers import InvalidChoice
 from polskiflow.domain.dialogue_flow import InvalidDialogueChoice
 from polskiflow.domain.today_activity import lesson_activity
-from polskiflow.italian_pilot import italian_pilot_allowed, italian_pilot_copy, italian_pilot_course
+from polskiflow.italian_phrase_cards import PHRASES, phrase_controls, scheduled_phrases
+from polskiflow.italian_pilot import italian_pilot_allowed, italian_pilot_copy, italian_pilot_course, italian_web_selected
 from polskiflow.package_courses import WEB_DIALOGUE_LIMIT, registered_package
 from polskiflow.study_review_store import finish_study_lesson, load_study_rows
 
@@ -168,7 +169,6 @@ def italian_pilot_surface(request, surface, *, selected=False):
 
 def _browser_lesson(request, course, activity_id, *, pilot=False):
     rows = _rows(request, course)
-    from polskiflow.italian_pilot import italian_web_selected
 
     selected = pilot and italian_web_selected(request)
     section = "practice" if selected and course.activities[activity_id]["kind"] in _PRACTICE_KINDS else "learn"
@@ -179,6 +179,10 @@ def _browser_lesson(request, course, activity_id, *, pilot=False):
     if rows is None:
         return render(request, "package_course.html", {**context, "unavailable": True}, status=503)
     context["lesson"] = _detail(course, activity_id, rows, web=True)
+    if selected and activity_id in PHRASES:
+        row = rows.get(activity_id)
+        context.update(phrase_activity=activity_id, phrase_controls=phrase_controls(),
+                       phrase_is_saved=bool(row and row.completed_on and row.due_on))
     question = context["lesson"]["question"]
     locale = (get_language() or "ru").split("-", 1)[0]
     labels = {
@@ -324,8 +328,14 @@ def package_surface(request, course, surface, *, pilot=False, selected=False):
     elif pilot and surface == "progress":
         state = sorted((item for item in state if item["completed"]),
                        key=lambda item: item["completed_on"], reverse=True)
+    review = {}
+    if pilot and selected and rows is not None and surface in {"today", "practice"}:
+        today = timezone.localdate()
+        review = {"phrase_controls": phrase_controls(),
+                  "phrase_due_count": sum(due <= today for due, _ in scheduled_phrases(rows))}
     return render(request, "package_course.html", {
         "course": course, "surface": surface, "unavailable": rows is None,
+        **review,
         "activities": state, "next_lesson": next_lesson,
         "completed_count": completed_count, "activity_count": activity_count,
         **_pilot_context(pilot, surface, selected=selected),
