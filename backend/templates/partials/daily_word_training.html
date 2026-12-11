@@ -1,0 +1,16 @@
+{% load word_training %}
+{% daily_word_training course preferred_level as vocabulary %}
+{% if vocabulary %}
+  {% if as_today_row %}
+    <a class="study-today-secondary" data-daily-word-training href="{{ vocabulary.url }}">
+      <span class="task-icon" aria-hidden="true">{% include 'components/icon.html' with name='words' %}</span>
+      <span><strong>{{ vocabulary.label }}</strong><small>{{ vocabulary.level }} · {{ vocabulary.theme }}</small></span>
+      {% include 'components/icon.html' with name='chevron' %}
+    </a>
+  {% else %}
+    <a class="compact-button secondary" data-daily-word-training href="{{ vocabulary.url }}">
+      {% include 'components/icon.html' with name='words' %}
+      <span>{{ vocabulary.label }} · {{ vocabulary.level }}</span>
+    </a>
+  {% endif %}
+{% endif %}

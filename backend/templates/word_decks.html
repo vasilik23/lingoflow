@@ -14,6 +14,10 @@
         <p class="eyebrow">{{ course_name }} · {{ selected_level }}</p>
         <h2>{{ deck_title }}</h2>
       </header>
+      <nav class="practice-section-nav" aria-label="{{ labels.title }}">
+        <a href="{{ deck_url }}" aria-current="page">{{ labels.flashcards }}</a>
+        <a href="{{ listen_url }}">{{ labels.listening }}</a>
+      </nav>
       {% if finished %}
         <h3 data-word-deck-complete>{{ labels.complete }}</h3>
         <p class="muted">{{ total }} {{ labels.words }}</p>

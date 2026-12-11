@@ -23,6 +23,9 @@
     {% if unavailable %}
       <p role="status">{{ study_mode.copy.learn_progress_unavailable }}</p>
     {% endif %}
+    {% if pilot and surface == "today" %}
+      <div class="study-phrase-parts package-course-actions">{% include "partials/daily_word_training.html" with course="it-pilot" preferred_level=course.level only %}</div>
+    {% endif %}
     {% if lesson %}
       <h2>{{ lesson.title }}</h2>
       {% if lesson.question.paragraphs %}

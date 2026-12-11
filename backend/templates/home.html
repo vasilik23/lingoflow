@@ -63,6 +63,7 @@
       </div>
       {% if not dashboard.available %}<p class="data-notice">{% translate "Прогресс временно недоступен. Уроки по-прежнему можно проходить." %}</p>{% endif %}
       <div class="daily-secondary-actions">
+        {% include "partials/daily_word_training.html" with course="pl" preferred_level=dashboard.level only %}
       {% if polish_repeat_count %}
         {% if dashboard.available and tasks and completed_count == tasks|length or resume_lesson or daily_start_task.kind != "dictionary-review" or polish_repeat_count != polish_due_words %}
           <a class="compact-button secondary" href="{% if polish_repeat_count == polish_due_words %}{% url 'dictionary-practice' %}?from=today{% elif not polish_due_words %}{% url 'mistake-practice' %}?from=today{% else %}{% url 'practice-hub' %}#daily-review{% endif %}">{% include 'components/icon.html' with name='repeat' %}<span>{% translate "Повторить" %} · {{ polish_repeat_count }}</span></a>
