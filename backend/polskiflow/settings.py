@@ -4,9 +4,11 @@ import os
 from pathlib import Path
 from urllib.parse import unquote, urlparse
 
+from polskiflow.hosted_settings import LOCAL_SECRET_KEY, hosted_settings
+
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-SECRET_KEY = os.environ.get("DJANGO_SECRET_KEY", "unsafe-local-development-key")
+SECRET_KEY = os.environ.get("DJANGO_SECRET_KEY", LOCAL_SECRET_KEY)
 DEBUG = os.environ.get("DJANGO_DEBUG", "true").lower() == "true"
 ALLOWED_HOSTS = [host for host in os.environ.get("DJANGO_ALLOWED_HOSTS", "localhost,127.0.0.1,.vercel.app").split(",") if host]
 
@@ -16,6 +18,13 @@ LEGACY_APP_HOSTS = frozenset(os.environ.get(
     "polish-learn.vercel.app,polskiflow-python.vercel.app,polskiflow-python-vasili-s-projects1.vercel.app,polskiflow-python-git-main-vasili-s-projects1.vercel.app",
 ).split(","))
 AUTH_EMAIL_CALLBACK_ORIGIN = os.environ.get("AUTH_EMAIL_CALLBACK_ORIGIN", "https://polish-learn.vercel.app").rstrip("/")
+
+_hosted = hosted_settings(os.environ, PUBLIC_APP_ORIGIN, AUTH_EMAIL_CALLBACK_ORIGIN, LEGACY_APP_HOSTS)
+if _hosted:
+    SECRET_KEY = _hosted.secret_key
+    DEBUG = False
+    ALLOWED_HOSTS = list(_hosted.allowed_hosts)
+
 
 INSTALLED_APPS = [
     "django.contrib.admin",
@@ -187,8 +196,15 @@ CSRF_TRUSTED_ORIGINS = [
 SECURE_SSL_REDIRECT = os.environ.get(
     "DJANGO_SECURE_SSL_REDIRECT", str(not DEBUG)
 ).lower() == "true"
+if _hosted:
+    AUTH_COOKIE_SECURE = CSRF_COOKIE_SECURE = SESSION_COOKIE_SECURE = True
+    CSRF_TRUSTED_ORIGINS = list(_hosted.csrf_trusted_origins)
+    SECURE_SSL_REDIRECT = True
 SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
 SECURE_HSTS_SECONDS = int(os.environ.get("DJANGO_SECURE_HSTS_SECONDS", "0"))
+if _hosted and _hosted.production:
+    SECURE_HSTS_SECONDS = max(31_536_000, SECURE_HSTS_SECONDS)
+
 SECURE_HSTS_INCLUDE_SUBDOMAINS = os.environ.get(
     "DJANGO_SECURE_HSTS_INCLUDE_SUBDOMAINS", "false"
 ).lower() == "true"
