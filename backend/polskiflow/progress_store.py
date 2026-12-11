@@ -459,10 +459,47 @@ def record_lesson_result_event(
     return None
 
 
+def load_profile_display_name(access_token: str | None, user_id: str) -> str | None:
+    """Return only the name from the authenticated learner's existing profile."""
+    if not _configured(access_token):
+        return None
+    rows = _get_rows(
+        "profiles", {"select": "display_name", "id": f"eq.{user_id}", "limit": "1"}, access_token
+    )
+    name = rows[0].get("display_name") if rows and isinstance(rows[0], dict) else None
+    return name if isinstance(name, str) else None
+
+
+def save_profile_display_name(access_token: str | None, user_id: str, display_name: str) -> bool:
+    """Write just the existing owner profile's name, verifying the affected row."""
+    if not _configured(access_token) or not display_name.strip() or len(display_name) > 80:
+        return False
+    query = urlencode({"id": f"eq.{user_id}", "select": "display_name"})
+    request = Request(
+        f"{settings.SUPABASE_URL.rstrip('/')}/rest/v1/profiles?{query}",
+        data=json.dumps({"display_name": display_name}).encode(),
+        method="PATCH",
+        headers={
+            "apikey": settings.SUPABASE_ANON_KEY,
+            "Authorization": f"Bearer {access_token}",
+            "Content-Type": "application/json",
+            "Prefer": "return=representation",
+        },
+    )
+    try:
+        with urlopen(request, timeout=settings.SUPABASE_AUTH_TIMEOUT) as response:
+            saved = response.status == 200 and json.load(response) == [{"display_name": display_name}]
+    except (HTTPError, URLError, TimeoutError, ValueError):
+        return False
+    if saved:
+        invalidate_request_read_scope()
+    return saved
+
+
 def save_profile_settings(
     access_token: str | None,
     user_id: str,
-    display_name: str,
+    display_name: str | None,
     level: str,
     daily_goal_lessons: int = 4,
     *,
@@ -475,7 +512,7 @@ def save_profile_settings(
     request = Request(
         f"{settings.SUPABASE_URL.rstrip('/')}/rest/v1/profiles?"
         f"{urlencode({'id': f'eq.{user_id}'})}",
-        data=json.dumps({"display_name": display_name, "level": level,
+        data=json.dumps({**({"display_name": display_name} if display_name is not None else {}), "level": level,
             "daily_goal_lessons": legacy_lessons_from_minutes(daily_goal_minutes) if daily_goal_minutes is not None else daily_goal_lessons,
             "daily_goal_minutes": daily_goal_minutes if daily_goal_minutes is not None else minutes_from_legacy_lessons(daily_goal_lessons)}).encode(),
         method="PATCH",

@@ -1,0 +1,26 @@
+{% load i18n %}
+<section class="settings-group profile-settings" id="settings-account" aria-labelledby="settings-account-title">
+  <h2 class="settings-group-title" id="settings-account-title">{% translate "Аккаунт" %}</h2>
+  <form class="card profile-form" method="post" action="{% url 'system-settings' %}">
+    {% csrf_token %}
+    <input type="hidden" name="form_action" value="account_name">
+    {% if account_name_result == "saved" %}
+      <p class="form-message" role="status">{% translate "Профиль сохранён" %}</p>
+    {% elif account_name_result == "empty" %}
+      <p class="form-error" role="alert">{% translate "Укажите имя" %}</p>
+    {% elif account_name_result == "long" %}
+      <p class="form-error" role="alert">{% translate "Имя должно быть не длиннее 80 символов" %}</p>
+    {% elif account_name_result == "failed" %}
+      <p class="form-error" role="alert">{% translate "Не удалось сохранить профиль. Попробуйте ещё раз." %}</p>
+    {% elif account_display_name is None %}
+      <p class="data-notice" role="status">{{ account_name_unavailable }}</p>
+    {% endif %}
+    <label>
+      <span>{% translate "Имя" %}</span>
+      <input name="display_name" type="text" value="{{ account_display_name|default_if_none:'' }}" maxlength="80" autocomplete="name" required{% if account_display_name is None %} disabled{% endif %}>
+    </label>
+    <div class="profile-form-actions">
+      <button type="submit"{% if account_display_name is None %} disabled{% endif %}>{% translate "Сохранить" %}</button>
+    </div>
+  </form>
+</section>

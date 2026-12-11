@@ -118,6 +118,75 @@ class StudyModeTests(TestCase):
             self.assertContains(distinct, 'class="adaptive-plan-banner"', count=1)
             self.assertContains(distinct, f'href="{url}"', count=1)
 
+    @override_settings(ITALIAN_PILOT_OPEN_TO_LEARNERS=True, STUDY_ACCOUNT_SYNC_ENABLED=True)
+    def test_settings_share_account_name_without_sharing_unsupported_course_controls(self):
+        from polskiflow.italian_pilot import ITALIAN_PILOT_ID
+        from polskiflow.progress_store import DashboardProgress
+
+        self.signed_in()
+        owner = "0bdb8562-2f96-4bd0-9e83-a6cbde01ac04"
+        settings_url = reverse("system-settings")
+        with (
+            patch("polskiflow.auth_views.load_profile_display_name", return_value="Ada"),
+            patch("polskiflow.auth_views.load_dashboard_progress", return_value=DashboardProgress(
+                "Ada", "B1", 0, frozenset(), True,
+            )),
+            patch("polskiflow.auth_views.save_profile_display_name", return_value=True) as save_name,
+            patch("polskiflow.auth_views.save_profile_settings", return_value=True) as save_course,
+        ):
+            for course in ("pl", "es", "it"):
+                with self.subTest(course=course):
+                    self.user_from_token.return_value = SupabaseUser(
+                        owner, "learner@example.test", "pl" if course == "pl" else "es",
+                    )
+                    if course == "it":
+                        self.assertEqual(self.client.post(self.selector, {"study_language": ITALIAN_PILOT_ID}).status_code, 302)
+                    page = self.client.get(settings_url)
+                    self.assertContains(page, 'id="settings-account"')
+                    self.assertContains(page, 'name="display_name" type="text" value="Ada"', count=1)
+                    self.assertContains(page, 'id="interface-language"')
+                    if course == "pl":
+                        self.assertContains(page, 'name="daily_reminder_enabled"')
+                        self.assertContains(page, 'name="daily_goal_minutes"')
+                    else:
+                        self.assertNotContains(page, 'name="daily_reminder_enabled"')
+                        self.assertNotContains(page, 'name="daily_goal_minutes"')
+                        self.assertContains(page, "Дневная цель и напоминания сейчас работают только в польском курсе.")
+                        self.assertContains(self.client.get(reverse("profile")), "<strong>Ada</strong>")
+                    result = self.client.post(settings_url, {
+                        "form_action": "account_name", "display_name": " Marta ",
+                    })
+                    self.assertRedirects(result, settings_url + "?account_name=saved#settings-account",
+                                         fetch_redirect_response=False)
+                    save_name.assert_called_with("fixture", owner, "Marta")
+                    self.assertIn("no-store", result.headers["Cache-Control"])
+            self.assertEqual(save_name.call_count, 3)
+            save_course.assert_not_called()
+            self.user_from_token.return_value = SupabaseUser(owner, "learner@example.test", "pl")
+            self.client.cookies.pop("web_italian_pilot", None)
+            result = self.client.post(settings_url, {
+                "form_action": "profile", "level": "A2", "daily_goal_minutes": "15",
+            })
+            self.assertEqual(result.status_code, 200)
+            save_course.assert_called_once_with("fixture", owner, None, "A2", 4, daily_goal_minutes=15)
+
+    def test_account_name_errors_do_not_report_a_save(self):
+        self.signed_in()
+        self.user_from_token.return_value = ES_USER
+        settings_url = reverse("system-settings")
+        with (
+            patch("polskiflow.auth_views.load_profile_display_name", return_value=None),
+            patch("polskiflow.auth_views.save_profile_display_name", return_value=False) as save,
+        ):
+            page = self.client.get(settings_url)
+            self.assertContains(page, "Не удалось загрузить имя")
+            self.assertContains(page, 'autocomplete="name" required disabled')
+            for name, result in (("", "empty"), ("A" * 81, "long"), ("Ada", "failed")):
+                page = self.client.post(settings_url, {"form_action": "account_name", "display_name": name})
+                self.assertRedirects(page, settings_url + f"?account_name={result}#settings-account",
+                                     fetch_redirect_response=False)
+            save.assert_called_once_with("fixture", "owner", "Ada")
+
     def test_registration_persists_language_even_if_email_confirmation_prevents_session(self):
         response = self.client.get(reverse("register"))
         self.assertContains(response, 'name="study_language"')

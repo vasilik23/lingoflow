@@ -9,10 +9,6 @@
       {% if profile_error %}<p class="form-error" role="alert">{{ profile_error|ui_text }}</p>{% endif %}
       <div class="profile-form-fields">
         <label>
-          <span>{% translate "Имя" %}</span>
-          <input name="display_name" type="text" value="{{ profile_form.display_name }}" maxlength="80" autocomplete="name" required>
-        </label>
-        <label>
           <span>{% translate "Цель на день" %}</span>
           <select name="daily_goal_minutes">
             {% for goal in daily_goal_minutes_options %}<option value="{{ goal }}"{% if profile_form.daily_goal_minutes == goal|stringformat:"s" %} selected{% endif %}>{{ goal|ui_text }} {% translate "минут" %}</option>{% endfor %}
@@ -28,7 +24,7 @@
         </label>
       </div>
       <div class="profile-form-actions">
-        <button type="submit">{% translate "Сохранить профиль" %}</button>
+        <button type="submit">{% translate "Сохранить" %}</button>
         {% if return_next %}<a class="compact-button secondary" href="{{ return_next }}">{% include 'components/icon.html' with name='back' %}<span>{% translate "Вернуться" %}</span></a>{% endif %}
       </div>
     </form>

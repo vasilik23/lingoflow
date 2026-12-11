@@ -1,0 +1,4 @@
+.settings-group { display: grid; gap: var(--settings-card-gap); min-width: 0; }
+.settings-group-title { margin: 0; font-size: 1rem; line-height: 1.3; }
+.settings-limit { margin: 0; }
+.settings-group > :is(.study-course-setting, .profile-settings, .exam-preference) { margin: 0; }

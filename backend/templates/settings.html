@@ -2,6 +2,7 @@
 {% load static i18n ui %}
 {% block page_styles %}
   {{ block.super }}
+  <link rel="stylesheet" href="{% static 'polskiflow/settings-groups.css' %}?shell={{ pwa_shell_version }}">
   {% if spanish_levels %}<link rel="stylesheet" href="{% static 'polskiflow/study-profile-level.css' %}?shell={{ pwa_shell_version }}">{% endif %}
 {% endblock %}
 {% block title %}{% translate "Системные настройки" %} · LingoFlow{% endblock %}
@@ -9,13 +10,32 @@
 {% block content %}
   {% include "partials/account_navigation.html" with active="settings" %}
   <div class="settings-page">
+  <section class="settings-group" aria-labelledby="settings-learning-title">
+  <h2 class="settings-group-title" id="settings-learning-title">{% translate "Обучение" %}</h2>
   {% if study_mode %}{% include "partials/study_course_setting.html" with level=settings_course_level|default:study_mode.selected.level_range %}{% endif %}
   {% if not study_mode or study_mode.selected.code == "pl" %}
     {% include "partials/profile_learning_settings.html" %}
     {% include "partials/exam_goal_setting.html" %}
+  {% if exclude_remote_work or practice_topics_error %}
+  <section class="card settings-interface-card" id="practice-topics-settings" aria-labelledby="practice-topics-title">
+    <h2 id="practice-topics-title">{% include 'components/icon.html' with name='target' %}{% translate "Персонализация" %}</h2>
+    {% if practice_topics_error %}<p class="form-error" role="alert">{{ practice_topics_error|ui_text }}</p>{% endif %}
+    {% if exclude_remote_work %}
+      <p class="muted">{% translate "Не предлагать удалённую и гибридную работу" %}</p>
+      <form method="post">
+        {% csrf_token %}
+        <button class="compact-button secondary" type="submit" name="form_action" value="restore_practice_topics">{% translate "Все темы" %}</button>
+      </form>
+    {% endif %}
+  </section>
+  {% endif %}
   {% elif spanish_levels %}
     {% include "partials/spanish_level_settings.html" %}
   {% endif %}
+  </section>
+  {% include "partials/account_name_settings.html" %}
+  <section class="settings-group" aria-labelledby="settings-interface-title">
+  <h2 class="settings-group-title" id="settings-interface-title">{% translate "Интерфейс" %}</h2>
   <div class="settings-interface-grid">
   <section class="card settings-interface-card" aria-labelledby="interface-language-title">
     <h2 id="interface-language-title">{% include 'components/icon.html' with name='language' %}{% translate "Язык интерфейса" %}</h2>
@@ -32,20 +52,8 @@
     </label>
   </section>
   </div>
-  {% if not study_mode or study_mode.selected.code == "pl" %}
-  {% if exclude_remote_work or practice_topics_error %}
-  <section class="card settings-interface-card" id="practice-topics-settings" aria-labelledby="practice-topics-title">
-    <h2 id="practice-topics-title">{% include 'components/icon.html' with name='target' %}{% translate "Персонализация" %}</h2>
-    {% if practice_topics_error %}<p class="form-error" role="alert">{{ practice_topics_error|ui_text }}</p>{% endif %}
-    {% if exclude_remote_work %}
-      <p class="muted">{% translate "Не предлагать удалённую и гибридную работу" %}</p>
-      <form method="post">
-        {% csrf_token %}
-        <button class="compact-button secondary" type="submit" name="form_action" value="restore_practice_topics">{% translate "Все темы" %}</button>
-      </form>
-    {% endif %}
   </section>
-  {% endif %}
+  {% if not study_mode or study_mode.selected.code == "pl" %}
   <section class="settings-reminders" aria-labelledby="reminders-title">
     <form class="card profile-form settings-reminder-form" method="post">
       <header class="settings-reminder-heading">
@@ -69,8 +77,13 @@
     </form>
     {% include "partials/browser_reminder_settings.html" %}
   </section>
+  {% else %}
+    <section class="settings-group" aria-labelledby="reminders-title">
+      <h2 class="settings-group-title" id="reminders-title">{% translate "Напоминания" %}</h2>
+      <p class="muted settings-limit">{{ course_settings_limit }}</p>
+    </section>
   {% endif %}
   </div>
 {% endblock %}
 
-{% block scripts %}<script defer src="{% static 'polskiflow/browser-reminders.js' %}?shell={{ pwa_shell_version }}"></script>{% endblock %}
+{% block scripts %}{% if not study_mode or study_mode.selected.code == "pl" %}<script defer src="{% static 'polskiflow/browser-reminders.js' %}?shell={{ pwa_shell_version }}"></script>{% endif %}{% endblock %}

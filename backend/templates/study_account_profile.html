@@ -5,8 +5,9 @@
 {% block content %}
   {% include "partials/account_navigation.html" with active="profile" %}
   <header class="profile-header profile-header-simple profile-header-course">
-    <div class="profile-avatar" aria-hidden="true">{{ request.supabase_user.email|first|upper|default:"U" }}</div>
+    <div class="profile-avatar" aria-hidden="true">{{ profile_display_name|default:request.supabase_user.email|first|upper|default:"U" }}</div>
     <div>
+      {% if profile_display_name %}<strong>{{ profile_display_name }}</strong>{% endif %}
       {% if request.supabase_user.email %}<p class="muted">{{ request.supabase_user.email }}</p>{% endif %}
       {% include "partials/study_course_badge.html" with level=profile_course_level|default:study_mode.selected.level_range hide_icon=True %}
     </div>
