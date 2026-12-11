@@ -79,6 +79,53 @@ class CourseCompletionFunnelTests(TestCase):
         })
         self.assertNotIn("learner-token", str(request.header_items()))
 
+    @override_settings(ITALIAN_PILOT_OPEN_TO_LEARNERS=True)
+    @patch("polskiflow.learning_funnel.urlopen")
+    @patch("polskiflow.package_course_views.load_study_rows", return_value={})
+    def test_italian_today_and_catalogue_open_use_existing_browser_funnel(self, load, transport):
+        self.authenticate.return_value = SupabaseUser("00000000-0000-4000-8000-000000000001", "learner@example.test")
+        endpoint = "/metrics/learning/"
+
+        def metric(event, activity=""):
+            return self.client.post(endpoint, {"event": event, "language": "it-pilot", "lesson": activity},
+                                    content_type="application/json")
+
+        self.assertEqual(metric("today_open").status_code, 400)
+        self.assertEqual(self.client.post("/profile/study-language/", {"study_language": "it-pilot"}).status_code, 302)
+        self.assertContains(self.client.get("/"), 'data-learning-event="today_open" data-learning-language="it-pilot"')
+        lesson = self.client.get("/learn/italian-pilot/reading-hotel/")
+        self.assertContains(lesson, 'data-learning-language="it-pilot" data-learning-lesson="reading-hotel"')
+        self.assertNotContains(self.client.get("/practice/"), 'data-learning-language="it-pilot"')
+        self.assertEqual(metric("today_open").status_code, 204)
+        self.assertEqual(metric("lesson_open", "reading-hotel").status_code, 204)
+        self.assertEqual(metric("lesson_open", "invented-id").status_code, 400)
+        self.assertEqual(metric("lesson_complete", "reading-hotel").status_code, 400)
+        self.assertEqual(metric("audio_play", "reading-hotel").status_code, 400)
+        self.assertEqual([json.loads(call.args[0].data) for call in transport.call_args_list], [
+            {"p_event": "today_open", "p_language": "it-pilot", "p_lesson": ""},
+            {"p_event": "lesson_open", "p_language": "it-pilot", "p_lesson": "reading-hotel"},
+        ])
+
+    @override_settings(ITALIAN_PILOT_OPEN_TO_LEARNERS=True)
+    @patch("polskiflow.learning_funnel.urlopen", side_effect=URLError("metrics unavailable"))
+    @patch("polskiflow.package_course_views.finish_study_lesson")
+    @patch("polskiflow.package_course_views._mutation_rate_limit", return_value=None)
+    @patch("polskiflow.package_course_views.load_study_rows", return_value={})
+    def test_italian_completion_is_observed_only_after_save_even_when_funnel_is_down(
+        self, load, rate, finish, transport,
+    ):
+        self.authenticate.return_value = SupabaseUser("00000000-0000-4000-8000-000000000001", "learner@example.test")
+        key = "reading-hotel"
+        url = f"/learn/italian-pilot/{key}/"
+        self.assertEqual(self.client.post(url, {"answer": "dieci"}).status_code, 200)
+        finish.assert_not_called()
+        finish.return_value = None
+        self.assertEqual(self.client.post(url, {"answer": "7"}).status_code, 503)
+        transport.assert_not_called()
+        finish.return_value = StudyRow(key, completed_on=datetime.now(timezone.utc).date())
+        self.assertContains(self.client.post(url, {"answer": "sette"}), "Урок завершён")
+        self.assert_count(transport, "it-pilot", key)
+
     @patch("polskiflow.learning_funnel.urlopen")
     @patch("polskiflow.api_views.record_lesson_result_event")
     def test_polish_api_counts_a_new_receipt_and_not_retries_or_rejected_results(self, store, transport):

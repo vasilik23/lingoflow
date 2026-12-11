@@ -29,7 +29,9 @@
 
   function audioStarted() {
     const marker = document.querySelector('[data-learning-event="lesson_open"]');
-    if (marker) record('audio_play', marker.dataset.learningLanguage, marker.dataset.learningLesson);
+    if (marker && !marker.hasAttribute('data-learning-skip-audio')) {
+      record('audio_play', marker.dataset.learningLanguage, marker.dataset.learningLesson);
+    }
   }
 
   inspect(document);
