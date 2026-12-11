@@ -253,11 +253,11 @@ class SpanishInteractivePracticeTests(TestCase):
         }) as load:
             practice = self.client.get(reverse("practice-hub"), {"view": "reviews"})
             self.assertContains(practice, 'id="study-due-title"')
-            self.assertContains(practice, 'href="?view=reviews" aria-current="page"')
+            self.assertContains(practice, 'href="?view=reviews&amp;remember_tab=1" aria-current="page"')
             self.assertNotContains(practice, 'id="spanish-interactive"')
             exercise_tab = self.client.get(reverse("practice-hub"), {"view": "exercises", "interactive_level": "B1"})
             self.assertContains(exercise_tab, 'id="spanish-interactive"')
-            self.assertContains(exercise_tab, 'href="?view=reviews&amp;interactive_level=B1"')
+            self.assertContains(exercise_tab, 'href="?view=reviews&amp;remember_tab=1&amp;interactive_level=B1"')
             self.assertNotContains(exercise_tab, 'id="study-due-title"')
             self.assertTrue(all(exercise["level"] == "B1" for group in exercise_tab.context["interactive"]["groups"]
                                 for exercise in group["exercises"]))

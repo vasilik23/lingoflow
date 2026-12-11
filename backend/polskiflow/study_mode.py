@@ -3,6 +3,7 @@
 from urllib.parse import urlencode
 
 from django.conf import settings
+from django.core.signing import BadSignature
 from django.shortcuts import redirect, render
 from django.urls import reverse
 from django.utils.cache import add_never_cache_headers
@@ -177,6 +178,54 @@ def private(response):
     return response
 
 
+# A local display preference, not part of course progress or account settings.
+SPANISH_PRACTICE_TAB_COOKIE = "lingoflow_es_practice_tab"
+_PRACTICE_TAB_AGE = 90 * 24 * 60 * 60
+_PRACTICE_TABS = {"exercises", "reviews"}
+
+
+def _spanish_practice_tab_salt(request):
+    return f"lingoflow-es-practice-tab:{request.supabase_user.id}"
+
+
+def _spanish_practice_tab(request):
+    explicit = request.GET.get("view")
+    if explicit is not None:
+        return explicit if explicit in _PRACTICE_TABS else "exercises"
+    # Legacy links may name the exercise group without an explicit view.
+    if request.GET.get("interactive"):
+        return "exercises"
+    try:
+        saved = request.get_signed_cookie(
+            SPANISH_PRACTICE_TAB_COOKIE,
+            salt=_spanish_practice_tab_salt(request),
+            max_age=_PRACTICE_TAB_AGE,
+            default="",
+        )
+    except BadSignature:
+        saved = ""
+    return saved if saved in _PRACTICE_TABS else "exercises"
+
+
+def _remember_spanish_practice_tab(request):
+    tab = request.GET.get("view")
+    if request.method != "GET" or request.GET.get("remember_tab") != "1" or tab not in _PRACTICE_TABS:
+        return None
+    # Strip the click marker, so reload or sharing this URL won't rewrite the preference.
+    query = {"view": tab}
+    for key in ("catalog_level", "interactive_level"):
+        level = request.GET.get(key, "")
+        if level in {"all", "A1", "A2", "B1", "B2"}:
+            query[key] = level
+    response = private(redirect(f"{reverse('practice-hub')}?{urlencode(query)}"))
+    response.set_signed_cookie(
+        SPANISH_PRACTICE_TAB_COOKIE, tab, salt=_spanish_practice_tab_salt(request),
+        max_age=_PRACTICE_TAB_AGE, path=reverse("practice-hub"),
+        secure=settings.AUTH_COOKIE_SECURE, httponly=True, samesite="Lax",
+    )
+    return response
+
+
 class StudyModeMiddleware:
     """Switch browser learning surfaces only. Existing native APIs are unchanged."""
 
@@ -223,13 +272,14 @@ class StudyModeMiddleware:
             learn_next = None
             practice_view = ""
             if course_code == "es":
+                if SURFACES[route] == "practice":
+                    if preference_response := _remember_spanish_practice_tab(request):
+                        return preference_response
                 from polskiflow.spanish_pilot import spanish_study_state
                 state = spanish_study_state(request, include_synced_checkpoints=SURFACES[route] == "learn")
                 if SURFACES[route] == "practice":
                     from polskiflow.spanish_interactive import completed_interactive_keys, interactive_catalog
-                    practice_view = request.GET.get("view", "")
-                    if practice_view not in {"exercises", "reviews"}:
-                        practice_view = "exercises"
+                    practice_view = _spanish_practice_tab(request)
                     remote_rows = getattr(request, "_es_study_rows", None)
                     group = request.GET.get("interactive", "")
                     legacy_level = request.GET.get("interactive_level", "")
