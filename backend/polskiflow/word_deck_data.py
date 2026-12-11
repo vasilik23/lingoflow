@@ -11,8 +11,6 @@ COURSE_NAMES = {
     "es": ("Испанский", "Hiszpański", "Spanish"),
     "it-pilot": ("Итальянский", "Włoski", "Italian"),
 }
-LEVELS = ("A1", "A2")
-
 DECKS = {
     "a1": {
         "home": (("Быт и дом", "Dom i życie codzienne", "Home and daily life"), (
@@ -38,6 +36,18 @@ DECKS = {
             ("klient", "el cliente", "il cliente", "клиент", "customer", "Osoba, która kupuje produkt lub usługę."),
             ("spotkanie", "la reunión", "la riunione", "рабочая встреча", "meeting", "Rozmowa kilku osób w ustalonym czasie."),
             ("przerwa", "la pausa", "la pausa", "перерыв", "break", "Krótki czas odpoczynku między zadaniami."),
+        )),
+        "food": (("Еда и напитки", "Jedzenie i napoje", "Food and drinks"), (
+            ("woda", "el agua", "l’acqua", "вода", "water", "Przezroczysty płyn, który pijesz, kiedy chce ci się pić."),
+            ("chleb", "el pan", "il pane", "хлеб", "bread", "Pieczywo, które kroisz na kromki."),
+            ("mleko", "la leche", "il latte", "молоко", "milk", "Biały napój, który możesz dodać do kawy."),
+            ("ser", "el queso", "il formaggio", "сыр", "cheese", "Produkt z mleka, który możesz położyć na kanapce."),
+            ("jabłko", "la manzana", "la mela", "яблоко", "apple", "Okrągły owoc, który może być czerwony, zielony lub żółty i rośnie na jabłoni."),
+            ("jajko", "el huevo", "l’uovo", "яйцо", "egg", "Kura je znosi; możesz je ugotować lub usmażyć."),
+            ("ryż", "el arroz", "il riso", "рис", "rice", "Drobne ziarna, które gotujesz i jesz na przykład z warzywami."),
+            ("zupa", "la sopa", "la zuppa", "суп", "soup", "Płynne danie, które zwykle jesz łyżką."),
+            ("kawa", "el café", "il caffè", "кофе", "coffee", "Ciemny napój z palonych ziaren, często pity rano."),
+            ("herbata", "el té", "il tè", "чай", "tea", "Napój, który robisz, zalewając suszone liście gorącą wodą."),
         )),
     },
     "a2": {
@@ -65,5 +75,45 @@ DECKS = {
             ("bagaż", "el equipaje", "il bagaglio", "багаж", "luggage", "Torby i walizki zabierane w podróż."),
             ("przystanek", "la parada", "la fermata", "остановка", "stop", "Miejsce, gdzie możesz wsiąść do autobusu lub tramwaju."),
         )),
+        "pharmacy": (("В аптеке", "W aptece", "At the pharmacy"), (
+            ("apteka", "la farmacia", "la farmacia", "аптека", "pharmacy", "Sklep, w którym kupujesz leki."),
+            ("recepta", "la receta médica", "la ricetta medica", "рецепт от врача", "prescription", "Dokument od lekarza potrzebny do kupienia niektórych leków."),
+            ("tabletka", "la pastilla", "la compressa", "таблетка", "tablet (medicine)", "Mała, twarda porcja leku do połknięcia."),
+            ("syrop na kaszel", "el jarabe para la tos", "lo sciroppo per la tosse", "сироп от кашля", "cough syrup", "Gęsty płyn stosowany, kiedy kaszlesz."),
+            ("maść", "la pomada", "la pomata", "мазь", "ointment", "Gęsty lek, który nakładasz na skórę."),
+            ("plaster", "la tirita", "il cerotto", "лейкопластырь", "adhesive bandage", "Mały opatrunek, który przyklejasz na drobne skaleczenie."),
+            ("termometr", "el termómetro", "il termometro", "термометр", "thermometer", "Urządzenie do mierzenia temperatury."),
+            ("gorączka", "la fiebre", "la febbre", "повышенная температура", "fever", "Stan, w którym temperatura ciała jest wyższa niż normalnie."),
+            ("krople do oczu", "las gotas para los ojos", "il collirio", "глазные капли", "eye drops", "Płyn, który wkraplasz do oczu."),
+            ("ulotka", "el prospecto", "il foglietto illustrativo", "инструкция к лекарству", "medicine leaflet", "Kartka w opakowaniu leku z informacjami o jego stosowaniu."),
+        )),
+    },
+    "b1": {
+        "renting": (("Аренда жилья", "Wynajem mieszkania", "Renting a home"), (
+            ("umowa najmu", "el contrato de alquiler", "il contratto di locazione", "договор аренды", "rental agreement", "Dokument określający warunki wynajęcia mieszkania."),
+            ("kaucja", "la fianza", "il deposito cauzionale", "залог за жильё", "security deposit", "Kwota wpłacana na początku najmu jako zabezpieczenie."),
+            ("opłaty za media", "los gastos de suministros", "le spese per le utenze", "платежи за коммунальные услуги", "utility charges", "Opłaty na przykład za wodę, prąd lub gaz."),
+            ("okres wypowiedzenia", "el plazo de preaviso", "il periodo di preavviso", "срок уведомления о расторжении", "notice period", "Czas od zgłoszenia zakończenia umowy do dnia, w którym przestaje ona obowiązywać."),
+            ("najemca", "el inquilino", "l’inquilino", "арендатор", "tenant", "Osoba, która płaci za prawo do mieszkania w cudzym lokalu."),
+            ("właściciel mieszkania", "el propietario de la vivienda", "il proprietario dell’appartamento", "владелец квартиры", "owner of the apartment", "Osoba, do której należy mieszkanie."),
+            ("usterka", "la avería", "il guasto", "неисправность", "fault", "Problem techniczny, który sprawia, że coś nie działa tak, jak powinno."),
+            ("licznik prądu", "el contador de luz", "il contatore dell’elettricità", "электросчётчик", "electricity meter", "Urządzenie, które mierzy zużycie energii elektrycznej."),
+            ("podwyżka czynszu", "la subida del alquiler", "l’aumento dell’affitto", "повышение арендной платы", "rent increase", "Zmiana, po której regularna opłata za wynajem jest wyższa."),
+            ("oddać klucze", "devolver las llaves", "restituire le chiavi", "вернуть ключи", "return the keys", "Zwrócić właścicielowi to, czym otwiera się mieszkanie."),
+        )),
+        "work-planning": (("Рабочие задачи и сроки", "Zadania i terminy w pracy", "Work tasks and deadlines"), (
+            ("termin wykonania", "la fecha límite", "la scadenza", "крайний срок", "deadline", "Najpóźniejszy dzień, do którego trzeba wykonać zadanie."),
+            ("ustalić priorytety", "establecer prioridades", "stabilire le priorità", "расставить приоритеты", "set priorities", "Zdecydować, które sprawy są najważniejsze i czym zająć się najpierw."),
+            ("przełożyć spotkanie", "reprogramar la reunión", "spostare la riunione", "перенести встречу", "reschedule the meeting", "Zmienić godzinę lub datę zaplanowanej rozmowy."),
+            ("przydzielić zadanie", "asignar una tarea", "assegnare un compito", "назначить задачу", "assign a task", "Wskazać osobę, która ma wykonać określoną pracę."),
+            ("zrobić postępy", "avanzar en el trabajo", "fare progressi", "продвинуться в работе", "make progress", "Zbliżyć się do celu dzięki wykonanej pracy."),
+            ("oszacować koszty", "estimar los costes", "stimare i costi", "оценить расходы", "estimate the costs", "Obliczyć w przybliżeniu, ile coś będzie kosztować."),
+            ("podzielić obowiązki", "repartir las responsabilidades", "suddividere le responsabilità", "распределить обязанности", "divide up responsibilities", "Ustalić, za co odpowiada każda osoba w zespole."),
+            ("informacja zwrotna", "los comentarios sobre el trabajo", "il riscontro sul lavoro", "обратная связь по работе", "feedback on the work", "Opinia o tym, co zrobiono dobrze i co można poprawić."),
+            ("zastąpić kolegę z pracy", "sustituir a un compañero de trabajo", "sostituire un collega", "подменить коллегу", "cover for a colleague", "Wykonać pracę za inną osobę z zespołu, kiedy jej nie ma."),
+            ("być na bieżąco", "estar al día", "essere al corrente", "быть в курсе", "be up to date", "Znać aktualną sytuację i najnowsze informacje."),
+        )),
     },
 }
+
+LEVELS = tuple(level.upper() for level in DECKS)

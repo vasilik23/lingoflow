@@ -4,7 +4,7 @@ from django.test import TestCase, override_settings
 from django.urls import reverse
 
 from polskiflow.auth import ACCESS_COOKIE, SupabaseUser
-from polskiflow.word_deck_data import COURSE_COLUMNS, DECKS
+from polskiflow.word_deck_data import COURSE_COLUMNS, DECKS, LEVELS
 
 
 @override_settings(STUDY_LANGUAGE_SWITCH_ENABLED=True, STUDY_ACCOUNT_SYNC_ENABLED=True,
@@ -89,9 +89,37 @@ class WordDeckTests(TestCase):
         self.assertContains(self.client.get(url), "<p>stół</p>")
         self.assertContains(self.client.get(url), 'lang="it">il tavolo')
 
-    def test_inventory_has_two_distinct_topics_per_level_with_unique_words(self):
+    def test_new_topics_and_b1_level_work_in_each_course(self):
+        for course, expected_words in (
+            ("pl", ("woda", "apteka", "umowa najmu", "termin wykonania")),
+            ("es", ("el agua", "la farmacia", "el contrato de alquiler", "la fecha límite")),
+            ("it-pilot", ("l’acqua", "la farmacia", "il contratto di locazione", "la scadenza")),
+        ):
+            self.sign_in(course)
+            for (level, topic, title), word in zip((
+                ("a1", "food", "Еда и напитки"),
+                ("a2", "pharmacy", "В аптеке"),
+                ("b1", "renting", "Аренда жилья"),
+                ("b1", "work-planning", "Рабочие задачи и сроки"),
+            ), expected_words, strict=True):
+                with self.subTest(course=course, level=level, topic=topic):
+                    url = reverse("word-deck", args=(course, level, topic))
+                    catalog = self.client.get(self.catalog, {"level": level})
+                    self.assertContains(catalog, f'href="?level={level}" aria-current="page"')
+                    self.assertContains(catalog, f'href="{url}"')
+                    self.assertContains(catalog, title)
+                    first = self.client.get(url)
+                    self.assertContains(first, word)
+                    self.assertContains(first, "Карточка 1 / 10")
+                    self.assertContains(first, f'href="{self.catalog}?level={level}"')
+                    self.assertContains(self.client.get(url, {"card": "11"}), "Колода пройдена")
+
+    def test_every_level_has_complete_topics_with_unique_words(self):
+        self.assertEqual(LEVELS, ("A1", "A2", "B1"))
+        self.assertEqual(tuple(DECKS), tuple(level.lower() for level in LEVELS))
+        self.assertEqual(sum(map(len, DECKS.values())), 8)
         for level, topics in DECKS.items():
-            self.assertEqual(len(topics), 2)
+            self.assertGreaterEqual(len(topics), 2)
             for topic, (titles, words) in topics.items():
                 with self.subTest(level=level, topic=topic):
                     self.assertEqual(len(titles), 3)
