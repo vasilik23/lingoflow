@@ -57,6 +57,11 @@ jobs:
           -f supabase/tests/learning_funnel_fixture.sql
           -f supabase/migrations/20261210130000_learning_funnel.sql
           -f supabase/tests/learning_funnel.sql
+          -f supabase/tests/checkpoint_completions_fixture.sql
+          -f supabase/migrations/20261210190302_checkpoint_completions.sql
+          -f supabase/tests/checkpoint_completions.sql
+          -f supabase/migrations/20261211134506_italian_learning_funnel.sql
+          -f supabase/tests/italian_learning_funnel.sql
       - name: Verify the first-week report on a separate synthetic PostgreSQL database
         shell: bash
         run: |
@@ -65,11 +70,6 @@ jobs:
           actual=$(psql -X -v ON_ERROR_STOP=1 -d first_week_fixture -qAt -f ops/first-week-learning-milestones.sql | cut -d '|' -f2-)
           expected=$(printf '20||||\n40|25|62.5|12|48.0\n')
           diff -u <(printf '%s\n' "$expected") <(printf '%s\n' "$actual")
-          -f supabase/tests/checkpoint_completions_fixture.sql
-          -f supabase/migrations/20261210190302_checkpoint_completions.sql
-          -f supabase/tests/checkpoint_completions.sql
-          -f supabase/migrations/20261211134506_italian_learning_funnel.sql
-          -f supabase/tests/italian_learning_funnel.sql
   test:
     runs-on: ubuntu-24.04
     defaults:
