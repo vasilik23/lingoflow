@@ -83,7 +83,7 @@ required.
 
 An eligible learner opts in through **Profile → Study language → Italian A1 ·
 Pilot**, keeping the interface language. **Today** resumes the next incomplete
-activity, **Learn** lists all eighteen, and **Practice** lists listening, phrase
+activity, **Learn** lists all 26, and **Practice** lists listening, phrase
 assembly, and branching roleplays. **Profile → Progress** shows completed
 pilot activities and dates.
 Existing `/learn/italian-pilot/` links remain available on a standalone basis
@@ -108,7 +108,10 @@ ticket request and a three-turn ticket-office roleplay. The market topic moves
 from reading a price to building a price question, writing a request to pay by
 card, and buying apples in a two-turn roleplay. The directions topic moves from
 reading a route to building and writing a question, then checking the turn in a
-dialogue. Seven finished activities offer one phrase each for recall. Save a phrase from
+dialogue. The hotel topic covers checking in and asking about breakfast.
+The doctor topic covers reading an appointment and describing a symptom
+and its onset. Both lead from reading through phrase assembly and writing
+to a branching dialogue. Nine finished activities offer one phrase each for recall. Save a phrase from
 the activity and review it under Practice or via the due count on Today. The
 existing account-scoped store schedules the first review for tomorrow and
 returns successfully reviewed cards tomorrow; Italian does not use Spanish
@@ -116,7 +119,7 @@ adaptive intervals. No migration or native release is required. **Today** and **
 activity completion dates, using the shared rest-day rule and seven-day strip.
 Saving, repeating or reopening a phrase doesn't create a new completion day;
 the review store retains the most recent review, not a daily history.
-**Practice → A1 topic check** offers four situations covering the café,
-station, market, and street directions. It grades complete attempts using the shared checkpoint
+**Practice → A1 topic check** offers six situations covering the café,
+station, market, street directions, hotel, and doctor’s office. It grades complete attempts using the shared checkpoint
 grader and links mistakes to the relevant activity. It is optional and
 repeatable; it does not save scores, award badges or affect progress.

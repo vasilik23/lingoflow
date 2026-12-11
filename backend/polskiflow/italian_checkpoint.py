@@ -12,15 +12,15 @@ from polskiflow.unit_checkpoints import grade_checkpoint
 
 
 _COPY = {
-    "ru": ("Проверка тем A1", "Кафе, вокзал, рынок и вопросы о дороге. Без таймера и без записи в прогресс.",
+    "ru": ("Проверка тем A1", "Шесть ситуаций из курса. Без таймера и без записи в прогресс.",
            "Проверить ответы", "Выбери один ответ в каждом вопросе.", "Твой результат",
            "Всё верно. Можно продолжать курс.", "Что стоит повторить", "Твой ответ", "Верный ответ",
            "К заданию", "Пройти ещё раз", "К практике", "Продолжить курс"),
-    "pl": ("Sprawdź tematy A1", "Kawiarnia, dworzec, targ i pytanie o drogę. Bez limitu czasu i bez zapisu w postępach.",
+    "pl": ("Sprawdź tematy A1", "Sześć sytuacji z kursu. Bez limitu czasu i bez zapisu w postępach.",
            "Sprawdź odpowiedzi", "Wybierz po jednej odpowiedzi w każdym pytaniu.", "Twój wynik",
            "Wszystkie odpowiedzi są poprawne. Możesz kontynuować kurs.", "Co warto powtórzyć", "Twoja odpowiedź",
            "Poprawna odpowiedź", "Przejdź do zadania", "Spróbuj ponownie", "Wróć do ćwiczeń", "Kontynuuj kurs"),
-    "en": ("A1 topic check", "The café, the station, the market, and asking for directions. Untimed and not saved to progress.",
+    "en": ("A1 topic check", "Six situations from the course. Untimed and not saved to progress.",
            "Check answers", "Choose one answer for each question.", "Your score",
            "All correct. You can continue the course.", "What to review", "Your answer", "Correct answer",
            "Open activity", "Try again", "Back to practice", "Continue course"),
@@ -64,6 +64,23 @@ _QUESTIONS = (
          "A destra means ‘right’, a sinistra means ‘left’, and dritto means ‘straight ahead’."),
     ), ("Al semaforo giro a sinistra, giusto?", "Al semaforo giro a destra, giusto?",
         "Al semaforo vado dritto, giusto?"), 1),
+    ("hotel-check-in-dialogue", (
+        ("В гостинице", "У тебя бронь на три ночи. Что сказать на стойке регистрации?",
+         "Per tre notti — «на три ночи». Tre camere — «три номера»."),
+        ("W hotelu", "Masz rezerwację na trzy noce. Co powiesz w recepcji?",
+         "Per tre notti znaczy „na trzy noce”, a tre camere to „trzy pokoje”."),
+        ("At the hotel", "You have a reservation for three nights. What do you say at reception?",
+         "Per tre notti means ‘for three nights’. Tre camere means ‘three rooms’."),
+    ), ("Ho una prenotazione per tre notti.", "Ho una prenotazione per due notti.",
+        "Ho prenotato tre camere."), 0),
+    ("doctor-symptom-dialogue", (
+        ("На приёме у врача", "Со вчерашнего дня у тебя болит горло. Что сказать врачу?",
+         "Mal di gola — боль в горле. Da ieri — «со вчерашнего дня»."),
+        ("U lekarza", "Od wczoraj boli cię gardło. Co powiesz lekarzowi?",
+         "Mal di gola to ból gardła. Da ieri znaczy „od wczoraj”."),
+        ("At the doctor’s", "You’ve had a sore throat since yesterday. What do you tell the doctor?",
+         "Mal di gola is a sore throat. Da ieri means ‘since yesterday’."),
+    ), ("Ho mal di testa da ieri.", "Ho mal di gola da stamattina.", "Ho mal di gola da ieri."), 2),
 )
 
 
