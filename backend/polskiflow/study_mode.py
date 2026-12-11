@@ -19,6 +19,8 @@ PREFERENCE_COPY = {
         "level_done": "Этот уровень пройден.", "level_prefix": "Уровень:",
         "heading": "Язык обучения", "save": "Сохранить выбор",
         "hint": "Смена курса не меняет язык меню и не удаляет прогресс.",
+        "spanish_level_check": "Проверить уровень",
+        "italian_browser_hint": "Выбор итальянского сохраняется в этом браузере, а прогресс — в аккаунте. На другом устройстве нажми на название курса на экране «Сегодня» и снова выбери итальянский.",
         "invalid": "Выбери доступный язык.", "error": "Не удалось сохранить выбор. Попробуй ещё раз.",
         "open_lesson": "Открыть урок", "back_to_lessons": "К урокам",
         "today": "Сегодня", "learn": "Учиться", "practice": "Практика",
@@ -46,6 +48,8 @@ PREFERENCE_COPY = {
         "level_done": "Ten poziom jest ukończony.", "level_prefix": "Poziom:",
         "heading": "Język nauki", "save": "Zapisz wybór",
         "hint": "Zmiana kursu nie zmienia języka menu ani nie usuwa postępów.",
+        "spanish_level_check": "Sprawdź poziom",
+        "italian_browser_hint": "Wybór włoskiego jest zapisywany w tej przeglądarce, a postępy na koncie. Na innym urządzeniu wybierz nazwę kursu na ekranie Dzisiaj, a następnie ponownie wybierz włoski.",
         "invalid": "Wybierz dostępny język.", "error": "Nie udało się zapisać wyboru. Spróbuj ponownie.",
         "open_lesson": "Otwórz lekcję", "back_to_lessons": "Do lekcji",
         "today": "Dzisiaj", "learn": "Nauka", "practice": "Ćwiczenia",
@@ -73,6 +77,8 @@ PREFERENCE_COPY = {
         "level_done": "This level is complete.", "level_prefix": "Level:",
         "heading": "Study language", "save": "Save choice",
         "hint": "Switching courses does not change the menu language or remove progress.",
+        "spanish_level_check": "Check my level",
+        "italian_browser_hint": "Your Italian course selection is saved in this browser; your progress is saved to your account. On another device, select the course name on Today and choose Italian again.",
         "invalid": "Choose an available language.", "error": "Could not save your choice. Try again.",
         "open_lesson": "Open lesson", "back_to_lessons": "Back to lessons",
         "today": "Today", "learn": "Learn", "practice": "Practice",
@@ -146,7 +152,8 @@ def active_web_code(request):
 
 def preference_context(request, *, selected=None, error="", web=False):
     catalogue = study_languages_context()["courses"]
-    if web and italian_pilot_allowed(getattr(request, "supabase_user", None)):
+    italian_available = web and italian_pilot_allowed(getattr(request, "supabase_user", None))
+    if italian_available:
         catalogue = [*catalogue, {
             "code": ITALIAN_PILOT_ID, "name": italian_pilot_copy()["title"],
             "level_range": "", "route": "italian-pilot-home",
@@ -155,7 +162,8 @@ def preference_context(request, *, selected=None, error="", web=False):
     copy = PREFERENCE_COPY.get(locale, PREFERENCE_COPY["ru"])
     code = selected or (active_web_code(request) if web else active_code(getattr(request, "supabase_user", None)))
     selected_course = next((course for course in catalogue if course["code"] == code), catalogue[0])
-    return {"copy": copy, "courses": catalogue, "selected": selected_course, "error": error}
+    return {"copy": copy, "courses": catalogue, "selected": selected_course, "error": error,
+            "italian_available": italian_available}
 
 
 def study_mode_context(request):

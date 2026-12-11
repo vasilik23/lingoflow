@@ -16,5 +16,6 @@
       </div>
       <p class="muted" id="spanish-level-help">{{ study_mode.copy.level_hint }}</p>
       <button type="submit">{% translate "Сохранить" %}</button>
+      <a class="compact-button secondary-link" href="{% url 'spanish-diagnostic' %}">{{ study_mode.copy.spanish_level_check }}</a>
     </form>
   {% endif %}

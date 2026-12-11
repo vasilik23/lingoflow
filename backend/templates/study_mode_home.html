@@ -10,7 +10,11 @@
     {% include "partials/spanish_learn_navigation.html" with active="course" explicit_level=learn_level %}
   {% endif %}
   <header class="study-overview-meta">
-    {% include "partials/study_course_badge.html" with level=study_mode.selected.level_range %}
+    {% if surface == "today" %}
+      {% include "partials/study_course_badge.html" with level=study_mode.selected.level_range show_course_picker=True %}
+    {% else %}
+      {% include "partials/study_course_badge.html" with level=study_mode.selected.level_range %}
+    {% endif %}
   </header>
   {% if study_state.unavailable and surface != "today" %}
     <p role="status" class="data-notice">{% if surface == "learn" %}{{ study_mode.copy.learn_progress_unavailable }}{% else %}{{ study_mode.copy.review_unavailable }}{% endif %}</p>
