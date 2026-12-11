@@ -20,6 +20,7 @@ LEGACY_APP_HOSTS = frozenset(os.environ.get(
 AUTH_EMAIL_CALLBACK_ORIGIN = os.environ.get("AUTH_EMAIL_CALLBACK_ORIGIN", "https://polish-learn.vercel.app").rstrip("/")
 
 _hosted = hosted_settings(os.environ, PUBLIC_APP_ORIGIN, AUTH_EMAIL_CALLBACK_ORIGIN, LEGACY_APP_HOSTS)
+HOSTED_BROWSER_POLICY_ENABLED = _hosted is not None
 if _hosted:
     SECRET_KEY = _hosted.secret_key
     DEBUG = False
@@ -40,6 +41,7 @@ MIDDLEWARE = [
     "polskiflow.canonical_host.CanonicalHostMiddleware",
     "polskiflow.auth_cache.PrivateWebCacheMiddleware",
     "django.middleware.security.SecurityMiddleware",
+    "polskiflow.content_policy.BrowserContentPolicyMiddleware",
     "polskiflow.request_id.RequestIdMiddleware",
     "polskiflow.beta_metrics.BetaMetricsMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",

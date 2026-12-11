@@ -2,12 +2,14 @@
 
 import json
 from dataclasses import dataclass
+from functools import partial
 from urllib.error import HTTPError, URLError
 from urllib.parse import urlencode
 from urllib.request import Request
 
 from django.conf import settings
 
+from polskiflow.parallel_reads import parallel_reads
 from polskiflow.supabase_http import supabase_urlopen as urlopen
 
 
@@ -36,6 +38,24 @@ DATASETS = {
 }
 
 
+OPTIONAL_DATASETS = {
+    "study_lesson_state": (
+        "STUDY_ACCOUNT_SYNC_ENABLED",
+        "study_language,lesson_id,completed_on,due_on,last_reviewed_on",
+        "study_language.asc,lesson_id.asc",
+    ),
+    "checkpoint_completions": (
+        "CHECKPOINT_ACCOUNT_SYNC_ENABLED",
+        "course_id,level,unit_id,completed_on",
+        "course_id.asc,level.asc,unit_id.asc",
+    ),
+}
+
+_MISSING_TABLE = object()
+_RETRYABLE_STATUS = frozenset({502, 503, 504})
+_EXPORT_READ_BATCH = 4
+
+
 @dataclass(frozen=True)
 class PrivacyExport:
     available: bool
@@ -47,33 +67,32 @@ def load_privacy_export(access_token: str | None, user_id: str) -> PrivacyExport
 
     if not _configured(access_token):
         return PrivacyExport(False, {})
+    # Keep a bounded number of independent owner-scoped HTTP reads in flight.
+    # A failed dataset still prevents issuing an incomplete snapshot.
+    sources = [
+        (name, partial(_load_all, table, fields, order, access_token, user_id))
+        for name, (table, fields, order) in DATASETS.items()
+    ]
+    for table, (enabled_flag, fields, order) in OPTIONAL_DATASETS.items():
+        # Write-rollout flags don't determine whether historical data exists.
+        sources.append((table, partial(
+            _load_all, table, fields, order, access_token, user_id,
+            allow_missing=not getattr(settings, enabled_flag),
+        )))
     exported = {}
-    sources = DATASETS
-    if settings.STUDY_ACCOUNT_SYNC_ENABLED:
-        sources = {
-            **DATASETS,
-            "study_lesson_state": (
-                "study_lesson_state", "study_language,lesson_id,completed_on,due_on,last_reviewed_on",
-                "study_language.asc,lesson_id.asc",
-            ),
-        }
-    if settings.CHECKPOINT_ACCOUNT_SYNC_ENABLED:
-        sources = {
-            **sources,
-            "checkpoint_completions": (
-                "checkpoint_completions", "course_id,level,unit_id,completed_on",
-                "course_id.asc,level.asc,unit_id.asc",
-            ),
-        }
-    for name, (table, fields, order) in sources.items():
-        rows = _load_all(table, fields, order, access_token, user_id)
-        if rows is None:
-            return PrivacyExport(False, {})
-        exported[name] = rows
+    for start in range(0, len(sources), _EXPORT_READ_BATCH):
+        chunk = sources[start:start + _EXPORT_READ_BATCH]
+        results = parallel_reads(*(operation for _, operation in chunk))
+        for (name, _), rows in zip(chunk, results, strict=True):
+            if rows is _MISSING_TABLE:
+                continue
+            if rows is None:
+                return PrivacyExport(False, {})
+            exported[name] = rows
     return PrivacyExport(True, exported)
 
 
-def _load_all(table, fields, order, access_token, user_id):
+def _load_all(table, fields, order, access_token, user_id, *, allow_missing=False):
     rows = []
     for page in range(MAX_PAGES):
         query = urlencode({
@@ -81,19 +100,50 @@ def _load_all(table, fields, order, access_token, user_id):
             "user_id" if table != "profiles" else "id": f"eq.{user_id}",
             "order": order,
             "limit": str(PAGE_SIZE),
-            "offset": str(page * PAGE_SIZE),
+            "offset": str(len(rows)),
         })
-        try:
-            with urlopen(_request(f"{table}?{query}", access_token), timeout=settings.SUPABASE_AUTH_TIMEOUT) as response:
-                batch = json.load(response)
-        except (HTTPError, URLError, TimeoutError, json.JSONDecodeError):
+        request = _request(f"{table}?{query}", access_token)
+        for attempt in range(2):
+            try:
+                with urlopen(request, timeout=settings.SUPABASE_AUTH_TIMEOUT) as response:
+                    batch = json.load(response)
+                break
+            except HTTPError as exc:
+                with exc:
+                    if allow_missing and page == 0 and _is_missing_table(exc, table):
+                        return _MISSING_TABLE
+                    if attempt or exc.code not in _RETRYABLE_STATUS:
+                        return None
+            except TimeoutError:
+                if attempt:
+                    return None
+            except (URLError, ValueError):
+                return None
+        if not isinstance(batch, list) or not all(isinstance(item, dict) for item in batch):
             return None
-        if not isinstance(batch, list):
-            return None
-        rows.extend(item for item in batch if isinstance(item, dict))
-        if len(batch) < PAGE_SIZE:
+        if not batch:
             return rows
+        rows.extend(batch)
     return None  # Never silently truncate an unusually large export.
+
+
+def _is_missing_table(exc, table):
+    if exc.code != 404:
+        return False
+    try:
+        # Keep error parsing bounded; only machine-readable PostgREST errors count.
+        payload = json.loads(exc.read(8192))
+    except (OSError, ValueError):
+        return False
+    if not isinstance(payload, dict):
+        return False
+    if payload.get("code") == "PGRST205":
+        return True  # PostgREST: table specified in the request URI not found.
+    # An undefined *dependent* relation indicates schema drift, not an optional
+    # table being absent. In that case the whole export must fail.
+    return payload.get("code") == "42P01" and payload.get("message") == (
+        f'relation "public.{table}" does not exist'
+    )
 
 
 def _request(path, access_token):
