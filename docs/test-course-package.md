@@ -83,7 +83,7 @@ required.
 
 An eligible learner opts in through **Profile → Study language → Italian A1 ·
 Pilot**, keeping the interface language. **Today** resumes the next incomplete
-activity, **Learn** lists all 26, and **Practice** lists listening, phrase
+activity, **Learn** lists all 29, and **Practice** lists listening, phrase
 assembly, and branching roleplays. **Profile → Progress** shows completed
 pilot activities and dates.
 Existing `/learn/italian-pilot/` links remain available on a standalone basis
@@ -111,7 +111,14 @@ reading a route to building and writing a question, then checking the turn in a
 dialogue. The hotel topic covers checking in and asking about breakfast.
 The doctor topic covers reading an appointment and describing a symptom
 and its onset. Both lead from reading through phrase assembly and writing
-to a branching dialogue. Nine finished activities offer one phrase each for recall. Save a phrase from
+to a branching dialogue. The directions, hotel and doctor topics also have a
+listening gap to reinforce the turn, breakfast start time and symptom onset.
+The [Piper Paola voice](https://huggingface.co/rhasspy/piper-voices/blob/6b9cfaa/it/it_IT/paola/medium/MODEL_CARD)
+reads the same Italian sentence in both versions. The normal MP3 uses the
+synthesizer’s default pace. FFmpeg `atempo=0.8` creates the slower version
+while preserving pitch. All six MP3s are bundled with the web static assets.
+
+Nine finished activities offer one phrase each for recall. Save a phrase from
 the activity and review it under Practice or via the due count on Today. The
 existing account-scoped store schedules the first review for tomorrow and
 returns successfully reviewed cards tomorrow; Italian does not use Spanish
