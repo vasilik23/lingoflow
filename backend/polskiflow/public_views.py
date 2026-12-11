@@ -13,6 +13,7 @@ from polskiflow.domain.lesson_feedback_hint import feedback_hint
 from polskiflow.domain.public_demo import DEMO_SALT, checked_answer, demo_version
 from polskiflow.public_demo_store import DEMO_LESSONS, load_demo_lesson
 from polskiflow.public_mission import meeting_mission, meeting_mission_copy
+from polskiflow.public_trial_next import trial_next
 from polskiflow.spanish_lessons import interface_language
 
 COURSE_INTRO = {
@@ -24,7 +25,7 @@ COURSE_INTRO = {
         "pl_body": "Начни с основ или потренируй польский для жизни в Польше.",
         "es_body": "Послушай диалог и потренируй фразы для повседневных ситуаций.",
         "it": "Итальянский", "it_body": "Начни с коротких текстов, аудирования и диалогов.",
-        "steps": "На регистрации выбери язык обучения. Позже его можно сменить в профиле.",
+        "steps": "На регистрации выбери язык обучения. Позже его можно сменить в настройках.",
         "sample": "Польский · A2",
     },
     "pl": {
@@ -35,7 +36,7 @@ COURSE_INTRO = {
         "pl_body": "Zacznij od podstaw lub poćwicz polski przydatny w życiu w Polsce.",
         "es_body": "Posłuchaj dialogu i przećwicz zwroty przydatne na co dzień.",
         "it": "Włoski", "it_body": "Zacznij od krótkich tekstów, nagrań i dialogów.",
-        "steps": "Wybierz język nauki podczas rejestracji. Później możesz go zmienić w profilu.",
+        "steps": "Wybierz język nauki podczas rejestracji. Później możesz go zmienić w ustawieniach.",
         "sample": "Polski · A2",
     },
     "en": {
@@ -46,7 +47,7 @@ COURSE_INTRO = {
         "pl_body": "Start with the basics or practise Polish for everyday life in Poland.",
         "es_body": "Listen to a dialogue and practise phrases for everyday situations.",
         "it": "Italian", "it_body": "Start with short readings, listening exercises and dialogues.",
-        "steps": "Choose a study language when you sign up. You can change it later in your profile.",
+        "steps": "Choose a study language when you sign up. You can change it later in Settings.",
         "sample": "Polish · A2",
     },
 }
@@ -188,5 +189,7 @@ def public_demo(request):
         if step == 'result':
             next_lesson = (lesson_navigation(lesson['id']) or {}).get('next_lesson') if context['correct'] else None
             context['next_material'] = next_lesson or {**lesson, 'title': lesson['theory_title']}
+            if not request.supabase_user:
+                context["trial_next"] = trial_next(interface_language(), level)
         context['step'] = step
     return _private(render(request, 'public_demo.html', context, status=status))

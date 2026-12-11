@@ -24,6 +24,44 @@ class PublicDemoTests(TestCase):
         response = self.exercise(level)
         return self.client.post('/demo/?level=' + level, {'state': response.context['state'], 'answer': value, **extra}, follow=True)
 
+    @override_settings(SPANISH_CAFE_PILOT_OPEN_TO_LEARNERS=True)
+    def test_guest_trials_explain_the_first_week_without_saving_demo_progress(self):
+        from polskiflow.spanish_lessons import CAFE
+
+        self.assertNotContains(self.exercise(), "data-trial-first-week")
+        self.assertNotContains(self.client.get("/demo/es/"), "data-trial-first-week")
+        self.assertNotContains(self.client.get("/demo/?level=B1&mission=meeting"), "data-trial-first-week")
+        a1 = self.answer("0")
+        a2 = self.answer("0", level="A2")
+        b1 = self.client.post("/demo/?level=B1&mission=meeting", {"step": "2", "answer": "0"})
+        es = self.client.post("/demo/es/", {"answer": CAFE.correct_answers[0]})
+        for page, suggestion in (
+            (a1, "представься"),
+            (a2, "прочитай короткий текст"),
+            (b1, "объяснять причину"),
+            (es, "заказ в кафе, знакомство"),
+        ):
+            self.assertContains(page, "data-trial-first-week", count=1)
+            self.assertContains(page, suggestion)
+            self.assertContains(page, "Ответ из демо не попадёт в прогресс.", count=1)
+            self.assertContains(page, 'href="/register/?next=')
+        self.assertContains(es, "phase%3Dwrite")
+        wrong_answer = next(x for x in ("0", "1", "2") if x != CAFE.correct_answers[0])
+        self.assertNotContains(self.client.post("/demo/es/", {"answer": wrong_answer}), "data-trial-first-week")
+        for language, suggestion in (
+            ("pl", "Od czego zacząć w pierwszym tygodniu"),
+            ("en", "Where to start in your first week"),
+        ):
+            self.client.cookies["django_language"] = language
+            self.assertContains(self.client.post("/demo/es/", {"answer": CAFE.correct_answers[0]}), suggestion)
+        self.client.cookies[ACCESS_COOKIE] = "fixture"
+        with patch("polskiflow.auth.authenticate_access_token", return_value=SupabaseUser(
+            "fixture", "learner@example.test", "es",
+        )):
+            es = self.client.post("/demo/es/", {"answer": CAFE.correct_answers[0]})
+            self.assertNotContains(es, "data-trial-first-week")
+            self.assertContains(es, '?phase=write')
+
     @patch('polskiflow.auth_views._daily_plan')
     @patch('polskiflow.auth_views.load_latest_lesson_draft')
     def test_guest_root_is_intro_without_loading_account_data(self, draft, plan):

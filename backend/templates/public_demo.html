@@ -1,5 +1,6 @@
 {% extends "server_translated_base.html" %}
-{% load i18n ui %}
+{% load i18n static ui %}
+{% block page_styles %}{{ block.super }}{% if trial_next %}<link rel="stylesheet" href="{% static 'polskiflow/public-trial-next.css' %}?shell={{ pwa_shell_version }}">{% endif %}{% endblock %}
 {% block title %}{% translate "Пробное задание" %} · LingoFlow{% endblock %}
 {% block body_class %}public-page{% endblock %}
 {% block content %}
@@ -46,6 +47,7 @@
           <p lang="{{ lesson.question.prompt|learning_language }}">{{ lesson.question.prompt|ui_text }}</p>
           {% include "partials/public_lesson_explanation.html" %}
         </section>
+        {% if trial_next %}{% include "partials/public_trial_next.html" %}{% endif %}
         <div class="public-demo-outcome">{% include "partials/public_lesson_result.html" with compact=True %}
         {% url 'lesson' next_material.id as next_lesson_url %}
         <a class="complete-next" href="{% if request.supabase_user %}{{ next_lesson_url }}{% else %}{% url 'register' %}?next={{ next_lesson_url|urlencode:"" }}{% endif %}"><span class="complete-next-icon" aria-hidden="true">{% include 'components/icon.html' with name='book' %}</span><span class="complete-next-copy"><small>{% if not request.supabase_user %}{% translate "Создать аккаунт" %}{% elif correct %}{% translate "Следующий материал" %}{% else %}{% translate "Закрепить в полном уроке" %}{% endif %}</small><strong lang="{{ next_material.title|learning_language }}">{{ next_material.title|ui_text }}</strong><small>~{{ next_material.minutes }} {% translate "мин" %}</small></span><span aria-hidden="true">→</span></a></div>

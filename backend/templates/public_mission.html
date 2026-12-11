@@ -1,5 +1,6 @@
 {% extends "server_translated_base.html" %}
 {% load i18n static ui %}
+{% block page_styles %}{{ block.super }}{% if trial_next %}<link rel="stylesheet" href="{% static 'polskiflow/public-trial-next.css' %}?shell={{ pwa_shell_version }}">{% endif %}{% endblock %}
 {% block title %}{{ mission.title }} · LingoFlow{% endblock %}
 {% block body_class %}public-page{% endblock %}
 {% block content %}
@@ -57,6 +58,7 @@
           <p lang="pl">{{ listening_transcript }}</p>
         </details>
       </section>
+      {% if trial_next %}{% include "partials/public_trial_next.html" %}{% endif %}
       {% if next_lesson %}
         {% url 'lesson' next_lesson.id as lesson_url %}
         {% with lesson_url=lesson_url|add:'?from=meeting-mission#meeting-request-example' %}
