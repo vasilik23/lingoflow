@@ -46,6 +46,9 @@ PHRASES = {
     "market-card-request": PhraseCard("Posso pagare con la carta?", (
         "Можно оплатить картой?", "Czy mogę zapłacić kartą?", "Can I pay by card?",
     )),
+    "directions-museum-request": PhraseCard("Scusi, dov’è il museo?", (
+        "Извините, где музей?", "Przepraszam, gdzie jest muzeum?", "Excuse me, where is the museum?",
+    )),
 }
 
 
