@@ -92,13 +92,26 @@ class PolishNavigationAuditTests(TestCase):
             load.return_value = "A2"
             self.assertEqual(self.client.get("/listening/").context["listening_active_section"], "a1-a2-listening")
 
-    def test_practice_keeps_repeat_section_first_and_never_uses_an_extra_tab(self):
-        response = self.client.get("/practice/")
-        self.assertContains(response, 'class="nav-link ', count=3)
-        html = response.content.decode()
-        self.assertLess(html.index('id="daily-review"'), html.index('href="/listening/"'))
-        self.assertContains(response, 'href="/dictionary/practice/?from=practice"', count=1)
-        self.assertContains(response, 'href="/mistakes/"', count=1)
+    def test_practice_has_one_first_step_and_keeps_review_and_trainer_links(self):
+        for recommendation in (None, {"title": "Аудирование", "href": "/listening/?level=B2"}):
+            with self.subTest(recommendation=recommendation), patch(
+                "polskiflow.auth_views.practice_recommendation", return_value=recommendation,
+            ):
+                response = self.client.get("/practice/")
+                self.assertContains(response, 'class="nav-link ', count=3)
+                self.assertContains(response, "data-polish-practice-focus", count=1)
+                self.assertContains(response, "data-word-decks-link", count=1)
+                html = response.content.decode()
+                self.assertLess(html.index('id="polish-practice-focus-title"'), html.index('id="daily-review"'))
+                self.assertLess(html.index('id="daily-review"'), html.index('href="/listening/"'))
+                self.assertContains(response, 'href="/dictionary/practice/?from=practice"', count=1)
+                self.assertContains(response, 'href="/mistakes/"', count=1)
+                actual_focus = recommendation["href"] if recommendation else "/practice/words/"
+                self.assertContains(response, f'data-polish-practice-focus{" data-word-decks-link" if not recommendation else ""} href="{actual_focus}"')
+                more = html.split('<details class="exercise-support polish-practice-tools">', 1)[1].split("</details>", 1)[0]
+                self.assertIn("data-practice-pairs-link", more)
+                self.assertIn("data-practice-shadowing-link", more)
+                self.assertNotIn('href="/listening/"', more)
 
     def test_daily_repeat_shows_the_combined_count_only_when_available(self):
         question = Question.objects.get(lesson_id="bio-reading-check", position=0)
