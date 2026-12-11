@@ -1,0 +1,9 @@
+<div class="today-streak-strip package-activity-streak" data-package-streak>
+  <span class="today-streak-count"><strong>{{ streak.count }}</strong> {{ streak.unit }}{% if streak.freeze %} · <span class="streak-freeze-badge" data-streak-freeze>{{ streak.rest }}</span>{% endif %}</span>
+  <span class="today-streak-dots" aria-hidden="true">
+    {% for day in streak.week %}
+      <span class="today-streak-dot{% if day.active %} is-active{% endif %}{% if day.is_today %} is-today{% endif %}" title="{{ day.date|date:'j E' }}"></span>
+    {% endfor %}
+  </span>
+  <span class="visually-hidden">{{ streak.recent }}</span>
+</div>

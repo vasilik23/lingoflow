@@ -16,6 +16,7 @@ from polskiflow.domain.dialogue_flow import InvalidDialogueChoice
 from polskiflow.domain.today_activity import lesson_activity
 from polskiflow.italian_phrase_cards import PHRASES, phrase_controls, scheduled_phrases
 from polskiflow.italian_pilot import italian_pilot_allowed, italian_pilot_copy, italian_pilot_course, italian_web_selected
+from polskiflow.package_activity_streak import italian_activity_streak
 from polskiflow.package_courses import WEB_DIALOGUE_LIMIT, registered_package
 from polskiflow.study_review_store import finish_study_lesson, load_study_rows
 
@@ -328,14 +329,18 @@ def package_surface(request, course, surface, *, pilot=False, selected=False):
     elif pilot and surface == "progress":
         state = sorted((item for item in state if item["completed"]),
                        key=lambda item: item["completed_on"], reverse=True)
-    review = {}
-    if pilot and selected and rows is not None and surface in {"today", "practice"}:
+    review, streak = {}, None
+    if pilot and selected and rows is not None:
         today = timezone.localdate()
-        review = {"phrase_controls": phrase_controls(),
-                  "phrase_due_count": sum(due <= today for due, _ in scheduled_phrases(rows))}
+        if surface in {"today", "practice"}:
+            review = {"phrase_controls": phrase_controls(),
+                      "phrase_due_count": sum(due <= today for due, _ in scheduled_phrases(rows))}
+        if surface in {"today", "progress"}:
+            # First completions are stable receipts; latest-review dates are not a day journal.
+            streak = italian_activity_streak((rows[key].completed_on for key in done), today)
     return render(request, "package_course.html", {
         "course": course, "surface": surface, "unavailable": rows is None,
-        **review,
+        **review, "streak": streak,
         "activities": state, "next_lesson": next_lesson,
         "completed_count": completed_count, "activity_count": activity_count,
         **_pilot_context(pilot, surface, selected=selected),

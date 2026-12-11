@@ -240,6 +240,46 @@ class ItalianPilotTests(TestCase):
         for key in keys:
             self.assertFalse(italian_pilot_course().supports_native(key))
 
+    def test_italian_streak_counts_distinct_completed_days_only(self):
+        owner = self.browser("owner")
+        self.select_course(owner, "it-pilot")
+        home, progress = reverse("home"), reverse("learning-history")
+        today = date(2026, 12, 11)
+        with patch("polskiflow.package_course_views.timezone.localdate", return_value=today):
+            self.assertNotContains(owner.get(home), "data-package-streak")
+            self.assertContains(owner.get(progress), "Серия занятий")
+            self.rows.update({
+                "typed-order": StudyRow("typed-order", completed_on=date(2026, 12, 8),
+                                        due_on=date(2026, 12, 12), last_reviewed_on=today),
+                "cafe-takeaway": StudyRow("cafe-takeaway", completed_on=date(2026, 12, 10)),
+                "reading-station": StudyRow("reading-station", completed_on=date(2026, 12, 10)),
+                "market-card-request": StudyRow("market-card-request", due_on=date(2026, 12, 12)),
+                "not-in-catalog": StudyRow("not-in-catalog", completed_on=today),
+                "reading-market": StudyRow("reading-market", completed_on=date(2026, 12, 12)),
+            })
+            for url in (home, progress):
+                with self.subTest(url=url):
+                    response = owner.get(url)
+                    self.assertContains(response, "<strong>2</strong> дн. подряд")
+                    self.assertContains(response, "data-streak-freeze")
+                    self.assertContains(response, 'class="today-streak-dot is-active"', count=2)
+                    self.assertContains(response, 'class="today-streak-dot is-today"', count=1)
+                    self.assertContains(response, "За последние 7 дней: 2 дн. с занятиями")
+            self.assertNotContains(owner.get(reverse("practice-hub")), "data-package-streak")
+            self.assertNotContains(owner.get(reverse("italian-pilot-home")), "data-package-streak")
+            self.rows["reading-market"] = StudyRow("reading-market", completed_on=today)
+            self.assertContains(owner.get(home), "<strong>3</strong> дн. подряд")
+            self.assertContains(owner.get(home), 'class="today-streak-dot is-active is-today"', count=1)
+        with patch("polskiflow.package_course_views.timezone.localdate", return_value=date(2026, 12, 15)):
+            self.assertNotContains(owner.get(home), "data-package-streak")
+            self.assertContains(owner.get(progress), "<strong>0</strong> дн. подряд")
+        with patch("polskiflow.package_course_views.load_study_rows", return_value=None):
+            self.assertNotContains(owner.get(progress), "data-package-streak", status_code=503)
+        self._mock("polskiflow.auth_views.update_study_language")
+        self.select_course(owner, "es")
+        with patch("polskiflow.spanish_pilot.spanish_study_state", return_value={}):
+            self.assertNotContains(owner.get(home), "data-package-streak")
+
     def test_phrase_review_reuses_existing_account_schedule_and_preserves_receipt(self):
         from dataclasses import replace
         from datetime import timedelta
