@@ -29,7 +29,7 @@ INSTALLED_APPS = [
 
 MIDDLEWARE = [
     "polskiflow.canonical_host.CanonicalHostMiddleware",
-    "polskiflow.auth_cache.AuthFormCacheMiddleware",
+    "polskiflow.auth_cache.PrivateWebCacheMiddleware",
     "django.middleware.security.SecurityMiddleware",
     "polskiflow.request_id.RequestIdMiddleware",
     "polskiflow.beta_metrics.BetaMetricsMiddleware",

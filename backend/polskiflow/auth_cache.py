@@ -1,4 +1,4 @@
-"""Auth form cache headers and short-lived verified-token cache helpers."""
+"""Private web response headers and short-lived verified-token cache helpers."""
 
 from __future__ import annotations
 
@@ -19,16 +19,33 @@ _FALLBACK_REVOKED: dict[str, float] = {}
 _FALLBACK_MAX_ENTRIES = 1024
 
 
-class AuthFormCacheMiddleware:
+class PrivateWebCacheMiddleware:
+    """Prevent browser or shared caches from storing authenticated HTML.
+
+    Run outside the auth and view middleware, so the final response can be
+    classified using the resolved user, including HTML redirects and errors.
+    API responses and static files keep their own cache contracts.
+    """
     def __init__(self, get_response):
         self.get_response = get_response
 
     def __call__(self, request):
         response = self.get_response(request)
-        if request.path_info.rstrip("/") in {"/login", "/register"}:
+        path = request.path_info.rstrip("/")
+        content_type = response.headers.get("Content-Type", "").partition(";")[0].strip().lower()
+        is_private_html = (
+            not request.path_info.startswith(("/api/", "/static/"))
+            and getattr(request, "supabase_user", None) is not None
+            and content_type in {"text/html", "application/xhtml+xml"}
+        )
+        if path in {"/login", "/register"} or is_private_html:
             response["Cache-Control"] = "private, no-store"
             response["Pragma"] = "no-cache"
             response["Expires"] = "0"
+            # An explicit edge policy takes precedence over Cache-Control.
+            for header in ("CDN-Cache-Control", "Vercel-CDN-Cache-Control"):
+                if header in response:
+                    response[header] = "private, no-store"
         return response
 
 
