@@ -44,6 +44,67 @@ _OPEN_LABELS = {
 }
 
 
+# Web-only wording for the actual situations covered by the pilot catalogue.
+_TOPIC_GOALS = {
+    "cafe": (
+        "Заказать напиток в кафе и попросить его с собой.",
+        "Zamów napój w kawiarni i poproś o niego na wynos.",
+        "Order a drink in a café and ask for it to go.",
+    ),
+    "station": (
+        "Попросить билет на поезд и уточнить, в одну сторону он или туда-обратно.",
+        "Poproś o bilet na pociąg i określ, czy ma być w jedną, czy w obie strony.",
+        "Ask for a train ticket and say whether it is one-way or return.",
+    ),
+    "market": (
+        "Узнать цену яблок, попросить нужное количество и спросить, можно ли оплатить картой.",
+        "Zapytaj o cenę jabłek, poproś o odpowiednią ilość i zapytaj, czy można zapłacić kartą.",
+        "Check the price of apples, ask for the amount you want and ask to pay by card.",
+    ),
+    "directions": (
+        "Спросить, как пройти к музею, и понять простые указания.",
+        "Zapytaj o drogę do muzeum i zrozum proste wskazówki.",
+        "Ask how to get to the museum and understand simple directions.",
+    ),
+    "hotel": (
+        "Сообщить о бронировании и спросить, во сколько завтрак.",
+        "Poinformuj o rezerwacji i zapytaj, o której jest śniadanie.",
+        "Tell reception you have a reservation and ask what time breakfast is.",
+    ),
+    "doctor": (
+        "Сказать, что болит голова, и ответить на простой вопрос врача.",
+        "Powiedz, że boli cię głowa, i odpowiedz na proste pytanie lekarza.",
+        "Say that you have a headache and answer a simple question from the doctor.",
+    ),
+    "introductions": (
+        "Назвать своё имя и спросить имя собеседника.",
+        "Przedstaw się i zapytaj rozmówcę o imię.",
+        "Say your name and ask the other person for theirs.",
+    ),
+    "daily-routine": (
+        "Рассказать, во сколько встаёшь, и спросить собеседника о его распорядке.",
+        "Powiedz, o której wstajesz, i zapytaj rozmówcę o jego plan dnia.",
+        "Say when you get up and ask about someone else's daily routine.",
+    ),
+}
+
+
+def italian_topic_goal(topic_id, locale):
+    return _TOPIC_GOALS.get(topic_id, ("", "", ""))[{"pl": 1, "en": 2}.get(locale, 0)]
+
+
+_TOPIC_COPY = {
+    "ru": ("Практика по теме", "К теме", "Здесь число выполненных заданий, а не оценка уровня языка."),
+    "pl": ("Ćwiczenia z tego tematu", "Wróć do tematu", "To liczba ukończonych zadań, a nie ocena poziomu języka."),
+    "en": ("Practise this topic", "Back to topic", "This counts completed activities. It does not assess your language level."),
+}
+
+
+def italian_topic_copy(locale):
+    practice, back, progress = _TOPIC_COPY.get(locale, _TOPIC_COPY["ru"])
+    return {"practice": practice, "back": back, "progress": progress}
+
+
 def italian_pilot_allowed(user) -> bool:
     if user is None or not (settings.STUDY_ACCOUNT_SYNC_ENABLED and settings.STUDY_LANGUAGE_SWITCH_ENABLED):
         return False

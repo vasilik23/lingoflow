@@ -2,7 +2,7 @@
 {% load i18n static %}
 {% block page_styles %}
   {{ block.super }}
-  {% if lesson.question.dialogue or pilot and not lesson and surface != "today" and not unavailable or phrase_due_count or phrase_activity or streak %}<link rel="stylesheet" href="{% static 'polskiflow/package-course.css' %}?shell={{ pwa_shell_version }}">{% endif %}
+  {% if lesson.question.dialogue or pilot and not lesson and surface != "today" and not unavailable or phrase_due_count or phrase_activity or streak or topic_back_url %}<link rel="stylesheet" href="{% static 'polskiflow/package-course.css' %}?shell={{ pwa_shell_version }}">{% endif %}
   {% if lesson.question.audio or lesson.question.parts %}<link rel="stylesheet" href="{% static 'polskiflow/package-drills.css' %}?shell={{ pwa_shell_version }}">{% endif %}
 {% endblock %}
 {% block title %}{{ course.localized_title }} · LingoFlow{% endblock %}
@@ -26,6 +26,7 @@
       {% endif %}
       {% if not unavailable and surface != "practice" %}
         <p>{{ pilot.progress }}: {{ completed_count }} / {{ activity_count }}</p>
+        {% if surface == "progress" and topic_copy %}<p class="muted">{{ topic_copy.progress }}</p>{% endif %}
         {% if next_lesson and surface != "progress" %}<a class="primary-button" data-study-today-primary href="{{ next_lesson.url }}">{% if completed_count %}{{ pilot.resume }}{% else %}{{ pilot.start }}{% endif %}</a>{% endif %}
       {% endif %}
     {% endif %}
@@ -37,6 +38,7 @@
     {% endif %}
     {% if lesson %}
       <h2>{{ lesson.title }}</h2>
+      {% if topic_back_url %}<a class="compact-button secondary package-topic-back" href="{{ topic_back_url }}">{% include 'components/icon.html' with name='back' %}<span>{{ topic_copy.back }}</span></a>{% endif %}
       {% if lesson.question.paragraphs %}
         <div class="spanish-reading-body" lang="{{ course.learning_language }}">
           {% for paragraph in lesson.question.paragraphs %}<p>{{ paragraph }}</p>{% endfor %}
@@ -120,6 +122,10 @@
           <a class="compact-button secondary" href="{% url 'italian-phrase-review' %}">{{ phrase_controls.title }}{% if phrase_due_count %} · {{ phrase_due_count }}{% endif %}</a>
           {% if checkpoint_title %}<a class="compact-button secondary" href="{% url 'italian-topic-check' %}">{{ checkpoint_title }}</a>{% endif %}
         </div>
+      {% elif surface == "progress" and has_saved_phrases %}
+        <div class="study-phrase-parts package-course-actions">
+          <a class="compact-button secondary" href="{% url 'italian-phrase-review' %}">{{ phrase_controls.title }}{% if phrase_due_count %} · {{ phrase_due_count }}{% endif %}</a>
+        </div>
       {% endif %}
       {% if phrase_controls and surface == "practice" %}
         <div class="practice-quick-links package-course-actions">{% include "partials/word_decks_link.html" %}</div>
@@ -139,8 +145,10 @@
         <section class="package-course-tasks" aria-labelledby="package-course-tasks-title">
           <h3 id="package-course-tasks-title">{{ pilot.tasks }}</h3>
           {% for topic in topic_groups %}
-            <details class="exercise-support package-topic" data-package-topic="{{ topic.id }}">
+            <details class="exercise-support package-topic" data-package-topic="{{ topic.id }}" id="package-topic-{{ topic.id }}"{% if topic.open %} open{% endif %}>
               <summary>{{ topic.title }} · {{ topic.done }} / {{ topic.activities|length }}</summary>
+              {% if topic.goal %}<p class="muted package-topic-goal">{{ topic.goal }}</p>{% endif %}
+              {% if topic.practice_url %}<a class="compact-button secondary" href="{{ topic.practice_url }}">{{ topic_copy.practice }}</a>{% endif %}
               <div class="study-level-cards package-course-task-list">
                 {% for activity in topic.activities %}
                   <a class="task-card study-row" href="{{ activity.url }}">

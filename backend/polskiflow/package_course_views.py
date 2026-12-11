@@ -16,7 +16,10 @@ from polskiflow.domain.dialogue_flow import InvalidDialogueChoice
 from polskiflow.domain.today_activity import lesson_activity
 from polskiflow.italian_checkpoint import italian_checkpoint_title
 from polskiflow.italian_phrase_cards import PHRASES, phrase_controls, scheduled_phrases
-from polskiflow.italian_pilot import ITALIAN_PILOT_ID, italian_pilot_allowed, italian_pilot_copy, italian_pilot_course, italian_web_selected
+from polskiflow.italian_pilot import (
+    ITALIAN_PILOT_ID, italian_pilot_allowed, italian_pilot_copy, italian_pilot_course,
+    italian_topic_copy, italian_topic_goal, italian_web_selected,
+)
 from polskiflow.package_activity_streak import italian_activity_streak
 from polskiflow.package_courses import WEB_DIALOGUE_LIMIT, registered_package
 from polskiflow.study_review_store import finish_study_lesson, load_study_rows
@@ -192,6 +195,14 @@ def _browser_lesson(request, course, activity_id, *, pilot=False):
                        phrase_is_saved=bool(row and row.completed_on and row.due_on))
     question = context["lesson"]["question"]
     locale = (get_language() or "ru").split("-", 1)[0]
+    if selected:
+        for topic in _web_topics(course):
+            if any(entry["activity_id"] == activity_id for entry in topic["activities"]):
+                context.update(
+                    topic_back_url=_web_topic_url(section, topic["id"]),
+                    topic_copy=italian_topic_copy(locale),
+                )
+                break
     labels = {
         "ru": ("Обычный темп", "Медленный темп", "Твоя фраза", "Доступные части"),
         "pl": ("Normalne tempo", "Wolne tempo", "Twoje zdanie", "Dostępne części"),
@@ -317,17 +328,30 @@ def _pilot_context(pilot, surface, *, selected=False):
     return {"pilot": italian_pilot_copy(selected=selected), "navigation_section_override": section}
 
 
-def _web_topic_groups(course, state, locale):
+def _web_topics(course):
+    return course.catalog.as_dict()["levels"][0]["topics"]
+
+
+def _web_topic_url(surface, topic_id):
+    route = "practice-hub" if surface == "practice" else "learn-hub"
+    return f"{reverse(route)}?topic={topic_id}#package-topic-{topic_id}"
+
+
+def _web_topic_groups(course, state, locale, surface, open_topic):
     # Project the existing catalogue onto visible activities; keep its order and IDs.
     by_id = {item["id"]: item for item in state}
     groups = []
-    for topic in course.catalog.as_dict()["levels"][0]["topics"]:
+    for topic in _web_topics(course):
+        topic_id = topic["id"]
         activities = [by_id[key] for entry in topic["activities"]
                       if (key := entry["activity_id"]) in by_id]
         if activities:
+            has_practice = any(course.activities[item["id"]]["kind"] in _PRACTICE_KINDS for item in activities)
             groups.append({
-                "id": topic["id"], "title": topic["title"].get(locale, topic["title"]["ru"]),
+                "id": topic_id, "title": topic["title"].get(locale, topic["title"]["ru"]),
                 "activities": activities, "done": sum(item["completed"] for item in activities),
+                "goal": italian_topic_goal(topic_id, locale), "open": topic_id == open_topic,
+                "practice_url": _web_topic_url("practice", topic_id) if surface == "learn" and has_practice else "",
             })
     return groups
 
@@ -351,15 +375,16 @@ def package_surface(request, course, surface, *, pilot=False, selected=False):
         state = sorted((item for item in state if item["completed"]),
                        key=lambda item: item["completed_on"], reverse=True)
     locale = (get_language() or "ru").split("-", 1)[0].lower()
-    topic_groups = _web_topic_groups(course, state, locale) if (
+    topic_groups = _web_topic_groups(course, state, locale, surface, request.GET.get("topic")) if (
         pilot and selected and surface in {"learn", "practice"} and rows is not None
     ) else []
     review, streak = {}, None
     if pilot and selected and rows is not None:
         today = timezone.localdate()
-        if surface in {"today", "practice"}:
-            review = {"phrase_controls": phrase_controls(),
-                      "phrase_due_count": sum(due <= today for due, _ in scheduled_phrases(rows))}
+        if surface in {"today", "practice", "progress"}:
+            scheduled = scheduled_phrases(rows)
+            review = {"phrase_controls": phrase_controls(), "has_saved_phrases": bool(scheduled),
+                      "phrase_due_count": sum(due <= today for due, _ in scheduled)}
         if surface in {"today", "progress"}:
             # First completions are stable receipts; latest-review dates are not a day journal.
             streak = italian_activity_streak((rows[key].completed_on for key in done), today)
@@ -368,6 +393,7 @@ def package_surface(request, course, surface, *, pilot=False, selected=False):
         **review, "streak": streak,
         "checkpoint_title": italian_checkpoint_title() if pilot and selected and surface == "practice" else "",
         "activities": state, "next_lesson": next_lesson, "topic_groups": topic_groups,
+        "topic_copy": italian_topic_copy(locale) if pilot and selected else None,
         "completed_count": completed_count, "activity_count": activity_count,
         **_pilot_context(pilot, surface, selected=selected),
     }, status=503 if pilot and rows is None else 200)
