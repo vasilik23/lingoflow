@@ -14,16 +14,16 @@ from polskiflow.word_deck_data import COURSE_COLUMNS, COURSE_LOCALES, COURSE_NAM
 _COPY = {
     "ru": ("Карточки слов", "Выбери уровень и тему. Здесь только слова, без уроков и тестов.",
            "Уровень колоды", "слов", "Показать значение", "Назад", "Следующее слово", "Завершить",
-           "Колода пройдена", "Повторить колоду", "К колодам", "К практике", "Карточка"),
+           "Колода пройдена", "Повторить колоду", "К колодам", "К практике", "Карточка", "На слух", "Карточки"),
     "pl": ("Fiszki ze słowami", "Wybierz poziom i temat. Tu są tylko słowa, bez lekcji i testów.",
            "Poziom zestawu", "słów", "Pokaż znaczenie", "Wstecz", "Następne słowo", "Zakończ",
-           "Zestaw ukończony", "Powtórz zestaw", "Wróć do zestawów", "Wróć do ćwiczeń", "Fiszka"),
+           "Zestaw ukończony", "Powtórz zestaw", "Wróć do zestawów", "Wróć do ćwiczeń", "Fiszka", "Na słuch", "Fiszki"),
     "en": ("Word flashcards", "Choose a level and topic. Just vocabulary, no lessons or tests.",
            "Deck level", "words", "Show meaning", "Back", "Next word", "Finish",
-           "Deck complete", "Repeat deck", "Back to decks", "Back to practice", "Card"),
+           "Deck complete", "Repeat deck", "Back to decks", "Back to practice", "Card", "Listening", "Flashcards"),
 }
 _KEYS = ("title", "intro", "level", "words", "reveal", "previous", "next", "finish", "complete",
-         "restart", "catalog", "practice", "card")
+         "restart", "catalog", "practice", "card", "listening", "flashcards")
 
 
 def _context(request):
@@ -43,6 +43,10 @@ def _context(request):
 def _url(course, level, topic, step=1):
     path = reverse("word-deck", args=(course, level, topic))
     return f"{path}?card={step}" if step != 1 else path
+
+
+def _gloss_column(course, locale):
+    return {"ru": 3, "pl": 5 if course == "pl" else 0, "en": 4}[locale]
 
 
 @never_cache
@@ -81,10 +85,11 @@ def word_deck(request, course_id, level, topic):
         deck_title=titles[index], selected_level=level.upper(), total=len(words),
         catalog_url=f"{reverse('word-decks')}?level={level}", position=pos,
         deck_url=_url(course, level, topic), finished=pos > len(words),
+        listen_url=reverse("word-listen", args=(course, level, topic)),
     )
     if pos <= len(words):
         word = words[pos - 1]
-        gloss = {"ru": 3, "pl": 5 if course == "pl" else 0, "en": 4}[locale]
+        gloss = _gloss_column(course, locale)
         context.update(
             front=word[COURSE_COLUMNS[course]], back=word[gloss],
             next_url=_url(course, level, topic, pos + 1),

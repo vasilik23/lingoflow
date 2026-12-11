@@ -13,6 +13,7 @@ from polskiflow.course_history_api import course_history_v1
 from polskiflow.course_progress_api import course_progress_v1, course_spanish_review_v1
 from polskiflow.course_reading_api import course_reading_v1
 from polskiflow.word_deck_views import word_deck, word_decks
+from polskiflow.word_listen import word_listen
 from polskiflow.package_course_views import (
     italian_pilot_activity, italian_pilot_home, package_activity_api, package_lesson,
 )
@@ -97,6 +98,7 @@ urlpatterns = [
     path("practice/es/interactive/<slug:lesson_id>/<slug:kind>/complete/", spanish_interactive_complete, name="spanish-interactive-complete"),
     path("practice/words/", word_decks, name="word-decks"),
     path("practice/words/<slug:course_id>/<slug:level>/<slug:topic>/", word_deck, name="word-deck"),
+    path("practice/words/<slug:course_id>/<slug:level>/<slug:topic>/listen/", word_listen, name="word-listen"),
     path("practice/it/topic-check/", italian_checkpoint, name="italian-topic-check"),
     path("practice/it/review/", italian_phrase_review, name="italian-phrase-review"),
     path("practice/it/review/save/<slug:activity_id>/", italian_phrase_save, name="italian-phrase-save"),

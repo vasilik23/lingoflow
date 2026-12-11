@@ -45,6 +45,7 @@
     <a class="primary-button" data-study-today-primary href="{{ lessons_url }}">{{ copy.back_to_lessons }} {% include 'components/icon.html' with name='arrow' %}</a>
   {% endif %}
 </section>
+{% include "partials/daily_word_training.html" with course="es" preferred_level=study_state.preferred_level as_today_row=True only %}
 {% if not study_state.unavailable %}
   {% if due and lesson %}
     <a class="study-today-secondary" data-study-today-alternative href="{{ lesson.continue_url|default:lesson.url }}">

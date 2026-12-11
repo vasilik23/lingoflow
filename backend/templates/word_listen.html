@@ -1,0 +1,65 @@
+{% extends "server_translated_base.html" %}
+{% load static %}
+{% block page_styles %}
+  {{ block.super }}
+  <link rel="stylesheet" href="{% static 'polskiflow/word-decks.css' %}?shell={{ pwa_shell_version }}">
+{% endblock %}
+{% block title %}{{ listen.mode }} · {{ deck_title }} · LingoFlow{% endblock %}
+{% block toolbar_title %}<h1>{{ labels.title }}</h1>{% endblock %}
+{% block content %}
+<div class="lesson-shell word-decks" data-word-language="{{ word_language }}">
+  <section class="card lesson-workspace word-deck-card">
+    <header class="word-deck-header">
+      <p class="eyebrow">{{ course_name }} · {{ selected_level }}</p>
+      <h2>{{ deck_title }}</h2>
+    </header>
+    <nav class="practice-section-nav" aria-label="{{ labels.title }}">
+      <a href="{{ cards_url }}">{{ labels.flashcards }}</a>
+      <a href="{{ deck_url }}" aria-current="page">{{ labels.listening }}</a>
+    </nav>
+    {% if finished %}
+      <h3 data-word-listen-complete>{{ labels.complete }}</h3>
+      <p class="muted">{{ total }} {{ labels.words }}</p>
+      <div class="word-deck-actions">
+        {% if from_today %}<a class="primary-button" href="{% url 'home' %}">{{ listen.today }}</a>{% endif %}
+        <a class="{% if from_today %}compact-button secondary{% else %}primary-button{% endif %}" href="{{ deck_url }}">{{ labels.restart }}</a>
+      </div>
+    {% else %}
+      <p class="muted word-deck-position">{{ labels.card }} {{ position }} / {{ total }}</p>
+      {% if audio_url %}
+        <audio class="word-listen-player" controls preload="metadata" aria-label="{{ listen.audio }}" src="{{ audio_url }}"></audio>
+      {% elif not answered %}
+        <p class="muted">{{ listen.unavailable }}</p>
+      {% endif %}
+      {% if answered %}
+        <div class="word-listen-feedback" role="status">
+          <h3>{% if correct %}{{ listen.correct }}{% else %}{{ listen.incorrect }}{% endif %}</h3>
+          <p><strong lang="{{ word_language }}">{{ front }}</strong></p>
+          {% if not correct %}<p class="muted">{{ chosen }}</p>{% endif %}
+          <p>{{ listen.meaning }}: <strong>{{ meaning }}</strong></p>
+        </div>
+        <a class="primary-button" data-deck-next href="{{ next_url }}">{% if position == total %}{{ labels.finish }}{% else %}{{ labels.next }}{% endif %}</a>
+      {% else %}
+        <details class="word-deck-reveal">
+          <summary>{{ listen.transcript }}</summary>
+          <p lang="{{ word_language }}">{{ front }}</p>
+        </details>
+        <form method="get" class="word-listen-form">
+          {% if position != 1 %}<input type="hidden" name="card" value="{{ position }}">{% endif %}
+          {% if from_today %}<input type="hidden" name="from" value="today">{% endif %}
+          <fieldset>
+            <legend>{{ listen.prompt }}</legend>
+            <div class="word-listen-choices">
+              {% for choice in choices %}<button class="compact-button secondary" type="submit" name="answer" value="{{ choice.id }}">{{ choice.text }}</button>{% endfor %}
+            </div>
+          </fieldset>
+        </form>
+      {% endif %}
+    {% endif %}
+  </section>
+  <div class="word-deck-actions">
+    {% if from_today and not finished %}<a class="compact-button secondary" href="{% url 'home' %}">{{ listen.today }}</a>{% endif %}
+    <a class="compact-button secondary" href="{{ catalog_url }}">{{ labels.catalog }}</a>
+  </div>
+</div>
+{% endblock %}

@@ -69,3 +69,47 @@
 .word-deck-list .practice-tile strong {
   overflow-wrap: anywhere;
 }
+
+.word-listen-player {
+  inline-size: 100%;
+  min-block-size: 44px;
+}
+
+.word-listen-form fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-inline-size: 0;
+}
+
+.word-listen-form legend {
+  margin-block-end: .6rem;
+  font-weight: 650;
+}
+
+.word-listen-choices,
+.word-listen-feedback {
+  display: grid;
+  gap: .45rem;
+}
+
+.word-listen-choices button {
+  justify-content: flex-start;
+  min-block-size: 44px;
+  max-inline-size: 100%;
+  white-space: normal;
+  text-align: start;
+  overflow-wrap: anywhere;
+}
+
+.word-listen-feedback {
+  padding: .8rem;
+  border: 1px solid var(--line);
+  border-radius: .9rem;
+  background: var(--surface-soft);
+}
+
+.word-listen-feedback > * {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
