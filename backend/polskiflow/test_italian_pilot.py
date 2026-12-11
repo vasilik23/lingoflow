@@ -1,7 +1,9 @@
 from datetime import date
 from unittest.mock import patch
 
+from django.contrib.staticfiles import finders
 from django.test import Client, TestCase, override_settings
+from django.templatetags.static import static
 from django.urls import reverse
 
 from polskiflow.auth import ACCESS_COOKIE, SupabaseUser
@@ -107,14 +109,14 @@ class ItalianPilotTests(TestCase):
         landing = owner.get(home)
         self.assertEqual(landing["X-Robots-Tag"], "noindex, nofollow")
         self.assertIn("no-store", landing["Cache-Control"])
-        self.assertContains(landing, "Готово: 0 / 26")
+        self.assertContains(landing, "Готово: 0 / 29")
         self.assertContains(landing, f'href="{first}"')
         self.assertEqual(owner.post(first, {"selected_index": 0}).status_code, 403)
         self.assertEqual(owner.get(first).status_code, 200)
         csrf = owner.cookies["csrftoken"].value
         posted = owner.post(first, {"csrfmiddlewaretoken": csrf, "selected_index": 0})
         self.assertContains(posted, f'data-next-course-lesson href="{second}"')
-        self.assertContains(owner.get(home), "Готово: 1 / 26")
+        self.assertContains(owner.get(home), "Готово: 1 / 29")
         self.reject_save = True
         payload = {"csrfmiddlewaretoken": csrf, "answer": "UN TE\u0300"}
         retry = owner.post(second, payload)
@@ -123,7 +125,7 @@ class ItalianPilotTests(TestCase):
         self.assertNotIn("reading-menu", self.rows)
         self.reject_save = False
         self.assertEqual(owner.post(second, payload).status_code, 200)
-        self.assertContains(owner.get(home), "Готово: 2 / 26")
+        self.assertContains(owner.get(home), "Готово: 2 / 29")
         self.assertEqual(self.rows["reading-menu"].due_on, None)
         self.assertEqual(self.owner.study_language, "es")
 
@@ -320,6 +322,40 @@ class ItalianPilotTests(TestCase):
                 self.assertContains(completed, "Урок завершён")
                 self.assertContains(owner.get(reverse("learning-history")), f'href="{dialogue}"', count=1)
         self.assertEqual(self.saved, [key for case in cases for key in case["keys"]])
+
+    def test_new_listening_exercises_play_both_speeds_and_save_only_correct_results(self):
+        owner = self.browser("owner")
+        self.select_course(owner, "it-pilot")
+        practice = owner.get(reverse("practice-hub"))
+        cases = (
+            ("directions", "destra", "sinistra", "Al semaforo giri a sinistra."),
+            ("hotel", "dieci", "7", "La colazione è dalle sette alle dieci."),
+            ("doctor", "oggi", "ieri", "Ho mal di testa da ieri."),
+        )
+        for topic, incorrect, answer, transcript in cases:
+            with self.subTest(topic=topic):
+                activity = f"{topic}-listening"
+                url = reverse("italian-pilot-activity", args=[activity])
+                self.assertContains(practice, f'href="{url}"')
+                opened = owner.get(url)
+                self.assertNotContains(opened, transcript)
+                for speed in ("normal", "slow"):
+                    asset = f"polskiflow/audio/italian/a1/{topic}-{speed}.mp3"
+                    self.assertTrue(finders.find(asset))
+                    self.assertContains(opened, f'aria-labelledby="package-audio-{speed}" src="{static(asset)}"')
+                token = {"csrfmiddlewaretoken": owner.cookies["csrftoken"].value}
+                wrong = owner.post(url, {**token, "answer": incorrect})
+                self.assertContains(wrong, "Попробовать снова")
+                self.assertContains(wrong, f'value="{incorrect}"')
+                self.assertNotContains(wrong, transcript)
+                self.assertNotIn(activity, self.rows)
+                correct = owner.post(url, {**token, "answer": answer})
+                self.assertContains(correct, transcript)
+                self.assertIn(activity, self.rows)
+        history = owner.get(reverse("learning-history"))
+        for topic, *_ in cases:
+            url = reverse("italian-pilot-activity", args=[f"{topic}-listening"])
+            self.assertContains(history, f'href="{url}"', count=1)
 
     def test_topic_check_is_optional_and_links_mistakes_without_saving(self):
         owner = self.browser("owner")
@@ -520,7 +556,7 @@ class ItalianPilotTests(TestCase):
         for lesson in italian_pilot_course().activities:
             self.rows[lesson] = StudyRow(lesson, completed_on=date(2026, 12, 10))
         home = reverse("italian-pilot-home")
-        self.assertContains(owner.get(home), "Готово: 26 / 26")
+        self.assertContains(owner.get(home), "Готово: 29 / 29")
         self.assertNotContains(owner.get(home), "data-study-today-primary")
         last = reverse("italian-pilot-activity", args=["cafe-phrase"])
         owner.get(last)
@@ -556,14 +592,14 @@ class ItalianPilotTests(TestCase):
             landing = other.get(home)
             self.assertContains(landing, "Ранний доступ")
             self.assertNotContains(landing, "Закрытый пилот")
-            self.assertContains(landing, "Готово: 0 / 26")
+            self.assertContains(landing, "Готово: 0 / 29")
             self.assertEqual(landing["X-Robots-Tag"], "noindex, nofollow")
             self.assertEqual(other.post(lesson, {"selected_index": 0}).status_code, 403)
             csrf = other.cookies["csrftoken"].value
             self.assertContains(other.post(lesson, {"selected_index": 0, "csrfmiddlewaretoken": csrf}),
                                 "data-next-course-lesson")
-            self.assertContains(other.get(home), "Готово: 1 / 26")
-            self.assertContains(self.browser("owner").get(home), "Готово: 0 / 26")
+            self.assertContains(other.get(home), "Готово: 1 / 29")
+            self.assertContains(self.browser("owner").get(home), "Готово: 0 / 29")
             self.assertEqual(self.other.study_language, "es")
             self.assertIsNone(registered_package("it-pilot"))
             with self.settings(STUDY_ACCOUNT_SYNC_ENABLED=False):
@@ -604,13 +640,13 @@ class ItalianPilotTests(TestCase):
 
         learn = owner.get(reverse("learn-hub"))
         self.assertContains(learn, '<h3 id="package-course-tasks-title">Задания</h3>', html=True, count=1)
-        self.assertContains(learn, "Готово: 0 / 26")
+        self.assertContains(learn, "Готово: 0 / 29")
         self.assertContains(learn, f'href="{second}"')
         practice = owner.get(reverse("practice-hub"))
         for key in ("cafe-listening", "cafe-phrase", "cafe-takeaway"):
             self.assertContains(practice, reverse("italian-pilot-activity", args=[key]))
         self.assertContains(practice, '<h3 id="package-course-tasks-title">Задания</h3>', html=True, count=1)
-        self.assertContains(practice, "Готово: 0 / 12")
+        self.assertContains(practice, "Готово: 0 / 15")
         self.assertNotContains(practice, f'href="{first}"')
         self.assertContains(owner.get(reverse("learning-history")), "Здесь появятся пройденные задания.")
         self.assertContains(owner.get(reverse("profile")), reverse("learning-history"))
@@ -623,7 +659,7 @@ class ItalianPilotTests(TestCase):
         })
         self.assertContains(complete, f'data-next-course-lesson href="{second}"')
         progress = owner.get(reverse("learning-history"))
-        self.assertContains(progress, "Готово: 1 / 26")
+        self.assertContains(progress, "Готово: 1 / 29")
         self.assertContains(progress, f'href="{first}"')
         self.assertNotContains(progress, f'href="{second}"')
         self.assertContains(owner.get(reverse("home")), f'data-study-today-primary href="{second}"')
@@ -637,7 +673,7 @@ class ItalianPilotTests(TestCase):
         with patch("polskiflow.spanish_pilot.spanish_study_state", return_value={}):
             self.assertNotContains(owner.get(reverse("home")), 'data-course-id="it-pilot"')
         self.assertRedirects(self.select_course(owner, "it-pilot"), reverse("home"), fetch_redirect_response=False)
-        self.assertContains(owner.get(reverse("learning-history")), "Готово: 1 / 26")
+        self.assertContains(owner.get(reverse("learning-history")), "Готово: 1 / 29")
 
     def test_inactive_course_deep_links_never_serve_foreign_content(self):
         owner = self.browser("owner")

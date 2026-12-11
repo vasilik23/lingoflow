@@ -62,7 +62,10 @@
           {"activity_id": "directions-museum-request", "source_id": "directions-museum-writing", "kind": "lesson", "mode": "quiz",
             "title": {"ru": "Спроси, где музей", "pl": "Zapytaj, gdzie jest muzeum", "en": "Ask where the museum is"}},
           {"activity_id": "directions-museum-dialogue", "source_id": "directions-museum-roleplay", "kind": "roleplay", "lesson_id": "directions-museum-request",
-            "title": {"ru": "Уточни дорогу до музея", "pl": "Dopytaj o drogę do muzeum", "en": "Check the directions to the museum"}}
+            "title": {"ru": "Уточни дорогу до музея", "pl": "Dopytaj o drogę do muzeum", "en": "Check the directions to the museum"}},
+          {"activity_id": "directions-listening", "source_id": "directions-listening-gap", "kind": "listening_gap", "lesson_id": "directions-museum-request",
+            "title": {"ru": "Услышь, куда повернуть", "pl": "Usłysz, w którą stronę skręcić", "en": "Listen for which way to turn"},
+            "audio": {"normal": "polskiflow/audio/italian/a1/directions-normal.mp3", "slow": "polskiflow/audio/italian/a1/directions-slow.mp3"}}
         ]
       }, {
         "id": "hotel",
@@ -75,7 +78,10 @@
           {"activity_id": "hotel-breakfast-request", "source_id": "hotel-breakfast-writing", "kind": "lesson", "mode": "quiz",
             "title": {"ru": "Спроси, во сколько завтрак", "pl": "Zapytaj, o której jest śniadanie", "en": "Ask what time breakfast is"}},
           {"activity_id": "hotel-check-in-dialogue", "source_id": "hotel-check-in-roleplay", "kind": "roleplay", "lesson_id": "hotel-breakfast-request",
-            "title": {"ru": "Заселись и уточни время завтрака", "pl": "Zamelduj się i zapytaj o śniadanie", "en": "Check in and ask about breakfast"}}
+            "title": {"ru": "Заселись и уточни время завтрака", "pl": "Zamelduj się i zapytaj o śniadanie", "en": "Check in and ask about breakfast"}},
+          {"activity_id": "hotel-listening", "source_id": "hotel-listening-gap", "kind": "listening_gap", "lesson_id": "hotel-breakfast-request",
+            "title": {"ru": "Услышь, когда начинается завтрак", "pl": "Usłysz, o której zaczyna się śniadanie", "en": "Listen for when breakfast starts"},
+            "audio": {"normal": "polskiflow/audio/italian/a1/hotel-normal.mp3", "slow": "polskiflow/audio/italian/a1/hotel-slow.mp3"}}
         ]
       }, {
         "id": "doctor",
@@ -88,7 +94,10 @@
           {"activity_id": "doctor-symptom-request", "source_id": "doctor-symptom-writing", "kind": "lesson", "mode": "quiz",
             "title": {"ru": "Скажи, с какого дня болит голова", "pl": "Powiedz, od kiedy boli cię głowa", "en": "Say when the headache started"}},
           {"activity_id": "doctor-symptom-dialogue", "source_id": "doctor-symptom-roleplay", "kind": "roleplay", "lesson_id": "doctor-symptom-request",
-            "title": {"ru": "Ответь на вопросы врача", "pl": "Odpowiedz na pytania lekarza", "en": "Answer the doctor’s questions"}}
+            "title": {"ru": "Ответь на вопросы врача", "pl": "Odpowiedz na pytania lekarza", "en": "Answer the doctor’s questions"}},
+          {"activity_id": "doctor-listening", "source_id": "doctor-listening-gap", "kind": "listening_gap", "lesson_id": "doctor-symptom-request",
+            "title": {"ru": "Услышь, когда появилась боль", "pl": "Usłysz, od kiedy boli głowa", "en": "Listen for when the headache started"},
+            "audio": {"normal": "polskiflow/audio/italian/a1/doctor-normal.mp3", "slow": "polskiflow/audio/italian/a1/doctor-slow.mp3"}}
         ]
       }]
     }]
@@ -108,6 +117,27 @@
     }
   },
   "web_text": {
+    "directions-listening-gap": {
+      "prompt": {"ru": "Послушай и впиши пропущенное направление по-итальянски.", "pl": "Posłuchaj i wpisz po włosku brakujące słowo określające kierunek.", "en": "Listen and type the missing direction word in Italian."},
+      "gap": ["Al semaforo giri a ", "."],
+      "answers": ["sinistra"],
+      "retry": {"ru": "Послушай конец фразы ещё раз. Можно включить медленный темп.", "pl": "Posłuchaj jeszcze raz końca zdania. Możesz włączyć wolne tempo.", "en": "Listen again to the end of the sentence. Try the slower recording."},
+      "explanation": {"ru": "Al semaforo giri a sinistra. У светофора поверните налево.", "pl": "Al semaforo giri a sinistra. Przy światłach proszę skręcić w lewo.", "en": "Al semaforo giri a sinistra. Turn left at the traffic lights."}
+    },
+    "hotel-listening-gap": {
+      "prompt": {"ru": "Послушай и напиши, со скольких завтрак. Подойдёт цифра или слово по-итальянски.", "pl": "Posłuchaj i wpisz, od której jest śniadanie. Użyj cyfry albo włoskiego słowa.", "en": "Listen and type when breakfast starts. Use a digit or the Italian word."},
+      "gap": ["La colazione è dalle ", " alle dieci."],
+      "answers": ["sette", "7"],
+      "retry": {"ru": "Послушай число сразу после dalle. Можно включить медленный темп.", "pl": "Posłuchaj liczby zaraz po dalle. Możesz włączyć wolne tempo.", "en": "Listen for the number after dalle. Try the slower recording."},
+      "explanation": {"ru": "La colazione è dalle sette alle dieci. Завтрак с семи до десяти.", "pl": "La colazione è dalle sette alle dieci. Śniadanie jest od siódmej do dziesiątej.", "en": "La colazione è dalle sette alle dieci. Breakfast is from seven to ten."}
+    },
+    "doctor-listening-gap": {
+      "prompt": {"ru": "Послушай и впиши пропущенное слово по-итальянски. Оно показывает, когда появилась боль.", "pl": "Posłuchaj i wpisz po włosku brakujące słowo. Określa, od kiedy boli głowa.", "en": "Listen and type the missing Italian word that tells you when the headache started."},
+      "gap": ["Ho mal di testa da ", "."],
+      "answers": ["ieri"],
+      "retry": {"ru": "Послушай последнее слово после da. Можно включить медленный темп.", "pl": "Posłuchaj ostatniego słowa po da. Możesz włączyć wolne tempo.", "en": "Listen for the last word after da. Try the slower recording."},
+      "explanation": {"ru": "Ho mal di testa da ieri. У меня болит голова со вчерашнего дня.", "pl": "Ho mal di testa da ieri. Od wczoraj boli mnie głowa.", "en": "Ho mal di testa da ieri. I’ve had a headache since yesterday."}
+    },
     "hotel-reading": {
       "paragraphs": ["Sara arriva all’hotel la sera. Ha una prenotazione per due notti. Alla reception dice il suo nome e mostra un documento.", "La sua camera è al secondo piano. La colazione è dalle sette alle dieci, al piano terra."],
       "prompt": {"ru": "Со скольких начинается завтрак? Напиши только цифру или число по-итальянски.", "pl": "Od której jest śniadanie? Podaj tylko cyfrę lub liczbę po włosku.", "en": "What time does breakfast start? Write only the digit or the number in Italian."},
