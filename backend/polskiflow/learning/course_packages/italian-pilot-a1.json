@@ -32,7 +32,11 @@
         "title": {"ru": "Вокзал", "pl": "Dworzec", "en": "Train station"},
         "activities": [
           {"activity_id": "reading-station", "source_id": "station-reading", "kind": "reading",
-            "title": {"ru": "Поезд во Флоренцию", "pl": "Pociąg do Florencji", "en": "The train to Florence"}}
+            "title": {"ru": "Поезд во Флоренцию", "pl": "Pociąg do Florencji", "en": "The train to Florence"}},
+          {"activity_id": "station-ticket-phrase", "source_id": "station-ticket-request", "kind": "lesson", "mode": "quiz",
+            "title": {"ru": "Попроси билет до Флоренции", "pl": "Poproś o bilet do Florencji", "en": "Ask for a ticket to Florence"}},
+          {"activity_id": "station-ticket-dialogue", "source_id": "station-ticket-roleplay", "kind": "roleplay", "lesson_id": "station-ticket-phrase",
+            "title": {"ru": "Билет в одну сторону", "pl": "Bilet w jedną stronę", "en": "A one-way ticket"}}
         ]
       }]
     }]
@@ -63,6 +67,11 @@
       "prompt": {"ru": "С какого пути отправляется поезд Джулии? Напиши только номер цифрой или словом по-итальянски.", "pl": "Z którego toru odjeżdża pociąg Giulii? Podaj tylko numer cyfrą lub słownie po włosku.", "en": "Which platform does Giulia’s train leave from? Write only the number, as a digit or in Italian."},
       "answers": ["3", "tre", "binario 3", "binario tre"],
       "explanation": {"ru": "На табло написано «Firenze, binario 3»: Флоренция, путь 3.", "pl": "Na tablicy jest napis „Firenze, binario 3”: Florencja, tor 3.", "en": "The departure board says ‘Firenze, binario 3’: Florence, platform 3."}
+    },
+    "station-ticket-request": {
+      "prompt": {"ru": "Напиши по-итальянски: «Один билет до Флоренции, пожалуйста».", "pl": "Napisz po włosku: „Poproszę jeden bilet do Florencji”.", "en": "Write in Italian: ‘One ticket to Florence, please.’"},
+      "answers": ["Un biglietto per Firenze, per favore", "Un biglietto per Firenze per favore", "Vorrei un biglietto per Firenze, per favore", "Vorrei un biglietto per Firenze per favore", "Per favore, un biglietto per Firenze", "Per favore un biglietto per Firenze", "Un biglietto per Firenze, per favore.", "Vorrei un biglietto per Firenze, per favore."],
+      "explanation": {"ru": "Un biglietto per Firenze, per favore. В билете направление передаётся через per: per Firenze.", "pl": "Un biglietto per Firenze, per favore. Przy kierunku podróży używamy per: per Firenze.", "en": "Un biglietto per Firenze, per favore. Use per before the destination: per Firenze."}
     },
     "sample-order": {
       "prompt": {"ru": "Как по-итальянски попросить кофе и сказать «пожалуйста»?", "pl": "Jak poprosisz po włosku o kawę i powiesz «proszę»?", "en": "How do you ask for a coffee and say ‘please’ in Italian?"},
@@ -110,6 +119,36 @@
       "results": {
         "miss": {"ru": "Сверься с задачей: caffè — кофе, da portare via — с собой.", "pl": "Wróć do celu: caffè to kawa, a da portare via oznacza „na wynos”.", "en": "Check the goal: caffè is coffee; da portare via means ‘to go.’"},
         "success": {"ru": "Кофе заказан. Da portare via означает «с собой».", "pl": "Kawa zamówiona. Da portare via oznacza „na wynos”.", "en": "Coffee ordered. Da portare via means ‘to go.’"}
+      }
+    },
+    "station-ticket-roleplay": {
+      "prompt": {"ru": "Купи в кассе один билет до Флоренции на сегодня, только в одну сторону.", "pl": "Kup w kasie jeden bilet do Florencji na dzisiaj, tylko w jedną stronę.", "en": "At the ticket counter, buy one one-way ticket to Florence for today."},
+      "nodes": {
+        "start": {"line": "Buongiorno! Mi dica.", "choices": [
+          {"label": "Un biglietto per Roma, per favore.", "target": "wrong-city"},
+          {"label": "Un biglietto per Firenze, per favore.", "target": "direction"},
+          {"label": "Vorrei un biglietto per Firenze, per favore.", "target": "return-question"}
+        ]},
+        "direction": {"line": "Solo andata o andata e ritorno?", "choices": [
+          {"label": "Solo andata, grazie.", "target": "date"},
+          {"label": "Andata e ritorno, grazie.", "target": "wrong-direction"}
+        ]},
+        "return-question": {"line": "Le serve anche il ritorno?", "choices": [
+          {"label": "Sì, andata e ritorno.", "target": "wrong-direction"},
+          {"label": "No, solo andata, grazie.", "target": "date"}
+        ]},
+        "date": {"line": "Per oggi o per domani?", "choices": [
+          {"label": "Per domani, grazie.", "target": "wrong-date"},
+          {"label": "Per oggi, grazie.", "target": "done"}
+        ]},
+        "wrong-city": {"line": "Per Roma? Non per Firenze?", "choices": [], "result": "miss"},
+        "wrong-direction": {"line": "Anche il ritorno?", "choices": [], "result": "miss"},
+        "wrong-date": {"line": "Per domani, non per oggi?", "choices": [], "result": "miss"},
+        "done": {"line": "Ecco il biglietto: Firenze, solo andata, per oggi.", "choices": [], "result": "success"}
+      },
+      "results": {
+        "miss": {"ru": "Сверься с задачей: Firenze — Флоренция, solo andata — в одну сторону, oggi — сегодня.", "pl": "Sprawdź cel: Firenze to Florencja, solo andata to w jedną stronę, oggi to dzisiaj.", "en": "Check the goal: Firenze is Florence, solo andata is one-way, and oggi is today."},
+        "success": {"ru": "Билет до Флоренции на сегодня куплен. Solo andata — в одну сторону, andata e ritorno — туда и обратно.", "pl": "Masz bilet do Florencji na dzisiaj. Solo andata to w jedną stronę, andata e ritorno to w obie strony.", "en": "You have a ticket to Florence for today. Solo andata is one-way; andata e ritorno is a return ticket."}
       }
     }
   }
