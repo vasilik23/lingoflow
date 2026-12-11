@@ -61,7 +61,7 @@ def _listen_url(course, level, topic, *, pos=1, from_today=False, writing=False,
 
 
 def _daily_batches(total):
-    return tuple(range(start, min(start + _DAILY_SIZE, total) + 1)
+    return tuple(range(start, min(start + _DAILY_SIZE, total + 1))
                  for start in range(1, total + 1, _DAILY_SIZE))
 
 

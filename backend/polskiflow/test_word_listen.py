@@ -1,4 +1,5 @@
 from datetime import date, timedelta
+from html import escape
 import json
 from urllib.parse import parse_qs, urlsplit
 from unittest.mock import patch
@@ -90,7 +91,7 @@ class WordListenTests(TestCase):
             self.assertContains(response, 'data-daily-word-training', count=1)
             url = daily_word_training(course, preferred)["url"]
             self.assertIn(f"/{course}/{level}/", url)
-            self.assertContains(response, f'href="{url}"')
+            self.assertContains(response, f'href="{escape(url)}"')
             self.assertContains(response, "5 слов")
             entry = self.client.get(url)
             self.assertContains(entry, 'name="answer"', count=4)
@@ -137,7 +138,7 @@ class WordListenTests(TestCase):
                 self.assertContains(self.client.get(path), "Карточка 1 / 10")
                 for invalid in ("?batch=1", "?from=today&batch=0", "?from=today&batch=3",
                                 "?from=today&batch=1&card=7"):
-                    self.assertEqual(self.client.get(path + invalid).status_code, 404)
+                    self.assertEqual(self.client.get(path + invalid).status_code, 404, invalid)
 
     def test_writing_route_prefers_a_translation_and_keeps_today_context(self):
         for course, ui, target, answer in (
