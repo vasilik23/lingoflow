@@ -291,9 +291,13 @@ class ItalianPilotTests(TestCase):
         self.assertNotContains(opened, "Верный ответ")
         self.assertNotContains(opened, "Что стоит повторить")
         token = {"csrfmiddlewaretoken": owner.cookies["csrftoken"].value}
-        self.assertEqual(owner.post(url, {"q1": "1", "q2": "0", "q3": "2"}).status_code, 403)
+        self.assertEqual(owner.post(url, {"q1": "1", "q2": "0", "q3": "2", "q4": "1"}).status_code, 403)
 
-        for invalid in ({"q1": "1", "q2": "7"}, {"q1": "1", "q2": ["0", "2"], "q3": "2"}):
+        for invalid in (
+            {"q1": "1", "q2": "0", "q3": "2"},
+            {"q1": "1", "q2": "0", "q3": "2", "q4": "7"},
+            {"q1": "1", "q2": ["0", "2"], "q3": "2", "q4": "1"},
+        ):
             with self.subTest(invalid=invalid):
                 response = owner.post(url, {**token, **invalid})
                 self.assertContains(response, "Выбери один ответ в каждом вопросе", status_code=400)
@@ -301,19 +305,22 @@ class ItalianPilotTests(TestCase):
                 self.assertNotContains(response, "data-it-check-score", status_code=400)
                 self.assertNotContains(response, "Верный ответ", status_code=400)
 
-        mixed = owner.post(url, {**token, "q1": "1", "q2": "1", "q3": "2"})
-        self.assertContains(mixed, "Твой результат: 2 / 3")
+        mixed = owner.post(url, {**token, "q1": "1", "q2": "1", "q3": "2", "q4": "0"})
+        self.assertContains(mixed, "Твой результат: 2 / 4")
         expected = reverse("italian-pilot-activity", args=["station-ticket-dialogue"])
         self.assertContains(mixed, f'href="{expected}"')
         self.assertContains(mixed, "Un biglietto per Bologna, solo andata.")
         self.assertNotContains(mixed, reverse("italian-pilot-activity", args=["market-apples-dialogue"]))
-        correct = owner.post(url, {**token, "q1": "1", "q2": "0", "q3": "2"})
-        self.assertContains(correct, "Твой результат: 3 / 3")
+        directions = reverse("italian-pilot-activity", args=["directions-museum-dialogue"])
+        self.assertContains(mixed, f'href="{directions}"')
+        self.assertContains(mixed, "Al semaforo giro a destra, giusto?")
+        correct = owner.post(url, {**token, "q1": "1", "q2": "0", "q3": "2", "q4": "1"})
+        self.assertContains(correct, "Твой результат: 4 / 4")
         self.assertNotContains(correct, "Что стоит повторить")
         self.assertContains(correct, "Пройти ещё раз")
-        wrong = owner.post(url, {**token, "q1": "0", "q2": "1", "q3": "1"})
-        self.assertContains(wrong, "Твой результат: 0 / 3")
-        self.assertEqual(wrong.content.count(b'class="package-dialogue-feedback package-check-mistake"'), 3)
+        wrong = owner.post(url, {**token, "q1": "0", "q2": "1", "q3": "1", "q4": "2"})
+        self.assertContains(wrong, "Твой результат: 0 / 4")
+        self.assertEqual(wrong.content.count(b'class="package-dialogue-feedback package-check-mistake"'), 4)
         self.assertNotContains(owner.get(url), "data-it-check-score")
         self.assertEqual(self.saved, [])
         self.assertFalse(self.rows)
