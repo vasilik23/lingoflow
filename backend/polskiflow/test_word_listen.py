@@ -200,6 +200,43 @@ class WordListenTests(TestCase):
         self.signin("pl")
         self.assertEqual(self.client.get(url).status_code, 404)
 
+    def test_today_typed_round_scores_eat_in_alias_and_only_retries_takeout(self):
+        for course in COURSE_COLUMNS:
+            self.signin(course)
+            path = reverse("word-listen", args=(course, "a1", "cafe"))
+            start = path + "?from=today&batch=2"
+            for eat_in_answer, expected_score in (("На месте!", 5), ("на вынос", 4)):
+                with self.subTest(course=course, answer=eat_in_answer):
+                    url = self.client.get(start).context["write_url"]
+                    for answer in ("бутерброд", "апельсиновый сок", "на вынос", eat_in_answer, "я бы хотела"):
+                        submitted = self.client.post(url, {"translation": answer, "intent": "check"})
+                        self.assertEqual(submitted.status_code, 200)
+                        url = submitted.context["next_url"]
+                    end = self.client.get(url)
+                    self.assertContains(end, f"<strong>{expected_score} / 5</strong>")
+                    if expected_score == 5:
+                        self.assertNotContains(end, "data-deck-retry")
+                        continue
+                    self.assertContains(end, "Повторить ошибки")
+                    retry = end.context["round_retry_url"]
+                    page = self.client.get(retry)
+                    self.assertContains(page, "Карточка 1 / 1")
+                    self.assertEqual(page.context["audio_url"], _audio(course, "a1", "cafe", 9))
+                    result = self.client.post(retry, {"translation": "здесь", "intent": "check"})
+                    self.assertTrue(result.context["correct"])
+                    self.assertContains(self.client.get(result.context["next_url"]), "<strong>1 / 1</strong>")
+
+    def test_common_brief_translations_keep_the_original_meaning(self):
+        for candidate, gloss, matches in (
+            ("коммунальные платежи", "платежи за коммунальные услуги", True),
+            ("коммунальные услуги", "платежи за коммунальные услуги", False),
+            ("обратная связь", "обратная связь по работе", True),
+            ("инструкция", "обратная связь по работе", False),
+            ("на месте", "с собой", False),
+        ):
+            with self.subTest(candidate=candidate, gloss=gloss):
+                self.assertEqual(matches_translation(candidate, gloss, "ru"), matches)
+
     def test_writing_accepts_known_aliases_compares_unknown_and_checks_input(self):
         self.signin("es")
         url = reverse("word-listen", args=("es", "a2", "shopping")) + "?mode=write"
