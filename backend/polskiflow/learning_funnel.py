@@ -10,10 +10,11 @@ from django.http import HttpResponse
 from django.views.decorators.http import require_POST
 
 from polskiflow.beta_metrics import service_headers
+from polskiflow.italian_pilot import ITALIAN_PILOT_ID
 from polskiflow.supabase_http import supabase_urlopen as urlopen
 
 
-_COURSES = frozenset({"pl", "es"})
+_COURSES = frozenset({"pl", "es", ITALIAN_PILOT_ID})
 _LESSON_EVENTS = frozenset({"lesson_open", "audio_play", "lesson_complete"})
 _LESSON_SLUG = re.compile(r"[a-z0-9][a-z0-9-]{0,63}")
 
@@ -69,8 +70,12 @@ def observe(request):
     event, language, lesson = data["event"], data["language"], data["lesson"]
     if not all(isinstance(value, str) for value in (event, language, lesson)) or language not in _COURSES:
         return HttpResponse(status=400)
+    if language == ITALIAN_PILOT_ID and not _italian_browser_event(request, user, event, lesson):
+        return HttpResponse(status=400)
     if event == "today_open" and not lesson:
         ok = count(event, language)
+    elif language == ITALIAN_PILOT_ID:
+        ok = count(event, language, lesson)
     elif event in ("lesson_open", "audio_play") and lesson:
         from polskiflow.content import task
         from polskiflow.spanish_lessons import BY_ID
@@ -81,3 +86,12 @@ def observe(request):
     else:
         return HttpResponse(status=400)
     return HttpResponse(status=204 if ok else 503)
+
+
+def _italian_browser_event(request, user, event, activity_id):
+    from polskiflow.italian_pilot import italian_pilot_allowed, italian_pilot_course, italian_web_selected
+
+    if event == "today_open":
+        return not activity_id and italian_web_selected(request)
+    return (event == "lesson_open" and italian_pilot_allowed(user)
+            and activity_id in italian_pilot_course().activities)

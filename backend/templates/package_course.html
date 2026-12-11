@@ -8,6 +8,10 @@
 {% block title %}{{ course.localized_title }} · LingoFlow{% endblock %}
 {% block toolbar_title %}<h1>{% if surface == 'today' %}{% translate "Сегодня" %}{% elif surface == 'practice' %}{% translate "Практика" %}{% elif surface == 'progress' %}{% translate "Прогресс" %}{% else %}{% translate "Учиться" %}{% endif %}</h1>{% endblock %}
 {% block content %}
+{% if learning_funnel_enabled and pilot and not unavailable and request.method == 'GET' %}
+  {% if surface == 'today' %}<span hidden data-learning-event="today_open" data-learning-language="{{ course.id }}"></span>
+  {% elif lesson %}<span hidden data-learning-event="lesson_open" data-learning-language="{{ course.id }}" data-learning-lesson="{{ lesson.activity.activity_id }}" data-learning-skip-audio></span>{% endif %}
+{% endif %}
 {% if surface == "progress" %}{% include "partials/account_navigation.html" with active="progress" %}{% endif %}
 <div class="lesson-shell" data-course-id="{{ course.id }}">
   <section class="card lesson-workspace">

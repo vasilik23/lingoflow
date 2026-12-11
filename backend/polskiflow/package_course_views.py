@@ -16,7 +16,7 @@ from polskiflow.domain.dialogue_flow import InvalidDialogueChoice
 from polskiflow.domain.today_activity import lesson_activity
 from polskiflow.italian_checkpoint import italian_checkpoint_title
 from polskiflow.italian_phrase_cards import PHRASES, phrase_controls, scheduled_phrases
-from polskiflow.italian_pilot import italian_pilot_allowed, italian_pilot_copy, italian_pilot_course, italian_web_selected
+from polskiflow.italian_pilot import ITALIAN_PILOT_ID, italian_pilot_allowed, italian_pilot_copy, italian_pilot_course, italian_web_selected
 from polskiflow.package_activity_streak import italian_activity_streak
 from polskiflow.package_courses import WEB_DIALOGUE_LIMIT, registered_package
 from polskiflow.study_review_store import finish_study_lesson, load_study_rows
@@ -45,7 +45,12 @@ def _save_completion(request, course, activity_id):
     row = finish_study_lesson(*_key(request, course), activity_id, timezone.localdate()) if (
         settings.STUDY_ACCOUNT_SYNC_ENABLED
     ) else None
-    return row is not None and row.completed_on is not None and row.lesson_id == activity_id
+    saved = row is not None and row.completed_on is not None and row.lesson_id == activity_id
+    if course.id == ITALIAN_PILOT_ID:
+        from polskiflow.learning_funnel import observe_lesson_completion
+
+        observe_lesson_completion(course.id, activity_id, acknowledged=saved)
+    return saved
 
 
 def _next_web_lesson(course, activity_id, rows, *, pilot):
