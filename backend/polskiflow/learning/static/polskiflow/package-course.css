@@ -84,3 +84,6 @@
 .package-check-mistake > h4 {
   margin: 0;
 }
+.package-topic { scroll-margin-block-start: 5rem; }
+.package-topic-goal { margin: 0 0 .75rem; }
+.package-topic-back { margin-block-end: .75rem; }
