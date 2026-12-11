@@ -45,7 +45,11 @@ class SpanishMistakesTests(TestCase):
             self.assertContains(today, "data-study-mistakes")
             self.assertContains(today, "Работа над ошибками · 1")
 
-            practice = self.client.get("/practice/")
+            drills = self.client.get("/practice/")
+            self.assertNotContains(drills, "data-spanish-practice-mistakes")
+            practice = self.client.get("/practice/?view=reviews")
+            self.assertNotContains(practice, "data-practice-pairs-link")
+            self.assertNotContains(practice, "data-practice-shadowing-link")
             self.assertEqual(practice.status_code, 200)
             self.assertContains(practice, "data-spanish-practice-mistakes")
             self.assertContains(practice, "Работа над ошибками · 1")

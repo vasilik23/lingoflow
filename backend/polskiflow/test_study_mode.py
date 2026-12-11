@@ -100,7 +100,7 @@ class StudyModeTests(TestCase):
             (PL_USER, "learn-hub", 'href="/learn/es/reading/"'),
             (ES_USER, "practice-hub", 'id="spanish-interactive"'),
             (PL_USER, "spanish-reading-library", 'lang="es"'),
-            (PL_USER, "profile", 'id="spanish-level-setting"'),
+            (PL_USER, "system-settings", 'id="spanish-level-setting"'),
             (PL_USER, "course", "Это материал польского курса"),
         ):
             with self.subTest(route=route):

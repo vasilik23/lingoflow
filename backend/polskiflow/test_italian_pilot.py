@@ -76,13 +76,14 @@ class ItalianPilotTests(TestCase):
         }).status_code, 404)
         self.assertEqual(self.saved, [])
 
-    def test_profile_offers_one_course_setting_in_polish_and_spanish(self):
+    def test_settings_offers_one_course_setting_in_polish_and_spanish(self):
         with patch("polskiflow.spanish_pilot.spanish_study_state", return_value={}):
             for course in ("pl", "es"):
                 with self.subTest(course=course):
                     self.token_users["owner"] = SupabaseUser(_OWNER, "owner@example.test", study_language=course)
                     browser = self.browser("owner")
-                    page = browser.get(reverse("profile"))
+                    self.assertNotContains(browser.get(reverse("profile")), "study-course-setting")
+                    page = browser.get(reverse("system-settings"))
                     self.assertContains(page, 'study-course-setting" href="/profile/study-language/"', count=1)
                     self.assertNotContains(page, reverse("italian-pilot-home"))
                     picker = browser.get(reverse("study-language-preferences"))
@@ -650,10 +651,10 @@ class ItalianPilotTests(TestCase):
             "study_language": code, "csrfmiddlewaretoken": browser.cookies["csrftoken"].value,
         })
 
-    def test_select_from_profile_then_advance_across_italian_sections(self):
+    def test_select_from_settings_then_advance_across_italian_sections(self):
         owner = self.browser("owner")
         with patch("polskiflow.spanish_pilot.spanish_study_state", return_value={}):
-            self.assertContains(owner.get(reverse("profile")), reverse("study-language-preferences"))
+            self.assertContains(owner.get(reverse("system-settings")), reverse("study-language-preferences"))
         with patch("polskiflow.auth_views.update_study_language") as update:
             selected = self.select_course(owner, "it-pilot")
             self.assertRedirects(selected, reverse("home"), fetch_redirect_response=False)
@@ -680,8 +681,9 @@ class ItalianPilotTests(TestCase):
         practice = owner.get(reverse("practice-hub"))
         for key in ("cafe-listening", "cafe-phrase", "cafe-takeaway"):
             self.assertContains(practice, reverse("italian-pilot-activity", args=[key]))
-        self.assertContains(practice, '<h3 id="package-course-tasks-title">Задания</h3>', html=True, count=1)
-        self.assertContains(practice, "Готово: 0 / 23")
+        self.assertContains(practice, '<details class="exercise-support package-course-tasks">', count=1)
+        self.assertContains(practice, "<summary>Задания</summary>", html=True, count=1)
+        self.assertNotContains(practice, "Готово: 0 / 23")
         self.assertNotContains(practice, f'href="{first}"')
         self.assertContains(owner.get(reverse("learning-history")), "Здесь появятся пройденные задания.")
         self.assertContains(owner.get(reverse("profile")), reverse("learning-history"))

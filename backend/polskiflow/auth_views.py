@@ -990,7 +990,7 @@ def practice_hub(request: HttpRequest) -> HttpResponse:
         response = redirect("practice-hub")
         response["Cache-Control"] = "private, no-store"
         if not persist_practice_topics(response, request, exclude_remote_work=request.POST.get("exclude_remote_work") == "on"):
-            return _no_store(redirect('/profile/?practice_sync_error=1'))
+            return _no_store(redirect(f"{reverse('system-settings')}?practice_sync_error=1#practice-topics-settings"))
         return response
     excluded_topics = excluded_practice_topics(request)
     account = (request.supabase_access_token, request.supabase_user.id)
@@ -1186,11 +1186,21 @@ def onboarding(request: HttpRequest) -> HttpResponse:
 @require_http_methods(["GET", "POST"])
 def profile(request: HttpRequest, section: str = "profile") -> HttpResponse:
     web_course = study_mode.active_web_code(request)
-    if section == "profile" and web_course != "pl":
+    if section == "profile" and request.method == "GET" and web_course == "pl":
+        old_next = _safe_profile_next(request)
+        if old_next:
+            return _no_store(redirect(f"{reverse('system-settings')}?{urlencode({'next': old_next})}#profile-course-level"))
+    if web_course != "pl":
         from polskiflow.spanish_level import SPANISH_LEVELS, set_spanish_level_receipt, spanish_level_preference
 
+        if section == "profile" and request.method == "GET":
+            if request.GET.get("spanish_level_saved") == "1" and web_course == "es":
+                return _no_store(redirect(reverse("system-settings") + "?spanish_level_saved=1#spanish-level-setting"))
+            return _no_store(render(request, "study_account_profile.html", {
+                "profile_course_level": spanish_level_preference(request) if web_course == "es" else "",
+            }))
+
         is_spanish = web_course == "es"
-        study_state = None
         level = spanish_level_preference(request) if is_spanish else ""
         error = ""
         status = 200
@@ -1206,32 +1216,36 @@ def profile(request: HttpRequest, section: str = "profile") -> HttpResponse:
                 except SupabaseAuthError:
                     error, status = "error", 503
                 else:
-                    response = redirect(reverse("profile") + "?spanish_level_saved=1#spanish-level-setting")
+                    response = redirect(reverse("system-settings") + "?spanish_level_saved=1#spanish-level-setting")
                     set_spanish_level_receipt(response, request, level)
                     return _no_store(response)
-        if is_spanish:
-            from polskiflow.spanish_pilot import spanish_study_state
-            study_state = spanish_study_state(request)
-        return _no_store(render(request, "study_account_profile.html", {
-            "study_choice": study_mode.preference_context(request, web=True),
-            "study_state": study_state,
+        return _no_store(render(request, "settings.html", {
+            "settings_course_level": level,
             "spanish_levels": SPANISH_LEVELS if is_spanish else (),
             "spanish_level": level,
             "spanish_level_error": error,
             "spanish_level_saved": request.method == "GET" and request.GET.get("spanish_level_saved") == "1",
+            "interface_language_override": request.COOKIES.get(settings.LANGUAGE_COOKIE_NAME),
         }, status=status))
-    if section == "profile" and request.method == "POST" and request.POST.get("form_action") == "spanish_level":
+    form_action = request.POST.get("form_action") if request.method == "POST" else None
+    if form_action == "spanish_level":
         return _no_store(HttpResponse(status=409))
     if section == "settings" and request.method == "POST":
-        settings_action = request.POST.get("form_action")
-        if settings_action == "restore_practice_topics":
-            if web_course != "pl":
-                return _no_store(HttpResponse(status=409))
+        if form_action == "restore_practice_topics":
             response = redirect("system-settings")
             if not persist_practice_topics(response, request, exclude_remote_work=False):
                 return _no_store(redirect(f"{reverse('system-settings')}?practice_sync_error=1#practice-topics-settings"))
             return _no_store(response)
-        if settings_action != "reminders":
+        if form_action == "polish_exam_goal":
+            value = request.POST.get("polish_exam_goal")
+            if value not in {"on", "off"}:
+                return _no_store(HttpResponse(status=400))
+            try:
+                update_polish_exam_goal(request.supabase_access_token, value == "on")
+            except SupabaseAuthError:
+                return _no_store(redirect(reverse("system-settings") + "?exam_goal_error=1#exam-preference"))
+            return _no_store(redirect(reverse("system-settings") + "#exam-preference"))
+        if form_action not in {"profile", "reminders"}:
             return HttpResponseNotAllowed(["GET", "POST"])
     fallback_name = (request.supabase_user.email or "ученик").split("@", 1)[0]
     dashboard = load_dashboard_progress(
@@ -1249,12 +1263,15 @@ def profile(request: HttpRequest, section: str = "profile") -> HttpResponse:
     profile_error = ""
     excluded_topics = excluded_practice_topics(request)
     practice_sync_available = request._practice_preferences is not None
-    if request.GET.get('practice_sync_error') == '1':
-        profile_error = 'Не удалось сохранить темы практики. Попробуй ещё раз.'
-    reminder_preferences = load_reminder_preferences(
+    practice_topics_error = (
+        "Не удалось сохранить темы практики. Попробуй ещё раз."
+        if request.GET.get("practice_sync_error") == "1" else ""
+    )
+    show_settings = section == "settings" or request.method == "POST"
+    reminder_preferences = (load_reminder_preferences(
         request.supabase_access_token,
         request.supabase_user.id,
-    )
+    ) if show_settings else None)
     reminder_available = reminder_preferences is not None
     if reminder_preferences is None:
         reminder_preferences = {
@@ -1264,8 +1281,7 @@ def profile(request: HttpRequest, section: str = "profile") -> HttpResponse:
         }
     reminder_message = ""
     reminder_error = ""
-    return_next = _safe_profile_next(request) if section == "profile" else ""
-    form_action = request.POST.get("form_action") if request.method == "POST" else None
+    return_next = _safe_profile_next(request) if show_settings else ""
     if request.method == "POST" and form_action == "reminders":
         reminder_time = request.POST.get("reminder_time", "")
         try:
@@ -1289,7 +1305,7 @@ def profile(request: HttpRequest, section: str = "profile") -> HttpResponse:
                 reminder_available = True
             else:
                 reminder_error = "Не удалось сохранить настройки напоминаний. Попробуйте ещё раз."
-    elif request.method == "POST" and section == "profile":
+    elif request.method == "POST" and (form_action == "profile" or section == "profile"):
         profile_form = {
             "display_name": request.POST.get("display_name", "").strip(),
             "level": request.POST.get("level", "").upper(),
@@ -1333,14 +1349,14 @@ def profile(request: HttpRequest, section: str = "profile") -> HttpResponse:
                     profile_error = 'Профиль сохранён, но темы практики не синхронизированы. Попробуй ещё раз.'
         else:
             profile_error = "Не удалось сохранить профиль. Попробуйте ещё раз."
-    if profile_message and not profile_error and return_next and section == "profile":
+    if profile_message and not profile_error and return_next:
         response = _no_store(redirect(return_next))
         if request.POST.get("practice_topics_present") == "1":
             set_practice_topics(response, request, exclude_remote_work=request.POST.get("exclude_remote_work") == "on")
-        return response
+        return _no_store(response)
     response = render(
         request,
-        "settings.html" if section == "settings" or form_action == "reminders" else "profile.html",
+        "settings.html" if show_settings else "profile.html",
         {
             "dashboard": dashboard,
             "email": request.supabase_user.email or "Email не указан",
@@ -1352,6 +1368,10 @@ def profile(request: HttpRequest, section: str = "profile") -> HttpResponse:
             "practice_sync_available": practice_sync_available,
             "profile_message": profile_message,
             "profile_error": profile_error,
+            "practice_topics_error": practice_topics_error,
+            "settings_course_level": profile_form["level"],
+            "polish_exam_goal": request.supabase_user.polish_exam_goal,
+            "polish_exam_goal_error": request.GET.get("exam_goal_error") == "1",
             "reminder_preferences": reminder_preferences,
             "reminder_available": reminder_available,
             "reminder_message": reminder_message,
@@ -1361,7 +1381,7 @@ def profile(request: HttpRequest, section: str = "profile") -> HttpResponse:
     )
     if profile_message and request.POST.get("practice_topics_present") == "1":
         set_practice_topics(response, request, exclude_remote_work=request.POST.get("exclude_remote_work") == "on")
-    return response
+    return _no_store(response)
 
 
 def sources(request: HttpRequest) -> HttpResponse:

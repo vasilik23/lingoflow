@@ -208,7 +208,7 @@ class ReadingViewsTests(TestCase):
     def test_a2_original_readings_keep_self_checks_with_level_settings_in_profile(self):
         library = self.client.get("/reading/?level=A2")
         self.assertNotContains(library, 'class="reading-level-tabs"')
-        self.assertContains(library, 'href="/profile/?next=%2Freading%2F#profile-course-level"')
+        self.assertContains(library, 'href="/settings/?next=%2Freading%2F#profile-course-level"')
         self.assertContains(library, 'name="saved"')
         self.assertEqual(library.context["selected_reading_level"], "A2")
 
@@ -241,7 +241,7 @@ class ReadingViewsTests(TestCase):
         self.assertLess(content.index(entry), content.index('id="texts-title"'))
         self.news_mock.assert_not_called()
         self.assertNotContains(response, 'href="/dictionary/">Мой словарь →</a>')
-        self.assertContains(response, 'href="/profile/?next=%2Freading%2F#profile-course-level"')
+        self.assertContains(response, 'href="/settings/?next=%2Freading%2F#profile-course-level"')
         self.assertEqual(response.context["selected_reading_level"], "A1")
 
     def test_library_filters_texts_by_level_and_falls_back_to_a1(self):

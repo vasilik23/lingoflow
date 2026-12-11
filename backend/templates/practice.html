@@ -6,7 +6,6 @@
 <div class="practice-design">
   {% include "partials/practice_section_nav.html" with active="skills" %}
 {% if study_mode %}<header class="study-overview-meta">{% include "partials/study_course_badge.html" %}</header>{% endif %}
-  <div class="practice-intro-row"><a href="{% url 'course' %}">{% translate "Вернуться к темам →" %}</a></div>
 
 
   <section id="daily-review" aria-labelledby="daily-review-title">
@@ -28,16 +27,13 @@
   </section>
 
   {% if recommendation %}
-    <a class="practice-hub-card practice-recommendation" href="{{ recommendation.href }}" aria-labelledby="practice-recommendation-title">
-      <span class="practice-card-icon" aria-hidden="true">{% include 'components/icon.html' with name='target' %}</span>
-      <span class="practice-card-badge">{% translate "Рекомендация на сегодня" %}</span>
-      <div><h2 id="practice-recommendation-title">{{ recommendation.title|ui_text }}</h2></div>
-      <span class="practice-card-action">{% translate "Начать занятия" %} {% include 'components/icon.html' with name='chevron' %}</span>
-    </a>
+    <div class="practice-quick-links practice-focus-row"><a class="practice-tile" href="{{ recommendation.href }}">
+      <span class="practice-tile-icon" aria-hidden="true">{% include 'components/icon.html' with name='target' %}</span>
+      <strong>{{ recommendation.title|ui_text }}</strong>
+      <span class="practice-tile-direction" aria-hidden="true">{% include 'components/icon.html' with name='chevron' %}</span>
+    </a></div>
   {% endif %}
-  <section aria-labelledby="practice-skills-title">
-  <h2 id="practice-skills-title">{% translate "Тренажёры" %}</h2>
-  <nav class="practice-quick-links" aria-labelledby="practice-skills-title">
+  <nav class="practice-quick-links" aria-label="{% translate 'Тренажёры' %}">
       {% include "partials/word_decks_link.html" %}
       <a class="practice-tile" href="{% url 'listening-practice' %}">
         <span class="practice-tile-icon" aria-hidden="true">{% include 'components/icon.html' with name='audio' %}</span>
@@ -64,17 +60,12 @@
         <strong>{{ drill_copy.shadowing_title }}</strong>
         <span class="practice-tile-direction" aria-hidden="true">{% include 'components/icon.html' with name='chevron' %}</span>
       </a>
+      <a class="practice-tile" href="{% url 'diagnostic' %}">
+        <span class="practice-tile-icon" aria-hidden="true">{% include 'components/icon.html' with name='checklist' %}</span>
+        <strong>{% translate "Карта навыков" %}</strong>
+        <span class="practice-tile-direction" aria-hidden="true">{% include 'components/icon.html' with name='chevron' %}</span>
+      </a>
   </nav>
-  </section>
-  <section class="practice-catalog">
-  <section class="practice-hub-grid" aria-label="{% translate "Тренажёры" %}">
-    <a class="practice-hub-card" href="{% url 'diagnostic' %}">
-      <span class="practice-card-icon" aria-hidden="true">{% include 'components/icon.html' with name='checklist' %}</span>
-      <div><h2>{% translate "Карта навыков" %}</h2><p>{% translate "Осторожная самооценка и короткая проба без записи результата и заявлений о CEFR." %}</p></div>
-      <span class="practice-card-action">{% translate "Оценить навыки" %} {% include 'components/icon.html' with name='chevron' %}</span>
-    </a>
-  </section>
   {% if polish_exam_goal_error %}<p role="alert" class="error">{% translate "Не удалось сохранить настройки. Попробуй ещё раз." %}</p>{% endif %}
-  </section>
 </div>
 {% endblock %}

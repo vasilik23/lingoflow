@@ -21,11 +21,12 @@ class SpanishProfileLevelTests(TestCase):
         self.client.cookies[ACCESS_COOKIE] = "fixture"
         self.form = {"form_action": "spanish_level", "spanish_level": "B1"}
 
-    def test_mobile_profile_uses_a_styled_native_level_select(self):
+    def test_mobile_settings_uses_a_styled_native_level_select(self):
         for locale in ("ru", "pl", "en"):
             with self.subTest(locale=locale):
                 self.client.cookies["django_language"] = locale
-                profile = self.client.get("/profile/")
+                self.assertNotContains(self.client.get("/profile/"), 'name="spanish_level"')
+                profile = self.client.get("/settings/")
                 self.assertContains(profile, "/static/polskiflow/study-profile-level.css?")
                 self.assertContains(profile, 'class="study-profile-level-select"')
                 self.assertContains(profile, 'for="profile-spanish-level"')
@@ -35,10 +36,10 @@ class SpanishProfileLevelTests(TestCase):
 
     @patch("polskiflow.auth_views.update_spanish_level")
     def test_profile_save_takes_effect_even_if_current_token_metadata_is_stale(self, save):
-        response = self.client.post("/profile/", self.form)
-        self.assertRedirects(response, "/profile/?spanish_level_saved=1#spanish-level-setting", fetch_redirect_response=False)
+        response = self.client.post("/settings/", self.form)
+        self.assertRedirects(response, "/settings/?spanish_level_saved=1#spanish-level-setting", fetch_redirect_response=False)
         save.assert_called_once_with("fixture", "B1")
-        self.assertContains(self.client.get("/profile/"), '<option value="B1" selected>B1</option>', html=True)
+        self.assertContains(self.client.get("/settings/"), '<option value="B1" selected>B1</option>', html=True)
         for route in ("/learn/", "/learn/?level=A1"):
             page = self.client.get(route)
             self.assertContains(page, 'data-spanish-learn-shelf="B1"')

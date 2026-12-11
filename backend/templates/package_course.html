@@ -17,9 +17,8 @@
   <section class="card lesson-workspace">
     <p class="eyebrow">{% if pilot %}{{ pilot.badge }}{% if lesson %} · {{ pilot.title }}{% endif %}{% else %}{{ course.localized_title }} · {{ course.level }}{% endif %}</p>
     {% if pilot and not lesson %}
-      <h2>{{ pilot.title }}</h2>
-      <p class="muted">{{ pilot.note }}</p>
-      {% if not unavailable %}
+      {% if surface != "practice" %}<h2>{{ pilot.title }}</h2><p class="muted">{{ pilot.note }}</p>{% endif %}
+      {% if not unavailable and surface != "practice" %}
         <p>{{ pilot.progress }}: {{ completed_count }} / {{ activity_count }}</p>
         {% if next_lesson and surface != "progress" %}<a class="primary-button" data-study-today-primary href="{{ next_lesson.url }}">{% if completed_count %}{{ pilot.resume }}{% else %}{{ pilot.start }}{% endif %}</a>{% endif %}
       {% endif %}
@@ -131,7 +130,10 @@
         <p>{{ study_mode.copy.all_done }}</p>
         <a class="primary-button" href="{% url 'learn-hub' %}">{{ study_mode.copy.back_to_lessons }}</a>
       {% elif pilot %}
-        {% if surface == "learn" or surface == "practice" %}
+        {% if surface == "practice" %}
+        <details class="exercise-support package-course-tasks">
+          <summary>{{ pilot.tasks }}</summary>
+        {% elif surface == "learn" %}
         <section class="package-course-tasks" aria-labelledby="package-course-tasks-title">
           <h3 id="package-course-tasks-title">{{ pilot.tasks }}</h3>
         {% endif %}
@@ -146,7 +148,7 @@
             {% if surface == "progress" %}<p class="muted">{{ pilot.progress_empty }}</p>{% endif %}
           {% endfor %}
         </div>
-        {% if surface == "learn" or surface == "practice" %}</section>{% endif %}
+        {% if surface == "practice" %}</details>{% elif surface == "learn" %}</section>{% endif %}
       {% else %}
         <ul>
           {% for activity in activities %}
@@ -156,7 +158,7 @@
       {% endif %}
     {% endif %}
   </section>
-  {% if pilot %}
+  {% if pilot and surface != "practice" and surface != "today" %}
     <div class="study-phrase-parts">
       {% if lesson %}<a class="compact-button secondary" href="{% url 'italian-pilot-home' %}">{{ pilot.home }}</a>{% endif %}
       <a class="compact-button secondary" href="{% url 'profile' %}">{% translate "К профилю" %}</a>

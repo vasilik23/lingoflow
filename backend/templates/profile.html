@@ -9,43 +9,9 @@
     <div>
       <h2>{{ dashboard.display_name }}</h2>
       <p class="muted">{{ email }}</p>
+      {% if study_mode %}{% include "partials/study_course_badge.html" with level=dashboard.level hide_icon=True %}{% endif %}
     </div>
     {% if not study_mode %}<span class="profile-level" aria-label="{% translate "Текущий уровень" %} {{ dashboard.level|ui_text }}">{{ dashboard.level|ui_text }}</span>{% endif %}
   </header>
-  {% include "partials/study_course_setting.html" with level=dashboard.level %}
 
-  <section class="profile-settings" aria-labelledby="settings-title">
-    <div class="section-heading"><div><h2 id="settings-title">{% translate "Настройки обучения" %}</h2></div></div>
-    <form class="card profile-form" method="post">
-      {% csrf_token %}
-      <input type="hidden" name="form_action" value="profile">
-      {% if return_next %}<input type="hidden" name="next" value="{{ return_next }}">{% endif %}
-      {% if profile_message %}<p class="form-message" role="status">{{ profile_message|ui_text }}</p>{% endif %}
-      {% if profile_error %}<p class="form-error" role="alert">{{ profile_error|ui_text }}</p>{% endif %}
-      <div class="profile-form-fields">
-        <label>
-          <span>{% translate "Имя" %}</span>
-          <input name="display_name" type="text" value="{{ profile_form.display_name }}" maxlength="80" autocomplete="name" required>
-        </label>
-        <label>
-          <span>{% translate "Цель на день" %}</span>
-          <select name="daily_goal_minutes">
-            {% for goal in daily_goal_minutes_options %}<option value="{{ goal }}"{% if profile_form.daily_goal_minutes == goal|stringformat:"s" %} selected{% endif %}>{{ goal|ui_text }} {% translate "минут" %}</option>{% endfor %}
-          </select>
-        </label>
-        <label>
-          <span>{% translate "Уровень курса" %}</span>
-          <select id="profile-course-level" name="level">
-            {% for level in profile_levels %}
-              <option value="{{ level }}"{% if profile_form.level == level %} selected{% endif %}>{{ level|ui_text }}</option>
-            {% endfor %}
-          </select>
-        </label>
-      </div>
-      <div class="profile-form-actions">
-        <button type="submit">{% translate "Сохранить профиль" %}</button>
-        {% if return_next %}<a class="compact-button secondary" href="{{ return_next }}">{% include 'components/icon.html' with name='back' %}<span>{% translate "Вернуться" %}</span></a>{% endif %}
-      </div>
-    </form>
-  </section>
 {% endblock %}
