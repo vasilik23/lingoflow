@@ -8,9 +8,11 @@ from django.test import SimpleTestCase, override_settings
 from polskiflow.progress_store import (
     CompletionSaveResult,
     load_dashboard_progress,
+    load_profile_display_name,
     record_lesson_result_event,
     save_lesson_completion,
     save_lesson_completion_result,
+    save_profile_display_name,
     save_profile_settings,
 )
 from polskiflow.domain.lesson_results import validate_lesson_result
@@ -52,6 +54,37 @@ class ProgressStoreTests(SimpleTestCase):
         self.assertEqual(json.loads(request.data), {"display_name": "Ada", "level": "B1", "daily_goal_lessons": 6, "daily_goal_minutes": 30})
         self.assertIn("id=eq.owner", request.full_url)
         self.assertEqual(request.headers["Authorization"], "Bearer access")
+
+    @override_settings(SUPABASE_URL="https://project.test", SUPABASE_ANON_KEY="public-key")
+    @patch("polskiflow.progress_store._get_rows", return_value=[{"display_name": "Ada"}])
+    def test_display_name_load_is_owner_filtered_and_selects_only_name(self, rows):
+        self.assertEqual(load_profile_display_name("access", "owner"), "Ada")
+        rows.assert_called_once_with(
+            "profiles", {"select": "display_name", "id": "eq.owner", "limit": "1"}, "access",
+        )
+        rows.return_value = []
+        self.assertIsNone(load_profile_display_name("access", "owner"))
+
+    @override_settings(SUPABASE_URL="https://project.test", SUPABASE_ANON_KEY="public-key")
+    @patch("polskiflow.progress_store.urlopen")
+    def test_owner_name_patch_checks_row_and_unrelated_settings_are_not_sent(self, urlopen):
+        response = MagicMock(status=200)
+        response.read.return_value = b'[{"display_name": "Ada"}]'
+        urlopen.return_value.__enter__.return_value = response
+        self.assertTrue(save_profile_display_name("access", "owner", "Ada"))
+        request = urlopen.call_args.args[0]
+        self.assertEqual(request.method, "PATCH")
+        self.assertEqual(request.full_url, "https://project.test/rest/v1/profiles?id=eq.owner&select=display_name")
+        self.assertEqual(json.loads(request.data), {"display_name": "Ada"})
+        self.assertEqual(request.get_header("Authorization"), "Bearer access")
+        self.assertEqual(request.get_header("Prefer"), "return=representation")
+        response.read.return_value = b"[]"
+        self.assertFalse(save_profile_display_name("access", "owner", "Ada"))
+        response.read.return_value = b"not-json"
+        self.assertFalse(save_profile_display_name("access", "owner", "Ada"))
+        response.status = 204
+        self.assertTrue(save_profile_settings("access", "owner", None, "A2", 4, daily_goal_minutes=15))
+        self.assertNotIn("display_name", json.loads(urlopen.call_args.args[0].data))
 
     @override_settings(
         SUPABASE_URL="https://project.supabase.co",

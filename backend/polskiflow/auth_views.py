@@ -65,7 +65,10 @@ from polskiflow.domain.course_catalog import (
     LESSON_KINDS,
     filter_course_topics,
 )
-from polskiflow.progress_store import load_dashboard_progress, load_profile_level, save_profile_settings
+from polskiflow.progress_store import (
+    load_dashboard_progress, load_profile_display_name, load_profile_level,
+    save_profile_display_name, save_profile_settings,
+)
 from polskiflow.today_snapshot_store import load_today_snapshot
 
 _DEFAULT_TODAY_LOADERS = (
@@ -1193,10 +1196,44 @@ def onboarding(request: HttpRequest) -> HttpResponse:
     )
 
 
+_COURSE_SETTINGS_LIMITS = {
+    "ru": "Дневная цель и напоминания сейчас работают только в польском курсе.",
+    "pl": "Cel dzienny i przypomnienia działają obecnie tylko w kursie polskiego.",
+    "en": "Daily goals and reminders currently work only in the Polish course.",
+}
+
+_ACCOUNT_NAME_UNAVAILABLE = {
+    "ru": "Не удалось загрузить имя. Обнови страницу и попробуй ещё раз.",
+    "pl": "Nie udało się wczytać imienia. Odśwież stronę i spróbuj ponownie.",
+    "en": "Could not load your name. Refresh the page and try again.",
+}
+
+
+def _account_settings_context(request, name):
+    language = (get_language() or "ru").split("-", 1)[0]
+    return {
+        "account_display_name": name,
+        "account_name_result": request.GET.get("account_name", "") if request.method == "GET" else "",
+        "course_settings_limit": _COURSE_SETTINGS_LIMITS.get(language, _COURSE_SETTINGS_LIMITS["ru"]),
+        "account_name_unavailable": _ACCOUNT_NAME_UNAVAILABLE.get(language, _ACCOUNT_NAME_UNAVAILABLE["ru"]),
+    }
+
+
 @require_browser_user
 @require_http_methods(["GET", "POST"])
 def profile(request: HttpRequest, section: str = "profile") -> HttpResponse:
     web_course = study_mode.active_web_code(request)
+    if section == "settings" and request.method == "POST" and request.POST.get("form_action") == "account_name":
+        name = request.POST.get("display_name", "").strip()
+        if not name:
+            result = "empty"
+        elif len(name) > 80:
+            result = "long"
+        elif save_profile_display_name(request.supabase_access_token, request.supabase_user.id, name):
+            result = "saved"
+        else:
+            result = "failed"
+        return _no_store(redirect(f"{reverse('system-settings')}?account_name={result}#settings-account"))
     if section == "profile" and request.method == "GET" and web_course == "pl":
         old_next = _safe_profile_next(request)
         if old_next:
@@ -1209,6 +1246,7 @@ def profile(request: HttpRequest, section: str = "profile") -> HttpResponse:
                 return _no_store(redirect(reverse("system-settings") + "?spanish_level_saved=1#spanish-level-setting"))
             return _no_store(render(request, "study_account_profile.html", {
                 "profile_course_level": spanish_level_preference(request) if web_course == "es" else "",
+                "profile_display_name": load_profile_display_name(request.supabase_access_token, request.supabase_user.id),
             }))
 
         is_spanish = web_course == "es"
@@ -1231,6 +1269,9 @@ def profile(request: HttpRequest, section: str = "profile") -> HttpResponse:
                     set_spanish_level_receipt(response, request, level)
                     return _no_store(response)
         return _no_store(render(request, "settings.html", {
+            **_account_settings_context(request, load_profile_display_name(
+                request.supabase_access_token, request.supabase_user.id,
+            )),
             "settings_course_level": level,
             "spanish_levels": SPANISH_LEVELS if is_spanish else (),
             "spanish_level": level,
@@ -1318,14 +1359,14 @@ def profile(request: HttpRequest, section: str = "profile") -> HttpResponse:
                 reminder_error = "Не удалось сохранить настройки напоминаний. Попробуйте ещё раз."
     elif request.method == "POST" and (form_action == "profile" or section == "profile"):
         profile_form = {
-            "display_name": request.POST.get("display_name", "").strip(),
+            "display_name": request.POST.get("display_name", dashboard.display_name).strip(),
             "level": request.POST.get("level", "").upper(),
             "daily_goal_lessons": request.POST.get("daily_goal_lessons", str(dashboard.daily_goal_lessons)),
             "daily_goal_minutes": request.POST.get("daily_goal_minutes", str(dashboard.daily_goal_minutes)),
         }
-        if not profile_form["display_name"]:
+        if "display_name" in request.POST and not profile_form["display_name"]:
             profile_error = "Укажите имя"
-        elif len(profile_form["display_name"]) > 80:
+        elif "display_name" in request.POST and len(profile_form["display_name"]) > 80:
             profile_error = "Имя должно быть не длиннее 80 символов"
         elif profile_form["level"] not in PROFILE_LEVELS:
             profile_error = "Выберите уровень от A1 до C2"
@@ -1336,7 +1377,7 @@ def profile(request: HttpRequest, section: str = "profile") -> HttpResponse:
         elif save_profile_settings(
             request.supabase_access_token,
             request.supabase_user.id,
-            profile_form["display_name"],
+            profile_form["display_name"] if "display_name" in request.POST else None,
             profile_form["level"],
             int(profile_form["daily_goal_lessons"]),
             **({"daily_goal_minutes": int(profile_form["daily_goal_minutes"])} if "daily_goal_minutes" in request.POST else {}),
@@ -1380,6 +1421,8 @@ def profile(request: HttpRequest, section: str = "profile") -> HttpResponse:
             "profile_message": profile_message,
             "profile_error": profile_error,
             "practice_topics_error": practice_topics_error,
+            **(_account_settings_context(request, dashboard.display_name if dashboard.available else None)
+               if show_settings else {}),
             "settings_course_level": profile_form["level"],
             "polish_exam_goal": request.supabase_user.polish_exam_goal,
             "polish_exam_goal_error": request.GET.get("exam_goal_error") == "1",
