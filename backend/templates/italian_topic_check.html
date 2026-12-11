@@ -1,0 +1,58 @@
+{% extends "server_translated_base.html" %}
+{% load static %}
+{% block page_styles %}
+  {{ block.super }}
+  <link rel="stylesheet" href="{% static 'polskiflow/package-course.css' %}?shell={{ pwa_shell_version }}">
+{% endblock %}
+{% block title %}{{ labels.title }} · LingoFlow{% endblock %}
+{% block toolbar_title %}<h1>{{ labels.title }}</h1>{% endblock %}
+{% block content %}
+<div class="lesson-shell" data-course-id="it-pilot">
+  <section class="card lesson-workspace package-review-card">
+    <p class="eyebrow">{{ course_title }} · A1</p>
+    {% if graded %}
+      <h2 data-it-check-score>{{ labels.score }}: {{ score }} / {{ questions|length }}</h2>
+      {% if mistakes %}
+        <h3>{{ labels.review }}</h3>
+        {% for mistake in mistakes %}
+          <section class="package-dialogue-feedback package-check-mistake">
+            <h4>{{ mistake.subject }}</h4>
+            <p>{{ labels.your_answer }}: <span lang="it">{{ mistake.given }}</span></p>
+            <p>{{ labels.correct_answer }}: <strong lang="it">{{ mistake.answer }}</strong></p>
+            <p class="muted">{{ mistake.explanation }}</p>
+            <div><a class="compact-button secondary" href="{{ mistake.lesson_url }}">{{ labels.activity }} · {{ mistake.subject }}</a></div>
+          </section>
+        {% endfor %}
+      {% else %}
+        <p>{{ labels.success }}</p>
+      {% endif %}
+      <div class="study-phrase-parts package-course-actions">
+        {% if mistakes %}<a class="primary-button" href="{% url 'italian-topic-check' %}">{{ labels.retry }}</a>
+        {% else %}
+          <a class="primary-button" href="{% url 'learn-hub' %}">{{ labels.continue_course }}</a>
+          <a class="compact-button secondary" href="{% url 'italian-topic-check' %}">{{ labels.retry }}</a>
+        {% endif %}
+      </div>
+    {% else %}
+      <p class="muted">{{ labels.intro }}</p>
+      {% if incomplete %}<p role="alert">{{ labels.invalid }}</p>{% endif %}
+      <form method="post">
+        {% csrf_token %}
+        {% for question in questions %}
+          <fieldset class="spanish-reading-question">
+            <legend>{{ forloop.counter }}. {{ question.subject }} · {{ question.prompt }}</legend>
+            {% for option in question.options %}
+              <label class="spanish-reading-option">
+                <input type="radio" name="{{ question.key }}" value="{{ forloop.counter0 }}" required{% if forloop.counter0 == question.selected %} checked{% endif %}>
+                <span lang="it">{{ option }}</span>
+              </label>
+            {% endfor %}
+          </fieldset>
+        {% endfor %}
+        <button class="primary-button" type="submit">{{ labels.check }}</button>
+      </form>
+    {% endif %}
+  </section>
+  <div class="package-course-actions"><a class="compact-button secondary" href="{% url 'practice-hub' %}">{{ labels.back }}</a></div>
+</div>
+{% endblock %}

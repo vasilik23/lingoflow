@@ -15,6 +15,7 @@ from polskiflow.course_reading_api import course_reading_v1
 from polskiflow.package_course_views import (
     italian_pilot_activity, italian_pilot_home, package_activity_api, package_lesson,
 )
+from polskiflow.italian_checkpoint import italian_checkpoint
 from polskiflow.italian_review_views import italian_phrase_review, italian_phrase_save
 from polskiflow.lesson_continuation_api import course_lesson_continuation_v1
 from polskiflow.spanish_api_views import study_es_interactive_complete_v1, study_es_interactive_v1, study_es_lesson_action_v1, study_es_lesson_v1, study_es_overview_v1
@@ -93,9 +94,11 @@ urlpatterns = [
     path("practice/es/interactive/<slug:lesson_id>/", spanish_interactive_practice, name="spanish-interactive-practice"),
     path("practice/es/interactive/<slug:lesson_id>/<slug:kind>/", spanish_interactive_practice, name="spanish-interactive-practice-kind"),
     path("practice/es/interactive/<slug:lesson_id>/<slug:kind>/complete/", spanish_interactive_complete, name="spanish-interactive-complete"),
+    path("practice/it/topic-check/", italian_checkpoint, name="italian-topic-check"),
     path("practice/it/review/", italian_phrase_review, name="italian-phrase-review"),
     path("practice/it/review/save/<slug:activity_id>/", italian_phrase_save, name="italian-phrase-save"),
     path("practice/es/vocab/<slug:lesson_id>/<int:index>/", spanish_vocab_review, name="spanish-vocab-review"),
+    path("practice/it/topic-check/", italian_checkpoint, name="italian-topic-check"),
     path("practice/it/review/", italian_phrase_review, name="italian-phrase-review"),
     path("practice/it/review/save/<slug:activity_id>/", italian_phrase_save, name="italian-phrase-save"),
     path("practice/es/vocab/<slug:lesson_id>/<int:index>/toggle/", spanish_vocab_toggle, name="spanish-vocab-toggle"),
