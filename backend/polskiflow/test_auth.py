@@ -2,8 +2,9 @@ import io
 import json
 from unittest.mock import patch
 from urllib.error import HTTPError, URLError
+from urllib.parse import urlencode, urlsplit
 
-from django.test import SimpleTestCase, override_settings
+from django.test import Client, SimpleTestCase, override_settings
 
 from polskiflow.auth import (
     ACCESS_COOKIE,
@@ -341,7 +342,7 @@ class BrowserAuthTests(SimpleTestCase):
         self.assertContains(response, "Если подтверждение ожидается")
         resend.assert_called_once_with(
             "learner@example.com",
-            "http://testserver/login/?next=%2Fwelcome%2F",
+            "http://testserver/login/?next=%2F",
         )
 
     @patch("polskiflow.auth_views.sign_in")
@@ -410,12 +411,55 @@ class BrowserAuthTests(SimpleTestCase):
             "/register/", {"email": "new@example.com", "password": "Bezpieczne2026"}
         )
         self.assertContains(response, "Подтвердите email")
-        self.assertContains(response, 'href="/resend-confirmation/"')
+        self.assertContains(response, 'href="/resend-confirmation/?next=%2Fwelcome%2F"')
         signup.assert_called_once_with(
             "new@example.com",
             "Bezpieczne2026",
             email_redirect_to="http://testserver/login/?next=%2Fwelcome%2F",
         )
+
+    @override_settings(STUDY_LANGUAGE_SWITCH_ENABLED=True, SPANISH_CAFE_PILOT_OPEN_TO_LEARNERS=True)
+    @patch("polskiflow.auth_views.consume_auth_attempt", return_value=(True, 0))
+    @patch("polskiflow.auth_views.sign_up", return_value=None)
+    @patch("polskiflow.auth_views.resend_signup_confirmation")
+    @patch("polskiflow.auth_views.sign_in")
+    def test_first_and_resent_confirmation_return_to_the_same_place(self, login, resend, signup, rate):
+        for course, start, target in (
+            ("pl", "/", "/welcome/"), ("es", "/", "/"),
+            ("es", "/demo/es/?phase=write", "/demo/es/?phase=write"),
+            ("pl", "/demo/es/?phase=write", "/welcome/"),
+        ):
+            with self.subTest(course=course, start=start):
+                client = Client()
+                email, password = "learner@example.test", "FixturePassword875"
+                result = client.post("/register/", {
+                    "email": email, "password": password, "study_language": course, "next": start,
+                })
+                query = urlencode({"next": target})
+                resend_route = f"/resend-confirmation/?{query}"
+                self.assertContains(result, f'href="{resend_route}"')
+                self.assertContains(client.get(resend_route), f'name="next" value="{target}"')
+                client.post(resend_route, {"email": email, "next": target})
+                first = signup.call_args.kwargs["email_redirect_to"]
+                repeated = resend.call_args.args[1]
+                self.assertEqual(first, repeated)
+                self.assertEqual(urlsplit(repeated).query, query)
+                login.return_value = SupabaseSession("access", "refresh", 3600, SupabaseUser(
+                    "fixture-owner", email, study_language=course,
+                ))
+                self.assertRedirects(client.post(f"/login/?{query}", {
+                    "email": email, "password": password, "next": target,
+                }), target, fetch_redirect_response=False)
+
+    @override_settings(STUDY_LANGUAGE_SWITCH_ENABLED=True, SPANISH_CAFE_PILOT_OPEN_TO_LEARNERS=True)
+    @patch("polskiflow.auth_views.sign_in")
+    def test_legacy_welcome_link_no_longer_sends_spanish_account_to_polish_setup(self, login):
+        login.return_value = SupabaseSession("access", "refresh", 3600, SupabaseUser(
+            "fixture-owner", "learner@example.test", study_language="es",
+        ))
+        self.assertRedirects(self.client.post("/login/?next=/welcome/", {
+            "email": "learner@example.test", "password": "FixturePassword875",
+        }), "/", fetch_redirect_response=False)
 
     @patch("polskiflow.auth_views.sign_up")
     def test_registration_with_session_opens_onboarding(self, signup):

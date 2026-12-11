@@ -12,7 +12,7 @@
       {% if error %}<p class="error" role="alert">{{ error|ui_text }}</p>{% endif %}
       {% if message %}<p class="message" role="status">{{ message|ui_text }}</p>{% endif %}
       {% if confirmation_pending %}
-        <p class="auth-switch muted"><a href="{% url 'resend-confirmation' %}{% if next and next != "/" %}?next={{ next|urlencode:"" }}{% endif %}">{% translate "Отправить подтверждение ещё раз" %}</a></p>
+        <p class="auth-switch muted"><a href="{% url 'resend-confirmation' %}?next={{ confirmation_next|urlencode:"" }}">{% translate "Отправить подтверждение ещё раз" %}</a></p>
       {% endif %}
       <form method="post" class="auth-entry-form">
         {% csrf_token %}
@@ -34,7 +34,9 @@
         <p class="auth-switch muted"><a href="{% url 'forgot-password' %}">{% translate "Не помню пароль" %}</a></p>
         <p class="auth-switch muted">{% translate "Нет аккаунта?" %} <a href="{% url 'register' %}{% if next and next != "/" %}?next={{ next|urlencode:"" }}{% endif %}">{% translate "Зарегистрироваться" %}</a></p>
       {% else %}
-        <p class="auth-switch muted">{% translate "Уже есть аккаунт?" %} <a href="{% url 'login' %}{% if next and next != "/" %}?next={{ next|urlencode:"" }}{% endif %}">{% translate "Войти" %}</a></p>
+        {% with login_next=confirmation_next|default:next %}
+        <p class="auth-switch muted">{% translate "Уже есть аккаунт?" %} <a href="{% url 'login' %}{% if login_next and login_next != "/" %}?next={{ login_next|urlencode:"" }}{% endif %}">{% translate "Войти" %}</a></p>
+        {% endwith %}
       {% endif %}
       <footer class="auth-entry-footer">
         <div class="auth-entry-links"><a class="compact-button secondary" href="{% url 'public-intro' %}">{% translate "О приложении" %}</a><a class="compact-button secondary" href="{% if guest_demo_url %}{{ guest_demo_url }}{% else %}{% url 'public-demo' %}{% endif %}"{% if spanish_guest_available %} data-study-demo-polish="{% url 'public-demo' %}" data-study-demo-spanish="{% url 'spanish-guest-demo' %}"{% endif %}>{% translate "Попробовать без регистрации" %}</a></div>

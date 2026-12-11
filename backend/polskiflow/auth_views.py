@@ -26,6 +26,7 @@ from polskiflow.domain.b2_listening_followup import attempt_state, grade as grad
 
 from polskiflow.auth import (
     SupabaseAuthError,
+    SupabaseUser,
     clear_auth_cookies,
     set_auth_cookies,
     sign_in,
@@ -601,13 +602,27 @@ def _spanish_study_destination(next_url: str) -> bool:
     return path == reverse("spanish-guest-demo") or any(path == reverse(lesson.route) for lesson in LESSONS)
 
 
+def _signup_confirmation_url(request: HttpRequest, destination: str) -> str:
+    """Use the same safe, canonical entry link for first and repeat messages."""
+    query = urlencode({"next": destination})
+    return email_callback_url(request, f"{reverse('login')}?{query}")
+
+
+def _signed_in_destination(next_url: str, user: SupabaseUser) -> str:
+    # Old resend emails can still send Spanish learners to Polish-only setup.
+    if (study_mode.enabled() and user.study_language in study_mode.available_codes()
+            and user.study_language != "pl" and urlsplit(next_url).path == reverse("onboarding")):
+        return reverse("home")
+    return next_url
+
+
 @require_http_methods(["GET", "POST"])
 def login_view(request: HttpRequest) -> HttpResponse:
     if request.supabase_user is not None:
         return redirect("home")
 
     next_url = _safe_next(request)
-    context = {"mode": "login", "next": next_url}
+    context = {"mode": "login", "next": next_url, "confirmation_next": next_url}
     if settings.SPANISH_CAFE_PILOT_OPEN_TO_LEARNERS and _spanish_study_destination(next_url):
         context["guest_demo_url"] = reverse("spanish-guest-demo")
     if request.method == "POST":
@@ -627,7 +642,7 @@ def login_view(request: HttpRequest) -> HttpResponse:
                     error.code == "email_not_confirmed" or str(error) == "Email not confirmed"
                 )
             else:
-                response = redirect(next_url)
+                response = redirect(_signed_in_destination(next_url, session.user))
                 set_auth_cookies(response, session)
                 return response
     return render(request, "auth/form.html", context)
@@ -669,9 +684,7 @@ def register_view(request: HttpRequest) -> HttpResponse:
             return _auth_rate_limit_response(request, context, "auth/form.html", rate[1])
         else:
             try:
-                welcome_login = email_callback_url(request,
-                    f"{reverse('login')}?{urlencode({'next': destination})}"
-                )
+                welcome_login = _signup_confirmation_url(request, destination)
                 options = {"study_language": language} if study_mode.enabled() else {}
                 session = sign_up(
                     email, password, email_redirect_to=welcome_login, **options
@@ -684,6 +697,7 @@ def register_view(request: HttpRequest) -> HttpResponse:
                         "Аккаунт создан. Подтвердите email, затем войдите."
                     )
                     context["confirmation_pending"] = True
+                    context["confirmation_next"] = destination
                 else:
                     response = redirect(destination)
                     set_auth_cookies(response, session)
@@ -740,7 +754,6 @@ def reset_password(request: HttpRequest) -> HttpResponse:
 @require_http_methods(["GET", "POST"])
 def resend_confirmation(request: HttpRequest) -> HttpResponse:
     next_url = _safe_next(request)
-    destination = next_url if next_url != "/" else reverse("onboarding")
     context = {"mode": "resend", "next": next_url}
     if request.method == "POST":
         email = request.POST.get("email", "").strip()
@@ -751,10 +764,7 @@ def resend_confirmation(request: HttpRequest) -> HttpResponse:
             return _auth_rate_limit_response(request, context, "auth/recovery.html", rate[1])
         else:
             try:
-                welcome_login = email_callback_url(request,
-                    f"{reverse('login')}?{urlencode({'next': destination})}"
-                )
-                resend_signup_confirmation(email, welcome_login)
+                resend_signup_confirmation(email, _signup_confirmation_url(request, next_url))
             except SupabaseAuthError:
                 pass
             context["message"] = "Если подтверждение ожидается, новое письмо уже отправлено."
