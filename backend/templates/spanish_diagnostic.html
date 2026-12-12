@@ -38,7 +38,7 @@
       <p class="muted spanish-diagnostic-note">{{ copy.disclaimer }}</p>
       {% if first_missing %}
         <div class="data-notice spanish-diagnostic-error">
-          <p role="status">{{ copy.missing }}</p>
+          <p role="alert" tabindex="-1" data-scroll-feedback>{{ copy.missing }}</p>
           <a href="#diagnostic-{{ first_missing }}-0">{{ copy.jump_missing }}</a>
         </div>
       {% endif %}

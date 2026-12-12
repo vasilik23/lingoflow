@@ -233,7 +233,7 @@ def run(args, scratch):
                                 submit.press("Enter")
                             assert posted.value.status == 200
                             target = "#placement-progress-label" if n < 3 else "#placement-result"
-                            page.wait_for_function("(s) => document.activeElement.matches(s)", arg=target, timeout=3000)
+                            page.wait_for_function("(s) => document.activeElement?.matches(s)", arg=target, timeout=3000)
                             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1")
                             assert page.locator('.placement-flow a[href="/welcome/"]').count() == 1
                             page.keyboard.press("Tab")
@@ -255,13 +255,105 @@ def run(args, scratch):
                         with page.expect_navigation() as posted:
                             form.locator('button[type="submit"]').press("Enter")
                         assert posted.value.status == 400
-                        page.wait_for_function("() => document.activeElement.matches('.placement-flow [role=alert]')", timeout=3000)
+                        page.wait_for_function("() => document.activeElement?.matches('.placement-flow [role=alert]')", timeout=3000)
                         assert page.locator('progress').get_attribute("value") == "1"
                         report["polish_placement"].append({"width": width, "locale": locale,
                             "theme": theme, "text_percent": scale, "focus": "steps, result, error",
                             "manually_select_level_links": 1})
                     finally:
                         ctx.close()
+                report["additional_accessibility"] = []
+                for width, scale, locale, theme in ((320, 200, "ru", "dark"), (390, 100, "en", "light")):
+                    for course, name in (
+                        ("es", "spanish-reading-library"), ("es", "spanish-diagnostic"),
+                        ("it-pilot", "practice-hub"), ("pl", "account-security"),
+                    ):
+                        ctx = context(course, width=width, theme=theme, locale=locale)
+                        try:
+                            if scale == 200:
+                                ctx.add_init_script("""document.addEventListener('DOMContentLoaded', () => {
+                                  const style = document.createElement('style');
+                                  style.textContent = 'html {font-size: 200% !important}';
+                                  document.head.append(style);
+                                }, {once: true})""")
+                            page = ctx.new_page()
+                            path = reverse(name)
+                            response = page.goto(origin + path)
+                            assert response.status == 200 and page.url == origin + path, name
+
+                            def fits():
+                                assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"), name
+
+                            fits()
+                            if name == "spanish-reading-library":
+                                page.locator("[data-spanish-reading-card] h2 a").first.click()
+                                form = page.locator(".spanish-reading-form")
+                                for fieldset in form.locator("fieldset").all():
+                                    fieldset.locator("input").first.check()
+                                with page.expect_navigation() as posted:
+                                    form.locator('button[type="submit"]').press("Enter")
+                                assert posted.value.status == 200
+                                page.wait_for_function(
+                                    "() => document.activeElement?.matches('[data-reading-score]')")
+                                fits()
+                                assert page.locator("[data-reading-mistake]").count() > 0
+                                page.locator("[data-reading-retry]").press("Enter")
+                                assert page.locator(".spanish-reading-form").is_visible()
+                                fits()
+                            if name == "spanish-diagnostic":
+                                form = page.locator(".spanish-diagnostic-form")
+                                for fieldset in form.locator("fieldset").all()[:2]:
+                                    fieldset.locator("input").first.check()
+                                form.evaluate("e => e.noValidate = true")
+                                with page.expect_navigation() as posted:
+                                    form.locator('button[type="submit"]').press("Enter")
+                                assert posted.value.status == 200 and form.locator("input:checked").count() == 2
+                                page.wait_for_function(
+                                    "() => document.activeElement?.matches('.spanish-diagnostic-error [role=alert]')")
+                                page.keyboard.press("Tab")
+                                jump = page.locator(".spanish-diagnostic-error a")
+                                assert jump.evaluate("e => e === document.activeElement")
+                                target = jump.get_attribute("href")
+                                jump.press("Enter")
+                                page.wait_for_function("(s) => document.activeElement?.matches(s)", arg=target)
+                                fits()
+                                for fieldset in form.locator("fieldset").all():
+                                    if not fieldset.locator("input:checked").count():
+                                        fieldset.locator("input").first.check()
+                                with page.expect_navigation() as posted:
+                                    form.locator('button[type="submit"]').press("Enter")
+                                assert posted.value.status == 200
+                                page.wait_for_function(
+                                    "() => document.activeElement?.id === 'spanish-diagnostic-result-title'")
+                                fits()
+                            if name == "practice-hub":
+                                topics = page.locator("main [data-package-topic]")
+                                assert topics.count() == 8
+                                topic = topics.locator('xpath=self::details[@data-package-topic="cafe"]')
+                                topic.locator("summary").press("Enter")
+                                exercise = topic.locator('a[href*="/cafe-listening/"]')
+                                exercise_path = exercise.get_attribute("href")
+                                exercise.press("Enter")
+                                page.wait_for_url(origin + exercise_path)
+                                assert page.locator("[data-package-audio] audio").count() == 2
+                                assert page.locator("main form button[type=submit].primary-button").is_visible()
+                                fits()
+                            if name == "account-security":
+                                assert page.locator("main button.danger-button").count() == 0
+                                with page.expect_navigation() as opened:
+                                    page.locator("main a.danger-soft").press("Enter")
+                                assert opened.value.status == 200 and page.url == origin + reverse("account-delete")
+                                assert page.locator("main button.danger-button").count() == 1
+                                assert page.locator("main input[name=current_password]").get_attribute("required") is not None
+                                fits()
+                                page.locator(f'main a[href="{path}"]').press("Enter")
+                                page.wait_for_url(origin + path)
+                            report["additional_accessibility"].append({
+                                "screen": name, "width": width, "text_percent": scale, "locale": locale,
+                                "theme": theme, "verified": True,
+                            })
+                        finally:
+                            ctx.close()
                 report["word_feedback"] = []
                 for course, locale, theme in (
                     ("pl", "ru", "dark"), ("es", "pl", "light"), ("it-pilot", "en", "dark"),
@@ -281,7 +373,7 @@ def run(args, scratch):
                             button.press("Enter")
                             verdict = page.locator('.word-listen-feedback h3[data-scroll-feedback]')
                             page.wait_for_function(
-                                "() => document.activeElement.matches('.word-listen-feedback h3[data-scroll-feedback]')"
+                                "() => document.activeElement?.matches('.word-listen-feedback h3[data-scroll-feedback]')"
                             )
                             assert verdict.inner_text().strip()
                             page.add_style_tag(content="html { font-size: 200% !important; }")
@@ -316,7 +408,7 @@ def run(args, scratch):
                         field.fill(answer)
                         field.press("Enter")
                         page.wait_for_function(
-                            "selector => document.activeElement.matches(selector)", arg=target
+                            "selector => document.activeElement?.matches(selector)", arg=target
                         )
                         assert page.locator(target).inner_text().strip()
                         if target == "#word-translation-error":

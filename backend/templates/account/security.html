@@ -29,5 +29,5 @@
     <p class="muted">{% translate "Это необратимое действие." %}</p>
     <a class="compact-button secondary danger-soft" href="{% url 'account-delete' %}">{% translate "Удалить аккаунт" %}</a>
   </section>
-  <a class="card account-privacy-link" href="{% url 'privacy' %}"><span>{% translate "Приватность" %}</span><span aria-hidden="true">→</span></a>
+  <a class="card account-privacy-link" href="{% url 'privacy' %}"><span>{% translate "Приватность" %}</span>{% include 'components/icon.html' with name='chevron' %}</a>
 {% endblock %}
