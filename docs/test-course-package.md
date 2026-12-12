@@ -32,8 +32,12 @@ lesson → answer → next lesson. Its chooser only appears when the backend lis
 an available package. Unsupported native sections are hidden while the prototype
 course is active rather than opening Polish practice. Tests exercise the native
 screen handlers and wire validation, not a physical iPhone or a distributed
-build. The one-level package only validates choice lessons; it is not an Italian
-launch or a claim that every Polish/Spanish exercise type has package parity.
+build. These fixtures are not a launch or a claim that every Polish/Spanish
+exercise type has package parity. A registered web package may declare multiple
+levels in study order. Learn groups its activities by level, Today advances to the
+next unfinished activity, and search/detail use the activity's actual level. The
+native v1 projection remains limited to choice activities in the initial level;
+later web-only activities are not advertised or counted by that API.
 
 ## Web extension: reading and short written answers
 

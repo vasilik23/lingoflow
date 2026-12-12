@@ -1,4 +1,4 @@
-"""One-level course package with a backward-compatible choice-only native projection.
+"""Web course package with a backward-compatible first-level native projection.
 
 The registry ships empty. A test registers its fixture for just that test;
 catalogue files cannot activate a course automatically.
@@ -49,11 +49,14 @@ class PackageCourse:
         if self.id.split("-", 1)[0] in {"pl", "es"} or not _COURSE_ID.fullmatch(self.id):
             raise CatalogError("Runtime package requires a distinct course ID supported by the study store")
         levels = catalogue["levels"]
-        if len(levels) != 1:
-            raise CatalogError("Runtime package currently supports one level")
+        # The public native v1 profile describes one level. Keep its projection
+        # on the initial level, while the web can display the complete package.
         self.level = levels[0]["id"]
-        activities = [activity for topic in levels[0]["topics"] for activity in topic["activities"]]
-        self.activities = {activity["activity_id"]: activity for activity in activities}
+        self.web_levels = tuple(level["id"] for level in levels)
+        activity_ids = (item["activity_id"] for level in levels for topic in level["topics"]
+                        for item in topic["activities"])
+        self.activities = {activity_id: self.catalog.activity(activity_id) for activity_id in activity_ids}
+        activities = self.activities.values()
         sources = {item["source_id"] for item in activities}
         if (len(sources) != len(activities)
                 or any(not _STORAGE_ID.fullmatch(item["activity_id"]) for item in activities)):
@@ -68,8 +71,11 @@ class PackageCourse:
         if declared != sources or sum(map(len, groups)) != len(declared):
             raise CatalogError("Choice and web content must match distinct catalogue source IDs")
         self._native_ids = tuple(
-            item["activity_id"] for item in activities if item["source_id"] in choices
+            item["activity_id"] for item in activities
+            if item["level"] == self.level and item["source_id"] in choices
         )
+        if not self._native_ids:
+            raise CatalogError("Runtime package requires choice content in its initial level")
         for item in activities:
             source, kind = item["source_id"], item["kind"]
             quiz = kind == "lesson" and item["mode"] == "quiz"

@@ -22,7 +22,7 @@
     {% if pilot and surface == "today" and study_mode.selected.code == course.id %}
       {% include "partials/study_course_badge.html" with show_course_picker=True %}
     {% endif %}
-    <p class="eyebrow">{% if pilot %}{{ pilot.badge }}{% if lesson %} · {{ pilot.title }}{% endif %}{% else %}{{ course.localized_title }} · {{ course.level }}{% endif %}</p>
+    <p class="eyebrow">{% if pilot %}{{ pilot.badge }}{% if lesson %} · {{ pilot.title }}{% endif %}{% else %}{{ course.localized_title }} · {% firstof lesson.level display_level course.level %}{% endif %}</p>
     {% if pilot and not lesson %}
       {% if surface != "practice" and surface != "reading" %}
         {% if surface != "today" or study_mode.selected.code != course.id %}<h2>{{ pilot.title }}</h2>{% endif %}
@@ -187,6 +187,17 @@
           {% endfor %}
         </div>
         {% if surface == "practice" %}</details>{% elif surface == "learn" %}</section>{% endif %}
+      {% elif level_groups %}
+        {% for group in level_groups %}
+          <section aria-labelledby="package-level-{{ group.level }}" data-package-level="{{ group.level }}">
+            <h2 id="package-level-{{ group.level }}">{{ group.level }}</h2>
+            <ul>
+              {% for activity in group.activities %}
+                <li><a href="{{ activity.url }}">{{ activity.title }}</a>{% if activity.completed %} · {{ study_mode.copy.completed }}{% endif %}</li>
+              {% endfor %}
+            </ul>
+          </section>
+        {% endfor %}
       {% else %}
         <ul>
           {% for activity in activities %}

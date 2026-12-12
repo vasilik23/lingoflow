@@ -155,7 +155,7 @@ def search_active_course_catalog(course_code: str, query: str, limit: int = 12) 
             if _matches(folded, title):
                 url = (reverse("italian-pilot-activity", args=[activity_id]) if pilot
                        else reverse("package-course-lesson", args=[course_code, activity_id]))
-                activities.append({"level": course.level, "title": title, "url": url})
+                activities.append({"level": course.activities[activity_id]["level"], "title": title, "url": url})
                 if len(activities) == limit:
                     break
         groups = [("activities", activities)]
