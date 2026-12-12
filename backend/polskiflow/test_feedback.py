@@ -41,6 +41,12 @@ class FeedbackTests(TestCase):
                 for target in ("/feedback/", "/sources/"):
                     self.assertIn(f'href="{target}{origin}"', nav)
 
+    @patch("polskiflow.feedback_views.load_feedback", return_value=[])
+    def test_english_reports_label_is_natural(self, _load):
+        self.client.cookies["django_language"] = "en"
+        self.assertContains(self.client.get("/help/"), "My reports")
+        self.assertNotContains(self.client.get("/feedback/"), "My appeals")
+
     def test_public_sources_does_not_expose_signed_in_help_tabs(self):
         self.client.cookies.clear()
         source = self.client.get("/sources/")

@@ -114,7 +114,9 @@ class SpanishReadingTests(TestCase):
                     target = f"/learn/es/reading/{item.id}/" + (f"?level={level}" if level else "")
                     if reading_storage_key(item.id) in rows:
                         target += "&from_read=1" if level else "?from_read=1"
-                    self.assertContains(response, f'href="{escape(target)}" aria-labelledby="reading-title-{item.id}"')
+                    self.assertContains(response, f'href="{escape(target)}" lang="es" aria-describedby="reading-subtitle-{item.id} reading-meta-{item.id} reading-summary-{item.id}"')
+                    self.assertContains(response, f'>{escape(item.title_es)}</a></h2>')
+                    self.assertContains(response, f'id="reading-subtitle-{item.id}"')
                     detail = self.client.get(target)
                     self.assertEqual(detail.status_code, 200)
                     suffix = f"?level={level}" if level else ""
