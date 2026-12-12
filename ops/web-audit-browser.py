@@ -1,0 +1,292 @@
+"""Loopback-only signed web smoke and performance sample with disposable synthetic data."""
+from __future__ import annotations
+
+import argparse
+import gzip
+import json
+import os
+from pathlib import Path
+import statistics
+import sys
+import tempfile
+import threading
+import time
+from unittest.mock import patch
+from wsgiref.simple_server import WSGIRequestHandler, make_server
+
+ROOT = Path(__file__).resolve().parents[1]
+COURSES = ("pl", "es", "it-pilot")
+OWNER = "33333333-aaaa-4444-bbbb-222222222222"
+
+
+class QuietRequestHandler(WSGIRequestHandler):
+    def log_message(self, *_):
+        pass
+
+
+def run(args, scratch):
+    # No inherited DB, auth or analytics configuration is used.
+    os.environ.update(
+        DJANGO_SETTINGS_MODULE="polskiflow.settings", DJANGO_DEBUG="true",
+        SUPABASE_URL="", SUPABASE_ANON_KEY="", ACCOUNT_ACTIVITY_ENABLED="false",
+        DJANGO_SECURE_SSL_REDIRECT="false", BETA_METRICS_ENABLED="false",
+        LEARNING_FUNNEL_ENABLED="false",
+    )
+    os.environ.pop("DATABASE_URL", None)
+    sys.path.insert(0, str(ROOT / "backend"))
+    import django
+    from django.conf import settings
+    from django.contrib.staticfiles.handlers import StaticFilesHandler
+    from django.core.management import call_command
+    from django.core.wsgi import get_wsgi_application
+    from django.http import HttpResponse
+    from django.test import override_settings
+    from django.urls import reverse
+    from playwright.sync_api import sync_playwright
+    from polskiflow.auth import ACCESS_COOKIE, SupabaseUser
+    from polskiflow.italian_pilot import select_italian_web
+    from polskiflow.progress_store import DashboardProgress
+
+    settings.DATABASES["default"]["NAME"] = Path(scratch) / "fixture.sqlite3"
+    django.setup()
+    call_command("migrate", interactive=False, verbosity=0)
+
+    def fake_user(token):
+        if token not in COURSES:
+            return None
+        return SupabaseUser(OWNER, "test@example.test", "es" if token == "it-pilot" else token)
+
+    flags = override_settings(
+        ALLOWED_HOSTS=["127.0.0.1"], AUTH_COOKIE_SECURE=False, SECURE_SSL_REDIRECT=False,
+        STUDY_LANGUAGE_SWITCH_ENABLED=True, STUDY_ACCOUNT_SYNC_ENABLED=True,
+        SPANISH_CAFE_PILOT_OPEN_TO_LEARNERS=True, ITALIAN_PILOT_OPEN_TO_LEARNERS=True,
+    )
+    with (
+        flags,
+        patch("polskiflow.auth.authenticate_access_token", side_effect=fake_user),
+        patch("polskiflow.auth_views.load_dashboard_progress", return_value=DashboardProgress("Test", "A1", 0, frozenset(), True)),
+        patch("polskiflow.auth_views.load_personal_words", return_value=[]),
+        patch("polskiflow.auth_views.load_mistakes", return_value=[]),
+        patch("polskiflow.package_course_views._rows", return_value={}),
+    ):
+        server = make_server("127.0.0.1", 0, StaticFilesHandler(get_wsgi_application()),
+                             handler_class=QuietRequestHandler)
+        port = server.server_port
+        origin = f"http://127.0.0.1:{port}"
+        thread = threading.Thread(target=server.serve_forever, daemon=True)
+        thread.start()
+        static = ROOT / "backend/polskiflow/learning/static/polskiflow"
+        assets = {}
+        for file in ("app.css", "i18n-runtime-en.js"):
+            data = (static / file).read_bytes()
+            assets[file] = {"raw_bytes": len(data), "local_gzip_bytes": len(gzip.compress(data, mtime=0))}
+        report = {"kind": "synthetic-browser", "field_metrics": False,
+                  "backend_cold_start_measured": False, "viewport": [390, 844],
+                  "interface_language": args.locale, "assets": assets,
+                  "runs_per_screen": args.runs, "screens": [], "offline": {}}
+        try:
+            with sync_playwright() as pw:
+                browser = pw.chromium.launch(executable_path=args.chromium,
+                                             args=["--no-sandbox", "--disable-dev-shm-usage"])
+                routes = {
+                    "pl": (
+                        reverse("course"),
+                        reverse("lesson", args=["bio-reading-check"]),
+                        'main a[href^="/lesson/"]:visible',
+                    ),
+                    "es": (
+                        reverse("learn-hub"),
+                        reverse("spanish-cafe-pilot"),
+                        'main a[href^="/pilot/es/"]:visible',
+                    ),
+                    "it-pilot": (
+                        reverse("learn-hub"),
+                        reverse("italian-pilot-activity", args=["cafe"]),
+                        'main a[href^="/learn/italian-pilot/"]:visible',
+                    ),
+                }
+                pilot = HttpResponse()
+                select_italian_web(pilot, fake_user("it-pilot"))
+
+                def context(course, *, width=390, theme="dark", locale=args.locale):
+                    ctx = browser.new_context(viewport={"width": width, "height": 844},
+                                              service_workers="block", color_scheme=theme)
+                    ctx.route("**/*", lambda route: route.continue_()
+                              if route.request.url.startswith(origin + "/")
+                              else route.abort())
+                    cookies = [{"name": ACCESS_COOKIE, "value": course, "url": origin},
+                               {"name": "django_language", "value": locale, "url": origin}]
+                    if course == "it-pilot":
+                        cookies.extend({"name": cookie.key, "value": cookie.value, "url": origin}
+                                       for cookie in pilot.cookies.values())
+                    ctx.add_cookies(cookies)
+                    return ctx
+
+                for course, (learn, lesson, learn_action) in routes.items():
+                    for screen, route, selector, expect in (
+                        ("today", reverse("home"),
+                         'main a:is([data-study-today-primary], [href^="/lesson/"], [href^="/course/"]):visible',
+                         "navigate"),
+                        ("learn", learn, learn_action, "navigate"),
+                        ("lesson", lesson,
+                         '#lesson-flow button[name="choice"]:visible' if course == "pl" else 'main input[type="radio"]:visible',
+                         "answer" if course == "pl" else "checked"),
+                    ):
+                        rows = []
+                        for _ in range(args.runs):
+                            ctx = context(course)
+                            try:
+                                page = ctx.new_page()
+                                began = time.perf_counter()
+                                response = page.goto(origin + route, wait_until="domcontentloaded")
+                                assert response and response.status == 200 and "/login" not in page.url, (course, screen)
+                                action = page.locator(selector).first
+                                assert action.count() == 1, (course, screen, "no visible action")
+                                action.wait_for(state="visible", timeout=7000)
+                                ready = time.perf_counter()
+                                nav = page.evaluate("""() => {
+                                  const n = performance.getEntriesByType('navigation')[0];
+                                  return {response_ms: Math.round(n.responseStart),
+                                    loaded_bytes: Math.round(n.encodedBodySize +
+                                      performance.getEntriesByType('resource').reduce((n,r) => n + r.encodedBodySize, 0))};
+                                }""")
+                                if expect == "navigate":
+                                    dest = action.evaluate("(a) => a.href")
+                                    assert dest.startswith(origin + "/") and dest != page.url
+                                    action.click()
+                                    page.wait_for_url(dest, timeout=7000)
+                                elif expect == "answer":
+                                    with page.expect_response(lambda r: r.request.method == "POST", timeout=7000) as posted:
+                                        action.click()
+                                    assert posted.value.status == 200
+                                else:
+                                    action.check()
+                                    assert action.is_checked()
+                                rows.append({"usable_ms": round((ready - began) * 1000),
+                                             "action_ms": round((time.perf_counter() - ready) * 1000), **nav})
+                            finally:
+                                ctx.close()
+                        report["screens"].append({"course": course, "screen": screen,
+                            "median": {k: round(statistics.median(r[k] for r in rows)) for k in rows[0]}})
+                ctx = context("es")
+                try:
+                    page = ctx.new_page()
+                    page.goto(origin + routes["es"][1] + "?phase=write")
+                    draft = page.locator("[data-spanish-draft]")
+                    draft.fill("Un vaso de agua, por favor.")
+                    ctx.set_offline(True)
+                    page.locator("[data-spanish-finish-form] button[value=finish]").click()
+                    assert page.locator("[data-spanish-finish-notice]").is_visible()
+                    notice = page.locator("[data-spanish-finish-notice]")
+                    assert notice.inner_text() == page.locator("[data-spanish-finish-form]").get_attribute("data-offline-notice")
+                    assert page.url.endswith("?phase=write")
+                    assert draft.input_value() == "Un vaso de agua, por favor."
+                    ctx.set_offline(False)
+                    page.locator("[data-spanish-finish-notice]").wait_for(state="hidden", timeout=7000)
+                    page.locator("[data-spanish-finish-form] button[value=finish]").click()
+                    page.wait_for_url("**?phase=done*", timeout=7000)
+                    report["offline"]["spanish_write"] = "draft retained offline; normal retry made after reconnecting"
+                    page.goto(origin + routes["es"][1] + "?phase=start")
+                    audio = page.locator("[data-spanish-audio]").first
+                    normal = audio.locator('[data-spanish-rate="1"]')
+                    slow = audio.locator('[data-spanish-rate="0.72"]')
+                    assert normal.get_attribute("data-spanish-src") != slow.get_attribute("data-spanish-src")
+                    blocked = origin + normal.get_attribute("data-spanish-src")
+                    page.route(blocked, lambda route: route.abort())
+                    normal.click()
+                    status = audio.locator("[data-spanish-audio-status]")
+                    status.get_by_text(audio.get_attribute("data-unavailable"), exact=True).wait_for(timeout=7000)
+                    assert normal.get_attribute("aria-pressed") == "false"
+                    assert slow.is_enabled()
+                    report["offline"]["spanish_audio"] = "unavailable recording reports failure and leaves other speed available"
+                finally:
+                    ctx.close()
+                if args.axe:
+                    report["layout"] = []
+                    for course, locale, width, theme in (
+                        ("pl", "ru", 320, "dark"), ("es", "pl", 390, "light"), ("it-pilot", "en", 1440, "dark"),
+                        ("pl", "en", 390, "light"), ("es", "ru", 320, "dark"), ("it-pilot", "pl", 390, "light"),
+                    ):
+                        ctx = context(course, width=width, theme=theme, locale=locale)
+                        try:
+                            page = ctx.new_page()
+                            for route in ("home", "learn-hub", "practice-hub", "profile", "system-settings"):
+                                response = page.goto(origin + reverse(route), wait_until="domcontentloaded")
+                                assert response and response.status == 200 and "/login" not in page.url, (course, route)
+                                assert page.locator("main").count() == 1
+                                assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), (course, route, width)
+                                report["layout"].append({"course": course, "locale": locale,
+                                    "width": width, "theme": theme, "route": route, "root_overflow": False})
+                        finally:
+                            ctx.close()
+                    report["accessibility"] = []
+                    for locale, width, theme, scale in (
+                        ("ru", 320, "dark", 100), ("pl", 390, "light", 100),
+                        ("en", 1440, "light", 100), ("en", 720, "dark", 200),
+                    ):
+                        ctx = context("es", width=width, theme=theme, locale=locale)
+                        try:
+                            page = ctx.new_page()
+                            page.goto(origin + reverse("spanish-reading-library"))
+                            if scale == 200:
+                                page.add_style_tag(content="html { font-size: 200% !important; }")
+                            cards = page.locator("[data-spanish-reading-card]")
+                            assert cards.count() >= 10
+                            assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+                            for card in cards.all():
+                                title = card.locator("h2").inner_text()
+                                assert card.get_by_role("link", name=title, exact=True).count() == 1
+                            page.add_script_tag(path=args.axe)
+                            result = page.evaluate("() => axe.run({runOnly: ['label-content-name-mismatch']})")
+                            targets = [part for violation in result["violations"]
+                                       for node in violation["nodes"] for part in node["target"]]
+                            assert not targets, targets
+                            first = cards.first
+                            link = first.locator("h2 a")
+                            link.focus()
+                            assert link.evaluate("e => e.matches(':focus-visible')")
+                            assert link.evaluate("e => getComputedStyle(e, '::after').outlineStyle") == "solid"
+                            dest = link.get_attribute("href")
+                            first.scroll_into_view_if_needed()
+                            box = first.bounding_box()
+                            page.mouse.click(box["x"] + box["width"] - 8, box["y"] + box["height"] / 2)
+                            page.wait_for_url(origin + dest, timeout=7000)
+                            if locale == "en":
+                                page.goto(origin + reverse("help-center"))
+                                assert page.get_by_text("My reports", exact=True).count() == 1
+                            report["accessibility"].append({"locale": locale, "width": width,
+                                "theme": theme, "text_percent": scale, "rule": "label-content-name-mismatch",
+                                "match": True, "keyboard_outline": True, "card_hit_area": True})
+                        finally:
+                            ctx.close()
+                browser.close()
+        finally:
+            server.shutdown()
+            thread.join(timeout=3)
+            server.server_close()
+        return report
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--chromium", required=True, help="Local Chromium executable; no connection URL")
+    parser.add_argument("--runs", metavar="N", type=int, default=3, choices=range(1, 7))
+    parser.add_argument("--locale", choices=("ru", "pl", "en"), default="ru")
+    parser.add_argument("--axe", help="Local axe.min.js for the optional name/role acceptance matrix")
+    parser.add_argument("--check-budget", action="store_true", help="Check loose local regression guards, not field performance")
+    args = parser.parse_args()
+    with tempfile.TemporaryDirectory(prefix="lingoflow-web-audit-") as directory:
+        report = run(args, directory)
+    if args.check_budget:
+        limits = {"usable_ms": 1000, "action_ms": 750, "loaded_bytes": 550_000}
+        exceeded = [[screen["course"], screen["screen"], metric]
+                    for screen in report["screens"] for metric, ceiling in limits.items()
+                    if screen["median"][metric] > ceiling]
+        if report["assets"]["app.css"]["local_gzip_bytes"] > 40_000:
+            exceeded.append(["asset", "app.css", "local_gzip_bytes"])
+        if report["assets"]["i18n-runtime-en.js"]["local_gzip_bytes"] > 55_000:
+            exceeded.append(["asset", "i18n-runtime-en.js", "local_gzip_bytes"])
+        report["local_budget_exceeded"] = exceeded
+    print(json.dumps(report, ensure_ascii=False))
+    if report.get("local_budget_exceeded"):
+        sys.exit(1)

@@ -1,6 +1,7 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": "django",
+  "git": {"deploymentEnabled": {"ci-only-stage3-20261212": false}},
   "regions": ["dub1"],
   "headers": [
     {
