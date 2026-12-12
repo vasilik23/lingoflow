@@ -66,9 +66,9 @@
       <header class="app-toolbar">
         <div class="toolbar-brand"><a class="brand-mark" href="{% url 'home' %}" aria-label="{% translate "LingoFlow — на главную" %}">{% include "components/brand_symbol.html" %}</a>{% block toolbar_title %}<span>LingoFlow</span>{% endblock %}</div>
         <div class="toolbar-actions">
-          {% if not study_mode or study_mode.selected.code == "pl" %}<a class="mobile-search-shortcut" href="{% url 'global-search' %}" aria-label="{% translate "Поиск по приложению" %}">
+          <a class="mobile-search-shortcut" href="{% url 'global-search' %}" aria-label="{% translate "Поиск по приложению" %}">
             {% include 'components/icon.html' with name='search' %}
-          </a>{% endif %}
+          </a>
           <details class="user-menu app-user-menu">
             <summary aria-label="{% translate "Открыть меню пользователя" %}"><span class="avatar">{{ request.supabase_user.email|first|upper|default:"U" }}</span></summary>
             <div class="user-menu-popover">

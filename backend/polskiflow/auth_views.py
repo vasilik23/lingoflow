@@ -2,7 +2,7 @@
 
 from collections import Counter
 from dataclasses import replace
-from datetime import datetime, time, timedelta
+from datetime import datetime, time, timedelta, timezone as datetime_timezone
 from functools import partial, wraps
 from urllib.parse import urlencode, urlsplit
 
@@ -914,6 +914,7 @@ def home(request: HttpRequest) -> HttpResponse:
         else None
     )
     from polskiflow.adaptive_plan import build_adaptive_recommendation
+    from polskiflow.practical_repeat import polish_repeat
 
     adaptive_recommendation = build_adaptive_recommendation(
         dashboard=dashboard,
@@ -922,6 +923,13 @@ def home(request: HttpRequest) -> HttpResponse:
         recommended_focus=recommended_focus,
         due_words=due_words,
         locale=locale_code,
+    )
+    practical_repeat = polish_repeat(
+        dashboard, lesson_map, today=timezone.now().astimezone(datetime_timezone.utc).date(), locale=locale_code,
+        exclude=(
+            (adaptive_recommendation or {}).get("url"),
+            reverse("lesson", args=[resume_lesson["id"]]) if resume_lesson else None,
+        ),
     )
     from polskiflow.content import flashcards
     from polskiflow.domain.flashcard_audio import flashcard_audio_url
@@ -946,6 +954,7 @@ def home(request: HttpRequest) -> HttpResponse:
             }.get(locale_code, "Заморозка сохранила серию"),
             "level_progress": level_progress,
             "adaptive_recommendation": adaptive_recommendation,
+            "practical_repeat": practical_repeat,
             "tasks": lesson_tasks,
             "daily_start_task": next((task for task in lesson_tasks if not task["completed"]), lesson_tasks[0] if lesson_tasks else None),
             "completed_count": completed_count,
