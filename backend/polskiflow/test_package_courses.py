@@ -190,6 +190,49 @@ class PackageCourseTests(TestCase):
             self.assertEqual(self.study_rows["a", _PACKAGE, "cafe"]["completed_on"], "2026-12-09")
             self.assertEqual(self.bootstrap()["progress"]["completed_lesson_count"], 1)
 
+    def test_multilevel_web_package_does_not_expand_native_v1(self):
+        value = json.loads(_FIXTURE.read_text(encoding="utf-8"))
+        initial = value["catalog"]["levels"][0]["topics"][0]
+        title = {"ru": "Пересадка", "pl": "Przesiadka", "en": "Change trains"}
+        value["catalog"]["levels"].append({
+            "id": "A2",
+            "topics": [{"id": initial["id"], "title": title, "activities": [{
+                "activity_id": "train-change", "source_id": "train-change",
+                "kind": "lesson", "mode": "quiz", "title": title,
+            }]}],
+        })
+        value["choices"]["train-change"] = next(iter(value["choices"].values()))
+        package = PackageCourse(value)
+        with patch.dict(PACKAGE_COURSES, {package.id: package}, clear=True):
+            self.select_web(_PACKAGE)
+            upper = reverse("package-course-lesson", args=(_PACKAGE, "train-change"))
+            page = self.browser.get("/learn/")
+            self.assertContains(page, 'data-package-level="A1"')
+            self.assertContains(page, 'data-package-level="A2"')
+            self.assertContains(page, f'href="{upper}"')
+            self.assertEqual(self.browser.get(upper).context["lesson"]["level"], "A2")
+            self.assertContains(self.browser.get(upper), "Test course · A2")
+            search = self.browser.get(reverse("global-search"), {"q": "Change trains"})
+            self.assertContains(search, upper)
+            self.assertContains(search, "A2")
+            for key in ("cafe", "goodbye"):
+                self.study_rows["a", _PACKAGE, key] = self.row("a", _PACKAGE, key, "2026-12-10")
+            today = self.browser.get("/")
+            self.assertContains(today, f'data-study-today-primary href="{upper}"')
+            self.assertEqual(today.context["display_level"], "A2")
+            self.assertEqual(self.endpoint("get", activity="train-change").status_code, 404)
+            self.assertEqual(self.endpoint("post", "answer/", activity="train-change", data=_CHOICE).status_code, 404)
+            self.assertEqual(self.endpoint("get", "continuation/", activity="goodbye").json()["data"]["next"], None)
+            native = self.bootstrap()
+            self.assertEqual(native["profile"]["level"], "A1")
+            self.assertEqual(native["today"]["tasks"], [])
+            csrf = self.browser.cookies["csrftoken"].value
+            result = self.browser.post(upper, {"selected_index": 0, "csrfmiddlewaretoken": csrf})
+            self.assertContains(result, "data-course-result")
+            self.assertIn(("a", _PACKAGE, "train-change"), self.writes)
+            self.assertEqual(self.browser.get("/learn/").context["completed_count"], 3)
+            self.assertEqual(self.bootstrap()["progress"]["completed_lesson_count"], 2)
+
     def test_web_formats_are_discoverable_and_isolated_from_native_flow(self):
         course = load_package_course(_WEB_FIXTURE)
         with patch.dict(PACKAGE_COURSES, {course.id: course}, clear=True):

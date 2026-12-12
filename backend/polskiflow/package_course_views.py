@@ -78,7 +78,7 @@ def _detail(course, activity_id, rows, *, web=False):
     return {
         "activity": lesson_activity(course.id, activity_id),
         "title": course.title_for(activity_id),
-        "level": course.level,
+        "level": course.activities[activity_id]["level"],
         "question": (course.web_question if web else course.question)(activity_id),
         "completed": activity_id in course.completed(rows, web=web),
     }
@@ -380,6 +380,7 @@ def package_surface(request, course, surface, *, pilot=False, selected=False):
     next_id = course.next_id(done, web=True)
     state = [
         {"id": key, "title": course.title_for(key), "url": _lesson_url(course.id, key, pilot=pilot),
+         "level": course.activities[key]["level"],
          "completed": key in done, "completed_on": rows[key].completed_on if key in done else None}
         for key in course.activities
     ]
@@ -412,8 +413,14 @@ def package_surface(request, course, surface, *, pilot=False, selected=False):
         if surface in {"today", "progress"}:
             # First completions are stable receipts; latest-review dates are not a day journal.
             streak = italian_activity_streak((rows[key].completed_on for key in done), today)
+    level_groups = []
+    if not pilot and surface == "learn" and len(course.web_levels) > 1:
+        level_groups = [{"level": level, "activities": [item for item in state if item["level"] == level]}
+                        for level in course.web_levels]
     return render(request, "package_course.html", {
         "course": course, "surface": surface, "unavailable": rows is None,
+        "display_level": next_lesson["level"] if next_lesson else course.level,
+        "level_groups": level_groups,
         **review, "streak": streak,
         "checkpoint_title": italian_checkpoint_title() if pilot and selected and surface == "practice" else "",
         "activities": state, "next_lesson": next_lesson, "topic_groups": topic_groups,
