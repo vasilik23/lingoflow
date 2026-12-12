@@ -55,9 +55,11 @@
 
 .word-deck-actions .primary-button {
   flex: 1 1 10rem;
+  min-inline-size: 0;
+  margin: 0;
 }
 
-.word-deck-actions a,
+.word-deck-actions :is(a, button),
 .word-deck-list .practice-tile {
   min-block-size: 44px;
 }
@@ -107,6 +109,12 @@
   border: 1px solid var(--line);
   border-radius: .9rem;
   background: var(--surface-soft);
+}
+
+.word-listen-feedback [data-scroll-feedback]:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+  border-radius: .2rem;
 }
 
 .word-listen-feedback > * {

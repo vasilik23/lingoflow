@@ -56,13 +56,33 @@ class WordListenTests(TestCase):
             self.assertContains(wrong, "Правильное значение: <strong>вода</strong>")
             self.assertContains(wrong, '?card=2&amp;from=today')
             right = self.client.get(url, {"answer": "1"})
-            self.assertContains(right, "<h3>Верно</h3>")
+            self.assertContains(right, '<h3 tabindex="-1" data-scroll-feedback>Верно</h3>', html=True)
             self.assertEqual(self.client.get(url, {"answer": "2"}).status_code, 404)
             self.assertEqual(self.client.get(url, {"card": "-1"}).status_code, 404)
             done = self.client.get(url, {"card": "11", "from": "today"})
             self.assertContains(done, 'href="/">К плану дня')
             self.assertContains(done, "?from=today")
             self.assertNotContains(done, 'data-deck-next')
+
+    def test_feedback_has_one_focus_target_only_after_each_answer(self):
+        for course in COURSE_COLUMNS:
+            self.signin(course)
+            path = reverse("word-listen", args=(course, "a1", "food"))
+            question = self.client.get(path)
+            self.assertNotContains(question, "data-scroll-feedback")
+            wrong_id = next(item["id"] for item in question.context["choices"] if item["id"] != "1")
+            checks = (
+                self.client.get(path, {"answer": "1"}),
+                self.client.get(path, {"answer": wrong_id}),
+                self.client.post(path + "?mode=write", {"translation": "вода"}),
+                self.client.post(path + "?mode=write", {"translation": "совсем другой ответ"}),
+                self.client.post(path + "?mode=write", {"translation": " "}),
+            )
+            for response in checks:
+                self.assertContains(response, 'tabindex="-1" data-scroll-feedback', count=1)
+            for response in checks[:-1]:
+                self.assertContains(response, 'class="primary-button" data-deck-next', count=1)
+            self.assertContains(checks[-1], 'aria-describedby="word-translation-error"')
 
     def test_other_course_redirect_and_missing_audio_text_fallback(self):
         url = reverse("word-listen", args=("es", "a1", "food"))

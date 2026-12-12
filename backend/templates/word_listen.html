@@ -42,26 +42,28 @@
         <p class="muted">{{ listen.unavailable }}</p>
       {% endif %}
       {% if answered and writing %}
-        <div class="word-listen-feedback" role="status">
-          <h3>{% if revealed %}{{ writing_labels.meaning }}{% elif correct %}{{ writing_labels.correct }}{% else %}{{ writing_labels.compare }}{% endif %}</h3>
+        <div class="word-listen-feedback">
+          <h3 tabindex="-1" data-scroll-feedback>{% if revealed %}{{ writing_labels.meaning }}{% elif correct %}{{ writing_labels.correct }}{% else %}{{ writing_labels.compare }}{% endif %}</h3>
           <p><strong lang="{{ word_language }}">{{ front }}</strong></p>
           {% if typed and not revealed and not correct %}<p class="muted">{{ writing_labels.submitted }}: <span lang="{{ answer_language }}">{{ typed }}</span></p>{% endif %}
           <p>{% if not revealed %}{{ writing_labels.meaning }}: {% endif %}<strong lang="{{ answer_language }}">{{ meaning }}</strong></p>
           {% if self_next_url %}<p class="muted">{{ self_check_copy.hint }}</p>{% endif %}
         </div>
         <div class="word-deck-actions">
+          <a class="primary-button" data-deck-next href="{{ next_url }}">{% if position == total %}{{ labels.finish }}{% else %}{{ labels.next }}{% endif %}</a>
           {% if self_next_url %}<a class="compact-button secondary" data-deck-self-check href="{{ self_next_url }}">{{ self_check_copy.confirm }}</a>{% endif %}
           {% if not correct %}<a class="compact-button secondary" href="{{ write_url }}">{{ writing_labels.retry }}</a>{% endif %}
-          <a class="primary-button" data-deck-next href="{{ next_url }}">{% if position == total %}{{ labels.finish }}{% else %}{{ labels.next }}{% endif %}</a>
         </div>
       {% elif answered %}
-        <div class="word-listen-feedback" role="status">
-          <h3>{% if correct %}{{ listen.correct }}{% else %}{{ listen.incorrect }}{% endif %}</h3>
+        <div class="word-listen-feedback">
+          <h3 tabindex="-1" data-scroll-feedback>{% if correct %}{{ listen.correct }}{% else %}{{ listen.incorrect }}{% endif %}</h3>
           <p><strong lang="{{ word_language }}">{{ front }}</strong></p>
           {% if not correct %}<p class="muted">{{ chosen }}</p>{% endif %}
           <p>{{ listen.meaning }}: <strong>{{ meaning }}</strong></p>
         </div>
-        <a class="primary-button" data-deck-next href="{{ next_url }}">{% if position == total %}{{ labels.finish }}{% else %}{{ labels.next }}{% endif %}</a>
+        <div class="word-deck-actions">
+          <a class="primary-button" data-deck-next href="{{ next_url }}">{% if position == total %}{{ labels.finish }}{% else %}{{ labels.next }}{% endif %}</a>
+        </div>
       {% else %}
         <details class="word-deck-reveal">
           <summary>{{ listen.transcript }}</summary>
@@ -72,7 +74,7 @@
           {% csrf_token %}
           <label for="word-translation">{{ writing_labels.prompt }}</label>
           <input id="word-translation" lang="{{ answer_language }}" type="text" name="translation" maxlength="{{ write_max }}" autocomplete="off" autocapitalize="off" spellcheck="false" required value="{{ typed }}"{% if write_error %} aria-invalid="true" aria-describedby="word-translation-error"{% endif %}>
-          {% if write_error %}<p id="word-translation-error" role="alert">{{ writing_labels.empty }}</p>{% endif %}
+          {% if write_error %}<p id="word-translation-error" role="alert" tabindex="-1" data-scroll-feedback>{{ writing_labels.empty }}</p>{% endif %}
           <div class="word-deck-actions">
             <button type="submit" class="primary-button" name="intent" value="check">{{ writing_labels.check }}</button>
             <button type="submit" class="compact-button secondary" name="intent" value="reveal" formnovalidate>{{ writing_labels.reveal }}</button>
