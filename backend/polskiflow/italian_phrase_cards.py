@@ -63,6 +63,9 @@ PHRASES = {
     "daily-routine-time-phrase": PhraseCard("Faccio colazione alle sette.", (
         "Я завтракаю в семь.", "Jem śniadanie o siódmej.", "I have breakfast at seven.",
     )),
+    "clothes-try-on": PhraseCard("Posso provare questa maglietta?", (
+        "Можно примерить эту футболку?", "Czy mogę przymierzyć tę koszulkę?", "Can I try on this T-shirt?",
+    )),
 }
 
 
