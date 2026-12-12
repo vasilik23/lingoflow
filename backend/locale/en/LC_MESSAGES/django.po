@@ -4915,7 +4915,7 @@ msgid "Мои материалы · LingoFlow"
 msgstr "My materials. LingoFlow"
 
 msgid "Мои обращения"
-msgstr "My appeals"
+msgstr "My reports"
 
 msgid "Мой день"
 msgstr "My day"

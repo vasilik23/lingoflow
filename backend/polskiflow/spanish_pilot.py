@@ -785,6 +785,13 @@ def _completion_followup(request, lesson):
     return {"practice_url": reverse("practice-hub")}
 
 
+_OFFLINE_FINISH = {
+    "ru": "Нет сети. Урок не отправлен. Не закрывай вкладку и попробуй снова, когда появится связь.",
+    "pl": "Brak połączenia. Lekcja nie została wysłana. Zostaw tę kartę otwartą i spróbuj ponownie po odzyskaniu połączenia.",
+    "en": "You're offline. The lesson wasn't sent. Keep this tab open and try again when you're back online.",
+}
+
+
 _WRITING_SELF_CHECK = {
     "ru": {
         "note": "Приложение не оценивает черновик. Сравни свой вариант с примером: совпадать дословно не нужно.",
@@ -865,6 +872,7 @@ def _render(
         "compact_lesson_start": compact_lesson_start,
         "compact_writing": compact_writing,
         "writing_self_check": self_check,
+        "offline_finish_notice": _OFFLINE_FINISH.get(interface_language(), _OFFLINE_FINISH["ru"]),
         "compact_completion": compact_completion,
         "phase": phase,
         "answer_feedback": answer_feedback(lesson, passed_question) if phase == "write" else "",

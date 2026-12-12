@@ -23,12 +23,12 @@ const draft = target({
   dataset: { spanishDraft: "lingoflow.es.owner.cafe" },
   focus() { focused++; },
 });
-const notice = { hidden: true, textContent: "" };
+const notice = { hidden: true, textContent: "", dataset: {} };
 const receipt = "a".repeat(32);
 const field = { value: "" };
 const button = { textContent: "Finish lesson" };
 const form = target({
-  dataset: { emptyNotice: "Box is empty", finishAnyway: "Finish without writing" },
+  dataset: { emptyNotice: "Box is empty", finishAnyway: "Finish without writing", offlineNotice: "You're offline" },
   querySelector(selector) {
     return {
       "[data-spanish-finish-notice]": notice,
@@ -38,7 +38,10 @@ const form = target({
   },
 });
 
+const listeners = {};
 const window = {
+  navigator: { onLine: true },
+  addEventListener(name, callback) { listeners[name] = callback; },
   crypto: { randomUUID: () => receipt },
   sessionStorage: {
     getItem: (k) => store.has(k) ? store.get(k) : null,
@@ -74,6 +77,20 @@ assert.equal(notice.hidden, true);
 assert.equal(notice.textContent, "");
 assert.equal(button.textContent, "Finish lesson");
 assert.equal(store.get("lingoflow.es.owner.cafe"), "Un te, por favor.");
+
+// An offline tap stays on the draft and must not issue a completion receipt.
+window.navigator.onLine = false;
+prevented = false;
+form.dispatch("submit", { preventDefault() { prevented = true; } });
+assert.equal(prevented, true);
+assert.equal(notice.textContent, "You're offline");
+assert.equal(field.value, "");
+assert.equal(store.has(draft.dataset.spanishDraft + ".finish"), false);
+assert.equal(draft.value, "Un te, por favor.");
+window.navigator.onLine = true;
+listeners.online();
+assert.equal(notice.hidden, true);
+assert.equal(notice.textContent, "");
 
 // 3. Submitting with text passes through cleanly.
 prevented = false;

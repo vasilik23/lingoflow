@@ -65,7 +65,23 @@
       button.textContent = initialLabel;
     };
     draft.addEventListener("input", resetGuard);
+    window.addEventListener?.("online", () => {
+      if (notice.dataset.offline !== "1") return;
+      delete notice.dataset.offline;
+      notice.hidden = true;
+      notice.textContent = "";
+    });
     form.addEventListener("submit", (event) => {
+      if (window.navigator?.onLine === false && form.dataset.offlineNotice) {
+        event.preventDefault();
+        emptyConfirmed = false;
+        notice.dataset.offline = "1";
+        notice.textContent = form.dataset.offlineNotice;
+        notice.hidden = false;
+        button.textContent = initialLabel;
+        return;
+      }
+      delete notice.dataset.offline;
       if (draft.value.trim() === "" && !emptyConfirmed) {
         event.preventDefault();
         emptyConfirmed = true;
