@@ -201,6 +201,67 @@ def run(args, scratch):
                     report["offline"]["spanish_audio"] = "unavailable recording reports failure and leaves other speed available"
                 finally:
                     ctx.close()
+                report["polish_placement"] = []
+                for width, locale, theme, scale in (
+                    (320, "ru", "dark", 200), (390, "pl", "light", 100), (1440, "en", "dark", 100),
+                ):
+                    ctx = context("pl", width=width, theme=theme, locale=locale)
+                    try:
+                        if scale != 100:
+                            ctx.route("**/placement.css?*", lambda route: route.fulfill(
+                                response=route.fetch(),
+                                body=(static / "placement.css").read_text() + "\nhtml { font-size: 200% !important; }",
+                            ))
+                        page = ctx.new_page()
+                        url = origin + reverse("placement-check")
+                        page.goto(url)
+                        assert page.evaluate("document.activeElement === document.body")
+                        assert page.evaluate("getComputedStyle(document.documentElement).fontSize") == f"{16 * scale / 100:g}px"
+                        page.keyboard.press("Tab")
+                        skip = page.locator(".skip-link")
+                        assert skip.evaluate("e => e === document.activeElement && e.getBoundingClientRect().right <= innerWidth")
+                        for n in range(4):
+                            form = page.locator("form.placement-card")
+                            submit = form.locator('button[type="submit"]')
+                            if n == 0:
+                                submit.press("Enter")
+                                assert form.locator("fieldset input").first.evaluate(
+                                    "e => !e.validity.valid && e === document.activeElement")
+                            for radio in form.locator('input[value="-1"]').all():
+                                radio.check()
+                            with page.expect_navigation() as posted:
+                                submit.press("Enter")
+                            assert posted.value.status == 200
+                            target = "#placement-progress-label" if n < 3 else "#placement-result"
+                            page.wait_for_function("(s) => document.activeElement.matches(s)", arg=target, timeout=3000)
+                            assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1")
+                            assert page.locator('.placement-flow a[href="/welcome/"]').count() == 1
+                            page.keyboard.press("Tab")
+                            if n < 3:
+                                assert page.locator('input[name="answer_0"]').first.evaluate(
+                                    "e => e === document.activeElement")
+                            else:
+                                assert page.locator('a[href*="?suggested_level="]').evaluate(
+                                    "e => e === document.activeElement")
+                                details = page.locator(".placement-disclosure").first
+                                details.locator("summary").press("Enter")
+                                assert details.get_attribute("open") is not None
+                                assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1")
+                        page.goto(url)
+                        page.locator("form.placement-card input[name=state]").evaluate("e => e.value = ''")
+                        form = page.locator("form.placement-card")
+                        for radio in form.locator('input[value="-1"]').all():
+                            radio.check()
+                        with page.expect_navigation() as posted:
+                            form.locator('button[type="submit"]').press("Enter")
+                        assert posted.value.status == 400
+                        page.wait_for_function("() => document.activeElement.matches('.placement-flow [role=alert]')", timeout=3000)
+                        assert page.locator('progress').get_attribute("value") == "1"
+                        report["polish_placement"].append({"width": width, "locale": locale,
+                            "theme": theme, "text_percent": scale, "focus": "steps, result, error",
+                            "manually_select_level_links": 1})
+                    finally:
+                        ctx.close()
                 report["word_feedback"] = []
                 for course, locale, theme in (
                     ("pl", "ru", "dark"), ("es", "pl", "light"), ("it-pilot", "en", "dark"),

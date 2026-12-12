@@ -4,13 +4,15 @@ const vm = require('node:vm');
 const path = require('node:path');
 const source = fs.readFileSync(path.join(__dirname, 'learning/static/polskiflow/visible-focus.js'), 'utf8');
 
-function setup({desktop = false, dockWidth = 390, dialog = false, outside = false,
+function setup({desktop = false, dockWidth = 390, dockHidden = false, dialog = false, outside = false,
   bottom = 650, height = 44, toolbarHeight = 70, focusVisible = true, visualHeight = 0} = {}) {
   const frames = [];
   const scrolls = [];
   const listeners = {};
   const rootStyle = {};
-  const dock = {getBoundingClientRect: () => ({width: dockWidth, top: 580})};
+  const dock = {getBoundingClientRect: () => dockHidden
+    ? {width: 0, height: 0, top: 0, bottom: 0}
+    : {width: dockWidth, height: 84, top: 580, bottom: 664}};
   const toolbar = {getBoundingClientRect: () => ({height: toolbarHeight, bottom: toolbarHeight})};
   const target = {
     matches: selector => selector === ':focus-visible' && focusVisible,
@@ -69,6 +71,12 @@ assert.equal(f.scrolls.length, 0, 'do not act on stale focus');
 f = setup({dockWidth: 480});
 f.focus(); f.flush();
 assert.equal(f.scrolls[0].top, 82, 'a narrow floating dock on a tablet still obscures controls');
+
+f = setup({dockHidden: true, bottom: 810});
+f.win.LingoFlowScroll.reveal(f.target, {focus: true});
+assert.equal(f.rootStyle['--app-dock-height'], '0px');
+assert.equal(f.target.focusOptions.preventScroll, true, 'a hidden dock must not block focus');
+assert.equal(f.scrolls[0].top, 158, 'use the full viewport when the dock is hidden');
 
 f = setup({bottom: 370, visualHeight: 300});
 f.focus(); f.flush();

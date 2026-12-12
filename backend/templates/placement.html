@@ -9,20 +9,20 @@
   {% translate "Проверка стартового уровня" as page_title %}
   {% translate "Около трёх минут · 12 вопросов · можно пропустить" as page_description %}
   {% translate "Выбрать уровень самостоятельно" as skip_label %}
-  {% include "partials/practice_screen_header.html" with title=page_title description=page_description icon="checklist" back_url=onboarding_url back_label=skip_label only %}
-  {% if placement_error %}<p class="save-error" role="alert">{{ placement_error|ui_text }}</p>{% endif %}
+  {% include "partials/practice_screen_header.html" with title=page_title description=page_description icon="checklist" only %}
+  {% if placement_error %}<p class="save-error" role="alert" tabindex="-1" data-scroll-feedback>{{ placement_error|ui_text }}</p>{% endif %}
   {% if unavailable %}
     <section class="card placement-card">
       <p role="alert">{% translate "Задания проверки временно недоступны. Выбери уровень самостоятельно." %}</p>
-      <a class="compact-button" href="{{ onboarding_url }}">{{ skip_label }}</a>
+      <a class="compact-button secondary" href="{{ onboarding_url }}">{{ skip_label }}</a>
     </section>
   {% elif result %}
     <section class="card placement-card" aria-labelledby="placement-result">
-      <h2 id="placement-result">{% translate "Рекомендуем начать с" %} {{ result.level }}</h2>
+      <h2 id="placement-result" tabindex="-1" data-scroll-feedback>{% translate "Рекомендуем начать с" %} {{ result.level }}</h2>
       <p class="muted">{% translate "Профиль ещё не изменён. На следующем шаге можно выбрать любой уровень." %}</p>
       {% if result.strong_b2 %}<p>{% translate "Основы до B2 в этой проверке уверенные. Уровни C1–C2 здесь не проверяются; их можно выбрать самостоятельно." %}</p>{% endif %}
-      <a class="compact-button" href="{{ onboarding_url }}?suggested_level={{ result.level }}">{% translate "Продолжить с рекомендацией" %}</a>
-      <a class="compact-button secondary-link" href="{{ onboarding_url }}">{{ skip_label }}</a>
+      <a class="primary-button" href="{{ onboarding_url }}?suggested_level={{ result.level }}">{% translate "Продолжить с рекомендацией" %}</a>
+      <a class="compact-button secondary" href="{{ onboarding_url }}">{{ skip_label }}</a>
     </section>
     <details class="card placement-disclosure">
       <summary><span>{% translate "Ответы и объяснения" %}</span>{% include 'components/icon.html' with name='chevron' %}</summary>
@@ -34,12 +34,12 @@
         </ol>
       </div>
     </details>
-    <a class="compact-button secondary-link placement-restart" href="{% url 'placement-check' %}">{% translate "Начать заново" %}</a>
+    <a class="compact-button secondary placement-restart" href="{% url 'placement-check' %}">{% translate "Начать заново" %}</a>
   {% else %}
-    <form class="card onboarding-form placement-card" method="post" action="{% url 'placement-check' %}#placement-step">
+    <form class="card onboarding-form placement-card" method="post" action="{% url 'placement-check' %}">
       {% csrf_token %}<input type="hidden" name="state" value="{{ state }}">
       <div class="lesson-step-panel placement-meter">
-        <p class="progress-label" id="placement-progress-label">{% translate "Блок" %} {{ step }} / 4</p>
+        <h2 class="progress-label" id="placement-progress-label"{% if step > 1 %} tabindex="-1" data-scroll-feedback{% endif %}>{% translate "Блок" %} {{ step }} / 4</h2>
         <progress class="lesson-step-meter" aria-labelledby="placement-progress-label" max="4" value="{{ step }}"></progress>
       </div>
       {% for question in questions %}{% with question_index=forloop.counter0 %}
@@ -50,7 +50,7 @@
       {% endwith %}{% endfor %}
       <div class="placement-actions">
         <button type="submit">{% if step == 4 %}{% translate "Показать рекомендацию" %}{% else %}{% translate "Следующий блок" %}{% endif %}</button>
-        <a class="compact-button secondary-link" href="{{ onboarding_url }}">{{ skip_label }}</a>
+        <a class="compact-button secondary" href="{{ onboarding_url }}">{{ skip_label }}</a>
       </div>
     </form>
   {% endif %}

@@ -44,10 +44,15 @@ class PlacementTests(TestCase):
             self.assertContains(response, f'max="4" value="{step}"')
             self.assertContains(response, 'aria-labelledby="placement-progress-label"')
             self.assertContains(response, 'class="placement-actions"')
-            self.assertContains(response, 'href="/welcome/"')
+            self.assertContains(response, 'href="/welcome/"', count=1)
+            if step == 1:
+                self.assertNotContains(response, 'data-scroll-feedback')
+            else:
+                self.assertContains(response, 'id="placement-progress-label" tabindex="-1" data-scroll-feedback')
             self.assertContains(response, 'static/polskiflow/placement.css')
             response = self.advance(response, [-1, -1, -1])
-        self.assertContains(response, 'id="placement-result"')
+        self.assertContains(response, 'id="placement-result" tabindex="-1" data-scroll-feedback')
+        self.assertContains(response, 'href="/welcome/"', count=1)
         self.assertContains(response, 'href="/welcome/?suggested_level=A1"')
         self.assertContains(response, '<details class="card placement-disclosure">', count=2)
         self.assertContains(response, 'class="placement-review-status"', count=12)
@@ -85,6 +90,7 @@ class PlacementTests(TestCase):
             failed = self.client.post("/welcome/check/", {"state": response.context["state"], **answers})
             self.assertEqual(failed.status_code, 400)
             self.assertEqual(failed.context["step"], 1)
+            self.assertContains(failed, 'role="alert" tabindex="-1" data-scroll-feedback', status_code=400)
 
     def test_signed_state_rejects_tampering_and_cross_owner(self):
         response = self.client.get("/welcome/check/")
