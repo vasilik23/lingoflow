@@ -201,6 +201,73 @@ def run(args, scratch):
                     report["offline"]["spanish_audio"] = "unavailable recording reports failure and leaves other speed available"
                 finally:
                     ctx.close()
+                report["word_feedback"] = []
+                for course, locale, theme in (
+                    ("pl", "ru", "dark"), ("es", "pl", "light"), ("it-pilot", "en", "dark"),
+                ):
+                    ctx = context(course, theme=theme, locale=locale)
+                    try:
+                        page = ctx.new_page()
+                        path = reverse("word-listen", args=[course, "a1", "food"])
+                        for correct in (True, False):
+                            page.goto(origin + path)
+                            answers = page.locator('.word-listen-choices button')
+                            assert answers.count() == 4
+                            assert page.locator("main [data-scroll-feedback]").count() == 0
+                            button = answers.locator('xpath=self::button[@value="1"]' if correct
+                                                     else 'xpath=self::button[@value!="1"]').first
+                            button.focus()
+                            button.press("Enter")
+                            verdict = page.locator('.word-listen-feedback h3[data-scroll-feedback]')
+                            page.wait_for_function(
+                                "() => document.activeElement.matches('.word-listen-feedback h3[data-scroll-feedback]')"
+                            )
+                            assert verdict.inner_text().strip()
+                            page.add_style_tag(content="html { font-size: 200% !important; }")
+                            assert page.evaluate("""() => {
+                                const card = document.querySelector('.word-deck-card');
+                                const button = card.querySelector('[data-deck-next]');
+                                const a = card.getBoundingClientRect(), b = button.getBoundingClientRect();
+                                return a.left >= 0 && a.right <= innerWidth + 1 &&
+                                    card.scrollWidth <= card.clientWidth + 1 &&
+                                    b.left >= a.left && b.right <= a.right &&
+                                    button.scrollWidth <= button.clientWidth + 1;
+                            }"""), (course, locale, correct)
+                            page.keyboard.press("Tab")
+                            assert page.locator('[data-deck-next]').evaluate("e => e === document.activeElement")
+                            report["word_feedback"].append({"course": course, "locale": locale,
+                                "theme": theme, "correct": correct, "text_percent": 200,
+                                "verdict_focused": True, "next_is_first_tab": True})
+                    finally:
+                        ctx.close()
+                ctx = context("es", locale="ru")
+                try:
+                    page = ctx.new_page()
+                    path = reverse("word-listen", args=["es", "a1", "food"]) + "?mode=write"
+                    for answer, target in (
+                        ("вода", ".word-listen-feedback h3"),
+                        ("другое слово", ".word-listen-feedback h3"),
+                        (" ", "#word-translation-error"),
+                    ):
+                        page.goto(origin + path)
+                        field = page.locator("#word-translation")
+                        assert not field.evaluate("e => e === document.activeElement")
+                        field.fill(answer)
+                        field.press("Enter")
+                        page.wait_for_function(
+                            "selector => document.activeElement.matches(selector)", arg=target
+                        )
+                        assert page.locator(target).inner_text().strip()
+                        if target == "#word-translation-error":
+                            assert field.get_attribute("aria-invalid") == "true"
+                            page.keyboard.press("Shift+Tab")
+                            assert field.evaluate("e => e === document.activeElement")
+                        else:
+                            page.keyboard.press("Tab")
+                            assert page.locator("[data-deck-next]").evaluate("e => e === document.activeElement")
+                    report["word_writing"] = "keyboard focus reaches result or validation error and continues predictably"
+                finally:
+                    ctx.close()
                 if args.axe:
                     report["layout"] = []
                     for course, locale, width, theme in (
