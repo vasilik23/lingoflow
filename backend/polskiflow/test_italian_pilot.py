@@ -130,6 +130,47 @@ class ItalianPilotTests(TestCase):
         self.assertEqual(self.rows["reading-menu"].due_on, None)
         self.assertEqual(self.owner.study_language, "es")
 
+    def test_reading_tab_keeps_one_catalogue_and_same_receipts(self):
+        library = reverse("italian-pilot-reading")
+        course = reverse("learn-hub")
+        owner = self.browser("owner")
+        self.assertIn("/login/", self.client.get(library)["Location"])
+        self.assertEqual(self.browser("other").get(library).status_code, 404)
+        self.assertRedirects(owner.get(library), reverse("study-language-preferences"),
+                             fetch_redirect_response=False)
+        from polskiflow.italian_pilot import select_italian_web
+        from django.http import HttpResponse
+        cookie_response = HttpResponse()
+        select_italian_web(cookie_response, self.owner)
+        owner.cookies.update(cookie_response.cookies)
+        self.assertContains(owner.get(course), f'href="{course}" aria-current="page"')
+        catalogue = owner.get(library)
+        self.assertIn("no-store", catalogue["Cache-Control"])
+        self.assertEqual(catalogue["X-Robots-Tag"], "noindex, nofollow")
+        self.assertContains(catalogue, f'href="{library}" aria-current="page"')
+        self.assertNotContains(catalogue, reverse("italian-pilot-activity", args=["cafe-listening"]))
+        self.assertEqual(len(catalogue.context["activities"]), 8)
+        entry = reverse("italian-pilot-activity", args=["reading-menu"])
+        url = entry + "?origin=library&origin_id=it-pilot"
+        self.assertContains(catalogue, url.replace("&", "&amp;"))
+        self.assertContains(owner.get(url), f'href="{library}"')
+        self.assertNotContains(owner.get(entry + "?origin=library&origin_id=es"), f'href="{library}"')
+        csrf = owner.cookies["csrftoken"].value
+        bad = owner.post(url, {"answer": "caffè", "csrfmiddlewaretoken": csrf})
+        self.assertContains(bad, f'href="{library}"')
+        self.assertEqual(self.saved, [])
+        self.reject_save = True
+        pending = owner.post(url, {"answer": "un tè", "csrfmiddlewaretoken": csrf})
+        self.assertNotContains(pending, "data-next-course-lesson", status_code=503)
+        self.assertIn("reading-menu", [row["id"] for row in catalogue.context["activities"]])
+        self.assertNotIn("reading-menu", self.rows)
+        self.reject_save = False
+        done = owner.post(url, {"answer": "un tè", "csrfmiddlewaretoken": csrf})
+        self.assertContains(done, f'class="primary-button" href="{library}"')
+        self.assertEqual(self.rows["reading-menu"].lesson_id, "reading-menu")
+        self.assertEqual(owner.get(library).context["completed_count"], 1)
+        self.assertEqual(owner.get(course).context["completed_count"], 1)
+
     def test_dialogue_choices_branch_and_save_only_after_success(self):
         owner = self.browser("owner")
         dialogue = reverse("italian-pilot-activity", args=["cafe-takeaway"])

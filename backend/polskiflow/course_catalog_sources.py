@@ -108,6 +108,10 @@ def _spanish_topics():
 def load_existing_catalog(course_id):
     """Return a course-scoped index, preserving the IDs used by existing clients."""
 
+    from polskiflow.italian_pilot import ITALIAN_PILOT_ID, italian_pilot_course
+
+    if course_id == ITALIAN_PILOT_ID:
+        return italian_pilot_course().catalog
     collect = {"pl": _polish_topics, "es": _spanish_topics}.get(course_id)
     if collect is None:
         return None
