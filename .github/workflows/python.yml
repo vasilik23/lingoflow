@@ -5,12 +5,16 @@ on:
     paths:
       - "backend/**"
       - "supabase/**"
+      - "ops/first-week-learning-milestones.sql"
+      - "ops/fixtures/first-week-milestones-synthetic.sql"
       - ".github/workflows/python.yml"
   push:
     branches: [main]
     paths:
       - "backend/**"
       - "supabase/**"
+      - "ops/first-week-learning-milestones.sql"
+      - "ops/fixtures/first-week-milestones-synthetic.sql"
       - ".github/workflows/python.yml"
 
 permissions:
@@ -58,6 +62,14 @@ jobs:
           -f supabase/tests/checkpoint_completions.sql
           -f supabase/migrations/20261211134506_italian_learning_funnel.sql
           -f supabase/tests/italian_learning_funnel.sql
+      - name: Verify the first-week report on a separate synthetic PostgreSQL database
+        shell: bash
+        run: |
+          createdb first_week_fixture
+          psql -X -v ON_ERROR_STOP=1 -d first_week_fixture -q -f ops/fixtures/first-week-milestones-synthetic.sql
+          actual=$(psql -X -v ON_ERROR_STOP=1 -d first_week_fixture -qAt -f ops/first-week-learning-milestones.sql | cut -d '|' -f2-)
+          expected=$(printf '20||||\n40|25|62.5|12|48.0\n')
+          diff -u <(printf '%s\n' "$expected") <(printf '%s\n' "$actual")
   test:
     runs-on: ubuntu-24.04
     defaults:
