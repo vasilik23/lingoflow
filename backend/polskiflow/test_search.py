@@ -1,7 +1,9 @@
 from unittest.mock import patch
 from urllib.parse import quote
 
-from django.test import TestCase
+from django.test import TestCase, override_settings
+from django.urls import reverse
+from django.utils import translation
 
 from polskiflow.auth import ACCESS_COOKIE, SupabaseUser
 from polskiflow.catalog_search import search_learning_catalog
@@ -115,3 +117,75 @@ class GlobalSearchTests(TestCase):
                 self.client.cookies["django_language"] = lang
                 response = self.client.get("/search/")
                 self.assertContains(response, f'href="?q={quote(query)}">{query}</a>')
+
+
+@override_settings(
+    STUDY_LANGUAGE_SWITCH_ENABLED=True,
+    STUDY_ACCOUNT_SYNC_ENABLED=True,
+    SPANISH_CAFE_PILOT_OPEN_TO_LEARNERS=True,
+    ITALIAN_PILOT_OPEN_TO_LEARNERS=True,
+)
+class CourseSearchTests(TestCase):
+    def setUp(self):
+        self.owner = SupabaseUser("33333333-aaaa-4444-bbbb-222222222222", "fixture@example.test", "es")
+        self.authenticate = self.enterContext(patch("polskiflow.auth.authenticate_access_token"))
+        self.authenticate.return_value = self.owner
+        self.client.cookies[ACCESS_COOKIE] = "fixture"
+        self.client.cookies["django_language"] = "en"
+
+    def test_spanish_toolbar_search_opens_a_real_lesson_and_never_uses_bookmarks(self):
+        with patch("polskiflow.search_views.load_lesson_bookmarks") as bookmarks:
+            response = self.client.get(reverse("global-search"), {"q": "cafe", "course": "pl"})
+        bookmarks.assert_not_called()
+        self.assertContains(response, 'class="mobile-search-shortcut"', count=1)
+        self.assertContains(response, "Ordering at a café")
+        url = reverse("spanish-cafe-pilot")
+        self.assertContains(response, f'href="{url}"')
+        self.assertEqual(self.client.get(url).status_code, 200)
+        self.assertContains(response, "Search lesson and reading titles and descriptions in this course.")
+        self.assertNotContains(response, 'class="bookmark-icon-button')
+        self.assertIn("no-store", response.headers["Cache-Control"])
+
+    def test_spanish_can_find_original_reading_and_does_not_change_course(self):
+        response = self.client.get(reverse("global-search"), {"q": "  mercado   del barrio ", "level": "B2"})
+        url = reverse("spanish-reading-detail", args=["a1-mercado"])
+        self.assertContains(response, f'href="{url}"')
+        self.assertContains(response, '<h3 lang="es">En el mercado del barrio</h3>', html=True)
+        self.assertEqual(self.client.get(url).status_code, 200)
+        self.assertContains(response, "mercado del barrio")
+        self.assertNotIn("web_italian_pilot", response.cookies)
+
+    def test_italian_search_uses_owner_bound_selection_and_existing_activity_links(self):
+        from polskiflow.italian_pilot import italian_pilot_course
+
+        choice = self.client.post(reverse("study-language-preferences"), {"study_language": "it-pilot"})
+        self.assertEqual(choice.status_code, 302)
+        course = italian_pilot_course()
+        activity_id = next(iter(course.activities))
+        with translation.override("en"):
+            query = course.title_for(activity_id)
+        response = self.client.get(reverse("global-search"), {"q": query, "course": "es"})
+        url = reverse("italian-pilot-activity", args=[activity_id])
+        self.assertContains(response, f'href="{url}"')
+        self.assertContains(response, "Search activity titles in this course.")
+        with patch("polskiflow.package_course_views._rows", return_value={}):
+            self.assertEqual(self.client.get(url).status_code, 200)
+
+        self.authenticate.return_value = SupabaseUser(
+            "44444444-bbbb-4444-aaaa-333333333333", "other@example.test", "es",
+        )
+        other = self.client.get(reverse("global-search"), {"q": query, "course": "it-pilot"})
+        self.assertNotContains(other, f'href="{url}"')
+
+        self.authenticate.return_value = self.owner
+        with override_settings(ITALIAN_PILOT_OPEN_TO_LEARNERS=False, ITALIAN_PILOT_OWNER_ID=""):
+            closed = self.client.get(reverse("global-search"), {"q": query, "course": "it-pilot"})
+            self.assertNotContains(closed, f'href="{url}"')
+            self.assertEqual(self.client.get(url).status_code, 404)
+
+    def test_empty_for_active_course_returns_to_learn_without_changing_course(self):
+        self.client.cookies["django_language"] = "pl"
+        response = self.client.get(reverse("global-search"), {"q": "unlikely-no-match"})
+        self.assertContains(response, "Wyszukujemy po tytułach i opisach lekcji i tekstów w tym kursie.")
+        self.assertContains(response, f'href="{reverse("learn-hub")}">Otwórz kurs')
+        self.assertNotContains(response, f'href="{reverse("course")}">')

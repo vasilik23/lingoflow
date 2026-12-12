@@ -50,6 +50,7 @@
 </section>
 {% include "partials/daily_word_training.html" with course="es" preferred_level=study_state.preferred_level as_today_row=True only %}
 {% if not study_state.unavailable %}
+  {% include "partials/practical_repeat.html" with scenario=study_state.practical_repeat as_today_row=True only %}
   {% if due and lesson %}
     <a class="study-today-secondary" data-study-today-alternative href="{{ lesson.continue_url|default:lesson.url }}">
       <span class="task-icon" aria-hidden="true">{% include 'components/icon.html' with name='book' %}</span>
@@ -69,7 +70,7 @@
       {% include 'components/icon.html' with name='chevron' %}
     </a>
   {% endif %}
-  {% if adaptation %}
+  {% if adaptation and adaptation.url != study_state.practical_repeat.url %}
     {% if due or lesson or not exercise or adaptation.url != exercise.url %}
     <aside class="adaptive-plan-banner" data-study-adaptive-plan data-adaptive-kind="{{ study_state.adaptive_recommendation.kind }}" aria-label="{{ study_state.adaptive_recommendation.badge }}">
       <div class="adaptive-plan-copy">

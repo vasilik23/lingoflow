@@ -294,7 +294,8 @@ def spanish_study_state(request, *, include_synced_checkpoints=False):
         browser = local.get(lesson.id, LocalStudy())
         account = remote.get(lesson.id)
         due = (account.due_on if account else None) or browser.due_on
-        completed = bool((account.completed_on if account else None) or browser.completed_on or due)
+        completed_on = (account.completed_on if account else None) or browser.completed_on
+        completed = bool(completed_on or due)
         resume = _resume_phase(browser, completed)
         item = {
             "id": lesson.id,
@@ -306,6 +307,7 @@ def spanish_study_state(request, *, include_synced_checkpoints=False):
             "review_url": _url(lesson, "review"),
             "phrase": lesson.phrase,
             "completed": completed,
+            "completed_on": completed_on,
             "progress_started": bool(resume != "start" or completed),
             "due": due,
             "review_ready": due is not None and due <= today,
@@ -347,7 +349,7 @@ def spanish_study_state(request, *, include_synced_checkpoints=False):
                 vocab_due.append(v_item)
             else:
                 vocab_upcoming.append(v_item)
-    from polskiflow.spanish_interactive import completed_interactive_keys, next_interactive_recommendation
+    from polskiflow.spanish_interactive import completed_interactive_keys, delayed_roleplay, next_interactive_recommendation
     from polskiflow.spanish_lessons import interface_language
     from polskiflow.spanish_reading import READINGS, completed_reading_ids
     from polskiflow.spanish_reading_vocab import COPY as READING_VOCAB_COPY, reading_review_items
@@ -399,6 +401,12 @@ def spanish_study_state(request, *, include_synced_checkpoints=False):
         unread_reading=unread_reading,
         locale=lang_code,
     )
+    practical_repeat = None
+    if not unavailable:
+        practical_repeat = delayed_roleplay(
+            lessons, interactive_done, today=today, level=preferred_level,
+            exclude=((next_interactive or {}).get("url"),) if not next_lesson and not due_all else (),
+        )
     unit_sections = {}
     for level, rows in by_level.items():
         units = course_units("es", level)
@@ -458,6 +466,7 @@ def spanish_study_state(request, *, include_synced_checkpoints=False):
         "next_lesson": next_lesson,
         "next_interactive": next_interactive,
         "adaptive_recommendation": adaptive_recommendation,
+        "practical_repeat": practical_repeat,
         "mistake_count": len(load_spanish_mistakes(request, account_rows=account_rows)),
         "mistakes_url": reverse("spanish-mistakes"),
         "mistakes_label": mistake_copy()["title"],

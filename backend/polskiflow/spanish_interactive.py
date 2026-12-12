@@ -344,6 +344,29 @@ def interactive_catalog(open_group="", selected_level="", completed_keys=None):
     }
 
 
+def delayed_roleplay(lessons, completed_keys, *, today, level, exclude=()):
+    """Practice the same situation in a short roleplay after its lesson."""
+    from polskiflow.practical_repeat import PRACTICAL_LEVELS, in_repeat_window, scenario_link
+
+    if not settings.SPANISH_CAFE_PILOT_OPEN_TO_LEARNERS:
+        return None
+    candidates = []
+    for row in lessons:
+        if row["level"] not in PRACTICAL_LEVELS or (level and row["level"] != level):
+            continue
+        if not in_repeat_window(today, row["completed_on"]):
+            continue
+        if interactive_storage_key(row["id"], "roleplay") in completed_keys or not roleplay_context(row["id"]):
+            continue
+        url = _exercise_url(row["id"], kind="roleplay")
+        if url not in exclude:
+            candidates.append((row["completed_on"], row["id"], url, row))
+    if not candidates:
+        return None
+    _, _, url, row = min(candidates)
+    return scenario_link(row["title"], url, row["level"], interface_language())
+
+
 def next_interactive_recommendation(completed_keys=None, *, level=""):
     if not settings.SPANISH_CAFE_PILOT_OPEN_TO_LEARNERS:
         return None

@@ -1,0 +1,27 @@
+{% load i18n %}
+{% for group in groups %}
+  <section class="search-group" aria-labelledby="search-{{ group.kind }}">
+    <h2 id="search-{{ group.kind }}" tabindex="-1">
+      {% if group.kind == "lessons" %}{% translate "Уроки" %}
+      {% elif group.kind == "readings" %}{% translate "Тексты" %}
+      {% else %}{{ group.label }}{% endif %}
+      <span>{{ group.items|length }}</span>
+    </h2>
+    <div class="search-result-grid">
+      {% for item in group.items %}
+        <a class="card search-result-card" href="{{ item.url }}">
+          <span class="search-result-icon" aria-hidden="true">
+            {% if group.kind == "readings" %}{% include "components/icon.html" with name="reading" %}
+            {% else %}{% include "components/icon.html" with name="target" %}{% endif %}
+          </span>
+          <div>
+            <small>{{ item.level }}</small>
+            <h3{% if item.original_language %} lang="{{ item.original_language }}"{% endif %}>{{ item.title }}</h3>
+            {% if item.description %}<p>{{ item.description }}</p>{% endif %}
+          </div>
+          <span class="search-result-chevron" aria-hidden="true">{% include "components/icon.html" with name="chevron" %}</span>
+        </a>
+      {% endfor %}
+    </div>
+  </section>
+{% endfor %}
