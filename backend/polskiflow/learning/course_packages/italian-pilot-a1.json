@@ -133,6 +133,74 @@
           {"activity_id": "daily-routine-dialogue", "source_id": "daily-routine-roleplay", "kind": "roleplay", "lesson_id": "reading-daily-routine",
             "title": {"ru": "Расскажи о своём утре", "pl": "Opowiedz o swoim poranku", "en": "Talk about your morning"}}
         ]
+      }, {
+        "id": "clothes-shop",
+        "title": {
+          "ru": "В магазине одежды",
+          "pl": "W sklepie odzieżowym",
+          "en": "At the clothes shop"
+        },
+        "activities": [
+          {
+            "activity_id": "clothes-reading",
+            "source_id": "clothes-reading",
+            "kind": "lesson",
+            "title": {
+              "ru": "Футболка для Джулии",
+              "pl": "Koszulka dla Giulii",
+              "en": "Giulia’s T-shirt"
+            },
+            "mode": "quiz"
+          },
+          {
+            "activity_id": "clothes-listening",
+            "source_id": "clothes-listening",
+            "kind": "listening_gap",
+            "title": {
+              "ru": "Услышь цвет футболки",
+              "pl": "Usłysz kolor koszulki",
+              "en": "Listen for the T-shirt colour"
+            },
+            "lesson_id": "clothes-reading",
+            "audio": {
+              "normal": "polskiflow/audio/italian/a1/clothes-shop-normal.mp3",
+              "slow": "polskiflow/audio/italian/a1/clothes-shop-slow.mp3"
+            }
+          },
+          {
+            "activity_id": "clothes-try-on",
+            "source_id": "clothes-try-on",
+            "kind": "phrase_builder",
+            "title": {
+              "ru": "Спроси, можно ли примерить",
+              "pl": "Zapytaj, czy możesz przymierzyć",
+              "en": "Ask if you can try it on"
+            },
+            "lesson_id": "clothes-reading"
+          },
+          {
+            "activity_id": "clothes-size-request",
+            "source_id": "clothes-size-request",
+            "kind": "lesson",
+            "title": {
+              "ru": "Попроси размер M",
+              "pl": "Poproś o rozmiar M",
+              "en": "Ask for a size M"
+            },
+            "mode": "quiz"
+          },
+          {
+            "activity_id": "clothes-size-dialogue",
+            "source_id": "clothes-size-dialogue",
+            "kind": "roleplay",
+            "title": {
+              "ru": "Спроси размер и найди примерочную",
+              "pl": "Zapytaj o rozmiar i znajdź przymierzalnię",
+              "en": "Ask for your size and find the fitting room"
+            },
+            "lesson_id": "clothes-reading"
+          }
+        ]
       }]
     }]
   },
@@ -151,6 +219,73 @@
     }
   },
   "web_text": {
+    "clothes-reading": {
+      "paragraphs": [
+        "Giulia entra in un negozio di abbigliamento. Cerca una maglietta bianca. Vede una maglietta bianca, ma è una taglia S.",
+        "Giulia chiede la taglia M. La commessa porta una M. Giulia va in camerino e prova la maglietta."
+      ],
+      "prompt": {
+        "ru": "Какой размер Джулия просит? Напиши только букву.",
+        "pl": "O jaki rozmiar prosi Giulia? Wpisz tylko literę.",
+        "en": "What size does Giulia ask for? Write just the letter."
+      },
+      "answers": [
+        "M",
+        "taglia M",
+        "la taglia M"
+      ],
+      "explanation": {
+        "ru": "Giulia chiede la taglia M. Taglia — размер одежды. S — размер первой футболки, которую она увидела.",
+        "pl": "Giulia chiede la taglia M. Taglia to rozmiar ubrania. S to rozmiar pierwszej koszulki, którą zobaczyła.",
+        "en": "Giulia chiede la taglia M. Taglia is a clothing size. S was the size of the first T-shirt she saw."
+      }
+    },
+    "clothes-listening": {
+      "prompt": {
+        "ru": "Послушай и впиши цвет по-итальянски.",
+        "pl": "Posłuchaj i wpisz kolor po włosku.",
+        "en": "Listen and type the colour in Italian."
+      },
+      "gap": [
+        "Vorrei una maglietta ",
+        " in taglia M."
+      ],
+      "answers": [
+        "blu"
+      ],
+      "retry": {
+        "ru": "Послушай слово сразу после maglietta. Если нужно, включи медленную запись.",
+        "pl": "Posłuchaj słowa zaraz po maglietta. W razie potrzeby włącz wolniejsze nagranie.",
+        "en": "Listen for the word right after maglietta. Try the slower recording if needed."
+      },
+      "explanation": {
+        "ru": "Vorrei una maglietta blu in taglia M. «Я хотел бы синюю футболку размера M». Blu не меняет форму перед разным родом и числом.",
+        "pl": "Vorrei una maglietta blu in taglia M. „Poproszę niebieską koszulkę w rozmiarze M”. Blu nie odmienia się przez rodzaj ani liczbę.",
+        "en": "Vorrei una maglietta blu in taglia M. ‘I’d like a blue T-shirt in size M.’ Blu does not change with gender or number."
+      }
+    },
+    "clothes-size-request": {
+      "prompt": {
+        "ru": "Спроси у продавца по-итальянски: «У вас есть размер M?»",
+        "pl": "Zapytaj sprzedawcę po włosku: „Czy macie rozmiar M?”",
+        "en": "Ask the shop assistant in Italian: ‘Do you have a size M?’"
+      },
+      "answers": [
+        "Avete la taglia M?",
+        "Avete una M?",
+        "Avete una taglia M?",
+        "Ha la taglia M?",
+        "Ha una M?",
+        "C’è la taglia M?",
+        "Scusi, avete la taglia M?",
+        "Avete questa maglietta in taglia M?"
+      ],
+      "explanation": {
+        "ru": "Avete la taglia M? — «У вас есть размер M?» Если обращаешься к одному продавцу на «вы», подойдёт и Ha la taglia M?",
+        "pl": "Avete la taglia M? — „Czy macie rozmiar M?”. Do jednego sprzedawcy możesz też zwrócić się grzecznie: Ha la taglia M?",
+        "en": "Avete la taglia M? means ‘Do you have size M?’ When addressing one shop assistant politely, Ha la taglia M? also works."
+      }
+    },
     "station-listening-gap": {
       "prompt": {"ru": "Послушай и напиши номер пути цифрой или словом по-итальянски.", "pl": "Posłuchaj i wpisz numer toru cyfrą lub słownie po włosku.", "en": "Listen and write the platform number as a digit or in Italian."},
       "gap": ["Il treno per Firenze parte dal binario ", "."],
@@ -290,6 +425,35 @@
     }
   },
   "web_order": {
+    "clothes-try-on": {
+      "prompt": {
+        "ru": "Собери фразу: «Можно примерить эту футболку?»",
+        "pl": "Ułóż zdanie: „Czy mogę przymierzyć tę koszulkę?”",
+        "en": "Build the question ‘Can I try on this T-shirt?’"
+      },
+      "parts": [
+        "questa",
+        "Posso",
+        "maglietta?",
+        "provare"
+      ],
+      "order": [
+        1,
+        3,
+        0,
+        2
+      ],
+      "explanation": {
+        "ru": "Posso provare questa maglietta? После posso ставим глагол в начальной форме: provare.",
+        "pl": "Posso provare questa maglietta? Po posso użyj bezokolicznika: provare.",
+        "en": "Posso provare questa maglietta? After posso use the infinitive: provare."
+      },
+      "retry": {
+        "ru": "Начни с Posso, потом поставь глагол «примерить».",
+        "pl": "Zacznij od Posso, potem dodaj czasownik „przymierzyć”.",
+        "en": "Start with Posso, then add the verb ‘try on’."
+      }
+    },
     "introductions-name-order": {
       "prompt": {"ru": "Собери фразу «Меня зовут Анна, и я живу в Риме».", "pl": "Ułóż zdanie „Mam na imię Anna i mieszkam w Rzymie”.", "en": "Build the sentence ‘My name is Anna and I live in Rome.’"},
       "parts": ["abito a Roma.", "Mi chiamo", "e", "Anna"],
@@ -341,6 +505,77 @@
     }
   },
   "web_dialogue": {
+    "clothes-size-dialogue": {
+      "prompt": {
+        "ru": "Ты в магазине. Нужна футболка размера M. Сначала спроси о размере, потом узнай, где примерочная.",
+        "pl": "Jesteś w sklepie. Potrzebujesz koszulki w rozmiarze M. Najpierw zapytaj o rozmiar, potem o przymierzalnię.",
+        "en": "You’re in a shop and need a size M T-shirt. Ask for the size, then find out where the fitting room is."
+      },
+      "nodes": {
+        "start": {
+          "line": "Buongiorno! Cerca qualcosa?",
+          "choices": [
+            {
+              "label": "Sì, avete questa maglietta in taglia M?",
+              "target": "fitting"
+            },
+            {
+              "label": "Sì, avete questa maglietta in taglia S?",
+              "target": "wrong-size"
+            },
+            {
+              "label": "No, grazie. Do solo un’occhiata.",
+              "target": "wrong-goal"
+            }
+          ]
+        },
+        "fitting": {
+          "line": "Sì, ecco una M. La vuole provare?",
+          "choices": [
+            {
+              "label": "Sì, grazie. Quanto costa?",
+              "target": "wrong-question"
+            },
+            {
+              "label": "Sì, grazie. Dov’è il camerino?",
+              "target": "done"
+            }
+          ]
+        },
+        "wrong-size": {
+          "line": "Una S? Controllo subito.",
+          "choices": [],
+          "result": "miss"
+        },
+        "wrong-goal": {
+          "line": "Va bene. Se ha bisogno, sono qui.",
+          "choices": [],
+          "result": "miss"
+        },
+        "wrong-question": {
+          "line": "Costa quindici euro.",
+          "choices": [],
+          "result": "miss"
+        },
+        "done": {
+          "line": "Il camerino è in fondo, a destra.",
+          "choices": [],
+          "result": "success"
+        }
+      },
+      "results": {
+        "miss": {
+          "ru": "В первом вопросе нужна taglia M. Во втором спроси Dov’è il camerino? — «Где примерочная?»",
+          "pl": "W pierwszym pytaniu chodzi o taglia M. W drugim zapytaj Dov’è il camerino? — „Gdzie jest przymierzalnia?”.",
+          "en": "Ask for taglia M first. Then ask Dov’è il camerino? — ‘Where is the fitting room?’"
+        },
+        "success": {
+          "ru": "Ты попросил размер M и узнал, где примерочная: in fondo, a destra — в конце, справа.",
+          "pl": "Pytasz o rozmiar M i wiesz, gdzie jest przymierzalnia: in fondo, a destra — na końcu po prawej.",
+          "en": "You asked for a size M and found the fitting room: in fondo, a destra means at the back, on the right."
+        }
+      }
+    },
     "introductions-roleplay": {
       "prompt": {"ru": "Познакомься с одногруппником. Тебя зовут Элена, ты из Милана.", "pl": "Poznaj kolegę z kursu. Masz na imię Elena i jesteś z Mediolanu.", "en": "Meet a classmate. Your name is Elena, and you’re from Milan."},
       "nodes": {

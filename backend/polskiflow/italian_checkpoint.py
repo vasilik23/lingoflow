@@ -12,15 +12,15 @@ from polskiflow.unit_checkpoints import grade_checkpoint
 
 
 _COPY = {
-    "ru": ("Проверка тем A1", "Восемь ситуаций из курса. Без таймера и без записи в прогресс.",
+    "ru": ("Проверка тем A1", "Ситуации из курса. Без таймера и без записи в прогресс.",
            "Проверить ответы", "Выбери один ответ в каждом вопросе.", "Твой результат",
            "Всё верно. Можно продолжать курс.", "Что стоит повторить", "Твой ответ", "Верный ответ",
            "К заданию", "Пройти ещё раз", "К практике", "Продолжить курс"),
-    "pl": ("Sprawdź tematy A1", "Osiem sytuacji z kursu. Bez limitu czasu i bez zapisu w postępach.",
+    "pl": ("Sprawdź tematy A1", "Sytuacje z kursu. Bez limitu czasu i bez zapisu w postępach.",
            "Sprawdź odpowiedzi", "Wybierz po jednej odpowiedzi w każdym pytaniu.", "Twój wynik",
            "Wszystkie odpowiedzi są poprawne. Możesz kontynuować kurs.", "Co warto powtórzyć", "Twoja odpowiedź",
            "Poprawna odpowiedź", "Przejdź do zadania", "Spróbuj ponownie", "Wróć do ćwiczeń", "Kontynuuj kurs"),
-    "en": ("A1 topic check", "Eight situations from the course. Untimed and not saved to progress.",
+    "en": ("A1 topic check", "Situations from the course. Untimed and not saved to progress.",
            "Check answers", "Choose one answer for each question.", "Your score",
            "All correct. You can continue the course.", "What to review", "Your answer", "Correct answer",
            "Open activity", "Try again", "Back to practice", "Continue course"),
@@ -97,6 +97,14 @@ _QUESTIONS = (
         ("My day", "Tommaso says ‘Mi alzo alle sei e faccio colazione alle sette.’ What time does he get up?",
          "Mi alzo means ‘I get up’. Alle sei means ‘at six’."),
     ), ("Alle sette.", "Alle sei.", "Alle otto."), 1),
+    ("clothes-size-dialogue", (
+        ("В магазине одежды", "Ты хочешь примерить футболку и ищешь примерочную. Что спросить?",
+         "Dov’è il camerino? — «Где примерочная?». Quanto costa? — вопрос о цене."),
+        ("W sklepie odzieżowym", "Chcesz przymierzyć koszulkę i szukasz przymierzalni. O co zapytasz?",
+         "Dov’è il camerino? znaczy „Gdzie jest przymierzalnia?”. Quanto costa? to pytanie o cenę."),
+        ("At the clothes shop", "You want to try on a T-shirt and need the fitting room. What do you ask?",
+         "Dov’è il camerino? means ‘Where is the fitting room?’ Quanto costa? asks about the price."),
+    ), ("Quanto costa?", "Dov’è il camerino?", "Avete la taglia M?"), 1),
 )
 
 

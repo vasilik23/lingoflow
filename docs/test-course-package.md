@@ -81,13 +81,12 @@ FFmpeg pitch-preserving tempo adjustment. No new course is registered.
 ## Italian A1 web pilot
 
 The isolated test fixture remains unregistered. The browser pilot loads the
-fourteen A1 activities under the fixed `it-pilot` namespace with the existing
+44 A1 activities under the fixed `it-pilot` namespace with the existing
 account-scoped completion store and export path. No migration or backfill is
 required.
 
-An eligible learner opts in through **Profile → Study language → Italian A1 ·
-Pilot**, keeping the interface language. **Today** resumes the next incomplete
-activity, **Learn** lists all 39, and **Practice** lists listening, phrase
+An eligible learner opts in through **Settings → Study language → Italian A1**, keeping the interface language. **Today** resumes the next incomplete
+activity, **Learn** lists all 44, and **Practice** lists listening, phrase
 assembly, and branching roleplays. **Profile → Progress** shows completed
 pilot activities and dates.
 Existing `/learn/italian-pilot/` links remain available on a standalone basis
@@ -119,13 +118,13 @@ to a branching dialogue. Every topic now includes listening with normal and
 slow recordings. Station and market listening check the platform number and a
 quantity. Introductions and My day each move through a short text with a
 comprehension question, a listening gap, phrase assembly and a dialogue.
-For these two topics the reading is the lesson that the three drills build on.
+For these two topics the reading is the lesson that the three drills build on. The clothes shop links a short reading, a listening gap, a phrase builder for asking to try something on, a typed size request and a two-turn fitting-room dialogue. The learner can save the try-on phrase after correct completion.
 The [Piper Paola voice](https://huggingface.co/rhasspy/piper-voices/blob/6b9cfaa/it/it_IT/paola/medium/MODEL_CARD)
 reads the same Italian sentence in both versions. The normal MP3 uses the
 synthesizer’s default pace. FFmpeg `atempo=0.8` creates the slower version
 while preserving pitch. The MP3s are bundled with the web static assets.
 
-Eleven finished activities offer one phrase each for recall. Save a phrase from
+Twelve finished activities offer one phrase each for recall. Save a phrase from
 the activity and review it under Practice or via the due count on Today. The
 existing account-scoped store schedules the first review for tomorrow and
 returns successfully reviewed cards tomorrow; Italian does not use Spanish
@@ -133,6 +132,6 @@ adaptive intervals. No migration or native release is required. **Today** and **
 activity completion dates, using the shared rest-day rule and seven-day strip.
 Saving, repeating or reopening a phrase doesn't create a new completion day;
 the review store retains the most recent review, not a daily history.
-**Practice → A1 topic check** offers eight situations, one per topic. It grades complete attempts using the shared checkpoint
+**Practice → A1 topic check** offers nine situations, one per topic. It grades complete attempts using the shared checkpoint
 grader and links mistakes to the relevant activity. It is optional and
 repeatable; it does not save scores, award badges or affect progress.

@@ -86,6 +86,11 @@ _TOPIC_GOALS = {
         "Powiedz, o której wstajesz, i zapytaj rozmówcę o jego plan dnia.",
         "Say when you get up and ask about someone else's daily routine.",
     ),
+    "clothes-shop": (
+        "Попросить нужный размер и узнать, где примерочная.",
+        "Poproś o potrzebny rozmiar i zapytaj, gdzie jest przymierzalnia.",
+        "Ask for your size and find the fitting room.",
+    ),
 }
 
 
