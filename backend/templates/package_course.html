@@ -57,9 +57,9 @@
         </div>
         <p class="study-phrase-selection package-listening-line" lang="{{ course.learning_language }}">{{ lesson.question.gap.0 }}<strong>____</strong>{{ lesson.question.gap.1 }}</p>
       {% endif %}
-      {% if invalid %}<p role="alert" id="package-answer-error">{{ invalid }}</p>{% endif %}
+      {% if invalid %}<p role="alert" id="package-answer-error" tabindex="-1" data-scroll-feedback>{{ invalid }}</p>{% endif %}
       {% if result %}
-        <p role="status" data-course-result>{% if result.completion_saved %}{% translate "Урок завершён" %}{% else %}{% translate "Попробовать снова" %}{% endif %}</p>
+        <p role="status" data-course-result{% if not invalid %} tabindex="-1" data-scroll-feedback{% endif %}>{% if result.completion_saved %}{% translate "Урок завершён" %}{% else %}{% translate "Попробовать снова" %}{% endif %}</p>
         {% if dialogue_feedback %}<p class="package-dialogue-line" lang="{{ course.learning_language }}">{{ dialogue_feedback.turn.line }}</p>{% endif %}
         <p>{{ result.explanation }}</p>
       {% endif %}
