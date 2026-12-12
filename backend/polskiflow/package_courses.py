@@ -202,6 +202,11 @@ class PackageCourse:
     def supports_native(self, activity_id):
         return activity_id in self._native_ids
 
+    def is_web_reading(self, activity_id):
+        """Recognize standalone readings and text-based lessons without exposing answers."""
+        source = self.activities[activity_id]["source_id"]
+        return bool(self._web_text.get(source, {}).get("paragraphs"))
+
     def web_question(self, activity_id):
         activity = self.activities[activity_id]
         source = activity["source_id"]

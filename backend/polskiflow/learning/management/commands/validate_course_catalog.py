@@ -12,7 +12,7 @@ class Command(BaseCommand):
 
     def add_arguments(self, parser):
         source = parser.add_mutually_exclusive_group(required=True)
-        source.add_argument("--course", choices=("pl", "es"))
+        source.add_argument("--course", choices=("pl", "es", "it-pilot"))
         source.add_argument("--package", type=Path)
 
     def handle(self, *args, **options):

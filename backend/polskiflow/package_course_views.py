@@ -1,7 +1,7 @@
 """Browser lessons and a backward-compatible choice-only native API."""
 from django.conf import settings
 from django.http import Http404
-from django.shortcuts import render
+from django.shortcuts import redirect, render
 from django.urls import reverse
 from django.utils import timezone
 from django.utils.translation import get_language
@@ -11,6 +11,7 @@ from django.views.decorators.http import require_http_methods, require_safe
 from polskiflow.api_views import (_error_response, _mutation_rate_limit, _private_response,
                                   _unavailable_response, _valid_bearer, require_supabase_user)
 from polskiflow.auth_views import require_browser_user
+from polskiflow.course_navigation import ReadingOrigin, reading_origin, reading_query
 from polskiflow.domain.choice_answers import InvalidChoice
 from polskiflow.domain.dialogue_flow import InvalidDialogueChoice
 from polskiflow.domain.today_activity import lesson_activity
@@ -159,6 +160,17 @@ def italian_pilot_home(request):
 
 
 @never_cache
+@require_safe
+@require_browser_user
+def italian_pilot_reading(request):
+    if not italian_pilot_allowed(request.supabase_user):
+        raise Http404
+    if not italian_web_selected(request):
+        return redirect("study-language-preferences")
+    return italian_pilot_surface(request, "reading", selected=True)
+
+
+@never_cache
 @require_http_methods(["GET", "HEAD", "POST"])
 @require_browser_user
 def italian_pilot_activity(request, activity_id):
@@ -189,6 +201,12 @@ def _browser_lesson(request, course, activity_id, *, pilot=False):
     if rows is None:
         return render(request, "package_course.html", {**context, "unavailable": True}, status=503)
     context["lesson"] = _detail(course, activity_id, rows, web=True)
+    if selected and course.is_web_reading(activity_id):
+        _, context["reading_return"] = reading_origin(
+            request.GET,
+            lambda source: reverse("italian-pilot-reading")
+            if source == ReadingOrigin("library", course.id) else None,
+        )
     if selected and activity_id in PHRASES:
         row = rows.get(activity_id)
         context.update(phrase_activity=activity_id, phrase_controls=phrase_controls(),
@@ -324,7 +342,7 @@ _PRACTICE_KINDS = {"listening_gap", "phrase_builder", "roleplay"}
 def _pilot_context(pilot, surface, *, selected=False):
     if not pilot:
         return {}
-    section = surface if surface != "progress" else ""
+    section = "learn" if surface == "reading" else surface if surface != "progress" else ""
     return {"pilot": italian_pilot_copy(selected=selected), "navigation_section_override": section}
 
 
@@ -367,7 +385,13 @@ def package_surface(request, course, surface, *, pilot=False, selected=False):
     ]
     completed_count, activity_count = len(done), len(state)
     next_lesson = next((item for item in state if item["id"] == next_id), None)
-    if pilot and surface == "practice":
+    if pilot and surface == "reading":
+        state = [item for item in state if course.is_web_reading(item["id"])]
+        for item in state:
+            item["url"] += reading_query(origin=ReadingOrigin("library", course.id))
+        next_lesson = next((item for item in state if not item["completed"]), None)
+        completed_count, activity_count = sum(item["completed"] for item in state), len(state)
+    elif pilot and surface == "practice":
         state = [item for item in state if course.activities[item["id"]]["kind"] in _PRACTICE_KINDS]
         next_lesson = next((item for item in state if not item["completed"]), None)
         completed_count, activity_count = sum(item["completed"] for item in state), len(state)
@@ -376,7 +400,7 @@ def package_surface(request, course, surface, *, pilot=False, selected=False):
                        key=lambda item: item["completed_on"], reverse=True)
     locale = (get_language() or "ru").split("-", 1)[0].lower()
     topic_groups = _web_topic_groups(course, state, locale, surface, request.GET.get("topic")) if (
-        pilot and selected and surface in {"learn", "practice"} and rows is not None
+        pilot and selected and surface in {"learn", "reading", "practice"} and rows is not None
     ) else []
     review, streak = {}, None
     if pilot and selected and rows is not None:

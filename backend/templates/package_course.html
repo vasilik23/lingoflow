@@ -1,5 +1,5 @@
 {% extends "server_translated_base.html" %}
-{% load i18n static %}
+{% load i18n static course_nav %}
 {% block page_styles %}
   {{ block.super }}
   {% if lesson.question.dialogue or pilot and not lesson and surface != "today" and not unavailable or phrase_due_count or phrase_activity or streak or topic_back_url %}<link rel="stylesheet" href="{% static 'polskiflow/package-course.css' %}?shell={{ pwa_shell_version }}">{% endif %}
@@ -13,6 +13,10 @@
   {% elif lesson %}<span hidden data-learning-event="lesson_open" data-learning-language="{{ course.id }}" data-learning-lesson="{{ lesson.activity.activity_id }}" data-learning-skip-audio></span>{% endif %}
 {% endif %}
 {% if surface == "progress" %}{% include "partials/account_navigation.html" with active="progress" %}{% endif %}
+{% if pilot and topic_copy and not lesson %}
+  {% if surface == "reading" %}{% course_learn_tabs course.id 'reading' %}
+  {% elif surface == "learn" %}{% course_learn_tabs course.id 'course' %}{% endif %}
+{% endif %}
 <div class="lesson-shell" data-course-id="{{ course.id }}">
   <section class="card lesson-workspace">
     {% if pilot and surface == "today" and study_mode.selected.code == course.id %}
@@ -20,11 +24,11 @@
     {% endif %}
     <p class="eyebrow">{% if pilot %}{{ pilot.badge }}{% if lesson %} · {{ pilot.title }}{% endif %}{% else %}{{ course.localized_title }} · {{ course.level }}{% endif %}</p>
     {% if pilot and not lesson %}
-      {% if surface != "practice" %}
+      {% if surface != "practice" and surface != "reading" %}
         {% if surface != "today" or study_mode.selected.code != course.id %}<h2>{{ pilot.title }}</h2>{% endif %}
         <p class="muted">{{ pilot.note }}</p>
       {% endif %}
-      {% if not unavailable and surface != "practice" %}
+      {% if not unavailable and surface != "practice" and surface != "reading" %}
         <p>{{ pilot.progress }}: {{ completed_count }} / {{ activity_count }}</p>
         {% if surface == "progress" and topic_copy %}<p class="muted">{{ topic_copy.progress }}</p>{% endif %}
         {% if next_lesson and surface != "progress" %}<a class="primary-button" data-study-today-primary href="{{ next_lesson.url }}">{% if completed_count %}{{ pilot.resume }}{% else %}{{ pilot.start }}{% endif %}</a>{% endif %}
@@ -38,7 +42,8 @@
     {% endif %}
     {% if lesson %}
       <h2>{{ lesson.title }}</h2>
-      {% if topic_back_url %}<a class="compact-button secondary package-topic-back" href="{{ topic_back_url }}">{% include 'components/icon.html' with name='back' %}<span>{{ topic_copy.back }}</span></a>{% endif %}
+      {% if reading_return and not result.completion_saved %}<a class="compact-button secondary package-topic-back" href="{{ reading_return }}">{% include 'components/icon.html' with name='back' %}<span>{% translate "Чтение" %}</span></a>
+      {% elif not reading_return and topic_back_url %}<a class="compact-button secondary package-topic-back" href="{{ topic_back_url }}">{% include 'components/icon.html' with name='back' %}<span>{{ topic_copy.back }}</span></a>{% endif %}
       {% if lesson.question.paragraphs %}
         <div class="spanish-reading-body" lang="{{ course.learning_language }}">
           {% for paragraph in lesson.question.paragraphs %}<p>{{ paragraph }}</p>{% endfor %}
@@ -64,7 +69,8 @@
         <p>{{ result.explanation }}</p>
       {% endif %}
       {% if result.completion_saved %}
-        {% if next_url %}<a class="primary-button" data-next-course-lesson href="{{ next_url }}">{{ study_mode.copy.next_lesson }}</a>
+        {% if reading_return %}<a class="primary-button" href="{{ reading_return }}">{% translate "Чтение" %}</a>
+        {% elif next_url %}<a class="primary-button" data-next-course-lesson href="{{ next_url }}">{{ study_mode.copy.next_lesson }}</a>
         {% elif pilot %}<a class="primary-button" href="{% url 'italian-pilot-home' %}">{{ pilot.home }}</a>
         {% else %}<a class="primary-button" href="{% url 'learn-hub' %}">{{ study_mode.copy.back_to_lessons }}</a>{% endif %}
       {% else %}
@@ -143,7 +149,7 @@
         <a class="primary-button" href="{% url 'learn-hub' %}">{{ study_mode.copy.back_to_lessons }}</a>
       {% elif topic_groups %}
         <section class="package-course-tasks" aria-labelledby="package-course-tasks-title">
-          <h3 id="package-course-tasks-title">{{ pilot.tasks }}</h3>
+          <h3 id="package-course-tasks-title">{% if surface == "reading" %}{% translate "Чтение" %}{% else %}{{ pilot.tasks }}{% endif %}</h3>
           {% for topic in topic_groups %}
             <details class="exercise-support package-topic" data-package-topic="{{ topic.id }}" id="package-topic-{{ topic.id }}"{% if topic.open %} open{% endif %}>
               <summary>{{ topic.title }} · {{ topic.done }} / {{ topic.activities|length }}</summary>

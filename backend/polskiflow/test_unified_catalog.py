@@ -30,6 +30,14 @@ def fixture(course_id="it-demo", language="it"):
 
 
 class CatalogPackageTests(SimpleTestCase):
+    def test_deployed_italian_catalogue_is_checked_like_polish_and_spanish(self):
+        italian = load_existing_catalog("it-pilot")
+        self.assertEqual(italian.activity("reading-menu")["kind"], "reading")
+        self.assertEqual(italian.as_dict()["learning_language"], "it")
+        output = StringIO()
+        call_command("validate_course_catalog", "--course", "it-pilot", stdout=output)
+        self.assertIn("it-pilot: 1 levels, 39 activities", output.getvalue())
+
     def test_json_roundtrip_and_course_local_activity_lookup(self):
         manifest = fixture()
         with TemporaryDirectory() as directory:
