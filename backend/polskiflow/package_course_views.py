@@ -1,4 +1,6 @@
 """Browser lessons and a backward-compatible choice-only native API."""
+from urllib.parse import urlencode
+
 from django.conf import settings
 from django.http import Http404
 from django.shortcuts import redirect, render
@@ -57,10 +59,31 @@ def _save_completion(request, course, activity_id):
     return saved
 
 
-def _next_web_lesson(course, activity_id, rows, *, pilot):
+def _next_web_lesson(course, activity_id, rows, *, pilot, practice_topic=None):
     done = course.completed(rows, web=True) | {activity_id}
+    if practice_topic:
+        # Keep an explicit Practice entry within the original topic. The full
+        # course's published order still applies to direct and Today links.
+        candidates = [
+            entry["activity_id"] for entry in practice_topic["activities"]
+            if entry["kind"] in _PRACTICE_KINDS
+        ]
+        index = candidates.index(activity_id)
+        ordered = candidates[index + 1:] + candidates[:index]
+        next_id = next((candidate for candidate in ordered if candidate not in done), None)
+        if next_id:
+            return _practice_activity_url(course, next_id, practice_topic["id"])
+        return ""
     next_id = course.next_id(done, after=activity_id, web=True)
     return _lesson_url(course.id, next_id, pilot=pilot) if next_id else ""
+
+
+def _set_browser_continuation(context, course, activity_id, rows, *, pilot, practice_topic):
+    context["next_url"] = _next_web_lesson(
+        course, activity_id, rows, pilot=pilot, practice_topic=practice_topic,
+    )
+    if practice_topic and not context["next_url"]:
+        context.pop("topic_back_url", None)
 
 
 def _lesson_url(course_id, activity_id, *, pilot=False):
@@ -213,13 +236,15 @@ def _browser_lesson(request, course, activity_id, *, pilot=False):
                        phrase_is_saved=bool(row and row.completed_on and row.due_on))
     question = context["lesson"]["question"]
     locale = (get_language() or "ru").split("-", 1)[0]
+    practice_topic = None
     if selected:
         for topic in _web_topics(course):
             if any(entry["activity_id"] == activity_id for entry in topic["activities"]):
-                context.update(
-                    topic_back_url=_web_topic_url(section, topic["id"]),
-                    topic_copy=italian_topic_copy(locale),
-                )
+                topic_back_url = _web_topic_url(section, topic["id"])
+                context.update(topic_back_url=topic_back_url, topic_copy=italian_topic_copy(locale))
+                if section == "practice" and request.GET.get("practice_topic") == topic["id"]:
+                    practice_topic = topic
+                    context["practice_return"] = topic_back_url
                 break
     labels = {
         "ru": ("Обычный темп", "Медленный темп", "Твоя фраза", "Доступные части"),
@@ -228,7 +253,8 @@ def _browser_lesson(request, course, activity_id, *, pilot=False):
     }
     context["audio_normal_label"], context["audio_slow_label"], context["order_selected_label"], context["order_bank_label"] = labels.get(locale, labels["ru"])
     if question.get("dialogue"):
-        return _browser_dialogue(request, course, activity_id, context, rows, locale=locale, pilot=pilot)
+        return _browser_dialogue(request, course, activity_id, context, rows, locale=locale, pilot=pilot,
+                                 practice_topic=practice_topic)
 
     status = 200
     if request.method == "POST":
@@ -283,13 +309,15 @@ def _browser_lesson(request, course, activity_id, *, pilot=False):
             else:
                 context["result"] = result
                 if result["completion_saved"]:
-                    context["next_url"] = _next_web_lesson(course, activity_id, rows, pilot=pilot)
+                    _set_browser_continuation(
+                        context, course, activity_id, rows, pilot=pilot, practice_topic=practice_topic,
+                    )
     if parts := question.get("parts"):
         context["order_slots"] = context.pop("submitted_order", [None] * len(parts))
     return render(request, "package_course.html", context, status=status)
 
 
-def _browser_dialogue(request, course, activity_id, context, rows, *, locale, pilot):
+def _browser_dialogue(request, course, activity_id, context, rows, *, locale, pilot, practice_topic):
     copy = {
         "ru": ("Ответить", "Выбери один ответ.", "Не удалось сохранить результат. Попробуй ещё раз."),
         "pl": ("Odpowiedz", "Wybierz jedną odpowiedź.", "Nie udało się zapisać wyniku. Spróbuj ponownie."),
@@ -326,7 +354,9 @@ def _browser_dialogue(request, course, activity_id, context, rows, *, locale, pi
             elif _save_completion(request, course, activity_id):
                 context["dialogue_feedback"] = reply
                 context["result"] = {"completion_saved": True, "explanation": reply["explanation"]}
-                context["next_url"] = _next_web_lesson(course, activity_id, rows, pilot=pilot)
+                _set_browser_continuation(
+                    context, course, activity_id, rows, pilot=pilot, practice_topic=practice_topic,
+                )
             else:
                 context["invalid"] = save_error_copy
                 context["dialogue_selected"] = selected[0]
@@ -355,6 +385,10 @@ def _web_topic_url(surface, topic_id):
     return f"{reverse(route)}?topic={topic_id}#package-topic-{topic_id}"
 
 
+def _practice_activity_url(course, activity_id, topic_id):
+    return _lesson_url(course.id, activity_id, pilot=True) + "?" + urlencode({"practice_topic": topic_id})
+
+
 def _web_topic_groups(course, state, locale, surface, open_topic):
     # Project the existing catalogue onto visible activities; keep its order and IDs.
     by_id = {item["id"]: item for item in state}
@@ -364,6 +398,9 @@ def _web_topic_groups(course, state, locale, surface, open_topic):
         activities = [by_id[key] for entry in topic["activities"]
                       if (key := entry["activity_id"]) in by_id]
         if activities:
+            if surface == "practice":
+                activities = [{**item, "url": _practice_activity_url(course, item["id"], topic_id)}
+                              for item in activities]
             has_practice = any(course.activities[item["id"]]["kind"] in _PRACTICE_KINDS for item in activities)
             groups.append({
                 "id": topic_id, "title": topic["title"].get(locale, topic["title"]["ru"]),

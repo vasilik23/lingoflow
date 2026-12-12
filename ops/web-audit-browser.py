@@ -57,6 +57,14 @@ def run(args, scratch):
             return None
         return SupabaseUser(OWNER, "test@example.test", "es" if token == "it-pilot" else token)
 
+    from polskiflow.study_review_store import StudyRow
+
+    it_rows = {}
+
+    def local_completion(token, owner, course, activity, day):
+        assert (token, owner, course) == ("it-pilot", OWNER, "it-pilot")
+        return it_rows.setdefault(activity, StudyRow(lesson_id=activity, completed_on=day))
+
     sample_mistake = Question.objects.filter(lesson_id="bio-reading-check", is_active=True).order_by("position").first()
     assert sample_mistake is not None
     fake_mistakes = [{"lesson_id": sample_mistake.lesson_id, "question_position": sample_mistake.position}]
@@ -73,7 +81,8 @@ def run(args, scratch):
         patch("polskiflow.auth_views.load_mistakes", return_value=[]),
         patch("polskiflow.mistake_views.load_mistakes", return_value=fake_mistakes),
         patch("polskiflow.mistake_views.set_mistake", return_value=True),
-        patch("polskiflow.package_course_views._rows", return_value={}),
+        patch("polskiflow.package_course_views._rows", side_effect=lambda *unused: dict(it_rows)),
+        patch("polskiflow.package_course_views.finish_study_lesson", side_effect=local_completion),
     ):
         server = make_server("127.0.0.1", 0, StaticFilesHandler(get_wsgi_application()),
                              handler_class=QuietRequestHandler)
@@ -404,6 +413,45 @@ def run(args, scratch):
                             "theme": theme, "width": 320, "verdict_focused": True})
                     finally:
                         ctx.close()
+                report["italian_course_navigation"] = []
+                for locale, width, theme in (("ru", 320, "dark"), ("en", 390, "light")):
+                    it_rows.clear()
+                    ctx = context("it-pilot", width=width, theme=theme, locale=locale)
+                    try:
+                        page = ctx.new_page()
+                        library = reverse("italian-pilot-reading")
+                        page.goto(origin + reverse("learn-hub"))
+                        tabs = page.locator('[data-course-learn-tabs="it-pilot"]')
+                        assert tabs.locator('[data-course-tab="course"]').get_attribute("aria-current") == "page"
+                        tabs.locator('[data-course-tab="reading"]').click()
+                        assert page.url == origin + library
+                        assert tabs.locator('[data-course-tab="reading"]').get_attribute("aria-current") == "page"
+                        assert page.locator(".package-course-task-list a").count() == 8
+                        page.locator("#package-topic-cafe summary").click()
+                        page.locator('#package-topic-cafe a[href*="reading-menu"]').click()
+                        assert "origin=library" in page.url
+                        page.locator('main input[name="answer"]').fill("un tè")
+                        with page.expect_navigation() as stored:
+                            page.locator("main form button[type=submit].primary-button").click()
+                        assert stored.value.status == 200 and "reading-menu" in it_rows
+                        page.locator(f'main a.primary-button[href="{library}"]').click()
+                        assert page.url == origin + library
+                        page.add_style_tag(content="html { font-size: 200% !important; }")
+                        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1")
+                        page.goto(origin + reverse("practice-hub") + "?topic=cafe")
+                        page.locator('#package-topic-cafe a[href*="cafe-listening"]').click()
+                        assert page.url.endswith("?practice_topic=cafe")
+                        page.locator('main input[name="answer"]').fill("caffè")
+                        with page.expect_navigation() as stored:
+                            page.locator("main form button[type=submit].primary-button").click()
+                        assert stored.value.status == 200 and "cafe-listening" in it_rows
+                        next_url = page.locator("main [data-next-course-lesson]").get_attribute("href")
+                        assert next_url == reverse("italian-pilot-activity", args=["cafe-phrase"]) + "?practice_topic=cafe"
+                        report["italian_course_navigation"].append({"locale": locale, "width": width,
+                            "theme": theme, "library_roundtrip": True, "same_topic_practice": True})
+                    finally:
+                        ctx.close()
+                        it_rows.clear()
                 report["word_feedback"] = []
                 for course, locale, theme in (
                     ("pl", "ru", "dark"), ("es", "pl", "light"), ("it-pilot", "en", "dark"),
