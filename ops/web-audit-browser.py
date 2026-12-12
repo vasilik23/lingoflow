@@ -50,12 +50,16 @@ def run(args, scratch):
     settings.DATABASES["default"]["NAME"] = Path(scratch) / "fixture.sqlite3"
     django.setup()
     call_command("migrate", interactive=False, verbosity=0)
+    from polskiflow.learning.models import Question
 
     def fake_user(token):
         if token not in COURSES:
             return None
         return SupabaseUser(OWNER, "test@example.test", "es" if token == "it-pilot" else token)
 
+    sample_mistake = Question.objects.filter(lesson_id="bio-reading-check", is_active=True).order_by("position").first()
+    assert sample_mistake is not None
+    fake_mistakes = [{"lesson_id": sample_mistake.lesson_id, "question_position": sample_mistake.position}]
     flags = override_settings(
         ALLOWED_HOSTS=["127.0.0.1"], AUTH_COOKIE_SECURE=False, SECURE_SSL_REDIRECT=False,
         STUDY_LANGUAGE_SWITCH_ENABLED=True, STUDY_ACCOUNT_SYNC_ENABLED=True,
@@ -67,6 +71,8 @@ def run(args, scratch):
         patch("polskiflow.auth_views.load_dashboard_progress", return_value=DashboardProgress("Test", "A1", 0, frozenset(), True)),
         patch("polskiflow.auth_views.load_personal_words", return_value=[]),
         patch("polskiflow.auth_views.load_mistakes", return_value=[]),
+        patch("polskiflow.mistake_views.load_mistakes", return_value=fake_mistakes),
+        patch("polskiflow.mistake_views.set_mistake", return_value=True),
         patch("polskiflow.package_course_views._rows", return_value={}),
     ):
         server = make_server("127.0.0.1", 0, StaticFilesHandler(get_wsgi_application()),
@@ -354,6 +360,50 @@ def run(args, scratch):
                             })
                         finally:
                             ctx.close()
+                report["practice_outcome_focus"] = []
+                for course, locale, theme in (("pl", "ru", "dark"), ("it-pilot", "pl", "light")):
+                    ctx = context(course, width=320, theme=theme, locale=locale)
+                    try:
+                        page = ctx.new_page()
+                        if course == "pl":
+                            page.goto(origin + reverse("mistake-practice") + "?from=practice")
+                            wrong = (sample_mistake.correct + 1) % len(sample_mistake.options)
+                            for correct, choice in ((False, wrong), (True, sample_mistake.correct)):
+                                with page.expect_navigation() as posted:
+                                    page.locator(f'form.options button[value="{choice}"]').press("Enter")
+                                assert posted.value.status == 200
+                                state = "correct" if correct else "wrong"
+                                verdict = page.locator(f".mistake-result.{state}")
+                                verdict.wait_for()
+                                page.wait_for_function(
+                                    "(s) => document.activeElement?.matches(s)", arg=f".mistake-result.{state}")
+                                assert verdict.inner_text().strip()
+                                assert verdict.evaluate("e => e.nextElementSibling.matches('.feedback')")
+                                assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1")
+                                page.keyboard.press("Tab")
+                                next_action = page.locator("main a.compact-button")
+                                assert next_action.evaluate("e => e === document.activeElement")
+                                with page.expect_navigation() as next_page:
+                                    page.keyboard.press("Enter")
+                                assert next_page.value.status == 200
+                        else:
+                            page.goto(origin + reverse("italian-pilot-activity", args=["cafe-listening"]))
+                            for answer, status, target in (
+                                ("zzz", 200, "[data-course-result]"), ("   ", 400, "#package-answer-error"),
+                            ):
+                                entry = page.locator("main input[name=answer]")
+                                entry.fill(answer)
+                                with page.expect_navigation() as posted:
+                                    page.locator("main form button[type=submit].primary-button").press("Enter")
+                                assert posted.value.status == status
+                                page.wait_for_function("(s) => document.activeElement?.matches(s)", arg=target)
+                                page.keyboard.press("Tab")
+                                assert entry.evaluate("e => e === document.activeElement")
+                                assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1")
+                        report["practice_outcome_focus"].append({"course": course, "locale": locale,
+                            "theme": theme, "width": 320, "verdict_focused": True})
+                    finally:
+                        ctx.close()
                 report["word_feedback"] = []
                 for course, locale, theme in (
                     ("pl", "ru", "dark"), ("es", "pl", "light"), ("it-pilot", "en", "dark"),
