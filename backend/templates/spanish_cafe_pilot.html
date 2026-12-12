@@ -98,7 +98,7 @@
           {% include "partials/spanish_inline_writing_exercise.html" %}
         </details>
       {% endif %}
-      <form method="post" class="public-demo-form" data-spanish-finish-form data-empty-notice="{{ ui.empty_draft_notice }}" data-finish-anyway="{{ ui.finish_anyway }}">
+      <form method="post" class="public-demo-form" data-spanish-finish-form data-offline-notice="{{ offline_finish_notice }}" data-empty-notice="{{ ui.empty_draft_notice }}" data-finish-anyway="{{ ui.finish_anyway }}">
         {% csrf_token %}
         <input type="hidden" name="finish_receipt">
         <p role="status" class="muted" data-spanish-finish-notice hidden></p>

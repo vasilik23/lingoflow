@@ -1,7 +1,7 @@
 {% load i18n %}
 {% if not request.supabase_user %}
 <header class="public-heading public-entry-heading">
-  <a class="brand" href="{% url 'home' %}"><span class="brand-mark">L</span> LingoFlow</a>
+  <a class="brand" href="{% url 'home' %}"><span class="brand-mark" aria-hidden="true">{% include "components/brand_symbol.html" %}</span> LingoFlow</a>
   <a class="compact-button secondary entry-login-link" href="{% url 'login' %}">{% translate "Войти" %}</a>
 </header>
 {% endif %}

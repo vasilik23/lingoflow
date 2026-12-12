@@ -1872,7 +1872,7 @@ window.PolskiFlowEnglishMessages = {
   "Мои заметки · LingoFlow": "My notes. LingoFlow",
   "Мои материалы": "My learning",
   "Мои материалы · LingoFlow": "My materials. LingoFlow",
-  "Мои обращения": "My appeals",
+  "Мои обращения": "My reports",
   "Мой день": "My day",
   "Мой обычный день": "My typical day",
   "Мой словарь · LingoFlow": "My dictionary. LingoFlow",

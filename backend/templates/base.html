@@ -51,7 +51,7 @@
     {% if request.supabase_user %}
       <nav class="app-nav" aria-label="{% translate "Основная навигация" %}">
         <a class="brand" href="{% url 'home' %}" aria-label="{% translate "LingoFlow — на главную" %}">
-          <span class="brand-mark">L</span><span class="brand-name">LingoFlow</span>
+          <span class="brand-mark" aria-hidden="true">{% include "components/brand_symbol.html" %}</span><span class="brand-name">LingoFlow</span>
         </a>
         {% with route_section=request.resolver_match.url_name|navigation_section %}
         {% with section=navigation_section_override|default:route_section %}
@@ -64,7 +64,7 @@
         {% endwith %}
       </nav>
       <header class="app-toolbar">
-        <div class="toolbar-brand"><a class="brand-mark" href="{% url 'home' %}" aria-label="{% translate "LingoFlow — на главную" %}">L</a>{% block toolbar_title %}<span>LingoFlow</span>{% endblock %}</div>
+        <div class="toolbar-brand"><a class="brand-mark" href="{% url 'home' %}" aria-label="{% translate "LingoFlow — на главную" %}">{% include "components/brand_symbol.html" %}</a>{% block toolbar_title %}<span>LingoFlow</span>{% endblock %}</div>
         <div class="toolbar-actions">
           {% if not study_mode or study_mode.selected.code == "pl" %}<a class="mobile-search-shortcut" href="{% url 'global-search' %}" aria-label="{% translate "Поиск по приложению" %}">
             {% include 'components/icon.html' with name='search' %}
