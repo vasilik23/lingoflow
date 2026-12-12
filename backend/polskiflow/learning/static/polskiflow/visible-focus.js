@@ -12,10 +12,17 @@
   const fixed = element => element && getComputedStyle(element).position === 'fixed';
   const sticky = element => element && getComputedStyle(element).position === 'sticky';
 
+  function visibleDockRect() {
+    if (!mobile.matches || !fixed(dock)) return null;
+    const rect = dock.getBoundingClientRect();
+    return rect.height > 0 && rect.width > 0 ? rect : null;
+  }
+
   function measureChrome() {
     const toolbarHeight = sticky(toolbar) ? toolbar.getBoundingClientRect().height : 0;
     root.style.setProperty('--app-toolbar-height', Math.ceil(toolbarHeight) + 'px');
-    const dockHeight = mobile.matches && fixed(dock) ? window.innerHeight - dock.getBoundingClientRect().top : 0;
+    const dockRect = visibleDockRect();
+    const dockHeight = dockRect ? window.innerHeight - dockRect.top : 0;
     root.style.setProperty('--app-dock-height', Math.ceil(Math.max(0, dockHeight)) + 'px');
     root.style.setProperty('--exam-sticky-height', Math.ceil(sticky(examBar) ? examBar.getBoundingClientRect().height : 0) + 'px');
   }
@@ -35,7 +42,8 @@
       top = Math.max(top, pin + examBar.getBoundingClientRect().height);
     }
     let bottom = viewport ? viewport.offsetTop + viewport.height : window.innerHeight;
-    if (mobile.matches && fixed(dock)) bottom = Math.min(bottom, dock.getBoundingClientRect().top);
+    const dockRect = visibleDockRect();
+    if (dockRect) bottom = Math.min(bottom, dockRect.top);
     top += gap;
     bottom -= gap;
     if (bottom <= top + 36) return;
