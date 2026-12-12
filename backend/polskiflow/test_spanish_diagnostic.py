@@ -61,6 +61,7 @@ class SpanishDiagnosticTests(TestCase):
             inc = self.client.post(reverse("spanish-diagnostic"), {"q1": str(QUESTIONS[0].correct)})
             self.assertEqual(inc.status_code, 200)
             self.assertContains(inc, "data-spanish-diagnostic-form")
+            self.assertContains(inc, 'role="alert" tabindex="-1" data-scroll-feedback')
             self.assertContains(inc, 'href="#diagnostic-q2-0"')
             self.assertContains(inc, f'name="q1" value="{QUESTIONS[0].correct}" checked')
             for invalid in ("²", "9", "2" * 4301):

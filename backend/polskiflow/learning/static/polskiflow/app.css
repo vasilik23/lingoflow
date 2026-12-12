@@ -1160,6 +1160,8 @@ button:disabled { cursor: not-allowed; }
 .profile-form input[type="time"]::-webkit-date-and-time-value { min-width: 0; text-align: left; }
 .profile-form button { max-width: 100%; white-space: normal; }
 .account-privacy-link { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-top: 1.25rem; color: var(--text); text-decoration: none; font-weight: 800; }
+.account-privacy-link > span:first-child { min-width: 0; overflow-wrap: anywhere; }
+.account-privacy-link > .ui-icon { flex: 0 0 1rem; width: 1rem; height: 1rem; }
 .account-privacy-link:hover { border-color: var(--primary); color: var(--primary); }
 
 .placement-question { min-width: 0; }
@@ -2320,7 +2322,6 @@ section.run-review > h2, .run-review-source > h2 { font-size: 1.1rem; }
 .learning-section-nav[data-tab-layout="compact"] a {
   min-height: var(--button-height); padding-inline: .35rem; font-size: var(--ui-caption); line-height: 1.2;
 }
-.learning-section-nav[data-tab-layout="compact"] a span { overflow-wrap: normal; }
 @media (max-width: 420px) {
   .learning-section-nav[data-tab-layout="compact"] .ui-icon { display: none; }
 }
