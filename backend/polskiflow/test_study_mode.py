@@ -27,15 +27,15 @@ class StudyModeTests(TestCase):
     def signed_in(self):
         self.client.cookies[ACCESS_COOKIE] = "fixture"
 
-    def test_grouped_toolbar_preserves_course_specific_search(self):
+    def test_grouped_toolbar_exposes_search_for_both_courses(self):
         self.signed_in()
-        for user, search_count in ((PL_USER, 1), (ES_USER, 0)):
+        for user in (PL_USER, ES_USER):
             with self.subTest(course=user.study_language):
                 self.user_from_token.return_value = user
                 response = self.client.get(reverse("practice-hub"))
                 self.assertContains(response, 'class="toolbar-actions"', count=1)
                 self.assertContains(response, 'class="user-menu app-user-menu"', count=1)
-                self.assertContains(response, 'class="mobile-search-shortcut"', count=search_count)
+                self.assertContains(response, 'class="mobile-search-shortcut"', count=1)
 
     def test_spanish_practice_keeps_the_same_default_with_reviews(self):
         self.signed_in()

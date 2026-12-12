@@ -7,9 +7,9 @@
   {% translate "Учиться" as learn_label %}
   {% translate "Весь LingoFlow" as page_eyebrow %}
   {% translate "Что хочешь найти?" as page_title %}
-  {% include "partials/practice_screen_header.html" with title=page_title title_id="search-title" eyebrow=page_eyebrow icon="search" back_url=learn_url back_label=learn_label only %}
+  {% include "partials/practice_screen_header.html" with title=page_title title_id="search-title" eyebrow=search_course_name|default:page_eyebrow icon="search" back_url=learn_url back_label=learn_label only %}
   <section class="search-hero" aria-labelledby="search-title">
-    <p class="muted" id="search-scope">{% translate "Ищем по названиям и описаниям тем, уроков и текстов." %}</p>
+    <p class="muted" id="search-scope">{% if search_scope %}{{ search_scope }}{% else %}{% translate "Ищем по названиям и описаниям тем, уроков и текстов." %}{% endif %}</p>
     <form class="global-search-form" method="get" role="search">
       <label class="visually-hidden" for="global-search-query">{% translate "Поиск по приложению" %}</label>
       <span aria-hidden="true">{% include "components/icon.html" with name="search" %}</span>
@@ -20,7 +20,9 @@
 
   {% if search_performed %}
     <div class="section-heading search-result-heading"><div><p class="eyebrow">{% translate "Результаты" %}</p><h2 dir="auto">«{{ search_result.query }}»</h2></div><span>{{ search_result.total|ui_text }} {% translate "найдено" %}</span></div>
-    {% if search_result.total %}
+    {% if search_result.total and search_scope %}
+      {% include "partials/course_search_groups.html" with groups=search_result.groups only %}
+    {% elif search_result.total %}
       {% if search_result.topics and search_result.lessons or search_result.topics and search_result.readings or search_result.lessons and search_result.readings %}
         <nav class="materials-jump search-result-jumps" aria-label="{% translate 'Результаты' %}">
           {% if search_result.topics %}<a class="compact-button secondary" href="#search-topics">{% translate "Темы курса" %} <span class="materials-count">{{ search_result.topics|length|ui_text }}</span></a>{% endif %}
@@ -32,9 +34,9 @@
       {% if search_result.lessons %}<section class="search-group" aria-labelledby="search-lessons"><h2 id="search-lessons" tabindex="-1">{% translate "Уроки" %} <span>{{ search_result.lessons|length|ui_text }}</span></h2><div class="search-result-grid">{% for item in search_result.lessons %}<article class="card search-result-card search-lesson-result" id="search-lesson-{{ item.id }}"><a href="{% url 'lesson' item.id %}"><span class="search-result-icon" aria-hidden="true">{% include "components/icon.html" with name="target" %}</span><div><small>{{ item.level|ui_text }} · {{ item.kind_label|ui_text }} · ~{{ item.minutes|ui_text }} {% translate "мин" %}</small><h3>{{ item.title|ui_text }}</h3><p>{{ item.description|ui_text }}</p></div><span class="search-result-chevron" aria-hidden="true">{% include "components/icon.html" with name="chevron" %}</span></a>{% if lesson_bookmarks_available %}<form method="post" action="{% url 'toggle-lesson-bookmark' item.id %}">{% csrf_token %}<input type="hidden" name="saved" value="{% if item.saved %}0{% else %}1{% endif %}"><input type="hidden" name="next" value="{{ request.get_full_path }}#search-lesson-{{ item.id }}"><button class="bookmark-icon-button{% if item.saved %} is-saved{% endif %}" type="submit" aria-label="{% if item.saved %}{% translate 'Убрать урок «' %}{{ item.title|ui_text }}{% translate '» из сохранённого' %}{% else %}{% translate 'Сохранить урок «' %}{{ item.title|ui_text }}»{% endif %}">{% include "components/icon.html" with name="bookmark" %}</button></form>{% endif %}</article>{% endfor %}</div></section>{% endif %}
       {% if search_result.readings %}<section class="search-group" aria-labelledby="search-readings"><h2 id="search-readings" tabindex="-1">{% translate "Тексты" %} <span>{{ search_result.readings|length|ui_text }}</span></h2><div class="search-result-grid">{% for item in search_result.readings %}<a class="card search-result-card" href="{% url 'reader' item.id %}"><span class="search-result-icon" aria-hidden="true">{% include "components/icon.html" with name="reading" %}</span><div><small>{{ item.level|ui_text }} {% translate "· чтение · ~" %}{{ item.minutes|ui_text }} {% translate "мин" %}</small><h3>{{ item.title|ui_text }}</h3><p>{{ item.description|ui_text }}</p></div><span class="search-result-chevron" aria-hidden="true">{% include "components/icon.html" with name="chevron" %}</span></a>{% endfor %}</div></section>{% endif %}
     {% else %}
-      <div class="card empty-state materials-empty"><span class="complete-icon" aria-hidden="true">{% include "components/icon.html" with name="search" %}</span><h2>{% translate "Ничего не найдено" %}</h2><p class="muted">{% translate "Попробуй более короткое слово или посмотри полный каталог курса." %}</p><a class="compact-button" href="{% url 'course' %}">{% translate "Открыть курс" %}</a></div>
+      <div class="card empty-state materials-empty"><span class="complete-icon" aria-hidden="true">{% include "components/icon.html" with name="search" %}</span><h2>{% translate "Ничего не найдено" %}</h2><p class="muted">{% translate "Попробуй более короткое слово или посмотри полный каталог курса." %}</p><a class="compact-button" href="{% if search_scope %}{{ learn_url }}{% else %}{% url 'course' %}{% endif %}">{% translate "Открыть курс" %}</a></div>
     {% endif %}
-  {% else %}
+  {% elif not search_scope %}
     {% translate "Путешествия" as travel_query %}{% translate "Работа" as work_query %}{% translate "Погода" as weather_query %}{% translate "Культура" as culture_query %}
     <section class="search-suggestions" aria-labelledby="search-suggestions-title"><h2 id="search-suggestions-title">{% translate "Можно начать с этого" %}</h2><div><a href="?q={{ travel_query|urlencode }}">{% translate "Путешествия" %}</a><a href="?q={{ work_query|urlencode }}">{% translate "Работа" %}</a><a href="?q={{ weather_query|urlencode }}">{% translate "Погода" %}</a><a href="?q={{ culture_query|urlencode }}">{% translate "Культура" %}</a></div></section>
   {% endif %}

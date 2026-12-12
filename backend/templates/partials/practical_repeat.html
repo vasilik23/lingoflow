@@ -1,0 +1,11 @@
+{% if scenario %}
+  <a class="{% if as_today_row %}study-today-secondary{% else %}compact-button secondary{% endif %}" data-practical-repeat href="{{ scenario.url }}">
+    <span{% if as_today_row %} class="task-icon"{% endif %} aria-hidden="true">{% include 'components/icon.html' with name='repeat' %}</span>
+    {% if as_today_row %}
+      <span><strong>{{ scenario.label }} · {{ scenario.title }}</strong><small>{{ scenario.level }} · {{ scenario.optional }}</small></span>
+      {% include 'components/icon.html' with name='chevron' %}
+    {% else %}
+      <span>{{ scenario.label }} · {{ scenario.title }} <small>({{ scenario.optional }})</small></span>
+    {% endif %}
+  </a>
+{% endif %}
