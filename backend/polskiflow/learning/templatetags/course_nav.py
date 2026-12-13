@@ -50,7 +50,7 @@ COURSE_TABS = {
             Tab("reading", "spanish-reading-library", "reading", READING, keep_level=True, legacy_marker="reading"),
             Tab("diagnostic", "spanish-diagnostic", "target", DIAGNOSTIC, legacy_marker="diagnostic"),
         ),
-        levels=SPANISH_LEVELS, layout="compact", legacy_class="spanish-learn-tabs",
+        levels=SPANISH_LEVELS, legacy_class="spanish-learn-tabs",
     ),
 }
 

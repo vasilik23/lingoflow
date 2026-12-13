@@ -7,7 +7,7 @@
   {% if lesson.question.audio or lesson.question.parts %}<link rel="stylesheet" href="{% static 'polskiflow/package-drills.css' %}?shell={{ pwa_shell_version }}">{% endif %}
 {% endblock %}
 {% block title %}{{ course.localized_title }} · LingoFlow{% endblock %}
-{% block toolbar_title %}{% if surface == 'progress' %}{{ block.super }}{% else %}<h1>{% if surface == 'today' %}{% translate "Сегодня" %}{% elif surface == 'practice' %}{% translate "Практика" %}{% else %}{% translate "Учиться" %}{% endif %}</h1>{% endif %}{% endblock %}
+{% block toolbar_title %}{% if surface == 'progress' or surface == 'reading' %}{{ block.super }}{% else %}<h1>{% if surface == 'today' %}{% translate "Сегодня" %}{% elif surface == 'practice' %}{% translate "Практика" %}{% else %}{% translate "Учиться" %}{% endif %}</h1>{% endif %}{% endblock %}
 {% block content %}
 {% if learning_funnel_enabled and pilot and not unavailable and request.method == 'GET' %}
   {% if surface == 'today' %}<span hidden data-learning-event="today_open" data-learning-language="{{ course.id }}"></span>
@@ -21,6 +21,14 @@
 <div class="lesson-shell{% if surface == "progress" %} history-screen compact-history{% endif %}" data-course-id="{{ course.id }}">
   {% if surface == "progress" %}{% include "partials/account_progress_header.html" %}{% endif %}
   {% if pilot and surface == "today" and study_mode.selected.code == course.id %}{% include "partials/today_course_header.html" with level=course.level %}{% endif %}
+  {% if surface == "reading" %}
+    {% translate "Чтение" as reading_title %}
+    {% include "partials/course_reading_header.html" with title=reading_title eyebrow=course.localized_title level=display_level|default:course.level %}
+  {% endif %}
+  {% if pilot and surface == "learn" and next_lesson and not unavailable %}
+    {% if completed_count %}{% firstof pilot.resume as resume_action %}{% else %}{% firstof pilot.start as resume_action %}{% endif %}
+    {% include "partials/course_resume_card.html" with heading_id="italian-learn-next-title" lesson_title=next_lesson.title qualifier=display_level|default:course.level action=resume_action destination=next_lesson.url only %}
+  {% endif %}
   <section class="card lesson-workspace{% if surface == "today" %} today-focus-card{% endif %}">
     <p class="eyebrow">{% if pilot %}{{ pilot.badge }}{% if lesson %} · {{ pilot.title }}{% endif %}{% else %}{{ course.localized_title }} · {% firstof lesson.level display_level course.level %}{% endif %}</p>
     {% if pilot and not lesson %}
@@ -31,7 +39,7 @@
       {% if not unavailable and surface != "practice" and surface != "reading" %}
         <p>{{ pilot.progress }}: {{ completed_count }} / {{ activity_count }}</p>
         {% if surface == "progress" and topic_copy %}<p class="muted">{{ topic_copy.progress }}</p>{% endif %}
-        {% if next_lesson and surface != "progress" %}
+        {% if next_lesson and surface != "progress" and surface != "learn" %}
           {% if surface == "today" %}<h2 id="package-today-next">{{ next_lesson.title }}</h2>{% endif %}
           {% if completed_count %}{% firstof pilot.resume as action_label %}{% else %}{% firstof pilot.start as action_label %}{% endif %}
           {% if surface == "today" %}{% include "partials/today_primary_action.html" with destination=next_lesson.url label=action_label description_id="package-today-next" show_arrow=True only %}

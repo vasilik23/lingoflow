@@ -2966,3 +2966,24 @@ section.run-review > h2, .run-review-source > h2 { font-size: 1.1rem; }
     grid-auto-columns: minmax(0, 1fr);
   }
 }
+
+.course-resume-card {
+  display: grid;
+  gap: var(--ui-space-3, .75rem);
+  margin-block-end: 1rem;
+}
+.course-resume-copy {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  gap: .75rem;
+  overflow-wrap: anywhere;
+}
+.course-resume-copy :is(p, h2) { margin: 0; }
+.course-resume-copy h2 { font-size: clamp(1.05rem, 3.5vw, 1.275rem); }
+.course-resume-copy p + h2, .course-resume-copy h2 + p { margin-block-start: .2rem; }
+.course-resume-card > a { justify-self: start; max-width: 100%; }
+.learning-section-nav[data-course-learn-tabs] > a { min-height: 44px; }
+@media (min-width: 420px) {
+  .learning-section-nav[data-tab-count="3"] { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}

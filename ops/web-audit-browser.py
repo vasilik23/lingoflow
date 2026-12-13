@@ -587,10 +587,14 @@ def run(args, scratch):
                         ctx = context(course, width=width, theme=theme, locale=locale)
                         try:
                             page = ctx.new_page()
-                            for route in ("home", "learn-hub", "practice-hub", "profile", "learning-history", "system-settings"):
+                            for route in ("home", "learn-hub", "practice-hub", "profile", "learning-history",
+                                          "system-settings", "help-center", "global-search", "account-security",
+                                          "study-language-preferences", "word-decks"):
                                 response = page.goto(origin + reverse(route), wait_until="domcontentloaded")
                                 assert response and response.status == 200 and "/login" not in page.url, (course, route)
                                 assert page.locator("main").count() == 1
+                                assert page.locator(".app-nav .nav-link").count() == 3
+                                assert page.locator(".app-user-menu [data-user-menu-profile]").count() == 1
                                 assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), (course, route, width)
                                 if route == "home":
                                     assert page.locator("[data-today-course-header]").count() == 1
@@ -601,6 +605,17 @@ def run(args, scratch):
                                 if route == "learning-history":
                                     assert page.locator("main h1").count() == 1
                                     assert page.locator("main .account-navigation [aria-current=page]").count() == 1
+                                if route == "learn-hub":
+                                    nav = page.locator("[data-course-learn-tabs]")
+                                    assert nav.locator('[data-course-tab="course"][aria-current="page"]').count() == 1
+                                    assert page.locator("[data-shared-course-resume]").count() <= 1
+                                    nav.locator('[data-course-tab="reading"]').click()
+                                    nav.locator('[data-course-tab="reading"][aria-current="page"]').wait_for(state="visible")
+                                    assert page.locator("main h1").count() == 1
+                                    page.add_style_tag(content="html { font-size: 200% !important; }")
+                                    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), (course, route, width, 200)
+                                    nav.locator('[data-course-tab="course"]').click()
+                                    nav.locator('[data-course-tab="course"][aria-current="page"]').wait_for(state="visible")
                                 if route == "practice-hub":
                                     nav = page.locator("[data-course-practice-nav]")
                                     expected = ["skills", "words", "reviews"] + (["exam"] if course == "pl" else [])
