@@ -1167,6 +1167,144 @@
             "lesson_id": "laundromat-reading"
           }
         ]
+      },
+      {
+        "id": "family",
+        "title": {
+          "ru": "Разговор о семье",
+          "pl": "Rozmowa o rodzinie",
+          "en": "Talking about family"
+        },
+        "activities": [
+          {
+            "activity_id": "family-reading",
+            "source_id": "family-reading",
+            "kind": "lesson",
+            "title": {
+              "ru": "Прочитай сообщение о семье",
+              "pl": "Przeczytaj wiadomość o rodzinie",
+              "en": "Read a message about family"
+            },
+            "mode": "quiz"
+          },
+          {
+            "activity_id": "family-listening",
+            "source_id": "family-listening",
+            "kind": "listening_gap",
+            "title": {
+              "ru": "Услышь, сколько лет сестре",
+              "pl": "Posłuchaj, ile lat ma siostra",
+              "en": "Listen for the sister’s age"
+            },
+            "lesson_id": "family-reading",
+            "audio": {
+              "normal": "polskiflow/audio/italian/a1/family-normal.mp3",
+              "slow": "polskiflow/audio/italian/a1/family-slow.mp3"
+            }
+          },
+          {
+            "activity_id": "family-phrase",
+            "source_id": "family-phrase",
+            "kind": "phrase_builder",
+            "title": {
+              "ru": "Спроси про братьев и сестёр",
+              "pl": "Zapytaj o rodzeństwo",
+              "en": "Ask about siblings"
+            },
+            "lesson_id": "family-reading"
+          },
+          {
+            "activity_id": "family-writing",
+            "source_id": "family-writing",
+            "kind": "lesson",
+            "title": {
+              "ru": "Напиши, что у тебя есть брат и сестра",
+              "pl": "Napisz, że masz brata i siostrę",
+              "en": "Write that you have a brother and a sister"
+            },
+            "mode": "quiz"
+          },
+          {
+            "activity_id": "family-dialogue",
+            "source_id": "family-dialogue",
+            "kind": "roleplay",
+            "title": {
+              "ru": "Расскажи о сестре",
+              "pl": "Opowiedz o siostrze",
+              "en": "Talk about your sister"
+            },
+            "lesson_id": "family-reading"
+          }
+        ]
+      },
+      {
+        "id": "library",
+        "title": {
+          "ru": "В библиотеке",
+          "pl": "W bibliotece",
+          "en": "At the library"
+        },
+        "activities": [
+          {
+            "activity_id": "library-reading",
+            "source_id": "library-reading",
+            "kind": "lesson",
+            "title": {
+              "ru": "Прочитай, какую книгу берёт Ада",
+              "pl": "Przeczytaj, jaką książkę wypożycza Ada",
+              "en": "Read which book Ada borrows"
+            },
+            "mode": "quiz"
+          },
+          {
+            "activity_id": "library-listening",
+            "source_id": "library-listening",
+            "kind": "listening_gap",
+            "title": {
+              "ru": "Услышь, когда вернуть книгу",
+              "pl": "Posłuchaj, kiedy trzeba oddać książkę",
+              "en": "Listen for the return day"
+            },
+            "lesson_id": "library-reading",
+            "audio": {
+              "normal": "polskiflow/audio/italian/a1/library-normal.mp3",
+              "slow": "polskiflow/audio/italian/a1/library-slow.mp3"
+            }
+          },
+          {
+            "activity_id": "library-phrase",
+            "source_id": "library-phrase",
+            "kind": "phrase_builder",
+            "title": {
+              "ru": "Попроси взять книгу домой",
+              "pl": "Poproś o wypożyczenie książki",
+              "en": "Ask to borrow a book"
+            },
+            "lesson_id": "library-reading"
+          },
+          {
+            "activity_id": "library-writing",
+            "source_id": "library-writing",
+            "kind": "lesson",
+            "title": {
+              "ru": "Спроси, когда вернуть книгу",
+              "pl": "Zapytaj, kiedy oddać książkę",
+              "en": "Ask when to return the book"
+            },
+            "mode": "quiz"
+          },
+          {
+            "activity_id": "library-dialogue",
+            "source_id": "library-dialogue",
+            "kind": "roleplay",
+            "title": {
+              "ru": "Возьми книгу и уточни срок",
+              "pl": "Wypożycz książkę i zapytaj o termin",
+              "en": "Borrow a book and check the due date"
+            },
+            "lesson_id": "library-reading"
+          }
+        ]
       }]
     }]
   },
@@ -2327,6 +2465,134 @@
         "pl": "Na przykład: Quanto dura il lavaggio?",
         "en": "For example: Quanto dura il lavaggio?"
       }
+    },
+    "family-reading": {
+      "paragraphs": [
+        "Ciao, mi chiamo Elena. Ho un fratello e una sorella. Mio fratello si chiama Luca. Vive a Milano.",
+        "Mia sorella si chiama Sara. Ha diciannove anni e vive a Parma."
+      ],
+      "prompt": {
+        "ru": "Как зовут сестру Елены?",
+        "pl": "Jak ma na imię siostra Eleny?",
+        "en": "What’s Elena’s sister’s name?"
+      },
+      "answers": [
+        "Sara",
+        "si chiama Sara",
+        "la sorella si chiama Sara"
+      ],
+      "explanation": {
+        "ru": "Сестру зовут Сара. Luca — имя брата.",
+        "pl": "Siostra ma na imię Sara. Luca to imię brata.",
+        "en": "Her sister’s name is Sara. Luca is her brother."
+      }
+    },
+    "family-listening": {
+      "prompt": {
+        "ru": "Послушай и впиши пропущенное слово.",
+        "pl": "Posłuchaj i wpisz brakujące słowo.",
+        "en": "Listen and type the missing word."
+      },
+      "gap": [
+        "Mia sorella ha ",
+        " anni."
+      ],
+      "answers": [
+        "diciannove",
+        "19"
+      ],
+      "retry": {
+        "ru": "Попробуй медленную запись.",
+        "pl": "Spróbuj wolniejszego nagrania.",
+        "en": "Try the slower recording."
+      },
+      "explanation": {
+        "ru": "Mia sorella ha diciannove anni. Моей сестре 19 лет. Для возраста по-итальянски используют avere.",
+        "pl": "Mia sorella ha diciannove anni. Moja siostra ma 19 lat. Do mówienia o wieku po włosku używamy avere.",
+        "en": "Mia sorella ha diciannove anni. My sister is 19. Italian uses avere to talk about age."
+      }
+    },
+    "family-writing": {
+      "prompt": {
+        "ru": "Напиши по-итальянски: «У меня есть брат и сестра».",
+        "pl": "Napisz po włosku: „Mam brata i siostrę”.",
+        "en": "Write in Italian: “I have a brother and a sister.”"
+      },
+      "answers": [
+        "Ho un fratello e una sorella.",
+        "Ho una sorella e un fratello.",
+        "Io ho un fratello e una sorella.",
+        "Io ho una sorella e un fratello."
+      ],
+      "explanation": {
+        "ru": "Например: Ho un fratello e una sorella.",
+        "pl": "Na przykład: Ho un fratello e una sorella.",
+        "en": "For example: Ho un fratello e una sorella."
+      }
+    },
+    "library-reading": {
+      "paragraphs": [
+        "Ada va in biblioteca. Cerca un libro di italiano. Sullo scaffale vede un libro di cucina e un libro di italiano.",
+        "Prende il libro di italiano e va al banco. Mostra la tessera della biblioteca e porta a casa il libro."
+      ],
+      "prompt": {
+        "ru": "Какую книгу берёт Ада? Ответь по-итальянски.",
+        "pl": "Jaką książkę wypożycza Ada? Odpowiedz po włosku.",
+        "en": "Which book does Ada borrow? Answer in Italian."
+      },
+      "answers": [
+        "il libro di italiano",
+        "un libro di italiano",
+        "libro di italiano",
+        "prende il libro di italiano"
+      ],
+      "explanation": {
+        "ru": "Ада берёт книгу по итальянскому (il libro di italiano), а не книгу по кулинарии.",
+        "pl": "Ada wypożycza książkę do włoskiego, a nie książkę kucharską.",
+        "en": "Ada borrows the Italian book, not the cookbook."
+      }
+    },
+    "library-listening": {
+      "prompt": {
+        "ru": "Послушай и впиши пропущенное слово.",
+        "pl": "Posłuchaj i wpisz brakujące słowo.",
+        "en": "Listen and type the missing word."
+      },
+      "gap": [
+        "Può tenere il libro fino a ",
+        "."
+      ],
+      "answers": [
+        "venerdì"
+      ],
+      "retry": {
+        "ru": "Попробуй медленную запись.",
+        "pl": "Spróbuj wolniejszego nagrania.",
+        "en": "Try the slower recording."
+      },
+      "explanation": {
+        "ru": "Può tenere il libro fino a venerdì. Книгу можно оставить у себя до пятницы.",
+        "pl": "Può tenere il libro fino a venerdì. Może Pan/Pani zatrzymać książkę do piątku.",
+        "en": "Può tenere il libro fino a venerdì. You can keep the book until Friday."
+      }
+    },
+    "library-writing": {
+      "prompt": {
+        "ru": "Спроси по-итальянски: «Когда мне вернуть книгу?»",
+        "pl": "Zapytaj po włosku: „Kiedy mam oddać książkę?”",
+        "en": "Ask in Italian: “When do I have to return the book?”"
+      },
+      "answers": [
+        "Quando devo restituire il libro?",
+        "Quando devo riportare il libro?",
+        "Entro quando devo restituire il libro?",
+        "Entro quando devo riportare il libro?"
+      ],
+      "explanation": {
+        "ru": "Например: Quando devo restituire il libro?",
+        "pl": "Na przykład: Quando devo restituire il libro?",
+        "en": "For example: Quando devo restituire il libro?"
+      }
     }
   },
   "web_order": {
@@ -2792,6 +3058,60 @@
         "ru": "Scusi, questa lavatrice è libera? Libera значит «свободна».",
         "pl": "Scusi, questa lavatrice è libera? Libera znaczy „wolna”.",
         "en": "Scusi, questa lavatrice è libera? Libera means “free” or “available”."
+      }
+    },
+    "family-phrase": {
+      "prompt": {
+        "ru": "Собери фразу: «У тебя есть братья или сёстры?»",
+        "pl": "Ułóż zdanie: „Masz brata lub siostrę?”",
+        "en": "Build the phrase: “Do you have any brothers or sisters?”"
+      },
+      "parts": [
+        "o sorelle?",
+        "Hai",
+        "fratelli"
+      ],
+      "order": [
+        1,
+        2,
+        0
+      ],
+      "retry": {
+        "ru": "Начни с Hai.",
+        "pl": "Zacznij od: Hai.",
+        "en": "Start with Hai."
+      },
+      "explanation": {
+        "ru": "Hai fratelli o sorelle? Так можно спросить про братьев и сестёр.",
+        "pl": "Hai fratelli o sorelle? Tak możesz zapytać o rodzeństwo.",
+        "en": "Hai fratelli o sorelle? Use it to ask about siblings."
+      }
+    },
+    "library-phrase": {
+      "prompt": {
+        "ru": "Собери фразу: «Можно взять эту книгу?»",
+        "pl": "Ułóż zdanie: „Czy mogę wypożyczyć tę książkę?”",
+        "en": "Build the phrase: “Can I borrow this book?”"
+      },
+      "parts": [
+        "in prestito?",
+        "Posso prendere",
+        "questo libro"
+      ],
+      "order": [
+        1,
+        2,
+        0
+      ],
+      "retry": {
+        "ru": "Начни с Posso prendere.",
+        "pl": "Zacznij od: Posso prendere.",
+        "en": "Start with Posso prendere."
+      },
+      "explanation": {
+        "ru": "Posso prendere questo libro in prestito? In prestito означает «на время, с возвратом».",
+        "pl": "Posso prendere questo libro in prestito? In prestito znaczy „na wypożyczenie”.",
+        "en": "Posso prendere questo libro in prestito? In prestito means “on loan”."
       }
     }
   },
@@ -3918,6 +4238,130 @@
           "ru": "Ты нашёл свободную машину и узнал, сколько ждать.",
           "pl": "Wiesz, która pralka jest wolna i ile trzeba czekać.",
           "en": "You found a free washer and learnt how long to wait."
+        }
+      }
+    },
+    "family-dialogue": {
+      "prompt": {
+        "ru": "Представь, что у тебя есть сестра. Скажи, что ей 19 лет.",
+        "pl": "Wyobraź sobie, że masz siostrę. Powiedz, że ma 19 lat.",
+        "en": "Imagine you have a sister. Say that she’s 19."
+      },
+      "nodes": {
+        "start": {
+          "line": "Hai fratelli o sorelle?",
+          "choices": [
+            {
+              "label": "Sì, ho una sorella.",
+              "target": "followup"
+            },
+            {
+              "label": "No, non ho fratelli né sorelle.",
+              "target": "miss-first"
+            }
+          ]
+        },
+        "followup": {
+          "line": "Quanti anni ha tua sorella?",
+          "choices": [
+            {
+              "label": "Ha nove anni.",
+              "target": "miss-second"
+            },
+            {
+              "label": "Ha diciannove anni.",
+              "target": "done"
+            }
+          ]
+        },
+        "miss-first": {
+          "line": "Ah, capisco!",
+          "choices": [],
+          "result": "miss"
+        },
+        "miss-second": {
+          "line": "Nove? Scusa, puoi ripetere?",
+          "choices": [],
+          "result": "miss"
+        },
+        "done": {
+          "line": "Diciannove, capito!",
+          "choices": [],
+          "result": "success"
+        }
+      },
+      "results": {
+        "miss": {
+          "ru": "Скажи: Sì, ho una sorella. Затем: Ha diciannove anni.",
+          "pl": "Powiedz: Sì, ho una sorella. Potem: Ha diciannove anni.",
+          "en": "Say: Sì, ho una sorella. Then: Ha diciannove anni."
+        },
+        "success": {
+          "ru": "Ты рассказал о сестре и назвал её возраст.",
+          "pl": "Opowiedziałeś o siostrze i podałeś jej wiek.",
+          "en": "You talked about your sister and said how old she is."
+        }
+      }
+    },
+    "library-dialogue": {
+      "prompt": {
+        "ru": "Попроси взять книгу домой. Затем спроси, когда её вернуть.",
+        "pl": "Poproś o wypożyczenie książki do domu. Potem zapytaj, kiedy ją oddać.",
+        "en": "Ask to borrow the book, then ask when to bring it back."
+      },
+      "nodes": {
+        "start": {
+          "line": "Buongiorno, come posso aiutarla?",
+          "choices": [
+            {
+              "label": "Posso prendere questo libro in prestito?",
+              "target": "followup"
+            },
+            {
+              "label": "Posso comprare questo libro?",
+              "target": "miss-first"
+            }
+          ]
+        },
+        "followup": {
+          "line": "Sì, certo. Mi mostra la tessera?",
+          "choices": [
+            {
+              "label": "Ecco la tessera. Dov’è l’uscita?",
+              "target": "miss-second"
+            },
+            {
+              "label": "Ecco la tessera. Quando devo restituire il libro?",
+              "target": "done"
+            }
+          ]
+        },
+        "miss-first": {
+          "line": "Qui non vendiamo libri, ma può prenderlo in prestito.",
+          "choices": [],
+          "result": "miss"
+        },
+        "miss-second": {
+          "line": "L’uscita è a sinistra.",
+          "choices": [],
+          "result": "miss"
+        },
+        "done": {
+          "line": "Può tenere il libro fino a venerdì.",
+          "choices": [],
+          "result": "success"
+        }
+      },
+      "results": {
+        "miss": {
+          "ru": "Спроси: Posso prendere questo libro in prestito? Затем: Quando devo restituire il libro?",
+          "pl": "Zapytaj: Posso prendere questo libro in prestito? Potem: Quando devo restituire il libro?",
+          "en": "Ask: Posso prendere questo libro in prestito? Then: Quando devo restituire il libro?"
+        },
+        "success": {
+          "ru": "Ты взял книгу и узнал, когда её вернуть.",
+          "pl": "Udało ci się wypożyczyć książkę i ustalić termin zwrotu.",
+          "en": "You borrowed the book and checked the due date."
         }
       }
     }

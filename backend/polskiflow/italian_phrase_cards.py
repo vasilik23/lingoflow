@@ -118,6 +118,16 @@ PHRASES = {
         "Przepraszam, czy ta pralka jest wolna?",
         "Excuse me, is this washer free?",
     )),
+    "family-phrase": PhraseCard("Hai fratelli o sorelle?", (
+        "У тебя есть братья или сёстры?",
+        "Masz rodzeństwo?",
+        "Do you have any brothers or sisters?",
+    )),
+    "library-phrase": PhraseCard("Posso prendere questo libro in prestito?", (
+        "Можно взять эту книгу?",
+        "Czy mogę wypożyczyć tę książkę?",
+        "Can I borrow this book?",
+    )),
     "meeting-friends-phrase": PhraseCard("Ci vediamo al parco?", (
         "Встретимся в парке?",
         "Spotkamy się w parku?",
