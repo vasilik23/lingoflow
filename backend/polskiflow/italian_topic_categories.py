@@ -2,11 +2,11 @@
 
 _CATEGORIES = (
     ("daily", ("Люди и повседневность", "Ludzie i codzienność", "People and daily life"),
-     ("introductions", "daily-routine", "meeting-friends", "work-message")),
+     ("introductions", "daily-routine", "meeting-friends", "work-message", "weekend-weather")),
     ("food", ("Еда и покупки", "Jedzenie i zakupy", "Food and shopping"),
      ("cafe", "market", "clothes-shop", "restaurant", "supermarket")),
     ("travel", ("Город и транспорт", "Miasto i transport", "City and transport"),
-     ("station", "directions", "hotel", "museum", "city-bus")),
+     ("station", "directions", "hotel", "museum", "city-bus", "airport")),
     ("health", ("Здоровье и уход", "Zdrowie i pielęgnacja", "Health and personal care"),
      ("doctor", "pharmacy", "appointment")),
     ("services", ("Дом и услуги", "Dom i usługi", "Home and services"),
