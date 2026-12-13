@@ -86,6 +86,11 @@ _TOPIC_GOALS = {
         "Powiedz, o której wstajesz, i zapytaj rozmówcę o jego plan dnia.",
         "Say when you get up and ask about someone else's daily routine.",
     ),
+    "restaurant": (
+        "Попросить столик на двоих, заказать блюдо и попросить счёт.",
+        "Poproś o stolik dla dwóch osób, zamów danie i poproś o rachunek.",
+        "Ask for a table for two, order a dish and ask for the bill.",
+    ),
     "clothes-shop": (
         "Попросить нужный размер и узнать, где примерочная.",
         "Poproś o potrzebny rozmiar i zapytaj, gdzie jest przymierzalnia.",

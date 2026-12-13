@@ -105,6 +105,14 @@ _QUESTIONS = (
         ("At the clothes shop", "You want to try on a T-shirt and need the fitting room. What do you ask?",
          "Dov’è il camerino? means ‘Where is the fitting room?’ Quanto costa? asks about the price."),
     ), ("Quanto costa?", "Dov’è il camerino?", "Avete la taglia M?"), 1),
+    ("restaurant-dialogue", (
+        ("В ресторане", "Ужин закончился, и ты хочешь оплатить заказ. Что сказать официанту?",
+         "Il conto — счёт, il menù — меню."),
+        ("W restauracji", "Kolacja się skończyła i chcesz zapłacić. Co powiesz kelnerowi?",
+         "Il conto to rachunek, a il menù to menu."),
+        ("At the restaurant", "You’ve finished dinner and want to pay. What do you say to the waiter?",
+         "Il conto is the bill, while il menù is the menu."),
+    ), ("Un tavolo per due, per favore.", "Il menù, per favore.", "Il conto, per favore."), 2),
 )
 
 

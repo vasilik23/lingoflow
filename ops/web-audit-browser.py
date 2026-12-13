@@ -343,7 +343,7 @@ def run(args, scratch):
                                 fits()
                             if name == "practice-hub":
                                 topics = page.locator("main [data-package-topic]")
-                                assert topics.count() == 9
+                                assert topics.count() == 10
                                 topic = topics.locator('xpath=self::details[@data-package-topic="cafe"]')
                                 topic.locator("summary").press("Enter")
                                 exercise = topic.locator('a[href*="/cafe-listening/"]')
@@ -426,7 +426,7 @@ def run(args, scratch):
                         tabs.locator('[data-course-tab="reading"]').click()
                         assert page.url == origin + library
                         assert tabs.locator('[data-course-tab="reading"]').get_attribute("aria-current") == "page"
-                        assert page.locator(".package-course-task-list a").count() == 9
+                        assert page.locator(".package-course-task-list a").count() == 10
                         page.locator("#package-topic-cafe summary").click()
                         page.locator('#package-topic-cafe a[href*="reading-menu"]').click()
                         assert "origin=library" in page.url
@@ -447,30 +447,36 @@ def run(args, scratch):
                         assert stored.value.status == 200 and "cafe-listening" in it_rows
                         next_url = page.locator("main [data-next-course-lesson]").get_attribute("href")
                         assert next_url == reverse("italian-pilot-activity", args=["cafe-phrase"]) + "?practice_topic=cafe"
-                        page.goto(origin + reverse("practice-hub") + "?topic=clothes-shop")
-                        page.locator('#package-topic-clothes-shop a[href*="clothes-listening"]').click()
-                        durations = []
-                        for speed in ("normal", "slow"):
-                            audio = page.locator(f'audio[aria-labelledby="package-audio-{speed}"]')
-                            src = audio.get_attribute("src")
-                            assert src == f"/static/polskiflow/audio/italian/a1/clothes-shop-{speed}.mp3"
-                            audio.evaluate("e => { e.preload = 'metadata'; e.load() }")
-                            page.wait_for_function(
-                                "(label) => Number.isFinite(document.querySelector('audio[aria-labelledby=' + label + ']').duration)",
-                                arg="package-audio-" + speed,
+                        audio_durations = {}
+                        for topic, listening, answer, phrase in (
+                            ("clothes-shop", "clothes-listening", "blu", "clothes-try-on"),
+                            ("restaurant", "restaurant-listening", "acqua", "restaurant-bill"),
+                        ):
+                            page.goto(origin + reverse("practice-hub") + f"?topic={topic}")
+                            page.locator(f'#package-topic-{topic} a[href*="{listening}"]').click()
+                            durations = []
+                            for speed in ("normal", "slow"):
+                                audio = page.locator(f'audio[aria-labelledby="package-audio-{speed}"]')
+                                src = audio.get_attribute("src")
+                                assert src == f"/static/polskiflow/audio/italian/a1/{topic}-{speed}.mp3"
+                                audio.evaluate("e => { e.preload = 'metadata'; e.load() }")
+                                page.wait_for_function(
+                                    "(label) => Number.isFinite(document.querySelector('audio[aria-labelledby=' + label + ']').duration)",
+                                    arg="package-audio-" + speed,
+                                )
+                                durations.append(audio.evaluate("e => e.duration"))
+                            assert durations[0] > 1 and durations[1] > durations[0]
+                            page.locator('main input[name="answer"]').fill(answer)
+                            with page.expect_navigation() as stored:
+                                page.locator("main form button[type=submit].primary-button").click()
+                            assert stored.value.status == 200 and listening in it_rows
+                            assert page.locator("main [data-next-course-lesson]").get_attribute("href") == (
+                                reverse("italian-pilot-activity", args=[phrase]) + f"?practice_topic={topic}"
                             )
-                            durations.append(audio.evaluate("e => e.duration"))
-                        assert durations[0] > 1 and durations[1] > durations[0]
-                        page.locator('main input[name="answer"]').fill("blu")
-                        with page.expect_navigation() as stored:
-                            page.locator("main form button[type=submit].primary-button").click()
-                        assert stored.value.status == 200 and "clothes-listening" in it_rows
-                        assert page.locator("main [data-next-course-lesson]").get_attribute("href") == (
-                            reverse("italian-pilot-activity", args=["clothes-try-on"]) + "?practice_topic=clothes-shop"
-                        )
+                            audio_durations[topic] = durations
                         report["italian_course_navigation"].append({"locale": locale, "width": width,
                             "theme": theme, "library_roundtrip": True, "same_topic_practice": True,
-                            "clothes_audio_durations": durations})
+                            "topic_audio_durations": audio_durations})
                     finally:
                         ctx.close()
                         it_rows.clear()
