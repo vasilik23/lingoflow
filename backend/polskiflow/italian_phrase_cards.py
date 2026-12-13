@@ -83,6 +83,21 @@ PHRASES = {
         "Nie ma ciepłej wody.",
         "There’s no hot water.",
     )),
+    "city-bus-phrase": PhraseCard("Questo autobus va in centro?", (
+        "Этот автобус идёт в центр?",
+        "Czy ten autobus jedzie do centrum?",
+        "Does this bus go to the centre?",
+    )),
+    "work-message-phrase": PhraseCard("Puoi mandarmi il file?", (
+        "Можешь прислать мне файл?",
+        "Możesz wysłać mi plik?",
+        "Can you send me the file?",
+    )),
+    "supermarket-phrase": PhraseCard("Scusi, dov’è il latte?", (
+        "Извините, где молоко?",
+        "Przepraszam, gdzie jest mleko?",
+        "Excuse me, where is the milk?",
+    )),
     "meeting-friends-phrase": PhraseCard("Ci vediamo al parco?", (
         "Встретимся в парке?",
         "Spotkamy się w parku?",

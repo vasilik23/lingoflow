@@ -684,6 +684,213 @@
             "lesson_id": "meeting-friends-reading"
           }
         ]
+      },
+      {
+        "id": "city-bus",
+        "title": {
+          "ru": "На городском автобусе",
+          "pl": "Autobusem miejskim",
+          "en": "Taking a city bus"
+        },
+        "activities": [
+          {
+            "activity_id": "city-bus-reading",
+            "source_id": "city-bus-reading",
+            "kind": "lesson",
+            "title": {
+              "ru": "Автобус для Анны",
+              "pl": "Autobus Anny",
+              "en": "Anna’s bus"
+            },
+            "mode": "quiz"
+          },
+          {
+            "activity_id": "city-bus-listening",
+            "source_id": "city-bus-listening",
+            "kind": "listening_gap",
+            "title": {
+              "ru": "Услышь, где выйти",
+              "pl": "Usłysz, gdzie wysiąść",
+              "en": "Listen for where to get off"
+            },
+            "lesson_id": "city-bus-reading",
+            "audio": {
+              "normal": "polskiflow/audio/italian/a1/city-bus-normal.mp3",
+              "slow": "polskiflow/audio/italian/a1/city-bus-slow.mp3"
+            }
+          },
+          {
+            "activity_id": "city-bus-phrase",
+            "source_id": "city-bus-phrase",
+            "kind": "phrase_builder",
+            "title": {
+              "ru": "Спроси про автобус в центр",
+              "pl": "Zapytaj o autobus do centrum",
+              "en": "Ask about the bus to the centre"
+            },
+            "lesson_id": "city-bus-reading"
+          },
+          {
+            "activity_id": "city-bus-writing",
+            "source_id": "city-bus-writing",
+            "kind": "lesson",
+            "title": {
+              "ru": "Спроси, где выйти",
+              "pl": "Zapytaj, gdzie wysiąść",
+              "en": "Ask where to get off"
+            },
+            "mode": "quiz"
+          },
+          {
+            "activity_id": "city-bus-dialogue",
+            "source_id": "city-bus-dialogue",
+            "kind": "roleplay",
+            "title": {
+              "ru": "Найди нужную остановку",
+              "pl": "Znajdź właściwy przystanek",
+              "en": "Find the right stop"
+            },
+            "lesson_id": "city-bus-reading"
+          }
+        ]
+      },
+      {
+        "id": "work-message",
+        "title": {
+          "ru": "Рабочее сообщение",
+          "pl": "Wiadomość w pracy",
+          "en": "A message at work"
+        },
+        "activities": [
+          {
+            "activity_id": "work-message-reading",
+            "source_id": "work-message-reading",
+            "kind": "lesson",
+            "title": {
+              "ru": "Файл для Марты",
+              "pl": "Plik dla Marty",
+              "en": "Marta’s file"
+            },
+            "mode": "quiz"
+          },
+          {
+            "activity_id": "work-message-listening",
+            "source_id": "work-message-listening",
+            "kind": "listening_gap",
+            "title": {
+              "ru": "Услышь, когда пришлют файл",
+              "pl": "Usłysz, kiedy wyślą plik",
+              "en": "Listen for when the file will arrive"
+            },
+            "lesson_id": "work-message-reading",
+            "audio": {
+              "normal": "polskiflow/audio/italian/a1/work-message-normal.mp3",
+              "slow": "polskiflow/audio/italian/a1/work-message-slow.mp3"
+            }
+          },
+          {
+            "activity_id": "work-message-phrase",
+            "source_id": "work-message-phrase",
+            "kind": "phrase_builder",
+            "title": {
+              "ru": "Попроси прислать файл",
+              "pl": "Poproś o plik",
+              "en": "Ask for the file"
+            },
+            "lesson_id": "work-message-reading"
+          },
+          {
+            "activity_id": "work-message-writing",
+            "source_id": "work-message-writing",
+            "kind": "lesson",
+            "title": {
+              "ru": "Напиши короткий ответ",
+              "pl": "Napisz krótką odpowiedź",
+              "en": "Write a short reply"
+            },
+            "mode": "quiz"
+          },
+          {
+            "activity_id": "work-message-dialogue",
+            "source_id": "work-message-dialogue",
+            "kind": "roleplay",
+            "title": {
+              "ru": "Согласуй срок",
+              "pl": "Ustal termin",
+              "en": "Agree on a deadline"
+            },
+            "lesson_id": "work-message-reading"
+          }
+        ]
+      },
+      {
+        "id": "supermarket",
+        "title": {
+          "ru": "В супермаркете",
+          "pl": "W supermarkecie",
+          "en": "At the supermarket"
+        },
+        "activities": [
+          {
+            "activity_id": "supermarket-reading",
+            "source_id": "supermarket-reading",
+            "kind": "lesson",
+            "title": {
+              "ru": "Список покупок Джулии",
+              "pl": "Lista zakupów Giulii",
+              "en": "Giulia’s shopping list"
+            },
+            "mode": "quiz"
+          },
+          {
+            "activity_id": "supermarket-listening",
+            "source_id": "supermarket-listening",
+            "kind": "listening_gap",
+            "title": {
+              "ru": "Услышь, где искать молоко",
+              "pl": "Usłysz, gdzie szukać mleka",
+              "en": "Listen for where to find milk"
+            },
+            "lesson_id": "supermarket-reading",
+            "audio": {
+              "normal": "polskiflow/audio/italian/a1/supermarket-normal.mp3",
+              "slow": "polskiflow/audio/italian/a1/supermarket-slow.mp3"
+            }
+          },
+          {
+            "activity_id": "supermarket-phrase",
+            "source_id": "supermarket-phrase",
+            "kind": "phrase_builder",
+            "title": {
+              "ru": "Спроси, где молоко",
+              "pl": "Zapytaj, gdzie jest mleko",
+              "en": "Ask where the milk is"
+            },
+            "lesson_id": "supermarket-reading"
+          },
+          {
+            "activity_id": "supermarket-writing",
+            "source_id": "supermarket-writing",
+            "kind": "lesson",
+            "title": {
+              "ru": "Попроси пакет",
+              "pl": "Poproś o torbę",
+              "en": "Ask for a bag"
+            },
+            "mode": "quiz"
+          },
+          {
+            "activity_id": "supermarket-dialogue",
+            "source_id": "supermarket-dialogue",
+            "kind": "roleplay",
+            "title": {
+              "ru": "Найди молоко и попроси пакет",
+              "pl": "Znajdź mleko i poproś o torbę",
+              "en": "Find the milk and ask for a bag"
+            },
+            "lesson_id": "supermarket-reading"
+          }
+        ]
       }]
     }]
   },
@@ -702,6 +909,210 @@
     }
   },
   "web_text": {
+    "city-bus-reading": {
+      "paragraphs": [
+        "Anna vuole andare in centro. Alla fermata vede due autobus, il numero dodici e il numero venti. Chiede: «Quale autobus va in centro?»",
+        "Un signore risponde: «Il dodici. Scenda in piazza Verdi». Anna prende l’autobus numero dodici."
+      ],
+      "prompt": {
+        "ru": "На какой автобус садится Анна? Ответь цифрами или по-итальянски.",
+        "pl": "Do którego autobusu wsiada Anna? Odpowiedz cyframi lub po włosku.",
+        "en": "Which bus does Anna get on? Answer with digits or in Italian."
+      },
+      "answers": [
+        "12",
+        "dodici",
+        "il dodici",
+        "il numero dodici",
+        "numero 12",
+        "autobus numero dodici"
+      ],
+      "explanation": {
+        "ru": "Анна садится на автобус номер двенадцать: il dodici.",
+        "pl": "Anna wsiada do autobusu numer dwanaście: il dodici.",
+        "en": "Anna takes bus number twelve: il dodici."
+      }
+    },
+    "city-bus-listening": {
+      "prompt": {
+        "ru": "Послушай и впиши пропущенное слово.",
+        "pl": "Posłuchaj i wpisz brakujące słowo.",
+        "en": "Listen and type the missing word."
+      },
+      "gap": [
+        "Scenda alla prossima ",
+        "."
+      ],
+      "answers": [
+        "fermata"
+      ],
+      "retry": {
+        "ru": "Попробуй медленную запись.",
+        "pl": "Spróbuj wolniejszego nagrania.",
+        "en": "Try the slower recording."
+      },
+      "explanation": {
+        "ru": "Scenda alla prossima fermata. Выйдите на следующей остановке.",
+        "pl": "Scenda alla prossima fermata. Proszę wysiąść na następnym przystanku.",
+        "en": "Scenda alla prossima fermata. Get off at the next stop."
+      }
+    },
+    "city-bus-writing": {
+      "prompt": {
+        "ru": "Спроси по-итальянски: «Где мне выйти?»",
+        "pl": "Zapytaj po włosku: „Gdzie mam wysiąść?”",
+        "en": "Ask in Italian: ‘Where should I get off?’"
+      },
+      "answers": [
+        "Dove devo scendere?",
+        "Dove scendo?",
+        "A quale fermata devo scendere?",
+        "A che fermata devo scendere?",
+        "Scusi, dove devo scendere?"
+      ],
+      "explanation": {
+        "ru": "Например: Dove devo scendere?",
+        "pl": "Na przykład: Dove devo scendere?",
+        "en": "For example: Dove devo scendere?"
+      }
+    },
+    "work-message-reading": {
+      "paragraphs": [
+        "Marta scrive a Leo: «Ciao Leo, puoi mandarmi il file entro le tre del pomeriggio?» Leo risponde: «Sì, te lo mando dopo pranzo».",
+        "Alle due Leo manda il file. Marta lo riceve e scrive: «Grazie, Leo!»"
+      ],
+      "prompt": {
+        "ru": "До скольких Марта просит прислать файл? Ответь числом или по-итальянски.",
+        "pl": "Do której godziny Marta prosi o plik? Odpowiedz liczbą lub po włosku.",
+        "en": "By what time does Marta ask for the file? Answer with a number or in Italian."
+      },
+      "answers": [
+        "3",
+        "tre",
+        "le tre",
+        "entro le tre",
+        "alle tre",
+        "15",
+        "15:00",
+        "entro le 15"
+      ],
+      "explanation": {
+        "ru": "Марта просит файл к трём: entro le tre. Лео отправляет его в два.",
+        "pl": "Marta prosi o plik do trzeciej: entro le tre. Leo wysyła go o drugiej.",
+        "en": "Marta asks for the file by three: entro le tre. Leo sends it at two."
+      }
+    },
+    "work-message-listening": {
+      "prompt": {
+        "ru": "Послушай и впиши пропущенное слово.",
+        "pl": "Posłuchaj i wpisz brakujące słowo.",
+        "en": "Listen and type the missing word."
+      },
+      "gap": [
+        "Ti mando il file dopo ",
+        "."
+      ],
+      "answers": [
+        "pranzo"
+      ],
+      "retry": {
+        "ru": "Попробуй медленную запись.",
+        "pl": "Spróbuj wolniejszego nagrania.",
+        "en": "Try the slower recording."
+      },
+      "explanation": {
+        "ru": "Ti mando il file dopo pranzo. Я отправлю тебе файл после обеда.",
+        "pl": "Ti mando il file dopo pranzo. Wyślę ci plik po obiedzie.",
+        "en": "Ti mando il file dopo pranzo. I’ll send you the file after lunch."
+      }
+    },
+    "work-message-writing": {
+      "prompt": {
+        "ru": "Напиши коллеге по-итальянски: «Я пришлю тебе файл завтра».",
+        "pl": "Napisz po włosku do kolegi lub koleżanki: „Wyślę ci plik jutro”.",
+        "en": "Write to a colleague in Italian: ‘I’ll send you the file tomorrow.’"
+      },
+      "answers": [
+        "Ti mando il file domani.",
+        "Domani ti mando il file.",
+        "Ti invio il file domani.",
+        "Domani ti invio il file.",
+        "Ti manderò il file domani.",
+        "Domani ti manderò il file."
+      ],
+      "explanation": {
+        "ru": "Например: Ti mando il file domani.",
+        "pl": "Na przykład: Ti mando il file domani.",
+        "en": "For example: Ti mando il file domani."
+      }
+    },
+    "supermarket-reading": {
+      "paragraphs": [
+        "Giulia va al supermercato. Vuole comprare latte, pane e yogurt. Trova subito il pane, ma non vede il latte.",
+        "Chiede a un commesso: «Scusi, dov’è il latte?» Il commesso indica la seconda corsia. Giulia prende il latte e poi va alla cassa."
+      ],
+      "prompt": {
+        "ru": "Что Джулия не может найти сразу? Ответь по-итальянски.",
+        "pl": "Czego Giulia nie może od razu znaleźć? Odpowiedz po włosku.",
+        "en": "What can’t Giulia find right away? Answer in Italian."
+      },
+      "answers": [
+        "latte",
+        "il latte",
+        "non trova il latte",
+        "non vede il latte"
+      ],
+      "explanation": {
+        "ru": "Il latte — молоко. Хлеб (il pane) она находит сразу.",
+        "pl": "Il latte to mleko. Chleb (il pane) znajduje od razu.",
+        "en": "Il latte means milk. She finds the bread (il pane) right away."
+      }
+    },
+    "supermarket-listening": {
+      "prompt": {
+        "ru": "Послушай и впиши пропущенное слово.",
+        "pl": "Posłuchaj i wpisz brakujące słowo.",
+        "en": "Listen and type the missing word."
+      },
+      "gap": [
+        "Il latte è nella seconda ",
+        "."
+      ],
+      "answers": [
+        "corsia"
+      ],
+      "retry": {
+        "ru": "Попробуй медленную запись.",
+        "pl": "Spróbuj wolniejszego nagrania.",
+        "en": "Try the slower recording."
+      },
+      "explanation": {
+        "ru": "Il latte è nella seconda corsia. Молоко во втором проходе.",
+        "pl": "Il latte è nella seconda corsia. Mleko jest w drugiej alejce.",
+        "en": "Il latte è nella seconda corsia. The milk is in the second aisle."
+      }
+    },
+    "supermarket-writing": {
+      "prompt": {
+        "ru": "Попроси по-итальянски: «Пакет, пожалуйста».",
+        "pl": "Poproś po włosku: „Torba, proszę”.",
+        "en": "Ask in Italian: ‘A bag, please.’"
+      },
+      "answers": [
+        "Un sacchetto, per favore.",
+        "Una busta, per favore.",
+        "Mi dà un sacchetto, per favore?",
+        "Posso avere un sacchetto?",
+        "Vorrei un sacchetto, per favore.",
+        "Un sacchetto, grazie.",
+        "Una busta, grazie."
+      ],
+      "explanation": {
+        "ru": "Например: Un sacchetto, per favore.",
+        "pl": "Na przykład: Un sacchetto, per favore.",
+        "en": "For example: Un sacchetto, per favore."
+      }
+    },
     "museum-reading": {
       "paragraphs": [
         "Sofia va al museo con un’amica. Alla cassa compra due biglietti. I biglietti costano otto euro l’uno.",
@@ -1380,6 +1791,87 @@
     }
   },
   "web_order": {
+    "city-bus-phrase": {
+      "prompt": {
+        "ru": "Собери фразу: «Этот автобус идёт в центр?»",
+        "pl": "Ułóż zdanie: „Czy ten autobus jedzie do centrum?”",
+        "en": "Build the phrase: ‘Does this bus go to the centre?’"
+      },
+      "parts": [
+        "in centro?",
+        "Questo autobus",
+        "va"
+      ],
+      "order": [
+        1,
+        2,
+        0
+      ],
+      "retry": {
+        "ru": "Начни с Questo autobus.",
+        "pl": "Zacznij od: Questo autobus.",
+        "en": "Start with Questo autobus."
+      },
+      "explanation": {
+        "ru": "Questo autobus va in centro? Этот автобус идёт в центр?",
+        "pl": "Questo autobus va in centro? Czy ten autobus jedzie do centrum?",
+        "en": "Questo autobus va in centro? Does this bus go to the centre?"
+      }
+    },
+    "work-message-phrase": {
+      "prompt": {
+        "ru": "Собери фразу: «Можешь прислать мне файл?»",
+        "pl": "Ułóż zdanie: „Możesz wysłać mi plik?”",
+        "en": "Build the phrase: ‘Can you send me the file?’"
+      },
+      "parts": [
+        "il file?",
+        "Puoi",
+        "mandarmi"
+      ],
+      "order": [
+        1,
+        2,
+        0
+      ],
+      "retry": {
+        "ru": "Начни с Puoi.",
+        "pl": "Zacznij od: Puoi.",
+        "en": "Start with Puoi."
+      },
+      "explanation": {
+        "ru": "Puoi mandarmi il file? Можешь прислать мне файл?",
+        "pl": "Puoi mandarmi il file? Możesz wysłać mi plik?",
+        "en": "Puoi mandarmi il file? Can you send me the file?"
+      }
+    },
+    "supermarket-phrase": {
+      "prompt": {
+        "ru": "Собери фразу: «Извините, где молоко?»",
+        "pl": "Ułóż zdanie: „Przepraszam, gdzie jest mleko?”",
+        "en": "Build the phrase: ‘Excuse me, where is the milk?’"
+      },
+      "parts": [
+        "il latte?",
+        "dov’è",
+        "Scusi,"
+      ],
+      "order": [
+        2,
+        1,
+        0
+      ],
+      "retry": {
+        "ru": "Начни с Scusi.",
+        "pl": "Zacznij od: Scusi.",
+        "en": "Start with Scusi."
+      },
+      "explanation": {
+        "ru": "Scusi, dov’è il latte? Извините, где молоко?",
+        "pl": "Scusi, dov’è il latte? Przepraszam, gdzie jest mleko?",
+        "en": "Scusi, dov’è il latte? Excuse me, where is the milk?"
+      }
+    },
     "museum-phrase": {
       "prompt": {
         "ru": "Собери фразу: «Два билета, пожалуйста.»",
@@ -1657,6 +2149,192 @@
     }
   },
   "web_dialogue": {
+    "city-bus-dialogue": {
+      "prompt": {
+        "ru": "Узнай, идёт ли автобус в центр. Если да, спроси, где тебе выйти.",
+        "pl": "Sprawdź, czy autobus jedzie do centrum. Jeśli tak, zapytaj, gdzie masz wysiąść.",
+        "en": "Find out if the bus goes to the centre. If so, ask where to get off."
+      },
+      "nodes": {
+        "start": {
+          "line": "Buongiorno, mi dica.",
+          "choices": [
+            {
+              "label": "Questo autobus va all’aeroporto?",
+              "target": "miss-first"
+            },
+            {
+              "label": "Questo autobus va in centro?",
+              "target": "followup"
+            }
+          ]
+        },
+        "followup": {
+          "line": "Sì, va in centro.",
+          "choices": [
+            {
+              "label": "A che ora parte il prossimo autobus?",
+              "target": "miss-second"
+            },
+            {
+              "label": "Dove devo scendere?",
+              "target": "done"
+            }
+          ]
+        },
+        "miss-first": {
+          "line": "No, non va all’aeroporto.",
+          "choices": [],
+          "result": "miss"
+        },
+        "miss-second": {
+          "line": "Non so a che ora parte il prossimo.",
+          "choices": [],
+          "result": "miss"
+        },
+        "done": {
+          "line": "Scenda in piazza Verdi.",
+          "choices": [],
+          "result": "success"
+        }
+      },
+      "results": {
+        "miss": {
+          "ru": "Попробуй так: Questo autobus va in centro? Затем: Dove devo scendere?",
+          "pl": "Spróbuj tak: Questo autobus va in centro? Potem: Dove devo scendere?",
+          "en": "Try: Questo autobus va in centro? Then: Dove devo scendere?"
+        },
+        "success": {
+          "ru": "Автобус идёт в центр. Твоя остановка на площади Верди.",
+          "pl": "Autobus jedzie do centrum. Twój przystanek jest na placu Verdiego.",
+          "en": "The bus goes to the centre. Your stop is in Piazza Verdi."
+        }
+      }
+    },
+    "work-message-dialogue": {
+      "prompt": {
+        "ru": "Попроси коллегу прислать файл. Тебе нужен файл сегодня к четырём.",
+        "pl": "Poproś kolegę lub koleżankę o plik. Potrzebujesz go dziś do czwartej.",
+        "en": "Ask your colleague to send the file. You need it by four today."
+      },
+      "nodes": {
+        "start": {
+          "line": "Ciao! Ti serve qualcosa?",
+          "choices": [
+            {
+              "label": "Puoi mandarmi il file?",
+              "target": "followup"
+            },
+            {
+              "label": "A che ora è la riunione?",
+              "target": "miss-first"
+            }
+          ]
+        },
+        "followup": {
+          "line": "Certo. Per quando ti serve?",
+          "choices": [
+            {
+              "label": "Mi serve oggi entro le quattro.",
+              "target": "done"
+            },
+            {
+              "label": "Mi serve domani mattina.",
+              "target": "miss-second"
+            }
+          ]
+        },
+        "miss-first": {
+          "line": "La riunione è alle dieci.",
+          "choices": [],
+          "result": "miss"
+        },
+        "miss-second": {
+          "line": "Va bene, allora te lo mando domani.",
+          "choices": [],
+          "result": "miss"
+        },
+        "done": {
+          "line": "Va bene, te lo mando entro le quattro.",
+          "choices": [],
+          "result": "success"
+        }
+      },
+      "results": {
+        "miss": {
+          "ru": "Попробуй так: Puoi mandarmi il file? Затем: Mi serve oggi entro le quattro.",
+          "pl": "Spróbuj tak: Puoi mandarmi il file? Potem: Mi serve oggi entro le quattro.",
+          "en": "Try: Puoi mandarmi il file? Then: Mi serve oggi entro le quattro."
+        },
+        "success": {
+          "ru": "Ты попросил файл и уточнил срок: сегодня к четырём.",
+          "pl": "Udało ci się poprosić o plik i podać termin: dziś do czwartej.",
+          "en": "You asked for the file and clarified the deadline: four today."
+        }
+      }
+    },
+    "supermarket-dialogue": {
+      "prompt": {
+        "ru": "Сначала спроси, где молоко. Когда окажешься на кассе, попроси один пакет.",
+        "pl": "Najpierw zapytaj, gdzie jest mleko. Przy kasie poproś o jedną torbę.",
+        "en": "First ask where the milk is. At the checkout, ask for one bag."
+      },
+      "nodes": {
+        "start": {
+          "line": "Buongiorno! Posso aiutarla?",
+          "choices": [
+            {
+              "label": "Scusi, dov’è il latte?",
+              "target": "followup"
+            },
+            {
+              "label": "Scusi, dov’è il pane?",
+              "target": "miss-first"
+            }
+          ]
+        },
+        "followup": {
+          "line": "Il latte è nella seconda corsia. Più tardi, alla cassa: «Le serve un sacchetto?»",
+          "choices": [
+            {
+              "label": "No, grazie.",
+              "target": "miss-second"
+            },
+            {
+              "label": "Sì, un sacchetto, per favore.",
+              "target": "done"
+            }
+          ]
+        },
+        "miss-first": {
+          "line": "Il pane è vicino all’ingresso.",
+          "choices": [],
+          "result": "miss"
+        },
+        "miss-second": {
+          "line": "Va bene, niente sacchetto.",
+          "choices": [],
+          "result": "miss"
+        },
+        "done": {
+          "line": "Certo, ecco un sacchetto.",
+          "choices": [],
+          "result": "success"
+        }
+      },
+      "results": {
+        "miss": {
+          "ru": "Попробуй так: Scusi, dov’è il latte? Затем: Sì, un sacchetto, per favore.",
+          "pl": "Spróbuj tak: Scusi, dov’è il latte? Potem: Sì, un sacchetto, per favore.",
+          "en": "Try: Scusi, dov’è il latte? Then: Sì, un sacchetto, per favore."
+        },
+        "success": {
+          "ru": "Ты нашёл молоко и попросил пакет на кассе.",
+          "pl": "Udało ci się znaleźć mleko i poprosić o torbę przy kasie.",
+          "en": "You found the milk and asked for a bag at the checkout."
+        }
+      }
+    },
     "museum-dialogue": {
       "prompt": {
         "ru": "Купи два билета. Потом спроси, во сколько музей закрывается.",

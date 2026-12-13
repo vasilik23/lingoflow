@@ -106,6 +106,21 @@ _TOPIC_GOALS = {
         "Zgłoś usterkę i ustal termin wizyty fachowca.",
         "Report a problem and agree on a time for someone to help.",
     ),
+    "city-bus": (
+        "Узнать, идёт ли автобус в центр, и понять, где выйти.",
+        "Zapytaj, czy autobus jedzie do centrum i gdzie wysiąść.",
+        "Ask if the bus goes to the centre and find out where to get off.",
+    ),
+    "work-message": (
+        "Попросить прислать файл и уточнить срок.",
+        "Poproś o plik i ustal termin.",
+        "Ask for a file and clarify when it’s needed.",
+    ),
+    "supermarket": (
+        "Найти нужный продукт и попросить пакет на кассе.",
+        "Znajdź potrzebny produkt i poproś o torbę przy kasie.",
+        "Find a product and ask for a bag at the checkout.",
+    ),
     "meeting-friends": (
         "Пригласить друга и договориться, где встретиться.",
         "Zaproś znajomego i ustal miejsce spotkania.",
