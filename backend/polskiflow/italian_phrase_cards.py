@@ -63,6 +63,21 @@ PHRASES = {
     "daily-routine-time-phrase": PhraseCard("Faccio colazione alle sette.", (
         "Я завтракаю в семь.", "Jem śniadanie o siódmej.", "I have breakfast at seven.",
     )),
+    "pharmacy-phrase": PhraseCard("Avete dei cerotti?", (
+        "У вас есть пластыри?",
+        "Czy macie plastry?",
+        "Do you have any plasters?",
+    )),
+    "post-office-phrase": PhraseCard("Vorrei spedire un pacco.", (
+        "Я хочу отправить посылку.",
+        "Chcę wysłać paczkę.",
+        "I’d like to send a parcel.",
+    )),
+    "appointment-phrase": PhraseCard("Vorrei un appuntamento per un taglio.", (
+        "Я хочу записаться на стрижку.",
+        "Chcę umówić się na strzyżenie.",
+        "I’d like to book a haircut.",
+    )),
     "restaurant-bill": PhraseCard("Il conto, per favore.", (
         "Счёт, пожалуйста.", "Rachunek, proszę.", "The bill, please.",
     )),

@@ -86,6 +86,21 @@ _TOPIC_GOALS = {
         "Powiedz, o której wstajesz, i zapytaj rozmówcę o jego plan dnia.",
         "Say when you get up and ask about someone else's daily routine.",
     ),
+    "pharmacy": (
+        "Попросить пластырь или термометр и узнать цену.",
+        "Poproś o plastry lub termometr i zapytaj o cenę.",
+        "Ask for plasters or a thermometer and check the price.",
+    ),
+    "post-office": (
+        "Попросить отправить посылку и узнать, есть ли номер отслеживания.",
+        "Poproś o nadanie paczki i zapytaj o numer śledzenia.",
+        "Ask to send a parcel and check whether it has a tracking number.",
+    ),
+    "appointment": (
+        "Записаться на стрижку и согласовать день и время.",
+        "Umów się na strzyżenie i ustal dzień oraz godzinę.",
+        "Book a haircut and agree on a day and time.",
+    ),
     "restaurant": (
         "Попросить столик на двоих, заказать блюдо и попросить счёт.",
         "Poproś o stolik dla dwóch osób, zamów danie i poproś o rachunek.",
