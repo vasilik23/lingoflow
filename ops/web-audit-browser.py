@@ -82,6 +82,7 @@ def run(args, scratch):
         patch("polskiflow.mistake_views.load_mistakes", return_value=fake_mistakes),
         patch("polskiflow.mistake_views.set_mistake", return_value=True),
         patch("polskiflow.package_course_views._rows", side_effect=lambda *unused: dict(it_rows)),
+        patch("polskiflow.italian_review_views.load_study_rows", side_effect=lambda *unused: dict(it_rows)),
         patch("polskiflow.package_course_views.finish_study_lesson", side_effect=local_completion),
     ):
         server = make_server("127.0.0.1", 0, StaticFilesHandler(get_wsgi_application()),
@@ -591,6 +592,19 @@ def run(args, scratch):
                                 assert response and response.status == 200 and "/login" not in page.url, (course, route)
                                 assert page.locator("main").count() == 1
                                 assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), (course, route, width)
+                                if route == "practice-hub":
+                                    nav = page.locator("[data-course-practice-nav]")
+                                    expected = ["skills", "words", "reviews"] + (["exam"] if course == "pl" else [])
+                                    assert nav.locator("a").evaluate_all("(links) => links.map(a => a.dataset.practiceTab)") == expected
+                                    page.add_style_tag(content="html { font-size: 200% !important; }")
+                                    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), (course, route, width, 200)
+                                    assert all(a.bounding_box()["height"] >= 44 for a in nav.locator("a").all())
+                                    nav.locator('[data-practice-tab="words"]').click()
+                                    assert page.locator('[data-practice-tab="words"][aria-current="page"]').count() == 1
+                                    page.locator('[data-practice-tab="reviews"]').click()
+                                    assert page.locator('[data-practice-tab="reviews"][aria-current="page"]').count() == 1
+                                    page.locator('[data-practice-tab="skills"]').click()
+                                    assert page.locator('[data-practice-tab="skills"][aria-current="page"]').count() == 1
                                 report["layout"].append({"course": course, "locale": locale,
                                     "width": width, "theme": theme, "route": route, "root_overflow": False})
                         finally:

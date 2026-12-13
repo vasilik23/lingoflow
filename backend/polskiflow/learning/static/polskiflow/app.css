@@ -2951,3 +2951,18 @@ section.run-review > h2, .run-review-source > h2 { font-size: 1.1rem; }
   border: 1px solid var(--primary); background: var(--primary-soft); font-size: .9rem;
 }
 .spanish-lesson-bridge { margin-top: .65rem; }
+
+/* The course practice switcher wraps at narrow widths and enlarged text. */
+.practice-section-nav[data-course-practice-nav] {
+  max-width: 40rem;
+}
+.practice-section-nav[data-course-practice-nav] > a {
+  min-height: 44px;
+}
+@media (min-width: 560px) {
+  .practice-section-nav[data-course-practice-nav] {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+  }
+}

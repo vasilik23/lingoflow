@@ -1,5 +1,5 @@
 {% extends "server_translated_base.html" %}
-{% load static %}
+{% load static practice_nav %}
 {% block page_styles %}
   {{ block.super }}
   <link rel="stylesheet" href="{% static 'polskiflow/word-decks.css' %}?shell={{ pwa_shell_version }}">
@@ -7,6 +7,7 @@
 {% block title %}{{ labels.title }} · {{ course_name }} · LingoFlow{% endblock %}
 {% block toolbar_title %}<h1>{{ labels.title }}</h1>{% endblock %}
 {% block content %}
+{% if not deck_title %}{% practice_tabs "words" %}{% endif %}
 <div class="lesson-shell word-decks" data-word-language="{{ word_language }}">
   {% if deck_title %}
     <section class="card lesson-workspace word-deck-card">

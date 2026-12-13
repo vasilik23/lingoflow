@@ -3,8 +3,9 @@
 {% block title %}{% translate "Подготовка к экзамену B1 · LingoFlow" %}{% endblock %}
 {% block toolbar_title %}<h1 class="study-title">{% translate "Подготовка к B1" %}</h1>{% endblock %}
 {% block body_class %}exam-page{% endblock %}
+{% load practice_nav %}
 {% block content %}
-  {% include "partials/practice_section_nav.html" with active="exam" %}
+  {% practice_tabs "exam" "pl" %}
   <header class="b1-entry-header">
     <p class="exam-date-note">{% include 'components/icon.html' with name='clock' %}<span>{{ exam_prep.countdown.label|ui_text }}{% if exam_prep.countdown.available %} · {{ exam_prep.countdown.starts_on|date:"d.m.Y" }}–{{ exam_prep.countdown.ends_on|date:"d.m.Y" }}{% endif %}</span></p>
   </header>

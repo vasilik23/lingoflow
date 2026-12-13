@@ -1,5 +1,5 @@
 {% extends "server_translated_base.html" %}
-{% load static %}
+{% load static practice_nav %}
 {% block page_styles %}
   {{ block.super }}
   <link rel="stylesheet" href="{% static 'polskiflow/package-course.css' %}?shell={{ pwa_shell_version }}">
@@ -7,6 +7,7 @@
 {% block title %}{{ labels.title }} · LingoFlow{% endblock %}
 {% block toolbar_title %}<h1>{{ labels.title }}</h1>{% endblock %}
 {% block content %}
+{% practice_tabs "reviews" "it-pilot" %}
 <div class="lesson-shell" data-course-id="it-pilot">
   <section class="card lesson-workspace package-review-card">
     <p class="eyebrow">{{ course_title }} · A1</p>
@@ -45,6 +46,5 @@
       <a class="primary-button" href="{% url 'learn-hub' %}">{{ labels.continue_course }}</a>
     {% endif %}
   </section>
-  <div class="package-course-actions"><a class="compact-button secondary" href="{% url 'practice-hub' %}">{{ labels.back }}</a></div>
 </div>
 {% endblock %}

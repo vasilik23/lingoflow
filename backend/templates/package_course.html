@@ -1,5 +1,5 @@
 {% extends "server_translated_base.html" %}
-{% load i18n static course_nav %}
+{% load i18n static course_nav practice_nav %}
 {% block page_styles %}
   {{ block.super }}
   {% if lesson.question.dialogue or pilot and not lesson and surface != "today" and not unavailable or phrase_due_count or phrase_activity or streak or topic_back_url %}<link rel="stylesheet" href="{% static 'polskiflow/package-course.css' %}?shell={{ pwa_shell_version }}">{% endif %}
@@ -12,6 +12,7 @@
   {% if surface == 'today' %}<span hidden data-learning-event="today_open" data-learning-language="{{ course.id }}"></span>
   {% elif lesson %}<span hidden data-learning-event="lesson_open" data-learning-language="{{ course.id }}" data-learning-lesson="{{ lesson.activity.activity_id }}" data-learning-skip-audio></span>{% endif %}
 {% endif %}
+{% if surface == "practice" and pilot and not lesson %}{% practice_tabs "skills" "it-pilot" %}{% endif %}
 {% if surface == "progress" %}{% include "partials/account_navigation.html" with active="progress" %}{% endif %}
 {% if pilot and topic_copy and not lesson %}
   {% if surface == "reading" %}{% course_learn_tabs course.id 'reading' %}
@@ -126,16 +127,13 @@
       {% endif %}
       {% if phrase_controls and surface == "practice" or phrase_due_count and surface == "today" %}
         <div class="study-phrase-parts package-course-actions">
-          <a class="compact-button secondary" href="{% url 'italian-phrase-review' %}">{{ phrase_controls.title }}{% if phrase_due_count %} · {{ phrase_due_count }}{% endif %}</a>
+          {% if surface == "today" %}<a class="compact-button secondary" href="{% url 'italian-phrase-review' %}">{{ phrase_controls.title }} · {{ phrase_due_count }}</a>{% endif %}
           {% if checkpoint_title %}<a class="compact-button secondary" href="{% url 'italian-topic-check' %}">{{ checkpoint_title }}</a>{% endif %}
         </div>
       {% elif surface == "progress" and has_saved_phrases %}
         <div class="study-phrase-parts package-course-actions">
           <a class="compact-button secondary" href="{% url 'italian-phrase-review' %}">{{ phrase_controls.title }}{% if phrase_due_count %} · {{ phrase_due_count }}{% endif %}</a>
         </div>
-      {% endif %}
-      {% if phrase_controls and surface == "practice" %}
-        <div class="practice-quick-links package-course-actions">{% include "partials/word_decks_link.html" %}</div>
       {% endif %}
       {% if pilot and surface == "today" %}
         {% if not next_lesson %}
