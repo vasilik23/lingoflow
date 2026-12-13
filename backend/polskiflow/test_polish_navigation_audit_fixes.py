@@ -99,15 +99,22 @@ class PolishNavigationAuditTests(TestCase):
             ):
                 response = self.client.get("/practice/")
                 self.assertContains(response, 'class="nav-link ', count=3)
-                self.assertContains(response, "data-polish-practice-focus", count=1)
                 self.assertContains(response, "data-word-decks-link", count=1)
+                self.assertContains(response, 'aria-current="page" data-practice-tab="skills"')
+                self.assertContains(response, 'href="/practice/?view=reviews#daily-review"')
                 html = response.content.decode()
-                self.assertLess(html.index('id="polish-practice-focus-title"'), html.index('id="daily-review"'))
+                if recommendation:
+                    self.assertLess(html.index('id="polish-practice-focus-title"'), html.index('id="daily-review"'))
+                    self.assertContains(response, 'data-polish-practice-focus href="/listening/?level=B2"')
+                else:
+                    self.assertNotContains(response, "data-polish-practice-focus")
                 self.assertLess(html.index('id="daily-review"'), html.index('href="/listening/"'))
                 self.assertContains(response, 'href="/dictionary/practice/?from=practice"', count=1)
                 self.assertContains(response, 'href="/mistakes/"', count=1)
-                actual_focus = recommendation["href"] if recommendation else "/practice/words/"
-                self.assertContains(response, f'data-polish-practice-focus{" data-word-decks-link" if not recommendation else ""} href="{actual_focus}"')
+                review = self.client.get("/practice/?view=reviews")
+                self.assertContains(review, 'aria-current="page" data-practice-tab="reviews"')
+                self.assertContains(review, 'href="/dictionary/practice/?from=practice"', count=1)
+                self.assertNotContains(review, 'href="/listening/"')
                 more = html.split('<details class="exercise-support polish-practice-tools">', 1)[1].split("</details>", 1)[0]
                 self.assertIn("data-practice-pairs-link", more)
                 self.assertIn("data-practice-shadowing-link", more)

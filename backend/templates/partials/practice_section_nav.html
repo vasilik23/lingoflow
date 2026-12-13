@@ -1,5 +1,8 @@
 {% load i18n %}
-<nav class="practice-section-nav" aria-label="{% translate 'Практика' %}">
-  <a href="{% url 'practice-hub' %}"{% if active == 'skills' %} aria-current="page"{% endif %}>{% include 'components/icon.html' with name='target' %}<span>{% translate "Тренажёры" %}</span></a>
-  <a href="{% url 'b1-exam-prep' %}"{% if active == 'exam' %} aria-current="page"{% endif %}>{% include 'components/icon.html' with name='checklist' %}<span>{% if LANGUAGE_CODE == 'pl' %}Egzamin B1{% elif LANGUAGE_CODE == 'en' %}B1 exam{% else %}Экзамен B1{% endif %}</span></a>
+{% get_current_language as nav_locale %}
+<nav class="practice-section-nav" data-course-practice-nav aria-label="{% translate 'Практика' %}">
+  <a href="{{ trainers }}"{% if active == 'skills' %} aria-current="page"{% endif %} data-practice-tab="skills">{% include 'components/icon.html' with name='target' %}<span>{% translate "Тренажёры" %}</span></a>
+  <a href="{% url 'word-decks' %}"{% if active == 'words' %} aria-current="page"{% endif %} data-practice-tab="words" data-word-decks-link>{% include 'components/icon.html' with name='words' %}<span>{% if nav_locale == 'pl' %}Słowa{% elif nav_locale == 'en' %}Words{% else %}Слова{% endif %}</span></a>
+  <a href="{{ reviews }}"{% if active == 'reviews' %} aria-current="page"{% endif %} data-practice-tab="reviews">{% include 'components/icon.html' with name='repeat' %}<span>{% translate "Повторение" %}</span></a>
+  {% if show_exam %}<a href="{% url 'b1-exam-prep' %}"{% if active == 'exam' %} aria-current="page"{% endif %} data-practice-tab="exam">{% include 'components/icon.html' with name='checklist' %}<span>{% if nav_locale == 'pl' %}Egzamin B1{% elif nav_locale == 'en' %}B1 exam{% else %}Экзамен B1{% endif %}</span></a>{% endif %}
 </nav>

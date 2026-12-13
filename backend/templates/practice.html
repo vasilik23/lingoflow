@@ -1,22 +1,18 @@
 {% extends "base.html" %}
-{% load i18n static ui %}
+{% load i18n static ui practice_nav %}
 {% block page_styles %}{{ block.super }}<link rel="stylesheet" href="{% static 'polskiflow/polish-practice.css' %}?shell={{ pwa_shell_version }}">{% endblock %}
 {% block title %}{% translate "Практика · LingoFlow" %}{% endblock %}
 {% block toolbar_title %}<h1 id="practice-title">{% translate "Практика" %}</h1>{% endblock %}
 {% block content %}
 <div class="practice-design">
-  {% include "partials/practice_section_nav.html" with active="skills" %}
+  {% if request.GET.view == "reviews" %}{% practice_tabs "reviews" "pl" %}{% else %}{% practice_tabs "skills" "pl" %}{% endif %}
 {% if study_mode %}<header class="study-overview-meta">{% include "partials/study_course_badge.html" %}</header>{% endif %}
-  <section class="card polish-practice-focus" aria-labelledby="polish-practice-focus-title">
+  {% if recommendation and request.GET.view != "reviews" %}<section class="card polish-practice-focus" aria-labelledby="polish-practice-focus-title">
     <h2 id="polish-practice-focus-title">{% translate "Рекомендация" %}</h2>
-    {% if recommendation %}
       <a class="primary-button" data-polish-practice-focus href="{{ recommendation.href }}">
         <span>{{ recommendation.title|ui_text }}</span> {% include 'components/icon.html' with name='arrow' %}
       </a>
-    {% else %}
-      {% include "partials/word_decks_link.html" with as_practice_focus=True %}
-    {% endif %}
-  </section>
+  </section>{% endif %}
 
   <section id="daily-review" aria-labelledby="daily-review-title">
     <div class="section-heading">
@@ -36,8 +32,7 @@
     </div>
   </section>
 
-  <nav class="practice-quick-links" aria-label="{% translate 'Тренажёры' %}">
-      {% if recommendation %}{% include "partials/word_decks_link.html" %}{% endif %}
+  {% if request.GET.view != "reviews" %}<nav class="practice-quick-links" aria-label="{% translate 'Тренажёры' %}">
       <a class="practice-tile" href="{% url 'listening-practice' %}">
         <span class="practice-tile-icon" aria-hidden="true">{% include 'components/icon.html' with name='audio' %}</span>
         <strong>{% translate "Аудирование" %}</strong>
@@ -79,7 +74,7 @@
         <span class="practice-tile-direction" aria-hidden="true">{% include 'components/icon.html' with name='chevron' %}</span>
       </a>
     </div>
-  </details>
+  </details>{% endif %}
   {% if polish_exam_goal_error %}<p role="alert" class="error">{% translate "Не удалось сохранить настройки. Попробуй ещё раз." %}</p>{% endif %}
 </div>
 {% endblock %}
