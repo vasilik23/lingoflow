@@ -11,6 +11,7 @@
       <h1>{% if mode == "login" %}{% translate "Рады видеть!" %}{% else %}{% translate "Начнём учиться" %}{% endif %}</h1>
       {% if error %}<p class="error" role="alert">{{ error|ui_text }}</p>{% endif %}
       {% if message %}<p class="message" role="status">{{ message|ui_text }}</p>{% endif %}
+      {% if mail_hint %}<p class="muted" data-auth-mail-hint>{{ mail_hint }}</p>{% endif %}
       {% if confirmation_pending %}
         <p class="auth-switch muted"><a href="{% url 'resend-confirmation' %}?next={{ confirmation_next|urlencode:"" }}">{% translate "Отправить подтверждение ещё раз" %}</a></p>
       {% endif %}

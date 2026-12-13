@@ -293,6 +293,41 @@ class BrowserAuthTests(SimpleTestCase):
         self.assertContains(response, "Если аккаунт существует")
         self.assertNotContains(response, "User not found")
 
+    def test_mail_provider_failure_has_the_same_user_feedback_and_safe_logs(self):
+        for route, operation, provider in (
+            ("/forgot-password/", "forgot", "request_password_reset"),
+            ("/resend-confirmation/", "resend", "resend_signup_confirmation"),
+        ):
+            with self.subTest(operation=operation):
+                data = {"email": "private-fixture@example.test"}
+                with patch(f"polskiflow.auth_views.{provider}"):
+                    nominal = self.client.post(route, data)
+                with patch(f"polskiflow.auth_views.{provider}", side_effect=SupabaseAuthError(
+                    "private-fixture@example.test raw provider detail", status_code=503,
+                )), self.assertLogs("polskiflow.auth_mail", level="WARNING") as emitted:
+                    failed = self.client.post(route, data)
+                self.assertEqual(failed.context["mail_status"], nominal.context["mail_status"])
+                self.assertEqual(failed.context["mail_hint"], nominal.context["mail_hint"])
+                self.assertEqual(failed["Cache-Control"], "private, no-store")
+                self.assertContains(failed, "Проверьте входящие и спам")
+                self.assertNotContains(failed, "raw provider detail")
+                self.assertEqual(emitted.output, [
+                    f"WARNING:polskiflow.auth_mail:auth_mail_request_unconfirmed operation={operation} category=provider_unavailable",
+                ])
+
+    @patch("polskiflow.auth_views.sign_up")
+    def test_signup_email_provider_limit_gives_localized_next_step(self, signup):
+        signup.side_effect = SupabaseAuthError(
+            "raw detail", status_code=429, code="over_email_send_rate_limit",
+        )
+        self.client.cookies["django_language"] = "en"
+        response = self.client.post("/register/", {
+            "email": "new-learner@example.test", "password": "SamplePassword875",
+        })
+        self.assertContains(response, "Check your inbox and spam folder")
+        self.assertNotContains(response, "raw detail")
+        self.assertNotContains(response, 'href="/resend-confirmation/')
+
     def test_reset_page_extracts_fragment_token_in_browser(self):
         response = self.client.get("/reset-password/")
 
