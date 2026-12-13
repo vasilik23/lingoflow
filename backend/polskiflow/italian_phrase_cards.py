@@ -73,6 +73,21 @@ PHRASES = {
         "Chcę wysłać paczkę.",
         "I’d like to send a parcel.",
     )),
+    "museum-phrase": PhraseCard("Due biglietti, per favore.", (
+        "Два билета, пожалуйста.",
+        "Dwa bilety, proszę.",
+        "Two tickets, please.",
+    )),
+    "home-repair-phrase": PhraseCard("Non c’è acqua calda.", (
+        "Нет горячей воды.",
+        "Nie ma ciepłej wody.",
+        "There’s no hot water.",
+    )),
+    "meeting-friends-phrase": PhraseCard("Ci vediamo al parco?", (
+        "Встретимся в парке?",
+        "Spotkamy się w parku?",
+        "Shall we meet at the park?",
+    )),
     "appointment-phrase": PhraseCard("Vorrei un appuntamento per un taglio.", (
         "Я хочу записаться на стрижку.",
         "Chcę umówić się na strzyżenie.",

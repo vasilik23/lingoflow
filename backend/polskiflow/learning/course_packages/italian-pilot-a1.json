@@ -477,6 +477,213 @@
             "lesson_id": "appointment-reading"
           }
         ]
+      },
+      {
+        "id": "museum",
+        "title": {
+          "ru": "В музее",
+          "pl": "W muzeum",
+          "en": "At the museum"
+        },
+        "activities": [
+          {
+            "activity_id": "museum-reading",
+            "source_id": "museum-reading",
+            "kind": "lesson",
+            "title": {
+              "ru": "Билеты для Софии",
+              "pl": "Bilety dla Sofii",
+              "en": "Sofia’s tickets"
+            },
+            "mode": "quiz"
+          },
+          {
+            "activity_id": "museum-listening",
+            "source_id": "museum-listening",
+            "kind": "listening_gap",
+            "title": {
+              "ru": "Услышь время закрытия",
+              "pl": "Usłysz godzinę zamknięcia",
+              "en": "Listen for closing time"
+            },
+            "lesson_id": "museum-reading",
+            "audio": {
+              "normal": "polskiflow/audio/italian/a1/museum-normal.mp3",
+              "slow": "polskiflow/audio/italian/a1/museum-slow.mp3"
+            }
+          },
+          {
+            "activity_id": "museum-phrase",
+            "source_id": "museum-phrase",
+            "kind": "phrase_builder",
+            "title": {
+              "ru": "Попроси два билета",
+              "pl": "Poproś o dwa bilety",
+              "en": "Ask for two tickets"
+            },
+            "lesson_id": "museum-reading"
+          },
+          {
+            "activity_id": "museum-writing",
+            "source_id": "museum-writing",
+            "kind": "lesson",
+            "title": {
+              "ru": "Узнай время закрытия",
+              "pl": "Zapytaj o godzinę zamknięcia",
+              "en": "Ask when the museum closes"
+            },
+            "mode": "quiz"
+          },
+          {
+            "activity_id": "museum-dialogue",
+            "source_id": "museum-dialogue",
+            "kind": "roleplay",
+            "title": {
+              "ru": "Купи билеты в музей",
+              "pl": "Kup bilety do muzeum",
+              "en": "Buy museum tickets"
+            },
+            "lesson_id": "museum-reading"
+          }
+        ]
+      },
+      {
+        "id": "home-repair",
+        "title": {
+          "ru": "Проблема в квартире",
+          "pl": "Usterka w mieszkaniu",
+          "en": "A problem at home"
+        },
+        "activities": [
+          {
+            "activity_id": "home-repair-reading",
+            "source_id": "home-repair-reading",
+            "kind": "lesson",
+            "title": {
+              "ru": "Нет горячей воды",
+              "pl": "Nie ma ciepłej wody",
+              "en": "No hot water"
+            },
+            "mode": "quiz"
+          },
+          {
+            "activity_id": "home-repair-listening",
+            "source_id": "home-repair-listening",
+            "kind": "listening_gap",
+            "title": {
+              "ru": "Услышь, что не работает",
+              "pl": "Usłysz, co nie działa",
+              "en": "Listen for what isn’t working"
+            },
+            "lesson_id": "home-repair-reading",
+            "audio": {
+              "normal": "polskiflow/audio/italian/a1/home-repair-normal.mp3",
+              "slow": "polskiflow/audio/italian/a1/home-repair-slow.mp3"
+            }
+          },
+          {
+            "activity_id": "home-repair-phrase",
+            "source_id": "home-repair-phrase",
+            "kind": "phrase_builder",
+            "title": {
+              "ru": "Сообщи об отсутствии горячей воды",
+              "pl": "Powiedz, że nie ma ciepłej wody",
+              "en": "Say there’s no hot water"
+            },
+            "lesson_id": "home-repair-reading"
+          },
+          {
+            "activity_id": "home-repair-writing",
+            "source_id": "home-repair-writing",
+            "kind": "lesson",
+            "title": {
+              "ru": "Спроси, могут ли прийти завтра",
+              "pl": "Zapytaj, czy można przyjść jutro",
+              "en": "Ask if they can come tomorrow"
+            },
+            "mode": "quiz"
+          },
+          {
+            "activity_id": "home-repair-dialogue",
+            "source_id": "home-repair-dialogue",
+            "kind": "roleplay",
+            "title": {
+              "ru": "Объясни проблему и назначь время",
+              "pl": "Wyjaśnij problem i ustal termin",
+              "en": "Explain the problem and arrange a visit"
+            },
+            "lesson_id": "home-repair-reading"
+          }
+        ]
+      },
+      {
+        "id": "meeting-friends",
+        "title": {
+          "ru": "Встреча с друзьями",
+          "pl": "Spotkanie ze znajomymi",
+          "en": "Meeting friends"
+        },
+        "activities": [
+          {
+            "activity_id": "meeting-friends-reading",
+            "source_id": "meeting-friends-reading",
+            "kind": "lesson",
+            "title": {
+              "ru": "Сообщение Луки",
+              "pl": "Wiadomość Luki",
+              "en": "Luca’s message"
+            },
+            "mode": "quiz"
+          },
+          {
+            "activity_id": "meeting-friends-listening",
+            "source_id": "meeting-friends-listening",
+            "kind": "listening_gap",
+            "title": {
+              "ru": "Услышь место встречи",
+              "pl": "Usłysz miejsce spotkania",
+              "en": "Listen for the meeting place"
+            },
+            "lesson_id": "meeting-friends-reading",
+            "audio": {
+              "normal": "polskiflow/audio/italian/a1/meeting-friends-normal.mp3",
+              "slow": "polskiflow/audio/italian/a1/meeting-friends-slow.mp3"
+            }
+          },
+          {
+            "activity_id": "meeting-friends-phrase",
+            "source_id": "meeting-friends-phrase",
+            "kind": "phrase_builder",
+            "title": {
+              "ru": "Предложи встретиться в парке",
+              "pl": "Zaproponuj spotkanie w parku",
+              "en": "Suggest meeting at the park"
+            },
+            "lesson_id": "meeting-friends-reading"
+          },
+          {
+            "activity_id": "meeting-friends-writing",
+            "source_id": "meeting-friends-writing",
+            "kind": "lesson",
+            "title": {
+              "ru": "Пригласи друга на прогулку",
+              "pl": "Zaproś znajomego na spacer",
+              "en": "Invite a friend for a walk"
+            },
+            "mode": "quiz"
+          },
+          {
+            "activity_id": "meeting-friends-dialogue",
+            "source_id": "meeting-friends-dialogue",
+            "kind": "roleplay",
+            "title": {
+              "ru": "Договорись о встрече",
+              "pl": "Umów się na spotkanie",
+              "en": "Make plans to meet"
+            },
+            "lesson_id": "meeting-friends-reading"
+          }
+        ]
       }]
     }]
   },
@@ -495,6 +702,210 @@
     }
   },
   "web_text": {
+    "museum-reading": {
+      "paragraphs": [
+        "Sofia va al museo con un’amica. Alla cassa compra due biglietti. I biglietti costano otto euro l’uno.",
+        "Il museo chiude alle sei. Sono le quattro: Sofia e la sua amica hanno due ore per visitarlo."
+      ],
+      "prompt": {
+        "ru": "Сколько билетов покупает София? Ответь цифрой или по-итальянски.",
+        "pl": "Ile biletów kupuje Sofia? Odpowiedz cyfrą lub po włosku.",
+        "en": "How many tickets does Sofia buy? Answer with a digit or in Italian."
+      },
+      "answers": [
+        "2",
+        "due",
+        "due biglietti",
+        "2 biglietti"
+      ],
+      "explanation": {
+        "ru": "Due biglietti — два билета. Otto euro l’uno — восемь евро за каждый.",
+        "pl": "Due biglietti to dwa bilety. Otto euro l’uno oznacza osiem euro za sztukę.",
+        "en": "Due biglietti means two tickets. Otto euro l’uno means eight euros each."
+      }
+    },
+    "museum-listening": {
+      "prompt": {
+        "ru": "Послушай и впиши пропущенное слово.",
+        "pl": "Posłuchaj i wpisz brakujące słowo.",
+        "en": "Listen and type the missing word."
+      },
+      "gap": [
+        "Oggi il museo chiude alle ",
+        "."
+      ],
+      "answers": [
+        "sette"
+      ],
+      "retry": {
+        "ru": "Если слово не слышно, попробуй медленную запись.",
+        "pl": "Jeśli trudno usłyszeć słowo, włącz wolniejsze nagranie.",
+        "en": "If you missed the word, try the slower recording."
+      },
+      "explanation": {
+        "ru": "Oggi il museo chiude alle sette. Alle sette — в семь. В записи музей закрывается в семь.",
+        "pl": "Oggi il museo chiude alle sette. Alle sette znaczy „o siódmej”. W nagraniu muzeum zamyka się o siódmej.",
+        "en": "Oggi il museo chiude alle sette. Alle sette means ‘at seven’. In the recording the museum closes at seven."
+      }
+    },
+    "museum-writing": {
+      "prompt": {
+        "ru": "Спроси по-итальянски: «Во сколько закрывается музей?»",
+        "pl": "Zapytaj po włosku: „O której zamyka się muzeum?”",
+        "en": "Ask in Italian: ‘What time does the museum close?’"
+      },
+      "answers": [
+        "A che ora chiude il museo?",
+        "Il museo a che ora chiude?",
+        "A che ora chiude?",
+        "Scusi, a che ora chiude il museo?",
+        "A che ora chiudete?",
+        "Quando chiude il museo?"
+      ],
+      "explanation": {
+        "ru": "Например: A che ora chiude il museo?",
+        "pl": "Na przykład: A che ora chiude il museo?",
+        "en": "For example: A che ora chiude il museo?"
+      }
+    },
+    "home-repair-reading": {
+      "paragraphs": [
+        "Nell’appartamento di Marco non c’è acqua calda. Marco manda un messaggio alla proprietaria: «Buongiorno, non c’è acqua calda in bagno».",
+        "La proprietaria risponde: «Domani il tecnico può venire alle dieci». Marco è a casa domani mattina e conferma."
+      ],
+      "prompt": {
+        "ru": "Во сколько может прийти мастер? Впиши только число или ответь по-итальянски.",
+        "pl": "O której może przyjść fachowiec? Wpisz samą liczbę lub odpowiedz po włosku.",
+        "en": "What time can the technician come? Enter just the number or answer in Italian."
+      },
+      "answers": [
+        "10",
+        "dieci",
+        "alle dieci",
+        "alle 10",
+        "10:00",
+        "alle 10:00",
+        "domani alle dieci"
+      ],
+      "explanation": {
+        "ru": "Alle dieci — в десять. Domani — завтра.",
+        "pl": "Alle dieci to „o dziesiątej”, a domani to „jutro”.",
+        "en": "Alle dieci means ‘at ten’, and domani means ‘tomorrow’."
+      }
+    },
+    "home-repair-listening": {
+      "prompt": {
+        "ru": "Послушай и впиши пропущенное слово.",
+        "pl": "Posłuchaj i wpisz brakujące słowo.",
+        "en": "Listen and type the missing word."
+      },
+      "gap": [
+        "La ",
+        " in cucina non funziona."
+      ],
+      "answers": [
+        "luce"
+      ],
+      "retry": {
+        "ru": "Если слово не слышно, попробуй медленную запись.",
+        "pl": "Jeśli trudno usłyszeć słowo, włącz wolniejsze nagranie.",
+        "en": "If you missed the word, try the slower recording."
+      },
+      "explanation": {
+        "ru": "La luce in cucina non funziona. La luce — свет. Non funziona — не работает.",
+        "pl": "La luce in cucina non funziona. La luce to światło. Non funziona znaczy „nie działa”.",
+        "en": "La luce in cucina non funziona. La luce means ‘the light’. Non funziona means ‘doesn’t work’."
+      }
+    },
+    "home-repair-writing": {
+      "prompt": {
+        "ru": "Вежливо спроси по-итальянски: «Можете прийти завтра?»",
+        "pl": "Zapytaj uprzejmie po włosku: „Czy może Pan lub Pani przyjść jutro?”",
+        "en": "Politely ask in Italian: ‘Can you come tomorrow?’"
+      },
+      "answers": [
+        "Può venire domani?",
+        "Domani può venire?",
+        "Potrebbe venire domani?",
+        "Scusi, può venire domani?",
+        "Può venire domani, per favore?",
+        "Riesce a venire domani?"
+      ],
+      "explanation": {
+        "ru": "Например: Può venire domani?",
+        "pl": "Na przykład: Può venire domani?",
+        "en": "For example: Può venire domani?"
+      }
+    },
+    "meeting-friends-reading": {
+      "paragraphs": [
+        "Luca scrive a Sara: «Ti va di fare una passeggiata sabato?» Sara risponde: «Sì! Sono libera alle cinque».",
+        "Luca propone di vedersi davanti alla stazione. Sara preferisce il parco. Alla fine si danno appuntamento al parco alle cinque."
+      ],
+      "prompt": {
+        "ru": "Где Лука и Сара в итоге встречаются? Ответь по-итальянски.",
+        "pl": "Gdzie Luca i Sara ostatecznie się spotykają? Odpowiedz po włosku.",
+        "en": "Where do Luca and Sara end up meeting? Answer in Italian."
+      },
+      "answers": [
+        "al parco",
+        "parco",
+        "il parco",
+        "nel parco",
+        "si vedono al parco",
+        "si incontrano al parco"
+      ],
+      "explanation": {
+        "ru": "Al parco — в парке. Вокзал был первым вариантом: davanti alla stazione — перед вокзалом.",
+        "pl": "Al parco znaczy „w parku”. Dworzec był pierwszą propozycją: davanti alla stazione — przed dworcem.",
+        "en": "Al parco means ‘at the park’. The station was the first suggestion: davanti alla stazione means ‘in front of the station’."
+      }
+    },
+    "meeting-friends-listening": {
+      "prompt": {
+        "ru": "Послушай и впиши пропущенное слово.",
+        "pl": "Posłuchaj i wpisz brakujące słowo.",
+        "en": "Listen and type the missing word."
+      },
+      "gap": [
+        "Ci vediamo davanti al ",
+        "."
+      ],
+      "answers": [
+        "cinema"
+      ],
+      "retry": {
+        "ru": "Если слово не слышно, попробуй медленную запись.",
+        "pl": "Jeśli trudno usłyszeć słowo, włącz wolniejsze nagranie.",
+        "en": "If you missed the word, try the slower recording."
+      },
+      "explanation": {
+        "ru": "Ci vediamo davanti al cinema. Davanti al cinema — перед кинотеатром.",
+        "pl": "Ci vediamo davanti al cinema. Davanti al cinema to „przed kinem”.",
+        "en": "Ci vediamo davanti al cinema. Davanti al cinema means ‘in front of the cinema’."
+      }
+    },
+    "meeting-friends-writing": {
+      "prompt": {
+        "ru": "Пригласи друга по-итальянски: «Хочешь прогуляться?»",
+        "pl": "Zaproś znajomego po włosku: „Masz ochotę na spacer?”",
+        "en": "Invite a friend in Italian: ‘Do you feel like going for a walk?’"
+      },
+      "answers": [
+        "Ti va di fare una passeggiata?",
+        "Vuoi fare una passeggiata?",
+        "Ti va una passeggiata?",
+        "Ti va di fare una passeggiata con me?",
+        "Vuoi fare una passeggiata con me?",
+        "Ti va di andare a fare una passeggiata?",
+        "Ti va di passeggiare?"
+      ],
+      "explanation": {
+        "ru": "Например: Ti va di fare una passeggiata?",
+        "pl": "Na przykład: Ti va di fare una passeggiata?",
+        "en": "For example: Ti va di fare una passeggiata?"
+      }
+    },
     "pharmacy-reading": {
       "paragraphs": [
         "Anna entra in farmacia. Chiede un termometro. Il farmacista le mostra due termometri: uno costa otto euro, l’altro costa dodici euro.",
@@ -969,6 +1380,93 @@
     }
   },
   "web_order": {
+    "museum-phrase": {
+      "prompt": {
+        "ru": "Собери фразу: «Два билета, пожалуйста.»",
+        "pl": "Ułóż zdanie: „Dwa bilety, proszę.”",
+        "en": "Build the phrase: ‘Two tickets, please.’"
+      },
+      "parts": [
+        "favore.",
+        "biglietti,",
+        "Due",
+        "per"
+      ],
+      "order": [
+        2,
+        1,
+        3,
+        0
+      ],
+      "retry": {
+        "ru": "Начни с Due.",
+        "pl": "Zacznij od: Due.",
+        "en": "Start with Due."
+      },
+      "explanation": {
+        "ru": "Due biglietti, per favore. Два билета, пожалуйста.",
+        "pl": "Due biglietti, per favore. Dwa bilety, proszę.",
+        "en": "Due biglietti, per favore. Two tickets, please."
+      }
+    },
+    "home-repair-phrase": {
+      "prompt": {
+        "ru": "Собери фразу: «Нет горячей воды.»",
+        "pl": "Ułóż zdanie: „Nie ma ciepłej wody.”",
+        "en": "Build the phrase: ‘There’s no hot water.’"
+      },
+      "parts": [
+        "calda.",
+        "c’è",
+        "Non",
+        "acqua"
+      ],
+      "order": [
+        2,
+        1,
+        3,
+        0
+      ],
+      "retry": {
+        "ru": "Начни с Non.",
+        "pl": "Zacznij od: Non.",
+        "en": "Start with Non."
+      },
+      "explanation": {
+        "ru": "Non c’è acqua calda. Нет горячей воды.",
+        "pl": "Non c’è acqua calda. Nie ma ciepłej wody.",
+        "en": "Non c’è acqua calda. There’s no hot water."
+      }
+    },
+    "meeting-friends-phrase": {
+      "prompt": {
+        "ru": "Собери фразу: «Встретимся в парке?»",
+        "pl": "Ułóż zdanie: „Spotkamy się w parku?”",
+        "en": "Build the phrase: ‘Shall we meet at the park?’"
+      },
+      "parts": [
+        "al",
+        "Ci",
+        "parco?",
+        "vediamo"
+      ],
+      "order": [
+        1,
+        3,
+        0,
+        2
+      ],
+      "retry": {
+        "ru": "Начни с Ci.",
+        "pl": "Zacznij od: Ci.",
+        "en": "Start with Ci."
+      },
+      "explanation": {
+        "ru": "Ci vediamo al parco? Встретимся в парке?",
+        "pl": "Ci vediamo al parco? Spotkamy się w parku?",
+        "en": "Ci vediamo al parco? Shall we meet at the park?"
+      }
+    },
     "pharmacy-phrase": {
       "prompt": {
         "ru": "Собери фразу: «У вас есть пластыри?»",
@@ -1159,6 +1657,192 @@
     }
   },
   "web_dialogue": {
+    "museum-dialogue": {
+      "prompt": {
+        "ru": "Купи два билета. Потом спроси, во сколько музей закрывается.",
+        "pl": "Kup dwa bilety. Potem zapytaj, o której zamyka się muzeum.",
+        "en": "Buy two tickets. Then ask what time the museum closes."
+      },
+      "nodes": {
+        "start": {
+          "line": "Buongiorno! Quanti biglietti vuole?",
+          "choices": [
+            {
+              "label": "Due biglietti, per favore.",
+              "target": "followup"
+            },
+            {
+              "label": "Un biglietto, per favore.",
+              "target": "miss-first"
+            }
+          ]
+        },
+        "followup": {
+          "line": "Ecco i biglietti. Ha bisogno di altro?",
+          "choices": [
+            {
+              "label": "Dov’è la biglietteria?",
+              "target": "miss-second"
+            },
+            {
+              "label": "A che ora chiude il museo?",
+              "target": "done"
+            }
+          ]
+        },
+        "miss-first": {
+          "line": "Ecco un biglietto.",
+          "choices": [],
+          "result": "miss"
+        },
+        "miss-second": {
+          "line": "Questa è la biglietteria.",
+          "choices": [],
+          "result": "miss"
+        },
+        "done": {
+          "line": "Oggi il museo chiude alle sette. Buona visita!",
+          "choices": [],
+          "result": "success"
+        }
+      },
+      "results": {
+        "miss": {
+          "ru": "Попробуй так: Due biglietti, per favore. Затем: A che ora chiude il museo?",
+          "pl": "Spróbuj tak: Due biglietti, per favore. Potem: A che ora chiude il museo?",
+          "en": "Try: Due biglietti, per favore. Then: A che ora chiude il museo?"
+        },
+        "success": {
+          "ru": "Два билета у тебя, и теперь ты знаешь, что музей закрывается в семь.",
+          "pl": "Masz dwa bilety i wiesz, że muzeum zamyka się o siódmej.",
+          "en": "You have two tickets and know the museum closes at seven."
+        }
+      }
+    },
+    "home-repair-dialogue": {
+      "prompt": {
+        "ru": "Скажи, что нет горячей воды. Сегодня тебя нет дома, а завтра в десять ты свободен.",
+        "pl": "Powiedz, że nie ma ciepłej wody. Dziś nie ma cię w domu, a jutro o dziesiątej masz czas.",
+        "en": "Say there’s no hot water. You’re not home today, but you’re free at ten tomorrow."
+      },
+      "nodes": {
+        "start": {
+          "line": "Buongiorno, qual è il problema?",
+          "choices": [
+            {
+              "label": "La luce in cucina non funziona.",
+              "target": "miss-first"
+            },
+            {
+              "label": "Non c’è acqua calda in bagno.",
+              "target": "followup"
+            }
+          ]
+        },
+        "followup": {
+          "line": "Posso venire oggi alle cinque o domani alle dieci.",
+          "choices": [
+            {
+              "label": "Domani alle dieci va bene.",
+              "target": "done"
+            },
+            {
+              "label": "Oggi alle cinque va bene.",
+              "target": "miss-second"
+            }
+          ]
+        },
+        "miss-first": {
+          "line": "Capisco, un problema con la luce.",
+          "choices": [],
+          "result": "miss"
+        },
+        "miss-second": {
+          "line": "Va bene, allora oggi alle cinque.",
+          "choices": [],
+          "result": "miss"
+        },
+        "done": {
+          "line": "D’accordo, a domani alle dieci!",
+          "choices": [],
+          "result": "success"
+        }
+      },
+      "results": {
+        "miss": {
+          "ru": "Попробуй так: Non c’è acqua calda in bagno. Затем: Domani alle dieci va bene.",
+          "pl": "Spróbuj tak: Non c’è acqua calda in bagno. Potem: Domani alle dieci va bene.",
+          "en": "Try: Non c’è acqua calda in bagno. Then: Domani alle dieci va bene."
+        },
+        "success": {
+          "ru": "Ты объяснил, что нет горячей воды, и договорился на завтра в десять.",
+          "pl": "Udało ci się zgłosić brak ciepłej wody i umówić wizytę na jutro o dziesiątej.",
+          "en": "You reported that the hot water is out and arranged a visit for ten tomorrow."
+        }
+      }
+    },
+    "meeting-friends-dialogue": {
+      "prompt": {
+        "ru": "Пригласи друга прогуляться. Выбери встречу в парке в пять.",
+        "pl": "Zaproś znajomego na spacer. Wybierz spotkanie w parku o piątej.",
+        "en": "Invite a friend for a walk. Choose to meet at the park at five."
+      },
+      "nodes": {
+        "start": {
+          "line": "Ciao! Che programmi hai per oggi?",
+          "choices": [
+            {
+              "label": "Ti va di fare una passeggiata?",
+              "target": "followup"
+            },
+            {
+              "label": "Ti va di andare al cinema?",
+              "target": "miss-first"
+            }
+          ]
+        },
+        "followup": {
+          "line": "Volentieri! Al parco alle cinque o davanti al cinema alle sei?",
+          "choices": [
+            {
+              "label": "Al parco alle cinque, va bene.",
+              "target": "done"
+            },
+            {
+              "label": "Davanti al cinema alle sei, va bene.",
+              "target": "miss-second"
+            }
+          ]
+        },
+        "miss-first": {
+          "line": "Al cinema? Che film vuoi vedere?",
+          "choices": [],
+          "result": "miss"
+        },
+        "miss-second": {
+          "line": "Va bene, davanti al cinema alle sei.",
+          "choices": [],
+          "result": "miss"
+        },
+        "done": {
+          "line": "A dopo! Ci vediamo al parco alle cinque.",
+          "choices": [],
+          "result": "success"
+        }
+      },
+      "results": {
+        "miss": {
+          "ru": "Попробуй так: Ti va di fare una passeggiata? Затем: Al parco alle cinque, va bene.",
+          "pl": "Spróbuj tak: Ti va di fare una passeggiata? Potem: Al parco alle cinque, va bene.",
+          "en": "Try: Ti va di fare una passeggiata? Then: Al parco alle cinque, va bene."
+        },
+        "success": {
+          "ru": "Ты предложил прогулку и договорился встретиться в парке в пять.",
+          "pl": "Udało ci się zaproponować spacer i umówić w parku o piątej.",
+          "en": "You invited your friend for a walk and agreed to meet at the park at five."
+        }
+      }
+    },
     "pharmacy-dialogue": {
       "prompt": {
         "ru": "Попроси термометр, а потом узнай, сколько он стоит.",

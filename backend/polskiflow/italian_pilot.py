@@ -96,6 +96,21 @@ _TOPIC_GOALS = {
         "Poproś o nadanie paczki i zapytaj o numer śledzenia.",
         "Ask to send a parcel and check whether it has a tracking number.",
     ),
+    "museum": (
+        "Купить билет и спросить, до скольких открыт музей.",
+        "Kup bilet i zapytaj, do której muzeum jest otwarte.",
+        "Buy a ticket and ask what time the museum closes.",
+    ),
+    "home-repair": (
+        "Сообщить о поломке и договориться, когда тебе помогут.",
+        "Zgłoś usterkę i ustal termin wizyty fachowca.",
+        "Report a problem and agree on a time for someone to help.",
+    ),
+    "meeting-friends": (
+        "Пригласить друга и договориться, где встретиться.",
+        "Zaproś znajomego i ustal miejsce spotkania.",
+        "Invite a friend and agree on where to meet.",
+    ),
     "appointment": (
         "Записаться на стрижку и согласовать день и время.",
         "Umów się na strzyżenie i ustal dzień oraz godzinę.",
