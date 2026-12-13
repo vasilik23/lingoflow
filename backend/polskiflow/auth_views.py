@@ -689,8 +689,7 @@ def register_view(request: HttpRequest) -> HttpResponse:
             destination = _italian_start_url()
         elif language == "es" and "es" in available:
             context["guest_demo_url"] = reverse("spanish-guest-demo")
-            destination = (next_url if suggested == "es" and urlsplit(next_url).path != reverse("spanish-guest-demo")
-                           else reverse("home"))
+            destination = next_url if suggested == "es" else reverse("home")
         elif suggested != "pl" or _italian_study_destination(next_url):
             destination = reverse("onboarding")
     if request.method == "POST":

@@ -120,7 +120,7 @@ def public_about(request):
     levels = {"pl": "A1–C2"}
     if settings.SPANISH_CAFE_PILOT_OPEN_TO_LEARNERS:
         levels["es"] = "A1–B2"
-    if italian_public_entry_enabled():
+    if settings.ITALIAN_PILOT_OPEN_TO_LEARNERS:
         levels["it"] = "A1"
     courses = [
         {"name": copy[code], "level": level, "description": copy[f"{code}_body"]}
