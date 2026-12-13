@@ -344,6 +344,7 @@ def run(args, scratch):
                             if name == "practice-hub":
                                 topics = page.locator("main [data-package-topic]")
                                 assert topics.count() == 19
+                                page.locator("main [data-package-category=food] > summary").press("Enter")
                                 topic = topics.locator('xpath=self::details[@data-package-topic="cafe"]')
                                 topic.locator("summary").press("Enter")
                                 exercise = topic.locator('a[href*="/cafe-listening/"]')
@@ -423,12 +424,21 @@ def run(args, scratch):
                         page.goto(origin + reverse("learn-hub"))
                         tabs = page.locator('[data-course-learn-tabs="it-pilot"]')
                         assert tabs.locator('[data-course-tab="course"]').get_attribute("aria-current") == "page"
+                        assert page.locator("[data-package-category]").count() == 5
+                        assert page.locator("[data-package-category][open]").count() == 0
+                        food = page.locator("[data-package-category=food] > summary")
+                        assert food.inner_text() == {"ru": "Еда и покупки", "en": "Food and shopping"}[locale]
+                        assert not page.locator("#package-topic-cafe summary").is_visible()
+                        food.press("Enter")
+                        assert page.locator("#package-topic-cafe summary").is_visible()
+                        food.press("Space")
+                        assert not page.locator("#package-topic-cafe summary").is_visible()
                         tabs.locator('[data-course-tab="reading"]').click()
                         assert page.url == origin + library
                         assert tabs.locator('[data-course-tab="reading"]').get_attribute("aria-current") == "page"
-                        assert page.locator(".package-course-task-list a").count() == 19
-                        page.locator("#package-topic-cafe summary").click()
-                        page.locator('#package-topic-cafe a[href*="reading-menu"]').click()
+                        assert page.locator("a[data-package-topic]").count() == 19
+                        page.locator("[data-package-category=food] > summary").click()
+                        page.locator('a#package-topic-cafe[href*="reading-menu"]').click()
                         assert "origin=library" in page.url
                         page.locator('main input[name="answer"]').fill("un tè")
                         with page.expect_navigation() as stored:
@@ -438,7 +448,9 @@ def run(args, scratch):
                         assert page.url == origin + library
                         page.add_style_tag(content="html { font-size: 200% !important; }")
                         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1")
-                        page.goto(origin + reverse("practice-hub") + "?topic=cafe")
+                        page.goto(origin + reverse("practice-hub") + "?topic=cafe#package-topic-cafe")
+                        assert page.locator("[data-package-category][open]").count() == 1
+                        assert page.locator("[data-package-category=food][open] #package-topic-cafe[open]").is_visible()
                         page.locator('#package-topic-cafe a[href*="cafe-listening"]').click()
                         assert page.url.endswith("?practice_topic=cafe")
                         page.locator('main input[name="answer"]').fill("caffè")
@@ -485,6 +497,7 @@ def run(args, scratch):
                             audio_durations[topic] = durations
                         report["italian_course_navigation"].append({"locale": locale, "width": width,
                             "theme": theme, "library_roundtrip": True, "same_topic_practice": True,
+                            "keyboard_topic_categories": True,
                             "topic_audio_durations": audio_durations})
                     finally:
                         ctx.close()

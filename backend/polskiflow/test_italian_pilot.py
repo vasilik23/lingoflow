@@ -8,6 +8,7 @@ from django.urls import reverse
 
 from polskiflow.auth import ACCESS_COOKIE, SupabaseUser
 from polskiflow.italian_pilot import italian_pilot_course
+from polskiflow.italian_topic_categories import italian_topic_categories
 from polskiflow.package_courses import registered_package
 from polskiflow.progress_store import DashboardProgress
 from polskiflow.study_review_store import StudyRow
@@ -884,6 +885,17 @@ class ItalianPilotTests(TestCase):
             "study_language": code, "csrfmiddlewaretoken": browser.cookies["csrftoken"].value,
         })
 
+    def test_web_topic_categories_keep_future_topics_and_surface_order(self):
+        topics = [{"id": topic_id, "open": topic_id == "new-topic"}
+                  for topic_id in ("station", "market", "new-topic", "cafe")]
+        categories = italian_topic_categories(topics, "pl")
+        self.assertEqual([category["title"] for category in categories],
+                         ["Jedzenie i zakupy", "Miasto i transport", "Inne tematy"])
+        self.assertEqual([topic["id"] for topic in categories[0]["topics"]], ["market", "cafe"])
+        self.assertEqual(categories[-1]["topics"], [topics[2]])
+        self.assertTrue(categories[-1]["open"])
+        self.assertEqual(italian_topic_categories([], "en"), [])
+
     def test_select_from_settings_then_advance_across_italian_sections(self):
         owner = self.browser("owner")
         with patch("polskiflow.spanish_pilot.spanish_study_state", return_value={}):
@@ -910,13 +922,19 @@ class ItalianPilotTests(TestCase):
         self.assertEqual(today["X-Robots-Tag"], "noindex, nofollow")
 
         learn = owner.get(reverse("learn-hub"))
-        self.assertContains(learn, '<h3 id="package-course-tasks-title">Задания</h3>', html=True, count=1)
+        self.assertContains(learn, '<h3 id="package-course-tasks-title">Темы курса</h3>', html=True, count=1)
+        categories = learn.context["topic_categories"]
+        self.assertEqual([category["id"] for category in categories], ["daily", "food", "travel", "health", "services"])
+        self.assertFalse(any(category["open"] for category in categories))
+        learn_topics = [topic for category in categories for topic in category["topics"]]
         self.assertContains(learn, "Готово: 0 / 94")
         self.assertContains(learn, 'data-package-topic="cafe"', count=1)
         self.assertContains(learn, 'data-package-topic="station"', count=1)
-        self.assertEqual(len(learn.context["topic_groups"]), 19)
-        self.assertEqual(sum(len(x["activities"]) for x in learn.context["topic_groups"]), 94)
-        self.assertTrue(all(not topic["open"] and topic["goal"] for topic in learn.context["topic_groups"]))
+        self.assertEqual(len(learn_topics), 19)
+        self.assertCountEqual([topic["id"] for topic in learn_topics],
+                              [topic["id"] for topic in italian_pilot_course().catalog.as_dict()["levels"][0]["topics"]])
+        self.assertEqual(sum(len(x["activities"]) for x in learn_topics), 94)
+        self.assertTrue(all(not topic["open"] and topic["goal"] for topic in learn_topics))
         self.assertContains(learn, "/practice/?topic=market#package-topic-market")
         self.assertContains(learn, "Узнать цену яблок")
         self.assertContains(learn, f'href="{second}"')
@@ -925,11 +943,16 @@ class ItalianPilotTests(TestCase):
             self.assertContains(practice, reverse("italian-pilot-activity", args=[key]))
         self.assertContains(practice, '<h3 id="package-course-tasks-title">Задания</h3>', html=True, count=1)
         self.assertContains(practice, 'data-package-topic="cafe"', count=1)
-        self.assertEqual(sum(len(x["activities"]) for x in practice.context["topic_groups"]), 56)
+        self.assertEqual(sum(len(topic["activities"]) for category in practice.context["topic_categories"]
+                             for topic in category["topics"]), 56)
         self.assertNotContains(practice, "Готово: 0 / 23")
         self.assertNotContains(practice, f'href="{first}"')
         market = owner.get(reverse("practice-hub"), {"topic": "market"})
-        self.assertEqual([topic["id"] for topic in market.context["topic_groups"] if topic["open"]], ["market"])
+        opened = [category for category in market.context["topic_categories"] if category["open"]]
+        self.assertEqual([category["id"] for category in opened], ["food"])
+        self.assertEqual([topic["id"] for topic in opened[0]["topics"] if topic["open"]], ["market"])
+        unknown = owner.get(reverse("practice-hub"), {"topic": "not-a-topic"})
+        self.assertFalse(any(category["open"] for category in unknown.context["topic_categories"]))
         self.assertContains(market, 'id="package-topic-market" open')
         activity = owner.get(reverse("italian-pilot-activity", args=["market-price-phrase"]))
         self.assertContains(activity, 'href="/practice/?topic=market#package-topic-market"')
@@ -946,7 +969,8 @@ class ItalianPilotTests(TestCase):
         })
         self.assertContains(complete, f'data-next-course-lesson href="{second}"')
         refreshed = owner.get(reverse("learn-hub"))
-        self.assertEqual(refreshed.context["topic_groups"][0]["done"], 1)
+        food = next(category for category in refreshed.context["topic_categories"] if category["id"] == "food")
+        self.assertEqual(next(topic["done"] for topic in food["topics"] if topic["id"] == "cafe"), 1)
         progress = owner.get(reverse("learning-history"))
         self.assertContains(progress, "Готово: 1 / 94")
         self.assertContains(progress, f'href="{first}"')

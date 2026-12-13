@@ -148,21 +148,38 @@
       {% elif surface == "today" %}
         <p>{{ study_mode.copy.all_done }}</p>
         <a class="primary-button" href="{% url 'learn-hub' %}">{{ study_mode.copy.back_to_lessons }}</a>
-      {% elif topic_groups %}
+      {% elif topic_categories %}
         <section class="package-course-tasks" aria-labelledby="package-course-tasks-title">
-          <h3 id="package-course-tasks-title">{% if surface == "reading" %}{% translate "Чтение" %}{% else %}{{ pilot.tasks }}{% endif %}</h3>
-          {% for topic in topic_groups %}
-            <details class="exercise-support package-topic" data-package-topic="{{ topic.id }}" id="package-topic-{{ topic.id }}"{% if topic.open %} open{% endif %}>
-              <summary>{{ topic.title }} · {{ topic.done }} / {{ topic.activities|length }}</summary>
-              {% if topic.goal %}<p class="muted package-topic-goal">{{ topic.goal }}</p>{% endif %}
-              {% if topic.practice_url %}<a class="compact-button secondary" href="{{ topic.practice_url }}">{{ topic_copy.practice }}</a>{% endif %}
-              <div class="study-level-cards package-course-task-list">
-                {% for activity in topic.activities %}
-                  <a class="task-card study-row" href="{{ activity.url }}">
-                    <span class="task-icon" aria-hidden="true">{{ forloop.counter }}</span>
-                    <span class="task-copy"><strong>{{ activity.title }}</strong></span>
-                    {% if activity.completed %}<span class="pill is-done">{{ study_mode.copy.completed }}</span>{% endif %}
-                  </a>
+          <h3 id="package-course-tasks-title">{% if surface == "reading" %}{% translate "Чтение" %}{% elif surface == "learn" %}{% translate "Темы курса" %}{% else %}{{ pilot.tasks }}{% endif %}</h3>
+          {% for category in topic_categories %}
+            <details class="exercise-support package-topic-category" data-package-category="{{ category.id }}"{% if category.open %} open{% endif %}>
+              <summary>{% include "components/icon.html" with name="folder" %}<strong>{{ category.title }}</strong>{% include "components/icon.html" with name="chevron" %}</summary>
+              <div class="package-topic-category-list">
+                {% for topic in category.topics %}
+                  {% if surface == "reading" and topic.activities|length == 1 %}
+                    {% with activity=topic.activities.0 %}
+                      <a class="task-card study-row package-topic" data-package-topic="{{ topic.id }}" id="package-topic-{{ topic.id }}" href="{{ activity.url }}">
+                        <span class="task-icon" aria-hidden="true">{% include "components/icon.html" with name="reading" %}</span>
+                        <span class="task-copy"><strong>{{ activity.title }}</strong></span>
+                        {% if activity.completed %}<span class="pill is-done">{{ study_mode.copy.completed }}</span>{% endif %}
+                      </a>
+                    {% endwith %}
+                  {% else %}
+                  <details class="exercise-support package-topic" data-package-topic="{{ topic.id }}" id="package-topic-{{ topic.id }}"{% if topic.open %} open{% endif %}>
+                    <summary>{{ topic.title }} · {{ topic.done }} / {{ topic.activities|length }}</summary>
+                    {% if topic.goal %}<p class="muted package-topic-goal">{{ topic.goal }}</p>{% endif %}
+                    {% if topic.practice_url %}<a class="compact-button secondary" href="{{ topic.practice_url }}">{{ topic_copy.practice }}</a>{% endif %}
+                    <div class="study-level-cards package-course-task-list">
+                      {% for activity in topic.activities %}
+                        <a class="task-card study-row" href="{{ activity.url }}">
+                          <span class="task-icon" aria-hidden="true">{{ forloop.counter }}</span>
+                          <span class="task-copy"><strong>{{ activity.title }}</strong></span>
+                          {% if activity.completed %}<span class="pill is-done">{{ study_mode.copy.completed }}</span>{% endif %}
+                        </a>
+                      {% endfor %}
+                    </div>
+                  </details>
+                  {% endif %}
                 {% endfor %}
               </div>
             </details>
