@@ -121,6 +121,16 @@ _TOPIC_GOALS = {
         "Znajdź potrzebny produkt i poproś o torbę przy kasie.",
         "Find a product and ask for a bag at the checkout.",
     ),
+    "weekend-weather": (
+        "Понять прогноз и перенести прогулку на солнечный день.",
+        "Zrozum prognozę i przełóż spacer na słoneczny dzień.",
+        "Understand a forecast and move a walk to a sunny day.",
+    ),
+    "airport": (
+        "Найти новый выход на посадку и сказать, какой у тебя багаж.",
+        "Znajdź nową bramkę i powiedz, jaki masz bagaż.",
+        "Find the new gate and say what luggage you have.",
+    ),
     "meeting-friends": (
         "Пригласить друга и договориться, где встретиться.",
         "Zaproś znajomego i ustal miejsce spotkania.",

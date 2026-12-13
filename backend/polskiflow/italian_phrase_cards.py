@@ -98,6 +98,16 @@ PHRASES = {
         "Przepraszam, gdzie jest mleko?",
         "Excuse me, where is the milk?",
     )),
+    "weekend-weather-phrase": PhraseCard("Facciamo una passeggiata domenica?", (
+        "Погуляем в воскресенье?",
+        "Pójdziemy na spacer w niedzielę?",
+        "Shall we go for a walk on Sunday?",
+    )),
+    "airport-phrase": PhraseCard("Scusi, dov’è il gate dodici?", (
+        "Извините, где выход 12?",
+        "Przepraszam, gdzie jest bramka 12?",
+        "Excuse me, where is gate 12?",
+    )),
     "meeting-friends-phrase": PhraseCard("Ci vediamo al parco?", (
         "Встретимся в парке?",
         "Spotkamy się w parku?",

@@ -891,6 +891,144 @@
             "lesson_id": "supermarket-reading"
           }
         ]
+      },
+      {
+        "id": "weekend-weather",
+        "title": {
+          "ru": "Погода и планы на выходные",
+          "pl": "Pogoda i plany na weekend",
+          "en": "Weather and weekend plans"
+        },
+        "activities": [
+          {
+            "activity_id": "weekend-weather-reading",
+            "source_id": "weekend-weather-reading",
+            "kind": "lesson",
+            "title": {
+              "ru": "Прочитай сообщение о погоде",
+              "pl": "Przeczytaj wiadomość o pogodzie",
+              "en": "Read a message about the weather"
+            },
+            "mode": "quiz"
+          },
+          {
+            "activity_id": "weekend-weather-listening",
+            "source_id": "weekend-weather-listening",
+            "kind": "listening_gap",
+            "title": {
+              "ru": "Услышь прогноз на воскресенье",
+              "pl": "Posłuchaj prognozy na niedzielę",
+              "en": "Listen for the Sunday forecast"
+            },
+            "lesson_id": "weekend-weather-reading",
+            "audio": {
+              "normal": "polskiflow/audio/italian/a1/weekend-weather-normal.mp3",
+              "slow": "polskiflow/audio/italian/a1/weekend-weather-slow.mp3"
+            }
+          },
+          {
+            "activity_id": "weekend-weather-phrase",
+            "source_id": "weekend-weather-phrase",
+            "kind": "phrase_builder",
+            "title": {
+              "ru": "Предложи прогулку в воскресенье",
+              "pl": "Zaproponuj spacer w niedzielę",
+              "en": "Suggest a walk on Sunday"
+            },
+            "lesson_id": "weekend-weather-reading"
+          },
+          {
+            "activity_id": "weekend-weather-writing",
+            "source_id": "weekend-weather-writing",
+            "kind": "lesson",
+            "title": {
+              "ru": "Напиши, что в субботу дождь",
+              "pl": "Napisz, że w sobotę pada",
+              "en": "Write that it’s raining on Saturday"
+            },
+            "mode": "quiz"
+          },
+          {
+            "activity_id": "weekend-weather-dialogue",
+            "source_id": "weekend-weather-dialogue",
+            "kind": "roleplay",
+            "title": {
+              "ru": "Перенеси прогулку на воскресенье",
+              "pl": "Przełóż spacer na niedzielę",
+              "en": "Move the walk to Sunday"
+            },
+            "lesson_id": "weekend-weather-reading"
+          }
+        ]
+      },
+      {
+        "id": "airport",
+        "title": {
+          "ru": "В аэропорту",
+          "pl": "Na lotnisku",
+          "en": "At the airport"
+        },
+        "activities": [
+          {
+            "activity_id": "airport-reading",
+            "source_id": "airport-reading",
+            "kind": "lesson",
+            "title": {
+              "ru": "Прочитай, куда идти на посадку",
+              "pl": "Przeczytaj, do której bramki iść",
+              "en": "Read where to board"
+            },
+            "mode": "quiz"
+          },
+          {
+            "activity_id": "airport-listening",
+            "source_id": "airport-listening",
+            "kind": "listening_gap",
+            "title": {
+              "ru": "Услышь новый номер выхода",
+              "pl": "Posłuchaj nowego numeru bramki",
+              "en": "Listen for the new gate number"
+            },
+            "lesson_id": "airport-reading",
+            "audio": {
+              "normal": "polskiflow/audio/italian/a1/airport-normal.mp3",
+              "slow": "polskiflow/audio/italian/a1/airport-slow.mp3"
+            }
+          },
+          {
+            "activity_id": "airport-phrase",
+            "source_id": "airport-phrase",
+            "kind": "phrase_builder",
+            "title": {
+              "ru": "Спроси, где выход на посадку",
+              "pl": "Zapytaj, gdzie jest bramka",
+              "en": "Ask where the gate is"
+            },
+            "lesson_id": "airport-reading"
+          },
+          {
+            "activity_id": "airport-writing",
+            "source_id": "airport-writing",
+            "kind": "lesson",
+            "title": {
+              "ru": "Скажи, что у тебя только ручная кладь",
+              "pl": "Powiedz, że masz tylko bagaż podręczny",
+              "en": "Say you only have hand luggage"
+            },
+            "mode": "quiz"
+          },
+          {
+            "activity_id": "airport-dialogue",
+            "source_id": "airport-dialogue",
+            "kind": "roleplay",
+            "title": {
+              "ru": "Найди выход и уточни про багаж",
+              "pl": "Znajdź bramkę i odpowiedz o bagażu",
+              "en": "Find the gate and answer a luggage question"
+            },
+            "lesson_id": "airport-reading"
+          }
+        ]
       }]
     }]
   },
@@ -1788,6 +1926,137 @@
       "answers": ["caffè"],
       "retry": {"ru": "Послушай ещё раз. Можно включить медленный темп.", "pl": "Posłuchaj jeszcze raz. Możesz wybrać wolne tempo.", "en": "Listen again. Try the slower recording."},
       "explanation": {"ru": "Ты услышал caffè, то есть кофе.", "pl": "W nagraniu słychać caffè, czyli kawę.", "en": "You heard caffè, meaning coffee."}
+    },
+    "weekend-weather-reading": {
+      "paragraphs": [
+        "Sabato piove a Torino. Sara manda un messaggio a Luca: «Facciamo una passeggiata domenica?»",
+        "Domenica c’è il sole. Luca risponde: «Sì! Ci vediamo alle dieci davanti al parco»."
+      ],
+      "prompt": {
+        "ru": "В какой день Сара и Лука пойдут гулять? Ответь по-итальянски.",
+        "pl": "W jaki dzień Sara i Luca pójdą na spacer? Odpowiedz po włosku.",
+        "en": "Which day are Sara and Luca going for a walk? Answer in Italian."
+      },
+      "answers": [
+        "domenica",
+        "di domenica",
+        "domenica mattina",
+        "vanno a fare una passeggiata domenica"
+      ],
+      "explanation": {
+        "ru": "Domenica — воскресенье. В субботу идёт дождь.",
+        "pl": "Domenica to niedziela. W sobotę pada.",
+        "en": "Domenica means Sunday. It’s raining on Saturday."
+      }
+    },
+    "weekend-weather-listening": {
+      "prompt": {
+        "ru": "Послушай и впиши пропущенное слово.",
+        "pl": "Posłuchaj i wpisz brakujące słowo.",
+        "en": "Listen and type the missing word."
+      },
+      "gap": [
+        "Domenica c’è il ",
+        "."
+      ],
+      "answers": [
+        "sole"
+      ],
+      "retry": {
+        "ru": "Попробуй медленную запись.",
+        "pl": "Spróbuj wolniejszego nagrania.",
+        "en": "Try the slower recording."
+      },
+      "explanation": {
+        "ru": "Domenica c’è il sole. В воскресенье солнечно.",
+        "pl": "Domenica c’è il sole. W niedzielę jest słonecznie.",
+        "en": "Domenica c’è il sole. It’s sunny on Sunday."
+      }
+    },
+    "weekend-weather-writing": {
+      "prompt": {
+        "ru": "Напиши по-итальянски: «В субботу идёт дождь».",
+        "pl": "Napisz po włosku: „W sobotę pada”.",
+        "en": "Write in Italian: “It’s raining on Saturday.”"
+      },
+      "answers": [
+        "Sabato piove.",
+        "Piove sabato.",
+        "Sabato c’è pioggia."
+      ],
+      "explanation": {
+        "ru": "Например: Sabato piove.",
+        "pl": "Na przykład: Sabato piove.",
+        "en": "For example: Sabato piove."
+      }
+    },
+    "airport-reading": {
+      "paragraphs": [
+        "Marco è all’aeroporto. Ha un volo per Roma. Sulla carta d’imbarco c’è scritto «Gate 7».",
+        "Marco guarda il tabellone. Il gate è cambiato: adesso il volo parte dal gate 12. Marco ha solo il bagaglio a mano."
+      ],
+      "prompt": {
+        "ru": "Какой номер нового выхода? Напиши по-итальянски или цифрами.",
+        "pl": "Jaki jest numer nowej bramki? Odpowiedz po włosku lub cyframi.",
+        "en": "What’s the new gate number? Write it in Italian or in digits."
+      },
+      "answers": [
+        "dodici",
+        "12",
+        "gate 12",
+        "gate dodici",
+        "il gate 12",
+        "il gate dodici"
+      ],
+      "explanation": {
+        "ru": "Теперь выход 12 (dodici). Выход 7 указан на старом посадочном талоне.",
+        "pl": "Nowa bramka to 12 (dodici). Na karcie pokładowej widnieje stary numer: 7.",
+        "en": "The new gate is 12 (dodici). The boarding pass shows the old gate, 7."
+      }
+    },
+    "airport-listening": {
+      "prompt": {
+        "ru": "Послушай и впиши пропущенное слово.",
+        "pl": "Posłuchaj i wpisz brakujące słowo.",
+        "en": "Listen and type the missing word."
+      },
+      "gap": [
+        "Il volo per Roma parte dal gate ",
+        "."
+      ],
+      "answers": [
+        "dodici",
+        "12"
+      ],
+      "retry": {
+        "ru": "Попробуй медленную запись.",
+        "pl": "Spróbuj wolniejszego nagrania.",
+        "en": "Try the slower recording."
+      },
+      "explanation": {
+        "ru": "Il volo per Roma parte dal gate dodici. Рейс в Рим отправляется от выхода 12.",
+        "pl": "Il volo per Roma parte dal gate dodici. Lot do Rzymu odlatuje z bramki 12.",
+        "en": "Il volo per Roma parte dal gate dodici. The flight to Rome departs from gate 12."
+      }
+    },
+    "airport-writing": {
+      "prompt": {
+        "ru": "Скажи по-итальянски: «У меня только ручная кладь».",
+        "pl": "Powiedz po włosku: „Mam tylko bagaż podręczny”.",
+        "en": "Say in Italian: “I only have hand luggage.”"
+      },
+      "answers": [
+        "Ho solo il bagaglio a mano.",
+        "Ho solo un bagaglio a mano.",
+        "Ho solo bagaglio a mano.",
+        "Ho soltanto il bagaglio a mano.",
+        "Ho solo il mio bagaglio a mano."
+      ],
+      "explanation": {
+        "ru": "Например: Ho solo il bagaglio a mano.",
+        "pl": "Na przykład: Ho solo il bagaglio a mano.",
+        "en": "For example: Ho solo il bagaglio a mano."
+      }
     }
   },
   "web_order": {
@@ -2146,6 +2415,60 @@
       "order": [1, 2, 0],
       "retry": {"ru": "Начни с того, как вежливо сказать «я бы хотел».", "pl": "Zacznij od uprzejmego «chciałbym».", "en": "Start with the polite way to say ‘I would like’."},
       "explanation": {"ru": "Vorrei un tè, per favore. Так можно вежливо заказать чай.", "pl": "Vorrei un tè, per favore. Tak uprzejmie zamówisz herbatę.", "en": "Vorrei un tè, per favore. This is a polite way to order tea."}
+    },
+    "weekend-weather-phrase": {
+      "prompt": {
+        "ru": "Собери фразу: «Погуляем в воскресенье?»",
+        "pl": "Ułóż zdanie: „Pójdziemy na spacer w niedzielę?”",
+        "en": "Build the phrase: “Shall we go for a walk on Sunday?”"
+      },
+      "parts": [
+        "domenica?",
+        "Facciamo",
+        "una passeggiata"
+      ],
+      "order": [
+        1,
+        2,
+        0
+      ],
+      "retry": {
+        "ru": "Начни с Facciamo.",
+        "pl": "Zacznij od: Facciamo.",
+        "en": "Start with Facciamo."
+      },
+      "explanation": {
+        "ru": "Facciamo una passeggiata domenica? Погуляем в воскресенье?",
+        "pl": "Facciamo una passeggiata domenica? Pójdziemy na spacer w niedzielę?",
+        "en": "Facciamo una passeggiata domenica? Shall we go for a walk on Sunday?"
+      }
+    },
+    "airport-phrase": {
+      "prompt": {
+        "ru": "Собери фразу: «Извините, где выход 12?»",
+        "pl": "Ułóż zdanie: „Przepraszam, gdzie jest bramka 12?”",
+        "en": "Build the phrase: “Excuse me, where is gate 12?”"
+      },
+      "parts": [
+        "il gate dodici?",
+        "Scusi,",
+        "dov’è"
+      ],
+      "order": [
+        1,
+        2,
+        0
+      ],
+      "retry": {
+        "ru": "Начни с Scusi.",
+        "pl": "Zacznij od: Scusi.",
+        "en": "Start with Scusi."
+      },
+      "explanation": {
+        "ru": "Scusi, dov’è il gate dodici? Извините, где выход 12?",
+        "pl": "Scusi, dov’è il gate dodici? Przepraszam, gdzie jest bramka 12?",
+        "en": "Scusi, dov’è il gate dodici? Excuse me, where is gate 12?"
+      }
     }
   },
   "web_dialogue": {
@@ -3024,6 +3347,130 @@
       "results": {
         "miss": {"ru": "Сверься с задачей: Firenze — Флоренция, solo andata — в одну сторону, oggi — сегодня.", "pl": "Sprawdź cel: Firenze to Florencja, solo andata to w jedną stronę, oggi to dzisiaj.", "en": "Check the goal: Firenze is Florence, solo andata is one-way, and oggi is today."},
         "success": {"ru": "Билет до Флоренции на сегодня куплен. Solo andata — в одну сторону, andata e ritorno — туда и обратно.", "pl": "Masz bilet do Florencji na dzisiaj. Solo andata to w jedną stronę, andata e ritorno to w obie strony.", "en": "You have a ticket to Florence for today. Solo andata is one-way; andata e ritorno is a return ticket."}
+      }
+    },
+    "weekend-weather-dialogue": {
+      "prompt": {
+        "ru": "В субботу дождь. Предложи прогулку в воскресенье и согласись встретиться в десять.",
+        "pl": "W sobotę pada. Zaproponuj spacer w niedzielę i zgódź się na spotkanie o dziesiątej.",
+        "en": "It’s raining on Saturday. Suggest a Sunday walk and agree to meet at ten."
+      },
+      "nodes": {
+        "start": {
+          "line": "Sabato piove. Quando facciamo una passeggiata?",
+          "choices": [
+            {
+              "label": "Facciamo una passeggiata domenica?",
+              "target": "followup"
+            },
+            {
+              "label": "Facciamo una passeggiata sabato?",
+              "target": "miss-first"
+            }
+          ]
+        },
+        "followup": {
+          "line": "Domenica va bene. Ci vediamo alle dieci?",
+          "choices": [
+            {
+              "label": "No, alle undici.",
+              "target": "miss-second"
+            },
+            {
+              "label": "Sì, alle dieci va bene.",
+              "target": "done"
+            }
+          ]
+        },
+        "miss-first": {
+          "line": "Sabato piove. Proviamo un altro giorno.",
+          "choices": [],
+          "result": "miss"
+        },
+        "miss-second": {
+          "line": "Alle undici non posso.",
+          "choices": [],
+          "result": "miss"
+        },
+        "done": {
+          "line": "Perfetto, ci vediamo domenica alle dieci!",
+          "choices": [],
+          "result": "success"
+        }
+      },
+      "results": {
+        "miss": {
+          "ru": "Предложи воскресенье: Facciamo una passeggiata domenica? Подтверди время: Sì, alle dieci va bene.",
+          "pl": "Zaproponuj niedzielę: Facciamo una passeggiata domenica? Potwierdź godzinę: Sì, alle dieci va bene.",
+          "en": "Suggest Sunday: Facciamo una passeggiata domenica? Confirm the time: Sì, alle dieci va bene."
+        },
+        "success": {
+          "ru": "Ты перенёс прогулку на воскресенье и подтвердил встречу в десять.",
+          "pl": "Spacer jest w niedzielę, spotkanie o dziesiątej.",
+          "en": "You moved the walk to Sunday and confirmed the 10 a.m. meeting."
+        }
+      }
+    },
+    "airport-dialogue": {
+      "prompt": {
+        "ru": "Спроси, где выход 12. Затем скажи, что у тебя только ручная кладь.",
+        "pl": "Zapytaj, gdzie jest bramka 12. Potem powiedz, że masz tylko bagaż podręczny.",
+        "en": "Ask where gate 12 is. Then say you only have hand luggage."
+      },
+      "nodes": {
+        "start": {
+          "line": "Buongiorno, posso aiutarla?",
+          "choices": [
+            {
+              "label": "Scusi, dov’è il gate dodici?",
+              "target": "followup"
+            },
+            {
+              "label": "Scusi, dov’è il gate sette?",
+              "target": "miss-first"
+            }
+          ]
+        },
+        "followup": {
+          "line": "Il gate dodici è a destra. Ha bagagli da imbarcare?",
+          "choices": [
+            {
+              "label": "Sì, ho una valigia da imbarcare.",
+              "target": "miss-second"
+            },
+            {
+              "label": "No, ho solo il bagaglio a mano.",
+              "target": "done"
+            }
+          ]
+        },
+        "miss-first": {
+          "line": "Il gate sette è a sinistra.",
+          "choices": [],
+          "result": "miss"
+        },
+        "miss-second": {
+          "line": "Per la valigia, vada al banco del check-in.",
+          "choices": [],
+          "result": "miss"
+        },
+        "done": {
+          "line": "Va bene, può andare al gate. Buon viaggio!",
+          "choices": [],
+          "result": "success"
+        }
+      },
+      "results": {
+        "miss": {
+          "ru": "Спроси: Scusi, dov’è il gate dodici? Затем: No, ho solo il bagaglio a mano.",
+          "pl": "Zapytaj: Scusi, dov’è il gate dodici? Potem: No, ho solo il bagaglio a mano.",
+          "en": "Ask: Scusi, dov’è il gate dodici? Then say: No, ho solo il bagaglio a mano."
+        },
+        "success": {
+          "ru": "Ты нашёл новый выход и объяснил, что у тебя только ручная кладь.",
+          "pl": "Bramka znaleziona, a pracownik wie, że masz tylko bagaż podręczny.",
+          "en": "You found the new gate and explained that you only have hand luggage."
+        }
       }
     }
   }
