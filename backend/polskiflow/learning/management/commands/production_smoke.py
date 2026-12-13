@@ -7,6 +7,7 @@ from django.core.management.base import BaseCommand, CommandError
 
 from polskiflow.domain.synthetic_smoke import SmokeFailure, run_synthetic_smoke
 from polskiflow.domain.smoke_session import fresh_smoke_session
+from polskiflow.domain.web_entry_smoke import run_web_entry_smoke
 
 
 class Command(BaseCommand):
@@ -28,9 +29,14 @@ class Command(BaseCommand):
             help="Check public contracts without a learner token",
         )
 
+        parser.add_argument("--web-entry", action="store_true",
+                            help="Also check public web entry for all three production courses")
+
     def handle(self, *args, **options):
         public_only = options["public_only"]
         fresh = options["fresh_session"]
+        if options["web_entry"] and not public_only:
+            raise CommandError("web-entry requires public-only")
         if fresh and public_only:
             raise CommandError("fresh-session and public-only cannot be combined")
         token = os.environ.get(options["token_env"], "") if not public_only and not fresh else ""
@@ -43,6 +49,8 @@ class Command(BaseCommand):
                     options["base_url"], access_token, timeout=options["timeout"],
                     include_private=not public_only,
                 )
+                if options["web_entry"]:
+                    results += run_web_entry_smoke(options["base_url"], timeout=options["timeout"])
         except SmokeFailure as error:
             raise CommandError(str(error)) from error
         for result in results:

@@ -33,7 +33,7 @@ jobs:
         run: >-
           python manage.py production_smoke
           https://lingoflow-learn.vercel.app
-          --public-only
+          --public-only --web-entry
           --timeout 15
       - name: Explain failure response
         if: failure()
