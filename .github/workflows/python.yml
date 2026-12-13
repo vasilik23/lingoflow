@@ -68,7 +68,7 @@ jobs:
           createdb first_week_fixture
           psql -X -v ON_ERROR_STOP=1 -d first_week_fixture -q -f ops/fixtures/first-week-milestones-synthetic.sql
           actual=$(psql -X -v ON_ERROR_STOP=1 -d first_week_fixture -qAt -f ops/first-week-learning-milestones.sql | cut -d '|' -f2-)
-          expected=$(printf '20||||\n40|25|62.5|12|48.0\n')
+          expected=$(printf '40|25|62.5|||12|48.0\n20||||||\n40|25|62.5|15|60.0|12|48.0\n')
           diff -u <(printf '%s\n' "$expected") <(printf '%s\n' "$actual")
   test:
     runs-on: ubuntu-24.04
