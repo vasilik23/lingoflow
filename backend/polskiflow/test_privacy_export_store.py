@@ -53,6 +53,45 @@ class PrivacyExportStoreTests(SimpleTestCase):
             self.assertEqual(request.headers["Authorization"], "Bearer access")
 
     @patch("polskiflow.privacy_export_store.urlopen")
+    def test_legacy_web_reviews_use_normal_owner_scoping_without_changing_default(self, fetch):
+        review = {"card_id": "old-card", "repetitions": 2, "next_review_date": "2026-10-12"}
+
+        def read(request, **_):
+            table, query = _route(request)
+            if table != "flashcard_reviews":
+                return _response([])
+            self.assertEqual(query["user_id"], ["eq.user-123"])
+            self.assertEqual(query["order"], ["card_id.asc"])
+            self.assertNotIn("user_id", query["select"][0].split(","))
+            self.assertEqual(request.headers["Authorization"], "Bearer access")
+            self.assertEqual(request.get_method(), "GET")
+            return _response([review] if query["offset"] == ["0"] else [])
+
+        fetch.side_effect = read
+        export = load_privacy_export("access", "user-123", include_legacy_reviews=True)
+        self.assertTrue(export.available)
+        self.assertEqual(export.datasets["flashcard_reviews"], [review])
+
+        fetch.reset_mock()
+        default_export = load_privacy_export("access", "user-123")
+        self.assertNotIn("flashcard_reviews", default_export.datasets)
+        self.assertFalse(any(_route(call.args[0])[0] == "flashcard_reviews" for call in fetch.call_args_list))
+
+    @patch("polskiflow.privacy_export_store.urlopen")
+    def test_legacy_web_reviews_only_skip_confirmed_absence(self, fetch):
+        for status, code, available in ((404, "PGRST205", True), (403, "42501", False)):
+            with self.subTest(status=status):
+                def read(request, **_):
+                    if _route(request)[0] == "flashcard_reviews":
+                        raise _error(status, code)
+                    return _response([])
+
+                fetch.side_effect = read
+                export = load_privacy_export("access", "user-123", include_legacy_reviews=True)
+                self.assertEqual(export.available, available)
+                self.assertNotIn("flashcard_reviews", export.datasets)
+
+    @patch("polskiflow.privacy_export_store.urlopen")
     def test_paginates_without_silent_truncation(self, urlopen):
         first_page = [{"lesson_id": str(index)} for index in range(PAGE_SIZE)]
         def fetch(request, **_):
