@@ -1499,7 +1499,7 @@ def privacy(request: HttpRequest) -> HttpResponse:
 def profile_data_export(request: HttpRequest) -> HttpResponse:
     """Download an owner-scoped, token-free learning-data snapshot."""
     export = load_privacy_export(
-        request.supabase_access_token, request.supabase_user.id
+        request.supabase_access_token, request.supabase_user.id, include_legacy_reviews=True,
     )
     if not export.available:
         response = JsonResponse({"error": gettext("Данные временно недоступны. Попробуйте экспорт позже.")}, status=503)

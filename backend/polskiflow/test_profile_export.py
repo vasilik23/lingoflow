@@ -20,6 +20,7 @@ class ProfileExportTests(TestCase):
             "lesson_result_events": [{"event_id": "event-1"}],
             "lesson_drafts": [{"lesson_id": "quiz"}],
             "personal_words": [{"word": "dom"}],
+            "flashcard_reviews": [{"card_id": "old-hello", "repetitions": 2}],
             "reading_bookmarks": [{"reading_text_id": "story-b"}],
             "lesson_bookmarks": [{"lesson_id": "words"}],
             "learner_mistakes": [{"lesson_id": "quiz", "question_position": 1}],
@@ -36,7 +37,9 @@ class ProfileExportTests(TestCase):
         self.assertEqual(response.json()["schema_version"], "2.3")
         self.assertEqual(response.json()["account"]["email"], "anna@example.com")
         self.assertEqual(response.json()["lesson_drafts"][0]["lesson_id"], "quiz")
+        self.assertEqual(response.json()["flashcard_reviews"], [{"card_id": "old-hello", "repetitions": 2}])
         self.assertNotIn("token", response.content.decode().lower())
+        load_export.assert_called_once_with("access", "user-123", include_legacy_reviews=True)
 
     @patch("polskiflow.auth_views.load_privacy_export", return_value=PrivacyExport(False, {}))
     def test_export_fails_closed_instead_of_returning_partial_data(self, _load_export):

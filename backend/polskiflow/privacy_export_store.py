@@ -62,7 +62,9 @@ class PrivacyExport:
     datasets: dict[str, list[dict]]
 
 
-def load_privacy_export(access_token: str | None, user_id: str) -> PrivacyExport:
+def load_privacy_export(
+    access_token: str | None, user_id: str, *, include_legacy_reviews: bool = False,
+) -> PrivacyExport:
     """Return every supported owner row, or fail closed without a partial export."""
 
     if not _configured(access_token):
@@ -78,6 +80,14 @@ def load_privacy_export(access_token: str | None, user_id: str) -> PrivacyExport
         sources.append((table, partial(
             _load_all, table, fields, order, access_token, user_id,
             allow_missing=not getattr(settings, enabled_flag),
+        )))
+    if include_legacy_reviews:
+        # Legacy web learners may have rows predating the personal-word scheduler.
+        # A missing legacy table is valid; access/query failures are not.
+        sources.append(("flashcard_reviews", partial(
+            _load_all, "flashcard_reviews",
+            "card_id,ease_factor,interval_days,repetitions,next_review_date,last_reviewed_at",
+            "card_id.asc", access_token, user_id, allow_missing=True,
         )))
     exported = {}
     for start in range(0, len(sources), _EXPORT_READ_BATCH):
