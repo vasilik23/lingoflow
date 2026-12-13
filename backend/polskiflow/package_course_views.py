@@ -23,6 +23,7 @@ from polskiflow.italian_pilot import (
     ITALIAN_PILOT_ID, italian_pilot_allowed, italian_pilot_copy, italian_pilot_course,
     italian_topic_copy, italian_topic_goal, italian_web_selected,
 )
+from polskiflow.italian_topic_categories import italian_topic_categories
 from polskiflow.package_activity_streak import italian_activity_streak
 from polskiflow.package_courses import WEB_DIALOGUE_LIMIT, registered_package
 from polskiflow.study_review_store import finish_study_lesson, load_study_rows
@@ -460,7 +461,8 @@ def package_surface(request, course, surface, *, pilot=False, selected=False):
         "level_groups": level_groups,
         **review, "streak": streak,
         "checkpoint_title": italian_checkpoint_title() if pilot and selected and surface == "practice" else "",
-        "activities": state, "next_lesson": next_lesson, "topic_groups": topic_groups,
+        "activities": state, "next_lesson": next_lesson,
+        "topic_categories": italian_topic_categories(topic_groups, locale),
         "topic_copy": italian_topic_copy(locale) if pilot and selected else None,
         "completed_count": completed_count, "activity_count": activity_count,
         **_pilot_context(pilot, surface, selected=selected),

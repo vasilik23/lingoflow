@@ -87,3 +87,15 @@
 .package-topic { scroll-margin-block-start: 5rem; }
 .package-topic-goal { margin: 0 0 .75rem; }
 .package-topic-back { margin-block-end: .75rem; }
+
+.package-topic-category,
+.package-topic-category-list > .package-topic {
+  min-inline-size: 0;
+  margin: 0;
+}
+
+.package-topic-category-list {
+  display: grid;
+  gap: .5rem;
+  padding: 0 .5rem .5rem;
+}
