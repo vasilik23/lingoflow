@@ -13,10 +13,7 @@
       <button type="button" class="compact-button secondary" data-reminder-dismiss>{% translate "Понятно" %}</button>
     </section>
   </div>
-  <header class="study-overview-meta">
-    {% if study_mode %}{% include "partials/study_course_badge.html" with level=dashboard.level show_course_picker=True %}
-    {% else %}<span class="pill">{% translate "Уровень" %} {{ dashboard.level|ui_text }}</span>{% endif %}
-  </header>
+  {% include "partials/today_course_header.html" with level=dashboard.level %}
 
   <div class="dashboard-grid home-plan-grid">
     <section class="card daily-card today-focus-card polish-daily-plan" id="daily-plan" aria-labelledby="daily-start-title"{% if dashboard.available and tasks and completed_count == tasks|length %} data-plan-complete="true"{% endif %}>
@@ -48,17 +45,28 @@
         {% endif %}
       </div>
       <div class="daily-actions">
+      {% translate "Продолжить →" as resume_label %}
       {% if dashboard.available and tasks and completed_count == tasks|length %}
         {% if resume_lesson %}
           <p class="muted daily-review-focus" id="daily-resume-title">{{ resume_lesson.title|ui_text }}</p>
-          <a class="compact-button daily-action" href="{% url 'lesson' resume_lesson.id %}" aria-describedby="daily-resume-title">{% translate "Продолжить →" %}</a>
+          {% url 'lesson' resume_lesson.id as destination %}
+          {% include "partials/today_primary_action.html" with button_class="compact-button daily-action" destination=destination label=resume_label description_id="daily-resume-title" only %}
         {% endif %}
       {% elif resume_lesson %}
-        <a class="compact-button daily-action" href="{% url 'lesson' resume_lesson.id %}" aria-describedby="daily-start-title">{% translate "Продолжить →" %}</a>
+        {% url 'lesson' resume_lesson.id as destination %}
+        {% include "partials/today_primary_action.html" with button_class="compact-button daily-action" destination=destination label=resume_label description_id="daily-start-title" only %}
       {% elif daily_start_task %}
-        <a class="compact-button daily-action" href="{% if daily_start_task.kind == 'dictionary-review' %}{% url 'dictionary-practice' %}?from=today{% else %}{% url 'lesson' daily_start_task.id %}{% endif %}" aria-describedby="daily-start-title">{% if daily_start_task.kind == "dictionary-review" and polish_repeat_count and polish_repeat_count == polish_due_words %}{% translate "Повторить" %} · {{ polish_repeat_count }}{% elif daily_start_task.completed %}{% translate "Повторить задание" %}{% elif completed_count %}{% translate "Продолжить занятия" %}{% else %}{% translate "Начать занятия" %}{% endif %} {% include 'components/icon.html' with name='arrow' %}</a>
+        {% if daily_start_task.kind == 'dictionary-review' %}{% url 'dictionary-practice' as review_url %}{% firstof review_url|add:"?from=today" as destination %}
+        {% else %}{% url 'lesson' daily_start_task.id as destination %}{% endif %}
+        {% if daily_start_task.kind == "dictionary-review" and polish_repeat_count and polish_repeat_count == polish_due_words %}
+          {% translate "Повторить" as review_label %}{% firstof polish_repeat_count|stringformat:"s" as repeat_number %}{% firstof review_label|add:" · "|add:repeat_number as action_label %}
+        {% elif daily_start_task.completed %}{% translate "Повторить задание" as action_label %}
+        {% elif completed_count %}{% translate "Продолжить занятия" as action_label %}
+        {% else %}{% translate "Начать занятия" as action_label %}{% endif %}
+        {% include "partials/today_primary_action.html" with button_class="compact-button daily-action" destination=destination label=action_label description_id="daily-start-title" show_arrow=True only %}
       {% else %}
-        <a class="compact-button daily-action" href="{% url 'course' %}">{% translate "К курсу →" %}</a>
+        {% url 'course' as destination %}{% translate "К курсу →" as action_label %}
+        {% include "partials/today_primary_action.html" with button_class="compact-button daily-action" destination=destination label=action_label only %}
       {% endif %}
       </div>
       {% if not dashboard.available %}<p class="data-notice">{% translate "Прогресс временно недоступен. Уроки по-прежнему можно проходить." %}</p>{% endif %}

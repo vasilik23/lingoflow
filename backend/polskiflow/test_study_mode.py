@@ -152,7 +152,9 @@ class StudyModeTests(TestCase):
                         self.assertNotContains(page, 'name="daily_reminder_enabled"')
                         self.assertNotContains(page, 'name="daily_goal_minutes"')
                         self.assertContains(page, "Дневная цель и напоминания сейчас работают только в польском курсе.")
-                        self.assertContains(self.client.get(reverse("profile")), "<strong>Ada</strong>")
+                        profile = self.client.get(reverse("profile"))
+                        self.assertContains(profile, "<h2>Ada</h2>")
+                        self.assertContains(profile, "data-account-profile-header", count=1)
                     result = self.client.post(settings_url, {
                         "form_action": "account_name", "display_name": " Marta ",
                     })

@@ -587,11 +587,20 @@ def run(args, scratch):
                         ctx = context(course, width=width, theme=theme, locale=locale)
                         try:
                             page = ctx.new_page()
-                            for route in ("home", "learn-hub", "practice-hub", "profile", "system-settings"):
+                            for route in ("home", "learn-hub", "practice-hub", "profile", "learning-history", "system-settings"):
                                 response = page.goto(origin + reverse(route), wait_until="domcontentloaded")
                                 assert response and response.status == 200 and "/login" not in page.url, (course, route)
                                 assert page.locator("main").count() == 1
                                 assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), (course, route, width)
+                                if route == "home":
+                                    assert page.locator("[data-today-course-header]").count() == 1
+                                    action = page.locator("[data-study-today-primary]")
+                                    assert action.count() == 1 and action.get_attribute("href").startswith("/")
+                                if route == "profile":
+                                    assert page.locator("[data-account-profile-header]").count() == 1
+                                if route == "learning-history":
+                                    assert page.locator("main h1").count() == 1
+                                    assert page.locator("main .account-navigation [aria-current=page]").count() == 1
                                 if route == "practice-hub":
                                     nav = page.locator("[data-course-practice-nav]")
                                     expected = ["skills", "words", "reviews"] + (["exam"] if course == "pl" else [])
@@ -600,11 +609,11 @@ def run(args, scratch):
                                     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), (course, route, width, 200)
                                     assert all(a.bounding_box()["height"] >= 44 for a in nav.locator("a").all())
                                     nav.locator('[data-practice-tab="words"]').click()
-                                    assert page.locator('[data-practice-tab="words"][aria-current="page"]').count() == 1
+                                    page.locator('[data-practice-tab="words"][aria-current="page"]').wait_for(state="visible")
                                     page.locator('[data-practice-tab="reviews"]').click()
-                                    assert page.locator('[data-practice-tab="reviews"][aria-current="page"]').count() == 1
+                                    page.locator('[data-practice-tab="reviews"][aria-current="page"]').wait_for(state="visible")
                                     page.locator('[data-practice-tab="skills"]').click()
-                                    assert page.locator('[data-practice-tab="skills"][aria-current="page"]').count() == 1
+                                    page.locator('[data-practice-tab="skills"][aria-current="page"]').wait_for(state="visible")
                                 report["layout"].append({"course": course, "locale": locale,
                                     "width": width, "theme": theme, "route": route, "root_overflow": False})
                         finally:

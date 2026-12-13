@@ -1253,9 +1253,10 @@ def profile(request: HttpRequest, section: str = "profile") -> HttpResponse:
         if section == "profile" and request.method == "GET":
             if request.GET.get("spanish_level_saved") == "1" and web_course == "es":
                 return _no_store(redirect(reverse("system-settings") + "?spanish_level_saved=1#spanish-level-setting"))
-            return _no_store(render(request, "study_account_profile.html", {
+            return _no_store(render(request, "profile.html", {
                 "profile_course_level": spanish_level_preference(request) if web_course == "es" else "",
                 "profile_display_name": load_profile_display_name(request.supabase_access_token, request.supabase_user.id),
+                "profile_email": request.supabase_user.email,
             }))
 
         is_spanish = web_course == "es"
@@ -1421,6 +1422,9 @@ def profile(request: HttpRequest, section: str = "profile") -> HttpResponse:
         {
             "dashboard": dashboard,
             "email": request.supabase_user.email or "Email не указан",
+            "profile_display_name": dashboard.display_name,
+            "profile_email": request.supabase_user.email,
+            "profile_course_level": dashboard.level,
             "profile_levels": PROFILE_LEVELS,
             "daily_goal_minutes_options": DAILY_GOAL_MINUTES,
             "profile_form": profile_form,

@@ -4,9 +4,7 @@
 {% block page_styles %}<link rel="stylesheet" href="{% static 'polskiflow/history-progress.css' %}?shell={{ pwa_shell_version }}">{% endblock %}
 {% block content %}
 <div class="history-screen compact-history">
-  {% translate "Прогресс и история" as page_title %}
-  {% include "partials/practice_screen_header.html" with title=page_title icon="chart" only %}
-  {% include "partials/account_navigation.html" with active="progress" %}
+  {% include "partials/account_progress_header.html" %}
   {% include "partials/study_course_badge.html" with level=study_mode.selected.level_range %}
   <section class="history-journal" aria-labelledby="spanish-history-title">
     <h2 id="spanish-history-title">{% translate "Завершённые занятия" %}</h2>
