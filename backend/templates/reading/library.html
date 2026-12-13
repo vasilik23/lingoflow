@@ -4,8 +4,8 @@
 {% block content %}
 <div class="materials-screen">
   {% translate "Читай по-польски" as page_title %}
-  {% include "partials/practice_screen_header.html" with title=page_title icon="reading" level_settings=True %}
   {% include "partials/learn_navigation.html" with active="reading" %}
+  {% include "partials/course_reading_header.html" with title=page_title level_settings=True %}
   <a class="card materials-row news-entry" href="{% url 'news-library' %}">
     <span class="materials-icon" aria-hidden="true">{% include "components/icon.html" with name="news" %}</span>
     <span><strong>{% translate "Новости на польском" %}</strong><small>{% translate "Свежие заголовки из польских RSS по разным темам." %}</small></span>

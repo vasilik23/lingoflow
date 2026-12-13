@@ -3,20 +3,8 @@
 {% if not study_state.unavailable %}
   {% with lesson=learn_next %}
     {% if lesson %}
-      <section class="card study-today-card spanish-learn-focus" aria-labelledby="spanish-learn-next-title">
-        <div class="study-feature-heading">
-          <span class="task-icon" aria-hidden="true">{% include 'components/icon.html' with name='book' %}</span>
-          <div class="daily-copy">
-            <p class="eyebrow">{{ study_mode.copy.next_lesson }} · {{ lesson.level }}</p>
-            <h2 id="spanish-learn-next-title">{{ lesson.title }}</h2>
-            <p class="muted">{{ lesson.summary }}</p>
-          </div>
-        </div>
-        <a class="compact-button" href="{{ lesson.continue_url|default:lesson.url }}" aria-describedby="spanish-learn-next-title" data-spanish-learn-next>
-          {% if lesson.progress_started %}{{ study_mode.copy.continue }}{% else %}{{ study_mode.copy.start }}{% endif %}
-          {% include 'components/icon.html' with name='arrow' %}
-        </a>
-      </section>
+      {% if lesson.progress_started %}{% firstof study_mode.copy.continue as resume_action %}{% else %}{% firstof study_mode.copy.start as resume_action %}{% endif %}
+      {% include "partials/course_resume_card.html" with heading_id="spanish-learn-next-title" lesson_title=lesson.title qualifier=lesson.level description=lesson.summary action=resume_action destination=lesson.continue_url|default:lesson.url is_spanish=True only %}
     {% elif not study_state.next_lesson %}
       <section class="card spanish-learn-focus" aria-labelledby="spanish-learn-done-title">
         <h2 id="spanish-learn-done-title">{% if study_state.preferred_level %}{{ study_mode.copy.level_done }}{% else %}{{ study_mode.copy.all_done }}{% endif %}</h2>

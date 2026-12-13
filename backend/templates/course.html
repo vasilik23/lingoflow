@@ -11,15 +11,11 @@
   {% include "partials/practice_screen_header.html" with title=course_title eyebrow=level_label level=selected_level icon="book" secondary_url=practice_url secondary_label=practice_label level_settings=True %}
   {% include "partials/learn_navigation.html" with active="course" %}
   {% if course_resume %}
-    <a class="complete-next course-resume" href="{% url 'lesson' course_resume.lesson.id %}" data-course-resume>
-      <span class="complete-next-icon" aria-hidden="true">{% include "components/task_icon.html" with kind=course_resume.lesson.kind only %}</span>
-      <span class="complete-next-copy">
-        <small>{% translate "Следующий урок темы" %} · {{ course_resume.topic|ui_text }}</small>
-        <strong>{{ course_resume.lesson.title|ui_text }}</strong>
-        <small>{{ course_resume.lesson.minutes|ui_text }} {% translate "мин" %}</small>
-      </span>
-      <span aria-hidden="true">{% include "components/icon.html" with name="chevron" %}</span>
-    </a>
+    {% url 'lesson' course_resume.lesson.id as destination %}
+    {% translate "Продолжить" as resume_action %}
+    {% translate "мин" as minutes_label %}
+    {% firstof course_resume.lesson.minutes|ui_text|stringformat:"s"|add:" "|add:minutes_label as duration %}
+    {% include "partials/course_resume_card.html" with heading_id="polish-learn-next-title" lesson_title=course_resume.lesson.title|ui_text qualifier=course_resume.topic|ui_text description=duration action=resume_action destination=destination is_polish=True only %}
   {% endif %}
   {% if diagnostic_level_applied %}
     <p class="save-success" role="status">{% translate "Уровень" %} {{ selected_level|ui_text }} {% translate "сохранён в профиле. Курс и библиотека теперь открываются с него." %}</p>
