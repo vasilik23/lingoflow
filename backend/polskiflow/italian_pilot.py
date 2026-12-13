@@ -141,6 +141,16 @@ _TOPIC_GOALS = {
         "Znajdź wolną pralkę i zapytaj, ile trwa program.",
         "Find a free washer and ask how long the programme takes.",
     ),
+    "family": (
+        "Спросить о братьях и сёстрах и назвать возраст.",
+        "Zapytaj o rodzeństwo i podaj wiek.",
+        "Ask about siblings and say how old someone is.",
+    ),
+    "library": (
+        "Взять книгу в библиотеке и узнать срок возврата.",
+        "Wypożycz książkę i zapytaj o termin zwrotu.",
+        "Borrow a book and check the due date.",
+    ),
     "meeting-friends": (
         "Пригласить друга и договориться, где встретиться.",
         "Zaproś znajomego i ustal miejsce spotkania.",
