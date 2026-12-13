@@ -6,11 +6,11 @@ _CATEGORIES = (
     ("food", ("Еда и покупки", "Jedzenie i zakupy", "Food and shopping"),
      ("cafe", "market", "clothes-shop", "restaurant", "supermarket")),
     ("travel", ("Город и транспорт", "Miasto i transport", "City and transport"),
-     ("station", "directions", "hotel", "museum", "city-bus", "airport")),
+     ("station", "directions", "hotel", "museum", "city-bus", "airport", "lost-found")),
     ("health", ("Здоровье и уход", "Zdrowie i pielęgnacja", "Health and personal care"),
      ("doctor", "pharmacy", "appointment")),
     ("services", ("Дом и услуги", "Dom i usługi", "Home and services"),
-     ("post-office", "home-repair", "laundromat", "library")),
+     ("post-office", "home-repair", "laundromat", "library", "wifi")),
 )
 _OTHER = ("other", ("Другие темы", "Inne tematy", "Other topics"))
 _CATEGORY_FOR = {topic: key for key, _, topics in _CATEGORIES for topic in topics}

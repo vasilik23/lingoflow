@@ -343,7 +343,7 @@ def run(args, scratch):
                                 fits()
                             if name == "practice-hub":
                                 topics = page.locator("main [data-package-topic]")
-                                assert topics.count() == 25
+                                assert topics.count() == 27
                                 page.locator("main [data-package-category=food] > summary").press("Enter")
                                 topic = topics.locator('xpath=self::details[@data-package-topic="cafe"]')
                                 topic.locator("summary").press("Enter")
@@ -436,7 +436,7 @@ def run(args, scratch):
                         tabs.locator('[data-course-tab="reading"]').click()
                         assert page.url == origin + library
                         assert tabs.locator('[data-course-tab="reading"]').get_attribute("aria-current") == "page"
-                        assert page.locator("a[data-package-topic]").count() == 25
+                        assert page.locator("a[data-package-topic]").count() == 27
                         page.locator("[data-package-category=food] > summary").click()
                         page.locator('a#package-topic-cafe[href*="reading-menu"]').click()
                         assert "origin=library" in page.url
@@ -478,6 +478,8 @@ def run(args, scratch):
                             ("laundromat", "laundromat-listening", "30", "laundromat-phrase"),
                             ("family", "family-listening", "19", "family-phrase"),
                             ("library", "library-listening", "venerdì", "library-phrase"),
+                            ("lost-found", "lost-found-listening", "nera", "lost-found-phrase"),
+                            ("wifi", "wifi-listening", "ospiti", "wifi-phrase"),
                         ):
                             page.goto(origin + reverse("practice-hub") + f"?topic={topic}")
                             page.locator(f'#package-topic-{topic} a[href*="{listening}"]').click()

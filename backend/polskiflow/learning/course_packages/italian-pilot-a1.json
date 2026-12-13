@@ -1305,6 +1305,144 @@
             "lesson_id": "library-reading"
           }
         ]
+      },
+      {
+        "id": "lost-found",
+        "title": {
+          "ru": "В бюро находок",
+          "pl": "W biurze rzeczy znalezionych",
+          "en": "At lost and found"
+        },
+        "activities": [
+          {
+            "activity_id": "lost-found-reading",
+            "source_id": "lost-found-reading",
+            "kind": "lesson",
+            "title": {
+              "ru": "Прочитай, что потеряла Марта",
+              "pl": "Przeczytaj, co zgubiła Marta",
+              "en": "Read what Marta lost"
+            },
+            "mode": "quiz"
+          },
+          {
+            "activity_id": "lost-found-listening",
+            "source_id": "lost-found-listening",
+            "kind": "listening_gap",
+            "title": {
+              "ru": "Услышь, какого цвета сумка",
+              "pl": "Posłuchaj, jakiego koloru jest torba",
+              "en": "Listen for the bag’s colour"
+            },
+            "lesson_id": "lost-found-reading",
+            "audio": {
+              "normal": "polskiflow/audio/italian/a1/lost-found-normal.mp3",
+              "slow": "polskiflow/audio/italian/a1/lost-found-slow.mp3"
+            }
+          },
+          {
+            "activity_id": "lost-found-phrase",
+            "source_id": "lost-found-phrase",
+            "kind": "phrase_builder",
+            "title": {
+              "ru": "Скажи, что потерял сумку",
+              "pl": "Powiedz, że torba zaginęła",
+              "en": "Say that you lost your bag"
+            },
+            "lesson_id": "lost-found-reading"
+          },
+          {
+            "activity_id": "lost-found-writing",
+            "source_id": "lost-found-writing",
+            "kind": "lesson",
+            "title": {
+              "ru": "Спроси, где бюро находок",
+              "pl": "Zapytaj, gdzie jest biuro rzeczy znalezionych",
+              "en": "Ask where lost and found is"
+            },
+            "mode": "quiz"
+          },
+          {
+            "activity_id": "lost-found-dialogue",
+            "source_id": "lost-found-dialogue",
+            "kind": "roleplay",
+            "title": {
+              "ru": "Сообщи о пропаже сумки",
+              "pl": "Zgłoś zagubienie torby",
+              "en": "Report a missing bag"
+            },
+            "lesson_id": "lost-found-reading"
+          }
+        ]
+      },
+      {
+        "id": "wifi",
+        "title": {
+          "ru": "Подключение к Wi-Fi",
+          "pl": "Łączenie z Wi-Fi",
+          "en": "Connecting to Wi-Fi"
+        },
+        "activities": [
+          {
+            "activity_id": "wifi-reading",
+            "source_id": "wifi-reading",
+            "kind": "lesson",
+            "title": {
+              "ru": "Прочитай, где Лука ищет Wi-Fi",
+              "pl": "Przeczytaj, gdzie Luca szuka Wi-Fi",
+              "en": "Read where Luca looks for Wi-Fi"
+            },
+            "mode": "quiz"
+          },
+          {
+            "activity_id": "wifi-listening",
+            "source_id": "wifi-listening",
+            "kind": "listening_gap",
+            "title": {
+              "ru": "Услышь название сети",
+              "pl": "Posłuchaj nazwy sieci",
+              "en": "Listen for the network name"
+            },
+            "lesson_id": "wifi-reading",
+            "audio": {
+              "normal": "polskiflow/audio/italian/a1/wifi-normal.mp3",
+              "slow": "polskiflow/audio/italian/a1/wifi-slow.mp3"
+            }
+          },
+          {
+            "activity_id": "wifi-phrase",
+            "source_id": "wifi-phrase",
+            "kind": "phrase_builder",
+            "title": {
+              "ru": "Попроси пароль от Wi-Fi",
+              "pl": "Poproś o hasło do Wi-Fi",
+              "en": "Ask for the Wi-Fi password"
+            },
+            "lesson_id": "wifi-reading"
+          },
+          {
+            "activity_id": "wifi-writing",
+            "source_id": "wifi-writing",
+            "kind": "lesson",
+            "title": {
+              "ru": "Скажи, что Wi-Fi не работает",
+              "pl": "Powiedz, że Wi-Fi nie działa",
+              "en": "Say the Wi-Fi isn’t working"
+            },
+            "mode": "quiz"
+          },
+          {
+            "activity_id": "wifi-dialogue",
+            "source_id": "wifi-dialogue",
+            "kind": "roleplay",
+            "title": {
+              "ru": "Попроси помочь с Wi-Fi",
+              "pl": "Poproś o pomoc z Wi-Fi",
+              "en": "Ask for help with Wi-Fi"
+            },
+            "lesson_id": "wifi-reading"
+          }
+        ]
       }]
     }]
   },
@@ -2593,6 +2731,142 @@
         "pl": "Na przykład: Quando devo restituire il libro?",
         "en": "For example: Quando devo restituire il libro?"
       }
+    },
+    "lost-found-reading": {
+      "paragraphs": [
+        "Marta è alla stazione. Cerca il telefono nella tasca: è lì. Ma non trova la sua borsa nera.",
+        "Chiede aiuto a un addetto. La borsa era vicino alla biglietteria."
+      ],
+      "prompt": {
+        "ru": "Что потеряла Марта? Ответь по-итальянски.",
+        "pl": "Co zgubiła Marta? Odpowiedz po włosku.",
+        "en": "What did Marta lose? Answer in Italian."
+      },
+      "answers": [
+        "la borsa",
+        "la sua borsa",
+        "una borsa",
+        "borsa",
+        "la borsa nera",
+        "una borsa nera",
+        "la sua borsa nera",
+        "ha perso la borsa"
+      ],
+      "explanation": {
+        "ru": "Телефон у Марты в кармане. Пропала сумка (la borsa).",
+        "pl": "Telefon Marty jest w kieszeni. Zginęła torba (la borsa).",
+        "en": "Marta’s phone is in her pocket. Her bag is missing."
+      }
+    },
+    "lost-found-listening": {
+      "prompt": {
+        "ru": "Послушай и впиши пропущенное слово.",
+        "pl": "Posłuchaj i wpisz brakujące słowo.",
+        "en": "Listen and type the missing word."
+      },
+      "gap": [
+        "La mia borsa è ",
+        "."
+      ],
+      "answers": [
+        "nera"
+      ],
+      "retry": {
+        "ru": "Попробуй медленную запись.",
+        "pl": "Spróbuj wolniejszego nagrania.",
+        "en": "Try the slower recording."
+      },
+      "explanation": {
+        "ru": "La mia borsa è nera. Моя сумка чёрная.",
+        "pl": "La mia borsa è nera. Moja torba jest czarna.",
+        "en": "La mia borsa è nera. My bag is black."
+      }
+    },
+    "lost-found-writing": {
+      "prompt": {
+        "ru": "Спроси по-итальянски: «Где бюро находок?»",
+        "pl": "Zapytaj po włosku: „Gdzie jest biuro rzeczy znalezionych?”",
+        "en": "Ask in Italian: “Where is lost and found?”"
+      },
+      "answers": [
+        "Dov’è l’ufficio oggetti smarriti?",
+        "Dove si trova l’ufficio oggetti smarriti?",
+        "Dov’è l’ufficio degli oggetti smarriti?",
+        "Dove si trova l’ufficio degli oggetti smarriti?"
+      ],
+      "explanation": {
+        "ru": "Например: Dov’è l’ufficio oggetti smarriti?",
+        "pl": "Na przykład: Dov’è l’ufficio oggetti smarriti?",
+        "en": "For example: Dov’è l’ufficio oggetti smarriti?"
+      }
+    },
+    "wifi-reading": {
+      "paragraphs": [
+        "Luca è in un hotel. Vuole mandare un messaggio, ma il Wi-Fi non funziona.",
+        "Va alla reception e chiede la password. La receptionist gli indica un cartello con il nome della rete."
+      ],
+      "prompt": {
+        "ru": "Где Лука ищет Wi-Fi? Ответь по-итальянски.",
+        "pl": "Gdzie Luca szuka Wi-Fi? Odpowiedz po włosku.",
+        "en": "Where does Luca look for Wi-Fi? Answer in Italian."
+      },
+      "answers": [
+        "in un hotel",
+        "in hotel",
+        "all’hotel",
+        "nell’hotel",
+        "un hotel",
+        "hotel",
+        "in albergo",
+        "in un albergo"
+      ],
+      "explanation": {
+        "ru": "Лука в гостинице (in un hotel).",
+        "pl": "Luca jest w hotelu (in un hotel).",
+        "en": "Luca is at a hotel."
+      }
+    },
+    "wifi-listening": {
+      "prompt": {
+        "ru": "Послушай и впиши пропущенное слово.",
+        "pl": "Posłuchaj i wpisz brakujące słowo.",
+        "en": "Listen and type the missing word."
+      },
+      "gap": [
+        "La rete si chiama ",
+        "."
+      ],
+      "answers": [
+        "Ospiti"
+      ],
+      "retry": {
+        "ru": "Попробуй медленную запись.",
+        "pl": "Spróbuj wolniejszego nagrania.",
+        "en": "Try the slower recording."
+      },
+      "explanation": {
+        "ru": "La rete si chiama Ospiti. Сеть называется Ospiti («гости»).",
+        "pl": "La rete si chiama Ospiti. Sieć nazywa się Ospiti („goście”).",
+        "en": "La rete si chiama Ospiti. The network is called Ospiti (“guests”)."
+      }
+    },
+    "wifi-writing": {
+      "prompt": {
+        "ru": "Скажи по-итальянски: «Wi-Fi не работает».",
+        "pl": "Powiedz po włosku: „Wi-Fi nie działa”.",
+        "en": "Say in Italian: “The Wi-Fi isn’t working.”"
+      },
+      "answers": [
+        "Il Wi-Fi non funziona.",
+        "Il WiFi non funziona.",
+        "Non funziona il Wi-Fi.",
+        "Non funziona il WiFi."
+      ],
+      "explanation": {
+        "ru": "Например: Il Wi-Fi non funziona.",
+        "pl": "Na przykład: Il Wi-Fi non funziona.",
+        "en": "For example: Il Wi-Fi non funziona."
+      }
     }
   },
   "web_order": {
@@ -3112,6 +3386,60 @@
         "ru": "Posso prendere questo libro in prestito? In prestito означает «на время, с возвратом».",
         "pl": "Posso prendere questo libro in prestito? In prestito znaczy „na wypożyczenie”.",
         "en": "Posso prendere questo libro in prestito? In prestito means “on loan”."
+      }
+    },
+    "lost-found-phrase": {
+      "prompt": {
+        "ru": "Собери фразу: «Я потерял(а) свою сумку».",
+        "pl": "Ułóż zdanie: „Zgubiłem/am swoją torbę”.",
+        "en": "Build the sentence: “I lost my bag.”"
+      },
+      "parts": [
+        "mia borsa.",
+        "Ho perso",
+        "la"
+      ],
+      "order": [
+        1,
+        2,
+        0
+      ],
+      "retry": {
+        "ru": "Начни с: Ho perso",
+        "pl": "Zacznij od: Ho perso",
+        "en": "Start with: Ho perso"
+      },
+      "explanation": {
+        "ru": "Ho perso la mia borsa. Ho perso значит «я потерял(а)».",
+        "pl": "Ho perso la mia borsa. Ho perso znaczy „zgubiłem/am”.",
+        "en": "Ho perso la mia borsa. Ho perso means “I lost”."
+      }
+    },
+    "wifi-phrase": {
+      "prompt": {
+        "ru": "Собери фразу: «Какой пароль от Wi-Fi?»",
+        "pl": "Ułóż zdanie: „Jakie jest hasło do Wi-Fi?”",
+        "en": "Build the sentence: “What’s the Wi-Fi password?”"
+      },
+      "parts": [
+        "del Wi-Fi?",
+        "Qual è",
+        "la password"
+      ],
+      "order": [
+        1,
+        2,
+        0
+      ],
+      "retry": {
+        "ru": "Начни с: Qual è",
+        "pl": "Zacznij od: Qual è",
+        "en": "Start with: Qual è"
+      },
+      "explanation": {
+        "ru": "Qual è la password del Wi-Fi? Qual è…? помогает спросить, какой именно пароль или какое название.",
+        "pl": "Qual è la password del Wi-Fi? Qual è…? pozwala zapytać o konkretne hasło lub nazwę.",
+        "en": "Qual è la password del Wi-Fi? Use Qual è…? to ask for a specific password or name."
       }
     }
   },
@@ -4362,6 +4690,130 @@
           "ru": "Ты взял книгу и узнал, когда её вернуть.",
           "pl": "Udało ci się wypożyczyć książkę i ustalić termin zwrotu.",
           "en": "You borrowed the book and checked the due date."
+        }
+      }
+    },
+    "lost-found-dialogue": {
+      "prompt": {
+        "ru": "Скажи сотруднику, что потерял(а) сумку. Спроси, где бюро находок.",
+        "pl": "Powiedz pracownikowi, że torba zaginęła. Zapytaj o biuro rzeczy znalezionych.",
+        "en": "Tell the station employee you lost your bag. Ask where lost and found is."
+      },
+      "nodes": {
+        "start": {
+          "line": "Buongiorno, posso aiutarla?",
+          "choices": [
+            {
+              "label": "Ho perso la mia borsa.",
+              "target": "followup"
+            },
+            {
+              "label": "Vorrei un biglietto per Roma.",
+              "target": "miss-first"
+            }
+          ]
+        },
+        "followup": {
+          "line": "Mi dispiace. Può chiedere all’ufficio oggetti smarriti.",
+          "choices": [
+            {
+              "label": "Dov’è il bar?",
+              "target": "miss-second"
+            },
+            {
+              "label": "Dov’è l’ufficio oggetti smarriti?",
+              "target": "done"
+            }
+          ]
+        },
+        "miss-first": {
+          "line": "La biglietteria è qui di fronte.",
+          "choices": [],
+          "result": "miss"
+        },
+        "miss-second": {
+          "line": "Il bar è al primo piano.",
+          "choices": [],
+          "result": "miss"
+        },
+        "done": {
+          "line": "È al piano terra, accanto all’uscita.",
+          "choices": [],
+          "result": "success"
+        }
+      },
+      "results": {
+        "miss": {
+          "ru": "Попробуй так: Ho perso la mia borsa. Dov’è l’ufficio oggetti smarriti?",
+          "pl": "Spróbuj tak: Ho perso la mia borsa. Dov’è l’ufficio oggetti smarriti?",
+          "en": "Try this: Ho perso la mia borsa. Dov’è l’ufficio oggetti smarriti?"
+        },
+        "success": {
+          "ru": "Ты сообщил(а) о пропаже и узнал(а), куда обратиться.",
+          "pl": "Wiesz, gdzie zgłosić zagubienie torby.",
+          "en": "You reported the missing bag and found out where to go."
+        }
+      }
+    },
+    "wifi-dialogue": {
+      "prompt": {
+        "ru": "Попроси пароль. Представь, что ввёл его, но Wi-Fi всё равно не работает. Скажи об этом.",
+        "pl": "Poproś o hasło. Wyobraź sobie, że po wpisaniu hasła Wi-Fi nadal nie działa. Powiedz o tym.",
+        "en": "Ask for the password. Imagine you entered it but the Wi-Fi still isn’t working. Tell the receptionist."
+      },
+      "nodes": {
+        "start": {
+          "line": "Buongiorno, come posso aiutarla?",
+          "choices": [
+            {
+              "label": "Qual è la password del Wi-Fi?",
+              "target": "followup"
+            },
+            {
+              "label": "A che ora è la colazione?",
+              "target": "miss-first"
+            }
+          ]
+        },
+        "followup": {
+          "line": "La password è scritta sul cartello.",
+          "choices": [
+            {
+              "label": "Grazie, adesso funziona.",
+              "target": "miss-second"
+            },
+            {
+              "label": "Il Wi-Fi non funziona.",
+              "target": "done"
+            }
+          ]
+        },
+        "miss-first": {
+          "line": "La colazione è dalle sette alle dieci.",
+          "choices": [],
+          "result": "miss"
+        },
+        "miss-second": {
+          "line": "Prego!",
+          "choices": [],
+          "result": "miss"
+        },
+        "done": {
+          "line": "Provi a scegliere la rete Ospiti.",
+          "choices": [],
+          "result": "success"
+        }
+      },
+      "results": {
+        "miss": {
+          "ru": "Попробуй так: Qual è la password del Wi-Fi? Il Wi-Fi non funziona.",
+          "pl": "Spróbuj tak: Qual è la password del Wi-Fi? Il Wi-Fi non funziona.",
+          "en": "Try this: Qual è la password del Wi-Fi? Il Wi-Fi non funziona."
+        },
+        "success": {
+          "ru": "Ты попросил(а) пароль и уточнил(а), что подключение не работает.",
+          "pl": "Udało ci się poprosić o hasło i zgłosić problem z połączeniem.",
+          "en": "You asked for the password and reported the connection problem."
         }
       }
     }

@@ -123,6 +123,16 @@ PHRASES = {
         "Masz rodzeństwo?",
         "Do you have any brothers or sisters?",
     )),
+    "lost-found-phrase": PhraseCard("Ho perso la mia borsa.", (
+        "Я потерял(а) свою сумку.",
+        "Zgubiłem/am swoją torbę.",
+        "I lost my bag.",
+    )),
+    "wifi-phrase": PhraseCard("Qual è la password del Wi-Fi?", (
+        "Какой пароль от Wi-Fi?",
+        "Jakie jest hasło do Wi-Fi?",
+        "What’s the Wi-Fi password?",
+    )),
     "library-phrase": PhraseCard("Posso prendere questo libro in prestito?", (
         "Можно взять эту книгу?",
         "Czy mogę wypożyczyć tę książkę?",
