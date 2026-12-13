@@ -51,7 +51,7 @@ from polskiflow.content import course_topics, tasks
 from polskiflow.study_languages import study_languages_context
 from polskiflow import study_mode
 from polskiflow.dictionary_store import load_personal_words
-from polskiflow.italian_pilot import ITALIAN_PILOT_ID, clear_italian_web, italian_pilot_allowed, select_italian_web
+from polskiflow.italian_pilot import ITALIAN_PILOT_ID, clear_italian_web, italian_pilot_allowed, italian_public_entry_enabled, select_italian_web
 from polskiflow.lesson_draft_store import load_latest_lesson_draft
 from polskiflow.lesson_bookmark_store import load_lesson_bookmarks
 from polskiflow.domain.auth_rate_limit import consume_auth_attempt
@@ -605,6 +605,14 @@ def _spanish_study_destination(next_url: str) -> bool:
     return path == reverse("spanish-guest-demo") or any(path == reverse(lesson.route) for lesson in LESSONS)
 
 
+def _italian_start_url():
+    return reverse("study-language-preferences") + "?start=italian"
+
+
+def _italian_study_destination(next_url):
+    return next_url == _italian_start_url() or next_url == reverse("italian-guest-demo")
+
+
 def _signup_confirmation_url(request: HttpRequest, destination: str) -> str:
     """Use the same safe, canonical entry link for first and repeat messages."""
     query = urlencode({"next": destination})
@@ -621,11 +629,15 @@ def _signed_in_destination(next_url: str, user: SupabaseUser) -> str:
 
 @require_http_methods(["GET", "POST"])
 def login_view(request: HttpRequest) -> HttpResponse:
-    if request.supabase_user is not None:
-        return redirect("home")
-
     next_url = _safe_next(request)
+    italian_start = italian_public_entry_enabled() and _italian_study_destination(next_url)
+    if request.supabase_user is not None:
+        return redirect(_italian_start_url() if italian_start else "home")
+    if italian_start:
+        next_url = _italian_start_url()
     context = {"mode": "login", "next": next_url, "confirmation_next": next_url}
+    if italian_start:
+        context["guest_demo_url"] = reverse("italian-guest-demo")
     if settings.SPANISH_CAFE_PILOT_OPEN_TO_LEARNERS and _spanish_study_destination(next_url):
         context["guest_demo_url"] = reverse("spanish-guest-demo")
     if request.method == "POST":
@@ -660,18 +672,25 @@ def register_view(request: HttpRequest) -> HttpResponse:
     destination = next_url if next_url != "/" else reverse("onboarding")
     context = {"mode": "register", "next": next_url}
     language = "pl"
+    available = study_mode.available_codes()
+    italian_signup = italian_public_entry_enabled()
+    registration_codes = available | ({ITALIAN_PILOT_ID} if italian_signup else set())
     if study_mode.enabled():
-        suggested = "es" if _spanish_study_destination(next_url) else "pl"
+        suggested = (ITALIAN_PILOT_ID if italian_signup and _italian_study_destination(next_url)
+                     else "es" if _spanish_study_destination(next_url) else "pl")
         language = request.POST.get("study_language", suggested) if request.method == "POST" else suggested
-        if request.method != "POST" and language not in study_mode.available_codes():
+        if request.method != "POST" and language not in registration_codes:
             language = "pl"
-        context["study_choice"] = study_mode.preference_context(request, selected=language)
-        context["spanish_guest_available"] = "es" in study_mode.available_codes()
-        if language == "es" and context["spanish_guest_available"]:
+        context["study_choice"] = study_mode.preference_context(request, selected=language, signup=True)
+        context["spanish_guest_available"] = "es" in available
+        context["italian_guest_available"] = italian_signup
+        if language == ITALIAN_PILOT_ID and italian_signup:
+            context["guest_demo_url"] = reverse("italian-guest-demo")
+            destination = _italian_start_url()
+        elif language == "es" and "es" in available:
             context["guest_demo_url"] = reverse("spanish-guest-demo")
-        if language != "pl" and language in study_mode.available_codes():
             destination = next_url if suggested == "es" else reverse("home")
-        elif suggested == "es":
+        elif suggested != "pl" or _italian_study_destination(next_url):
             destination = reverse("onboarding")
     if request.method == "POST":
         email = request.POST.get("email", "").strip()
@@ -681,14 +700,14 @@ def register_view(request: HttpRequest) -> HttpResponse:
             context["error"] = "Укажите email и пароль"
         elif error := password_error(password):
             context["error"] = error
-        elif study_mode.enabled() and language not in study_mode.available_codes():
+        elif study_mode.enabled() and language not in registration_codes:
             context["error"] = context["study_choice"]["copy"]["invalid"]
         elif not (rate := consume_auth_attempt(request, "register", email))[0]:
             return _auth_rate_limit_response(request, context, "auth/form.html", rate[1])
         else:
             try:
                 welcome_login = _signup_confirmation_url(request, destination)
-                options = {"study_language": language} if study_mode.enabled() else {}
+                options = {"study_language": "pl" if language == ITALIAN_PILOT_ID else language} if study_mode.enabled() else {}
                 session = sign_up(
                     email, password, email_redirect_to=welcome_login, **options
                 )
@@ -703,6 +722,9 @@ def register_view(request: HttpRequest) -> HttpResponse:
                     context["confirmation_next"] = destination
                 else:
                     response = redirect(destination)
+                    if language == ITALIAN_PILOT_ID and italian_pilot_allowed(session.user):
+                        response = redirect("home")
+                        select_italian_web(response, session.user)
                     set_auth_cookies(response, session)
                     return response
     return render(request, "auth/form.html", context)
@@ -1073,7 +1095,8 @@ def study_languages(request: HttpRequest) -> HttpResponse:
 def study_language_preferences(request: HttpRequest) -> HttpResponse:
     if not study_mode.enabled():
         raise Http404
-    context = study_mode.preference_context(request, web=True)
+    italian_start = request.GET.get("start") == "italian" and italian_pilot_allowed(request.supabase_user)
+    context = study_mode.preference_context(request, web=True, selected=ITALIAN_PILOT_ID if italian_start else None)
     status = 200
     if request.method == "POST":
         language = request.POST.get("study_language")
@@ -1098,6 +1121,7 @@ def study_language_preferences(request: HttpRequest) -> HttpResponse:
                 return _no_store(response)
     return _no_store(render(request, "study_language_preferences.html", {
         "study_choice": context,
+        "italian_first_start": italian_start,
     }, status=status))
 
 

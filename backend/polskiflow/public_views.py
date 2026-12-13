@@ -3,6 +3,7 @@ from urllib.parse import urlencode
 
 from django.conf import settings
 from django.core import signing
+from django.http import Http404
 from django.shortcuts import redirect, render
 from django.urls import reverse
 from django.views.decorators.http import require_http_methods
@@ -10,6 +11,7 @@ from django.views.i18n import set_language
 
 from polskiflow.content import lesson_navigation
 from polskiflow.domain.lesson_feedback_hint import feedback_hint
+from polskiflow.italian_pilot import italian_public_entry_enabled, italian_web_selected
 from polskiflow.domain.public_demo import DEMO_SALT, checked_answer, demo_version
 from polskiflow.public_demo_store import DEMO_LESSONS, load_demo_lesson
 from polskiflow.public_mission import meeting_mission, meeting_mission_copy
@@ -131,18 +133,27 @@ def public_about(request):
 def public_intro(request):
     sample = load_demo_lesson('A2')
     spanish_open = settings.SPANISH_CAFE_PILOT_OPEN_TO_LEARNERS
+    italian_open = italian_public_entry_enabled()
     course_intro = None
-    if spanish_open:
-        copy = COURSE_INTRO[interface_language()]
+    if spanish_open or italian_open:
+        locale = interface_language()
+        copy = COURSE_INTRO[locale]
+        courses = [("pl", "A1–C2", "public-demo")]
+        if spanish_open:
+            courses.append(("es", "A1–B2", "spanish-guest-demo"))
+        if italian_open:
+            pilot_level = {"ru": "A1 · ранний доступ", "pl": "A1 · wczesny dostęp", "en": "A1 · early access"}[locale]
+            courses.append(("it", pilot_level, "italian-guest-demo"))
+        italian_action = {"ru": "Попробовать итальянский · A1", "pl": "Wypróbuj włoski · A1",
+                          "en": "Try Italian · A1"}[locale]
+        heading = {"ru": "Языки для реальных ситуаций", "pl": "Języki w codziennych sytuacjach",
+                   "en": "Languages for real-life situations"}[locale] if italian_open else copy["heading"]
         course_intro = {
-            **copy,
+            **copy, "heading": heading,
             "courses": [
                 {"code": code, "name": copy[code], "level": level, "route": route,
-                 "description": copy[f"{code}_body"], "action": copy[f"{code}_trial"]}
-                for code, level, route in (
-                    ("pl", "A1–C2", "public-demo"),
-                    ("es", "A1–B2", "spanish-guest-demo"),
-                )
+                 "description": copy[f"{code}_body"], "action": italian_action if code == "it" else copy[f"{code}_trial"]}
+                for code, level, route in courses
             ],
         }
     return _private(render(request, 'public_intro.html', {
@@ -150,6 +161,39 @@ def public_intro(request):
         'mission': meeting_mission_copy(request),
         'course_intro': course_intro,
         'intro_quiz': INTRO_MINI_QUIZ.get(interface_language(), INTRO_MINI_QUIZ["ru"]),
+    }))
+
+
+_ITALIAN_DEMO_COPY = {
+    "ru": ("В итальянском кафе", "Как вежливо заказать кофе?", "Верно! Un caffè, per favore — «Один кофе, пожалуйста».",
+           "Не совсем. Попробуй найти фразу, в которой есть и кофе, и «пожалуйста».",
+           "Демо не сохраняет ответы. В аккаунте можно пройти первый полный урок и продолжить с сохранённого места."),
+    "pl": ("We włoskiej kawiarni", "Jak uprzejmie zamówić kawę?", "Dobrze! Un caffè, per favore to „Poproszę kawę”.",
+           "Niezupełnie. Poszukaj zdania, w którym jest i kawa, i prośba.",
+           "Wersja próbna nie zapisuje odpowiedzi. Po założeniu konta możesz przejść pełną lekcję i zapisać postęp."),
+    "en": ("At an Italian café", "How do you politely order a coffee?",
+           "Correct! Un caffè, per favore means “A coffee, please”.",
+           "Not quite. Look for the phrase that says both “coffee” and “please”.",
+           "The demo does not save answers. Create an account to take the full lesson and keep your progress."),
+}
+
+
+@require_http_methods(["GET", "HEAD", "POST"])
+def italian_guest_demo(request):
+    if not italian_public_entry_enabled():
+        raise Http404
+    title, prompt, correct, retry, note = _ITALIAN_DEMO_COPY[interface_language()]
+    choices = (("thanks", "Grazie, arrivederci."), ("coffee", "Un caffè, per favore."),
+               ("location", "Dov’è la stazione?"))
+    answer = request.POST.get("answer", "")
+    finished = request.method == "POST" and answer == "coffee"
+    feedback = correct if finished else retry if request.method == "POST" else ""
+    start = reverse("study-language-preferences") + "?start=italian"
+    if italian_web_selected(request):
+        start = reverse("home")
+    return _private(render(request, "italian_guest_demo.html", {
+        "title": title, "prompt": prompt, "note": note, "choices": choices,
+        "finished": finished, "feedback": feedback, "selected_answer": answer, "start": start,
     }))
 
 

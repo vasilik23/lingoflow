@@ -1,0 +1,32 @@
+{% extends "server_translated_base.html" %}
+{% load i18n %}
+{% block title %}{{ title }} · LingoFlow{% endblock %}
+{% block body_class %}public-page{% endblock %}
+{% block content %}
+<div class="public-shell trial-shell">
+  {% include "partials/public_heading.html" %}
+  <section class="card onboarding-form trial-lesson" aria-labelledby="trial-lesson-title">
+    {% include "partials/public_trial_header.html" with course="IT" badge="A1" description=note %}
+    {% if feedback %}<p class="study-feedback {% if finished %}study-feedback-correct{% else %}study-feedback-retry{% endif %}" role="status" tabindex="-1" data-scroll-feedback>{{ feedback }}</p>{% endif %}
+    {% if not finished %}
+      <form method="post" class="public-demo-form">
+        {% csrf_token %}
+        <fieldset class="spanish-question">
+          <legend>{{ prompt }}</legend>
+          {% for key, option in choices %}<label class="placement-option"><input type="radio" name="answer" value="{{ key }}" required{% if selected_answer == key %} checked{% endif %}> <span lang="it">{{ option }}</span></label>{% endfor %}
+        </fieldset>
+        <button type="submit">{% translate "Проверить" %}</button>
+      </form>
+    {% endif %}
+    <div class="study-actions lesson-footer-actions">
+      {% if request.supabase_user %}
+        <a class="compact-button" href="{{ start }}">{% translate "Продолжить" %}</a>
+      {% else %}
+        <a class="compact-button{% if not finished %} secondary{% endif %}" href="{% url 'register' %}?next={{ start|urlencode:'' }}">{% translate "Создать аккаунт" %}</a>
+        <a class="compact-button secondary" href="{% url 'login' %}?next={{ start|urlencode:'' }}">{% translate "Войти" %}</a>
+      {% endif %}
+    </div>
+  </section>
+  {% include "partials/public_trial_back.html" %}
+</div>
+{% endblock %}

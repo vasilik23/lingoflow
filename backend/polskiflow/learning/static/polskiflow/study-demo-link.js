@@ -1,10 +1,10 @@
 (() => {
   const selector = document.querySelector('#study-language');
-  const link = document.querySelector('[data-study-demo-spanish]');
+  const link = document.querySelector('[data-study-demo-polish]');
   if (!selector || !link) return;
   const sync = () => {
-    link.href = selector.value === 'es'
-      ? link.dataset.studyDemoSpanish : link.dataset.studyDemoPolish;
+    const demos = { es: link.dataset.studyDemoSpanish, 'it-pilot': link.dataset.studyDemoItalian };
+    link.href = demos[selector.value] || link.dataset.studyDemoPolish;
   };
   sync();
   selector.addEventListener('change', sync);

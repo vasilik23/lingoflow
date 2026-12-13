@@ -16,7 +16,7 @@
     {% if study_choice.italian_available %}
       <p class="muted" id="italian-selection-scope">{{ study_choice.copy.italian_browser_hint }}</p>
     {% endif %}
-    <button type="submit">{{ study_choice.copy.save }}</button>
+    <button type="submit">{% if italian_first_start %}{% translate "Начать занятия" %}{% else %}{{ study_choice.copy.save }}{% endif %}</button>
   </form>
 </div>
 {% endblock %}
