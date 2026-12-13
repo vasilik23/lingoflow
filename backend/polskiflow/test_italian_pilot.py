@@ -993,6 +993,8 @@ class ItalianPilotTests(TestCase):
         food = next(category for category in refreshed.context["topic_categories"] if category["id"] == "food")
         self.assertEqual(next(topic["done"] for topic in food["topics"] if topic["id"] == "cafe"), 1)
         progress = owner.get(reverse("learning-history"))
+        self.assertContains(progress, "<h1>Прогресс и история</h1>", count=1)
+        self.assertContains(progress, 'id="italian-journal-title"', count=1)
         self.assertContains(progress, "Готово: 1 / 134")
         self.assertContains(progress, f'href="{first}"')
         self.assertNotContains(progress, f'href="{second}"')

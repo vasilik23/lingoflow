@@ -6,13 +6,15 @@
 <section class="card study-today-card today-focus-card">
   {% if study_state.unavailable %}
     <p role="status" class="data-notice">{{ copy.learn_progress_unavailable }}</p>
-    <a class="primary-button" data-study-today-primary href="{{ lessons_url }}">{{ copy.back_to_lessons }} {% include 'components/icon.html' with name='arrow' %}</a>
+    {% include "partials/today_primary_action.html" with destination=lessons_url label=copy.back_to_lessons show_arrow=True only %}
   {% elif due %}
     <div class="study-feature-heading">
       <span class="task-icon" aria-hidden="true">{% include 'components/icon.html' with name='repeat' %}</span>
       <div class="daily-copy"><h2 id="study-review-today-title">{{ copy.review_today }}</h2></div>
     </div>
-    <a class="primary-button" data-study-today-primary href="{{ due.review_url|default:practice_url }}" aria-describedby="study-review-today-title">{{ copy.review }} · {{ study_state.due_lessons|length }} {% include 'components/icon.html' with name='arrow' %}</a>
+    {% firstof study_state.due_lessons|length|stringformat:"s" as due_count %}
+    {% firstof copy.review|add:" · "|add:due_count as action_label %}
+    {% include "partials/today_primary_action.html" with destination=due.review_url|default:practice_url label=action_label description_id="study-review-today-title" show_arrow=True only %}
   {% elif lesson %}
     <div class="study-feature-heading">
       <span class="task-icon" aria-hidden="true">{% include 'components/icon.html' with name='speak' %}</span>
@@ -21,7 +23,8 @@
         <h2 id="study-next-title">{{ lesson.title }}</h2>
       </div>
     </div>
-    <a class="primary-button" data-study-today-primary href="{{ lesson.continue_url|default:lesson.url }}" aria-describedby="study-next-title">{% if lesson.progress_started %}{{ copy.continue }}{% else %}{{ copy.start }}{% endif %} {% include 'components/icon.html' with name='arrow' %}</a>
+    {% if lesson.progress_started %}{% firstof copy.continue as action_label %}{% else %}{% firstof copy.start as action_label %}{% endif %}
+    {% include "partials/today_primary_action.html" with destination=lesson.continue_url|default:lesson.url label=action_label description_id="study-next-title" show_arrow=True only %}
   {% elif exercise %}
     <div class="study-feature-heading">
       <span class="task-icon" aria-hidden="true">{% include 'components/icon.html' with name=exercise.icon %}</span>
@@ -34,7 +37,7 @@
         {% endif %}
       </div>
     </div>
-    <a class="primary-button" data-study-today-primary href="{{ exercise.url }}" aria-describedby="study-next-interactive-title" data-today-interactive-cta>{{ exercise.cta }} {% include 'components/icon.html' with name='arrow' %}</a>
+    {% include "partials/today_primary_action.html" with destination=exercise.url label=exercise.cta description_id="study-next-interactive-title" interactive=True show_arrow=True only %}
     {% if exercise.all_completed %}
       <p class="muted study-today-hint">{{ exercise.summary }}</p>
     {% elif exercise.progress_label %}
@@ -45,7 +48,7 @@
     {% endif %}
   {% else %}
     <h2>{% if study_state.preferred_level %}{{ copy.level_done }}{% else %}{{ copy.all_done }}{% endif %}</h2>
-    <a class="primary-button" data-study-today-primary href="{{ lessons_url }}">{{ copy.back_to_lessons }} {% include 'components/icon.html' with name='arrow' %}</a>
+    {% include "partials/today_primary_action.html" with destination=lessons_url label=copy.back_to_lessons show_arrow=True only %}
   {% endif %}
 </section>
 {% include "partials/daily_word_training.html" with course="es" preferred_level=study_state.preferred_level as_today_row=True only %}
