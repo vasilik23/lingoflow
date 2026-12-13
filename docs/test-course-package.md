@@ -81,12 +81,12 @@ FFmpeg pitch-preserving tempo adjustment. No new course is registered.
 ## Italian A1 web pilot
 
 The isolated test fixture remains unregistered. The browser pilot loads the
-104 A1 activities under the fixed `it-pilot` namespace with the existing
+114 A1 activities under the fixed `it-pilot` namespace with the existing
 account-scoped completion store and export path. No migration or backfill is
 required.
 
 An eligible learner opts in through **Settings → Study language → Italian A1**, keeping the interface language. **Today** resumes the next incomplete
-activity, **Learn** lists all 104, and **Practice** lists listening, phrase
+activity, **Learn** lists all 114, and **Practice** lists listening, phrase
 assembly, and branching roleplays. **Profile → Progress** shows completed
 pilot activities and dates.
 Existing `/learn/italian-pilot/` links remain available on a standalone basis

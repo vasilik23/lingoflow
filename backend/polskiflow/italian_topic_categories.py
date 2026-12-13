@@ -2,7 +2,7 @@
 
 _CATEGORIES = (
     ("daily", ("Люди и повседневность", "Ludzie i codzienność", "People and daily life"),
-     ("introductions", "daily-routine", "meeting-friends", "work-message", "weekend-weather")),
+     ("introductions", "daily-routine", "meeting-friends", "work-message", "weekend-weather", "italian-class")),
     ("food", ("Еда и покупки", "Jedzenie i zakupy", "Food and shopping"),
      ("cafe", "market", "clothes-shop", "restaurant", "supermarket")),
     ("travel", ("Город и транспорт", "Miasto i transport", "City and transport"),
@@ -10,7 +10,7 @@ _CATEGORIES = (
     ("health", ("Здоровье и уход", "Zdrowie i pielęgnacja", "Health and personal care"),
      ("doctor", "pharmacy", "appointment")),
     ("services", ("Дом и услуги", "Dom i usługi", "Home and services"),
-     ("post-office", "home-repair")),
+     ("post-office", "home-repair", "laundromat")),
 )
 _OTHER = ("other", ("Другие темы", "Inne tematy", "Other topics"))
 _CATEGORY_FOR = {topic: key for key, _, topics in _CATEGORIES for topic in topics}
