@@ -737,7 +737,7 @@ def register_view(request: HttpRequest) -> HttpResponse:
 
 @require_http_methods(["GET", "POST"])
 def forgot_password(request: HttpRequest) -> HttpResponse:
-    context = {"mode": "forgot"}
+    context = {"mode": "forgot", "next": _safe_next(request)}
     if request.method == "POST":
         email = request.POST.get("email", "").strip()
         context["email"] = email

@@ -33,7 +33,7 @@
       {% if mode == "login" %}
         {% if request.GET.password_reset or request.GET.password_changed %}<p class="message" role="status">{% translate "Пароль обновлён. Теперь войдите с новым паролем." %}</p>{% endif %}
         {% if request.GET.account_deleted %}<p class="message" role="status">{% translate "Аккаунт и связанные учебные данные удалены." %}</p>{% endif %}
-        <p class="auth-switch muted"><a href="{% url 'forgot-password' %}">{% translate "Не помню пароль" %}</a></p>
+        <p class="auth-switch muted"><a href="{% url 'forgot-password' %}{% if next and next != "/" %}?next={{ next|urlencode:"" }}{% endif %}">{% translate "Не помню пароль" %}</a></p>
         <p class="auth-switch muted">{% translate "Нет аккаунта?" %} <a href="{% url 'register' %}{% if next and next != "/" %}?next={{ next|urlencode:"" }}{% endif %}">{% translate "Зарегистрироваться" %}</a></p>
       {% else %}
         {% with login_next=confirmation_next|default:next %}

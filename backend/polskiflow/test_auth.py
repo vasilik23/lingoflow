@@ -274,6 +274,31 @@ class BrowserAuthTests(SimpleTestCase):
                 self.assertNotContains(response, 'name="language"')
 
     @patch("polskiflow.auth_views.request_password_reset")
+    def test_leaving_password_recovery_returns_to_the_original_login_context(self, recover):
+        lesson_path = "/demo/es/?phase=write"
+        query = "?next=%2Fdemo%2Fes%2F%3Fphase%3Dwrite"
+        start = self.client.get("/login/" + query)
+        self.assertContains(start, f'href="/forgot-password/{query}"')
+
+        forgot = self.client.get("/forgot-password/" + query)
+        self.assertContains(forgot, f'href="/login/{query}"')
+        self.assertContains(forgot, f'name="next" value="{lesson_path}"')
+        self.assertEqual(forgot["Cache-Control"], "private, no-store")
+
+        submitted = self.client.post(
+            "/forgot-password/", {"email": "learner@example.test", "next": lesson_path}
+        )
+        self.assertContains(submitted, f'href="/login/{query}"')
+        recover.assert_called_once_with(
+            "learner@example.test", "http://testserver/reset-password/"
+        )
+
+    def test_recovery_return_link_discards_an_off_site_destination(self):
+        forgot = self.client.get("/forgot-password/", {"next": "https://example.test/"})
+        self.assertContains(forgot, 'href="/login/"')
+        self.assertNotContains(forgot, "example.test")
+
+    @patch("polskiflow.auth_views.request_password_reset")
     def test_password_recovery_request_is_generic_and_not_cached(self, recover):
         response = self.client.post(
             "/forgot-password/", {"email": "learner@example.com"}

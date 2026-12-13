@@ -10,3 +10,5 @@
 4. Проверить соответствие лимита ожидаемому трафику и уведомление при повторяющихся отказах. Проверка маршрута с имитацией провайдера не заменяет проверку доставки.
 
 Не меняет DNS, SMTP или настройки Auth. Отсутствие свежих событий в журналах не означает, что письма доставляются.
+
+The web recovery request page keeps the same-site course destination in its “Back to sign in” link, including after submitting the form. This does not change the provider callback or carry a course destination through an emailed reset link.
