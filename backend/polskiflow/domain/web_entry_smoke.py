@@ -35,6 +35,9 @@ def _registration(next_path, course):
     )
 
 
+# Use a public course path with a nested query to catch dropped or double-encoded context.
+_RECOVERY_QUERY = urlencode({"next": "/demo/es/?phase=write"})
+
 CHECKS = (
     ("landing", "", (_link("/demo/"), _link("/demo/es/"), _link("/demo/it/")), None),
     ("demo-pl", "demo/", (_link("/demo/?level=A1&step=exercise"),), None),
@@ -44,6 +47,10 @@ CHECKS = (
     _registration("/demo/es/", "es"),
     _registration("/demo/it/", "it-pilot"),
     ("forgot-password", "forgot-password/", (_field("email"), _link("/login/")), None),
+    ("login-course-recovery", f"login/?{_RECOVERY_QUERY}",
+     (_link(f"/forgot-password/?{_RECOVERY_QUERY}"),), None),
+    ("recovery-return-to-course", f"forgot-password/?{_RECOVERY_QUERY}",
+     (_field("email"), _link(f"/login/?{_RECOVERY_QUERY}")), None),
 )
 
 

@@ -43,6 +43,7 @@ class WebEntrySmokeTests(TestCase):
         self.assertEqual([x.name for x in results], [
             "landing", "demo-pl", "demo-es", "demo-it", "register-pl",
             "register-es", "register-it-pilot", "forgot-password",
+            "login-course-recovery", "recovery-return-to-course",
         ])
         self.assertEqual(fetch.call_count, len(results))
 
@@ -62,6 +63,21 @@ class WebEntrySmokeTests(TestCase):
         with self.assertRaises(SmokeFailure) as failure:
             run_web_entry_smoke("https://example.test")
         self.assertEqual(str(failure.exception), "register-es: entry form or course marker missing")
+
+    @patch("polskiflow.domain.web_entry_smoke.urlopen")
+    def test_recovery_return_without_course_context_fails(self, fetch):
+        def lose_context(request, **kwargs):
+            response = self.rendered_route(request, **kwargs)
+            if "/forgot-password/?" not in request.full_url:
+                return response
+            return LocalResponse(
+                response.read().replace(b'/login/?next=%2Fdemo%2Fes%2F%3Fphase%3Dwrite', b'/login/'),
+                **response.headers,
+            )
+
+        fetch.side_effect = lose_context
+        with self.assertRaisesMessage(SmokeFailure, "recovery-return-to-course: entry form or course marker missing"):
+            run_web_entry_smoke("https://example.test")
 
     @patch("polskiflow.domain.web_entry_smoke.urlopen")
     def test_unrelated_html_success_is_not_a_valid_landing_page(self, fetch):

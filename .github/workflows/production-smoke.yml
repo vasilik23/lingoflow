@@ -4,6 +4,11 @@ on:
   schedule:
     - cron: "17 */4 * * *"
   workflow_dispatch:
+    inputs:
+      include_authenticated:
+        description: Run the dedicated learner checks too
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -43,7 +48,10 @@ jobs:
           echo "GitHub Actions notifications are the current alert channel; external paging remains pending." >> "$GITHUB_STEP_SUMMARY"
 
   authenticated-contracts:
-    if: vars.LINGOFLOW_AUTHENTICATED_SMOKE_ENABLED == 'true' && github.ref == 'refs/heads/main'
+    if: >-
+      vars.LINGOFLOW_AUTHENTICATED_SMOKE_ENABLED == 'true' &&
+      github.ref == 'refs/heads/main' &&
+      (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.include_authenticated == true))
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     environment: production-smoke
