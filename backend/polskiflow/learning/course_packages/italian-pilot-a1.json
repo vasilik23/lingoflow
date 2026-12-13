@@ -201,6 +201,75 @@
             "lesson_id": "clothes-reading"
           }
         ]
+      },
+      {
+        "id": "restaurant",
+        "title": {
+          "ru": "В ресторане",
+          "pl": "W restauracji",
+          "en": "At the restaurant"
+        },
+        "activities": [
+          {
+            "activity_id": "restaurant-reading",
+            "source_id": "restaurant-reading",
+            "kind": "lesson",
+            "title": {
+              "ru": "Ужин Марты",
+              "pl": "Kolacja Marty",
+              "en": "Marta’s dinner"
+            },
+            "mode": "quiz"
+          },
+          {
+            "activity_id": "restaurant-listening",
+            "source_id": "restaurant-listening",
+            "kind": "listening_gap",
+            "title": {
+              "ru": "Услышь, что заказали",
+              "pl": "Usłysz, co zamówiono",
+              "en": "Listen for what was ordered"
+            },
+            "lesson_id": "restaurant-reading",
+            "audio": {
+              "normal": "polskiflow/audio/italian/a1/restaurant-normal.mp3",
+              "slow": "polskiflow/audio/italian/a1/restaurant-slow.mp3"
+            }
+          },
+          {
+            "activity_id": "restaurant-bill",
+            "source_id": "restaurant-bill",
+            "kind": "phrase_builder",
+            "title": {
+              "ru": "Попроси счёт",
+              "pl": "Poproś o rachunek",
+              "en": "Ask for the bill"
+            },
+            "lesson_id": "restaurant-reading"
+          },
+          {
+            "activity_id": "restaurant-table",
+            "source_id": "restaurant-table",
+            "kind": "lesson",
+            "title": {
+              "ru": "Попроси столик на двоих",
+              "pl": "Poproś o stolik dla dwojga",
+              "en": "Ask for a table for two"
+            },
+            "mode": "quiz"
+          },
+          {
+            "activity_id": "restaurant-dialogue",
+            "source_id": "restaurant-dialogue",
+            "kind": "roleplay",
+            "title": {
+              "ru": "Закажи блюдо и попроси счёт",
+              "pl": "Zamów danie i poproś o rachunek",
+              "en": "Order a dish and ask for the bill"
+            },
+            "lesson_id": "restaurant-reading"
+          }
+        ]
       }]
     }]
   },
@@ -219,6 +288,77 @@
     }
   },
   "web_text": {
+    "restaurant-reading": {
+      "paragraphs": [
+        "Marta e Paolo entrano in un ristorante. Marta chiede un tavolo per due. Il cameriere porta il menù.",
+        "Paolo prende una pizza. Marta ordina la pasta al pomodoro. Dopo cena, Marta chiede il conto."
+      ],
+      "prompt": {
+        "ru": "Что Марта заказывает? Ответь по-итальянски.",
+        "pl": "Co zamawia Marta? Odpowiedz po włosku.",
+        "en": "What does Marta order? Answer in Italian."
+      },
+      "answers": [
+        "la pasta al pomodoro",
+        "pasta al pomodoro",
+        "la pasta",
+        "pasta",
+        "Marta ordina la pasta al pomodoro",
+        "Ordina la pasta al pomodoro",
+        "Marta prende la pasta al pomodoro"
+      ],
+      "explanation": {
+        "ru": "Марта заказывает пасту с томатным соусом: la pasta al pomodoro. Пиццу заказывает Паоло.",
+        "pl": "Marta zamawia makaron z sosem pomidorowym: la pasta al pomodoro. Pizzę zamawia Paolo.",
+        "en": "Marta orders pasta with tomato sauce: la pasta al pomodoro. Paolo orders a pizza."
+      }
+    },
+    "restaurant-listening": {
+      "prompt": {
+        "ru": "Послушай и впиши пропущенное слово.",
+        "pl": "Posłuchaj i wpisz brakujące słowo.",
+        "en": "Listen and type the missing word."
+      },
+      "gap": [
+        "Per me una zuppa e un bicchiere d’",
+        "."
+      ],
+      "answers": [
+        "acqua"
+      ],
+      "retry": {
+        "ru": "Послушай последнее слово. Можно включить медленную запись.",
+        "pl": "Posłuchaj ostatniego słowa. Możesz włączyć wolniejsze nagranie.",
+        "en": "Listen for the last word. Try the slower recording."
+      },
+      "explanation": {
+        "ru": "Per me una zuppa e un bicchiere d’acqua. «Мне суп и стакан воды».",
+        "pl": "Per me una zuppa e un bicchiere d’acqua. „Dla mnie zupa i szklanka wody”.",
+        "en": "Per me una zuppa e un bicchiere d’acqua. ‘I’ll have soup and a glass of water.’"
+      }
+    },
+    "restaurant-table": {
+      "prompt": {
+        "ru": "Попроси по-итальянски: «Столик на двоих, пожалуйста».",
+        "pl": "Poproś po włosku: „Stolik dla dwóch osób, proszę”.",
+        "en": "Ask in Italian: ‘A table for two, please.’"
+      },
+      "answers": [
+        "Un tavolo per due, per favore",
+        "Vorrei un tavolo per due, per favore",
+        "Vorremmo un tavolo per due, per favore",
+        "Un tavolo per due persone, per favore",
+        "Vorrei un tavolo per due",
+        "Vorremmo un tavolo per due",
+        "Un tavolo per due, grazie",
+        "Avete un tavolo per due?"
+      ],
+      "explanation": {
+        "ru": "Un tavolo per due, per favore. Per due означает «на двоих». Можно начать с Vorrei — «Я бы хотел(а)».",
+        "pl": "Un tavolo per due, per favore. Per due znaczy „dla dwóch osób”. Możesz zacząć od Vorrei — „Chciałbym/chciałabym”.",
+        "en": "Un tavolo per due, per favore. Per due means ‘for two’. You can start with Vorrei — ‘I’d like’."
+      }
+    },
     "clothes-reading": {
       "paragraphs": [
         "Giulia entra in un negozio di abbigliamento. Cerca una maglietta bianca. Vede una maglietta bianca, ma è una taglia S.",
@@ -425,6 +565,35 @@
     }
   },
   "web_order": {
+    "restaurant-bill": {
+      "prompt": {
+        "ru": "Собери фразу «Счёт, пожалуйста».",
+        "pl": "Ułóż zdanie „Rachunek, proszę”.",
+        "en": "Build the phrase ‘The bill, please.’"
+      },
+      "parts": [
+        "favore.",
+        "conto,",
+        "Il",
+        "per"
+      ],
+      "order": [
+        2,
+        1,
+        3,
+        0
+      ],
+      "retry": {
+        "ru": "Начни с артикля Il, затем назови, что просишь.",
+        "pl": "Zacznij od rodzajnika Il, a potem powiedz, o co prosisz.",
+        "en": "Start with Il, then name what you’re asking for."
+      },
+      "explanation": {
+        "ru": "Il conto, per favore. В ресторане conto — счёт, а menù — меню.",
+        "pl": "Il conto, per favore. W restauracji conto oznacza rachunek, a menù — menu.",
+        "en": "Il conto, per favore. In a restaurant, conto means the bill; menù means the menu."
+      }
+    },
     "clothes-try-on": {
       "prompt": {
         "ru": "Собери фразу: «Можно примерить эту футболку?»",
@@ -505,6 +674,72 @@
     }
   },
   "web_dialogue": {
+    "restaurant-dialogue": {
+      "prompt": {
+        "ru": "Закажи пасту с томатным соусом. После еды попроси счёт.",
+        "pl": "Zamów makaron z sosem pomidorowym. Po jedzeniu poproś o rachunek.",
+        "en": "Order the pasta with tomato sauce. After the meal, ask for the bill."
+      },
+      "nodes": {
+        "start": {
+          "line": "Buonasera! Che cosa prende?",
+          "choices": [
+            {
+              "label": "Vorrei una pizza, per favore.",
+              "target": "wrong-dish"
+            },
+            {
+              "label": "Prendo la pasta al pomodoro, grazie.",
+              "target": "bill"
+            },
+            {
+              "label": "Per me la pasta al pomodoro, per favore.",
+              "target": "bill"
+            }
+          ]
+        },
+        "bill": {
+          "line": "Tutto bene? Desidera altro?",
+          "choices": [
+            {
+              "label": "Sì, un caffè, grazie.",
+              "target": "wrong-end"
+            },
+            {
+              "label": "No, grazie. Il conto, per favore.",
+              "target": "done"
+            }
+          ]
+        },
+        "wrong-dish": {
+          "line": "Una pizza, va bene.",
+          "choices": [],
+          "result": "miss"
+        },
+        "wrong-end": {
+          "line": "Certo, le porto un caffè.",
+          "choices": [],
+          "result": "miss"
+        },
+        "done": {
+          "line": "Certo, le porto subito il conto.",
+          "choices": [],
+          "result": "success"
+        }
+      },
+      "results": {
+        "miss": {
+          "ru": "Для заказа нужна la pasta al pomodoro. После еды попроси il conto, а не un caffè.",
+          "pl": "Zamów la pasta al pomodoro. Po jedzeniu poproś o il conto zamiast un caffè.",
+          "en": "Order la pasta al pomodoro. After the meal, ask for il conto, not un caffè."
+        },
+        "success": {
+          "ru": "Ты заказал пасту и попросил счёт. Le porto subito il conto — «Сейчас принесу вам счёт».",
+          "pl": "Udało ci się zamówić makaron i poprosić o rachunek. Le porto subito il conto — „Zaraz przyniosę rachunek”.",
+          "en": "You ordered pasta and asked for the bill. Le porto subito il conto means ‘I’ll bring you the bill right away.’"
+        }
+      }
+    },
     "clothes-size-dialogue": {
       "prompt": {
         "ru": "Ты в магазине. Нужна футболка размера M. Сначала спроси о размере, потом узнай, где примерочная.",
