@@ -23,26 +23,45 @@ Supabase CLI **2.120.0**. Сначала проверить `supabase --version`
 Альтернатива — явный `--db-url` без пароля в URL, с проверенным project ref
 и паролем через защищённое окружение. Capture 18 октября использовал этот вариант.
 
-Создать новый каталог вне репозитория, за пределами общих/sync-папок:
-
-```sh
-umask 077
-mkdir -m 700 /private/tmp/lingoflow-db-drill
-```
+Сначала смонтировать проверенный **зашифрованный** локальный том и задать
+`LINGOFLOW_CAPTURE_DIR` как абсолютный путь к **новому** каталогу внутри него.
+В корне репозитория и в общих/sync-папках снимать копию нельзя. Обычный
+`/private/tmp` не является зашифрованным томом. Проверку самого тома выполняет
+оператор до запуска: права файлов не подтверждают шифрование.
 
 Пароль БД вводить через поддерживаемый CLI защищённый prompt или локальную
-переменную `SUPABASE_DB_PASSWORD` при отключённом shell tracing. Не добавлять
-connection string с паролем в командную строку, Git, CI или чат. Из корня проекта:
+переменную `SUPABASE_DB_PASSWORD`. Не добавлять connection string с паролем
+в командную строку, Git, CI или чат. Из корня репозитория выполнить блок
+целиком: он останавливается после первой ошибки и не использует старый каталог.
 
+<!-- capture-shell-start -->
 ```sh
-supabase db dump --linked --file /private/tmp/lingoflow-db-drill/roles.sql --role-only
-supabase db dump --linked --file /private/tmp/lingoflow-db-drill/schema.sql
-supabase db dump --linked --file /private/tmp/lingoflow-db-drill/data.sql --use-copy --data-only
-node ops/backup-drill.mjs seal /private/tmp/lingoflow-db-drill
-node ops/backup-drill.mjs verify /private/tmp/lingoflow-db-drill
+(
+  set +x
+  set -eu
+  : "${LINGOFLOW_CAPTURE_DIR:?Укажи новый каталог на зашифрованном томе}"
+  case "$LINGOFLOW_CAPTURE_DIR" in
+    /*) ;;
+    *) echo "Нужен абсолютный путь на зашифрованном томе" >&2; exit 1 ;;
+  esac
+  repo_root="$(pwd -P)"
+  capture_parent="$(cd "$(dirname "$LINGOFLOW_CAPTURE_DIR")" && pwd -P)"
+  case "$capture_parent/" in
+    "$repo_root/"*) echo "Каталог должен быть вне репозитория" >&2; exit 1 ;;
+  esac
+  umask 077
+  mkdir -m 700 "$LINGOFLOW_CAPTURE_DIR"
+  supabase db dump --linked --file "$LINGOFLOW_CAPTURE_DIR/roles.sql" --role-only
+  supabase db dump --linked --file "$LINGOFLOW_CAPTURE_DIR/schema.sql"
+  supabase db dump --linked --file "$LINGOFLOW_CAPTURE_DIR/data.sql" --use-copy --data-only
+  node ops/backup-drill.mjs seal "$LINGOFLOW_CAPTURE_DIR"
+  node ops/backup-drill.mjs verify "$LINGOFLOW_CAPTURE_DIR"
+)
 ```
+<!-- capture-shell-end -->
 
-Перед `seal` проверить успешные exit codes всех трёх dump-команд. Не допускать
+При ошибке не продолжать с частичной копией и не запечатывать её вручную.
+Не допускать
 DDL/migrations между schema и data dump; три отдельных файла не являются одним
 общим snapshot. Зафиксировать начало/конец capture отдельно: `sealed_at` — время
 контрольной суммы, а не гарантированная дата восстановления или RPO.
@@ -57,7 +76,7 @@ project ref, время и SHA-256/размер каждого файла. `veri
 шифрованием. До хранения вне этой машины зашифровать копию утверждённым
 оператором средством, проверить расшифровку, разместить вне исходного диска
 и согласовать срок удаления. Не загружать копию в GitHub artifacts или отчёт.
-Каталог `/private/tmp` предназначен для drill, а не долговременного хранения.
+После проверки удалить лишние промежуточные файлы по согласованному сроку.
 
 ## 2. Восстановить в изолированный локальный Supabase
 
@@ -75,14 +94,14 @@ SSH-туннель или proxy на production под видом localhost.
 затем из корня репозитория выполнить:
 
 ```sh
-node ops/backup-drill.mjs restore-local /private/tmp/lingoflow-db-drill --port 54322 --execute
+node ops/backup-drill.mjs restore-local "$LINGOFLOW_CAPTURE_DIR" --port 54322 --execute
 unset LINGOFLOW_RESTORE_PASSWORD
 ```
 
 Для официального self-hosted Docker-образа использовать административную роль:
 
 ```sh
-node ops/backup-drill.mjs restore-local /private/tmp/lingoflow-db-drill --port 54322 --user supabase_admin --execute
+node ops/backup-drill.mjs restore-local "$LINGOFLOW_CAPTURE_DIR" --port 54322 --user supabase_admin --execute
 unset LINGOFLOW_RESTORE_PASSWORD
 ```
 
@@ -136,14 +155,27 @@ SMTP/OAuth/redirect settings или DNS. Проверить эти компон�
 [Supabase CLI backup/restore](https://supabase.com/docs/guides/platform/migrating-within-supabase/backup-restore),
 [восстановление на self-hosted](https://supabase.com/docs/guides/self-hosting/restore-from-platform).
 
-## Состояние · 18.10.2026
+## Перед широким веб-запуском
 
-На текущей машине macOS 12.7.6 / Intel работают PostgreSQL-клиент 17.7,
+Последний подтверждённый архив снят 18 октября и принят 23 октября. Старый
+отчёт, новый checksum и тесты с синтетическими данными не подтверждают
+восстановимость свежих production-данных. Для новой приёмки нужны доверенная
+машина, зашифрованный том, защищённое хранение и отдельная локальная цель.
+При отсутствии любого из этих условий проверка остаётся открытой. Рабочую
+базу не восстанавливать и не изменять.
+
+В приватном протоколе достаточно времени capture, времени и результата
+изолированного restore, результатов приёмочных проверок и срока хранения.
+Дампы, пароли, ключи и данные учеников не прикладывать.
+
+## Историческая приёмка · 18.10.2026
+
+Во время октябрьской приёмки на macOS 12.7.6 / Intel работают PostgreSQL-клиент 17.7,
 Colima 0.10.3, Lima 2.2.0, QEMU 8.2.10, Docker CLI 29.9.1 и daemon 29.5.2.
 Восстановление в изолированный self-hosted Supabase PostgreSQL 17 проверено.
 Пароль источника в игнорируемом
 `backend/.env.backup.local` проверен прямым read-only подключением, права 0600.
-Повторный ввод или сброс пароля не требуется. Файл не загружается приложением
+Это не подтверждает доступ с новой машины. Пароль не сбрасывать в рамках проверки. Файл не загружается приложением
 и не должен попадать в shell tracing, argv или отчёт.
 Не выполнять shell source недоверенного файла.
 
