@@ -9,7 +9,7 @@ from django.urls import reverse
 from django.utils.cache import add_never_cache_headers
 from django.utils.translation import get_language
 
-from polskiflow.italian_pilot import ITALIAN_PILOT_ID, italian_pilot_allowed, italian_pilot_copy, italian_web_selected
+from polskiflow.italian_pilot import ITALIAN_PILOT_ID, italian_pilot_allowed, italian_pilot_copy, italian_public_entry_enabled, italian_web_selected
 from polskiflow.study_languages import study_languages_context
 
 PREFERENCE_COPY = {
@@ -151,13 +151,14 @@ def active_web_code(request):
     return active_code(getattr(request, "supabase_user", None))
 
 
-def preference_context(request, *, selected=None, error="", web=False):
+def preference_context(request, *, selected=None, error="", web=False, signup=False):
     catalogue = study_languages_context()["courses"]
-    italian_available = web and italian_pilot_allowed(getattr(request, "supabase_user", None))
+    italian_available = (web and italian_pilot_allowed(getattr(request, "supabase_user", None))
+                         or signup and italian_public_entry_enabled())
     if italian_available:
         catalogue = [*catalogue, {
             "code": ITALIAN_PILOT_ID, "name": italian_pilot_copy()["title"],
-            "level_range": "", "route": "italian-pilot-home",
+            "level_range": "A1" if signup else "", "route": "italian-pilot-home",
         }]
     locale = (get_language() or "ru").split("-", 1)[0]
     copy = PREFERENCE_COPY.get(locale, PREFERENCE_COPY["ru"])

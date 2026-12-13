@@ -200,6 +200,11 @@ def italian_topic_copy(locale):
     return {"practice": practice, "back": back, "progress": progress}
 
 
+def italian_public_entry_enabled() -> bool:
+    return bool(settings.ITALIAN_PILOT_OPEN_TO_LEARNERS
+                and settings.STUDY_ACCOUNT_SYNC_ENABLED and settings.STUDY_LANGUAGE_SWITCH_ENABLED)
+
+
 def italian_pilot_allowed(user) -> bool:
     if user is None or not (settings.STUDY_ACCOUNT_SYNC_ENABLED and settings.STUDY_LANGUAGE_SWITCH_ENABLED):
         return False

@@ -43,7 +43,7 @@ def run(args, scratch):
     from django.test import override_settings
     from django.urls import reverse
     from playwright.sync_api import sync_playwright
-    from polskiflow.auth import ACCESS_COOKIE, SupabaseUser
+    from polskiflow.auth import ACCESS_COOKIE, SupabaseSession, SupabaseUser
     from polskiflow.italian_pilot import select_italian_web
     from polskiflow.progress_store import DashboardProgress
 
@@ -137,6 +137,53 @@ def run(args, scratch):
                                        for cookie in pilot.cookies.values())
                     ctx.add_cookies(cookies)
                     return ctx
+
+                report["italian_first_session"] = []
+                for locale, width, theme in (("ru", 320, "dark"), ("en", 390, "light")):
+                    ctx = browser.new_context(viewport={"width": width, "height": 844},
+                                              service_workers="block", color_scheme=theme)
+                    ctx.route("**/*", lambda route: route.continue_()
+                              if route.request.url.startswith(origin + "/") else route.abort())
+                    ctx.add_cookies([{"name": "django_language", "value": locale, "url": origin}])
+                    it_rows.clear()
+                    try:
+                        page = ctx.new_page()
+                        page.goto(origin + "/")
+                        page.locator(".entry-course-it a").click()
+                        page.wait_for_url(origin + reverse("italian-guest-demo"))
+                        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+                        answer = page.locator('input[name="answer"][value="coffee"]')
+                        assert answer.locator("..").bounding_box()["height"] >= 44
+                        answer.check()
+                        with page.expect_navigation() as demo_feedback:
+                            page.locator(".public-demo-form button[type=submit]").click()
+                        assert demo_feedback.value.status == 200 and not it_rows
+                        page.locator('.lesson-footer-actions a[href^="/register/"]').click()
+                        assert page.locator("#study-language").input_value() == "it-pilot"
+                        demo_link = page.locator("[data-study-demo-italian]")
+                        assert demo_link.get_attribute("href") == reverse("italian-guest-demo")
+                        page.locator("#email").fill(f"synthetic-{locale}@example.test")
+                        page.locator("#password").fill("SamplePassword875")
+                        fake_session = SupabaseSession("it-pilot", "fixture", 3600, fake_user("it-pilot"))
+                        with patch("polskiflow.auth_views.sign_up", return_value=fake_session) as signup:
+                            page.locator(".auth-entry-form button[type=submit]").click()
+                            page.wait_for_url(origin + "/")
+                            assert signup.call_args.kwargs["study_language"] == "pl"
+                        first = reverse("italian-pilot-activity", args=["cafe"])
+                        second = reverse("italian-pilot-activity", args=["reading-menu"])
+                        page.locator(f'[data-study-today-primary][href="{first}"]').click()
+                        page.locator('main input[name="selected_index"][value="0"]').check()
+                        with page.expect_navigation() as saved:
+                            page.locator("main form button[type=submit].primary-button").click()
+                        assert saved.value.status == 200 and "cafe" in it_rows
+                        assert page.locator("[data-next-course-lesson]").get_attribute("href") == second
+                        page.goto(origin + "/")
+                        assert page.locator("[data-study-today-primary]").get_attribute("href") == second
+                        report["italian_first_session"].append({"locale": locale, "width": width, "theme": theme,
+                                                                "first_receipt": True, "correct_next": True})
+                    finally:
+                        ctx.close()
+                        it_rows.clear()
 
                 for course, (learn, lesson, learn_action) in routes.items():
                     for screen, route, selector, expect in (

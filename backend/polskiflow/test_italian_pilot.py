@@ -1,12 +1,13 @@
 from datetime import date
 from unittest.mock import patch
+from urllib.parse import parse_qs, urlsplit
 
 from django.contrib.staticfiles import finders
 from django.test import Client, TestCase, override_settings
 from django.templatetags.static import static
 from django.urls import reverse
 
-from polskiflow.auth import ACCESS_COOKIE, SupabaseUser
+from polskiflow.auth import ACCESS_COOKIE, SupabaseSession, SupabaseUser
 from polskiflow.italian_pilot import italian_pilot_course
 from polskiflow.italian_topic_categories import italian_topic_categories
 from polskiflow.package_courses import registered_package
@@ -56,6 +57,64 @@ class ItalianPilotTests(TestCase):
         browser.cookies[ACCESS_COOKIE] = token
         browser.cookies["django_language"] = "ru"
         return browser
+
+    def test_italian_public_entry_is_off_for_an_owner_only_pilot(self):
+        self.assertNotContains(self.client.get(reverse("home")), "/demo/it/")
+        self.assertNotContains(self.client.get(reverse("register")), 'value="it-pilot"')
+        self.assertEqual(self.client.get(reverse("italian-guest-demo")).status_code, 404)
+
+    @override_settings(ITALIAN_PILOT_OPEN_TO_LEARNERS=True)
+    def test_guest_registration_and_first_italian_completion(self):
+        guest = Client(enforce_csrf_checks=True)
+        guest.cookies["django_language"] = "ru"
+        demo = reverse("italian-guest-demo")
+        first = reverse("italian-pilot-activity", args=["cafe"])
+        second = reverse("italian-pilot-activity", args=["reading-menu"])
+        start = reverse("study-language-preferences") + "?start=italian"
+        signup = reverse("register")
+        self.assertContains(guest.get(reverse("home")), f'href="{demo}"')
+        self.assertContains(guest.get(demo), "Un caffè, per favore.")
+        token = {"csrfmiddlewaretoken": guest.cookies["csrftoken"].value}
+        self.assertContains(guest.post(demo, {**token, "answer": "thanks"}), "Не совсем")
+        self.assertContains(guest.post(demo, {**token, "answer": "coffee"}), "Верно!")
+        self.assertEqual(self.rows, {})
+        self.assertContains(guest.get(signup, {"next": start}), 'value="it-pilot" selected')
+        with patch("polskiflow.auth_views.sign_up", return_value=SupabaseSession("owner", "fixture", 3600, self.owner)) as create:
+            reply = guest.post(signup, {**token, "next": start, "study_language": "it-pilot",
+                                       "email": "new-learner@example.test", "password": "SamplePassword875"})
+        self.assertEqual(create.call_args.kwargs["study_language"], "pl")
+        self.assertRedirects(reply, reverse("home"), fetch_redirect_response=False)
+        self.assertIn("web_italian_pilot", reply.cookies)
+        self.assertContains(guest.get(reverse("home")), f'data-study-today-primary href="{first}"')
+        guest.get(first)
+        completion = guest.post(first, {"csrfmiddlewaretoken": guest.cookies["csrftoken"].value, "selected_index": 0})
+        self.assertContains(completion, f'data-next-course-lesson href="{second}"')
+        self.assertIn("cafe", self.rows)
+        self.assertContains(guest.get(reverse("home")), f'data-study-today-primary href="{second}"')
+        self.assertContains(guest.get(reverse("learning-history")), "Готово: 1 / 134")
+
+    @override_settings(ITALIAN_PILOT_OPEN_TO_LEARNERS=True)
+    def test_confirmation_keeps_italian_intent_without_sending_real_mail(self):
+        start = reverse("study-language-preferences") + "?start=italian"
+        login = reverse("login")
+        with patch("polskiflow.auth_views.sign_up", return_value=None) as create:
+            result = self.client.post(reverse("register"), {
+                "study_language": "it-pilot", "email": "new-learner@example.test",
+                "password": "SamplePassword875", "next": start,
+            })
+        callback = urlsplit(create.call_args.kwargs["email_redirect_to"])
+        self.assertEqual(callback.path, login)
+        self.assertEqual(parse_qs(callback.query)["next"], [start])
+        self.assertNotIn("web_italian_pilot", result.cookies)
+        with patch("polskiflow.auth_views.sign_in", return_value=SupabaseSession("owner", "fixture", 3600, self.owner)):
+            result = self.client.post(login, {"email": "new-learner@example.test",
+                                              "password": "SamplePassword875", "next": start})
+        self.assertRedirects(result, start, fetch_redirect_response=False)
+        self.assertNotIn("web_italian_pilot", result.cookies)
+        self.assertContains(self.client.get(start), 'value="it-pilot" selected')
+        selected = self.client.post(start, {"study_language": "it-pilot"})
+        self.assertIn("web_italian_pilot", selected.cookies)
+        self.assertRedirects(selected, reverse("home"), fetch_redirect_response=False)
 
     def test_clothes_shop_roundtrip_uses_existing_formats_and_progress(self):
         owner = self.browser("owner")
