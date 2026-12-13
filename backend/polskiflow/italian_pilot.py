@@ -146,6 +146,16 @@ _TOPIC_GOALS = {
         "Zapytaj o rodzeństwo i podaj wiek.",
         "Ask about siblings and say how old someone is.",
     ),
+    "lost-found": (
+        "Сообщить о пропаже сумки и спросить, где бюро находок.",
+        "Zgłoś zagubienie torby i zapytaj o biuro rzeczy znalezionych.",
+        "Report a missing bag and ask where lost and found is.",
+    ),
+    "wifi": (
+        "Попросить пароль и объяснить, что Wi-Fi не работает.",
+        "Poproś o hasło i powiedz, że Wi-Fi nie działa.",
+        "Ask for the password and explain that the Wi-Fi is not working.",
+    ),
     "library": (
         "Взять книгу в библиотеке и узнать срок возврата.",
         "Wypożycz książkę i zapytaj o termin zwrotu.",
