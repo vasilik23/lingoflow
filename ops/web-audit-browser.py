@@ -343,7 +343,7 @@ def run(args, scratch):
                                 fits()
                             if name == "practice-hub":
                                 topics = page.locator("main [data-package-topic]")
-                                assert topics.count() == 10
+                                assert topics.count() == 13
                                 topic = topics.locator('xpath=self::details[@data-package-topic="cafe"]')
                                 topic.locator("summary").press("Enter")
                                 exercise = topic.locator('a[href*="/cafe-listening/"]')
@@ -426,7 +426,7 @@ def run(args, scratch):
                         tabs.locator('[data-course-tab="reading"]').click()
                         assert page.url == origin + library
                         assert tabs.locator('[data-course-tab="reading"]').get_attribute("aria-current") == "page"
-                        assert page.locator(".package-course-task-list a").count() == 10
+                        assert page.locator(".package-course-task-list a").count() == 13
                         page.locator("#package-topic-cafe summary").click()
                         page.locator('#package-topic-cafe a[href*="reading-menu"]').click()
                         assert "origin=library" in page.url
@@ -451,6 +451,9 @@ def run(args, scratch):
                         for topic, listening, answer, phrase in (
                             ("clothes-shop", "clothes-listening", "blu", "clothes-try-on"),
                             ("restaurant", "restaurant-listening", "acqua", "restaurant-bill"),
+                            ("pharmacy", "pharmacy-listening", "cerotti", "pharmacy-phrase"),
+                            ("post-office", "post-office-listening", "indirizzo", "post-office-phrase"),
+                            ("appointment", "appointment-listening", "martedì", "appointment-phrase"),
                         ):
                             page.goto(origin + reverse("practice-hub") + f"?topic={topic}")
                             page.locator(f'#package-topic-{topic} a[href*="{listening}"]').click()

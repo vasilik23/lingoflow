@@ -270,6 +270,213 @@
             "lesson_id": "restaurant-reading"
           }
         ]
+      },
+      {
+        "id": "pharmacy",
+        "title": {
+          "ru": "В аптеке",
+          "pl": "W aptece",
+          "en": "At the pharmacy"
+        },
+        "activities": [
+          {
+            "activity_id": "pharmacy-reading",
+            "source_id": "pharmacy-reading",
+            "kind": "lesson",
+            "title": {
+              "ru": "Что покупает Анна?",
+              "pl": "Co kupuje Anna?",
+              "en": "What does Anna buy?"
+            },
+            "mode": "quiz"
+          },
+          {
+            "activity_id": "pharmacy-listening",
+            "source_id": "pharmacy-listening",
+            "kind": "listening_gap",
+            "title": {
+              "ru": "Что попросили в аптеке?",
+              "pl": "O co poproszono w aptece?",
+              "en": "What did the customer ask for?"
+            },
+            "lesson_id": "pharmacy-reading",
+            "audio": {
+              "normal": "polskiflow/audio/italian/a1/pharmacy-normal.mp3",
+              "slow": "polskiflow/audio/italian/a1/pharmacy-slow.mp3"
+            }
+          },
+          {
+            "activity_id": "pharmacy-phrase",
+            "source_id": "pharmacy-phrase",
+            "kind": "phrase_builder",
+            "title": {
+              "ru": "Спроси, есть ли пластыри",
+              "pl": "Zapytaj, czy są plastry",
+              "en": "Ask if they have plasters"
+            },
+            "lesson_id": "pharmacy-reading"
+          },
+          {
+            "activity_id": "pharmacy-writing",
+            "source_id": "pharmacy-writing",
+            "kind": "lesson",
+            "title": {
+              "ru": "Узнай цену термометра",
+              "pl": "Zapytaj o cenę termometru",
+              "en": "Ask the price of a thermometer"
+            },
+            "mode": "quiz"
+          },
+          {
+            "activity_id": "pharmacy-dialogue",
+            "source_id": "pharmacy-dialogue",
+            "kind": "roleplay",
+            "title": {
+              "ru": "Спроси про термометр и его цену",
+              "pl": "Poproś o termometr i zapytaj o cenę",
+              "en": "Ask for a thermometer and check the price"
+            },
+            "lesson_id": "pharmacy-reading"
+          }
+        ]
+      },
+      {
+        "id": "post-office",
+        "title": {
+          "ru": "На почте",
+          "pl": "Na poczcie",
+          "en": "At the post office"
+        },
+        "activities": [
+          {
+            "activity_id": "post-office-reading",
+            "source_id": "post-office-reading",
+            "kind": "lesson",
+            "title": {
+              "ru": "Посылка в Болонью",
+              "pl": "Paczka do Bolonii",
+              "en": "A parcel to Bologna"
+            },
+            "mode": "quiz"
+          },
+          {
+            "activity_id": "post-office-listening",
+            "source_id": "post-office-listening",
+            "kind": "listening_gap",
+            "title": {
+              "ru": "Услышь, что написать на посылке",
+              "pl": "Usłysz, co wpisać na paczce",
+              "en": "Listen for what to write on the parcel"
+            },
+            "lesson_id": "post-office-reading",
+            "audio": {
+              "normal": "polskiflow/audio/italian/a1/post-office-normal.mp3",
+              "slow": "polskiflow/audio/italian/a1/post-office-slow.mp3"
+            }
+          },
+          {
+            "activity_id": "post-office-phrase",
+            "source_id": "post-office-phrase",
+            "kind": "phrase_builder",
+            "title": {
+              "ru": "Попроси отправить посылку",
+              "pl": "Poproś o nadanie paczki",
+              "en": "Ask to send a parcel"
+            },
+            "lesson_id": "post-office-reading"
+          },
+          {
+            "activity_id": "post-office-writing",
+            "source_id": "post-office-writing",
+            "kind": "lesson",
+            "title": {
+              "ru": "Спроси про номер отслеживания",
+              "pl": "Zapytaj o numer śledzenia",
+              "en": "Ask for the tracking number"
+            },
+            "mode": "quiz"
+          },
+          {
+            "activity_id": "post-office-dialogue",
+            "source_id": "post-office-dialogue",
+            "kind": "roleplay",
+            "title": {
+              "ru": "Отправь посылку в Болонью",
+              "pl": "Nadaj paczkę do Bolonii",
+              "en": "Send a parcel to Bologna"
+            },
+            "lesson_id": "post-office-reading"
+          }
+        ]
+      },
+      {
+        "id": "appointment",
+        "title": {
+          "ru": "Запись к парикмахеру",
+          "pl": "Umawianie wizyty u fryzjera",
+          "en": "Booking a haircut"
+        },
+        "activities": [
+          {
+            "activity_id": "appointment-reading",
+            "source_id": "appointment-reading",
+            "kind": "lesson",
+            "title": {
+              "ru": "Стрижка для Элены",
+              "pl": "Strzyżenie Eleny",
+              "en": "Elena’s haircut"
+            },
+            "mode": "quiz"
+          },
+          {
+            "activity_id": "appointment-listening",
+            "source_id": "appointment-listening",
+            "kind": "listening_gap",
+            "title": {
+              "ru": "Услышь день записи",
+              "pl": "Usłysz, na jaki dzień jest termin",
+              "en": "Listen for the appointment day"
+            },
+            "lesson_id": "appointment-reading",
+            "audio": {
+              "normal": "polskiflow/audio/italian/a1/appointment-normal.mp3",
+              "slow": "polskiflow/audio/italian/a1/appointment-slow.mp3"
+            }
+          },
+          {
+            "activity_id": "appointment-phrase",
+            "source_id": "appointment-phrase",
+            "kind": "phrase_builder",
+            "title": {
+              "ru": "Попроси записать тебя на стрижку",
+              "pl": "Poproś o termin strzyżenia",
+              "en": "Ask to book a haircut"
+            },
+            "lesson_id": "appointment-reading"
+          },
+          {
+            "activity_id": "appointment-writing",
+            "source_id": "appointment-writing",
+            "kind": "lesson",
+            "title": {
+              "ru": "Подтверди, что время подходит",
+              "pl": "Potwierdź, że termin ci pasuje",
+              "en": "Confirm the proposed time"
+            },
+            "mode": "quiz"
+          },
+          {
+            "activity_id": "appointment-dialogue",
+            "source_id": "appointment-dialogue",
+            "kind": "roleplay",
+            "title": {
+              "ru": "Выбери удобное время для стрижки",
+              "pl": "Wybierz dogodny termin strzyżenia",
+              "en": "Choose a time for your haircut"
+            },
+            "lesson_id": "appointment-reading"
+          }
+        ]
       }]
     }]
   },
@@ -288,6 +495,203 @@
     }
   },
   "web_text": {
+    "pharmacy-reading": {
+      "paragraphs": [
+        "Anna entra in farmacia. Chiede un termometro. Il farmacista le mostra due termometri: uno costa otto euro, l’altro costa dodici euro.",
+        "Anna compra quello da otto euro. Prende anche una scatola di cerotti."
+      ],
+      "prompt": {
+        "ru": "Сколько стоит термометр, который покупает Анна? Ответь цифрой или по-итальянски.",
+        "pl": "Ile kosztuje termometr, który kupuje Anna? Odpowiedz cyfrą lub po włosku.",
+        "en": "How much does the thermometer Anna buys cost? Answer with a digit or in Italian."
+      },
+      "answers": [
+        "8",
+        "8 euro",
+        "otto",
+        "otto euro",
+        "costa otto euro"
+      ],
+      "explanation": {
+        "ru": "Анна выбирает термометр за восемь евро: otto euro. Второй стоит двенадцать: dodici euro.",
+        "pl": "Anna wybiera termometr za osiem euro: otto euro. Drugi kosztuje dwanaście: dodici euro.",
+        "en": "Anna chooses the eight-euro thermometer: otto euro. The other one costs twelve: dodici euro."
+      }
+    },
+    "pharmacy-listening": {
+      "prompt": {
+        "ru": "Послушай и впиши пропущенное слово.",
+        "pl": "Posłuchaj i wpisz brakujące słowo.",
+        "en": "Listen and type the missing word."
+      },
+      "gap": [
+        "Vorrei una scatola di ",
+        ", per favore."
+      ],
+      "answers": [
+        "cerotti"
+      ],
+      "retry": {
+        "ru": "Если слово не слышно, попробуй медленную запись.",
+        "pl": "Jeśli trudno usłyszeć słowo, włącz wolniejsze nagranie.",
+        "en": "If you missed the word, try the slower recording."
+      },
+      "explanation": {
+        "ru": "Vorrei una scatola di cerotti, per favore. Una scatola di cerotti — упаковка пластырей.",
+        "pl": "Vorrei una scatola di cerotti, per favore. Una scatola di cerotti to pudełko plastrów.",
+        "en": "Vorrei una scatola di cerotti, per favore. Una scatola di cerotti means a box of plasters."
+      }
+    },
+    "pharmacy-writing": {
+      "prompt": {
+        "ru": "Спроси по-итальянски: «Сколько стоит термометр?»",
+        "pl": "Zapytaj po włosku: „Ile kosztuje termometr?”",
+        "en": "Ask in Italian: ‘How much is the thermometer?’"
+      },
+      "answers": [
+        "Quanto costa il termometro?",
+        "Quanto costa questo termometro?",
+        "Scusi, quanto costa il termometro?",
+        "Mi dice quanto costa il termometro?"
+      ],
+      "explanation": {
+        "ru": "Например: Quanto costa il termometro?",
+        "pl": "Na przykład: Quanto costa il termometro?",
+        "en": "For example: Quanto costa il termometro?"
+      }
+    },
+    "post-office-reading": {
+      "paragraphs": [
+        "Luca va all’ufficio postale con un pacco. Vuole spedirlo a Bologna. L’impiegata gli chiede di scrivere l’indirizzo sul pacco.",
+        "Luca scrive l’indirizzo e paga. L’impiegata gli dà una ricevuta con il numero di tracciamento."
+      ],
+      "prompt": {
+        "ru": "В какой город Лука отправляет посылку? Напиши по-итальянски.",
+        "pl": "Do jakiego miasta Luca wysyła paczkę? Napisz po włosku.",
+        "en": "Which city is Luca sending the parcel to? Answer in Italian."
+      },
+      "answers": [
+        "Bologna",
+        "a Bologna",
+        "per Bologna",
+        "Luca spedisce il pacco a Bologna"
+      ],
+      "explanation": {
+        "ru": "Посылка идёт в Болонью: a Bologna. На посылке Лука пишет адрес.",
+        "pl": "Paczka jedzie do Bolonii: a Bologna. Luca wpisuje adres na paczce.",
+        "en": "The parcel is going to Bologna: a Bologna. Luca writes the address on the parcel."
+      }
+    },
+    "post-office-listening": {
+      "prompt": {
+        "ru": "Послушай и впиши пропущенное слово.",
+        "pl": "Posłuchaj i wpisz brakujące słowo.",
+        "en": "Listen and type the missing word."
+      },
+      "gap": [
+        "Scriva l’",
+        " sul pacco, per favore."
+      ],
+      "answers": [
+        "indirizzo"
+      ],
+      "retry": {
+        "ru": "Если слово не слышно, попробуй медленную запись.",
+        "pl": "Jeśli trudno usłyszeć słowo, włącz wolniejsze nagranie.",
+        "en": "If you missed the word, try the slower recording."
+      },
+      "explanation": {
+        "ru": "Scriva l’indirizzo sul pacco, per favore. Scriva l’indirizzo sul pacco — напишите адрес на посылке.",
+        "pl": "Scriva l’indirizzo sul pacco, per favore. Scriva l’indirizzo sul pacco — proszę napisać adres na paczce.",
+        "en": "Scriva l’indirizzo sul pacco, per favore. Scriva l’indirizzo sul pacco means ‘Write the address on the parcel.’"
+      }
+    },
+    "post-office-writing": {
+      "prompt": {
+        "ru": "Спроси по-итальянски: «Есть номер отслеживания?»",
+        "pl": "Zapytaj po włosku: „Czy jest numer śledzenia?”",
+        "en": "Ask in Italian: ‘Is there a tracking number?’"
+      },
+      "answers": [
+        "C’è un numero di tracciamento?",
+        "C’è il numero di tracciamento?",
+        "Ha un numero di tracciamento?",
+        "Posso avere il numero di tracciamento?",
+        "C’è un codice di tracciamento?",
+        "C’è un numero di tracking?"
+      ],
+      "explanation": {
+        "ru": "Например: C’è un numero di tracciamento?",
+        "pl": "Na przykład: C’è un numero di tracciamento?",
+        "en": "For example: C’è un numero di tracciamento?"
+      }
+    },
+    "appointment-reading": {
+      "paragraphs": [
+        "Elena chiama il parrucchiere. Vuole un appuntamento per un taglio. C’è un posto per giovedì alle nove, ma Elena lavora la mattina.",
+        "Il parrucchiere propone venerdì alle quattro del pomeriggio. A Elena va bene. L’appuntamento è per venerdì alle quattro."
+      ],
+      "prompt": {
+        "ru": "На какой день записалась Элена? Напиши по-итальянски.",
+        "pl": "Na jaki dzień umówiła się Elena? Napisz po włosku.",
+        "en": "What day is Elena’s appointment? Answer in Italian."
+      },
+      "answers": [
+        "venerdì",
+        "per venerdì",
+        "venerdì alle quattro",
+        "l’appuntamento è per venerdì"
+      ],
+      "explanation": {
+        "ru": "Запись на пятницу: venerdì. Giovedì — четверг, первый предложенный день.",
+        "pl": "Wizyta jest w piątek: venerdì. Giovedì to czwartek, pierwszy proponowany dzień.",
+        "en": "The appointment is on Friday: venerdì. Giovedì is Thursday, the first day offered."
+      }
+    },
+    "appointment-listening": {
+      "prompt": {
+        "ru": "Послушай и впиши пропущенное слово.",
+        "pl": "Posłuchaj i wpisz brakujące słowo.",
+        "en": "Listen and type the missing word."
+      },
+      "gap": [
+        "Ho un posto ",
+        " alle tre."
+      ],
+      "answers": [
+        "martedì"
+      ],
+      "retry": {
+        "ru": "Если слово не слышно, попробуй медленную запись.",
+        "pl": "Jeśli trudno usłyszeć słowo, włącz wolniejsze nagranie.",
+        "en": "If you missed the word, try the slower recording."
+      },
+      "explanation": {
+        "ru": "Ho un posto martedì alle tre. Martedì — вторник; alle tre — в три.",
+        "pl": "Ho un posto martedì alle tre. Martedì to wtorek, a alle tre — o trzeciej.",
+        "en": "Ho un posto martedì alle tre. Martedì means Tuesday; alle tre means at three."
+      }
+    },
+    "appointment-writing": {
+      "prompt": {
+        "ru": "Скажи по-итальянски: «Во вторник в три мне подходит».",
+        "pl": "Powiedz po włosku: „Wtorek o trzeciej mi pasuje”.",
+        "en": "Say in Italian: ‘Tuesday at three works for me.’"
+      },
+      "answers": [
+        "Martedì alle tre mi va bene.",
+        "Martedì alle tre va bene.",
+        "Mi va bene martedì alle tre.",
+        "Va bene martedì alle tre.",
+        "Martedì alle tre per me va bene.",
+        "Martedì alle tre va bene per me."
+      ],
+      "explanation": {
+        "ru": "Например: Martedì alle tre mi va bene.",
+        "pl": "Na przykład: Martedì alle tre mi va bene.",
+        "en": "For example: Martedì alle tre mi va bene."
+      }
+    },
     "restaurant-reading": {
       "paragraphs": [
         "Marta e Paolo entrano in un ristorante. Marta chiede un tavolo per due. Il cameriere porta il menù.",
@@ -565,6 +969,87 @@
     }
   },
   "web_order": {
+    "pharmacy-phrase": {
+      "prompt": {
+        "ru": "Собери фразу: «У вас есть пластыри?»",
+        "pl": "Ułóż zdanie: „Czy macie plastry?”",
+        "en": "Build the phrase: ‘Do you have any plasters?’"
+      },
+      "parts": [
+        "cerotti?",
+        "Avete",
+        "dei"
+      ],
+      "order": [
+        1,
+        2,
+        0
+      ],
+      "retry": {
+        "ru": "Начни с Avete.",
+        "pl": "Zacznij od: Avete.",
+        "en": "Start with Avete."
+      },
+      "explanation": {
+        "ru": "Avete dei cerotti? У вас есть пластыри?",
+        "pl": "Avete dei cerotti? Czy macie plastry?",
+        "en": "Avete dei cerotti? Do you have any plasters?"
+      }
+    },
+    "post-office-phrase": {
+      "prompt": {
+        "ru": "Собери фразу: «Я хочу отправить посылку.»",
+        "pl": "Ułóż zdanie: „Chcę wysłać paczkę.”",
+        "en": "Build the phrase: ‘I’d like to send a parcel.’"
+      },
+      "parts": [
+        "un pacco.",
+        "Vorrei",
+        "spedire"
+      ],
+      "order": [
+        1,
+        2,
+        0
+      ],
+      "retry": {
+        "ru": "Начни с Vorrei.",
+        "pl": "Zacznij od: Vorrei.",
+        "en": "Start with Vorrei."
+      },
+      "explanation": {
+        "ru": "Vorrei spedire un pacco. Я хочу отправить посылку.",
+        "pl": "Vorrei spedire un pacco. Chcę wysłać paczkę.",
+        "en": "Vorrei spedire un pacco. I’d like to send a parcel."
+      }
+    },
+    "appointment-phrase": {
+      "prompt": {
+        "ru": "Собери фразу: «Я хочу записаться на стрижку.»",
+        "pl": "Ułóż zdanie: „Chcę umówić się na strzyżenie.”",
+        "en": "Build the phrase: ‘I’d like to book a haircut.’"
+      },
+      "parts": [
+        "per un taglio.",
+        "un appuntamento",
+        "Vorrei"
+      ],
+      "order": [
+        2,
+        1,
+        0
+      ],
+      "retry": {
+        "ru": "Начни с Vorrei.",
+        "pl": "Zacznij od: Vorrei.",
+        "en": "Start with Vorrei."
+      },
+      "explanation": {
+        "ru": "Vorrei un appuntamento per un taglio. Я хочу записаться на стрижку.",
+        "pl": "Vorrei un appuntamento per un taglio. Chcę umówić się na strzyżenie.",
+        "en": "Vorrei un appuntamento per un taglio. I’d like to book a haircut."
+      }
+    },
     "restaurant-bill": {
       "prompt": {
         "ru": "Собери фразу «Счёт, пожалуйста».",
@@ -674,6 +1159,192 @@
     }
   },
   "web_dialogue": {
+    "pharmacy-dialogue": {
+      "prompt": {
+        "ru": "Попроси термометр, а потом узнай, сколько он стоит.",
+        "pl": "Poproś o termometr, a potem zapytaj o cenę.",
+        "en": "Ask for a thermometer, then ask how much it costs."
+      },
+      "nodes": {
+        "start": {
+          "line": "Buongiorno, mi dica.",
+          "choices": [
+            {
+              "label": "Vorrei dei cerotti, per favore.",
+              "target": "miss-first"
+            },
+            {
+              "label": "Vorrei un termometro, per favore.",
+              "target": "followup"
+            }
+          ]
+        },
+        "followup": {
+          "line": "Ecco un termometro digitale.",
+          "choices": [
+            {
+              "label": "Dov’è la farmacia?",
+              "target": "miss-second"
+            },
+            {
+              "label": "Quanto costa?",
+              "target": "done"
+            }
+          ]
+        },
+        "miss-first": {
+          "line": "Certo, ecco i cerotti.",
+          "choices": [],
+          "result": "miss"
+        },
+        "miss-second": {
+          "line": "Questa è la farmacia.",
+          "choices": [],
+          "result": "miss"
+        },
+        "done": {
+          "line": "Costa otto euro.",
+          "choices": [],
+          "result": "success"
+        }
+      },
+      "results": {
+        "miss": {
+          "ru": "Попробуй так: Vorrei un termometro, per favore. Затем: Quanto costa?",
+          "pl": "Spróbuj tak: Vorrei un termometro, per favore. Potem: Quanto costa?",
+          "en": "Try: Vorrei un termometro, per favore. Then: Quanto costa?"
+        },
+        "success": {
+          "ru": "Ты попросил термометр и узнал цену: восемь евро.",
+          "pl": "Udało ci się poprosić o termometr i dowiedzieć się, że kosztuje osiem euro.",
+          "en": "You asked for a thermometer and found out it costs eight euros."
+        }
+      }
+    },
+    "post-office-dialogue": {
+      "prompt": {
+        "ru": "Отправь посылку в Болонью. Перед уходом спроси про номер отслеживания.",
+        "pl": "Nadaj paczkę do Bolonii. Przed wyjściem zapytaj o numer śledzenia.",
+        "en": "Send a parcel to Bologna. Before leaving, ask for the tracking number."
+      },
+      "nodes": {
+        "start": {
+          "line": "Buongiorno! Come posso aiutarla?",
+          "choices": [
+            {
+              "label": "Vorrei spedire questo pacco a Bologna.",
+              "target": "followup"
+            },
+            {
+              "label": "Vorrei spedire questo pacco a Roma.",
+              "target": "miss-first"
+            }
+          ]
+        },
+        "followup": {
+          "line": "Va bene. Ecco la ricevuta.",
+          "choices": [
+            {
+              "label": "Posso avere il numero di tracciamento?",
+              "target": "done"
+            },
+            {
+              "label": "Posso avere un francobollo?",
+              "target": "miss-second"
+            }
+          ]
+        },
+        "miss-first": {
+          "line": "Un pacco per Roma, va bene.",
+          "choices": [],
+          "result": "miss"
+        },
+        "miss-second": {
+          "line": "Sì, ecco un francobollo.",
+          "choices": [],
+          "result": "miss"
+        },
+        "done": {
+          "line": "Certo, il numero di tracciamento è sulla ricevuta.",
+          "choices": [],
+          "result": "success"
+        }
+      },
+      "results": {
+        "miss": {
+          "ru": "Попробуй так: Vorrei spedire questo pacco a Bologna. Затем: Posso avere il numero di tracciamento?",
+          "pl": "Spróbuj tak: Vorrei spedire questo pacco a Bologna. Potem: Posso avere il numero di tracciamento?",
+          "en": "Try: Vorrei spedire questo pacco a Bologna. Then: Posso avere il numero di tracciamento?"
+        },
+        "success": {
+          "ru": "Посылка отправлена. Номер отслеживания на квитанции.",
+          "pl": "Paczka nadana. Numer śledzenia jest na potwierdzeniu.",
+          "en": "The parcel is sent. The tracking number is on the receipt."
+        }
+      }
+    },
+    "appointment-dialogue": {
+      "prompt": {
+        "ru": "Запишись на стрижку. Ты можешь прийти только во вторник после обеда.",
+        "pl": "Umów się na strzyżenie. Możesz przyjść tylko we wtorek po południu.",
+        "en": "Book a haircut. You can only come on Tuesday afternoon."
+      },
+      "nodes": {
+        "start": {
+          "line": "Buongiorno, come posso aiutarla?",
+          "choices": [
+            {
+              "label": "Vorrei comprare uno shampoo.",
+              "target": "miss-first"
+            },
+            {
+              "label": "Vorrei un appuntamento per un taglio.",
+              "target": "followup"
+            }
+          ]
+        },
+        "followup": {
+          "line": "Ho un posto martedì alle tre o mercoledì alle quattro.",
+          "choices": [
+            {
+              "label": "Mercoledì alle quattro mi va bene.",
+              "target": "miss-second"
+            },
+            {
+              "label": "Martedì alle tre mi va bene.",
+              "target": "done"
+            }
+          ]
+        },
+        "miss-first": {
+          "line": "Certo, abbiamo diversi shampoo.",
+          "choices": [],
+          "result": "miss"
+        },
+        "miss-second": {
+          "line": "Va bene, la segno per mercoledì.",
+          "choices": [],
+          "result": "miss"
+        },
+        "done": {
+          "line": "Perfetto, ci vediamo martedì alle tre.",
+          "choices": [],
+          "result": "success"
+        }
+      },
+      "results": {
+        "miss": {
+          "ru": "Попробуй так: Vorrei un appuntamento per un taglio. Затем: Martedì alle tre mi va bene.",
+          "pl": "Spróbuj tak: Vorrei un appuntamento per un taglio. Potem: Martedì alle tre mi va bene.",
+          "en": "Try: Vorrei un appuntamento per un taglio. Then: Martedì alle tre mi va bene."
+        },
+        "success": {
+          "ru": "Ты записался на вторник в три.",
+          "pl": "Udało ci się umówić na wtorek o trzeciej.",
+          "en": "You booked Tuesday at three."
+        }
+      }
+    },
     "restaurant-dialogue": {
       "prompt": {
         "ru": "Закажи пасту с томатным соусом. После еды попроси счёт.",

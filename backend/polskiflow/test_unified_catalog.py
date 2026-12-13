@@ -36,7 +36,7 @@ class CatalogPackageTests(SimpleTestCase):
         self.assertEqual(italian.as_dict()["learning_language"], "it")
         output = StringIO()
         call_command("validate_course_catalog", "--course", "it-pilot", stdout=output)
-        self.assertIn("it-pilot: 1 levels, 49 activities", output.getvalue())
+        self.assertIn("it-pilot: 1 levels, 64 activities", output.getvalue())
 
     def test_json_roundtrip_and_course_local_activity_lookup(self):
         manifest = fixture()
