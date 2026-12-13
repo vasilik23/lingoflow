@@ -108,6 +108,16 @@ PHRASES = {
         "Przepraszam, gdzie jest bramka 12?",
         "Excuse me, where is gate 12?",
     )),
+    "italian-class-phrase": PhraseCard("Può ripetere, per favore?", (
+        "Можете повторить, пожалуйста?",
+        "Czy może Pan/Pani powtórzyć?",
+        "Could you repeat that, please?",
+    )),
+    "laundromat-phrase": PhraseCard("Scusi, questa lavatrice è libera?", (
+        "Извините, эта стиральная машина свободна?",
+        "Przepraszam, czy ta pralka jest wolna?",
+        "Excuse me, is this washer free?",
+    )),
     "meeting-friends-phrase": PhraseCard("Ci vediamo al parco?", (
         "Встретимся в парке?",
         "Spotkamy się w parku?",

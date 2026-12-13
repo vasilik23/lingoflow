@@ -1029,6 +1029,144 @@
             "lesson_id": "airport-reading"
           }
         ]
+      },
+      {
+        "id": "italian-class",
+        "title": {
+          "ru": "На уроке итальянского",
+          "pl": "Na lekcji włoskiego",
+          "en": "In Italian class"
+        },
+        "activities": [
+          {
+            "activity_id": "italian-class-reading",
+            "source_id": "italian-class-reading",
+            "kind": "lesson",
+            "title": {
+              "ru": "Прочитай, какое слово не поняла Нина",
+              "pl": "Przeczytaj, którego słowa Nina nie zrozumiała",
+              "en": "Read which word Nina didn’t understand"
+            },
+            "mode": "quiz"
+          },
+          {
+            "activity_id": "italian-class-listening",
+            "source_id": "italian-class-listening",
+            "kind": "listening_gap",
+            "title": {
+              "ru": "Услышь номер страницы",
+              "pl": "Posłuchaj numeru strony",
+              "en": "Listen for the page number"
+            },
+            "lesson_id": "italian-class-reading",
+            "audio": {
+              "normal": "polskiflow/audio/italian/a1/italian-class-normal.mp3",
+              "slow": "polskiflow/audio/italian/a1/italian-class-slow.mp3"
+            }
+          },
+          {
+            "activity_id": "italian-class-phrase",
+            "source_id": "italian-class-phrase",
+            "kind": "phrase_builder",
+            "title": {
+              "ru": "Попроси повторить",
+              "pl": "Poproś o powtórzenie",
+              "en": "Ask someone to repeat"
+            },
+            "lesson_id": "italian-class-reading"
+          },
+          {
+            "activity_id": "italian-class-writing",
+            "source_id": "italian-class-writing",
+            "kind": "lesson",
+            "title": {
+              "ru": "Спроси, как пишется слово",
+              "pl": "Zapytaj, jak się pisze to słowo",
+              "en": "Ask how to spell a word"
+            },
+            "mode": "quiz"
+          },
+          {
+            "activity_id": "italian-class-dialogue",
+            "source_id": "italian-class-dialogue",
+            "kind": "roleplay",
+            "title": {
+              "ru": "Переспроси преподавателя",
+              "pl": "Dopytaj nauczyciela",
+              "en": "Ask your teacher to clarify"
+            },
+            "lesson_id": "italian-class-reading"
+          }
+        ]
+      },
+      {
+        "id": "laundromat",
+        "title": {
+          "ru": "В прачечной самообслуживания",
+          "pl": "W pralni samoobsługowej",
+          "en": "At the laundromat"
+        },
+        "activities": [
+          {
+            "activity_id": "laundromat-reading",
+            "source_id": "laundromat-reading",
+            "kind": "lesson",
+            "title": {
+              "ru": "Найди свободную машину",
+              "pl": "Znajdź wolną pralkę",
+              "en": "Find an available washer"
+            },
+            "mode": "quiz"
+          },
+          {
+            "activity_id": "laundromat-listening",
+            "source_id": "laundromat-listening",
+            "kind": "listening_gap",
+            "title": {
+              "ru": "Услышь, сколько длится программа",
+              "pl": "Posłuchaj, ile trwa program",
+              "en": "Listen for the programme duration"
+            },
+            "lesson_id": "laundromat-reading",
+            "audio": {
+              "normal": "polskiflow/audio/italian/a1/laundromat-normal.mp3",
+              "slow": "polskiflow/audio/italian/a1/laundromat-slow.mp3"
+            }
+          },
+          {
+            "activity_id": "laundromat-phrase",
+            "source_id": "laundromat-phrase",
+            "kind": "phrase_builder",
+            "title": {
+              "ru": "Спроси, свободна ли машина",
+              "pl": "Zapytaj, czy pralka jest wolna",
+              "en": "Ask if the washer is free"
+            },
+            "lesson_id": "laundromat-reading"
+          },
+          {
+            "activity_id": "laundromat-writing",
+            "source_id": "laundromat-writing",
+            "kind": "lesson",
+            "title": {
+              "ru": "Спроси, сколько длится стирка",
+              "pl": "Zapytaj, ile trwa pranie",
+              "en": "Ask how long the wash takes"
+            },
+            "mode": "quiz"
+          },
+          {
+            "activity_id": "laundromat-dialogue",
+            "source_id": "laundromat-dialogue",
+            "kind": "roleplay",
+            "title": {
+              "ru": "Выбери машину и уточни время",
+              "pl": "Wybierz pralkę i zapytaj o czas",
+              "en": "Find a free washer and check the time"
+            },
+            "lesson_id": "laundromat-reading"
+          }
+        ]
       }]
     }]
   },
@@ -2057,6 +2195,138 @@
         "pl": "Na przykład: Ho solo il bagaglio a mano.",
         "en": "For example: Ho solo il bagaglio a mano."
       }
+    },
+    "italian-class-reading": {
+      "paragraphs": [
+        "Nina è a lezione di italiano. L’insegnante legge una frase, ma Nina non capisce la parola «biglietto».",
+        "Nina chiede: «Può ripetere, per favore?» L’insegnante ripete la frase e scrive «biglietto» alla lavagna."
+      ],
+      "prompt": {
+        "ru": "Какое слово не поняла Нина? Напиши по-итальянски.",
+        "pl": "Którego słowa Nina nie zrozumiała? Napisz po włosku.",
+        "en": "Which word didn’t Nina understand? Write it in Italian."
+      },
+      "answers": [
+        "biglietto",
+        "il biglietto",
+        "la parola biglietto"
+      ],
+      "explanation": {
+        "ru": "Biglietto — билет. Преподаватель написал слово на доске.",
+        "pl": "Biglietto oznacza bilet. Nauczyciel napisał to słowo na tablicy.",
+        "en": "Biglietto means ticket. The teacher wrote it on the board."
+      }
+    },
+    "italian-class-listening": {
+      "prompt": {
+        "ru": "Послушай и впиши пропущенное слово.",
+        "pl": "Posłuchaj i wpisz brakujące słowo.",
+        "en": "Listen and type the missing word."
+      },
+      "gap": [
+        "Aprite il libro a pagina ",
+        "."
+      ],
+      "answers": [
+        "venti",
+        "20"
+      ],
+      "retry": {
+        "ru": "Попробуй медленную запись.",
+        "pl": "Spróbuj wolniejszego nagrania.",
+        "en": "Try the slower recording."
+      },
+      "explanation": {
+        "ru": "Aprite il libro a pagina venti. Откройте книгу на странице 20.",
+        "pl": "Aprite il libro a pagina venti. Otwórzcie książkę na stronie 20.",
+        "en": "Aprite il libro a pagina venti. Open your book to page 20."
+      }
+    },
+    "italian-class-writing": {
+      "prompt": {
+        "ru": "Спроси по-итальянски: «Как пишется это слово?»",
+        "pl": "Zapytaj po włosku: „Jak się pisze to słowo?”",
+        "en": "Ask in Italian: “How do you spell this word?”"
+      },
+      "answers": [
+        "Come si scrive questa parola?",
+        "Come si scrive la parola?",
+        "Come si scrive questa parola, per favore?",
+        "Questa parola come si scrive?"
+      ],
+      "explanation": {
+        "ru": "Например: Come si scrive questa parola?",
+        "pl": "Na przykład: Come si scrive questa parola?",
+        "en": "For example: Come si scrive questa parola?"
+      }
+    },
+    "laundromat-reading": {
+      "paragraphs": [
+        "Omar va in una lavanderia self-service. La lavatrice numero due è occupata. Un’altra persona sta lavando i vestiti.",
+        "La lavatrice numero tre è libera. Omar sceglie il programma rapido e aspetta in lavanderia."
+      ],
+      "prompt": {
+        "ru": "Какая машинка свободна? Напиши номер по-итальянски или цифрой.",
+        "pl": "Która pralka jest wolna? Podaj numer po włosku lub cyfrą.",
+        "en": "Which washer is free? Write the number in Italian or in digits."
+      },
+      "answers": [
+        "tre",
+        "3",
+        "numero tre",
+        "numero 3",
+        "la numero tre",
+        "la numero 3"
+      ],
+      "explanation": {
+        "ru": "Свободна машина № 3 (tre). Машина № 2 занята.",
+        "pl": "Wolna jest pralka nr 3 (tre). Pralka nr 2 jest zajęta.",
+        "en": "Washer 3 (tre) is free. Washer 2 is in use."
+      }
+    },
+    "laundromat-listening": {
+      "prompt": {
+        "ru": "Послушай и впиши пропущенное слово.",
+        "pl": "Posłuchaj i wpisz brakujące słowo.",
+        "en": "Listen and type the missing word."
+      },
+      "gap": [
+        "Il programma rapido dura ",
+        " minuti."
+      ],
+      "answers": [
+        "trenta",
+        "30"
+      ],
+      "retry": {
+        "ru": "Попробуй медленную запись.",
+        "pl": "Spróbuj wolniejszego nagrania.",
+        "en": "Try the slower recording."
+      },
+      "explanation": {
+        "ru": "Il programma rapido dura trenta minuti. Быстрая программа длится 30 минут.",
+        "pl": "Il programma rapido dura trenta minuti. Szybki program trwa 30 minut.",
+        "en": "Il programma rapido dura trenta minuti. The quick programme takes 30 minutes."
+      }
+    },
+    "laundromat-writing": {
+      "prompt": {
+        "ru": "Спроси по-итальянски: «Сколько длится стирка?»",
+        "pl": "Zapytaj po włosku: „Ile trwa pranie?”",
+        "en": "Ask in Italian: “How long does the wash take?”"
+      },
+      "answers": [
+        "Quanto dura il lavaggio?",
+        "Quanto dura il ciclo di lavaggio?",
+        "Quanto dura un lavaggio?",
+        "Quanto tempo dura il lavaggio?",
+        "Il lavaggio quanto dura?"
+      ],
+      "explanation": {
+        "ru": "Например: Quanto dura il lavaggio?",
+        "pl": "Na przykład: Quanto dura il lavaggio?",
+        "en": "For example: Quanto dura il lavaggio?"
+      }
     }
   },
   "web_order": {
@@ -2468,6 +2738,60 @@
         "ru": "Scusi, dov’è il gate dodici? Извините, где выход 12?",
         "pl": "Scusi, dov’è il gate dodici? Przepraszam, gdzie jest bramka 12?",
         "en": "Scusi, dov’è il gate dodici? Excuse me, where is gate 12?"
+      }
+    },
+    "italian-class-phrase": {
+      "prompt": {
+        "ru": "Собери фразу: «Можете повторить, пожалуйста?»",
+        "pl": "Ułóż zdanie: „Czy może Pan/Pani powtórzyć?”",
+        "en": "Build the phrase: “Could you repeat that, please?”"
+      },
+      "parts": [
+        "per favore?",
+        "Può",
+        "ripetere,"
+      ],
+      "order": [
+        1,
+        2,
+        0
+      ],
+      "retry": {
+        "ru": "Начни с Può.",
+        "pl": "Zacznij od: Può.",
+        "en": "Start with Può."
+      },
+      "explanation": {
+        "ru": "Può ripetere, per favore? Это вежливая просьба повторить.",
+        "pl": "Può ripetere, per favore? To uprzejma prośba o powtórzenie.",
+        "en": "Può ripetere, per favore? This is a polite way to ask someone to repeat."
+      }
+    },
+    "laundromat-phrase": {
+      "prompt": {
+        "ru": "Собери фразу: «Извините, эта стиральная машина свободна?»",
+        "pl": "Ułóż zdanie: „Przepraszam, czy ta pralka jest wolna?”",
+        "en": "Build the phrase: “Excuse me, is this washer free?”"
+      },
+      "parts": [
+        "è libera?",
+        "Scusi,",
+        "questa lavatrice"
+      ],
+      "order": [
+        1,
+        2,
+        0
+      ],
+      "retry": {
+        "ru": "Начни с Scusi.",
+        "pl": "Zacznij od: Scusi.",
+        "en": "Start with Scusi."
+      },
+      "explanation": {
+        "ru": "Scusi, questa lavatrice è libera? Libera значит «свободна».",
+        "pl": "Scusi, questa lavatrice è libera? Libera znaczy „wolna”.",
+        "en": "Scusi, questa lavatrice è libera? Libera means “free” or “available”."
       }
     }
   },
@@ -3470,6 +3794,130 @@
           "ru": "Ты нашёл новый выход и объяснил, что у тебя только ручная кладь.",
           "pl": "Bramka znaleziona, a pracownik wie, że masz tylko bagaż podręczny.",
           "en": "You found the new gate and explained that you only have hand luggage."
+        }
+      }
+    },
+    "italian-class-dialogue": {
+      "prompt": {
+        "ru": "Попроси повторить фразу. Затем спроси, как пишется услышанное слово.",
+        "pl": "Poproś o powtórzenie zdania. Potem zapytaj, jak się pisze usłyszane słowo.",
+        "en": "Ask the teacher to repeat the sentence, then ask how to spell the word."
+      },
+      "nodes": {
+        "start": {
+          "line": "Ascolta: «Vorrei un biglietto per Roma».",
+          "choices": [
+            {
+              "label": "Può ripetere, per favore?",
+              "target": "followup"
+            },
+            {
+              "label": "A che ora è la lezione?",
+              "target": "miss-first"
+            }
+          ]
+        },
+        "followup": {
+          "line": "Certo: «Vorrei un biglietto per Roma». La parola è «biglietto».",
+          "choices": [
+            {
+              "label": "Quanto costa il biglietto?",
+              "target": "miss-second"
+            },
+            {
+              "label": "Come si scrive questa parola?",
+              "target": "done"
+            }
+          ]
+        },
+        "miss-first": {
+          "line": "La lezione è adesso. Ascolta la frase.",
+          "choices": [],
+          "result": "miss"
+        },
+        "miss-second": {
+          "line": "Non lo so. È solo un esempio.",
+          "choices": [],
+          "result": "miss"
+        },
+        "done": {
+          "line": "Si scrive con due t: biglietto.",
+          "choices": [],
+          "result": "success"
+        }
+      },
+      "results": {
+        "miss": {
+          "ru": "Попроси повторить: Può ripetere, per favore? Затем: Come si scrive questa parola?",
+          "pl": "Poproś o powtórzenie: Può ripetere, per favore? Potem: Come si scrive questa parola?",
+          "en": "Ask the teacher to repeat: Può ripetere, per favore? Then: Come si scrive questa parola?"
+        },
+        "success": {
+          "ru": "Ты переспросил и узнал, как пишется слово.",
+          "pl": "Udało ci się poprosić o powtórzenie i sprawdzić pisownię.",
+          "en": "You asked the teacher to repeat the sentence and learnt how to spell the word."
+        }
+      }
+    },
+    "laundromat-dialogue": {
+      "prompt": {
+        "ru": "Узнай, свободна ли стиральная машина. Затем спроси, сколько длится быстрая программа.",
+        "pl": "Sprawdź, czy pralka jest wolna. Potem zapytaj, ile trwa szybki program.",
+        "en": "Ask whether the washer is free, then ask how long the quick programme takes."
+      },
+      "nodes": {
+        "start": {
+          "line": "Buongiorno! Ha bisogno di aiuto?",
+          "choices": [
+            {
+              "label": "Scusi, questa lavatrice è libera?",
+              "target": "followup"
+            },
+            {
+              "label": "Scusi, dov’è il supermercato?",
+              "target": "miss-first"
+            }
+          ]
+        },
+        "followup": {
+          "line": "Sì, è libera. Può usare questa lavatrice.",
+          "choices": [
+            {
+              "label": "Quanto costa il programma rapido?",
+              "target": "miss-second"
+            },
+            {
+              "label": "Quanto dura il programma rapido?",
+              "target": "done"
+            }
+          ]
+        },
+        "miss-first": {
+          "line": "Il supermercato è accanto alla lavanderia.",
+          "choices": [],
+          "result": "miss"
+        },
+        "miss-second": {
+          "line": "Il prezzo è sul display.",
+          "choices": [],
+          "result": "miss"
+        },
+        "done": {
+          "line": "Il programma rapido dura trenta minuti.",
+          "choices": [],
+          "result": "success"
+        }
+      },
+      "results": {
+        "miss": {
+          "ru": "Уточни, свободна ли машина: Scusi, questa lavatrice è libera? Затем: Quanto dura il programma rapido?",
+          "pl": "Zapytaj o pralkę: Scusi, questa lavatrice è libera? Potem: Quanto dura il programma rapido?",
+          "en": "Ask if the washer is free: Scusi, questa lavatrice è libera? Then: Quanto dura il programma rapido?"
+        },
+        "success": {
+          "ru": "Ты нашёл свободную машину и узнал, сколько ждать.",
+          "pl": "Wiesz, która pralka jest wolna i ile trzeba czekać.",
+          "en": "You found a free washer and learnt how long to wait."
         }
       }
     }

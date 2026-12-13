@@ -131,6 +131,16 @@ _TOPIC_GOALS = {
         "Znajdź nową bramkę i powiedz, jaki masz bagaż.",
         "Find the new gate and say what luggage you have.",
     ),
+    "italian-class": (
+        "Попросить повторить фразу и узнать, как пишется слово.",
+        "Poproś o powtórzenie zdania i zapytaj o pisownię słowa.",
+        "Ask someone to repeat a sentence and check how to spell a word.",
+    ),
+    "laundromat": (
+        "Найти свободную стиральную машину и узнать, сколько длится программа.",
+        "Znajdź wolną pralkę i zapytaj, ile trwa program.",
+        "Find a free washer and ask how long the programme takes.",
+    ),
     "meeting-friends": (
         "Пригласить друга и договориться, где встретиться.",
         "Zaproś znajomego i ustal miejsce spotkania.",
