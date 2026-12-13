@@ -12,8 +12,8 @@ const { PGlite } = await import(pathToFileURL(modulePath));
 const fixture = await readFile(new URL('./fixtures/first-week-milestones-synthetic.sql', import.meta.url), 'utf8');
 const report = await readFile(new URL('./first-week-learning-milestones.sql', import.meta.url), 'utf8');
 const db = new PGlite();
-const fields = ['week_started', 'observed_accounts', 'completed_on_day_1', 'day_1_pct',
-  'completed_again_on_day_7', 'day_7_of_day_1_pct'];
+const fields = ['week_started', 'observed_accounts', 'completed_on_d0', 'completion_d0_pct',
+  'returned_on_d1', 'return_d1_pct', 'returned_on_d7', 'return_d7_pct'];
 try {
   await db.exec("SET TIME ZONE 'America/New_York'");
   await db.exec(fixture);
@@ -24,8 +24,9 @@ try {
   assert.deepEqual(results.fields.map(field => field.name), fields);
   const groups = results.rows.map(row => Object.values(row).slice(1).map(value => value === null ? null : Number(value)));
   assert.deepEqual(groups, [
-    [20, null, null, null, null],
-    [40, 25, 62.5, 12, 48],
+    [40, 25, 62.5, null, null, 12, 48],
+    [20, null, null, null, null, null, null],
+    [40, 25, 62.5, 15, 60, 12, 48],
   ], 'deduplicates across sources, excludes immature/small cohorts and non-learning records');
   await db.exec("SET TIME ZONE 'UTC'");
   assert.deepEqual((await db.exec(report, { parsers: { 1082: value => value } })).find(result => result.rows.length > 0).rows, results.rows,

@@ -5,10 +5,11 @@ This is a **read-only, operator-only report**, not an application endpoint or ne
 ## What it measures
 
 - **Cohort:** first recorded account activity (`profiles.activity_tracking_started_at`), grouped into complete Monday–Sunday weeks in Europe/Warsaw. This is not a signup cohort. Accounts with no activity stamp are not represented.
-- **Day 1:** an account with at least one stored learning completion on its first observed calendar day, divided by all tracked accounts in that week.
-- **Day 7:** among accounts that completed on Day 1, the share with another stored completion six calendar dates later. This does not count merely opening a page. An account contributes once even if two courses or multiple devices record completions.
+- **D0, first observed day:** share of accounts with at least one stored learning completion on the same Warsaw calendar date as their first observed activity.
+- **D+1 and D+7:** among accounts that completed on D0, the shares that completed again exactly one and seven calendar dates later, respectively. These are separate return rates: D+7 does not require D+1. Merely opening a page does not count. An account contributes once per measured day across courses and devices.
+- **Version change:** the old label “Day 7” used offset +6 and the old “Day 1” was same-day completion. Do not mix the old columns with these metrics.
 - Read sources are existing Polish `lesson_completions.completed_at` and Spanish/Italian `study_lesson_state.completed_on`. Vocabulary scheduling, mistake and checkpoint bookkeeping are excluded; date-only Spanish/Italian rows follow the app's Warsaw calendar. Verify production's `APP_TIME_ZONE` before using this report there.
-- Eight fully matured cohort weeks at most. Cohorts below 10 are omitted; either count and its rate are blank if either side of that split has fewer than 10. Only weekly totals leave the query; there are no IDs, text, logs, emails, audio, lesson titles or URLs. Do not publish, slice by course, or compare repeated fine-grained snapshots to recover small populations.
+- At most eight fully matured cohort weeks; the last day of a cohort must have a complete D+7. Cohorts below 10 are omitted; each count and its rate are blank if either side of that split has fewer than 10. Return metrics also require a visible D0 denominator. Only weekly totals leave the query; there are no IDs, text, logs, emails, audio, lesson titles or URLs. Do not publish, slice by course, or compare repeated fine-grained snapshots to recover small populations.
 
 ## Limits
 
@@ -16,7 +17,7 @@ This is **observed lesson/activity completion**, not comprehensive practice, coh
 
 ## Synthetic verification
 
-The fixture runner uses a fresh in-memory PostgreSQL-compatible PGlite instance. It cannot accept database credentials or a connection URL. It checks week boundaries, maturation, duplicate receipts, cross-course practice, non-learning rows, small cohorts and input time-zone independence without starting a service.
+The fixture runner uses a fresh in-memory PostgreSQL-compatible PGlite instance. It cannot accept database credentials or a connection URL. It checks week boundaries, maturation, duplicate receipts, cross-course practice, non-learning rows, small cohorts, separate suppression for the two returns, +6/+8 exclusion and input time-zone independence without starting a service.
 
 ```sh
 lab=$(mktemp -d)
