@@ -40,6 +40,7 @@ from polskiflow.auth import (
     update_spanish_level,
     update_polish_exam_goal,
 )
+from polskiflow.auth_mail import mail_copy, report_mail_failure
 from polskiflow.b1_mock_store import load_b1_mock_attempts
 from polskiflow.canonical_host import email_callback_url
 from polskiflow.practice_preferences import excluded_practice_topics, persist_practice_topics, set_practice_topics
@@ -656,6 +657,8 @@ def login_view(request: HttpRequest) -> HttpResponse:
                 context["confirmation_pending"] = (
                     error.code == "email_not_confirmed" or str(error) == "Email not confirmed"
                 )
+                if context["confirmation_pending"]:
+                    context["mail_hint"] = mail_copy("hint")
             else:
                 response = redirect(_signed_in_destination(next_url, session.user))
                 set_auth_cookies(response, session)
@@ -712,12 +715,14 @@ def register_view(request: HttpRequest) -> HttpResponse:
                     email, password, email_redirect_to=welcome_login, **options
                 )
             except SupabaseAuthError as error:
-                context["error"] = str(error)
+                category = report_mail_failure("register", error)
+                context["error"] = mail_copy("limited") if category == "email_rate_limit" else str(error)
             else:
                 if session is None:
                     context["message"] = (
                         "Аккаунт создан. Подтвердите email, затем войдите."
                     )
+                    context["mail_hint"] = mail_copy("hint")
                     context["confirmation_pending"] = True
                     context["confirmation_next"] = destination
                 else:
@@ -743,9 +748,10 @@ def forgot_password(request: HttpRequest) -> HttpResponse:
         else:
             try:
                 request_password_reset(email, email_callback_url(request, reverse("reset-password")))
-            except SupabaseAuthError:
-                pass
-            context["message"] = "Если аккаунт существует, ссылка для сброса уже отправлена."
+            except SupabaseAuthError as error:
+                report_mail_failure("forgot", error)
+            context["mail_status"] = mail_copy("forgot")
+            context["mail_hint"] = mail_copy("hint")
     return _no_store(render(request, "auth/recovery.html", context))
 
 
@@ -790,9 +796,10 @@ def resend_confirmation(request: HttpRequest) -> HttpResponse:
         else:
             try:
                 resend_signup_confirmation(email, _signup_confirmation_url(request, next_url))
-            except SupabaseAuthError:
-                pass
-            context["message"] = "Если подтверждение ожидается, новое письмо уже отправлено."
+            except SupabaseAuthError as error:
+                report_mail_failure("resend", error)
+            context["mail_status"] = mail_copy("resend")
+            context["mail_hint"] = mail_copy("hint")
     return _no_store(render(request, "auth/recovery.html", context))
 
 
