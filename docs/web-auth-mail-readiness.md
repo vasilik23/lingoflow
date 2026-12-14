@@ -11,4 +11,4 @@
 
 Не меняет DNS, SMTP или настройки Auth. Отсутствие свежих событий в журналах не означает, что письма доставляются.
 
-The web recovery request page keeps the same-site course destination in its “Back to sign in” link, including after submitting the form. This does not change the provider callback or carry a course destination through an emailed reset link.
+Форма восстановления сохраняет учебный маршрут во временной подписанной cookie. После смены пароля в том же браузере вход возвращает к выбранному учебному маршруту. Адрес возврата в Supabase прежний. При открытии письма в другом браузере восстановление работает с обычным входом.

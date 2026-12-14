@@ -109,12 +109,9 @@ class ItalianPilotTests(TestCase):
         with patch("polskiflow.auth_views.sign_in", return_value=SupabaseSession("owner", "fixture", 3600, self.owner)):
             result = self.client.post(login, {"email": "new-learner@example.test",
                                               "password": "SamplePassword875", "next": start})
-        self.assertRedirects(result, start, fetch_redirect_response=False)
-        self.assertNotIn("web_italian_pilot", result.cookies)
-        self.assertContains(self.client.get(start), 'value="it-pilot" selected')
-        selected = self.client.post(start, {"study_language": "it-pilot"})
-        self.assertIn("web_italian_pilot", selected.cookies)
-        self.assertRedirects(selected, reverse("home"), fetch_redirect_response=False)
+        self.assertRedirects(result, reverse("home"), fetch_redirect_response=False)
+        self.assertIn("web_italian_pilot", result.cookies)
+        self.assertContains(self.client.get(reverse("home")), f'data-study-today-primary href="{reverse("italian-pilot-activity", args=["cafe"])}"')
 
     def test_clothes_shop_roundtrip_uses_existing_formats_and_progress(self):
         owner = self.browser("owner")

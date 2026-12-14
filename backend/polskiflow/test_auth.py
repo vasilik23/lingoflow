@@ -377,6 +377,34 @@ class BrowserAuthTests(SimpleTestCase):
         self.assertRedirects(response, "/login/?password_reset=1", fetch_redirect_response=False)
         self.assertEqual(response["Cache-Control"], "private, no-store")
 
+    @patch("polskiflow.auth_views.request_password_reset")
+    @patch("polskiflow.auth_views.update_password")
+    def test_password_reset_returns_to_the_course_only_in_the_requesting_browser(self, update, recover):
+        destination = "/demo/es/?phase=write"
+        request = self.client.post("/forgot-password/", {
+            "email": "learner@example.test", "next": destination,
+        })
+        receipt = request.cookies["web_recovery_return"]
+        self.assertTrue(receipt["httponly"])
+        self.assertEqual(receipt["path"], "/reset-password/")
+        recover.assert_called_once_with("learner@example.test", "http://testserver/reset-password/")
+        data = {"recovery_token": "fixture", "password": "SamplePassword875",
+                "password_confirmation": "SamplePassword875"}
+        invalid = self.client.post("/reset-password/", {**data, "password_confirmation": "mismatch"})
+        self.assertContains(invalid, 'href="/login/?next=%2Fdemo%2Fes%2F%3Fphase%3Dwrite"')
+        self.assertNotIn("web_recovery_return", invalid.cookies)
+        update.assert_not_called()
+        completed = self.client.post("/reset-password/", {**data, "next": "https://example.test/"})
+        self.assertRedirects(
+            completed, "/login/?password_reset=1&next=%2Fdemo%2Fes%2F%3Fphase%3Dwrite",
+            fetch_redirect_response=False,
+        )
+        self.assertEqual(completed.cookies["web_recovery_return"]["max-age"], 0)
+        self.client.cookies["web_recovery_return"] = "tampered"
+        self.assertRedirects(
+            self.client.post("/reset-password/", data), "/login/?password_reset=1", fetch_redirect_response=False,
+        )
+
     @patch("polskiflow.auth_views.update_password")
     def test_password_reset_rejects_missing_token_and_mismatch(self, update):
         missing = self.client.post(

@@ -18,7 +18,7 @@
       {% if mail_status %}<div class="message" role="status" data-auth-mail-status><p>{{ mail_status }}</p><p>{{ mail_hint }}</p></div>{% endif %}
       <form method="post"{% if mode == "reset" %} data-recovery-form{% endif %}>
         {% csrf_token %}
-        {% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
+        {% if next and mode != "reset" %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
         {% if mode == "reset" %}
           <input type="hidden" name="recovery_token" value="{{ recovery_token|default:'' }}" data-recovery-token>
           <label for="password">{% translate "Новый пароль" %}</label>
