@@ -614,6 +614,13 @@ def _italian_study_destination(next_url):
     return next_url == _italian_start_url() or next_url == reverse("italian-guest-demo")
 
 
+_RECOVERY_RETURN_COOKIE = "web_recovery_return"
+_RECOVERY_RETURN_SALT = "lingoflow.web-recovery-return"
+# Keep the course destination for a same-browser recovery without changing
+# Supabase's approved callback URL or storing an email or token.
+_RECOVERY_RETURN_AGE = 3600
+
+
 def _signup_confirmation_url(request: HttpRequest, destination: str) -> str:
     """Use the same safe, canonical entry link for first and repeat messages."""
     query = urlencode({"next": destination})
@@ -661,6 +668,9 @@ def login_view(request: HttpRequest) -> HttpResponse:
                     context["mail_hint"] = mail_copy("hint")
             else:
                 response = redirect(_signed_in_destination(next_url, session.user))
+                if italian_start and italian_pilot_allowed(session.user):
+                    response = redirect("home")
+                    select_italian_web(response, session.user)
                 set_auth_cookies(response, session)
                 return response
     return render(request, "auth/form.html", context)
@@ -752,12 +762,27 @@ def forgot_password(request: HttpRequest) -> HttpResponse:
                 report_mail_failure("forgot", error)
             context["mail_status"] = mail_copy("forgot")
             context["mail_hint"] = mail_copy("hint")
+            response = _no_store(render(request, "auth/recovery.html", context))
+            destination = context["next"]
+            if (destination != "/" and destination.startswith("/") and not destination.startswith("//")
+                    and "\\" not in destination and len(destination) <= 1024):
+                response.set_signed_cookie(
+                    _RECOVERY_RETURN_COOKIE, destination, salt=_RECOVERY_RETURN_SALT,
+                    max_age=_RECOVERY_RETURN_AGE, path=reverse("reset-password"),
+                    secure=settings.AUTH_COOKIE_SECURE, httponly=True, samesite="Lax",
+                )
+            else:
+                response.delete_cookie(_RECOVERY_RETURN_COOKIE, path=reverse("reset-password"), samesite="Lax")
+            return response
     return _no_store(render(request, "auth/recovery.html", context))
 
 
 @require_http_methods(["GET", "POST"])
 def reset_password(request: HttpRequest) -> HttpResponse:
-    context = {"mode": "reset"}
+    destination = request.get_signed_cookie(
+        _RECOVERY_RETURN_COOKIE, default="/", salt=_RECOVERY_RETURN_SALT, max_age=_RECOVERY_RETURN_AGE,
+    )
+    context = {"mode": "reset", "next": destination}
     if request.method == "POST":
         token = request.POST.get("recovery_token", "")
         context["recovery_token"] = token
@@ -775,7 +800,11 @@ def reset_password(request: HttpRequest) -> HttpResponse:
             except SupabaseAuthError as error:
                 context["error"] = str(error)
             else:
-                response = redirect(f"{reverse('login')}?password_reset=1")
+                query = {"password_reset": 1}
+                if destination != "/":
+                    query["next"] = destination
+                response = redirect(f"{reverse('login')}?{urlencode(query)}")
+                response.delete_cookie(_RECOVERY_RETURN_COOKIE, path=reverse("reset-password"), samesite="Lax")
                 clear_auth_cookies(response)
                 response["Cache-Control"] = "private, no-store"
                 return response

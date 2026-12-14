@@ -16,7 +16,7 @@ A checkpoint is not a lesson completion or a vocabulary review. Without account
 synchronization, the web badge stays in the learner's browser session and Expo
 shows the current attempt result without claiming to save it.
 
-## Optional account badge synchronization
+## Account badge synchronization
 
 With account synchronization enabled, a complete pass on either client is
 saved as one receipt per account, course, level and unit. Repeat passes cannot
@@ -33,10 +33,10 @@ expected answers are stored. Synchronized receipts appear in account exports
 and are deleted along with the Auth account. They do not affect lesson history,
 review schedules, streaks or the optional B1 exam.
 
-Rollout: apply the additive migration and verify the SQL test on a non-production
-database first. The backend flag is off by default. After approval, set a Supabase
-secret key only in the server deployment and enable the flag after the database
-migration is in place. Authenticated learners can read only their own rows
+Production uses `20261210190302_checkpoint_completions.sql` and the
+`CHECKPOINT_ACCOUNT_SYNC_ENABLED` flag. The flag defaults to off for other
+deployments. The Supabase writer key belongs in the server environment.
+Authenticated learners can read only their own rows
 through RLS and have no receipt write grants. Neither web nor Expo receives the
 writer key. To pause new writes while keeping existing receipts visible and in
 privacy exports, remove the backend writer key but leave account sync enabled.

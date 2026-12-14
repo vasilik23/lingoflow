@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import argparse
+from contextlib import ExitStack
 import gzip
 import json
 import os
@@ -94,23 +95,25 @@ def run(args, scratch):
         STUDY_LANGUAGE_SWITCH_ENABLED=True, STUDY_ACCOUNT_SYNC_ENABLED=True,
         SPANISH_CAFE_PILOT_OPEN_TO_LEARNERS=True, ITALIAN_PILOT_OPEN_TO_LEARNERS=True,
     )
-    with (
-        flags,
-        patch("polskiflow.auth.authenticate_access_token", side_effect=fake_user),
-        patch("polskiflow.auth_views.load_dashboard_progress", side_effect=dashboard),
-        patch("polskiflow.lesson_views.save_lesson_completion_result", side_effect=complete_polish),
-        patch("polskiflow.spanish_pilot._store_key", side_effect=lambda request:
-              ("es", OWNER, "es") if request.supabase_access_token == "es" else None),
-        patch("polskiflow.study_review_store.load_study_rows", side_effect=load_spanish),
-        patch("polskiflow.study_review_store.finish_study_lesson", side_effect=complete_spanish),
-        patch("polskiflow.auth_views.load_personal_words", return_value=[]),
-        patch("polskiflow.auth_views.load_mistakes", return_value=[]),
-        patch("polskiflow.mistake_views.load_mistakes", return_value=fake_mistakes),
-        patch("polskiflow.mistake_views.set_mistake", return_value=True),
-        patch("polskiflow.package_course_views._rows", side_effect=lambda *unused: dict(it_rows)),
-        patch("polskiflow.italian_review_views.load_study_rows", side_effect=lambda *unused: dict(it_rows)),
-        patch("polskiflow.package_course_views.finish_study_lesson", side_effect=local_completion),
-    ):
+    with ExitStack() as setup:
+        for fixture in (
+            flags,
+            patch("polskiflow.auth.authenticate_access_token", side_effect=fake_user),
+            patch("polskiflow.auth_views.load_dashboard_progress", side_effect=dashboard),
+            patch("polskiflow.lesson_views.save_lesson_completion_result", side_effect=complete_polish),
+            patch("polskiflow.spanish_pilot._store_key", side_effect=lambda request:
+                  ("es", OWNER, "es") if request.supabase_access_token == "es" else None),
+            patch("polskiflow.study_review_store.load_study_rows", side_effect=load_spanish),
+            patch("polskiflow.study_review_store.finish_study_lesson", side_effect=complete_spanish),
+            patch("polskiflow.auth_views.load_personal_words", return_value=[]),
+            patch("polskiflow.auth_views.load_mistakes", return_value=[]),
+            patch("polskiflow.mistake_views.load_mistakes", return_value=fake_mistakes),
+            patch("polskiflow.mistake_views.set_mistake", return_value=True),
+            patch("polskiflow.package_course_views._rows", side_effect=lambda *unused: dict(it_rows)),
+            patch("polskiflow.italian_review_views.load_study_rows", side_effect=lambda *unused: dict(it_rows)),
+            patch("polskiflow.package_course_views.finish_study_lesson", side_effect=local_completion),
+        ):
+            setup.enter_context(fixture)
         server = make_server("127.0.0.1", 0, StaticFilesHandler(get_wsgi_application()),
                              handler_class=QuietRequestHandler)
         port = server.server_port
@@ -297,7 +300,7 @@ def run(args, scratch):
                             es_rows.clear()
 
                 report["italian_first_session"] = []
-                for locale, width, theme in (("ru", 320, "dark"), ("en", 390, "light")):
+                for locale, width, theme, confirmation in (("ru", 320, "dark", False), ("en", 390, "light", True)):
                     ctx = guest_context(locale, width, theme)
                     it_rows.clear()
                     try:
@@ -316,12 +319,17 @@ def run(args, scratch):
                         assert page.locator("#study-language").input_value() == "it-pilot"
                         demo_link = page.locator("[data-study-demo-italian]")
                         assert demo_link.get_attribute("href") == reverse("italian-guest-demo")
-                        fill_auth(page, f"synthetic-{locale}@example.test")
+                        email = f"synthetic-{locale}@example.test"
+                        fill_auth(page, email)
                         fake_session = SupabaseSession("it-pilot", "fixture", 3600, fake_user("it-pilot"))
-                        with patch("polskiflow.auth_views.sign_up", return_value=fake_session) as signup:
+                        with patch("polskiflow.auth_views.sign_up",
+                                   return_value=None if confirmation else fake_session) as signup:
                             page.locator(".auth-entry-form button[type=submit]").click()
-                            page.wait_for_url(origin + "/")
                             assert signup.call_args.kwargs["study_language"] == "pl"
+                            confirmation_url = signup.call_args.kwargs["email_redirect_to"]
+                        if confirmation:
+                            confirm_and_sign_in(page, confirmation_url, email, fake_session)
+                        page.wait_for_url(origin + "/")
                         first = reverse("italian-pilot-activity", args=["cafe"])
                         second = reverse("italian-pilot-activity", args=["reading-menu"])
                         page.locator(f'[data-study-today-primary][href="{first}"]').click()
@@ -332,8 +340,39 @@ def run(args, scratch):
                         assert page.locator("[data-next-course-lesson]").get_attribute("href") == second
                         page.goto(origin + "/")
                         assert page.locator("[data-study-today-primary]").get_attribute("href") == second
-                        report["italian_first_session"].append({"locale": locale, "width": width, "theme": theme,
-                                                                "first_receipt": True, "correct_next": True})
+                    finally:
+                        ctx.close()
+
+                    ctx = guest_context(locale, width, theme)
+                    try:
+                        page = ctx.new_page()
+                        page.goto(origin + reverse("italian-guest-demo"))
+                        page.locator('main a[href^="/login/"][href*="next="]').click()
+                        page.locator('a[href^="/forgot-password/"]').click()
+                        page.locator("#email").fill(email)
+                        with patch("polskiflow.auth_views.request_password_reset") as request_reset:
+                            page.locator("main form button[type=submit]").click()
+                            reset = urlsplit(request_reset.call_args.args[1])
+                            assert reset.path == reverse("reset-password") and not reset.query
+                        page.goto(origin + reset.path + "#type=recovery&access_token=synthetic-fixture")
+                        assert not urlsplit(page.url).fragment
+                        page.locator("#password").fill("UpdatedPassword875")
+                        page.locator("#password-confirmation").fill("UpdatedPassword875")
+                        with patch("polskiflow.auth_views.update_password") as update:
+                            page.locator("[data-recovery-submit]").click()
+                            update.assert_called_once_with("synthetic-fixture", "UpdatedPassword875")
+                        assert urlsplit(page.url).path == reverse("login")
+                        assert "password_reset=1" in urlsplit(page.url).query
+                        assert not any(cookie["name"] == "web_recovery_return" for cookie in ctx.cookies())
+                        fill_auth(page, email)
+                        with patch("polskiflow.auth_views.sign_in", return_value=fake_session):
+                            page.locator(".auth-entry-form button[type=submit]").click()
+                        page.wait_for_url(origin + "/")
+                        assert page.locator("[data-study-today-primary]").get_attribute("href") == second
+                        report["italian_first_session"].append({
+                            "locale": locale, "width": width, "theme": theme, "confirmation": confirmation,
+                            "first_receipt": True, "correct_next": True, "fresh_browser_recovery": True,
+                        })
                     finally:
                         ctx.close()
                         it_rows.clear()
