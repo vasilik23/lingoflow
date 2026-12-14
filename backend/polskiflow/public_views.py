@@ -233,7 +233,10 @@ def public_demo(request):
         if step == 'result':
             next_lesson = (lesson_navigation(lesson['id']) or {}).get('next_lesson') if context['correct'] else None
             context['next_material'] = next_lesson or {**lesson, 'title': lesson['theory_title']}
+            locale = interface_language()
+            if locale == "en" and context["next_material"]["title"] == "Фразы знакомства":
+                context["next_material_title_en"] = "Phrases for introducing yourself"
             if not request.supabase_user:
-                context["trial_next"] = trial_next(interface_language(), level)
+                context["trial_next"] = trial_next(locale, level)
         context['step'] = step
     return _private(render(request, 'public_demo.html', context, status=status))

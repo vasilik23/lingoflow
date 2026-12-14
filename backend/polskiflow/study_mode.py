@@ -158,7 +158,7 @@ def preference_context(request, *, selected=None, error="", web=False, signup=Fa
     if italian_available:
         catalogue = [*catalogue, {
             "code": ITALIAN_PILOT_ID, "name": italian_pilot_copy()["title"],
-            "level_range": "A1" if signup else "", "route": "italian-pilot-home",
+            "level_range": "", "route": "italian-pilot-home",
         }]
     locale = (get_language() or "ru").split("-", 1)[0]
     copy = PREFERENCE_COPY.get(locale, PREFERENCE_COPY["ru"])
