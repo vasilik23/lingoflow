@@ -134,48 +134,12 @@ def set_interface_language(request):
 
 @require_http_methods(['GET', 'HEAD'])
 def public_about(request):
-    copy = COURSE_INTRO[interface_language()]
-    levels = {"pl": "A1–C2"}
-    if settings.SPANISH_CAFE_PILOT_OPEN_TO_LEARNERS:
-        levels["es"] = "A1–B2"
-    if settings.ITALIAN_PILOT_OPEN_TO_LEARNERS:
-        levels["it"] = "A1"
-    courses = [
-        {"name": copy[code], "level": level, "description": copy[f"{code}_body"]}
-        for code, level in levels.items()
-    ]
-    return _private(render(request, 'public_about.html', {"courses": courses}))
+    return _private(redirect("login"))
 
 
 @require_http_methods(['GET', 'HEAD'])
 def public_intro(request):
-    spanish_open = settings.SPANISH_CAFE_PILOT_OPEN_TO_LEARNERS
-    italian_open = italian_public_entry_enabled()
-    course_intro = None
-    if spanish_open or italian_open:
-        locale = interface_language()
-        copy = COURSE_INTRO[locale]
-        courses = [("pl", "A1–C2", "public-demo")]
-        if spanish_open:
-            courses.append(("es", "A1–B2", "spanish-guest-demo"))
-        if italian_open:
-            pilot_level = {"ru": "A1 · ранний доступ", "pl": "A1 · wczesny dostęp", "en": "A1 · early access"}[locale]
-            courses.append(("it", pilot_level, "italian-guest-demo"))
-        italian_action = {"ru": "Попробовать итальянский · A1", "pl": "Wypróbuj włoski · A1",
-                          "en": "Try Italian · A1"}[locale]
-        heading = {"ru": "Языки для реальных ситуаций", "pl": "Języki w codziennych sytuacjach",
-                   "en": "Languages for real-life situations"}[locale] if italian_open else copy["heading"]
-        course_intro = {
-            **copy, "heading": heading,
-            "courses": [
-                {"code": code, "name": copy[code], "level": level, "route": route,
-                 "description": copy[f"{code}_body"], "action": italian_action if code == "it" else copy[f"{code}_trial"]}
-                for code, level, route in courses
-            ],
-        }
-    return _private(render(request, 'public_intro.html', {
-        'course_intro': course_intro,
-    }))
+    return _private(redirect("login"))
 
 
 _ITALIAN_DEMO_COPY = {

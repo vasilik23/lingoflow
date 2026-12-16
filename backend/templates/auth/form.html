@@ -6,7 +6,7 @@
   <div class="auth-layout">
     <section class="auth-panel">
       <header class="auth-entry-heading">
-        <a class="brand" href="{% url 'home' %}"><span class="brand-mark">L</span> LingoFlow</a>
+        <a class="brand" href="{% url 'login' %}"><span class="brand-mark">L</span> LingoFlow</a>
       </header>
       <h1>{% if mode == "login" %}{% translate "Рады видеть!" %}{% else %}{% translate "Начнём учиться" %}{% endif %}</h1>
       {% if error %}<p class="error" role="alert">{{ error|ui_text }}</p>{% endif %}
@@ -15,7 +15,7 @@
       {% if confirmation_pending %}
         <p class="auth-switch muted"><a href="{% url 'resend-confirmation' %}?next={{ confirmation_next|urlencode:"" }}">{% translate "Отправить подтверждение ещё раз" %}</a></p>
       {% endif %}
-      <form method="post" class="auth-entry-form">
+      <form method="post" class="auth-entry-form" action="{% if mode == 'login' %}{% url 'login' %}{% else %}{% url 'register' %}{% endif %}">
         {% csrf_token %}
         <input type="hidden" name="next" value="{{ next }}">
         <label for="email">Email</label>
@@ -35,13 +35,21 @@
         {% if request.GET.account_deleted %}<p class="message" role="status">{% translate "Аккаунт и связанные учебные данные удалены." %}</p>{% endif %}
         <p class="auth-switch muted"><a href="{% url 'forgot-password' %}{% if next and next != "/" %}?next={{ next|urlencode:"" }}{% endif %}">{% translate "Не помню пароль" %}</a></p>
         <p class="auth-switch muted">{% translate "Нет аккаунта?" %} <a href="{% url 'register' %}{% if next and next != "/" %}?next={{ next|urlencode:"" }}{% endif %}">{% translate "Зарегистрироваться" %}</a></p>
+        <section class="entry-steps-card" aria-labelledby="login-how-it-works">
+          <h2 id="login-how-it-works">{% translate "Как проходит обучение" %}</h2>
+          <ol class="public-steps">
+            <li><strong>{% translate "Выбери старт" %}</strong><p>{% translate "Выбери уровень самостоятельно или пройди необязательную короткую проверку после регистрации." %}</p></li>
+            <li><strong>{% translate "Задай ритм" %}</strong><p>{% translate "Цель 10, 15 или 30 минут помогает подобрать задания по длительности материалов." %}</p></li>
+            <li><strong>{% translate "Учись и возвращайся" %}</strong><p>{% translate "Проходи уроки, читай тексты и повторяй словарь. В аккаунте сохраняются результаты и место продолжения." %}</p></li>
+          </ol>
+        </section>
       {% else %}
         {% with login_next=confirmation_next|default:next %}
         <p class="auth-switch muted">{% translate "Уже есть аккаунт?" %} <a href="{% url 'login' %}{% if login_next and login_next != "/" %}?next={{ login_next|urlencode:"" }}{% endif %}">{% translate "Войти" %}</a></p>
         {% endwith %}
       {% endif %}
       <footer class="auth-entry-footer">
-        <div class="auth-entry-links"><a class="compact-button secondary" href="{% url 'home' %}">{% translate "На главную" %}</a><a class="compact-button secondary" href="{% if guest_demo_url %}{{ guest_demo_url }}{% else %}{% url 'public-demo' %}{% endif %}"{% if spanish_guest_available or italian_guest_available %} data-study-demo-polish="{% url 'public-demo' %}"{% endif %}{% if spanish_guest_available %} data-study-demo-spanish="{% url 'spanish-guest-demo' %}"{% endif %}{% if italian_guest_available %} data-study-demo-italian="{% url 'italian-guest-demo' %}"{% endif %}>{% translate "Попробовать без регистрации" %}</a></div>
+        <div class="auth-entry-links"><a class="compact-button secondary" href="{% url 'privacy' %}">{% translate "Приватность" %}</a><a class="compact-button secondary" href="{% if guest_demo_url %}{{ guest_demo_url }}{% else %}{% url 'public-demo' %}{% endif %}"{% if spanish_guest_available or italian_guest_available %} data-study-demo-polish="{% url 'public-demo' %}"{% endif %}{% if spanish_guest_available %} data-study-demo-spanish="{% url 'spanish-guest-demo' %}"{% endif %}{% if italian_guest_available %} data-study-demo-italian="{% url 'italian-guest-demo' %}"{% endif %}>{% translate "Попробовать без регистрации" %}</a></div>
         {% if spanish_guest_available or italian_guest_available %}<noscript><p class="auth-switch">{% if spanish_guest_available %}<a href="{% url 'spanish-guest-demo' %}" lang="es">Español A1</a>{% endif %} {% if italian_guest_available %}<a href="{% url 'italian-guest-demo' %}" lang="it">Italiano A1</a>{% endif %}</p></noscript>{% endif %}
       </footer>
     </section>

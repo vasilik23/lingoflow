@@ -39,7 +39,7 @@ def _registration(next_path, course):
 _RECOVERY_QUERY = urlencode({"next": "/demo/es/?phase=write"})
 
 CHECKS = (
-    ("landing", "", (_link("/demo/"), _link("/demo/es/"), _link("/demo/it/")), None),
+    ("landing", "", (_field("email"), _field("password"), _link("/privacy/"), _link("/demo/")), None),
     ("demo-pl", "demo/", (_link("/demo/?level=A1&step=exercise"),), None),
     ("demo-es", "demo/es/", (_field("answer"),), None),
     ("demo-it", "demo/it/", (_field("answer"),), None),

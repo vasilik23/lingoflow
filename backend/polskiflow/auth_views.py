@@ -635,7 +635,7 @@ def _signed_in_destination(next_url: str, user: SupabaseUser) -> str:
     return next_url
 
 
-@require_http_methods(["GET", "POST"])
+@require_http_methods(["GET", "HEAD", "POST"])
 def login_view(request: HttpRequest) -> HttpResponse:
     next_url = _safe_next(request)
     italian_start = italian_public_entry_enabled() and _italian_study_destination(next_url)
@@ -848,9 +848,9 @@ def logout_view(request: HttpRequest) -> HttpResponse:
 @require_http_methods(["GET", "HEAD"])
 def home(request: HttpRequest) -> HttpResponse:
     if request.supabase_user is None:
-        from polskiflow.public_views import public_intro
-
-        return public_intro(request)
+        response = login_view(request)
+        response["Cache-Control"] = "private, no-store"
+        return response
     catalog = tasks()
     account = (request.supabase_access_token, request.supabase_user.id)
     fallback_name = (request.supabase_user.email or "ученик").split("@", 1)[0]
