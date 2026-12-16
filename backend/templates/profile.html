@@ -19,9 +19,8 @@
     </div>
   </header>
 
-  <header class="content-header">
-    <div><p class="eyebrow">{% translate "Аккаунт" %}</p><p class="muted">{% translate "Измени пароль и затем войди снова на этом устройстве." %}</p></div>
-  </header>
+  {% include "partials/account_name_settings.html" %}
+  <p class="muted">{% translate "Измени пароль и затем войди снова на этом устройстве." %}</p>
   <form class="card account-security-form" method="post" action="{% url 'account-security' %}" autocomplete="off">
     {% csrf_token %}
     {% if security_error %}<p class="form-error" role="alert">{{ security_error|ui_text }}</p>{% endif %}

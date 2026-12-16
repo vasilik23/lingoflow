@@ -41,7 +41,7 @@ class MenuSectionTests(TestCase):
             "/profile/", "/settings/", "/history/", "/privacy/", "/help/",
         )}
         owners = {
-            'name="display_name"': "/settings/",
+            'name="display_name"': "/profile/",
             'name="level"': "/settings/",
             'id="interface-language"': "/settings/",
             'data-theme-select aria-label=': "/settings/",
