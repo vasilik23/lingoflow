@@ -6,9 +6,7 @@
 {% block content %}
 <div class="public-shell trial-shell">
   {% include "partials/public_heading.html" %}
-  <nav class="public-levels" aria-label="{% translate 'Выбери уровень' %}">
-    {% for item in levels %}<a href="{% url 'public-demo' %}?level={{ item }}{% if item == "B1" %}&amp;mission=meeting{% endif %}"{% if item == level %} aria-current="page"{% endif %}>{{ item }}</a>{% endfor %}
-  </nav>
+  {% include "partials/public_demo_nav.html" %}
   <section class="card onboarding-form trial-lesson{% if step == 'result' %} public-demo-result{% endif %}" aria-labelledby="trial-lesson-title">
     {% translate "Мини-урок" as trial_type %}
     {% with badge=level|add:" · "|add:trial_type %}

@@ -25,47 +25,16 @@
       {% endfor %}
     </div>
     <div class="entry-quick-links">
-      <a class="compact-button secondary" href="{% url 'public-demo' %}?level=B1&amp;mission=meeting">{{ mission.title }} · B1</a>
-      <a class="compact-button secondary" href="{% url 'register' %}">{% translate "Создать аккаунт" %}</a>
+      <a class="compact-button" href="{% url 'register' %}">{% translate "Создать аккаунт" %}</a>
     </div>
   </section>
   {% else %}
   <section class="hero">
-    <h1>{{ mission.intro_title }}</h1>
-    <p>{{ mission.intro_body }}</p>
-    <a class="compact-button" href="{% url 'public-demo' %}?level=B1&amp;mission=meeting">{{ mission.title }} · B1</a>
-    <p><a href="{% url 'public-demo' %}">{% translate "Попробовать без регистрации" %} · A1</a></p>
-  </section>
-  {% endif %}
-  {% if intro_quiz %}
-  <section class="card intro-mini-quiz" aria-labelledby="intro-mini-quiz-title" data-intro-quiz data-correct-msg="{{ intro_quiz.correct_feedback }}" data-wrong-msg="{{ intro_quiz.wrong_feedback }}">
-    <p class="eyebrow">{{ intro_quiz.eyebrow }}</p>
-    <h2 id="intro-mini-quiz-title">{{ intro_quiz.title }}</h2>
-    <p class="intro-mini-quiz-prompt">{{ intro_quiz.prompt }}</p>
-    <div class="intro-mini-quiz-options" role="group" aria-labelledby="intro-mini-quiz-title">
-      {% for text, is_correct in intro_quiz.options %}
-        <button type="button" class="intro-quiz-option" data-intro-choice data-correct="{% if is_correct %}true{% else %}false{% endif %}" lang="pl">{{ text }}</button>
-      {% endfor %}
-    </div>
-    <p class="intro-mini-quiz-feedback" data-intro-feedback role="status" hidden></p>
-    <a class="compact-button secondary intro-mini-quiz-cta" data-intro-cta href="{% url 'public-demo' %}" hidden>{{ intro_quiz.cta }} {% include 'components/icon.html' with name='arrow' %}</a>
-  </section>
-  {% endif %}
-  {% if sample %}
-  <section class="public-product-example" aria-labelledby="product-example-title">
-    <h2 id="product-example-title">{% translate "Так выглядит обучение" %}</h2>
-    <div class="public-example-grid">
-      <article class="card public-example-lesson">
-        <p class="eyebrow">{% if course_intro %}{{ course_intro.sample }}{% else %}A2{% endif %} · {% translate "Пример урока" %}</p>
-        {% include "partials/public_lesson_theory.html" with lesson=sample %}
-        {% include "partials/public_lesson_question.html" with lesson=sample preview=True %}
-      </article>
-      <article class="card public-example-result">
-        <p class="eyebrow">{% translate "Пример результата" %}</p>
-        {% include "partials/public_lesson_result.html" with lesson=sample preview=True %}
-        {% include "partials/public_lesson_explanation.html" with lesson=sample preview=True %}
-        <a class="compact-button" href="{% url 'public-demo' %}?level=A2">{% translate "Попробовать этот урок" %} →</a>
-      </article>
+    <h1>{% translate "Изучай языки в коротких ежедневных уроках" %}</h1>
+    <p>{% translate "Попробуй мини-урок без регистрации или создай аккаунт, чтобы сохранять прогресс." %}</p>
+    <div class="entry-quick-links">
+      <a class="compact-button" href="{% url 'public-demo' %}">{% translate "Попробовать без регистрации" %} · A1</a>
+      <a class="compact-button secondary" href="{% url 'register' %}">{% translate "Создать аккаунт" %}</a>
     </div>
   </section>
   {% endif %}
@@ -75,47 +44,10 @@
       <li><strong>{% translate "Задай ритм" %}</strong><p>{% translate "Цель 10, 15 или 30 минут помогает подобрать задания по длительности материалов." %}</p></li>
       <li><strong>{% translate "Учись и возвращайся" %}</strong><p>{% translate "Проходи уроки, читай тексты и повторяй словарь. В аккаунте сохраняются результаты и место продолжения." %}</p></li>
     </ol>
-    {% if not course_intro %}<a class="compact-button" href="{% url 'register' %}">{% translate "Создать аккаунт" %}</a>{% endif %}
   </section>
   <p class="muted">{% translate "Уровни A1–C2 — ориентиры курса. Приложение не выдаёт сертификаты CEFR." %}</p>
   <footer class="entry-quick-links">
-    <a class="compact-button secondary" href="{% url 'public-intro' %}">{% translate "О приложении" %}</a>
     <a class="compact-button secondary" href="{% url 'privacy' %}">{% translate "Приватность" %}</a>
   </footer>
 </div>
-{% endblock %}
-{% block scripts %}
-{{ block.super }}
-<script>
-(function () {
-  var quiz = document.querySelector("[data-intro-quiz]");
-  if (!quiz) return;
-  var buttons = quiz.querySelectorAll("[data-intro-choice]");
-  var feedback = quiz.querySelector("[data-intro-feedback]");
-  var cta = quiz.querySelector("[data-intro-cta]");
-  buttons.forEach(function (btn) {
-    btn.addEventListener("click", function () {
-      var correct = btn.getAttribute("data-correct") === "true";
-      buttons.forEach(function (item) {
-        item.classList.remove("is-correct", "is-wrong");
-        item.setAttribute("aria-pressed", item === btn ? "true" : "false");
-        if (item.getAttribute("data-correct") === "true" && !correct) {
-          item.classList.add("is-correct");
-        }
-      });
-      btn.classList.add(correct ? "is-correct" : "is-wrong");
-      if (feedback) {
-        feedback.textContent = correct
-          ? quiz.getAttribute("data-correct-msg")
-          : quiz.getAttribute("data-wrong-msg");
-        feedback.className = "intro-mini-quiz-feedback " + (correct ? "save-success" : "data-notice");
-        feedback.hidden = false;
-      }
-      if (cta) {
-        cta.hidden = false;
-      }
-    });
-  });
-})();
-</script>
 {% endblock %}

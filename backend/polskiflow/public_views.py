@@ -102,6 +102,24 @@ def _private(response):
     return response
 
 
+_DEMO_LANG_LABELS = {
+    "ru": {"pl": "Польский", "es": "Испанский", "it": "Итальянский"},
+    "pl": {"pl": "Polski", "es": "Hiszpański", "it": "Włoski"},
+    "en": {"pl": "Polish", "es": "Spanish", "it": "Italian"},
+}
+
+
+def demo_nav_items(active_code):
+    locale = interface_language()
+    labels = _DEMO_LANG_LABELS.get(locale, _DEMO_LANG_LABELS["ru"])
+    items = [{"code": "pl", "label": labels["pl"], "url": reverse("public-demo"), "active": active_code == "pl"}]
+    if settings.SPANISH_CAFE_PILOT_OPEN_TO_LEARNERS:
+        items.append({"code": "es", "label": labels["es"], "url": reverse("spanish-guest-demo"), "active": active_code == "es"})
+    if italian_public_entry_enabled():
+        items.append({"code": "it", "label": labels["it"], "url": reverse("italian-guest-demo"), "active": active_code == "it"})
+    return items
+
+
 def set_interface_language(request):
     response = set_language(request)
     if request.method == 'POST' and request.POST.get('language') == 'system':
@@ -131,7 +149,6 @@ def public_about(request):
 
 @require_http_methods(['GET', 'HEAD'])
 def public_intro(request):
-    sample = load_demo_lesson('A2')
     spanish_open = settings.SPANISH_CAFE_PILOT_OPEN_TO_LEARNERS
     italian_open = italian_public_entry_enabled()
     course_intro = None
@@ -157,24 +174,21 @@ def public_intro(request):
             ],
         }
     return _private(render(request, 'public_intro.html', {
-        'sample': sample,
-        'mission': meeting_mission_copy(request),
         'course_intro': course_intro,
-        'intro_quiz': INTRO_MINI_QUIZ.get(interface_language(), INTRO_MINI_QUIZ["ru"]),
     }))
 
 
 _ITALIAN_DEMO_COPY = {
     "ru": ("В итальянском кафе", "Как вежливо заказать кофе?", "Верно! Un caffè, per favore — «Один кофе, пожалуйста».",
            "Не совсем. Попробуй найти фразу, в которой есть и кофе, и «пожалуйста».",
-           "Демо не сохраняет ответы. В аккаунте можно пройти первый полный урок и продолжить с сохранённого места."),
+           "Короткий мини-урок без регистрации. Ответы не сохраняются в прогресс."),
     "pl": ("We włoskiej kawiarni", "Jak uprzejmie zamówić kawę?", "Dobrze! Un caffè, per favore to „Poproszę kawę”.",
            "Niezupełnie. Poszukaj zdania, w którym jest i kawa, i prośba.",
-           "Wersja próbna nie zapisuje odpowiedzi. Po założeniu konta możesz przejść pełną lekcję i zapisać postęp."),
+           "Krótka lekcja próbna bez rejestracji. Odpowiedzi nie zapisują się w postępie."),
     "en": ("At an Italian café", "How do you politely order a coffee?",
            "Correct! Un caffè, per favore means “A coffee, please”.",
            "Not quite. Look for the phrase that says both “coffee” and “please”.",
-           "The demo does not save answers. Create an account to take the full lesson and keep your progress."),
+           "Short trial lesson without signing up. Answers are not saved to progress."),
 }
 
 
@@ -194,6 +208,8 @@ def italian_guest_demo(request):
     return _private(render(request, "italian_guest_demo.html", {
         "title": title, "prompt": prompt, "note": note, "choices": choices,
         "finished": finished, "feedback": feedback, "selected_answer": answer, "start": start,
+        "demo_nav": demo_nav_items("it"),
+        "trial_next": trial_next(interface_language(), "it") if finished and not request.supabase_user else None,
     }))
 
 
@@ -205,7 +221,8 @@ def public_demo(request):
     if level not in DEMO_LESSONS:
         level = 'A1'
     lesson = load_demo_lesson(level)
-    context = {'lesson': lesson, 'level': level, 'levels': tuple(DEMO_LESSONS), 'unavailable': not lesson}
+    context = {'lesson': lesson, 'level': level, 'levels': tuple(DEMO_LESSONS),
+               'demo_nav': demo_nav_items("pl"), 'unavailable': not lesson}
     status = 200 if lesson else 503
     if lesson:
         step = 'exercise' if request.GET.get('step') == 'exercise' else 'theory'

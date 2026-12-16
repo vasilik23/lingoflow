@@ -17,5 +17,8 @@
       {% for course in courses %}<li><strong>{{ course.name }} · {{ course.level }}</strong> {{ course.description }}</li>{% endfor %}
     </ul>
   </section>
+  <div class="trial-lesson-back">
+    <a class="compact-button secondary" href="{% url 'home' %}">{% include 'components/icon.html' with name='back' %}<span>{% translate "На главную" %}</span></a>
+  </div>
 </div>
 {% endblock %}

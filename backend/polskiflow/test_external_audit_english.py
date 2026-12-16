@@ -44,9 +44,6 @@ class ExternalAuditEnglishTests(TestCase):
         self.client.cookies[settings.LANGUAGE_COOKIE_NAME] = 'en'
         theory = GRAMMAR_MESSAGES['В единственном числе форма показывает род: on pracował/był, ona pracowała/była.']
         explanation = GRAMMAR_MESSAGES['В мужском роде прошедшее время имеет окончание -ł: pracował.']
-        intro = self.client.get('/')
-        self.assertContains(intro, theory)
-        self.assertContains(intro, explanation)
         self.assertContains(self.client.get('/demo/', {'level': 'A2'}), theory)
         question = load_demo_lesson('A2')['question']
         exercise = self.client.get('/demo/', {'level': 'A2', 'step': 'exercise'})

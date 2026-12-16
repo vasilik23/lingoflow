@@ -394,23 +394,20 @@ class TodayStreakAndIntroQuizTests(TestCase):
             self.assertEqual(res.status_code, 200)
             self.assertNotContains(res, "data-today-streak")
 
-    def test_guest_home_renders_interactive_mini_quiz_in_all_locales(self):
-        for lang, title in (
-            ("ru", "Попробуй один вопрос прямо сейчас"),
-            ("pl", "Wypróbuj jedno pytanie od razu"),
-            ("en", "Try one question right now"),
+    def test_guest_home_renders_clean_course_cards_without_mini_quiz_in_all_locales(self):
+        for lang, heading in (
+            ("ru", "Как проходит обучение"),
+            ("pl", "Jak wygląda nauka"),
+            ("en", "How learning works"),
         ):
             with self.subTest(lang=lang):
                 self.client.cookies["django_language"] = lang
                 res = self.client.get("/")
                 self.assertEqual(res.status_code, 200)
                 self.assertEqual(res["Cache-Control"], "private, no-store")
-                self.assertContains(res, "data-intro-quiz")
-                self.assertContains(res, title)
-                self.assertContains(res, 'class="intro-quiz-option"', count=3)
-                self.assertContains(res, 'data-correct="true"', count=1)
-                self.assertNotContains(res, 'name="answer"')
-                self.assertContains(res, "public-example-selected", count=1)
+                self.assertContains(res, heading)
+                self.assertNotContains(res, "data-intro-quiz")
+                self.assertNotContains(res, "public-example-selected")
 
     def test_all_spanish_readings_have_piper_audio_files_and_urls(self):
         self.assertTrue(READING_AUDIO_MANIFEST.is_file())
