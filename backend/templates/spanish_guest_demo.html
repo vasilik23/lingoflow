@@ -9,8 +9,7 @@
   {% include "partials/public_demo_nav.html" %}
   <section class="card onboarding-form trial-lesson spanish-demo{% if result == 'correct' %} public-demo-result{% endif %}" aria-labelledby="trial-lesson-title">
     {% include "partials/public_trial_header.html" with course="ES" badge=ui.lesson_title title=labels.title description=ui.guest %}
-    <ol class="public-demo-steps" aria-label="{% translate 'Шаги мини-урока' %}">
-      <li>{% translate "Ситуация" %}</li>
+    <ol class="public-demo-steps public-demo-steps-two" aria-label="{% translate 'Шаги мини-урока' %}">
       <li{% if result != "correct" %} aria-current="step"{% endif %}>{% translate "Упражнение" %}</li>
       <li{% if result == "correct" %} aria-current="step"{% endif %}>{% translate "Результат" %}</li>
     </ol>
@@ -26,17 +25,17 @@
       {% include "partials/spanish_dialogue.html" %}
       {% if trial_next %}{% include "partials/public_trial_next.html" %}{% endif %}
     {% endif %}
+    {% if result == "correct" %}
     <div class="study-actions lesson-footer-actions">
       {% if request.supabase_user %}
-        <a class="compact-button{% if result != 'correct' %} secondary{% endif %}" href="{{ continue_url }}">{{ ui.continue_lesson }}</a>
+        <a class="compact-button" href="{{ continue_url }}">{{ ui.continue_lesson }}</a>
       {% else %}
-        <a class="compact-button{% if result != 'correct' %} secondary{% endif %}" href="{% url 'register' %}?next={{ continue_url|urlencode:'' }}">{{ ui.register }}</a>
+        <a class="compact-button" href="{% url 'register' %}?next={{ continue_url|urlencode:'' }}">{{ ui.register }}</a>
         <a class="compact-button secondary" href="{% url 'login' %}?next={{ continue_url|urlencode:'' }}">{{ ui.login }}</a>
       {% endif %}
-      {% if result == "correct" %}
-        <a class="compact-button secondary" href="{% url 'spanish-guest-demo' %}">{% translate "Попробовать ещё раз" %}</a>
-      {% endif %}
+      <a class="compact-button secondary" href="{% url 'spanish-guest-demo' %}">{% translate "Попробовать ещё раз" %}</a>
     </div>
+    {% endif %}
   </section>
 </div>
 {% endblock %}
