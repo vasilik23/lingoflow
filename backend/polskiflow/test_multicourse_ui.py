@@ -71,7 +71,7 @@ class MulticourseUITests(TestCase):
 
     def test_spanish_account_shares_navigation_without_polish_sections(self):
         self.sign_in("es")
-        for name in ("profile", "system-settings", "account-security"):
+        for name in ("profile", "system-settings", "privacy"):
             screen = self.client.get(reverse(name))
             self.assertContains(screen, "account-navigation")
             self.assertContains(screen, f'href="{reverse(name)}" aria-current="page"')

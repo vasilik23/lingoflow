@@ -1307,16 +1307,18 @@ def profile(request: HttpRequest, section: str = "profile") -> HttpResponse:
         old_next = _safe_profile_next(request)
         if old_next:
             return _no_store(redirect(f"{reverse('system-settings')}?{urlencode({'next': old_next})}#profile-course-level"))
+    security_error = getattr(request, "_security_error", "")
     if web_course != "pl":
         from polskiflow.spanish_level import SPANISH_LEVELS, set_spanish_level_receipt, spanish_level_preference
 
-        if section == "profile" and request.method == "GET":
+        if section == "profile" and (request.method == "GET" or security_error):
             if request.GET.get("spanish_level_saved") == "1" and web_course == "es":
                 return _no_store(redirect(reverse("system-settings") + "?spanish_level_saved=1#spanish-level-setting"))
             return _no_store(render(request, "profile.html", {
                 "profile_course_level": spanish_level_preference(request) if web_course == "es" else "",
                 "profile_display_name": load_profile_display_name(request.supabase_access_token, request.supabase_user.id),
                 "profile_email": request.supabase_user.email,
+                "security_error": security_error,
             }))
 
         is_spanish = web_course == "es"
@@ -1389,7 +1391,7 @@ def profile(request: HttpRequest, section: str = "profile") -> HttpResponse:
         "Не удалось сохранить темы практики. Попробуй ещё раз."
         if request.GET.get("practice_sync_error") == "1" else ""
     )
-    show_settings = section == "settings" or request.method == "POST"
+    show_settings = section == "settings" or (request.method == "POST" and not security_error)
     reminder_preferences = (load_reminder_preferences(
         request.supabase_access_token,
         request.supabase_user.id,
@@ -1404,7 +1406,7 @@ def profile(request: HttpRequest, section: str = "profile") -> HttpResponse:
     reminder_message = ""
     reminder_error = ""
     return_next = _safe_profile_next(request) if show_settings else ""
-    if request.method == "POST" and form_action == "reminders":
+    if not security_error and request.method == "POST" and form_action == "reminders":
         reminder_time = request.POST.get("reminder_time", "")
         try:
             datetime.strptime(reminder_time, "%H:%M")
@@ -1427,7 +1429,7 @@ def profile(request: HttpRequest, section: str = "profile") -> HttpResponse:
                 reminder_available = True
             else:
                 reminder_error = "Не удалось сохранить настройки напоминаний. Попробуйте ещё раз."
-    elif request.method == "POST" and (form_action == "profile" or section == "profile"):
+    elif not security_error and request.method == "POST" and (form_action == "profile" or section == "profile"):
         profile_form = {
             "display_name": request.POST.get("display_name", dashboard.display_name).strip(),
             "level": request.POST.get("level", "").upper(),
@@ -1493,6 +1495,7 @@ def profile(request: HttpRequest, section: str = "profile") -> HttpResponse:
             "practice_sync_available": practice_sync_available,
             "profile_message": profile_message,
             "profile_error": profile_error,
+            "security_error": security_error,
             "practice_topics_error": practice_topics_error,
             **(_account_settings_context(request, dashboard.display_name if dashboard.available else None)
                if show_settings else {}),

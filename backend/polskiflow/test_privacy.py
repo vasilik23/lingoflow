@@ -32,7 +32,7 @@ class PrivacyPageTests(SimpleTestCase):
     def test_authenticated_controls_are_private_and_not_cached(self, _authenticate):
         self.client.cookies[ACCESS_COOKIE] = "access"
         response = self.client.get("/privacy/")
-        self.assertContains(response, 'href="/account/security/#account-delete-title"')
+        self.assertContains(response, 'href="/profile/#account-delete-title"')
         self.assertEqual(response["Cache-Control"], "private, no-store")
 
     @override_settings(
@@ -61,7 +61,7 @@ class PrivacyPageTests(SimpleTestCase):
         self.client.cookies['django_language'] = 'en'
         response = self.client.get('/privacy/', HTTP_ACCEPT_LANGUAGE='ru')
         self.assertEqual(response['Content-Language'], 'en')
-        self.assertContains(response, 'href="/account/security/#account-delete-title"')
+        self.assertContains(response, 'href="/profile/#account-delete-title"')
         self.assertEqual(response['Cache-Control'], 'private, no-store')
         self.assertIn('Cookie', response['Vary'])
 

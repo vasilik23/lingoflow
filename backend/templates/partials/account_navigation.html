@@ -3,5 +3,5 @@
   <a href="{% url 'profile' %}"{% if active == 'profile' %} aria-current="page"{% endif %}>{% include 'components/icon.html' with name='person' %}<span>{% translate "Профиль" %}</span></a>
   {% if not study_mode or study_mode.selected.code == "pl" or study_mode.selected.code == "it-pilot" or study_mode.selected.code == "es" %}<a href="{% url 'learning-history' %}"{% if active == 'progress' %} aria-current="page"{% endif %}>{% include 'components/icon.html' with name='chart' %}<span>{% translate "Прогресс" %}</span></a>{% endif %}
   <a href="{% url 'system-settings' %}"{% if active == 'settings' %} aria-current="page"{% endif %}>{% include 'components/icon.html' with name='settings' %}<span>{% translate "Настройки" %}</span></a>
-  <a href="{% url 'account-security' %}"{% if active == 'security' %} aria-current="page"{% endif %}>{% include 'components/icon.html' with name='shield' %}<span>{% translate "Безопасность" %}</span></a>
+  <a href="{% url 'privacy' %}"{% if active == 'privacy' %} aria-current="page"{% endif %}>{% include 'components/icon.html' with name='shield' %}<span>{% translate "Приватность" %}</span></a>
 </nav>
