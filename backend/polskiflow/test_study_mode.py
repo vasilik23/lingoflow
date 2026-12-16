@@ -119,13 +119,14 @@ class StudyModeTests(TestCase):
             self.assertContains(distinct, f'href="{url}"', count=1)
 
     @override_settings(ITALIAN_PILOT_OPEN_TO_LEARNERS=True, STUDY_ACCOUNT_SYNC_ENABLED=True)
-    def test_settings_share_account_name_without_sharing_unsupported_course_controls(self):
+    def test_profile_shares_account_name_without_sharing_unsupported_course_controls(self):
         from polskiflow.italian_pilot import ITALIAN_PILOT_ID
         from polskiflow.progress_store import DashboardProgress
 
         self.signed_in()
         owner = "0bdb8562-2f96-4bd0-9e83-a6cbde01ac04"
         settings_url = reverse("system-settings")
+        profile_url = reverse("profile")
         with (
             patch("polskiflow.auth_views.load_profile_display_name", return_value="Ada"),
             patch("polskiflow.auth_views.load_dashboard_progress", return_value=DashboardProgress(
@@ -142,9 +143,11 @@ class StudyModeTests(TestCase):
                     if course == "it":
                         self.assertEqual(self.client.post(self.selector, {"study_language": ITALIAN_PILOT_ID}).status_code, 302)
                     page = self.client.get(settings_url)
-                    self.assertContains(page, 'id="settings-account"')
-                    self.assertContains(page, 'name="display_name" type="text" value="Ada"', count=1)
+                    self.assertNotContains(page, 'id="settings-account"')
                     self.assertContains(page, 'id="interface-language"')
+                    profile = self.client.get(profile_url)
+                    self.assertContains(profile, 'id="settings-account"')
+                    self.assertContains(profile, 'name="display_name" type="text" value="Ada"', count=1)
                     if course == "pl":
                         self.assertContains(page, 'name="daily_reminder_enabled"')
                         self.assertContains(page, 'name="daily_goal_minutes"')
@@ -152,13 +155,12 @@ class StudyModeTests(TestCase):
                         self.assertNotContains(page, 'name="daily_reminder_enabled"')
                         self.assertNotContains(page, 'name="daily_goal_minutes"')
                         self.assertContains(page, "Дневная цель и напоминания сейчас работают только в польском курсе.")
-                        profile = self.client.get(reverse("profile"))
                         self.assertContains(profile, "<h2>Ada</h2>")
                         self.assertContains(profile, "data-account-profile-header", count=1)
-                    result = self.client.post(settings_url, {
+                    result = self.client.post(profile_url, {
                         "form_action": "account_name", "display_name": " Marta ",
                     })
-                    self.assertRedirects(result, settings_url + "?account_name=saved#settings-account",
+                    self.assertRedirects(result, profile_url + "?account_name=saved#settings-account",
                                          fetch_redirect_response=False)
                     save_name.assert_called_with("fixture", owner, "Marta")
                     self.assertIn("no-store", result.headers["Cache-Control"])
@@ -175,17 +177,17 @@ class StudyModeTests(TestCase):
     def test_account_name_errors_do_not_report_a_save(self):
         self.signed_in()
         self.user_from_token.return_value = ES_USER
-        settings_url = reverse("system-settings")
+        profile_url = reverse("profile")
         with (
             patch("polskiflow.auth_views.load_profile_display_name", return_value=None),
             patch("polskiflow.auth_views.save_profile_display_name", return_value=False) as save,
         ):
-            page = self.client.get(settings_url)
+            page = self.client.get(profile_url)
             self.assertContains(page, "Не удалось загрузить имя")
             self.assertContains(page, 'autocomplete="name" required disabled')
             for name, result in (("", "empty"), ("A" * 81, "long"), ("Ada", "failed")):
-                page = self.client.post(settings_url, {"form_action": "account_name", "display_name": name})
-                self.assertRedirects(page, settings_url + f"?account_name={result}#settings-account",
+                page = self.client.post(profile_url, {"form_action": "account_name", "display_name": name})
+                self.assertRedirects(page, profile_url + f"?account_name={result}#settings-account",
                                      fetch_redirect_response=False)
             save.assert_called_once_with("fixture", "owner", "Ada")
 

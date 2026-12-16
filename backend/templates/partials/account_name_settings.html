@@ -1,7 +1,7 @@
 {% load i18n %}
 <section class="settings-group profile-settings" id="settings-account" aria-labelledby="settings-account-title">
   <h2 class="settings-group-title" id="settings-account-title">{% translate "Аккаунт" %}</h2>
-  <form class="card profile-form" method="post" action="{% url 'system-settings' %}">
+  <form class="card profile-form" method="post" action="{% url 'profile' %}">
     {% csrf_token %}
     <input type="hidden" name="form_action" value="account_name">
     {% if account_name_result == "saved" %}

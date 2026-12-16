@@ -705,7 +705,7 @@ class LessonViewsTests(TestCase):
         self.assertNotContains(response, 'id="progress-title"')
         self.assertContains(response, "Настройки")
         self.assertContains(response, 'name="csrfmiddlewaretoken"')
-        self.assertNotContains(response, 'name="display_name"')
+        self.assertContains(response, 'name="display_name"')
         self.assertNotContains(response, 'name="level"')
         self.assertNotContains(response, "Сохранить профиль")
         self.assertNotContains(response, "плане на день, курсе и библиотеке")
@@ -713,7 +713,7 @@ class LessonViewsTests(TestCase):
         self.assertNotContains(response, 'class="settings-list"')
         self.assertNotContains(response, 'name="daily_reminder_enabled"')
         response = self.client.get("/settings/")
-        self.assertContains(response, 'name="display_name"', count=1)
+        self.assertNotContains(response, 'name="display_name"')
         self.assertContains(response, 'name="level"', count=1)
         self.assertContains(response, "Напоминания")
         self.assertContains(response, "В закрытом приложении уведомлений нет.")
@@ -868,13 +868,12 @@ class LessonViewsTests(TestCase):
         )
 
         response = self.client.post(
-            "/profile/", {"display_name": "  Анна  ", "level": "b1", "daily_goal_lessons": "6"}
+            "/settings/", {"form_action": "profile", "level": "b1", "daily_goal_lessons": "6"}
         )
 
         self.assertEqual(response.status_code, 200)
-        mocked_save.assert_called_once_with("access", "user-123", "Анна", "B1", 6)
+        mocked_save.assert_called_once_with("access", "user-123", None, "B1", 6)
         self.assertContains(response, "Профиль сохранён")
-        self.assertContains(response, "Анна")
         self.assertContains(response, 'value="B1" selected')
 
     @patch("polskiflow.auth_views.save_profile_settings")

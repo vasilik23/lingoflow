@@ -1292,7 +1292,7 @@ def _account_settings_context(request, name):
 @require_http_methods(["GET", "POST"])
 def profile(request: HttpRequest, section: str = "profile") -> HttpResponse:
     web_course = study_mode.active_web_code(request)
-    if section == "settings" and request.method == "POST" and request.POST.get("form_action") == "account_name":
+    if request.method == "POST" and request.POST.get("form_action") == "account_name":
         name = request.POST.get("display_name", "").strip()
         if not name:
             result = "empty"
@@ -1302,7 +1302,8 @@ def profile(request: HttpRequest, section: str = "profile") -> HttpResponse:
             result = "saved"
         else:
             result = "failed"
-        return _no_store(redirect(f"{reverse('system-settings')}?account_name={result}#settings-account"))
+        target = reverse("profile") if section == "profile" else reverse("system-settings")
+        return _no_store(redirect(f"{target}?account_name={result}#settings-account"))
     if section == "profile" and request.method == "GET" and web_course == "pl":
         old_next = _safe_profile_next(request)
         if old_next:
@@ -1314,9 +1315,11 @@ def profile(request: HttpRequest, section: str = "profile") -> HttpResponse:
         if section == "profile" and (request.method == "GET" or security_error):
             if request.GET.get("spanish_level_saved") == "1" and web_course == "es":
                 return _no_store(redirect(reverse("system-settings") + "?spanish_level_saved=1#spanish-level-setting"))
+            display_name = load_profile_display_name(request.supabase_access_token, request.supabase_user.id)
             return _no_store(render(request, "profile.html", {
+                **_account_settings_context(request, display_name),
                 "profile_course_level": spanish_level_preference(request) if web_course == "es" else "",
-                "profile_display_name": load_profile_display_name(request.supabase_access_token, request.supabase_user.id),
+                "profile_display_name": display_name,
                 "profile_email": request.supabase_user.email,
                 "security_error": security_error,
             }))
@@ -1497,8 +1500,7 @@ def profile(request: HttpRequest, section: str = "profile") -> HttpResponse:
             "profile_error": profile_error,
             "security_error": security_error,
             "practice_topics_error": practice_topics_error,
-            **(_account_settings_context(request, dashboard.display_name if dashboard.available else None)
-               if show_settings else {}),
+            **_account_settings_context(request, dashboard.display_name if dashboard.available else None),
             "settings_course_level": profile_form["level"],
             "polish_exam_goal": request.supabase_user.polish_exam_goal,
             "polish_exam_goal_error": request.GET.get("exam_goal_error") == "1",
