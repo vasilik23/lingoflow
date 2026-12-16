@@ -1,12 +1,19 @@
 {% extends "server_translated_base.html" %}
-{% load i18n %}
+{% load i18n static %}
+{% block page_styles %}{{ block.super }}{% if trial_next %}<link rel="stylesheet" href="{% static 'polskiflow/public-trial-next.css' %}?shell={{ pwa_shell_version }}">{% endif %}{% endblock %}
 {% block title %}{{ title }} · LingoFlow{% endblock %}
 {% block body_class %}public-page{% endblock %}
 {% block content %}
 <div class="public-shell trial-shell">
   {% include "partials/public_heading.html" %}
-  <section class="card onboarding-form trial-lesson" aria-labelledby="trial-lesson-title">
+  {% include "partials/public_demo_nav.html" %}
+  <section class="card onboarding-form trial-lesson{% if finished %} public-demo-result{% endif %}" aria-labelledby="trial-lesson-title">
     {% include "partials/public_trial_header.html" with course="IT" badge="A1" description=note %}
+    <ol class="public-demo-steps" aria-label="{% translate 'Шаги мини-урока' %}">
+      <li>{% translate "Ситуация" %}</li>
+      <li{% if not finished %} aria-current="step"{% endif %}>{% translate "Упражнение" %}</li>
+      <li{% if finished %} aria-current="step"{% endif %}>{% translate "Результат" %}</li>
+    </ol>
     {% if feedback %}<p class="study-feedback {% if finished %}study-feedback-correct{% else %}study-feedback-retry{% endif %}" role="status" tabindex="-1" data-scroll-feedback>{{ feedback }}</p>{% endif %}
     {% if not finished %}
       <form method="post" class="public-demo-form">
@@ -17,6 +24,8 @@
         </fieldset>
         <button type="submit">{% translate "Проверить" %}</button>
       </form>
+    {% else %}
+      {% if trial_next %}{% include "partials/public_trial_next.html" %}{% endif %}
     {% endif %}
     <div class="study-actions lesson-footer-actions">
       {% if request.supabase_user %}
@@ -24,6 +33,9 @@
       {% else %}
         <a class="compact-button{% if not finished %} secondary{% endif %}" href="{% url 'register' %}?next={{ start|urlencode:'' }}">{% translate "Создать аккаунт" %}</a>
         <a class="compact-button secondary" href="{% url 'login' %}?next={{ start|urlencode:'' }}">{% translate "Войти" %}</a>
+      {% endif %}
+      {% if finished %}
+        <a class="compact-button secondary" href="{% url 'italian-guest-demo' %}">{% translate "Попробовать ещё раз" %}</a>
       {% endif %}
     </div>
   </section>

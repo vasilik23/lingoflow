@@ -1,13 +1,19 @@
 {% extends "server_translated_base.html" %}
-{% load static %}
+{% load i18n static %}
 {% block page_styles %}{{ block.super }}{% if trial_next %}<link rel="stylesheet" href="{% static 'polskiflow/public-trial-next.css' %}?shell={{ pwa_shell_version }}">{% endif %}{% endblock %}
 {% block title %}{{ labels.title }} · LingoFlow{% endblock %}
 {% block body_class %}public-page{% endblock %}
 {% block content %}
 <div class="public-shell trial-shell">
   {% include "partials/public_heading.html" %}
-  <section class="card onboarding-form trial-lesson spanish-demo" aria-labelledby="trial-lesson-title">
+  {% include "partials/public_demo_nav.html" %}
+  <section class="card onboarding-form trial-lesson spanish-demo{% if result == 'correct' %} public-demo-result{% endif %}" aria-labelledby="trial-lesson-title">
     {% include "partials/public_trial_header.html" with course="ES" badge=ui.lesson_title title=labels.title description=ui.guest %}
+    <ol class="public-demo-steps" aria-label="{% translate 'Шаги мини-урока' %}">
+      <li>{% translate "Ситуация" %}</li>
+      <li{% if result != "correct" %} aria-current="step"{% endif %}>{% translate "Упражнение" %}</li>
+      <li{% if result == "correct" %} aria-current="step"{% endif %}>{% translate "Результат" %}</li>
+    </ol>
     {% if result == "correct" %}<p class="study-feedback study-feedback-correct" role="status" tabindex="-1" data-scroll-feedback>{{ ui.guest_done }} {{ answer_feedback }}</p>{% endif %}
     {% if result == "wrong" %}<p class="study-feedback study-feedback-retry" role="status" tabindex="-1" data-scroll-feedback>{{ ui.guest_wrong }}</p>{% endif %}
     {% if result != "correct" %}
@@ -18,7 +24,6 @@
       </form>
     {% else %}
       {% include "partials/spanish_dialogue.html" %}
-      {% if phrase_builder %}{% include "partials/spanish_phrase_builder.html" with standalone_exercise=True %}{% endif %}
       {% if trial_next %}{% include "partials/public_trial_next.html" %}{% endif %}
     {% endif %}
     <div class="study-actions lesson-footer-actions">
@@ -28,6 +33,9 @@
         <a class="compact-button{% if result != 'correct' %} secondary{% endif %}" href="{% url 'register' %}?next={{ continue_url|urlencode:'' }}">{{ ui.register }}</a>
         <a class="compact-button secondary" href="{% url 'login' %}?next={{ continue_url|urlencode:'' }}">{{ ui.login }}</a>
       {% endif %}
+      {% if result == "correct" %}
+        <a class="compact-button secondary" href="{% url 'spanish-guest-demo' %}">{% translate "Попробовать ещё раз" %}</a>
+      {% endif %}
     </div>
   </section>
   {% include "partials/public_trial_back.html" %}
@@ -36,5 +44,4 @@
 {% block scripts %}
 {{ block.super }}
 <script src="{% static 'polskiflow/spanish-mission.js' %}?shell={{ pwa_shell_version }}" defer></script>
-{% if phrase_builder %}<script src="{% static 'polskiflow/spanish-phrase-builder.js' %}?shell={{ pwa_shell_version }}" defer></script>{% endif %}
 {% endblock %}

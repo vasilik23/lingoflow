@@ -18399,3 +18399,18 @@ msgstr "Change your course level in profile settings or check back later."
 
 msgid "Когда включена статистика обучения, LingoFlow считает открытия плана и уроков, завершения уроков, запуск учебных записей и возвраты на следующий день. В статистике хранятся дата, тип события, язык, код учебного урока и итоговое число. Тексты, адреса IP и идентификаторы аккаунтов в статистику не записываются."
 msgstr "When learning statistics are enabled, LingoFlow counts plan and lesson opens, lesson completions, audio plays and next-day returns. The data consists of dates, event types, languages, catalogue lesson codes and totals. The statistics contain no learner text, IP addresses or account IDs."
+
+msgid "На главную"
+msgstr "Home"
+
+msgid "Выбери язык"
+msgstr "Choose a language"
+
+msgid "Ситуация"
+msgstr "Situation"
+
+msgid "Изучай языки в коротких ежедневных уроках"
+msgstr "Learn languages in short daily lessons"
+
+msgid "Попробуй мини-урок без регистрации или создай аккаунт, чтобы сохранять прогресс."
+msgstr "Try a mini-lesson without signing up or create an account to save your progress."

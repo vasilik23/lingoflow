@@ -1,0 +1,6 @@
+{% load i18n %}
+{% if demo_nav %}
+<nav class="public-levels" aria-label="{% translate 'Выбери язык' %}">
+  {% for item in demo_nav %}<a href="{{ item.url }}"{% if item.active %} aria-current="page"{% endif %}>{{ item.label }}</a>{% endfor %}
+</nav>
+{% endif %}

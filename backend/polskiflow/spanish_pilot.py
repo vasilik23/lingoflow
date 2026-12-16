@@ -929,6 +929,7 @@ def spanish_guest_demo(request):
         return HttpResponseBadRequest(ui_copy()["check"])
     correct = CAFE.correct_answers[0]
     passed = answer == correct
+    from polskiflow.public_views import demo_nav_items
     response = render(request, "spanish_guest_demo.html", {
         "lesson": CAFE,
         "labels": CAFE.localized(),
@@ -936,7 +937,7 @@ def spanish_guest_demo(request):
         "ui": ui_copy(),
         "result": "correct" if passed else "wrong" if answer in valid_answers else "",
         "answer_feedback": answer_feedback(CAFE, "start") if passed else "",
-        "phrase_builder": phrase_builder_context(CAFE.id, standalone=True) if passed else None,
+        "demo_nav": demo_nav_items("es"),
         "trial_next": trial_next(interface_language(), "es") if passed and not request.supabase_user else None,
         "continue_url": _url(CAFE, "write") if passed else _url(CAFE),
     })
