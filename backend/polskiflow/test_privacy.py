@@ -32,7 +32,12 @@ class PrivacyPageTests(SimpleTestCase):
     def test_authenticated_controls_are_private_and_not_cached(self, _authenticate):
         self.client.cookies[ACCESS_COOKIE] = "access"
         response = self.client.get("/privacy/")
+        self.assertNotContains(response, 'href="/register/"')
         self.assertContains(response, 'href="/profile/#account-delete-title"')
+
+    def test_guest_privacy_shows_back_link_to_register(self):
+        response = self.client.get("/privacy/")
+        self.assertContains(response, 'class="compact-button secondary" href="/register/"')
         self.assertEqual(response["Cache-Control"], "private, no-store")
 
     @override_settings(

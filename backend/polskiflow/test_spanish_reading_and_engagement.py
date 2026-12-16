@@ -402,7 +402,7 @@ class TodayStreakAndIntroQuizTests(TestCase):
         ):
             with self.subTest(lang=lang):
                 self.client.cookies["django_language"] = lang
-                res = self.client.get("/")
+                res = self.client.get("/register/")
                 self.assertEqual(res.status_code, 200)
                 self.assertEqual(res["Cache-Control"], "private, no-store")
                 self.assertContains(res, heading)

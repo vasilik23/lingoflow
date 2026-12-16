@@ -68,7 +68,7 @@ class PublicDemoTests(TestCase):
         response = self.client.get('/')
         self.assertTemplateUsed(response, 'auth/form.html')
         self.assertContains(response, 'action="/login/"')
-        self.assertContains(response, 'Как проходит обучение')
+        self.assertNotContains(response, 'Как проходит обучение')
         self.assertContains(response, 'href="/privacy/"')
         self.assertContains(response, 'href="/demo/"')
         self.assertEqual(response['Cache-Control'], 'private, no-store')
@@ -101,10 +101,13 @@ class PublicDemoTests(TestCase):
                 self.client.cookies['django_language'] = language
                 page = self.client.get('/')
                 self.assertContains(page, 'action="/login/"')
-                self.assertContains(page, steps_heading)
+                self.assertNotContains(page, steps_heading)
                 self.assertContains(page, 'href="/privacy/"')
                 self.assertContains(page, 'href="/register/"')
                 self.assertContains(page, 'href="/demo/"')
+                register_page = self.client.get('/register/')
+                self.assertContains(register_page, steps_heading)
+                self.assertNotContains(register_page, '<a class="compact-button secondary" href="/privacy/"')
 
     @override_settings(
         SPANISH_CAFE_PILOT_OPEN_TO_LEARNERS=True,
@@ -126,7 +129,8 @@ class PublicDemoTests(TestCase):
                 self.assertContains(page, f'class="trial-course-icon trial-course-{course}"')
                 self.assertContains(page, 'id="trial-lesson-title"', count=1)
                 self.assertNotContains(page, 'data-theme-select aria-label=')
-                self.assertContains(page, 'class="compact-button secondary" href="/privacy/"')
+                self.assertNotContains(page, 'class="compact-button secondary" href="/privacy/"')
+                self.assertContains(page, 'class="compact-button secondary entry-login-link" href="/register/"')
                 self.assertNotContains(page, 'href="/" class="compact-button')
                 if 'mission=meeting' not in path:
                     self.assertContains(page, 'class="public-levels"')
