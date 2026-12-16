@@ -29,9 +29,6 @@
     <div class="study-actions lesson-footer-actions">
       {% if request.supabase_user %}
         <a class="compact-button" href="{{ continue_url }}">{{ ui.continue_lesson }}</a>
-      {% else %}
-        <a class="compact-button" href="{% url 'register' %}?next={{ continue_url|urlencode:'' }}">{{ ui.register }}</a>
-        <a class="compact-button secondary" href="{% url 'login' %}?next={{ continue_url|urlencode:'' }}">{{ ui.login }}</a>
       {% endif %}
       <a class="compact-button secondary" href="{% url 'spanish-guest-demo' %}">{% translate "Попробовать ещё раз" %}</a>
     </div>

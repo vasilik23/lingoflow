@@ -44,8 +44,7 @@ class PublicDemoTests(TestCase):
             self.assertContains(page, "data-trial-first-week", count=1)
             self.assertContains(page, suggestion)
             self.assertContains(page, "Ответ из демо не попадёт в прогресс.", count=1)
-            self.assertContains(page, 'href="/register/?next=')
-        self.assertContains(es, "phase%3Dwrite")
+            self.assertContains(page, 'href="/register/' if page is es else 'href="/register/?next=')
         wrong_answer = next(x for x in ("0", "1", "2") if x != CAFE.correct_answers[0])
         self.assertNotContains(self.client.post("/demo/es/", {"answer": wrong_answer}), "data-trial-first-week")
         for language, suggestion in (
