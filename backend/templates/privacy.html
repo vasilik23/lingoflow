@@ -7,6 +7,10 @@
 {% block content %}
   {% if request.supabase_user %}
     {% include "partials/account_navigation.html" with active="privacy" %}
+  {% else %}
+    <div class="trial-lesson-back">
+      <a class="compact-button secondary" href="{% url 'register' %}">{% include 'components/icon.html' with name='back' %}<span>{% translate "Назад" %}</span></a>
+    </div>
   {% endif %}
   <header class="content-header"><div><p class="eyebrow">{% translate "Прозрачность" %}</p><h1>{% translate "Приватность и данные" %}</h1><p class="muted">{% translate "Какие данные использует LingoFlow, зачем они нужны и чем ты можешь управлять." %}</p></div></header>
 
