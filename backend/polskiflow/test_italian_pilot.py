@@ -72,7 +72,7 @@ class ItalianPilotTests(TestCase):
         second = reverse("italian-pilot-activity", args=["reading-menu"])
         start = reverse("study-language-preferences") + "?start=italian"
         signup = reverse("register")
-        self.assertContains(guest.get(reverse("home")), f'href="{demo}"')
+        self.assertContains(guest.get(reverse("public-demo")), f'href="{demo}"')
         self.assertContains(guest.get(demo), "Un caffè, per favore.")
         token = {"csrfmiddlewaretoken": guest.cookies["csrftoken"].value}
         self.assertContains(guest.post(demo, {**token, "answer": "thanks"}), "Не совсем")

@@ -253,15 +253,12 @@ class Scope2TemplateAndViewFixesTests(TestCase):
 
     @override_settings(SPANISH_CAFE_PILOT_OPEN_TO_LEARNERS=True)
     def test_public_heading_hidden_for_signed_in_users_and_shown_for_guests(self):
-        paths = ("/start/", "/demo/", "/demo/?level=B1&mission=meeting", "/demo/es/")
+        paths = ("/demo/", "/demo/?level=B1&mission=meeting", "/demo/es/")
         for path in paths:
             with self.subTest(mode="guest", path=path):
                 guest = self.client.get(path)
                 self.assertContains(guest, '<header class="public-heading')
-                if path == "/start/":
-                    self.assertNotContains(guest, 'href="/login/"')
-                else:
-                    self.assertContains(guest, 'href="/login/"')
+                self.assertContains(guest, 'href="/login/"')
         self.sign_in()
         for path in paths:
             with self.subTest(mode="signed_in", path=path):

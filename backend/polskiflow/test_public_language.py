@@ -10,7 +10,7 @@ class PublicLanguageTests(TestCase):
             ("ru-RU", "ru"), ("pl-PL", "pl"), ("en-GB", "en"), ("de-DE,de;q=0.9", "en"), ("", "en"),
         ):
             with self.subTest(preference=preference):
-                for path in ("/login/", "/register/", "/start/"):
+                for path in ("/login/", "/register/"):
                     response = self.client.get(path, headers={"Accept-Language": preference})
                     self.assertContains(response, f'<html lang="{expected}"')
                     self.assertEqual(response.headers["Content-Language"], expected)
@@ -21,7 +21,7 @@ class PublicLanguageTests(TestCase):
                 )
 
     def test_language_choice_preserves_route_query_and_applies_to_public_pages(self):
-        for path in ('/?source=welcome', '/start/?source=welcome', '/demo/?source=welcome'):
+        for path in ('/?source=welcome', '/login/?source=welcome', '/demo/?source=welcome'):
             for language in ('ru', 'pl', 'en'):
                 response = self.client.post('/language/', {'language': language, 'next': path})
                 self.assertRedirects(response, path, fetch_redirect_response=False)

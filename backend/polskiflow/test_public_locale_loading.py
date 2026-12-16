@@ -21,7 +21,7 @@ class PublicLocaleLoadingTests(TestCase):
         for language in ('ru', 'pl', 'en'):
             self.client.cookies[settings.LANGUAGE_COOKIE_NAME] = language
             with override(language):
-                for path in ('/', '/start/', '/login/', '/register/', '/forgot-password/',
+                for path in ('/', '/login/', '/register/', '/forgot-password/',
                              '/reset-password/', '/resend-confirmation/', '/sources/', '/privacy/'):
                     with self.subTest(language=language, path=path):
                         response = self.client.get(path)
