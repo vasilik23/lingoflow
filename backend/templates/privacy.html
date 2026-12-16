@@ -7,12 +7,18 @@
 {% block content %}
   {% if request.supabase_user %}
     {% include "partials/account_navigation.html" with active="privacy" %}
-  {% else %}
-    <div class="trial-lesson-back">
-      <a class="compact-button secondary" href="{% url 'register' %}">{% include 'components/icon.html' with name='back' %}<span>{% translate "Назад" %}</span></a>
-    </div>
   {% endif %}
-  <header class="content-header"><div><p class="eyebrow">{% translate "Прозрачность" %}</p><h1>{% translate "Приватность и данные" %}</h1><p class="muted">{% translate "Какие данные использует LingoFlow, зачем они нужны и чем ты можешь управлять." %}</p></div></header>
+  <header class="content-header">
+    <div>
+      <div class="privacy-title-row">
+        {% if not request.supabase_user %}
+          <a class="compact-button secondary" href="{% url 'register' %}">{% include 'components/icon.html' with name='back' %}<span>{% translate "Назад" %}</span></a>
+        {% endif %}
+        <h1>{% translate "Приватность и данные" %}</h1>
+      </div>
+      <p class="muted">{% translate "Какие данные использует LingoFlow, зачем они нужны и чем ты можешь управлять." %}</p>
+    </div>
+  </header>
 
   <section class="card reading-copy" aria-labelledby="privacy-controller">
     <h2 id="privacy-controller">{% translate "Кто отвечает за данные" %}</h2>
