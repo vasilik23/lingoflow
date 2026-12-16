@@ -9,8 +9,7 @@
   {% include "partials/public_demo_nav.html" %}
   <section class="card onboarding-form trial-lesson{% if finished %} public-demo-result{% endif %}" aria-labelledby="trial-lesson-title">
     {% include "partials/public_trial_header.html" with course="IT" badge="A1" description=note %}
-    <ol class="public-demo-steps" aria-label="{% translate 'Шаги мини-урока' %}">
-      <li>{% translate "Ситуация" %}</li>
+    <ol class="public-demo-steps public-demo-steps-two" aria-label="{% translate 'Шаги мини-урока' %}">
       <li{% if not finished %} aria-current="step"{% endif %}>{% translate "Упражнение" %}</li>
       <li{% if finished %} aria-current="step"{% endif %}>{% translate "Результат" %}</li>
     </ol>
@@ -27,17 +26,17 @@
     {% else %}
       {% if trial_next %}{% include "partials/public_trial_next.html" %}{% endif %}
     {% endif %}
+    {% if finished %}
     <div class="study-actions lesson-footer-actions">
       {% if request.supabase_user %}
         <a class="compact-button" href="{{ start }}">{% translate "Продолжить" %}</a>
       {% else %}
-        <a class="compact-button{% if not finished %} secondary{% endif %}" href="{% url 'register' %}?next={{ start|urlencode:'' }}">{% translate "Создать аккаунт" %}</a>
+        <a class="compact-button" href="{% url 'register' %}?next={{ start|urlencode:'' }}">{% translate "Создать аккаунт" %}</a>
         <a class="compact-button secondary" href="{% url 'login' %}?next={{ start|urlencode:'' }}">{% translate "Войти" %}</a>
       {% endif %}
-      {% if finished %}
-        <a class="compact-button secondary" href="{% url 'italian-guest-demo' %}">{% translate "Попробовать ещё раз" %}</a>
-      {% endif %}
+      <a class="compact-button secondary" href="{% url 'italian-guest-demo' %}">{% translate "Попробовать ещё раз" %}</a>
     </div>
+    {% endif %}
   </section>
 </div>
 {% endblock %}

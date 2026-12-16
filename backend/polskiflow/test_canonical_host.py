@@ -59,8 +59,10 @@ class CanonicalHostTests(SimpleTestCase):
                 self.assertNotContains(login, 'class="migration-notice"')
                 self.assertContains(login, 'href="/forgot-password/"')
                 self.assertContains(login, 'href="/register/"')
-                self.assertContains(login, 'class="auth-entry-links"')
-                self.assertNotContains(client.get("/register/"), 'class="migration-notice"')
+                self.assertNotContains(login, 'class="auth-entry-links"')
+                register = client.get("/register/")
+                self.assertNotContains(register, 'class="migration-notice"')
+                self.assertContains(register, 'class="auth-entry-links"')
 
     def test_manifest_stays_origin_relative_for_existing_installs(self):
         from django.test import Client

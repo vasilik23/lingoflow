@@ -69,8 +69,8 @@ class PublicDemoTests(TestCase):
         self.assertTemplateUsed(response, 'auth/form.html')
         self.assertContains(response, 'action="/login/"')
         self.assertNotContains(response, 'Как проходит обучение')
-        self.assertContains(response, 'href="/privacy/"')
-        self.assertContains(response, 'href="/demo/"')
+        self.assertNotContains(response, 'auth-entry-footer')
+        self.assertContains(response, 'href="/register/"')
         self.assertEqual(response['Cache-Control'], 'private, no-store')
         draft.assert_not_called()
         plan.assert_not_called()
@@ -81,10 +81,12 @@ class PublicDemoTests(TestCase):
         for language in ("ru", "pl", "en"):
             with self.subTest(language=language):
                 self.client.cookies["django_language"] = language
-                page = self.client.get("/")
-                self.assertContains(page, '<footer class="auth-entry-footer">', count=1)
-                self.assertNotContains(page, 'href="/start/"')
-                self.assertContains(page, 'class="compact-button secondary" href="/privacy/"')
+                login_page = self.client.get("/")
+                self.assertNotContains(login_page, 'auth-entry-footer')
+                register_page = self.client.get("/register/")
+                self.assertContains(register_page, '<footer class="auth-entry-footer">', count=1)
+                self.assertContains(register_page, 'href="/demo/"')
+                self.assertNotContains(register_page, '<a class="compact-button secondary" href="/privacy/"')
 
     def test_start_redirects_to_login(self):
         page = self.client.get("/start/")
@@ -102,11 +104,11 @@ class PublicDemoTests(TestCase):
                 page = self.client.get('/')
                 self.assertContains(page, 'action="/login/"')
                 self.assertNotContains(page, steps_heading)
-                self.assertContains(page, 'href="/privacy/"')
                 self.assertContains(page, 'href="/register/"')
-                self.assertContains(page, 'href="/demo/"')
                 register_page = self.client.get('/register/')
                 self.assertContains(register_page, steps_heading)
+                self.assertContains(register_page, 'href="/privacy/"')
+                self.assertContains(register_page, 'href="/demo/"')
                 self.assertNotContains(register_page, '<a class="compact-button secondary" href="/privacy/"')
 
     @override_settings(
@@ -236,7 +238,7 @@ class PublicDemoTests(TestCase):
         page = self.client.get('/')
         self.assertEqual(page.status_code, 200)
         self.assertNotContains(page, 'public-example-selected')
-        self.assertContains(page, 'href="/demo/"')
+        self.assertContains(self.client.get('/register/'), 'href="/demo/"')
         Question.objects.filter(lesson_id='grammar').update(is_active=False)
         self.assertEqual(self.client.get('/demo/').status_code, 503)
 
@@ -257,8 +259,7 @@ class PublicDemoTests(TestCase):
                         self.assertFalse(re.search('[А-Яа-яЁё]', ui_text(text)), (language, level, text))
                 self.assertContains(self.exercise(level), title)
                 self.assertEqual(self.answer('1', level).status_code, 200)
-        for path in ('/login/', '/register/'):
-            self.assertContains(self.client.get(path), 'href="/demo/"')
+        self.assertContains(self.client.get('/register/'), 'href="/demo/"')
 
     def test_intro_shows_localized_spanish_demo_link_only_when_open(self):
         with self.settings(SPANISH_CAFE_PILOT_OPEN_TO_LEARNERS=True):
@@ -282,10 +283,12 @@ class PublicDemoTests(TestCase):
                 context = self.client.get(path, {"next": target})
                 self.assertEqual(context.context["guest_demo_url"], "/demo/es/")
                 self.assertEqual(context.context["next"], target)
-                self.assertContains(context, 'href="/demo/es/"')
+                if path == "/register/":
+                    self.assertContains(context, 'href="/demo/es/"')
                 plain = self.client.get(path, {"next": "https://invalid.example" + target})
                 self.assertIsNone(plain.context.get("guest_demo_url"))
-                self.assertContains(plain, 'href="/demo/"')
+                if path == "/register/":
+                    self.assertContains(plain, 'href="/demo/"')
         with self.settings(SPANISH_CAFE_PILOT_OPEN_TO_LEARNERS=False):
             self.assertNotContains(self.client.get("/login/", {"next": target}), 'href="/demo/es/"')
 
@@ -293,8 +296,9 @@ class PublicDemoTests(TestCase):
         with self.settings(SPANISH_CAFE_PILOT_OPEN_TO_LEARNERS=False, ITALIAN_PILOT_OPEN_TO_LEARNERS=False):
             page = self.client.get("/")
             self.assertContains(page, 'action="/login/"')
-            self.assertContains(page, 'href="/demo/"')
-            self.assertNotContains(page, 'href="/demo/es/"')
+            register_page = self.client.get("/register/")
+            self.assertContains(register_page, 'href="/demo/"')
+            self.assertNotContains(register_page, 'href="/demo/es/"')
 
 
 class PublicMeetingMissionTests(TestCase):

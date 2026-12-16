@@ -1255,6 +1255,7 @@ button:disabled { cursor: not-allowed; }
 .public-levels { display: flex; gap: var(--segment-gap); }
 .public-levels a { flex: 1; padding: .65rem; text-align: center; }
 .public-demo-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .4rem; list-style: none; padding: 0; margin: 1.25rem 0; counter-reset: demo-step; }
+.public-demo-steps.public-demo-steps-two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .public-demo-steps li { counter-increment: demo-step; padding: .5rem .35rem; border-bottom: 2px solid var(--line); color: var(--muted); font-size: .75rem; }
 .public-demo-steps li::before { content: counter(demo-step) ". "; }
 .public-demo-steps li[aria-current="step"] { border-color: var(--primary); color: var(--text); font-weight: 700; }
@@ -2236,6 +2237,7 @@ section.run-review > h2, .run-review-source > h2 { font-size: 1.1rem; }
 .entry-quick-links, .auth-entry-links { display: flex; flex-wrap: wrap; gap: .55rem; }
 .entry-quick-links { margin-top: .75rem; }
 .entry-steps-card { box-shadow: none; }
+.auth-panel .entry-steps-card { margin-top: 1.5rem; padding-top: 1.25rem; border-top: 1px solid var(--line); }
 
 .auth-entry-page .page-shell:not(.with-nav) { padding-block: clamp(1rem, 5vw, 3rem); }
 .auth-entry-page .auth-layout { border: 1px solid var(--line); box-shadow: var(--shadow); }
