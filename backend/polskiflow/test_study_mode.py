@@ -229,7 +229,7 @@ class StudyModeTests(TestCase):
             self.assertContains(protected_link, 'name="return_to" value="/course/"')
             profile = self.client.get(reverse("profile"))
             self.assertContains(profile, "learner@example.test")
-            self.assertContains(profile, 'href="/account/security/"')
+            self.assertContains(profile, 'href="/privacy/"')
             self.assertEqual(self.client.post(reverse("profile"), {"level": "A1"}).status_code, 409)
 
             other_browser = Client()

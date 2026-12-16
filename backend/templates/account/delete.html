@@ -5,7 +5,7 @@
 {% block content %}
   <header class="content-header">
     <div><p class="eyebrow">{% translate "Аккаунт" %}</p><p class="muted">{% translate "Это необратимое действие." %}</p></div>
-    <a class="compact-button secondary-link" href="{% url 'account-security' %}">{% translate "Отмена" %}</a>
+    <a class="compact-button secondary-link" href="{% url 'profile' %}#account-delete-title">{% translate "Отмена" %}</a>
   </header>
   <section class="card profile-form" aria-labelledby="delete-export-title">
     <h2 id="delete-export-title">{% translate "Экспорт" %}</h2>

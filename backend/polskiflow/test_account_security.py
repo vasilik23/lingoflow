@@ -15,8 +15,9 @@ class AccountSecurityTests(SimpleTestCase):
         self.addCleanup(auth.stop)
 
     def test_page_is_private_and_not_cached(self):
-        response = self.client.get("/account/security/")
-        self.assertContains(response, "Безопасность")
+        self.assertRedirects(self.client.get("/account/security/"), "/profile/", fetch_redirect_response=False)
+        response = self.client.get("/profile/")
+        self.assertContains(response, "Профиль")
         self.assertContains(response, 'autocomplete="current-password"')
         self.assertContains(response, 'autocomplete="new-password"', count=2)
         self.assertEqual(response["Cache-Control"], "private, no-store")

@@ -1,9 +1,13 @@
 {% extends "server_translated_base.html" %}
 {% load static i18n ui %}
 {% block title %}{% translate "Приватность и данные · LingoFlow" %}{% endblock %}
+{% block toolbar_title %}<h1>{% translate "Приватность" %}</h1>{% endblock %}
 {% block body_class %}privacy-page{% endblock %}
 {% block page_styles %}<link rel="stylesheet" href="{% static 'polskiflow/compact-pages.css' %}?shell={{ pwa_shell_version }}">{% endblock %}
 {% block content %}
+  {% if request.supabase_user %}
+    {% include "partials/account_navigation.html" with active="privacy" %}
+  {% endif %}
   <header class="content-header"><div><p class="eyebrow">{% translate "Прозрачность" %}</p><h1>{% translate "Приватность и данные" %}</h1><p class="muted">{% translate "Какие данные использует LingoFlow, зачем они нужны и чем ты можешь управлять." %}</p></div></header>
 
   <section class="card reading-copy" aria-labelledby="privacy-controller">
@@ -48,11 +52,11 @@
     <p>{% translate "Нежелательная тема практики сохраняется в профиле аккаунта, синхронизируется между устройствами, входит в экспорт и удаляется вместе с аккаунтом. Изменить её можно в профиле. Прежняя подписанная cookie хранится до 90 дней как запасной выбор браузера; до первого сохранения в аккаунт действует этот локальный выбор." %}</p>
     <p>{% translate "В профиле можно исправить имя, уровень и цель, выключить напоминания и скачать машинно-читаемую копию всех поддерживаемых owner-scoped данных: профиля, результатов уроков, пробных B1-модулей и секций, незавершённых уроков, заметок, подборок, списка ошибок, словаря, закладок, обратной связи и настроек. Локальные черновики удаляются кнопкой в тренажёре или очисткой данных сайта в браузере." %}</p>
     {% if request.supabase_user %}
-      <p><a class="compact-button" href="{% url 'account-security' %}#data-export-title">{% translate "Скачать мои данные" %}</a> <a class="compact-button secondary" href="{% url 'feedback' %}">{% translate "Запрос по данным" %}</a></p>
+      <p><a class="compact-button" href="{% url 'profile' %}#data-export-title">{% translate "Скачать мои данные" %}</a> <a class="compact-button secondary" href="{% url 'feedback' %}">{% translate "Запрос по данным" %}</a></p>
     {% else %}
       <p><a href="{% url 'login' %}">{% translate "Войди" %}</a>{% translate ", чтобы открыть экспорт и настройки аккаунта." %}</p>
     {% endif %}
-    <p>{% if request.supabase_user %}<a href="{% url 'account-security' %}#account-delete-title">{% translate "Удалить аккаунт и связанные учебные данные" %}</a> {% translate "можно после повторного ввода пароля." %}{% else %}{% translate "После входа можно самостоятельно удалить аккаунт и связанные учебные данные с повторным вводом пароля." %}{% endif %} {% translate "Запрос на доступ, исправление или ограничение можно отправить через обратную связь." %}</p>
+    <p>{% if request.supabase_user %}<a href="{% url 'profile' %}#account-delete-title">{% translate "Удалить аккаунт и связанные учебные данные" %}</a> {% translate "можно после повторного ввода пароля." %}{% else %}{% translate "После входа можно самостоятельно удалить аккаунт и связанные учебные данные с повторным вводом пароля." %}{% endif %} {% translate "Запрос на доступ, исправление или ограничение можно отправить через обратную связь." %}</p>
   </section>
 
   <section class="card reading-copy" aria-labelledby="privacy-ai" id="privacy-ai-section">

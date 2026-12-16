@@ -96,7 +96,7 @@ class LearningNavigationTests(TestCase):
                 self.assertNotContains(response, f'href="{picker}"')
                 self.assertNotContains(response, f'href="{switcher}"')
                 menu = response.content.decode().split('class="user-menu-popover">', 1)[1].split('</details>', 1)[0]
-                sections = ["profile", "learning-history", "system-settings", "account-security"]
+                sections = ["profile", "learning-history", "system-settings", "privacy"]
                 self.assertEqual(menu.count('class="user-menu-link"'), len(sections))
                 indexes = [menu.index(f'href="{reverse(name)}"') for name in sections]
                 self.assertEqual(indexes, sorted(indexes))

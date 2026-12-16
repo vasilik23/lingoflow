@@ -82,7 +82,7 @@
                 <a class="user-menu-link" href="{% url 'learning-history' %}"{% if account_page == 'learning-history' %} aria-current="page"{% endif %}>{% include 'components/icon.html' with name='chart' %}<span>{% translate "Прогресс" %}</span></a>
               {% endif %}
               <a class="user-menu-link" href="{% url 'system-settings' %}"{% if account_page == 'system-settings' %} aria-current="page"{% endif %}>{% include 'components/icon.html' with name='settings' %}<span>{% translate "Настройки" %}</span></a>
-              <a class="user-menu-link" href="{% url 'account-security' %}"{% if account_page == 'account-security' %} aria-current="page"{% endif %}>{% include 'components/icon.html' with name='shield' %}<span>{% translate "Безопасность" %}</span></a>
+              <a class="user-menu-link" href="{% url 'privacy' %}"{% if account_page == 'privacy' %} aria-current="page"{% endif %}>{% include 'components/icon.html' with name='shield' %}<span>{% translate "Приватность" %}</span></a>
               <div class="user-menu-utilities">
                 <a class="user-menu-link user-menu-help" href="{% url 'help-center' %}?from={{ request.path|urlencode }}"{% if account_page == 'help-center' %} aria-current="page"{% endif %}>{% include 'components/icon.html' with name='help' %}<span>{% translate "Помощь" %}</span></a>
                 <form method="post" action="{% url 'logout' %}">

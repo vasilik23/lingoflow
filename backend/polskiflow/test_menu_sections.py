@@ -9,7 +9,7 @@ from polskiflow.progress_store import CompletionHistoryPage, DashboardProgress
 class MenuSectionTests(TestCase):
     def test_account_navigation_links_existing_owner_pages_and_marks_current_page(self):
         import re
-        paths = ("/profile/", "/history/", "/settings/", "/account/security/")
+        paths = ("/profile/", "/history/", "/settings/", "/privacy/")
         for language in ("ru", "pl", "en"):
             self.client.cookies["django_language"] = language
             for path in paths:
@@ -38,7 +38,7 @@ class MenuSectionTests(TestCase):
 
     def test_controls_and_progress_have_one_owner_section(self):
         pages = {path: self.client.get(path) for path in (
-            "/profile/", "/settings/", "/history/", "/account/security/", "/help/",
+            "/profile/", "/settings/", "/history/", "/privacy/", "/help/",
         )}
         owners = {
             'name="display_name"': "/settings/",
@@ -48,9 +48,9 @@ class MenuSectionTests(TestCase):
             'name="daily_reminder_enabled"': "/settings/",
             'id="achievements-title"': "/history/",
             'id="progress-title"': "/history/",
-            'name="current_password"': "/account/security/",
-            'href="/profile/export/"': "/account/security/",
-            'href="/account/delete/"': "/account/security/",
+            'name="current_password"': "/profile/",
+            'href="/profile/export/"': "/profile/",
+            'href="/account/delete/"': "/profile/",
             'href="/sources/"': "/help/",
         }
         for marker, owner in owners.items():
