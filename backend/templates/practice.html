@@ -6,7 +6,6 @@
 {% block content %}
 <div class="practice-design">
   {% if request.GET.view == "reviews" %}{% practice_tabs "reviews" "pl" %}{% else %}{% practice_tabs "skills" "pl" %}{% endif %}
-{% if study_mode %}<header class="study-overview-meta">{% include "partials/study_course_badge.html" %}</header>{% endif %}
   {% if recommendation and request.GET.view != "reviews" %}<section class="card polish-practice-focus" aria-labelledby="polish-practice-focus-title">
     <h2 id="polish-practice-focus-title">{% translate "Рекомендация" %}</h2>
       <a class="primary-button" data-polish-practice-focus href="{{ recommendation.href }}">
