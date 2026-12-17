@@ -308,8 +308,7 @@ class PostRedesignUxFlowTests(TestCase):
                         self.assertNotContains(response, 'class="practice-screen-links"')
                         self.assertNotContains(response, '<p class="eyebrow">Аудирование</p>')
                     else:
-                        self.assertContains(response, '<details class="exercise-support level-exercise-options">', count=1)
-                        self.assertContains(response, f"<strong>{label}</strong>", html=True)
+                        self.assertNotContains(response, 'level-exercise-options')
 
     def test_writing_keeps_draft_delete_next_to_editor_and_exam_out_of_workspace(self):
         response = self.client.get("/writing/")

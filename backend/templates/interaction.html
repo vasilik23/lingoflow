@@ -165,16 +165,6 @@
   {% endif %}
   </div>
   <div class="interaction-support-stack">
-<details class="exercise-support level-exercise-options">
-    <summary>{% include "components/icon.html" with name="settings" %}<strong>{% translate "Уровень практики" %}</strong>{% include "components/icon.html" with name="chevron" %}</summary>
-    <nav class="listening-level-switcher" aria-label="{% translate "Уровень практики" %}">
-      <a class="compact-button{% if active_interaction_level != 'all' %} secondary{% endif %}" href="{% url 'interaction-practice' %}?level=all"{% if active_interaction_level == 'all' %} aria-current="page"{% endif %}>{% translate "Все" %}</a>
-      {% for lvl in interaction_levels %}
-        <a class="compact-button{% if active_interaction_level != lvl %} secondary{% endif %}" href="{% url 'interaction-practice' %}?level={{ lvl }}"{% if active_interaction_level == lvl %} aria-current="page"{% endif %}>{{ lvl|ui_text }}</a>
-      {% endfor %}
-    </nav>
-  </details>
-
   <details class="exercise-support interaction-note">
     <summary>{% include "components/icon.html" with name="shield" %}<strong>{% translate "Как работает тренажёр" %}</strong>{% include "components/icon.html" with name="chevron" %}</summary>
     <p>{% translate "Здесь проверяется выбор ответа в конкретной ситуации. Это практика с прозрачными объяснениями, а не экзамен, сертификат или полная оценка языкового уровня." %}</p>
