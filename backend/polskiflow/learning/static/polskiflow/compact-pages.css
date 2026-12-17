@@ -42,3 +42,9 @@
 .course-checkpoint-row:hover { background: var(--surface-soft); }
 .course-checkpoint-copy { display: grid; justify-items: start; gap: .2rem; }
 .course-checkpoint-row .ui-icon { width: .9rem; height: .9rem; color: var(--muted); }
+.profile-identity-card { display: grid; gap: 1rem; margin-bottom: 1.25rem; }
+.profile-identity-top { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 1rem; }
+.profile-identity-meta { display: grid; gap: .28rem; min-width: 0; justify-items: start; }
+.profile-identity-meta h2 { margin: 0; font-size: clamp(1.4rem, 4vw, 1.9rem); overflow-wrap: anywhere; }
+.profile-identity-meta .muted { margin: 0; font-size: .875rem; overflow-wrap: anywhere; }
+.profile-identity-form { margin: 0; padding: 1rem 0 0; border-top: 1px solid var(--line); background: transparent; border-inline: 0; border-bottom: 0; border-radius: 0; box-shadow: none; }

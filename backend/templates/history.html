@@ -23,12 +23,6 @@
       <p class="data-notice" role="status">{% translate "Часть статистики временно недоступна. Можно продолжать занятия — новый прогресс сохранится после восстановления соединения." %}</p>
     {% endif %}
   </section>
-  {% if insights.available %}
-      <article class="card recommendation-card compact-history-next">
-        <p class="eyebrow">{% translate "Следующий шаг" %}</p><h2>{{ insights.recommendation.title|ui_text }}</h2><p class="muted">{{ insights.recommendation.reason|ui_text }}</p>
-        <a class="compact-button" href="{{ insights.recommendation.href }}"><span>{{ insights.recommendation.action|ui_text }}</span>{% include "components/icon.html" with name="arrow" %}</a>
-      </article>
-  {% endif %}
 
   <div class="compact-history-panels">
   <details class="exercise-support compact-history-panel" data-history-panel="journal"{% if history_open_panel == "journal" %} open{% endif %}>

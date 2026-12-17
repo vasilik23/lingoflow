@@ -318,7 +318,7 @@ class LessonViewsTests(TestCase):
         hub = self.client.get("/practice/")
         self.assertContains(hub, "Практика")
         self.assertNotContains(hub, 'class="practice-hub-card')
-        self.assertContains(hub, 'class="practice-tile"', count=8)
+        self.assertContains(hub, 'class="practice-tile"', count=6)
         self.assertContains(hub, 'aria-current="page" data-practice-tab="skills"')
         self.assertContains(hub, "data-word-decks-link", count=1)
         self.assertNotContains(hub, "Вернуться к темам")
@@ -328,8 +328,9 @@ class LessonViewsTests(TestCase):
         self.assertContains(hub, "Экзамен B1")
         self.assertNotContains(hub, "practice-card--exam")
         self.assertNotContains(hub, "Аналитика обучения")
-        for href in ("/exam/b1/", "/dictionary/practice/?from=practice", "/listening/", "/writing/", "/interaction/", "/diagnostic/"):
+        for href in ("/exam/b1/", "/listening/", "/writing/", "/interaction/", "/diagnostic/"):
             self.assertContains(hub, f'href="{href}"')
+        self.assertContains(self.client.get("/practice/?view=reviews"), 'href="/dictionary/practice/?from=practice"')
 
     @patch("polskiflow.auth_views.load_dashboard_progress")
     def test_course_shows_only_next_or_selected_topic(self, load):
@@ -340,19 +341,17 @@ class LessonViewsTests(TestCase):
         default = self.client.get("/course/")
         self.assertContains(default, '<section class="topic-card"', count=1)
         self.assertContains(default, 'id="topic-lesson-test-topic"')
-        self.assertContains(default, 'href="/course/?level=A1&amp;show=second-topic#topic-second-topic"')
+        self.assertNotContains(default, 'class="exercise-support course-topic-index"')
         self.assertNotContains(default, 'href="/lesson/second-lesson/"')
         self.assertContains(default, "Gramatyka")
 
         selected = self.client.get("/course/?show=second-topic")
         self.assertContains(selected, 'id="topic-second-topic"')
-        self.assertContains(selected, 'href="/course/?level=A1&amp;show=second-topic#topic-second-topic" aria-current="page"')
         self.assertContains(selected, "Another lesson")
         self.assertNotContains(selected, 'href="/lesson/grammar/"')
         self.assertEqual(selected.context["course_resume"]["lesson"]["id"], "second-lesson")
 
         filtered = self.client.get("/course/?kind=quiz&show=second-topic")
-        self.assertContains(filtered, 'href="/course/?kind=quiz&amp;level=A1&amp;show=lesson-test-topic#topic-lesson-test-topic"')
         self.assertContains(filtered, "Another lesson")
         self.assertEqual(filtered.context["catalog_filter_count"], 1)
         self.assertNotContains(filtered, 'data-course-resume')
@@ -373,7 +372,7 @@ class LessonViewsTests(TestCase):
         self.assertEqual(lesson["id"], "grammar")
         self.assertContains(page, 'href="/lesson/grammar/" data-course-resume')
         self.assertLess(page.content.index(b'data-course-resume'), page.content.index(b'class="topic-list"'))
-        self.assertContains(page, 'href="/settings/?next=%2Fcourse%2F#profile-course-level"')
+        self.assertNotContains(page, 'href="/settings/?next=%2Fcourse%2F#profile-course-level"')
         filtered = self.client.get("/course/?kind=quiz")
         self.assertNotContains(filtered, 'data-course-resume')
         self.assertNotContains(filtered, 'class="topic-action"')
@@ -419,7 +418,7 @@ class LessonViewsTests(TestCase):
         )
 
         a1_page = self.client.get("/course/")
-        self.assertContains(a1_page, 'href="/settings/?next=%2Fcourse%2F#profile-course-level"')
+        self.assertNotContains(a1_page, 'href="/settings/?next=%2Fcourse%2F#profile-course-level"')
         self.assertEqual(a1_page.context["selected_level"], "A1")
         self.assertNotContains(a1_page, "Miniony weekend")
 
@@ -912,7 +911,7 @@ class LessonViewsTests(TestCase):
         profile_response = self.client.get("/settings/")
 
         self.assertEqual(course_response.context["selected_level"], "C2")
-        self.assertContains(course_response, 'href="/settings/?next=%2Fcourse%2F#profile-course-level"')
+        self.assertNotContains(course_response, 'href="/settings/?next=%2Fcourse%2F#profile-course-level"')
         self.assertContains(profile_response, '<option value="C2" selected>')
 
     @patch("polskiflow.auth_views.save_profile_settings", return_value=False)
@@ -967,7 +966,7 @@ class LessonViewsTests(TestCase):
         response = self.client.get("/?minutes=30")
 
         self.assertContains(response, "<h1>Сегодня</h1>", html=True)
-        self.assertContains(response, "Уровень A2")
+        self.assertNotContains(response, 'data-today-course-header')
         self.assertNotContains(response, "4 дн. подряд")
         self.assertContains(response, "2 из 4")
 
