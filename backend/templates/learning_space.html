@@ -1,10 +1,9 @@
 {% extends "base.html" %}
 {% load i18n %}
 {% block title %}{% translate "Мои материалы · LingoFlow" %}{% endblock %}
+{% block toolbar_title %}<h1>{% translate "Мои материалы" %}</h1>{% endblock %}
 {% block content %}
 <div class="materials-screen">
-  {% translate "Мои материалы" as page_title %}
-  {% include "partials/practice_screen_header.html" with title=page_title icon="bookmark" only %}
   {% include "partials/learn_navigation.html" with active="materials" %}
   <section class="learning-space-grid" aria-label="{% translate 'Разделы личных материалов' %}">
     <a class="card materials-row" href="{% url 'saved-learning' %}"><span class="materials-icon">{% include "components/icon.html" with name="bookmark" %}</span><span><strong>{% translate "Сохранённое" %}</strong><small>{% translate "Отмеченные уроки и тексты, к которым хочется вернуться." %}</small></span>{% include "components/icon.html" with name="chevron" %}</a>

@@ -1,10 +1,9 @@
 {% extends "base.html" %}
 {% load i18n ui %}
 {% block title %}{% translate "Чтение · LingoFlow" %}{% endblock %}
+{% block toolbar_title %}<h1>{% translate "Читай по-польски" %}</h1>{% endblock %}
 {% block content %}
 <div class="materials-screen">
-  {% translate "Читай по-польски" as page_title %}
-  {% include "partials/course_reading_header.html" with title=page_title %}
   {% include "partials/learn_navigation.html" with active="reading" %}
   <a class="card materials-row news-entry" href="{% url 'news-library' %}">
     <span class="materials-icon" aria-hidden="true">{% include "components/icon.html" with name="news" %}</span>

@@ -202,7 +202,7 @@ class RemainingScreensPolishTests(TestCase):
         lib_html = library.content.decode()
         self.assertEqual(library.status_code, 200)
         self.assertEqual(len(re.findall(r"<h1\b", lib_html)), 1)
-        self.assertIn('class="practice-screen-header"', lib_html)
+        self.assertIn("<h1>Читай по-польски</h1>", lib_html)
         self.assertNotIn("◷", lib_html)
 
         news = self.client.get("/news/")

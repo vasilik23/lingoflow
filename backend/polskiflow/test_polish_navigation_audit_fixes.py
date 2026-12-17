@@ -131,11 +131,10 @@ class PolishNavigationAuditTests(TestCase):
         ):
             self.assertContains(self.client.get("/"), 'href="/practice/#daily-review"')
             self.assertContains(self.client.get("/"), "Повторить · 2")
-            self.assertContains(self.client.get("/practice/?view=reviews"), "Повторить · 2")
+            self.assertNotContains(self.client.get("/practice/?view=reviews"), "Повторить ·")
             self.assertNotContains(self.client.get("/practice/"), "Повторить ·")
             load_words.return_value = None
             self.assertNotContains(self.client.get("/"), "Повторить ·")
-            self.assertNotContains(self.client.get("/practice/?view=reviews"), "Повторить ·")
 
     def test_review_count_and_actual_mistakes_ignore_archived_content(self):
         def add_question(key, *, course_active=True, topic_active=True, lesson_active=True, question_active=True):
@@ -162,7 +161,7 @@ class PolishNavigationAuditTests(TestCase):
         ), patch("polskiflow.mistake_views.load_mistakes", return_value=queue):
             self.assertContains(self.client.get("/"), "Повторить · 2")
             practice = self.client.get("/practice/?view=reviews")
-            self.assertContains(practice, "Повторить · 2")
+            self.assertNotContains(practice, "Повторить ·")
             self.assertContains(practice, '<strong>Работа над ошибками</strong><span class="practice-tile-count">1</span>')
             self.assertContains(practice, '<strong>Повторение слов</strong><span class="practice-tile-count">1</span>')
             notebook = self.client.get("/mistakes/")
