@@ -46,7 +46,6 @@
       </div>
       {% if reading_self_check %}
         <section class="card reading-self-check" aria-labelledby="reading-self-check-title">
-          <p class="eyebrow">{% translate "После чтения" %}</p>
           <h2 id="reading-self-check-title">{% translate "Проверь понимание текста" %}</h2>
           {% for item in reading_self_check %}
             <p id="reading-question-{{ forloop.counter }}" lang="pl">{{ item.question }}</p>
@@ -61,7 +60,6 @@
         <section class="card reading-check-card" aria-labelledby="reading-check-title">
           <span class="reading-check-icon" aria-hidden="true">{% include 'components/icon.html' with name='check' %}</span>
           <div>
-            <p class="eyebrow">{% translate "После чтения" %}</p>
             <h2 id="reading-check-title">{% translate "Проверь понимание текста" %}</h2>
             <p class="muted">{{ comprehension_task.subtitle|ui_text }} · ~{{ comprehension_task.minutes|ui_text }} {% translate "мин" %}</p>
           </div>
@@ -117,7 +115,7 @@
       <button type="button" class="word-panel-close secondary" data-word-close aria-label="{% translate 'Закрыть перевод' %}">×</button>
       <div class="word-panel-placeholder"><span aria-hidden="true">{% include 'components/icon.html' with name='words' %}</span><strong>{% translate "Нажми на слово" %}</strong><p>{% translate "Здесь появится перевод, и слово можно будет сохранить." %}</p></div>
       <div class="word-panel-result" hidden>
-        <p class="eyebrow">{% translate "Перевод" %}</p><h2 id="selected-word" lang="pl"></h2><p class="selected-translation" id="selected-translation"></p>
+        <h2 id="selected-word" lang="pl"></h2><p class="selected-translation" id="selected-translation"></p>
         <form method="post" action="{% url 'add-dictionary-word' text.id %}{{ reader_context }}">
           {% csrf_token %}<input type="hidden" name="word" id="word-input"><input type="hidden" name="translation" id="translation-input"><input type="hidden" name="context" id="context-input">
           <button type="submit">{% translate "＋ Добавить в словарь" %}</button>

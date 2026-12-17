@@ -806,7 +806,7 @@ class LessonViewsTests(TestCase):
         response = self.client.get("/writing/?level=B2")
 
         self.assertEqual(response.status_code, 200)
-        self.assertContains(response, "Практика B2")
+        self.assertContains(response, "Письменная практика B2")
         self.assertContains(response, "Сравнение двух сообщений")
         self.assertContains(response, "Я сопоставил оба сообщения, а не пересказал их по очереди.")
         self.assertContains(response, "Я отделил обсуждавшиеся предложения от окончательно принятых решений.")
@@ -834,7 +834,7 @@ class LessonViewsTests(TestCase):
                 self.client.cookies["django_language"] = "ru"
                 response = self.client.get(f"/writing/?level={level}")
                 self.assertEqual(response.status_code, 200)
-                self.assertContains(response, f"Практика {level}")
+                self.assertContains(response, f"Письменная практика {level}")
                 self.assertContains(response, expected_title_ru)
                 self.assertContains(response, f'data-writing-draft="{expected_id}"')
                 self.assertContains(response, "Проверить объём и структуру", count=4)

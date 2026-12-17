@@ -5,9 +5,8 @@
 <div class="materials-screen global-search-screen">
   {% url 'learn-hub' as learn_url %}
   {% translate "Учиться" as learn_label %}
-  {% translate "Весь LingoFlow" as page_eyebrow %}
   {% translate "Что хочешь найти?" as page_title %}
-  {% include "partials/practice_screen_header.html" with title=page_title title_id="search-title" eyebrow=search_course_name|default:page_eyebrow icon="search" back_url=learn_url back_label=learn_label only %}
+  {% include "partials/practice_screen_header.html" with title=page_title title_id="search-title" eyebrow=search_course_name icon="search" back_url=learn_url back_label=learn_label only %}
   <section class="search-hero" aria-labelledby="search-title">
     <p class="muted" id="search-scope">{% if search_scope %}{{ search_scope }}{% else %}{% translate "Ищем по названиям и описаниям тем, уроков и текстов." %}{% endif %}</p>
     <form class="global-search-form" method="get" role="search">
@@ -19,7 +18,7 @@
   </section>
 
   {% if search_performed %}
-    <div class="section-heading search-result-heading"><div><p class="eyebrow">{% translate "Результаты" %}</p><h2 dir="auto">«{{ search_result.query }}»</h2></div><span>{{ search_result.total|ui_text }} {% translate "найдено" %}</span></div>
+    <div class="section-heading search-result-heading"><div><h2 dir="auto">«{{ search_result.query }}»</h2></div><span>{{ search_result.total|ui_text }} {% translate "найдено" %}</span></div>
     {% if search_result.total and search_scope %}
       {% include "partials/course_search_groups.html" with groups=search_result.groups only %}
     {% elif search_result.total %}

@@ -5,13 +5,11 @@
 {% block content %}
 <div class="exercise-screen diagnostic-screen">
   {% url 'practice-hub' as practice_url %}
-  {% url 'course' as course_url %}
   {% translate "Практика" as practice_label %}
   {% translate "Карта навыков" as self_label %}
   {% translate "Предварительная диагностика" as page_title %}
   {% translate "Оцени, что обычно можешь делать на польском. Это самооценка для выбора старта, а не тест уровня, экзамен или сертификат." as page_description %}
-  {% translate "К курсу" as course_label %}
-  {% include "partials/practice_screen_header.html" with title=page_title icon="checklist" back_url=practice_url back_label=practice_label secondary_url=course_url secondary_label=course_label only %}
+  {% include "partials/practice_screen_header.html" with title=page_title icon="checklist" back_url=practice_url back_label=practice_label only %}
 
   {% if result %}
     <section class="card diagnostic-result" aria-labelledby="diagnostic-result-title" aria-live="polite">

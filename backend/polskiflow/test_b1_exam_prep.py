@@ -179,14 +179,9 @@ class B1ExamPrepViewTests(TestCase):
         self.assertContains(response, 'href="/exam/b1/" aria-current="page"')
         self.assertContains(response, 'id="exam-results-title"')
         self.assertContains(response, 'class="compact-button secondary-link exam-history-action" href="/history/?view=exam#b1-run-history"')
-        self.assertContains(response, 'id="exam-preference"')
         self.assertNotContains(response, 'name="polish_exam_goal"')
-        self.assertContains(response, 'href="/settings/#exam-preference"')
+        self.assertNotContains(response, 'id="exam-preference"')
         self.assertContains(self.client.get("/settings/"), 'role="switch" aria-checked="true" name="polish_exam_goal" value="off"')
-        self.assertLess(response.content.index(b'id="exam-preference"'),
-                        response.content.index(b'class="b1-entry-grid"'))
-        self.assertLess(response.content.index(b'id="exam-preference"'),
-                        response.content.index(b'id="exam-results-title"'))
         self.assertNotContains(response, 'id="exam-preference-title"')
         self.assertNotContains(response, 'class="exam-daily-list"')
         self.assertNotContains(response, 'class="b1-skill-grid"')
