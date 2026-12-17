@@ -7,9 +7,6 @@
   {% translate "Учебные тексты" as reading_label %}
   {% translate "Новости на польском" as page_title %}
   {% include "partials/practice_screen_header.html" with title=page_title icon="news" back_url=reading_url back_label=reading_label only %}
-  <div class="materials-actions">
-    <a class="compact-button" href="{% url 'dictionary' %}">{% translate "Мой словарь →" %}</a>
-  </div>
   <section aria-label="{% translate 'Свежие новости' %}">
     <nav class="news-filters" aria-label="{% translate "Темы новостей" %}">
       <a href="{{ news_all_href }}"{% if not selected_news_category %} aria-current="page"{% endif %}>{% translate "Все темы" %}</a>
@@ -21,7 +18,8 @@
       <div class="news-list">
         {% for item in news %}
           <a class="news-card" href="{{ item.url }}" target="_blank" rel="noopener noreferrer">
-            <span><small><span class="news-category">{{ item.category_label|ui_text }}</span> {{ item.source|ui_text }}{% if item.published %} · {{ item.published|ui_text }}{% endif %}</small><strong lang="pl">{{ item.title|ui_text }}</strong></span><span class="news-card-external" aria-hidden="true">{% include "components/icon.html" with name="external" %}</span>
+            <span class="news-card-head"><small><span class="news-category">{{ item.category_label|ui_text }}</span> {{ item.source|ui_text }}{% if item.published %} · {{ item.published|ui_text }}{% endif %}</small><span class="news-card-external" aria-hidden="true">{% include "components/icon.html" with name="external" %}</span></span>
+            <strong lang="pl">{{ item.title|ui_text }}</strong>
           </a>
         {% endfor %}
       </div>

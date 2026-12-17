@@ -70,7 +70,6 @@
       </div>
       {% if not dashboard.available %}<p class="data-notice">{% translate "Прогресс временно недоступен. Уроки по-прежнему можно проходить." %}</p>{% endif %}
       <div class="daily-secondary-actions">
-        {% include "partials/daily_word_training.html" with course="pl" preferred_level=dashboard.level only %}
         {% include "partials/practical_repeat.html" with scenario=practical_repeat only %}
       {% if polish_repeat_count %}
         {% if dashboard.available and tasks and completed_count == tasks|length or resume_lesson or daily_start_task.kind != "dictionary-review" or polish_repeat_count != polish_due_words %}
@@ -103,9 +102,13 @@
                 <span class="task-arrow" aria-hidden="true">{% include 'components/icon.html' with name='arrow' %}</span>
               </a>
             {% endfor %}
+            {% include "partials/daily_word_training.html" with course="pl" preferred_level=dashboard.level as_task_card=True only %}
           </div>
         {% else %}
           <p class="muted daily-no-tasks">{% translate "Новые задания появятся в вашем плане." %}</p>
+          <div class="task-list daily-task-list">
+            {% include "partials/daily_word_training.html" with course="pl" preferred_level=dashboard.level as_task_card=True only %}
+          </div>
         {% endif %}
       </section>
     </section>
