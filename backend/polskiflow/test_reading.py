@@ -313,7 +313,7 @@ class ReadingViewsTests(TestCase):
         self.assertEqual(response.status_code, 200)
         self.news_mock.assert_called_with(category="sport")
         self.assertContains(response, 'href="?category=sport#news-title" aria-current="page"')
-        self.assertContains(response, 'href="/dictionary/">Мой словарь →</a>')
+        self.assertNotContains(response, 'href="/dictionary/">Мой словарь →</a>')
         self.assertNotContains(response, 'href="/reading/">Учебные тексты →</a>')
 
         self.client.get("/news/?category=not-a-category")

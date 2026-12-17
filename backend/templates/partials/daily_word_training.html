@@ -1,4 +1,4 @@
-{% load word_training %}
+{% load i18n word_training %}
 {% daily_word_training course preferred_level as vocabulary %}
 {% if vocabulary %}
   {% if as_today_row %}
@@ -6,6 +6,13 @@
       <span class="task-icon" aria-hidden="true">{% include 'components/icon.html' with name='words' %}</span>
       <span><strong>{{ vocabulary.label }}</strong><small>{{ vocabulary.level }} · {{ vocabulary.theme }} · {{ vocabulary.count }}</small></span>
       {% include 'components/icon.html' with name='chevron' %}
+    </a>
+  {% elif as_task_card %}
+    {% get_current_language as word_locale %}
+    <a class="task-card task-card-optional" data-daily-word-training href="{{ vocabulary.url }}">
+      <span class="task-icon" aria-hidden="true">{% include 'components/icon.html' with name='words' %}</span>
+      <span class="task-copy"><strong>{{ vocabulary.label }}</strong><small>{{ vocabulary.theme }} · {{ vocabulary.count }}</small><small class="task-skill">{% if word_locale == "pl" %}Opcjonalnie{% elif word_locale == "en" %}Optional{% else %}По желанию{% endif %}</small></span>
+      <span class="task-arrow" aria-hidden="true">{% include 'components/icon.html' with name='arrow' %}</span>
     </a>
   {% else %}
     <a class="compact-button secondary" data-daily-word-training href="{{ vocabulary.url }}">
