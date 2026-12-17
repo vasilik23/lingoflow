@@ -6,20 +6,21 @@
   {% include "partials/account_navigation.html" with active="profile" %}
   {% translate "Пользователь" as fallback_name %}
   {% firstof profile_display_name profile_email fallback_name as identity %}
-  <header class="profile-header profile-header-course" data-account-profile-header>
-    <div class="profile-avatar" aria-hidden="true">{{ identity|first|upper }}</div>
-    <div>
-      <h2>{% firstof profile_display_name fallback_name %}</h2>
-      {% if profile_email %}<p class="muted">{{ profile_email }}</p>{% endif %}
-      {% if study_mode %}
-        {% include "partials/study_course_badge.html" with level=profile_course_level|default:study_mode.selected.level_range hide_icon=True %}
-      {% elif profile_course_level %}
-        <span class="profile-level" aria-label="{% translate 'Текущий уровень' %} {{ profile_course_level|ui_text }}">{{ profile_course_level|ui_text }}</span>
-      {% endif %}
+  <section class="card profile-identity-card" id="settings-account" data-account-profile-header aria-label="{% translate 'Профиль' %}">
+    <div class="profile-identity-top">
+      <div class="profile-avatar" aria-hidden="true">{{ identity|first|upper }}</div>
+      <div class="profile-identity-meta">
+        <h2>{% firstof profile_display_name fallback_name %}</h2>
+        {% if profile_email %}<p class="muted">{{ profile_email }}</p>{% endif %}
+        {% if study_mode %}
+          {% include "partials/study_course_badge.html" with level=profile_course_level|default:study_mode.selected.level_range hide_icon=True %}
+        {% elif profile_course_level %}
+          <span class="profile-level" aria-label="{% translate 'Текущий уровень' %} {{ profile_course_level|ui_text }}">{{ profile_course_level|ui_text }}</span>
+        {% endif %}
+      </div>
     </div>
-  </header>
-
-  {% include "partials/account_name_settings.html" %}
+    {% include "partials/account_name_settings.html" with embedded=True %}
+  </section>
   <form class="card account-security-form" method="post" action="{% url 'account-security' %}" autocomplete="off">
     {% csrf_token %}
     {% if security_error %}<p class="form-error" role="alert">{{ security_error|ui_text }}</p>{% endif %}

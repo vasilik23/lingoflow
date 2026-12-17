@@ -45,17 +45,30 @@ class WordDeckTests(TestCase):
                       patch("polskiflow.spanish_pilot.spanish_study_state", return_value={}),
                       patch("polskiflow.package_course_views.load_study_rows", return_value={})):
                     dashboard.return_value.level = "A1"
-                    self.assertContains(self.client.get(reverse("practice-hub")), f'href="{self.catalog}"')
+                    with patch("polskiflow.word_deck_views.active_deck_level", return_value="a1"):
+                        self.assertContains(self.client.get(reverse("practice-hub")), f'href="{self.catalog}"')
                 self.assertRedirects(self.client.get(old_url), self.catalog, fetch_redirect_response=False)
                 url = reverse("word-deck", args=(course, "a1", "home"))
-                a1 = self.client.get(self.catalog)
-                self.assertContains(a1, f'href="{url}"')
-                self.assertContains(a1, "Работа")
-                self.assertNotContains(a1, "Покупки и возврат")
-                a2 = self.client.get(self.catalog, {"level": "a2"})
-                self.assertContains(a2, "Покупки и возврат")
-                self.assertContains(a2, "Транспорт и поездки")
-                self.assertNotContains(a2, "Работа")
+                with patch("polskiflow.word_deck_views.active_deck_level", return_value="a1"):
+                    a1 = self.client.get(self.catalog)
+                    self.assertContains(a1, f'href="{url}"')
+                    self.assertContains(a1, "Работа")
+                    self.assertNotContains(a1, "Покупки и возврат")
+                    self.assertNotContains(a1, 'href="?level=')
+                with patch("polskiflow.word_deck_views.active_deck_level", return_value="a2"):
+                    a2 = self.client.get(self.catalog)
+                    self.assertContains(a2, "Покупки и возврат")
+                    self.assertContains(a2, "Транспорт и поездки")
+                    self.assertNotContains(a2, "Работа")
+                with patch("polskiflow.word_deck_views.active_deck_level", return_value="c1"):
+                    self.assertRedirects(self.client.get(self.catalog), reverse("practice-hub"), fetch_redirect_response=False)
+                    with (patch("polskiflow.auth_views.load_dashboard_progress") as dashboard,
+                          patch("polskiflow.auth_views.load_personal_words", return_value=[]),
+                          patch("polskiflow.auth_views.load_mistakes", return_value=[]),
+                          patch("polskiflow.spanish_pilot.spanish_study_state", return_value={}),
+                          patch("polskiflow.package_course_views.load_study_rows", return_value={})):
+                        dashboard.return_value.level = "C1"
+                        self.assertNotContains(self.client.get(reverse("practice-hub")), "data-word-decks-link")
                 first = self.client.get(url)
                 for label in (word, "стол", "Карточка 1 / 10"):
                     self.assertContains(first, label)
@@ -68,7 +81,7 @@ class WordDeckTests(TestCase):
         second = self.client.get(url, {"card": "2"})
         self.assertContains(second, 'lang="es">la vía')
         self.assertContains(second, f'href="{url}"')
-        self.assertContains(second, f'href="{self.catalog}?level=a2"')
+        self.assertContains(second, f'href="{self.catalog}"')
         self.assertContains(self.client.get(url, {"card": "10"}), "Завершить")
         done = self.client.get(url, {"card": "11"})
         self.assertContains(done, "Колода пройдена")
@@ -106,14 +119,15 @@ class WordDeckTests(TestCase):
             ), expected_words, strict=True):
                 with self.subTest(course=course, level=level, topic=topic):
                     url = reverse("word-deck", args=(course, level, topic))
-                    catalog = self.client.get(self.catalog, {"level": level})
-                    self.assertContains(catalog, f'href="?level={level}" aria-current="page"')
-                    self.assertContains(catalog, f'href="{url}"')
-                    self.assertContains(catalog, title)
+                    with patch("polskiflow.word_deck_views.active_deck_level", return_value=level):
+                        catalog = self.client.get(self.catalog)
+                        self.assertNotContains(catalog, 'href="?level=')
+                        self.assertContains(catalog, f'href="{url}"')
+                        self.assertContains(catalog, title)
                     first = self.client.get(url)
                     self.assertContains(first, word)
                     self.assertContains(first, "Карточка 1 / 10")
-                    self.assertContains(first, f'href="{self.catalog}?level={level}"')
+                    self.assertContains(first, f'href="{self.catalog}"')
                     self.assertContains(self.client.get(url, {"card": "11"}), "Колода пройдена")
 
     def test_italian_extra_vocabulary_levels_are_not_presented_as_courses(self):
@@ -123,7 +137,7 @@ class WordDeckTests(TestCase):
                 show_note = course == "it-pilot" and level != "a1"
                 deck = reverse("word-deck", args=(course, level, topic))
                 audio = reverse("word-listen", args=(course, level, topic))
-                for url in (f"{self.catalog}?level={level}", deck, audio, f"{audio}?mode=write"):
+                for url in (deck, audio, f"{audio}?mode=write"):
                     with self.subTest(course=course, level=level, url=url):
                         page = self.client.get(url)
                         if show_note:

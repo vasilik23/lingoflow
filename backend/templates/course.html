@@ -5,8 +5,7 @@
 {% block content %}
 <div class="course-design">
   {% translate "Курс польского" as course_title %}
-  {% translate "Уровень" as level_label %}
-  {% include "partials/practice_screen_header.html" with title=course_title eyebrow=level_label level=selected_level icon="book" level_settings=True %}
+  {% include "partials/practice_screen_header.html" with title=course_title icon="book" %}
   {% include "partials/learn_navigation.html" with active="course" %}
   {% if course_resume %}
     {% url 'lesson' course_resume.lesson.id as destination %}
@@ -73,35 +72,6 @@
       <a class="compact-button secondary course-filter-reset" href="?level={{ selected_level }}">{% translate "Сбросить" %}</a>
     {% endif %}
   </div>
-  {% if course_topic_index|length > 1 %}
-    <details class="exercise-support course-topic-index">
-      <summary>{% include "components/icon.html" with name="checklist" %}<strong>{% translate "Темы курса" %}</strong>{% include "components/icon.html" with name="chevron" %}</summary>
-      <nav aria-label="{% translate 'Темы курса' %}">
-        {% for topic in course_topic_index %}<a class="compact-button secondary" href="{{ topic.href }}"{% if topic.id == active_topic_id %} aria-current="page"{% endif %}>{{ topic.title|ui_text }}</a>{% endfor %}
-      </nav>
-    </details>
-  {% endif %}
-  {% if course_checkpoints %}
-    <details class="exercise-support course-checkpoints">
-      <summary>
-        {% include "components/icon.html" with name="checklist" %}
-        <strong>{{ course_checkpoints.0.label }} <span class="muted">· {{ course_checkpoints|length }}</span></strong>
-        {% include "components/icon.html" with name="chevron" %}
-      </summary>
-      <ul class="plain-list course-checkpoint-list">
-        {% for checkpoint in course_checkpoints %}
-          <li><a class="course-checkpoint-row" href="{{ checkpoint.url }}" data-unit-checkpoint>
-            <span class="course-checkpoint-copy">
-              <strong>{{ checkpoint.title }}</strong>
-              <small class="muted">{% for topic in checkpoint.topics %}{{ topic|ui_text }}{% if not forloop.last %} · {% endif %}{% endfor %}</small>
-              {% if checkpoint.passed %}<span class="pill is-done" data-unit-mastered>{{ checkpoint.badge }}</span>{% endif %}
-            </span>
-            {% include "components/icon.html" with name="chevron" %}
-          </a></li>
-        {% endfor %}
-      </ul>
-    </details>
-  {% endif %}
   <div class="topic-list" aria-label="{% translate "Темы курса" %}">
     {% for topic in course_topics %}
       <section class="topic-card" id="topic-{{ topic.id }}" tabindex="-1" data-course-topic data-course-topic-primary="true">

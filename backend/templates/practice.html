@@ -14,7 +14,7 @@
       </a>
   </section>{% endif %}
 
-  <section id="daily-review" aria-labelledby="daily-review-title">
+  {% if request.GET.view == "reviews" %}<section id="daily-review" aria-labelledby="daily-review-title">
     <div class="section-heading">
       <h2 id="daily-review-title">{% translate "Повторить" %}{% if polish_repeat_count %} · {{ polish_repeat_count }}{% endif %}</h2>
     </div>
@@ -30,7 +30,7 @@
         <span class="practice-tile-direction" aria-hidden="true">{% include 'components/icon.html' with name='chevron' %}</span>
       </a>
     </div>
-  </section>
+  </section>{% endif %}
 
   {% if request.GET.view != "reviews" %}<nav class="practice-quick-links" aria-label="{% translate 'Тренажёры' %}">
       <a class="practice-tile" href="{% url 'listening-practice' %}">

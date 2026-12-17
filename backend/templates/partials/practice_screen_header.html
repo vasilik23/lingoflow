@@ -7,10 +7,9 @@
     {% if description %}<p class="practice-screen-description">{{ description }}</p>{% endif %}
   </div>
   <span class="practice-screen-icon" aria-hidden="true">{% include 'components/icon.html' with name=icon %}</span>
-  {% if level_settings or secondary_url %}
+  {% if secondary_url %}
     <div class="practice-screen-links">
-      {% if level_settings %}{% include "partials/profile_level_link.html" %}{% endif %}
-      {% if secondary_url %}<a class="practice-screen-secondary" href="{{ secondary_url }}">{{ secondary_label }}{% include 'components/icon.html' with name='chevron' %}</a>{% endif %}
+      <a class="practice-screen-secondary" href="{{ secondary_url }}">{{ secondary_label }}{% include 'components/icon.html' with name='chevron' %}</a>
     </div>
   {% endif %}
 </header>

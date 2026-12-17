@@ -240,7 +240,7 @@ class PostRedesignUxFlowTests(TestCase):
             with self.subTest(route=route):
                 response = self.client.get(route)
                 encoded = route.replace("/", "%2F")
-                self.assertContains(response, f'href="/settings/?next={encoded}#profile-course-level"')
+                self.assertNotContains(response, f'href="/settings/?next={encoded}#profile-course-level"')
 
         for lang, back_label in (("ru", "Вернуться"), ("pl", "Wróć"), ("en", "Go back")):
             with self.subTest(lang=lang):
@@ -369,4 +369,4 @@ class PostRedesignUxFlowTests(TestCase):
                 response = self.client.get("/reading/?level=C2")
                 self.assertContains(response, message)
                 self.assertNotContains(response, "Выбери другой уровень или загляни позже.")
-                self.assertContains(response, 'href="/settings/?next=%2Freading%2F#profile-course-level"')
+                self.assertNotContains(response, 'href="/settings/?next=%2Freading%2F#profile-course-level"')

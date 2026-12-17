@@ -99,7 +99,7 @@ class SpanishB1AndLevelProgressTests(TestCase):
                     path + "?phase=write",
                 )
             today = self.client.get(reverse("home"))
-            self.assertContains(today, "Испанский · A1–B2")
+            self.assertNotContains(today, 'data-study-course-picker')
             self.assertEqual(today.context["study_state"]["next_lesson"]["id"], "b1-job-interview")
             learn = self.client.get(reverse("learn-hub"))
             self.assertEqual(learn.context["learn_next"]["id"], "b1-job-interview")

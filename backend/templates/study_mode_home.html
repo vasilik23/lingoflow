@@ -13,9 +13,7 @@
   {% if surface == "practice" %}
     {% if practice_view == "exercises" %}{% practice_tabs "skills" "es" %}{% else %}{% practice_tabs "reviews" "es" %}{% endif %}
   {% endif %}
-  {% if surface == "today" %}
-    {% include "partials/today_course_header.html" with level=study_mode.selected.level_range %}
-  {% else %}
+  {% if surface != "today" %}
     <header class="study-overview-meta">
       {% include "partials/study_course_badge.html" with level=study_mode.selected.level_range %}
     </header>

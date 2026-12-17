@@ -28,7 +28,6 @@
       <a class="compact-button{% if listening_active_section != 'c1-listening' %} secondary{% endif %}" href="#c1-listening" data-listening-switch="c1-listening"{% if listening_active_section == 'c1-listening' %} aria-current="location"{% endif %}>C1</a>
       <a class="compact-button{% if listening_active_section != 'c2-listening' %} secondary{% endif %}" href="#c2-listening" data-listening-switch="c2-listening"{% if listening_active_section == 'c2-listening' %} aria-current="location"{% endif %}>C2</a>
     </nav>
-    <div class="listening-other-settings">{% include "partials/profile_level_link.html" %}</div>
   </details>
   {% if submitted %}
     <section class="card listening-result" aria-live="polite"><strong>{{ score|ui_text }} / {{ listening_items|length|ui_text }}</strong><span>{% if score == listening_items|length %}{% translate "Все слова распознаны" %}{% else %}{% translate "Можно прослушать ещё раз и повторить" %}{% endif %}</span></section>

@@ -13,7 +13,6 @@
       <button type="button" class="compact-button secondary" data-reminder-dismiss>{% translate "Понятно" %}</button>
     </section>
   </div>
-  {% include "partials/today_course_header.html" with level=dashboard.level %}
 
   <div class="dashboard-grid home-plan-grid">
     <section class="card daily-card today-focus-card polish-daily-plan" id="daily-plan" aria-labelledby="daily-start-title"{% if dashboard.available and tasks and completed_count == tasks|length %} data-plan-complete="true"{% endif %}>

@@ -1061,7 +1061,7 @@ class ItalianPilotTests(TestCase):
         with patch("polskiflow.spanish_pilot.spanish_study_state", return_value={}):
             fresh_today = fresh_browser.get(reverse("home"))
             self.assertNotContains(fresh_today, 'data-course-id="it-pilot"')
-            self.assertContains(fresh_today, f'href="{picker}" data-study-course-picker', count=1)
+            self.assertNotContains(fresh_today, 'data-study-course-picker')
         chooser = fresh_browser.get(picker)
         self.assertContains(chooser, "Выбор итальянского сохраняется в этом браузере")
         self.assertContains(chooser, 'aria-describedby="italian-selection-scope"')

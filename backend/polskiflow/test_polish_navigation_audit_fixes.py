@@ -50,7 +50,7 @@ class PolishNavigationAuditTests(TestCase):
             course = self.client.get("/learn/", follow=True)
             self.assertEqual(course.context["selected_level"], "B2")
             self.assertNotContains(course, "course-levels")
-            self.assertContains(course, 'href="/settings/?next=%2Fcourse%2F#profile-course-level"')
+            self.assertNotContains(course, 'href="/settings/?next=%2Fcourse%2F#profile-course-level"')
             self.assertContains(course, 'name="q"')
             self.assertContains(course, 'name="completion"')
             profile = self.client.get("/settings/")
@@ -63,9 +63,8 @@ class PolishNavigationAuditTests(TestCase):
         checkpoints = page.context["course_checkpoints"]
         self.assertEqual(len(checkpoints), 3)
         self.assertEqual(len(checkpoints[0]["topics"]), 4)
-        self.assertContains(page, 'class="exercise-support course-checkpoints">')
-        self.assertContains(page, 'class="course-checkpoint-row"', count=3)
-        self.assertContains(page, "Проверка блока", count=1)
+        self.assertNotContains(page, 'class="exercise-support course-checkpoints">')
+        self.assertNotContains(page, "Проверка блока")
         for link in checkpoints:
             quiz = self.client.get(link["url"])
             self.assertEqual(quiz.status_code, 200)
@@ -76,7 +75,7 @@ class PolishNavigationAuditTests(TestCase):
             writing = self.client.get("/writing/")
             self.assertEqual(writing.context["selected_writing_level"], "C1")
             self.assertNotContains(writing, "writing-levels")
-            self.assertContains(writing, 'href="/settings/?next=%2Fwriting%2F#profile-course-level"')
+            self.assertNotContains(writing, 'href="/settings/?next=%2Fwriting%2F#profile-course-level"')
             self.assertNotContains(writing, 'href="/writing/exam/b1/"')
             exam = self.client.get("/exam/b1/?mode=skill")
             self.assertContains(exam, 'href="/writing/exam/b1/"')
@@ -104,16 +103,18 @@ class PolishNavigationAuditTests(TestCase):
                 self.assertContains(response, 'href="/practice/?view=reviews#daily-review"')
                 html = response.content.decode()
                 if recommendation:
-                    self.assertLess(html.index('id="polish-practice-focus-title"'), html.index('id="daily-review"'))
+                    self.assertLess(html.index('id="polish-practice-focus-title"'), html.index('href="/listening/"'))
                     self.assertContains(response, 'data-polish-practice-focus href="/listening/?level=B2"')
                 else:
                     self.assertNotContains(response, "data-polish-practice-focus")
-                self.assertLess(html.index('id="daily-review"'), html.index('href="/listening/"'))
-                self.assertContains(response, 'href="/dictionary/practice/?from=practice"', count=1)
-                self.assertContains(response, 'href="/mistakes/"', count=1)
+                self.assertNotContains(response, 'id="daily-review"')
+                self.assertNotContains(response, 'href="/dictionary/practice/?from=practice"')
+                self.assertNotContains(response, 'href="/mistakes/"')
                 review = self.client.get("/practice/?view=reviews")
                 self.assertContains(review, 'aria-current="page" data-practice-tab="reviews"')
+                self.assertContains(review, 'id="daily-review"')
                 self.assertContains(review, 'href="/dictionary/practice/?from=practice"', count=1)
+                self.assertContains(review, 'href="/mistakes/"', count=1)
                 self.assertNotContains(review, 'href="/listening/"')
                 more = html.split('<details class="exercise-support polish-practice-tools">', 1)[1].split("</details>", 1)[0]
                 self.assertIn("data-practice-pairs-link", more)
@@ -130,10 +131,11 @@ class PolishNavigationAuditTests(TestCase):
         ):
             self.assertContains(self.client.get("/"), 'href="/practice/#daily-review"')
             self.assertContains(self.client.get("/"), "Повторить · 2")
-            self.assertContains(self.client.get("/practice/"), "Повторить · 2")
+            self.assertContains(self.client.get("/practice/?view=reviews"), "Повторить · 2")
+            self.assertNotContains(self.client.get("/practice/"), "Повторить ·")
             load_words.return_value = None
             self.assertNotContains(self.client.get("/"), "Повторить ·")
-            self.assertNotContains(self.client.get("/practice/"), "Повторить ·")
+            self.assertNotContains(self.client.get("/practice/?view=reviews"), "Повторить ·")
 
     def test_review_count_and_actual_mistakes_ignore_archived_content(self):
         def add_question(key, *, course_active=True, topic_active=True, lesson_active=True, question_active=True):
@@ -159,7 +161,7 @@ class PolishNavigationAuditTests(TestCase):
             "polskiflow.auth_views.load_mistakes", return_value=queue,
         ), patch("polskiflow.mistake_views.load_mistakes", return_value=queue):
             self.assertContains(self.client.get("/"), "Повторить · 2")
-            practice = self.client.get("/practice/")
+            practice = self.client.get("/practice/?view=reviews")
             self.assertContains(practice, "Повторить · 2")
             self.assertContains(practice, '<strong>Работа над ошибками</strong><span class="practice-tile-count">1</span>')
             self.assertContains(practice, '<strong>Повторение слов</strong><span class="practice-tile-count">1</span>')
@@ -180,7 +182,7 @@ class PolishNavigationAuditTests(TestCase):
             "polskiflow.auth_views.load_mistakes", return_value=[],
         ):
             self.assertContains(self.client.get("/"), "Повторить · 1")
-            self.assertContains(self.client.get("/practice/"), '<strong>Повторение слов</strong><span class="practice-tile-count">1</span>')
+            self.assertContains(self.client.get("/practice/?view=reviews"), '<strong>Повторение слов</strong><span class="practice-tile-count">1</span>')
             session = self.client.get("/dictionary/practice/")
             self.assertEqual(session.context["total"], 1)
             self.assertEqual(session.context["question"]["id"], "due")

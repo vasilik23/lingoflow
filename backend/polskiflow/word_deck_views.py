@@ -7,18 +7,19 @@ from django.views.decorators.cache import never_cache
 from django.views.decorators.http import require_safe
 
 from polskiflow.auth_views import require_browser_user
+from polskiflow.progress_store import load_profile_level
 from polskiflow.study_mode import active_web_code
-from polskiflow.word_deck_data import COURSE_COLUMNS, COURSE_LOCALES, COURSE_NAMES, DECKS, LEVELS
+from polskiflow.word_deck_data import COURSE_COLUMNS, COURSE_LOCALES, COURSE_NAMES, DECKS
 
 
 _COPY = {
-    "ru": ("Карточки слов", "Выбери уровень и тему. Здесь только слова, без уроков и тестов.",
+    "ru": ("Карточки слов", "Выбери тему. Здесь только слова, без уроков и тестов.",
            "Уровень колоды", "слов", "Показать значение", "Назад", "Следующее слово", "Завершить",
            "Колода пройдена", "Повторить колоду", "К колодам", "К практике", "Карточка", "На слух", "Карточки", "Написать"),
-    "pl": ("Fiszki ze słowami", "Wybierz poziom i temat. Tu są tylko słowa, bez lekcji i testów.",
+    "pl": ("Fiszki ze słowami", "Wybierz temat. Tu są tylko słowa, bez lekcji i testów.",
            "Poziom zestawu", "słów", "Pokaż znaczenie", "Wstecz", "Następne słowo", "Zakończ",
            "Zestaw ukończony", "Powtórz zestaw", "Wróć do zestawów", "Wróć do ćwiczeń", "Fiszka", "Na słuch", "Fiszki", "Wpisz"),
-    "en": ("Word flashcards", "Choose a level and topic. Just vocabulary, no lessons or tests.",
+    "en": ("Word flashcards", "Choose a topic. Just vocabulary, no lessons or tests.",
            "Deck level", "words", "Show meaning", "Back", "Next word", "Finish",
            "Deck complete", "Repeat deck", "Back to decks", "Back to practice", "Card", "Listening", "Flashcards", "Type it"),
 }
@@ -60,17 +61,39 @@ def _gloss_column(course, locale):
     return {"ru": 3, "pl": 5 if course == "pl" else 0, "en": 4}[locale]
 
 
+def active_deck_level(request, course=""):
+    code = course or active_web_code(request)
+    if code == "es":
+        from polskiflow.spanish_level import spanish_level_preference
+        return (spanish_level_preference(request) or "A1").lower()
+    if code == "it-pilot":
+        return "a1"
+    user = getattr(request, "supabase_user", None)
+    token = getattr(request, "supabase_access_token", None)
+    if user and token:
+        saved = load_profile_level(token, user.id)
+        if saved:
+            return str(saved).strip().lower()
+    return "a1"
+
+
+def has_word_decks_for_request(request, course=""):
+    code = course or active_web_code(request)
+    if code not in COURSE_COLUMNS:
+        return False
+    return active_deck_level(request, code) in DECKS
+
+
 @never_cache
 @require_safe
 @require_browser_user
 def word_decks(request):
     course, locale, index, context = _context(request)
-    level = request.GET.get("level", "a1").lower()
+    level = active_deck_level(request, course)
     if level not in DECKS:
-        return redirect("word-decks")
+        return redirect("practice-hub")
     context.update(
         selected_level=level.upper(), scope_note=_scope_note(course, level, locale),
-        levels=[{"label": item, "url": f"?level={item.lower()}"} for item in LEVELS],
         decks=[{"title": titles[index], "count": len(words), "url": _url(course, level, topic)}
                for topic, (titles, words) in DECKS[level].items()],
     )
@@ -95,7 +118,7 @@ def word_deck(request, course_id, level, topic):
     context.update(
         deck_title=titles[index], selected_level=level.upper(), total=len(words),
         scope_note=_scope_note(course, level, locale),
-        catalog_url=f"{reverse('word-decks')}?level={level}", position=pos,
+        catalog_url=reverse("word-decks"), position=pos,
         deck_url=_url(course, level, topic), finished=pos > len(words),
         listen_url=reverse("word-listen", args=(course, level, topic)),
     )

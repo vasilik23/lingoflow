@@ -214,7 +214,7 @@ class StudyModeTests(TestCase):
             update.side_effect = save
             result = self.client.post(self.selector, {"study_language": "es"}, follow=True)
             update.assert_called_once_with("fixture", "es")
-            self.assertContains(result, "Испанский · A1")
+            self.assertEqual(result.context["study_mode"]["selected"]["code"], "es")
             self.assertContains(result, 'href="/history/"')
             self.assertContains(self.client.get(reverse("learn-hub")), reverse("spanish-cafe-pilot"))
             practice = self.client.get(reverse("practice-hub"))
@@ -236,8 +236,9 @@ class StudyModeTests(TestCase):
 
             other_browser = Client()
             other_browser.cookies[ACCESS_COOKIE] = "fixture"
-            self.assertContains(other_browser.get(reverse("home")), "Испанский · A1")
-            self.assertEqual(other_browser.get(reverse("home")).headers["Content-Language"], "ru")
+            other_home = other_browser.get(reverse("home"))
+            self.assertEqual(other_home.context["study_mode"]["selected"]["code"], "es")
+            self.assertEqual(other_home.headers["Content-Language"], "ru")
 
             result = self.client.post(self.selector, {"study_language": "pl", "return_to": "/course/?level=B1"}, follow=True)
             update.assert_called_with("fixture", "pl")
@@ -255,7 +256,7 @@ class StudyModeTests(TestCase):
         update.assert_called_once_with("fixture", "es")
 
         for snapshot, route, marker in (
-            (ES_USER, "home", "Испанский · A1"),
+            (ES_USER, "home", 'data-es-streak'),
             (PL_USER, "learn-hub", 'href="/learn/es/reading/"'),
             (ES_USER, "practice-hub", 'id="spanish-interactive"'),
             (PL_USER, "spanish-reading-library", 'lang="es"'),
