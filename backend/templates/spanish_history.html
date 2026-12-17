@@ -38,7 +38,6 @@
         {% if has_next %}<a class="compact-button secondary-link" href="?period={{ period }}&amp;page={{ page|add:'1' }}">{% translate "Старее →" %}</a>{% endif %}
       </nav>
     {% endif %}
-    <a class="compact-button" href="{% url 'home' %}">{% translate "Перейти к плану" %}</a>
   </section>
 </div>
 {% endblock %}

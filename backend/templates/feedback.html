@@ -4,10 +4,9 @@
 {% block toolbar_title %}<span>{% translate "Помощь" %}</span>{% endblock %}
 {% block content %}
 <div class="materials-screen">
-  {% translate "Помоги улучшить LingoFlow" as page_eyebrow %}
   {% translate "Обратная связь" as page_title %}
-  {% translate "Сообщи об ошибке или предложи улучшение. Мы сохраним только текст, категорию и указанный путь страницы." as page_description %}
-  {% include "partials/practice_screen_header.html" with title=page_title eyebrow=page_eyebrow description=page_description icon="feedback" only %}
+  {% translate "Сообщи об ошибке или предложи улучшение." as page_description %}
+  {% include "partials/practice_screen_header.html" with title=page_title description=page_description icon="feedback" only %}
   {% include "partials/help_navigation.html" with active="feedback" %}
   <div class="feedback-layout">
     <form class="card profile-form feedback-form" method="post" action="{% url 'feedback' %}{% if request.GET.from %}?from={{ request.GET.from|urlencode }}{% endif %}">
@@ -21,7 +20,7 @@
       <button type="submit">{% translate "Отправить сообщение" %}</button>
     </form>
     <section class="feedback-history" aria-labelledby="feedback-history-title">
-      <div class="section-heading"><div><p class="eyebrow">{% translate "Статус" %}</p><h2 id="feedback-history-title">{% translate "Мои обращения" %}</h2></div></div>
+      <div class="section-heading"><div><h2 id="feedback-history-title">{% translate "Мои обращения" %}</h2></div></div>
       {% if available %}
         <ol class="feedback-history-list">
           {% for item in items %}

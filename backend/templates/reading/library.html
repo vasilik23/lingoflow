@@ -12,7 +12,7 @@
     {% include "components/icon.html" with name="chevron" %}
   </a>
   <section aria-labelledby="texts-title">
-    <div class="section-heading"><div><p class="eyebrow">{% translate "Уровень" %} {{ selected_reading_level|ui_text }}</p><h2 id="texts-title">{% translate "Учебные тексты" %}</h2></div></div>
+    <div class="section-heading"><div><h2 id="texts-title">{% translate "Учебные тексты" %} · {{ selected_reading_level|ui_text }}</h2></div></div>
     <div class="reading-filter-controls">
       <details class="reading-filter-disclosure">
         <summary class="compact-button secondary">
