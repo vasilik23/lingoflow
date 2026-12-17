@@ -512,7 +512,7 @@ p { line-height: 1.65; }
 .interaction-draft-reset { width: auto; margin-top: .8rem; }
 .compact-empty { padding: 1.2rem; }
 .level-badge { display: inline-grid; place-items: center; min-width: 2.2rem; padding: .28rem .48rem; border-radius: .55rem; background: var(--primary-soft); color: var(--primary-dark); font-size: .7rem; font-weight: 800; }
-.empty-state { grid-column: 1 / -1; justify-items: center; padding: 3rem 1.5rem; text-align: center; }
+.empty-state { display: grid; grid-column: 1 / -1; justify-items: center; padding: 3rem 1.5rem; text-align: center; }
 .empty-state > span { font-size: 2.5rem; }
 
 .reader-layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; max-width: 76rem; margin-inline: auto; }
@@ -1148,6 +1148,29 @@ button:disabled { cursor: not-allowed; }
 .settings-page { --settings-card-gap: var(--ui-gap); display: grid; gap: var(--settings-card-gap); }
 .settings-page > :is(.study-course-setting, .profile-settings, .exam-preference),
 .settings-page :is(.profile-settings, .settings-reminders) > .profile-form { margin: 0; }
+.settings-page > .settings-group + .settings-group { margin-top: .5rem; }
+.settings-learning-card,
+.settings-reminders-card { display: grid; gap: 1rem; }
+.settings-learning-card .profile-settings,
+.settings-learning-card .profile-form,
+.settings-reminders-card .settings-reminder-form { margin: 0; }
+.settings-exam-divider,
+.settings-browser-reminder { padding-top: 1rem; border-top: 1px solid var(--line); display: grid; gap: .65rem; }
+.settings-exam-divider .exam-preference { margin: 0; }
+.settings-exam-divider .exam-preference-switch { border: 0; padding: 0; background: transparent; box-shadow: none; }
+.settings-browser-reminder > p { margin: 0; }
+.settings-browser-reminder > button { justify-self: start; }
+.profile-sections { display: grid; gap: 1.25rem; }
+.profile-sections > * { margin: 0; }
+.profile-sections .profile-settings { margin: 0; }
+.profile-sections .account-security-form h2,
+.profile-sections .profile-form h2 { margin: 0 0 .35rem; font-size: 1.1rem; }
+.profile-identity-card { display: grid; gap: 1rem; }
+.profile-identity-top { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 1rem; }
+.profile-identity-meta { display: grid; gap: .28rem; min-width: 0; justify-items: start; }
+.profile-identity-meta h2 { margin: 0; font-size: clamp(1.4rem, 4vw, 1.9rem); overflow-wrap: anywhere; }
+.profile-identity-meta .muted { margin: 0; font-size: .875rem; overflow-wrap: anywhere; }
+.profile-identity-form { margin: 0; padding: 1rem 0 0; border-top: 1px solid var(--line); background: transparent; border-inline: 0; border-bottom: 0; border-radius: 0; box-shadow: none; }
 .settings-page .profile-settings h2 { margin: 0; }
 .settings-page .language-settings { display: grid; gap: .75rem; }
 .settings-page .language-settings select { width: 100%; min-height: 44px; padding: .65rem .8rem; border: 1px solid var(--line); border-radius: .75rem; background: var(--surface); color: var(--text); font: inherit; }
@@ -2384,10 +2407,10 @@ section.run-review > h2, .run-review-source > h2 { font-size: 1.1rem; }
 
 /* Training screens share a short route back, a clear title and quiet workspace. */
 .practice-screen-header {
-  display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: start;
+  display: grid; grid-template-columns: auto auto minmax(0, 1fr); align-items: center;
   gap: var(--ui-gap-small) var(--ui-gap); margin-bottom: var(--ui-gap);
 }
-.practice-screen-header:not(:has(> .back-button)) { grid-template-columns: minmax(0, 1fr) auto; }
+.practice-screen-header:not(:has(> .back-button)) { grid-template-columns: auto minmax(0, 1fr); }
 .practice-screen-header:not(:has(> .back-button)) .practice-screen-links { grid-column: 1 / -1; }
 .practice-screen-heading { min-width: 0; align-self: center; overflow-wrap: anywhere; }
 .practice-screen-heading h1 { margin: 0; font-size: var(--ui-screen-title); line-height: 1.16; }
@@ -2526,8 +2549,10 @@ section.run-review > h2, .run-review-source > h2 { font-size: 1.1rem; }
 }
 .materials-icon .ui-icon { width: 1.12rem; height: 1.12rem; }
 .materials-screen .news-entry {
-  max-width: 33rem; padding: .8rem; margin-bottom: 1.5rem; border-color: var(--segment-active-border);
+  max-width: 33rem; padding: .8rem; margin-block: 0 2rem; border-color: var(--segment-active-border);
 }
+.materials-screen > section[aria-labelledby="texts-title"] { margin-top: 1.75rem; }
+.materials-find-action { margin-block: .75rem .25rem; }
 .materials-screen .news-entry:hover { border-color: var(--primary); }
 .materials-card { display: grid; gap: .55rem; padding: .8rem; }
 .materials-card form { justify-self: end; }
