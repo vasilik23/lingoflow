@@ -1,11 +1,10 @@
 {% extends "base.html" %}
 {% load static i18n ui %}
 {% block title %}{% translate "Курс · LingoFlow" %}{% endblock %}
+{% block toolbar_title %}<h1>{% translate "Курс польского" %}</h1>{% endblock %}
 {% block page_styles %}<link rel="stylesheet" href="{% static 'polskiflow/compact-pages.css' %}?shell={{ pwa_shell_version }}">{% endblock %}
 {% block content %}
 <div class="course-design">
-  {% translate "Курс польского" as course_title %}
-  {% include "partials/practice_screen_header.html" with title=course_title icon="book" %}
   {% include "partials/learn_navigation.html" with active="course" %}
   {% if course_resume %}
     {% url 'lesson' course_resume.lesson.id as destination %}
