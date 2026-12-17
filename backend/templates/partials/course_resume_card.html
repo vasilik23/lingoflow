@@ -3,7 +3,7 @@
   <div class="course-resume-copy">
     <span class="task-icon" aria-hidden="true">{% include "components/icon.html" with name="book" only %}</span>
     <div>
-      <p class="eyebrow">{% translate "Следующий шаг" %}{% if qualifier %} · {{ qualifier }}{% endif %}</p>
+      {% if qualifier %}<p class="eyebrow">{{ qualifier }}</p>{% endif %}
       <h2 id="{{ heading_id }}">{{ lesson_title }}</h2>
       {% if description %}<p class="muted">{{ description }}</p>{% endif %}
     </div>

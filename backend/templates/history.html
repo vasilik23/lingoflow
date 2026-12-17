@@ -110,14 +110,14 @@
     </section>
     <section class="insights-grid">
       <article class="card activity-panel" aria-labelledby="activity-title">
-        <div><p class="eyebrow">{% translate "Последние 14 дней" %}</p><h2 id="activity-title">{% translate "Ритм занятий" %}</h2></div>
+        <div><h2 id="activity-title">{% translate "Ритм занятий" %} · {% translate "Последние 14 дней" %}</h2></div>
         <div class="activity-chart" role="list" aria-label="{% translate "Количество завершённых уроков по дням" %}">
           {% for day in insights.activity %}<span class="activity-column" role="listitem" aria-label="{{ day.date|ui_text }}: {{ day.count|ui_text }} {% translate "уроков" %}"><span class="activity-bar{% if day.count %} has-value{% endif %}" style="--height: {{ day.height }}%" title="{{ day.date|ui_text }}: {{ day.count|ui_text }}" aria-hidden="true"></span><small aria-hidden="true">{{ day.date|ui_text }}</small></span>{% endfor %}
         </div>
       </article>
     </section>
     <section class="skill-breakdown" aria-labelledby="skill-breakdown-title">
-      <div class="section-heading"><div><p class="eyebrow">{% translate "Последние 30 дней" %}</p><h2 id="skill-breakdown-title">{% translate "По типам практики" %}</h2></div></div>
+      <div class="section-heading"><div><h2 id="skill-breakdown-title">{% translate "По типам практики" %} · {% translate "Последние 30 дней" %}</h2></div></div>
       <p class="muted">{% translate "Самооценка карточек" %}: {{ insights.self_known|ui_text }} / {{ insights.self_total|ui_text }} · {% translate "Не входит в точность ответов." %}</p>
       {% if insights.breakdown %}<div class="skill-breakdown-list">{% for item in insights.breakdown %}<article class="card skill-breakdown-item"><div><strong>{{ item.label|ui_text }}</strong><small>{% translate "Проверяемые ответы" %}: {{ item.answers|ui_text }}</small></div><div class="skill-meter" role="progressbar" aria-label="{{ item.label|ui_text }}: {{ item.accuracy|ui_text }}%" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ item.accuracy }}"><span style="--value: {{ item.accuracy }}%"></span></div><strong>{{ item.accuracy|ui_text }}%</strong></article>{% endfor %}</div>{% else %}<p class="card muted">{% translate "Заверши несколько уроков, чтобы увидеть распределение результатов." %}</p>{% endif %}
     </section>

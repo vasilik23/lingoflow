@@ -19,7 +19,7 @@
     <div class="study-feature-heading">
       <span class="task-icon" aria-hidden="true">{% include 'components/icon.html' with name='speak' %}</span>
       <div class="daily-copy">
-        <p class="eyebrow">{{ copy.next_lesson }}{% if lesson.level %} · {{ lesson.level }}{% endif %}</p>
+        <p class="eyebrow">{{ copy.next_lesson }}</p>
         <h2 id="study-next-title">{{ lesson.title }}</h2>
       </div>
     </div>
@@ -29,7 +29,6 @@
     <div class="study-feature-heading">
       <span class="task-icon" aria-hidden="true">{% include 'components/icon.html' with name=exercise.icon %}</span>
       <div class="daily-copy">
-        <p class="eyebrow">{{ exercise.eyebrow }}{% if exercise.level %} · {{ exercise.level }}{% endif %}</p>
         {% if exercise.all_completed %}
           <h2 id="study-next-interactive-title">{% if study_state.preferred_level %}{{ copy.level_done }}{% else %}{{ copy.all_done }}{% endif %}</h2>
         {% else %}

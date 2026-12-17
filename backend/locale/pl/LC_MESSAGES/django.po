@@ -19271,3 +19271,6 @@ msgstr "Ucz się języków w krótkich codziennych lekcjach"
 
 msgid "Попробуй мини-урок без регистрации или создай аккаунт, чтобы сохранять прогресс."
 msgstr "Wypróbuj krótką lekcję bez rejestracji lub załóż konto, aby zapisać postęp."
+
+msgid "Сообщи об ошибке или предложи улучшение."
+msgstr "Zgłoś błąd lub zaproponuj ulepszenie."

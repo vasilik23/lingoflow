@@ -3477,6 +3477,7 @@ window.PolskiFlowEnglishMessages = {
   "Сообщение передаёт личную радость, а не состоит из общих фраз.": "The message conveys personal joy, not general phrases.",
   "Сообщение: «Spotkanie przeniesiono z wtorku na czwartek, godzina bez zmian». Что важно передать коллеге?": "Message: \"Spotkanie przeniesiono z wtorku na czwartek, godzina bez zmian.\" What is important to convey to a colleague?",
   "Сообщи о проблеме и назначь время ремонта": "Report the problem and schedule a repair time",
+  "Сообщи об ошибке или предложи улучшение.": "Report a bug or suggest an improvement.",
   "Сообщи об ошибке или предложи улучшение. Мы сохраним только текст, категорию и указанный путь страницы.": "Report an error or suggest an improvement. We will only save the text, category, and path of the page.",
   "Сообщить об ошибке": "Report a problem",
   "Сообщить об ошибке на этой странице": "Report a problem on this page",

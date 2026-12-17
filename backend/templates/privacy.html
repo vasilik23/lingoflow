@@ -12,7 +12,7 @@
     <div>
       <div class="privacy-title-row">
         {% if not request.supabase_user %}
-          <a class="compact-button secondary" href="{% url 'register' %}">{% include 'components/icon.html' with name='back' %}<span>{% translate "Назад" %}</span></a>
+          <a class="privacy-back-icon" href="{% url 'register' %}" aria-label="{% translate 'Назад' %}">{% include 'components/icon.html' with name='back' %}</a>
         {% endif %}
         <h1>{% translate "Приватность и данные" %}</h1>
       </div>

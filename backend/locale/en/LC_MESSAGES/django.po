@@ -18414,3 +18414,6 @@ msgstr "Learn languages in short daily lessons"
 
 msgid "Попробуй мини-урок без регистрации или создай аккаунт, чтобы сохранять прогресс."
 msgstr "Try a mini-lesson without signing up or create an account to save your progress."
+
+msgid "Сообщи об ошибке или предложи улучшение."
+msgstr "Report a bug or suggest an improvement."

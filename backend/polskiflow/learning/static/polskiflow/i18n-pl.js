@@ -3602,6 +3602,7 @@ window.PolskiFlowPolishMessages = {
   "Сообщение передаёт личную радость, а не состоит из общих фраз.": "Wiadomość przekazuje osobistą radość, a nie składa się z ogólnych zwrotów.",
   "Сообщение: «Spotkanie przeniesiono z wtorku na czwartek, godzina bez zmian». Что важно передать коллеге?": "Wiadomość: „Spotkanie przeniesiono z wtorku na czwartek, godzina bez zmian”. Co ważnego przekazać koledze?",
   "Сообщи о проблеме и назначь время ремонта": "Zgłoś problem i ustal termin naprawy",
+  "Сообщи об ошибке или предложи улучшение.": "Zgłoś błąd lub zaproponuj ulepszenie.",
   "Сообщи об ошибке или предложи улучшение. Мы сохраним только текст, категорию и указанный путь страницы.": "Zgłoś błąd lub zaproponuj ulepszenie. Zapiszemy tylko tekst, kategorię i podaną ścieżkę strony.",
   "Сообщить об ошибке": "Zgłoś błąd",
   "Сообщить об ошибке на этой странице": "Zgłoś błąd na tej stronie",
