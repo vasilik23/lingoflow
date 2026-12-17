@@ -4,6 +4,7 @@
 {% block toolbar_title %}<h1>{% translate "Профиль" %}</h1>{% endblock %}
 {% block content %}
   {% include "partials/account_navigation.html" with active="profile" %}
+  <div class="profile-sections">
   {% translate "Пользователь" as fallback_name %}
   {% firstof profile_display_name profile_email fallback_name as identity %}
   <section class="card profile-identity-card" id="settings-account" data-account-profile-header aria-label="{% translate 'Профиль' %}">
@@ -22,6 +23,7 @@
     {% include "partials/account_name_settings.html" with embedded=True %}
   </section>
   <form class="card account-security-form" method="post" action="{% url 'account-security' %}" autocomplete="off">
+    <h2>{% translate "Пароль" %}</h2>
     {% csrf_token %}
     {% if security_error %}<p class="form-error" role="alert">{{ security_error|ui_text }}</p>{% endif %}
     <label><span>{% translate "Текущий пароль" %}</span><input type="password" name="current_password" autocomplete="current-password" required></label>
@@ -31,8 +33,8 @@
     <p class="muted">{% translate "После изменения локальная сессия завершится. Пароль не сохраняется в LingoFlow." %}</p>
   </form>
   <section class="profile-settings" aria-labelledby="data-export-title">
-    <div class="section-heading"><div><h2 id="data-export-title">{% translate "Экспорт" %}</h2></div></div>
     <div class="card profile-form">
+      <h2 id="data-export-title">{% translate "Экспорт" %}</h2>
       <p>{% translate "Скачай JSON-копию профиля, результатов, черновиков уроков, словаря, закладок, обратной связи и настроек напоминаний." %}</p>
       <a class="compact-button" href="{% url 'profile-data-export' %}" download>{% translate "Скачать мои данные" %}</a>
     </div>
@@ -42,4 +44,5 @@
     <p class="muted">{% translate "Это необратимое действие." %}</p>
     <a class="compact-button secondary danger-soft" href="{% url 'account-delete' %}">{% translate "Удалить аккаунт" %}</a>
   </section>
+  </div>
 {% endblock %}
