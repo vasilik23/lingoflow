@@ -8,13 +8,7 @@
   {% url "practice-hub" as practice_url %}
   {% translate "Практика" as practice_label %}
   {% translate "Письменные ответы" as practice_title %}
-  {% url "course" as course_url %}
-  {% translate "К темам" as course_label %}
-  {% with level_fragment="?level="|add:selected_writing_level %}
-  {% with course_target=course_url|add:level_fragment %}
-  {% include "partials/practice_screen_header.html" with title=practice_title eyebrow=practice_label level=selected_writing_level icon="write" back_url=practice_url back_label=practice_label secondary_url=course_target secondary_label=course_label level_settings=True %}
-  {% endwith %}
-  {% endwith %}
+  {% include "partials/practice_screen_header.html" with title=practice_title level=selected_writing_level icon="write" back_url=practice_url back_label=practice_label level_settings=True %}
   {% if c1_c2_fallback_level %}
     <p class="level-fallback-notice" role="status">{% translate "Тренажёры для уровней C1–C2 ещё в разработке — пока показываем практику B2." %}</p>
   {% endif %}

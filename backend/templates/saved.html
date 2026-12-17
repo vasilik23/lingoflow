@@ -3,12 +3,10 @@
 {% block title %}{% translate "Сохранённое · LingoFlow" %}{% endblock %}
 {% block content %}
 <div class="materials-screen">
-  {% url 'learning-space' as overview_url %}
   {% url 'global-search' as search_url %}
   {% translate "Сохранённое" as page_title %}
-  {% translate "Мои материалы" as overview_label %}
   {% translate "Найти материалы" as search_label %}
-  {% include "partials/practice_screen_header.html" with title=page_title icon="bookmark" back_url=overview_url back_label=overview_label secondary_url=search_url secondary_label=search_label only %}
+  {% include "partials/practice_screen_header.html" with title=page_title icon="bookmark" secondary_url=search_url secondary_label=search_label only %}
   {% include "partials/personal_learning_nav.html" %}
   {% if not saved_available %}<p class="data-notice" role="alert">{% translate "Сохранённые материалы временно недоступны. Попробуй обновить страницу позже." %}</p>{% endif %}
   {% if saved_lessons and saved_readings %}

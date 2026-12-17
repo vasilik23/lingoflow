@@ -323,10 +323,9 @@ class PostRedesignUxFlowTests(TestCase):
         with patch("polskiflow.interaction_views.load_profile_level", return_value="A1"):
             a1 = self.client.get("/interaction/")
             self.assertEqual(a1.context["active_interaction_level"], "A1")
-            self.assertContains(a1, "Практика A1")
             self.assertContains(a1, "Устная практика A1")
             self.assertNotContains(a1, "Устная часть B1")
-            self.assertContains(a1, 'href="/course/?level=A1"')
+            self.assertNotContains(a1, 'href="/course/?level=A1"')
             self.assertNotContains(a1, 'href="/course/?level=B1"')
             self.assertContains(a1, "Познакомиться в новой группе")
             self.assertNotContains(a1, "Выбрать подходящий регистр")
@@ -334,7 +333,7 @@ class PostRedesignUxFlowTests(TestCase):
             b1 = self.client.get("/interaction/?level=B1")
             self.assertEqual(b1.context["active_interaction_level"], "B1")
             self.assertContains(b1, "Устная часть B1")
-            self.assertContains(b1, 'href="/course/?level=B1"')
+            self.assertNotContains(b1, 'href="/course/?level=B1"')
             self.assertContains(b1, "Договориться о плане")
 
             for lang, expected_label in (
