@@ -1,5 +1,5 @@
 {% if study_mode %}
-<a class="task-card study-row study-course-setting" href="{% url 'study-language-preferences' %}">
+<a class="{% if embedded %}study-row study-course-setting-embedded study-course-setting{% else %}task-card study-row study-course-setting{% endif %}" href="{% url 'study-language-preferences' %}">
   <span class="task-icon" aria-hidden="true">{% include 'components/icon.html' with name='language' %}</span>
   <span class="task-copy"><strong>{{ study_mode.copy.heading }}</strong>{% include "partials/study_course_badge.html" with hide_icon=True %}</span>
   <span class="task-arrow" aria-hidden="true">{% include 'components/icon.html' with name='chevron' %}</span>

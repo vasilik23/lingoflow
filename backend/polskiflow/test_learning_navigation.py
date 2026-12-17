@@ -108,7 +108,7 @@ class LearningNavigationTests(TestCase):
                 profile = self.client.get(reverse("profile"))
                 self.assertNotContains(profile, f'href="{switcher}"')
                 settings = self.client.get(reverse("system-settings"))
-                self.assertContains(settings, f'class="task-card study-row study-course-setting" href="{switcher}"', count=1)
+                self.assertContains(settings, f'study-course-setting" href="{switcher}"', count=1)
                 self.assertContains(profile, f'href="{reverse("learning-history")}"', count=2)
                 if code == "pl":
                     self.assertContains(response, f'href="{reverse("learning-space")}"', count=1)

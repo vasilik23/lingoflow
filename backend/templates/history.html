@@ -1,10 +1,11 @@
 {% extends "base.html" %}
 {% load static i18n ui %}
 {% block title %}{% translate "Прогресс и история · LingoFlow" %}{% endblock %}
+{% block toolbar_title %}<h1>{% translate "Прогресс и история" %}</h1>{% endblock %}
 {% block page_styles %}<link rel="stylesheet" href="{% static 'polskiflow/history-progress.css' %}?shell={{ pwa_shell_version }}">{% endblock %}
 {% block content %}
   <div class="history-screen compact-history">
-  {% include "partials/account_progress_header.html" %}
+  {% include "partials/account_navigation.html" with active="progress" %}
   <section class="card compact-history-overview" id="history-progress-overview" tabindex="-1" aria-labelledby="progress-title">
     <div class="section-heading">
       <h2 id="progress-title">{% translate "Твой прогресс" %}{% if dashboard.available %} · {{ dashboard.level|ui_text }}{% endif %}</h2>

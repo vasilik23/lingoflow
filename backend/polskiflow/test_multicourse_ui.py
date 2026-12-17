@@ -55,7 +55,7 @@ class MulticourseUITests(TestCase):
                 account_nav = profile.content.decode().split('<nav class="account-navigation', 1)[1].split('</nav>', 1)[0]
                 self.assertEqual(account_nav.count('class="ui-icon"'), tabs)
                 settings = self.client.get(reverse("system-settings"))
-                self.assertContains(settings, f'class="task-card study-row study-course-setting" href="{reverse("study-language-preferences")}"', count=1)
+                self.assertContains(settings, f'study-course-setting" href="{reverse("study-language-preferences")}"', count=1)
                 self.assertContains(settings, 'class="settings-interface-grid"')
                 self.assertContains(settings, 'id="interface-language"')
                 self.assertNotContains(settings, 'name="study_language"')

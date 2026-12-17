@@ -12,9 +12,9 @@
   <div class="settings-page">
   <section class="settings-group" aria-labelledby="settings-learning-title">
   <h2 class="settings-group-title" id="settings-learning-title">{% translate "Обучение" %}</h2>
-  {% if study_mode %}{% include "partials/study_course_setting.html" with level=settings_course_level|default:study_mode.selected.level_range %}{% endif %}
   {% if not study_mode or study_mode.selected.code == "pl" %}
     <div class="card settings-learning-card">
+      {% if study_mode %}{% include "partials/study_course_setting.html" with level=settings_course_level|default:study_mode.selected.level_range embedded=True %}{% endif %}
       {% include "partials/profile_learning_settings.html" with embedded=True %}
       <div class="settings-exam-divider">{% include "partials/exam_goal_setting.html" %}</div>
     </div>
@@ -32,7 +32,12 @@
   </section>
   {% endif %}
   {% elif spanish_levels %}
-    {% include "partials/spanish_level_settings.html" %}
+    <div class="card settings-learning-card">
+      {% if study_mode %}{% include "partials/study_course_setting.html" with level=settings_course_level|default:study_mode.selected.level_range embedded=True %}{% endif %}
+      {% include "partials/spanish_level_settings.html" %}
+    </div>
+  {% elif study_mode %}
+    {% include "partials/study_course_setting.html" with level=settings_course_level|default:study_mode.selected.level_range %}
   {% endif %}
   </section>
   <section class="settings-group" aria-labelledby="settings-interface-title">
@@ -55,12 +60,10 @@
   </div>
   </section>
   {% if not study_mode or study_mode.selected.code == "pl" %}
-  <section class="settings-reminders" aria-labelledby="reminders-title">
+  <section class="settings-group settings-reminders" aria-labelledby="reminders-title">
+    <h2 class="settings-group-title" id="reminders-title">{% translate "Напоминания" %}</h2>
     <div class="card settings-reminders-card">
       <form class="profile-form settings-reminder-form" method="post">
-        <header class="settings-reminder-heading">
-          <h2 id="reminders-title">{% translate "Напоминания" %}</h2>
-        </header>
         {% csrf_token %}
         <input type="hidden" name="form_action" value="reminders">
         {% if reminder_message %}<p class="form-message" role="status">{{ reminder_message|ui_text }}</p>{% endif %}
