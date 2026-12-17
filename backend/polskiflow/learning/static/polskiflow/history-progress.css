@@ -25,6 +25,8 @@
 }
 .compact-history-body > :is(p, section, nav, ul, ol) { margin-block: 0; }
 .compact-history .compact-history-body .history-periods { margin-bottom: 0; }
+.compact-history .compact-history-body .empty-state { border: 0; box-shadow: none; background: transparent; padding: 1.5rem 1rem; }
+.compact-history .compact-history-body .card:not(.empty-state) { border: 0; box-shadow: none; background: var(--surface-soft); }
 .compact-history :is(#history-journal-title, #history-progress-overview, #weekly-review-title, #b1-run-history, #b1-writing-history) {
   scroll-margin-block-start: calc(var(--app-toolbar-height, 4.5rem) + .75rem);
 }
