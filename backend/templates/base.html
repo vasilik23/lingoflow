@@ -62,6 +62,10 @@
           <a href="{% url 'practice-hub' %}" class="nav-link {% if section == 'practice' %}active{% endif %}"{% if section == 'practice' %} aria-current="true"{% endif %}><span class="nav-icon" aria-hidden="true">{% include 'components/icon.html' with name='target' %}</span><span>{% translate "Практика" %}</span></a>
           <a href="{% url 'learning-history' %}" class="nav-link {% if section == 'progress' %}active{% endif %}"{% if section == 'progress' %} aria-current="true"{% endif %}><span class="nav-icon" aria-hidden="true">{% include 'components/icon.html' with name='chart' %}</span><span>{% translate "Прогресс" %}</span></a>
         </div>
+        <div class="nav-utilities">
+          <a href="{% url 'global-search' %}" class="nav-utility-link"><span class="nav-icon" aria-hidden="true">{% include 'components/icon.html' with name='search' %}</span><span>{% translate "Поиск" %}</span></a>
+          <a href="{% url 'system-settings' %}" class="nav-utility-link"><span class="nav-icon" aria-hidden="true">{% include 'components/icon.html' with name='settings' %}</span><span>{% translate "Настройки" %}</span></a>
+        </div>
         {% endwith %}
         {% endwith %}
       </nav>
@@ -70,13 +74,16 @@
         <div class="toolbar-actions">
           {% if study_mode %}
             <a class="toolbar-course-chip" href="{% url 'study-language-preferences' %}" aria-label="{{ study_mode.copy.heading }}: {{ study_mode.selected.name }}">
-              <span class="toolbar-course-full">{{ study_mode.selected.name }}</span>
-              <span class="toolbar-course-short">{% if study_mode.selected.code == 'es' %}ES{% elif study_mode.selected.code == 'it-pilot' %}IT{% else %}PL{% endif %}</span>
+              <span class="toolbar-course-full">{{ study_mode.selected.name }}{% if dashboard.level %} · {{ dashboard.level }}{% elif selected_level %} · {{ selected_level }}{% endif %}</span>
+              <span class="toolbar-course-short">{% if study_mode.selected.code == 'es' %}ES{% elif study_mode.selected.code == 'it-pilot' %}IT{% else %}PL{% endif %}{% if dashboard.level %} · {{ dashboard.level }}{% elif selected_level %} · {{ selected_level }}{% endif %}</span>
               <span aria-hidden="true">▾</span>
             </a>
           {% endif %}
           <a class="mobile-search-shortcut" href="{% url 'global-search' %}" aria-label="{% translate "Поиск по приложению" %}">
             {% include 'components/icon.html' with name='search' %}
+          </a>
+          <a class="mobile-settings-shortcut" href="{% url 'system-settings' %}" aria-label="{% translate "Настройки" %}">
+            {% include 'components/icon.html' with name='settings' %}
           </a>
           <details class="user-menu app-user-menu">
             <summary aria-label="{% translate "Открыть меню пользователя" %}"><span class="avatar">{{ request.supabase_user.email|first|upper|default:"U" }}</span></summary>
