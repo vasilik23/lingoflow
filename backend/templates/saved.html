@@ -13,14 +13,7 @@
     <a href="{% url 'collections' %}">{% translate "Подборки" %}</a>
     <a href="{% url 'lesson-notes' %}">{% translate "Заметки" %}</a>
   </nav>
-  {% include "partials/personal_learning_nav.html" %}
   {% if not saved_available %}<p class="data-notice" role="alert">{% translate "Сохранённые материалы временно недоступны. Попробуй обновить страницу позже." %}</p>{% endif %}
-  {% if saved_lessons and saved_readings %}
-    <nav class="materials-jump" aria-label="{% translate 'Сохранённое' %}">
-      <a class="compact-button secondary" href="#saved-lessons-title">{% include "components/icon.html" with name="book" %}{% translate "Уроки" %} <span class="materials-count">{{ saved_lessons|length|ui_text }}</span></a>
-      <a class="compact-button secondary" href="#saved-readings-title">{% include "components/icon.html" with name="reading" %}{% translate "Тексты" %} <span class="materials-count">{{ saved_readings|length|ui_text }}</span></a>
-    </nav>
-  {% endif %}
   {% if saved_lessons %}
     <section class="saved-section" aria-labelledby="saved-lessons-title">
       <div class="section-heading"><h2 id="saved-lessons-title" tabindex="-1">{% translate "Уроки" %} <span class="materials-count">{{ saved_lessons|length|ui_text }}</span></h2></div>

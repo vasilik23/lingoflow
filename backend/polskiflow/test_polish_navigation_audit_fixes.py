@@ -35,9 +35,9 @@ class PolishNavigationAuditTests(TestCase):
 
     def test_materials_tab_has_a_visible_entry_in_learn(self):
         page = self.client.get("/learn/", follow=True)
-        self.assertContains(page, 'class="learning-section-nav"')
-        self.assertContains(page, 'href="/my-learning/"')
-        self.assertContains(page, "Мои материалы")
+        self.assertContains(page, 'class="course-mode-tabs"')
+        self.assertContains(page, 'href="/saved/"')
+        self.assertContains(page, "Сохранённое")
         self.assertContains(page, 'class="nav-link ', count=5)
 
     def test_polish_navigation_keeps_level_selection_only_in_settings(self):

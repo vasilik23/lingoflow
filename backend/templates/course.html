@@ -6,7 +6,6 @@
 {% block content %}
 <div class="course-design">
   {% include "partials/course_mode_tabs.html" with active="program" %}
-  {% include "partials/learn_navigation.html" with active="course" %}
   {% if course_resume %}
     {% url 'lesson' course_resume.lesson.id as destination %}
     {% translate "Продолжить" as resume_action %}

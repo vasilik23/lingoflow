@@ -2004,7 +2004,7 @@ section.run-review > h2, .run-review-source > h2 { font-size: 1.1rem; }
     color: var(--muted); text-decoration: none;
   }
   .nav-utility-link.active { background: var(--primary-soft); color: var(--primary-dark); }
-  .mobile-settings-shortcut { display: none; }
+  .app-toolbar :is(.mobile-search-shortcut, .mobile-settings-shortcut) { display: none; }
   .app-toolbar { width: min(calc(100% - 18rem), 70rem); margin-left: max(17rem, calc((100% + 13rem - 70rem) / 2)); }
 }
 .account-navigation-no-progress a { border-radius: var(--button-radius); }
@@ -3167,7 +3167,11 @@ section.run-review > h2, .run-review-source > h2 { font-size: 1.1rem; }
   font-size: .86rem; color: var(--muted);
 }
 .topic-breadcrumb a { color: var(--primary-dark); font-weight: 600; text-decoration: none; }
-.topic-hero-card { display: grid; gap: .65rem; background: var(--primary-soft); }
+/* Shared soft-blue hero cards across Waves 2–4 */
+:is(.topic-hero-card, .mistakes-hero-card, .study-active-course-banner, .compact-history-overview) {
+  background: var(--primary-soft);
+}
+.topic-hero-card { display: grid; gap: .65rem; }
 .topic-hero-card h2 { margin: 0; color: var(--primary-dark); }
 .topic-hero-card p { margin: 0; }
 .journey-steps .task-icon.is-done { background: var(--green-soft); color: var(--green); }
@@ -3194,18 +3198,13 @@ section.run-review > h2, .run-review-source > h2 { font-size: 1.1rem; }
 
 /* Wave 3 mockups: 12-Words, 20-Errors */
 .dictionary-stats { margin-block: 0 1rem; }
-.mistakes-hero-card {
-  display: grid; gap: .45rem; background: var(--primary-soft); margin-bottom: 1rem;
-}
+.mistakes-hero-card { display: grid; gap: .45rem; margin-bottom: 1rem; }
 .mistakes-hero-card strong { font-size: 1.15rem; color: var(--primary-dark); }
 .mistakes-hero-card p { margin: 0; font-size: .9rem; }
 .mistakes-hero-card .button { margin-top: .25rem; }
 
 /* Wave 4 mockups: 23-Progress, 25-Saved, 28-Language */
 .saved-mode-tabs { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-.compact-history-overview { background: var(--primary-soft); }
-.study-active-course-banner {
-  display: grid; gap: .25rem; background: var(--primary-soft); margin-bottom: .9rem;
-}
+.study-active-course-banner { display: grid; gap: .25rem; margin-bottom: .9rem; }
 .study-active-course-banner strong { font-size: 1.05rem; color: var(--primary-dark); }
 .study-active-course-banner p { margin: 0; font-size: .9rem; }
