@@ -28,7 +28,7 @@ class PublicLanguageTests(TestCase):
                 self.assertEqual(response.cookies['django_language'].value, language)
                 page = self.client.get(path, headers={"Accept-Language": "en"})
                 self.assertContains(page, f'<html lang="{language}"')
-                self.assertContains(page, 'action="/language/"')
+                self.assertNotContains(page, 'action="/language/"')
                 self.assertNotContains(page, '<select data-theme-select')
 
     def test_system_choice_resets_explicit_language(self):

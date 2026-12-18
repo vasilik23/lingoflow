@@ -405,7 +405,7 @@ class TodayStreakAndIntroQuizTests(TestCase):
                 res = self.client.get("/register/")
                 self.assertEqual(res.status_code, 200)
                 self.assertEqual(res["Cache-Control"], "private, no-store")
-                self.assertContains(res, heading)
+                self.assertNotContains(res, heading)
                 self.assertNotContains(res, "data-intro-quiz")
                 self.assertNotContains(res, "public-example-selected")
 

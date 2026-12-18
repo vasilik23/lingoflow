@@ -23,6 +23,16 @@
         {% endif %}
         {% if resume_lesson and not dashboard.available or resume_lesson and not tasks or resume_lesson and completed_count != tasks|length %}<p class="muted">{% translate "Незавершённый урок" %} · {{ resume_lesson.title|ui_text }} {% translate "· продолжим с шага" %} {{ resume_lesson.step|ui_text }}</p>{% endif %}
       </div>
+      {% if dashboard.available and recent_7_days %}
+        <div class="today-streak-strip" data-today-streak aria-label="{{ streak_strip_label }}">
+          <span class="today-streak-count"><strong>{{ dashboard.streak_days|ui_text }}</strong> {% translate "дн. подряд" %}{% if dashboard.streak_freeze_used %} <span class="streak-freeze-badge" data-streak-freeze>{{ streak_freeze_label }}</span>{% endif %}</span>
+          <span class="today-streak-dots" aria-hidden="true">
+            {% for day in recent_7_days %}
+              <span class="today-streak-dot{% if day.active %} is-active{% endif %}{% if day.is_today %} is-today{% endif %}"></span>
+            {% endfor %}
+          </span>
+        </div>
+      {% endif %}
       {% if tasks %}
         <div class="today-progress-banner">
           <div class="today-progress-summary">
@@ -112,26 +122,6 @@
           </div>
         {% endif %}
       </section>
-      {% if dashboard.available and recent_7_days or level_progress %}
-        <footer class="today-plan-footer">
-          {% if dashboard.available and recent_7_days %}
-            <div class="today-streak-strip" data-today-streak aria-label="{{ streak_strip_label }}">
-              <span class="today-streak-count"><strong>{{ dashboard.streak_days|ui_text }}</strong> {% translate "дн. подряд" %}{% if dashboard.streak_freeze_used %} <span class="streak-freeze-badge" data-streak-freeze>{{ streak_freeze_label }}</span>{% endif %}</span>
-              <span class="today-streak-dots" aria-hidden="true">
-                {% for day in recent_7_days %}
-                  <span class="today-streak-dot{% if day.active %} is-active{% endif %}{% if day.is_today %} is-today{% endif %}"></span>
-                {% endfor %}
-              </span>
-            </div>
-          {% endif %}
-          {% if level_progress %}
-            <div class="today-level-progress" data-level-progress>
-              <span class="today-level-progress-label" id="today-level-progress-label">{{ level_progress.label }}</span>
-              <progress aria-labelledby="today-level-progress-label" max="{{ level_progress.total }}" value="{{ level_progress.completed }}"></progress>
-            </div>
-          {% endif %}
-        </footer>
-      {% endif %}
     </section>
   </div>
   {% include 'partials/b2_listening_followup.html' %}
