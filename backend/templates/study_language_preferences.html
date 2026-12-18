@@ -5,6 +5,12 @@
 {% block content %}
 <div class="lesson-shell">
   <header class="lesson-header"><a class="back-button" href="{% url 'system-settings' %}" aria-label="{% translate 'Настройки' %}">{% include 'components/icon.html' with name='back' %}</a></header>
+  {% if study_mode %}
+    <section class="card study-active-course-banner" aria-label="{{ study_mode.copy.heading }}">
+      <strong>{{ study_mode.selected.name }}{% if selected_level %} · {{ selected_level }}{% endif %}</strong>
+      <p class="muted">{{ study_choice.copy.hint }}</p>
+    </section>
+  {% endif %}
   <form method="post" class="card onboarding-form study-preference-form" aria-describedby="study-language-hint">
     {% csrf_token %}
     <div class="study-language-current">
