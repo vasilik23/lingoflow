@@ -13,6 +13,8 @@ class CourseRulesTests(SimpleTestCase):
         self.assertEqual(course.as_dict(), original)
         self.assertEqual(course.rules.voice_locale, "it")
         self.assertTrue(course.rules.accepts_text("  GRAZIE\u00a0  MILLE  ", "grazie mille"))
+        self.assertTrue(course.rules.accepts_text("Un caffè, per favore.", "un caffè per favore"))
+        self.assertTrue(course.rules.accepts_text("Vorrei un caffè, per favore.", "vorrei un caffè, per favore"))
         self.assertTrue(course.rules.accepts_text("perche\u0301", "perché"))
         self.assertFalse(course.rules.accepts_text("perche", "perché"))
         self.assertFalse(course.rules.accepts_text(" ", ""))

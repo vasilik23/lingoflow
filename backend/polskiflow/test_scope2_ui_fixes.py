@@ -258,7 +258,8 @@ class Scope2TemplateAndViewFixesTests(TestCase):
             with self.subTest(mode="guest", path=path):
                 guest = self.client.get(path)
                 self.assertContains(guest, '<header class="public-heading')
-                self.assertContains(guest, 'class="compact-button secondary entry-login-link" href="/register/"')
+                expected_register = "/register/?course=es" if path == "/demo/es/" else "/register/"
+                self.assertContains(guest, f'class="compact-button secondary entry-login-link" href="{expected_register}"')
         self.sign_in()
         for path in paths:
             with self.subTest(mode="signed_in", path=path):

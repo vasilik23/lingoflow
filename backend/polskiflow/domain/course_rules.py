@@ -47,7 +47,21 @@ class CourseRules:
 
     def accepts_text(self, submitted: str, *accepted_answers: str) -> bool:
         normalized = self.normalize_text(submitted)
-        return bool(normalized) and any(normalized == self.normalize_text(answer) for answer in accepted_answers)
+        if not normalized:
+            return False
+        if any(normalized == self.normalize_text(answer) for answer in accepted_answers):
+            return True
+        if self.tokenization != "whitespace":
+            return False
+        stripped = _strip_punctuation(normalized)
+        return bool(stripped) and any(
+            stripped == _strip_punctuation(self.normalize_text(answer))
+            for answer in accepted_answers
+        )
+
+
+def _strip_punctuation(value: str) -> str:
+    return " ".join(re.sub(r"[.,!;:\"„”]+", " ", value).split())
 
 
 POLISH_WEB_RULES = CourseRules("pl-PL")

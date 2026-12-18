@@ -131,7 +131,8 @@ class PublicDemoTests(TestCase):
                 self.assertContains(page, 'id="trial-lesson-title"', count=1)
                 self.assertNotContains(page, 'data-theme-select aria-label=')
                 self.assertNotContains(page, 'class="compact-button secondary" href="/privacy/"')
-                self.assertContains(page, 'class="compact-button secondary entry-login-link" href="/register/"')
+                expected_register = "/register/" if course == "pl" else f"/register/?course={'it-pilot' if course == 'it' else course}"
+                self.assertContains(page, f'class="compact-button secondary entry-login-link" href="{expected_register}"')
                 self.assertNotContains(page, 'href="/" class="compact-button')
                 if 'mission=meeting' not in path:
                     self.assertContains(page, 'class="public-levels"')

@@ -5,7 +5,7 @@
 {% block body_class %}public-page{% endblock %}
 {% block content %}
 <div class="public-shell trial-shell">
-  {% include "partials/public_heading.html" %}
+  {% include "partials/public_heading.html" with register_course="it-pilot" %}
   {% include "partials/public_demo_nav.html" %}
   <section class="card onboarding-form trial-lesson{% if finished %} public-demo-result{% endif %}" aria-labelledby="trial-lesson-title">
     {% include "partials/public_trial_header.html" with course="IT" badge="A1" description=note %}

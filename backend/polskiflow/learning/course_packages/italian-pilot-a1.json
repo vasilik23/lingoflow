@@ -2331,7 +2331,7 @@
     },
     "sample-order": {
       "prompt": {"ru": "Как по-итальянски попросить кофе и сказать «пожалуйста»?", "pl": "Jak poprosisz po włosku o kawę i powiesz «proszę»?", "en": "How do you ask for a coffee and say ‘please’ in Italian?"},
-      "answers": ["un caffè, per favore", "un caffè per favore", "per favore, un caffè"],
+      "answers": ["un caffè, per favore", "un caffè per favore", "per favore, un caffè", "vorrei un caffè, per favore", "vorrei un caffè", "prendo un caffè, per favore"],
       "explanation": {"ru": "Per favore означает «пожалуйста».", "pl": "Per favore oznacza «proszę».", "en": "Per favore means ‘please’."}
     },
     "sample-listening": {
