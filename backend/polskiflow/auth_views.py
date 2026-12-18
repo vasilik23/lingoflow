@@ -689,8 +689,12 @@ def register_view(request: HttpRequest) -> HttpResponse:
     italian_signup = italian_public_entry_enabled()
     registration_codes = available | ({ITALIAN_PILOT_ID} if italian_signup else set())
     if study_mode.enabled():
-        suggested = (ITALIAN_PILOT_ID if italian_signup and _italian_study_destination(next_url)
-                     else "es" if _spanish_study_destination(next_url) else "pl")
+        requested_course = request.GET.get("course", "").strip()
+        suggested = (
+            requested_course if requested_course in registration_codes
+            else ITALIAN_PILOT_ID if italian_signup and _italian_study_destination(next_url)
+            else "es" if _spanish_study_destination(next_url) else "pl"
+        )
         language = request.POST.get("study_language", suggested) if request.method == "POST" else suggested
         if request.method != "POST" and language not in registration_codes:
             language = "pl"

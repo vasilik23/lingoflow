@@ -3943,7 +3943,7 @@ msgid "История показывает исходный план, неожи
 msgstr "History shows the original plan, the unexpected change, the reaction and the outcome."
 
 msgid "История устных ответов"
-msgstr "Hihistory of oral responses"
+msgstr "History of oral responses"
 
 msgid "Источник"
 msgstr "Source"
@@ -5617,7 +5617,7 @@ msgid "Ничего не найдено"
 msgstr "Nothing found"
 
 msgid "Новая лексика"
-msgstr "New language"
+msgstr "New vocabulary"
 
 msgid "Новая подборка"
 msgstr "New collection"
@@ -10720,7 +10720,7 @@ msgid "Я проверил согласование прилагательных
 msgstr "I checked adjective agreement, the instrumental case and the past tense."
 
 msgid "Я проверил ссылки на источники, связность и нейтральный регистр."
-msgstr "I checked the links to sources, connectivity, and neutral ledger."
+msgstr "I checked source links, coherence, and neutral register."
 
 msgid "Я проверил управление gratulować, обращения и неофициальный тон."
 msgstr "I checked the gratulować management, appeals and unofficial tone."
@@ -10771,7 +10771,7 @@ msgid "Языковая форма"
 msgstr "Language form"
 
 msgid "Языковой фокус"
-msgstr "Language trick"
+msgstr "Language focus"
 
 msgid "Ясный пересказ и глаголы речи"
 msgstr "Clear retelling and verbs of speech"
@@ -11605,7 +11605,7 @@ msgid "диалог и переписка"
 msgstr "dialogue and correspondence"
 
 msgid "дн. подряд"
-msgstr "day-to-day"
+msgstr "day streak"
 
 msgid "дней"
 msgstr "days"
