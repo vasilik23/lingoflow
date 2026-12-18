@@ -1,0 +1,6 @@
+{% load i18n %}
+<nav class="course-mode-tabs words-mode-tabs" aria-label="{% translate 'Разделы словаря' %}">
+  <a href="{% url 'word-decks' %}"{% if active == 'decks' %} class="active" aria-current="page"{% endif %} data-words-tab="decks">{% translate "Карточки" %}</a>
+  <a href="{% url 'dictionary' %}"{% if active == 'dictionary' %} aria-current="page" class="active"{% endif %}>{% translate "Словарь" %}</a>
+  <a href="{% url 'mistake-notebook' %}"{% if active == 'mistakes' %} aria-current="page" class="active"{% endif %}>{% translate "Ошибки" %}</a>
+</nav>

@@ -7,7 +7,7 @@
 {% block title %}{{ labels.title }} · {{ course_name }} · LingoFlow{% endblock %}
 {% block toolbar_title %}<h1>{{ labels.title }}</h1>{% endblock %}
 {% block content %}
-{% if not deck_title %}{% practice_tabs "words" %}{% endif %}
+{% if not deck_title %}{% include "partials/words_mode_tabs.html" with active="decks" %}{% endif %}
 <div class="lesson-shell word-decks" data-word-language="{{ word_language }}">
   {% if deck_title %}
     <section class="card lesson-workspace word-deck-card">

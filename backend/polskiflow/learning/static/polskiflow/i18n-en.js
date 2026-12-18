@@ -1688,6 +1688,7 @@ window.PolskiFlowEnglishMessages = {
   "Калиброванный вывод": "Calibrated output",
   "Карта навыков": "Skills map",
   "Карточка": "Card",
+  "Карточки": "Flashcards",
   "Карточки личного словаря появляются именно тогда, когда их пора вспомнить.": "Personal dictionary cards appear when it is time to remember them.",
   "Касия начинает новую работу и продолжает учить польский": "Kasya begins a new job and continues to study Polish",
   "Категория": "Category",

@@ -1,0 +1,7 @@
+{% load i18n %}
+<nav class="course-mode-tabs saved-mode-tabs" aria-label="{% translate 'Сохранённое' %}">
+  <a href="{% url 'saved-learning' %}"{% if active == 'all' %} aria-current="page" class="active"{% endif %}>{% translate "Все" %}</a>
+  <a href="{% url 'saved-learning' %}#saved-lessons-title"{% if active == 'lessons' %} aria-current="page" class="active"{% endif %}>{% translate "Уроки" %}</a>
+  <a href="{% url 'collections' %}"{% if active == 'collections' %} aria-current="page" class="active"{% endif %}>{% translate "Подборки" %}</a>
+  <a href="{% url 'lesson-notes' %}"{% if active == 'notes' %} aria-current="page" class="active"{% endif %}>{% translate "Заметки" %}</a>
+</nav>

@@ -42,7 +42,7 @@ class LearningNavigationTests(TestCase):
                                 self.assertIn(f'href="{href}"', html)
                         elif path == '/dictionary/':
                             self.assertIn('words-mode-tabs', html)
-                            for href in ('/dictionary/', '/collections/', '/mistakes/'):
+                            for href in ('/practice/words/', '/dictionary/', '/mistakes/'):
                                 self.assertIn(f'href="{href}"', html)
                         else:
                             tabs = html.split('<nav class="learning-section-nav"', 1)[1].split('</nav>', 1)[0]
