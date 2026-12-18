@@ -4,11 +4,7 @@
 {% block toolbar_title %}<h1>{% translate "Личный словарь" %}</h1>{% endblock %}
 {% block content %}
 <div class="materials-screen">
-  <nav class="course-mode-tabs words-mode-tabs" aria-label="{% translate 'Разделы словаря' %}">
-    <a href="{% url 'dictionary' %}" aria-current="page" class="active">{% translate "Словарь" %}</a>
-    <a href="{% url 'collections' %}">{% translate "Подборки" %}</a>
-    <a href="{% url 'mistake-notebook' %}">{% translate "Ошибки" %}</a>
-  </nav>
+  {% include "partials/words_mode_tabs.html" with active="dictionary" %}
   {% if not available %}
     <p class="data-notice" role="alert">{% translate "Словарь временно недоступен. Попробуйте обновить страницу." %}</p>
   {% else %}

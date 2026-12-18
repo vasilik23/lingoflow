@@ -7,12 +7,7 @@
   {% translate "Сохранённое" as page_title %}
   {% translate "Найти материалы" as search_label %}
   {% include "partials/practice_screen_header.html" with title=page_title icon="bookmark" secondary_url=search_url secondary_label=search_label only %}
-  <nav class="course-mode-tabs saved-mode-tabs" aria-label="{% translate 'Сохранённое' %}">
-    <a href="{% url 'saved-learning' %}" aria-current="page" class="active">{% translate "Все" %}</a>
-    <a href="#saved-lessons-title">{% translate "Уроки" %}</a>
-    <a href="{% url 'collections' %}">{% translate "Подборки" %}</a>
-    <a href="{% url 'lesson-notes' %}">{% translate "Заметки" %}</a>
-  </nav>
+  {% include "partials/saved_mode_tabs.html" with active="all" %}
   {% if not saved_available %}<p class="data-notice" role="alert">{% translate "Сохранённые материалы временно недоступны. Попробуй обновить страницу позже." %}</p>{% endif %}
   {% if saved_lessons %}
     <section class="saved-section" aria-labelledby="saved-lessons-title">

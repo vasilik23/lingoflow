@@ -19349,3 +19349,6 @@ msgstr "Mam już konto"
 
 msgid "15 минут в день · индивидуальный темп"
 msgstr "15 minut dziennie · indywidualne tempo"
+
+msgid "Карточки"
+msgstr "Fiszki"

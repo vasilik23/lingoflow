@@ -1708,6 +1708,7 @@ window.PolskiFlowPolishMessages = {
   "Кандидат начинает процесс с отправки резюме.": "Kandydat rozpoczyna proces od wysłania CV.",
   "Карта навыков": "Mapa umiejętności",
   "Карточка": "Fiszka",
+  "Карточки": "Fiszki",
   "Карточки личного словаря появляются именно тогда, когда их пора вспомнить.": "Fiszki osobistego słownika pojawiają się wtedy, gdy pora je przypomnieć.",
   "Касия начинает новую работу и продолжает учить польский": "Kasia zaczyna nową pracę i nadal uczy się polskiego",
   "Категория": "Kategoria",
