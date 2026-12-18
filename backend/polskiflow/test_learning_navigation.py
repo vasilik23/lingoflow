@@ -44,6 +44,8 @@ class LearningNavigationTests(TestCase):
                             self.assertIn('words-mode-tabs', html)
                             for href in ('/practice/words/', '/dictionary/', '/mistakes/'):
                                 self.assertIn(f'href="{href}"', html)
+                        elif path == '/reading/':
+                            self.assertIn('class="back-button"', html)
                         else:
                             tabs = html.split('<nav class="learning-section-nav"', 1)[1].split('</nav>', 1)[0]
                             self.assertEqual(tabs.count('aria-current="page"'), 1)

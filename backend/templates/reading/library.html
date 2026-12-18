@@ -4,7 +4,7 @@
 {% block toolbar_title %}<h1>{% translate "Читай по-польски" %}</h1>{% endblock %}
 {% block content %}
 <div class="materials-screen">
-  {% include "partials/learn_navigation.html" with active="reading" %}
+  <header class="lesson-header"><a class="back-button" href="{% url 'practice-hub' %}" aria-label="{% translate 'Практика' %}">{% include 'components/icon.html' with name='back' %}</a></header>
   <a class="card materials-row news-entry" href="{% url 'news-library' %}">
     <span class="materials-icon" aria-hidden="true">{% include "components/icon.html" with name="news" %}</span>
     <span><strong>{% translate "Новости на польском" %}</strong><small>{% translate "Свежие заголовки из польских RSS по разным темам." %}</small></span>

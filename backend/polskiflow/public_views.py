@@ -9,7 +9,6 @@ from django.urls import reverse
 from django.views.decorators.http import require_http_methods
 from django.views.i18n import set_language
 
-from polskiflow import study_mode
 from polskiflow.content import lesson_navigation
 from polskiflow.domain.lesson_feedback_hint import feedback_hint
 from polskiflow.italian_pilot import italian_public_entry_enabled, italian_web_selected
@@ -136,37 +135,6 @@ def set_interface_language(request):
 @require_http_methods(['GET', 'HEAD'])
 def public_about(request):
     return _private(redirect("login"))
-
-
-@require_http_methods(['GET', 'HEAD'])
-def public_intro(request):
-    locale = interface_language()
-    courses = [
-        {
-            "code": "pl",
-            "name": {"ru": "Польский", "pl": "Polski", "en": "Polish"}.get(locale, "Polish"),
-            "subtitle": {"ru": "A1–C2 · жизнь и работа", "pl": "A1–C2 · życie i praca", "en": "A1–C2 · life and work"}.get(locale, "A1–C2 · life and work"),
-            "demo_url": reverse("public-demo"),
-        },
-    ]
-    if study_mode.enabled() and "es" in study_mode.available_codes():
-        courses.append({
-            "code": "es",
-            "name": {"ru": "Испанский", "pl": "Hiszpański", "en": "Spanish"}.get(locale, "Spanish"),
-            "subtitle": {"ru": "Начальный курс", "pl": "Kurs podstawowy", "en": "Beginner course"}.get(locale, "Beginner course"),
-            "demo_url": reverse("spanish-guest-demo"),
-        })
-    if italian_public_entry_enabled():
-        courses.append({
-            "code": "it-pilot",
-            "name": {"ru": "Итальянский", "pl": "Włoski", "en": "Italian"}.get(locale, "Italian"),
-            "subtitle": {"ru": "Начальный курс", "pl": "Kurs podstawowy", "en": "Beginner course"}.get(locale, "Beginner course"),
-            "demo_url": reverse("italian-guest-demo"),
-        })
-    return _private(render(request, "public_intro.html", {
-        "landing_courses": courses,
-        "landing_locale": locale,
-    }))
 
 
 _ITALIAN_DEMO_COPY = {
