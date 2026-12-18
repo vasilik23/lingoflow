@@ -59,8 +59,8 @@ class SavedLearningViewsTests(TestCase):
         self.assertContains(response, "Zapisany tekst")
         self.assertContains(response, 'href="/lesson/saved-lesson/"')
         self.assertContains(response, 'href="/reading/saved-reading/"')
-        self.assertContains(response, 'href="#saved-lessons-title"')
-        self.assertContains(response, 'href="#saved-readings-title"')
+        self.assertContains(response, 'id="saved-lessons-title"')
+        self.assertContains(response, 'id="saved-readings-title"')
 
     @patch("polskiflow.saved_views.load_reading_bookmarks", return_value=set())
     @patch("polskiflow.saved_views.load_lesson_bookmarks", return_value=set())

@@ -18465,3 +18465,30 @@ msgstr "due for review"
 
 msgid "После верного ответа — похожий вопрос через интервал."
 msgstr "After a correct answer, a similar question returns after an interval."
+
+msgid "Твой план на сегодня"
+msgstr "Today’s plan"
+
+msgid "выполнено"
+msgstr "done"
+
+msgid "Язык для реальной жизни"
+msgstr "Language for real life"
+
+msgid "Учитесь по персональному плану: короткие уроки, понятная грамматика и ежедневная практика."
+msgstr "Learn with a daily plan: short lessons, clear grammar, and everyday practice."
+
+msgid "Какой язык изучаем?"
+msgstr "Which language are you learning?"
+
+msgid "Выбран"
+msgstr "Selected"
+
+msgid "Попробовать урок бесплатно"
+msgstr "Try a lesson for free"
+
+msgid "У меня есть аккаунт"
+msgstr "I already have an account"
+
+msgid "15 минут в день · индивидуальный темп"
+msgstr "15 minutes a day · your own pace"

@@ -30,22 +30,30 @@ class LearningNavigationTests(TestCase):
                 for path in destinations:
                     with self.subTest(path=path):
                         response = self.client.get(path)
-                        self.assertContains(response, label)
                         self.assertContains(response, 'class="nav-link ', count=5)
                         expected_nav = 'href="/practice/words/" class="nav-link active"' if path == '/dictionary/' else 'href="/learn/" class="nav-link active"'
                         self.assertContains(response, expected_nav)
                         self.assertContains(response, 'aria-current="true"', count=1)
                         self.assertNotContains(response, 'class="back-button" href="/learn/"')
                         html = response.content.decode()
-                        tabs = html.split('<nav class="learning-section-nav"', 1)[1].split('</nav>', 1)[0]
-                        self.assertEqual(tabs.count('aria-current="page"'), 1)
-                        self.assertIn('data-course-learn-tabs="pl"', tabs)
-                        self.assertIn('data-tab-layout="wrap"', tabs)
-                        if lang == "pl":
-                            self.assertIn("<span>Czytanie</span>", tabs)
-                        self.assertIn(f'href="{path}" aria-current="page"', tabs)
-                        for href in destinations:
-                            self.assertIn(f'href="{href}"', tabs)
+                        if path == '/course/':
+                            self.assertIn('class="course-mode-tabs"', html)
+                            for href in ('/course/', '/course/skills/', '/saved/'):
+                                self.assertIn(f'href="{href}"', html)
+                        elif path == '/dictionary/':
+                            self.assertIn('words-mode-tabs', html)
+                            for href in ('/dictionary/', '/collections/', '/mistakes/'):
+                                self.assertIn(f'href="{href}"', html)
+                        else:
+                            tabs = html.split('<nav class="learning-section-nav"', 1)[1].split('</nav>', 1)[0]
+                            self.assertEqual(tabs.count('aria-current="page"'), 1)
+                            self.assertIn('data-course-learn-tabs="pl"', tabs)
+                            self.assertIn('data-tab-layout="wrap"', tabs)
+                            if lang == "pl":
+                                self.assertIn("<span>Czytanie</span>", tabs)
+                            self.assertIn(f'href="{path}" aria-current="page"', tabs)
+                            for href in destinations:
+                                self.assertIn(f'href="{href}"', tabs)
 
     @override_settings(SPANISH_CAFE_PILOT_OPEN_TO_LEARNERS=True)
     @patch('polskiflow.auth.authenticate_access_token', return_value=SupabaseUser('fixture', 'fixture@example.test'))
@@ -112,7 +120,7 @@ class LearningNavigationTests(TestCase):
                 self.assertContains(settings, f'study-course-setting" href="{switcher}"', count=1)
                 self.assertContains(profile, f'href="{reverse("learning-history")}"', count=3)
                 if code == "pl":
-                    self.assertContains(response, f'href="{reverse("learning-space")}"', count=1)
+                    self.assertContains(response, f'href="{reverse("saved-learning")}"', count=1)
                     self.assertEqual(response.redirect_chain, [(reverse(destination), 302)])
                 else:
                     self.assertEqual(response.redirect_chain, [])

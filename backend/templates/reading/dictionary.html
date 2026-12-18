@@ -9,7 +9,6 @@
     <a href="{% url 'collections' %}">{% translate "Подборки" %}</a>
     <a href="{% url 'mistake-notebook' %}">{% translate "Ошибки" %}</a>
   </nav>
-  {% include "partials/learn_navigation.html" with active="dictionary" %}
   {% if not available %}
     <p class="data-notice" role="alert">{% translate "Словарь временно недоступен. Попробуйте обновить страницу." %}</p>
   {% else %}
@@ -21,7 +20,6 @@
       </div>
       <div class="materials-actions">
         {% if can_practice %}<a class="compact-button" href="{% url 'dictionary-practice' %}">{% include "components/icon.html" with name="repeat" %}{% translate "Тренировка слов" %} · {{ due_count|ui_text }}</a>{% endif %}
-        <a class="compact-button{% if can_practice %} secondary{% endif %}" href="{% url 'reading-library' %}">{% include "components/icon.html" with name="reading" %}{% translate "Открыть библиотеку" %}</a>
       </div>
       <div class="card materials-search">
         <form class="catalog-filters dictionary-filters" method="get" action="{% url 'dictionary' %}" role="search">

@@ -19322,3 +19322,30 @@ msgstr "do powtórki"
 
 msgid "После верного ответа — похожий вопрос через интервал."
 msgstr "Po poprawnej odpowiedzi pojawi się podobne pytanie po przerwie."
+
+msgid "Твой план на сегодня"
+msgstr "Twój plan na dziś"
+
+msgid "выполнено"
+msgstr "ukończono"
+
+msgid "Язык для реальной жизни"
+msgstr "Język do prawdziwego życia"
+
+msgid "Учитесь по персональному плану: короткие уроки, понятная грамматика и ежедневная практика."
+msgstr "Ucz się według planu na dziś: krótkie lekcje, przejrzysta gramatyka i codzienna praktyka."
+
+msgid "Какой язык изучаем?"
+msgstr "Jakiego języka się uczysz?"
+
+msgid "Выбран"
+msgstr "Wybrano"
+
+msgid "Попробовать урок бесплатно"
+msgstr "Wypróbuj lekcję za darmo"
+
+msgid "У меня есть аккаунт"
+msgstr "Mam już konto"
+
+msgid "15 минут в день · индивидуальный темп"
+msgstr "15 minut dziennie · indywidualne tempo"

@@ -15,13 +15,10 @@
   </div>
 
   <div class="dashboard-grid home-plan-grid">
-    {% get_current_language as today_locale %}
     <section class="card daily-card today-focus-card polish-daily-plan" id="daily-plan" aria-labelledby="daily-start-title"{% if dashboard.available and tasks and completed_count == tasks|length %} data-plan-complete="true"{% endif %}>
       <div class="today-plan-head">
-        <h2 id="daily-start-title">{% if dashboard.available and tasks and completed_count == tasks|length %}{% translate "Готово" %}{% else %}{% if today_locale == "pl" %}Twój plan na dziś{% elif today_locale == "en" %}Today’s plan{% else %}Твой план на сегодня{% endif %}{% endif %}</h2>
-        {% if tasks %}
-          <p class="muted today-plan-meta">~{{ plan_estimated_minutes|ui_text }} {% translate "мин" %} · {{ tasks|length|ui_text }}{% if plan_estimated_minutes < plan_minutes %} · {% translate "цель" %} {{ plan_minutes|ui_text }} {% translate "мин" %}{% endif %}</p>
-        {% else %}
+        <h2 id="daily-start-title">{% if dashboard.available and tasks and completed_count == tasks|length %}{% translate "Готово" %}{% else %}{% translate "Твой план на сегодня" %}{% endif %}</h2>
+        {% if not tasks %}
           <p class="muted daily-goal-summary">{% include 'components/icon.html' with name='clock' %}<span>{% translate "Цель на день" %} · {{ plan_minutes|ui_text }} {% translate "минут" %}</span></p>
         {% endif %}
         {% if resume_lesson and not dashboard.available or resume_lesson and not tasks or resume_lesson and completed_count != tasks|length %}<p class="muted">{% translate "Незавершённый урок" %} · {{ resume_lesson.title|ui_text }} {% translate "· продолжим с шага" %} {{ resume_lesson.step|ui_text }}</p>{% endif %}
@@ -29,7 +26,7 @@
       {% if tasks %}
         <div class="today-progress-banner">
           <div class="today-progress-summary">
-            <strong>{{ progress_percent|ui_text }}% {% if today_locale == "pl" %}ukończono{% elif today_locale == "en" %}done{% else %}выполнено{% endif %}</strong>
+            <strong>{{ progress_percent|ui_text }}% {% translate "выполнено" %}</strong>
             <span class="daily-task-count daily-time"><span>{{ completed_count|ui_text }} {% translate "из" %} {{ tasks|length|ui_text }}</span> · ~{{ completed_estimated_minutes|ui_text }} {% translate "из" %} {{ plan_estimated_minutes|ui_text }} {% translate "мин" %}</span>
           </div>
           <div class="today-progress-bar" role="progressbar" aria-label="{% translate "Выполнение плана по оценочной длительности" %}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ progress_percent }}"><span style="--value: {{ progress_percent }}%"></span></div>

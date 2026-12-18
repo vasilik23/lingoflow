@@ -5,9 +5,7 @@
 {% url 'practice-hub' as practice_url %}
 {% translate "К тренажёрам" as practice_label %}
 {% translate "Работа над ошибками" as review_title %}
-{% translate "Здесь остаются задания, в которых последний ответ был неверным. Правильный ответ при следующем прохождении уберёт запись автоматически." as review_description %}
-{% include "partials/practice_screen_header.html" with title=review_title description=review_description icon="checklist" back_url=practice_url back_label=practice_label only %}
-{% include "partials/personal_learning_nav.html" %}
+{% include "partials/practice_screen_header.html" with title=review_title icon="checklist" back_url=practice_url back_label=practice_label only %}
 {% if not mistakes_available %}<p class="data-notice" role="status">{% translate "Список временно недоступен. Уроки продолжают работать." %}</p>
 {% elif mistake_groups %}
 <section class="card mistakes-hero-card" aria-label="{% translate 'Очередь ошибок' %}">

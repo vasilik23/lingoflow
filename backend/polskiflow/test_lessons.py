@@ -318,7 +318,7 @@ class LessonViewsTests(TestCase):
         hub = self.client.get("/practice/")
         self.assertContains(hub, "Практика")
         self.assertNotContains(hub, 'class="practice-hub-card')
-        self.assertContains(hub, 'class="practice-tile"', count=6)
+        self.assertContains(hub, 'class="practice-tile"', count=7)
         self.assertContains(hub, 'aria-current="page" data-practice-tab="skills"')
         self.assertContains(hub, "data-word-decks-link", count=1)
         self.assertNotContains(hub, "Вернуться к темам")
@@ -328,7 +328,7 @@ class LessonViewsTests(TestCase):
         self.assertContains(hub, "Экзамен B1")
         self.assertNotContains(hub, "practice-card--exam")
         self.assertNotContains(hub, "Аналитика обучения")
-        for href in ("/exam/b1/", "/listening/", "/writing/", "/interaction/", "/diagnostic/"):
+        for href in ("/reading/", "/exam/b1/", "/listening/", "/writing/", "/interaction/", "/diagnostic/"):
             self.assertContains(hub, f'href="{href}"')
         self.assertContains(self.client.get("/practice/?view=reviews"), 'href="/dictionary/practice/?from=practice"')
 
