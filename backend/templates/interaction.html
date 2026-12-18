@@ -8,11 +8,10 @@
   {% translate "Практика" as practice_label %}
   {% translate "Говорение" as practice_title %}
   {% translate "Практика A1–B2" as practice_eyebrow %}
-  {% translate "Выбирай реплику, которая помогает договориться, сохраняет смысл и учитывает адресата." as practice_description %}
   {% if active_interaction_level == "all" %}
-    {% include "partials/practice_screen_header.html" with title=practice_title eyebrow=practice_eyebrow icon="speak" back_url=practice_url back_label=practice_label description=practice_description level_settings=True %}
+    {% include "partials/practice_screen_header.html" with title=practice_title eyebrow=practice_eyebrow icon="speak" back_url=practice_url back_label=practice_label level_settings=True %}
   {% else %}
-    {% include "partials/practice_screen_header.html" with title=practice_title level=active_interaction_level icon="speak" back_url=practice_url back_label=practice_label description=practice_description level_settings=True %}
+    {% include "partials/practice_screen_header.html" with title=practice_title level=active_interaction_level icon="speak" back_url=practice_url back_label=practice_label level_settings=True %}
   {% endif %}
   {% if c1_c2_fallback_level %}
     <p class="level-fallback-notice" role="status">{% translate "Тренажёры для уровней C1–C2 ещё в разработке — пока показываем практику B2." %}</p>
