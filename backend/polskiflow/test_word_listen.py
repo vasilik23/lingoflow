@@ -98,13 +98,14 @@ class WordListenTests(TestCase):
 
     def test_today_has_one_direct_optional_entry_at_each_courses_level(self):
         fixtures = (
-            ("pl", "B2", "b1", patch("polskiflow.auth_views._daily_plan", return_value=(
-                DashboardProgress("Learner", "B2", 0, frozenset(), True), [], 0, 0, 15, 0,
+            ("pl", "B1", "b1", patch("polskiflow.auth_views._daily_plan", return_value=(
+                DashboardProgress("Learner", "B1", 0, frozenset(), True), [], 0, 0, 15, 0,
             ))),
             ("es", "A2", "a2", patch("polskiflow.spanish_pilot.spanish_study_state",
                                      return_value={"preferred_level": "A2"})),
             ("it-pilot", "A1", "a1", patch("polskiflow.package_course_views.load_study_rows", return_value={})),
         )
+        self.assertIsNone(daily_word_training("pl", "B2"))
         for course, preferred, level, fixture in fixtures:
             self.signin(course)
             with fixture:

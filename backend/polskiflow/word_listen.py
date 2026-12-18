@@ -109,8 +109,10 @@ def daily_word_training(course, preferred_level=""):
     if course not in COURSE_COLUMNS:
         return None
     level = str(preferred_level or "").lower()
-    if level not in DECKS:
-        level = "b1" if level in {"b2", "c1", "c2"} else "a1"
+    if level and level not in DECKS:
+        return None
+    if not level:
+        level = "a1"
     topics = tuple(DECKS[level])
     turn, topic_index = divmod(timezone.localdate().toordinal(), len(topics))
     topic = topics[topic_index]

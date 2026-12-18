@@ -26,6 +26,16 @@
         <h2 id="writing-task-{{ prompt.id }}"><span lang="{{ prompt.title|learning_language }}">{{ prompt.title|learning_markup }}</span></h2>
         <a class="writing-editor-jump" href="#draft-{{ prompt.id }}">{% translate "Твой черновик" %} <span aria-hidden="true">↓</span></a>
         <p><span lang="{{ prompt.task|learning_language }}">{{ prompt.task|learning_markup }}</span></p>
+        {% if prompt.sources %}
+          <div class="writing-sources">
+            {% for source_title, source_body in prompt.sources %}
+              <article class="card writing-source-card">
+                <h3 lang="pl">{{ source_title }}</h3>
+                <p lang="pl">{{ source_body }}</p>
+              </article>
+            {% endfor %}
+          </div>
+        {% endif %}
         {% if prompt.requirements %}
           <section class="writing-task-points" aria-labelledby="points-{{ prompt.id }}">
             <h3 id="points-{{ prompt.id }}">{% translate "Что обязательно раскрыть" %}</h3>

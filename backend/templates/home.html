@@ -25,7 +25,7 @@
       <div class="daily-copy">
         <h2 id="daily-start-title">{% if dashboard.available and tasks and completed_count == tasks|length %}{% translate "Готово" %}{% elif resume_lesson %}{{ resume_lesson.title|ui_text }}{% elif daily_start_task %}{{ daily_start_task.title|ui_text }}{% else %}{% translate "Курс" %}{% endif %}</h2>
         {% if resume_lesson and not dashboard.available or resume_lesson and not tasks or resume_lesson and completed_count != tasks|length %}<p class="muted">{% translate "Незавершённый урок" %} {% translate "· продолжим с шага" %} {{ resume_lesson.step|ui_text }}</p>{% endif %}
-        {% if tasks %}<p class="daily-time">~{{ completed_estimated_minutes|ui_text }} {% translate "из" %} {{ plan_estimated_minutes|ui_text }} {% translate "мин" %}</p>{% else %}<p class="muted daily-goal-summary">{% include 'components/icon.html' with name='clock' %}<span>{% translate "Цель на день" %} · {{ plan_minutes|ui_text }} {% translate "минут" %}</span></p>{% endif %}
+        {% if tasks %}<p class="daily-time">~{{ completed_estimated_minutes|ui_text }} {% translate "из" %} {{ plan_estimated_minutes|ui_text }} {% translate "мин" %}{% if plan_estimated_minutes < plan_minutes %} · {% translate "цель" %} {{ plan_minutes|ui_text }} {% translate "мин" %}{% endif %}</p>{% else %}<p class="muted daily-goal-summary">{% include 'components/icon.html' with name='clock' %}<span>{% translate "Цель на день" %} · {{ plan_minutes|ui_text }} {% translate "минут" %}</span></p>{% endif %}
         {% if dashboard.available and recent_7_days %}
           <div class="today-streak-strip" data-today-streak aria-label="{{ streak_strip_label }}">
             <span class="today-streak-count"><strong>{{ dashboard.streak_days|ui_text }}</strong> {% translate "дн. подряд" %}{% if dashboard.streak_freeze_used %} <span class="streak-freeze-badge" data-streak-freeze>{{ streak_freeze_label }}</span>{% endif %}</span>
@@ -71,6 +71,9 @@
       {% if not dashboard.available %}<p class="data-notice">{% translate "Прогресс временно недоступен. Уроки по-прежнему можно проходить." %}</p>{% endif %}
       <div class="daily-secondary-actions">
         {% include "partials/practical_repeat.html" with scenario=practical_repeat only %}
+        {% if dashboard.available and tasks and completed_count == tasks|length and plan_estimated_minutes < plan_minutes %}
+          <a class="compact-button secondary" href="{% url 'course' %}"><span>{% translate "Курс" %}</span> {% include 'components/icon.html' with name='arrow' %}</a>
+        {% endif %}
       {% if polish_repeat_count %}
         {% if dashboard.available and tasks and completed_count == tasks|length or resume_lesson or daily_start_task.kind != "dictionary-review" or polish_repeat_count != polish_due_words %}
           <a class="compact-button secondary" href="{% if polish_repeat_count == polish_due_words %}{% url 'dictionary-practice' %}?from=today{% elif not polish_due_words %}{% url 'mistake-practice' %}?from=today{% else %}{% url 'practice-hub' %}#daily-review{% endif %}">{% include 'components/icon.html' with name='repeat' %}<span>{% translate "Повторить" %} · {{ polish_repeat_count }}</span></a>
