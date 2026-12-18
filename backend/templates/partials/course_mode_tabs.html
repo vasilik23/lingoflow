@@ -1,0 +1,6 @@
+{% load i18n %}
+<nav class="course-mode-tabs" aria-label="{% translate 'Разделы курса' %}">
+  <a href="{% url 'course' %}"{% if active == 'program' %} aria-current="page" class="active"{% endif %}>{% translate "Программа" %}</a>
+  <a href="{% url 'course-skills' %}"{% if active == 'skills' %} aria-current="page" class="active"{% endif %}>{% translate "Навыки" %}</a>
+  <a href="{% url 'saved-learning' %}"{% if active == 'saved' %} aria-current="page" class="active"{% endif %}>{% translate "Сохранённое" %}</a>
+</nav>

@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% load static i18n ui %}
+{% block title %}{% translate "Карта навыков" %} · LingoFlow{% endblock %}
+{% block toolbar_title %}<h1>{% translate "Карта навыков" %}</h1>{% endblock %}
+{% block page_styles %}<link rel="stylesheet" href="{% static 'polskiflow/compact-pages.css' %}?shell={{ pwa_shell_version }}">{% endblock %}
+{% block content %}
+<div class="course-design skills-map-shell">
+  {% include "partials/course_mode_tabs.html" with active="skills" %}
+  <section class="card skills-card" aria-labelledby="skills-heading">
+    <p class="eyebrow" id="skills-heading">{% translate "Точность по грамматическим навыкам" %}</p>
+    <div class="skills-list">
+      {% for item in skills %}
+        <a class="skill-row" href="{{ item.href }}">
+          <div class="skill-row-header">
+            <strong>{{ item.title|ui_text }}</strong>
+            <span>{{ item.percent }}%</span>
+          </div>
+          <div class="course-progress-track" aria-hidden="true">
+            <div class="course-progress-fill" style="width: {{ item.percent }}%"></div>
+          </div>
+        </a>
+      {% empty %}
+        <p class="muted">{% translate "Пройди первый урок уровня, чтобы увидеть точность по навыкам." %}</p>
+      {% endfor %}
+    </div>
+  </section>
+  {% if weakest_skill %}
+    <section class="card skills-focus-card" aria-labelledby="weakest-skill-title">
+      <strong id="weakest-skill-title">{% translate "Стоит повторить" %}</strong>
+      <p>{{ weakest_skill.title|ui_text }} · ~{{ weakest_skill.minutes|ui_text }} {% translate "мин" %}</p>
+    </section>
+    <div class="skills-focus-action">
+      <a class="button" href="{{ weakest_skill.href }}">{% translate "Закрепить слабый навык" %}</a>
+    </div>
+  {% endif %}
+</div>
+{% endblock %}
