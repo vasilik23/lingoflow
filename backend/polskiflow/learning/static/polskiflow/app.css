@@ -3191,3 +3191,12 @@ section.run-review > h2, .run-review-source > h2 { font-size: 1.1rem; }
 }
 .lesson-stat-card strong { font-size: clamp(1.1rem, 3vw, 1.35rem); color: var(--primary-dark); }
 .lesson-stat-card span { font-size: .8rem; color: var(--muted); }
+
+/* Wave 3 mockups: 12-Words, 20-Errors */
+.dictionary-stats { margin-block: 0 1rem; }
+.mistakes-hero-card {
+  display: grid; gap: .45rem; background: var(--primary-soft); margin-bottom: 1rem;
+}
+.mistakes-hero-card strong { font-size: 1.15rem; color: var(--primary-dark); }
+.mistakes-hero-card p { margin: 0; font-size: .9rem; }
+.mistakes-hero-card .button { margin-top: .25rem; }

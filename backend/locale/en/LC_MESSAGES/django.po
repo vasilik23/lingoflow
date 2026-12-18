@@ -18441,3 +18441,27 @@ msgstr "Skills"
 
 msgid "Итоги урока"
 msgstr "Lesson summary"
+
+msgid "Разделы словаря"
+msgstr "Dictionary sections"
+
+msgid "Статистика словаря"
+msgstr "Dictionary stats"
+
+msgid "К повтору"
+msgstr "Due for review"
+
+msgid "В словаре"
+msgstr "In dictionary"
+
+msgid "Освоено"
+msgstr "Mastered"
+
+msgid "Очередь ошибок"
+msgstr "Error queue"
+
+msgid "к повтору"
+msgstr "due for review"
+
+msgid "После верного ответа — похожий вопрос через интервал."
+msgstr "After a correct answer, a similar question returns after an interval."
