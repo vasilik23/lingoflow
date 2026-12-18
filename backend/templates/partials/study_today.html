@@ -4,6 +4,17 @@
 {% url 'practice-hub' as practice_url %}
 {% with copy=study_mode.copy lesson=study_state.next_lesson due=study_state.due_lessons.0 exercise=study_state.next_interactive adaptation=study_state.adaptive_recommendation %}
 <section class="card study-today-card today-focus-card">
+  {% if not study_state.unavailable and study_state.progress_summary %}
+    <div class="today-progress-banner" data-study-level-progress>
+      <div class="today-progress-summary">
+        <strong id="study-today-progress-label">{{ study_state.progress_summary }}</strong>
+        {% if study_state.total_lessons %}<span class="daily-task-count">{{ study_state.completed_count }} {% translate "из" %} {{ study_state.total_lessons }}</span>{% endif %}
+      </div>
+      {% if study_state.total_lessons %}
+        <progress aria-labelledby="study-today-progress-label" max="{{ study_state.total_lessons }}" value="{{ study_state.completed_count }}"></progress>
+      {% endif %}
+    </div>
+  {% endif %}
   {% if study_state.unavailable %}
     <p role="status" class="data-notice">{{ copy.learn_progress_unavailable }}</p>
     {% include "partials/today_primary_action.html" with destination=lessons_url label=copy.back_to_lessons show_arrow=True only %}
@@ -87,14 +98,6 @@
     <footer class="study-today-meta">
       <p class="muted" data-es-streak>{{ study_state.streak_days }} {% translate "дн. подряд" %}{% if study_state.streak_freeze_used %} · <span data-streak-freeze>{{ study_state.streak_freeze_label }}</span>{% endif %}</p>
       <p class="muted" data-mastered-reading-words>{{ study_state.mastered_reading_label }}: {{ study_state.mastered_reading_words }}</p>
-      {% if study_state.progress_summary %}
-        <div class="today-level-progress" data-study-level-progress>
-          <p class="study-progress-summary" id="study-today-progress-label">{{ study_state.progress_summary }}</p>
-          {% if study_state.total_lessons %}
-            <progress aria-labelledby="study-today-progress-label" max="{{ study_state.total_lessons }}" value="{{ study_state.completed_count }}"></progress>
-          {% endif %}
-        </div>
-      {% endif %}
       {% if not due and study_state.upcoming_lessons %}
         <p>{{ copy.review_on }}: <time datetime="{{ study_state.upcoming_lessons.0.due|date:'Y-m-d' }}">{{ study_state.upcoming_lessons.0.due|date:"SHORT_DATE_FORMAT" }}</time></p>
       {% endif %}

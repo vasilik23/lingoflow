@@ -68,6 +68,13 @@
       <header class="app-toolbar">
         <div class="toolbar-brand"><a class="brand-mark" href="{% url 'home' %}" aria-label="{% translate "LingoFlow — на главную" %}">{% include "components/brand_symbol.html" %}</a>{% block toolbar_title %}<span>LingoFlow</span>{% endblock %}</div>
         <div class="toolbar-actions">
+          {% if study_mode %}
+            <a class="toolbar-course-chip" href="{% url 'study-language-preferences' %}" aria-label="{{ study_mode.copy.heading }}: {{ study_mode.selected.name }}">
+              <span class="toolbar-course-full">{{ study_mode.selected.name }}</span>
+              <span class="toolbar-course-short">{% if study_mode.selected.code == 'es' %}ES{% elif study_mode.selected.code == 'it-pilot' %}IT{% else %}PL{% endif %}</span>
+              <span aria-hidden="true">▾</span>
+            </a>
+          {% endif %}
           <a class="mobile-search-shortcut" href="{% url 'global-search' %}" aria-label="{% translate "Поиск по приложению" %}">
             {% include 'components/icon.html' with name='search' %}
           </a>
