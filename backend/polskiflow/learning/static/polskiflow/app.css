@@ -418,6 +418,32 @@ p { line-height: 1.65; }
  }
 .writing-prompt h2 { margin-bottom: .6rem; }
 .writing-hint { padding: .75rem 0; border-top: 1px solid var(--line); color: var(--muted); }
+.today-plan-head { display: grid; gap: .2rem; }
+.today-plan-head h2 { margin: 0; font-size: clamp(1.25rem, 3.6vw, 1.6rem); }
+.today-plan-meta { margin: 0; font-size: .9rem; }
+.today-progress-banner {
+  display: grid; gap: .55rem; padding: .95rem 1.05rem;
+  border-radius: var(--radius-control); background: var(--primary-soft);
+}
+.today-progress-summary { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .4rem .8rem; }
+.today-progress-summary strong { color: var(--primary-dark); font-size: 1.05rem; }
+.today-progress-summary .daily-time { margin: 0; color: var(--primary-dark); font-size: .85rem; }
+.today-progress-bar { overflow: hidden; height: .48rem; border-radius: 999px; background: color-mix(in srgb, var(--primary) 18%, transparent); }
+.today-progress-bar > span { display: block; width: var(--value, 0%); height: 100%; border-radius: inherit; background: var(--primary); transition: width .25s ease; }
+.today-plan-footer { display: grid; gap: .6rem; padding-top: .5rem; border-top: 1px solid var(--line); }
+.polish-daily-plan .daily-task-list { grid-template-columns: 1fr; }
+.polish-daily-plan .task-icon.is-done { background: var(--green-soft); color: var(--green); }
+.today-task-status { display: none; }
+.today-status-done { color: var(--green); font-size: .85rem; font-weight: 700; }
+.today-status-start { min-height: 2.1rem; padding: .35rem .95rem; font-size: .85rem; }
+.today-status-next { font-size: .85rem; font-weight: 600; }
+@media (min-width: 720px) {
+  .polish-daily-plan .daily-actions { display: none; }
+  .polish-daily-plan .task-card { grid-template-columns: auto minmax(0, 1fr) auto; }
+  .polish-daily-plan .task-arrow,
+  .polish-daily-plan .task-complete { display: none; }
+  .today-task-status { display: inline-flex; align-items: center; }
+}
 .writing-hint summary { min-height: 44px; align-content: center; cursor: pointer; font-size: .85rem; }
 .writing-sources { display: grid; gap: .65rem; margin-block: .75rem; }
 .writing-source-card { padding: .85rem 1rem; background: var(--surface-soft); box-shadow: none; }
@@ -1794,12 +1820,15 @@ section.run-review > h2, .run-review-source > h2 { font-size: 1.1rem; }
   position: fixed; z-index: 20;
   background: var(--surface); border: 1px solid var(--chrome-edge);
 }
-.nav-links { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .25rem; min-width: 0; width: 100%; }
+.nav-links { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .2rem; min-width: 0; width: 100%; }
 .nav-link {
   display: grid; min-width: 0; min-height: 3.25rem; justify-items: center; align-content: center;
-  gap: .2rem; padding: .45rem .25rem;
+  gap: .2rem; padding: .45rem .15rem;
   border: 1px solid transparent; border-radius: var(--button-radius);
-  color: var(--muted); font-size: .75rem; font-weight: 700; text-decoration: none;
+  color: var(--muted); font-size: .72rem; font-weight: 700; text-decoration: none;
+}
+@media (max-width: 480px) {
+  .nav-link { font-size: .65rem; padding: .4rem .1rem; }
 }
 .nav-link.active {
   border-color: var(--chrome-edge);
@@ -2006,7 +2035,7 @@ section.run-review > h2, .run-review-source > h2 { font-size: 1.1rem; }
 
 /* The first action is above the supporting details on both Today screens. */
 .today-focus-card { align-self: start; background: color-mix(in srgb, var(--surface) 88%, var(--primary-soft)); }
-.home-plan-grid > .polish-daily-plan { grid-column: 1 / -1; }
+.home-plan-grid > .polish-daily-plan { grid-column: 1 / -1; grid-template-columns: minmax(0, 1fr); gap: .85rem; }
 .polish-daily-plan .daily-goal-summary { margin: .45rem 0 0; }
 .polish-daily-plan > .daily-tasks-panel {
   grid-column: 1 / -1; padding: .8rem 0 0; border-top: 1px solid var(--line);

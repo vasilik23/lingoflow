@@ -31,8 +31,9 @@ class LearningNavigationTests(TestCase):
                     with self.subTest(path=path):
                         response = self.client.get(path)
                         self.assertContains(response, label)
-                        self.assertContains(response, 'class="nav-link ', count=3)
-                        self.assertContains(response, 'href="/learn/" class="nav-link active"')
+                        self.assertContains(response, 'class="nav-link ', count=5)
+                        expected_nav = 'href="/practice/words/" class="nav-link active"' if path == '/dictionary/' else 'href="/learn/" class="nav-link active"'
+                        self.assertContains(response, expected_nav)
                         self.assertContains(response, 'aria-current="true"', count=1)
                         self.assertNotContains(response, 'class="back-button" href="/learn/"')
                         html = response.content.decode()
@@ -109,7 +110,7 @@ class LearningNavigationTests(TestCase):
                 self.assertNotContains(profile, f'href="{switcher}"')
                 settings = self.client.get(reverse("system-settings"))
                 self.assertContains(settings, f'study-course-setting" href="{switcher}"', count=1)
-                self.assertContains(profile, f'href="{reverse("learning-history")}"', count=2)
+                self.assertContains(profile, f'href="{reverse("learning-history")}"', count=3)
                 if code == "pl":
                     self.assertContains(response, f'href="{reverse("learning-space")}"', count=1)
                     self.assertEqual(response.redirect_chain, [(reverse(destination), 302)])
@@ -125,10 +126,13 @@ class LearningNavigationTests(TestCase):
         self.assertRedirects(self.client.get(picker), switcher)
 
     def test_materials_and_training_keep_correct_section(self):
-        for route in ['course', 'lesson', 'reader', 'dictionary', 'news-library', 'global-search', 'study-languages', 'spanish-cafe-pilot']:
+        for route in ['course', 'lesson', 'reader', 'news-library', 'global-search', 'study-languages', 'spanish-cafe-pilot']:
             self.assertEqual(navigation_section(route), 'learn')
-        for route in ['b1-exam-prep', 'b1-training-run', 'b1-exam-writing', 'dictionary-practice', 'writing-practice']:
+        for route in ['dictionary', 'dictionary-practice', 'word-decks']:
+            self.assertEqual(navigation_section(route), 'words')
+        for route in ['b1-exam-prep', 'b1-training-run', 'b1-exam-writing', 'writing-practice']:
             self.assertEqual(navigation_section(route), 'practice')
+        self.assertEqual(navigation_section('learning-history'), 'progress')
         self.assertEqual(navigation_section('home'), 'today')
         self.assertEqual(navigation_section('system-settings'), '')
         self.assertEqual(navigation_section(None), '')

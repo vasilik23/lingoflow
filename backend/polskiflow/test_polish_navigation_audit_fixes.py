@@ -38,7 +38,7 @@ class PolishNavigationAuditTests(TestCase):
         self.assertContains(page, 'class="learning-section-nav"')
         self.assertContains(page, 'href="/my-learning/"')
         self.assertContains(page, "Мои материалы")
-        self.assertContains(page, 'class="nav-link ', count=3)
+        self.assertContains(page, 'class="nav-link ', count=5)
 
     def test_polish_navigation_keeps_level_selection_only_in_settings(self):
         learn = self.client.get("/learn/", follow=True)
@@ -97,7 +97,7 @@ class PolishNavigationAuditTests(TestCase):
                 "polskiflow.auth_views.practice_recommendation", return_value=recommendation,
             ):
                 response = self.client.get("/practice/")
-                self.assertContains(response, 'class="nav-link ', count=3)
+                self.assertContains(response, 'class="nav-link ', count=5)
                 self.assertContains(response, "data-word-decks-link", count=1)
                 self.assertContains(response, 'aria-current="page" data-practice-tab="skills"')
                 self.assertContains(response, 'href="/practice/?view=reviews#daily-review"')

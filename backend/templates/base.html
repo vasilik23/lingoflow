@@ -57,8 +57,10 @@
         {% with section=navigation_section_override|default:route_section %}
         <div class="nav-links">
           <a href="{% url 'home' %}" class="nav-link {% if section == 'today' %}active{% endif %}"{% if section == 'today' %} aria-current="true"{% endif %}><span class="nav-icon" aria-hidden="true">{% include 'components/icon.html' with name='home' %}</span><span>{% translate "Сегодня" %}</span></a>
-          <a href="{% url 'learn-hub' %}" class="nav-link {% if section == 'learn' %}active{% endif %}"{% if section == 'learn' %} aria-current="true"{% endif %}><span class="nav-icon" aria-hidden="true">{% include 'components/icon.html' with name='book' %}</span><span>{% translate "Учиться" %}</span></a>
+          <a href="{% url 'learn-hub' %}" class="nav-link {% if section == 'learn' %}active{% endif %}"{% if section == 'learn' %} aria-current="true"{% endif %}><span class="nav-icon" aria-hidden="true">{% include 'components/icon.html' with name='book' %}</span><span>{% translate "Курс" %}</span></a>
+          <a href="{% url 'word-decks' %}" class="nav-link {% if section == 'words' %}active{% endif %}"{% if section == 'words' %} aria-current="true"{% endif %}><span class="nav-icon" aria-hidden="true">{% include 'components/icon.html' with name='words' %}</span><span>{% translate "Слова" %}</span></a>
           <a href="{% url 'practice-hub' %}" class="nav-link {% if section == 'practice' %}active{% endif %}"{% if section == 'practice' %} aria-current="true"{% endif %}><span class="nav-icon" aria-hidden="true">{% include 'components/icon.html' with name='target' %}</span><span>{% translate "Практика" %}</span></a>
+          <a href="{% url 'learning-history' %}" class="nav-link {% if section == 'progress' %}active{% endif %}"{% if section == 'progress' %} aria-current="true"{% endif %}><span class="nav-icon" aria-hidden="true">{% include 'components/icon.html' with name='chart' %}</span><span>{% translate "Прогресс" %}</span></a>
         </div>
         {% endwith %}
         {% endwith %}
