@@ -103,7 +103,7 @@ class LearningNavigationTests(TestCase):
                 auth.return_value = SupabaseUser('fixture', 'fixture@example.test', code)
                 response = self.client.get(reverse('learn-hub'), follow=True)
                 self.assertNotContains(response, f'href="{picker}"')
-                self.assertContains(response, f'href="{switcher}"', count=1)
+                self.assertNotContains(response, 'class="toolbar-course-chip"')
                 menu = response.content.decode().split('class="user-menu-popover">', 1)[1].split('</details>', 1)[0]
                 sections = ["profile", "learning-history", "system-settings", "privacy"]
                 self.assertEqual(menu.count('class="user-menu-link"'), len(sections))
@@ -115,7 +115,7 @@ class LearningNavigationTests(TestCase):
                 self.assertIn(f'action="{reverse("logout")}"', utilities)
                 self.assertNotIn(f'href="{reverse("learning-space")}"', menu)
                 profile = self.client.get(reverse("profile"))
-                self.assertContains(profile, f'href="{switcher}"', count=1)
+                self.assertNotContains(profile, 'class="toolbar-course-chip"')
                 settings = self.client.get(reverse("system-settings"))
                 self.assertContains(settings, f'study-course-setting" href="{switcher}"', count=1)
                 self.assertContains(profile, f'href="{reverse("learning-history")}"', count=3)

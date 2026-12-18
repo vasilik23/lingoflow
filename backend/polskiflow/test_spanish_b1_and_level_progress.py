@@ -130,6 +130,5 @@ class SpanishB1AndLevelProgressTests(TestCase):
                 self.client.cookies["django_language"] = lang
                 res = self.client.get("/")
                 self.assertEqual(res.status_code, 200)
-                self.assertContains(res, "data-level-progress")
-                self.assertContains(res, prefix)
-                self.assertContains(res, 'value="2"')
+                self.assertNotContains(res, "data-level-progress")
+                self.assertNotContains(res, prefix)

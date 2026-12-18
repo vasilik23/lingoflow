@@ -1994,17 +1994,7 @@ section.run-review > h2, .run-review-source > h2 { font-size: 1.1rem; }
     grid-template-columns: 2rem 1fr; justify-items: start; align-items: center;
     padding: .8rem; border-radius: var(--radius-control); font-size: .86rem;
   }
-  .nav-utilities {
-    display: grid; gap: .35rem; margin-top: auto; padding-top: .85rem;
-    border-top: 1px solid var(--line);
-  }
-  .nav-utility-link {
-    display: grid; grid-template-columns: 2rem 1fr; justify-items: start; align-items: center;
-    padding: .65rem .8rem; border-radius: var(--radius-control); font-size: .85rem; font-weight: 600;
-    color: var(--muted); text-decoration: none;
-  }
-  .nav-utility-link.active { background: var(--primary-soft); color: var(--primary-dark); }
-  .app-toolbar :is(.mobile-search-shortcut, .mobile-settings-shortcut) { display: none; }
+  .app-toolbar .brand-mark { display: none; }
   .app-toolbar { width: min(calc(100% - 18rem), 70rem); margin-left: max(17rem, calc((100% + 13rem - 70rem) / 2)); }
 }
 .account-navigation-no-progress a { border-radius: var(--button-radius); }
@@ -3208,3 +3198,35 @@ section.run-review > h2, .run-review-source > h2 { font-size: 1.1rem; }
 .study-active-course-banner { display: grid; gap: .25rem; margin-bottom: .9rem; }
 .study-active-course-banner strong { font-size: 1.05rem; color: var(--primary-dark); }
 .study-active-course-banner p { margin: 0; font-size: .9rem; }
+
+/* HomePilot-style Auth Shell + Compact Today Streak */
+.today-streak-strip { width: fit-content; }
+.auth-entry-page .auth-shell {
+  width: min(100%, 57.5rem); margin-inline: auto; padding: clamp(1rem, 3vw, 1.75rem);
+  background: var(--surface); border: 1px solid var(--line);
+  border-radius: 1.35rem; box-shadow: var(--shadow);
+}
+.auth-split {
+  display: grid; gap: 1.5rem; align-items: center;
+}
+@media (min-width: 760px) {
+  .auth-split { grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); }
+}
+.auth-hero {
+  position: relative; overflow: hidden; min-height: 21rem;
+  padding: 2rem 1.75rem; border-radius: 1.1rem;
+  background: var(--primary); color: var(--surface);
+  display: flex; flex-direction: column; justify-content: flex-start; gap: .65rem;
+}
+.auth-hero-brand { font-size: 1rem; font-weight: 700; opacity: .94; }
+.auth-hero h2 { margin: .25rem 0 0; font-size: 1.6rem; line-height: 1.2; color: var(--surface); }
+.auth-hero p { margin: 0; font-size: .92rem; line-height: 1.45; opacity: .88; max-width: 28ch; }
+.auth-hero-arcs {
+  position: absolute; right: -1.5rem; bottom: -1.5rem;
+  width: 16rem; height: 16rem; pointer-events: none; opacity: .22;
+}
+.auth-card { width: 100%; max-width: 27.5rem; margin-inline: auto; }
+.auth-links-row {
+  display: flex; justify-content: space-between; align-items: center; gap: .75rem;
+  margin-top: .85rem; font-size: .9rem;
+}

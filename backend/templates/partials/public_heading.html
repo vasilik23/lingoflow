@@ -2,18 +2,10 @@
 {% if not request.supabase_user %}
 <header class="public-heading public-entry-heading">
   <a class="brand" href="{% url 'home' %}"><span class="brand-mark" aria-hidden="true">{% include "components/brand_symbol.html" %}</span> LingoFlow</a>
-  <div class="public-heading-actions">
-    <form method="post" action="{% url 'set-language' %}" class="auth-locale-switch" aria-label="{% translate 'Язык интерфейса' %}">
-      {% csrf_token %}
-      <input type="hidden" name="next" value="{{ request.get_full_path }}">
-      {% get_current_language as current_ui_lang %}
-      <button type="submit" name="language" value="ru"{% if current_ui_lang == "ru" %} aria-current="true"{% endif %}>RU</button>
-      <button type="submit" name="language" value="pl"{% if current_ui_lang == "pl" %} aria-current="true"{% endif %}>PL</button>
-      <button type="submit" name="language" value="en"{% if current_ui_lang == "en" %} aria-current="true"{% endif %}>EN</button>
-    </form>
-    {% if not hide_register %}
+  {% if not hide_register %}
+    <div class="public-heading-actions">
       <a class="compact-button secondary entry-login-link" href="{% url 'register' %}{% if register_course %}?course={{ register_course|urlencode }}{% endif %}">{% translate "Зарегистрироваться" %}</a>
-    {% endif %}
-  </div>
+    </div>
+  {% endif %}
 </header>
 {% endif %}

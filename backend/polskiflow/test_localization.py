@@ -74,7 +74,7 @@ class LocalizationCatalogTests(SimpleTestCase):
         response = self.client.get("/login/", HTTP_ACCEPT_LANGUAGE="pl-PL,pl;q=0.9")
         self.assertContains(response, '<html lang="pl">')
         self.assertContains(response, "Zaloguj się do LingoFlow")
-        self.assertContains(response, 'class="auth-locale-switch"')
+        self.assertNotContains(response, "Język interfejsu")
         self.assertNotContains(response, 'class="language-switcher"')
         response = self.client.post("/login/", {}, HTTP_ACCEPT_LANGUAGE="pl")
         self.assertContains(response, "Podaj email i hasło")

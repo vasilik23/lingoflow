@@ -257,7 +257,7 @@ class BrowserAuthTests(SimpleTestCase):
         response = self.client.get("/login/")
 
         self.assertContains(response, "Рады видеть!")
-        self.assertContains(response, 'class="auth-panel"')
+        self.assertContains(response, 'class="auth-panel auth-card"')
         self.assertNotContains(response, 'class="auth-brand"')
         self.assertContains(response, "/static/polskiflow/app.css")
         self.assertContains(response, 'href="/forgot-password/"')
@@ -271,7 +271,7 @@ class BrowserAuthTests(SimpleTestCase):
                 self.assertContains(response, 'class="auth-entry-heading"')
                 self.assertContains(response, f'name="next" value="{lesson_path}"')
                 self.assertContains(response, f'href="{alternate}?next=%2Fdemo%2Fes%2F%3Fphase%3Dwrite"')
-                self.assertContains(response, 'name="language"')
+                self.assertNotContains(response, 'name="language"')
 
     @patch("polskiflow.auth_views.request_password_reset")
     def test_leaving_password_recovery_returns_to_the_original_login_context(self, recover):
