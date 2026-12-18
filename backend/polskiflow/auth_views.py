@@ -856,9 +856,9 @@ def logout_view(request: HttpRequest) -> HttpResponse:
 @require_http_methods(["GET", "HEAD"])
 def home(request: HttpRequest) -> HttpResponse:
     if request.supabase_user is None:
-        response = login_view(request)
-        response["Cache-Control"] = "private, no-store"
-        return response
+        from polskiflow.public_views import public_intro
+
+        return public_intro(request)
     catalog = tasks()
     account = (request.supabase_access_token, request.supabase_user.id)
     fallback_name = (request.supabase_user.email or "ученик").split("@", 1)[0]

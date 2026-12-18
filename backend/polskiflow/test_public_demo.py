@@ -65,11 +65,10 @@ class PublicDemoTests(TestCase):
     @patch('polskiflow.auth_views.load_latest_lesson_draft')
     def test_guest_root_renders_login_without_loading_account_data(self, draft, plan):
         response = self.client.get('/')
-        self.assertTemplateUsed(response, 'auth/form.html')
-        self.assertContains(response, 'action="/login/"')
-        self.assertNotContains(response, 'Как проходит обучение')
+        self.assertTemplateUsed(response, 'public_intro.html')
+        self.assertContains(response, 'href="/demo/"')
+        self.assertContains(response, 'href="/login/"')
         self.assertNotContains(response, 'auth-entry-footer')
-        self.assertContains(response, 'href="/register/"')
         self.assertEqual(response['Cache-Control'], 'private, no-store')
         draft.assert_not_called()
         plan.assert_not_called()
@@ -101,9 +100,12 @@ class PublicDemoTests(TestCase):
             with self.subTest(language=language):
                 self.client.cookies['django_language'] = language
                 page = self.client.get('/')
-                self.assertContains(page, 'action="/login/"')
-                self.assertNotContains(page, steps_heading)
-                self.assertContains(page, 'href="/register/"')
+                self.assertContains(page, 'href="/demo/"')
+                self.assertContains(page, 'href="/login/"')
+                login_page = self.client.get('/login/')
+                self.assertContains(login_page, 'action="/login/"')
+                self.assertNotContains(login_page, steps_heading)
+                self.assertContains(login_page, 'href="/register/"')
                 register_page = self.client.get('/register/')
                 self.assertContains(register_page, steps_heading)
                 self.assertContains(register_page, 'href="/privacy/"')
@@ -295,7 +297,9 @@ class PublicDemoTests(TestCase):
     def test_start_keeps_polish_only_fallback(self):
         with self.settings(SPANISH_CAFE_PILOT_OPEN_TO_LEARNERS=False, ITALIAN_PILOT_OPEN_TO_LEARNERS=False):
             page = self.client.get("/")
-            self.assertContains(page, 'action="/login/"')
+            self.assertContains(page, 'href="/demo/"')
+            self.assertContains(page, 'href="/login/"')
+            self.assertNotContains(page, 'href="/demo/es/"')
             register_page = self.client.get("/register/")
             self.assertContains(register_page, 'href="/demo/"')
             self.assertNotContains(register_page, 'href="/demo/es/"')
