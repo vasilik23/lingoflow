@@ -61,7 +61,8 @@ class WordDeckTests(TestCase):
                     self.assertContains(a2, "Транспорт и поездки")
                     self.assertNotContains(a2, "Работа")
                 with patch("polskiflow.word_deck_views.active_deck_level", return_value="c1"):
-                    self.assertRedirects(self.client.get(self.catalog), reverse("practice-hub"), fetch_redirect_response=False)
+                    expected_target = reverse("dictionary") if course == "pl" else reverse("practice-hub")
+                    self.assertRedirects(self.client.get(self.catalog), expected_target, fetch_redirect_response=False)
                     with (patch("polskiflow.auth_views.load_dashboard_progress") as dashboard,
                           patch("polskiflow.auth_views.load_personal_words", return_value=[]),
                           patch("polskiflow.auth_views.load_mistakes", return_value=[]),

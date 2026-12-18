@@ -48,7 +48,6 @@ def _context(request):
     return code, locale, index, {
         "labels": dict(zip(_KEYS, _COPY[locale], strict=True)),
         "course_name": COURSE_NAMES[code][index], "word_language": COURSE_LOCALES[code],
-        "navigation_section_override": "practice",
     }
 
 
@@ -91,7 +90,7 @@ def word_decks(request):
     course, locale, index, context = _context(request)
     level = active_deck_level(request, course)
     if level not in DECKS:
-        return redirect("practice-hub")
+        return redirect("dictionary" if course == "pl" else "practice-hub")
     context.update(
         selected_level=level.upper(), scope_note=_scope_note(course, level, locale),
         decks=[{"title": titles[index], "count": len(words), "url": _url(course, level, topic)}

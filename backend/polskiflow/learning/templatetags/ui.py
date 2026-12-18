@@ -16,6 +16,12 @@ register = template.Library()
 def navigation_section(route):
     if route == "home":
         return "today"
+    if route in {"word-decks", "word-deck", "word-listen", "dictionary", "dictionary-practice"} or (
+        isinstance(route, str) and route.startswith("dictionary-practice")
+    ):
+        return "words"
+    if route in {"learning-history", "spanish-history"}:
+        return "progress"
     if isinstance(route, str) and route.startswith(("spanish-a1-", "spanish-a2-", "spanish-b1-", "spanish-b2-")):
         return "learn"
     if route in {
@@ -23,15 +29,16 @@ def navigation_section(route):
         "spanish-directions-pilot", "spanish-shopping-pilot", "spanish-time-transport-pilot",
         "spanish-reading-library", "spanish-reading-detail", "spanish-diagnostic",
         "course", "topic-journey", "package-course-lesson",
-        "lesson", "reading-library", "reader", "news-library", "dictionary", "global-search",
+        "lesson", "reading-library", "reader", "news-library", "global-search",
         "learning-space", "saved-learning", "lesson-notes", "collections", "collection-action",
+        "italian-pilot-home", "italian-pilot-reading", "italian-pilot-activity",
     }:
         return "learn"
     if isinstance(route, str) and (
-        route.startswith("b1-") or route.startswith("dictionary-practice") or route in {
+        route.startswith("b1-") or route in {
             "practice-hub", "listening-practice", "writing-practice", "interaction-practice",
             "diagnostic", "mistake-notebook", "mistake-practice",
-            "practice-pairs", "practice-shadowing", "spanish-mistakes",
+            "practice-pairs", "practice-shadowing", "spanish-mistakes", "italian-phrase-review",
         }
     ):
         return "practice"

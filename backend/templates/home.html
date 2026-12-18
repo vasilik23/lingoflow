@@ -15,34 +15,26 @@
   </div>
 
   <div class="dashboard-grid home-plan-grid">
+    {% get_current_language as today_locale %}
     <section class="card daily-card today-focus-card polish-daily-plan" id="daily-plan" aria-labelledby="daily-start-title"{% if dashboard.available and tasks and completed_count == tasks|length %} data-plan-complete="true"{% endif %}>
-      <div class="daily-progress-metrics">
-        <div class="progress-ring" style="--value: {{ progress_percent }}" role="progressbar" aria-label="{% translate "Выполнение плана по оценочной длительности" %}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ progress_percent }}"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><circle cx="50" cy="50" r="45"/><circle class="progress-ring-value" cx="50" cy="50" r="45" pathLength="100"/></svg><strong>{{ progress_percent|ui_text }}%</strong></div>
+      <div class="today-plan-head">
+        <h2 id="daily-start-title">{% if dashboard.available and tasks and completed_count == tasks|length %}{% translate "Готово" %}{% else %}{% if today_locale == "pl" %}Twój plan na dziś{% elif today_locale == "en" %}Today’s plan{% else %}Твой план на сегодня{% endif %}{% endif %}</h2>
         {% if tasks %}
-          <p class="muted daily-task-count">{% include 'components/icon.html' with name='check' %}<span>{{ completed_count|ui_text }} {% translate "из" %} {{ tasks|length|ui_text }}</span></p>
+          <p class="muted today-plan-meta">~{{ plan_estimated_minutes|ui_text }} {% translate "мин" %} · {{ tasks|length|ui_text }}{% if plan_estimated_minutes < plan_minutes %} · {% translate "цель" %} {{ plan_minutes|ui_text }} {% translate "мин" %}{% endif %}</p>
+        {% else %}
+          <p class="muted daily-goal-summary">{% include 'components/icon.html' with name='clock' %}<span>{% translate "Цель на день" %} · {{ plan_minutes|ui_text }} {% translate "минут" %}</span></p>
         {% endif %}
+        {% if resume_lesson and not dashboard.available or resume_lesson and not tasks or resume_lesson and completed_count != tasks|length %}<p class="muted">{% translate "Незавершённый урок" %} · {{ resume_lesson.title|ui_text }} {% translate "· продолжим с шага" %} {{ resume_lesson.step|ui_text }}</p>{% endif %}
       </div>
-      <div class="daily-copy">
-        <h2 id="daily-start-title">{% if dashboard.available and tasks and completed_count == tasks|length %}{% translate "Готово" %}{% elif resume_lesson %}{{ resume_lesson.title|ui_text }}{% elif daily_start_task %}{{ daily_start_task.title|ui_text }}{% else %}{% translate "Курс" %}{% endif %}</h2>
-        {% if resume_lesson and not dashboard.available or resume_lesson and not tasks or resume_lesson and completed_count != tasks|length %}<p class="muted">{% translate "Незавершённый урок" %} {% translate "· продолжим с шага" %} {{ resume_lesson.step|ui_text }}</p>{% endif %}
-        {% if tasks %}<p class="daily-time">~{{ completed_estimated_minutes|ui_text }} {% translate "из" %} {{ plan_estimated_minutes|ui_text }} {% translate "мин" %}{% if plan_estimated_minutes < plan_minutes %} · {% translate "цель" %} {{ plan_minutes|ui_text }} {% translate "мин" %}{% endif %}</p>{% else %}<p class="muted daily-goal-summary">{% include 'components/icon.html' with name='clock' %}<span>{% translate "Цель на день" %} · {{ plan_minutes|ui_text }} {% translate "минут" %}</span></p>{% endif %}
-        {% if dashboard.available and recent_7_days %}
-          <div class="today-streak-strip" data-today-streak aria-label="{{ streak_strip_label }}">
-            <span class="today-streak-count"><strong>{{ dashboard.streak_days|ui_text }}</strong> {% translate "дн. подряд" %}{% if dashboard.streak_freeze_used %} <span class="streak-freeze-badge" data-streak-freeze>{{ streak_freeze_label }}</span>{% endif %}</span>
-            <span class="today-streak-dots" aria-hidden="true">
-              {% for day in recent_7_days %}
-                <span class="today-streak-dot{% if day.active %} is-active{% endif %}{% if day.is_today %} is-today{% endif %}"></span>
-              {% endfor %}
-            </span>
+      {% if tasks %}
+        <div class="today-progress-banner">
+          <div class="today-progress-summary">
+            <strong>{{ progress_percent|ui_text }}% {% if today_locale == "pl" %}ukończono{% elif today_locale == "en" %}done{% else %}выполнено{% endif %}</strong>
+            <span class="daily-task-count daily-time"><span>{{ completed_count|ui_text }} {% translate "из" %} {{ tasks|length|ui_text }}</span> · ~{{ completed_estimated_minutes|ui_text }} {% translate "из" %} {{ plan_estimated_minutes|ui_text }} {% translate "мин" %}</span>
           </div>
-        {% endif %}
-        {% if level_progress %}
-          <div class="today-level-progress" data-level-progress>
-            <span class="today-level-progress-label" id="today-level-progress-label">{{ level_progress.label }}</span>
-            <progress aria-labelledby="today-level-progress-label" max="{{ level_progress.total }}" value="{{ level_progress.completed }}"></progress>
-          </div>
-        {% endif %}
-      </div>
+          <div class="today-progress-bar" role="progressbar" aria-label="{% translate "Выполнение плана по оценочной длительности" %}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ progress_percent }}"><span style="--value: {{ progress_percent }}%"></span></div>
+        </div>
+      {% endif %}
       <div class="daily-actions">
       {% translate "Продолжить →" as resume_label %}
       {% if dashboard.available and tasks and completed_count == tasks|length %}
@@ -99,10 +91,19 @@
         {% if tasks %}
           <div class="task-list daily-task-list">
             {% for task in tasks %}
-              <a class="task-card" href="{% if task.kind == 'dictionary-review' %}{% url 'dictionary-practice' %}?from=today{% else %}{% url 'lesson' task.id %}{% endif %}">
-                <span class="task-icon" aria-hidden="true">{% include 'components/task_icon.html' with kind=task.kind only %}</span>
+              <a class="task-card{% if task.completed %} is-completed{% elif daily_start_task and task.id == daily_start_task.id %} is-next{% endif %}" href="{% if task.kind == 'dictionary-review' %}{% url 'dictionary-practice' %}?from=today{% else %}{% url 'lesson' task.id %}{% endif %}">
+                <span class="task-icon{% if task.completed %} is-done{% endif %}" aria-hidden="true">{% if task.completed %}{% include 'components/icon.html' with name='check' %}{% else %}{% include 'components/task_icon.html' with kind=task.kind only %}{% endif %}</span>
                 <span class="task-copy"><strong>{{ task.title|ui_text }}{% if task.completed %} <span class="task-complete">✓</span>{% endif %}</strong><small>{{ task.description|ui_text }} · ~{{ task.minutes|ui_text }} {% translate "мин" %}</small>{% if task.skill %}<small class="task-skill">{{ task.skill.label|ui_text }}</small>{% endif %}</span>
-                <span class="task-arrow" aria-hidden="true">{% include 'components/icon.html' with name='arrow' %}</span>
+                <span class="today-task-status">
+                  {% if task.completed %}
+                    <span class="today-status-done">{% if today_locale == "pl" %}Ukończono{% elif today_locale == "en" %}Done{% else %}Выполнено{% endif %}</span>
+                  {% elif daily_start_task and task.id == daily_start_task.id %}
+                    <span class="compact-button today-status-start">{% if today_locale == "pl" %}Start{% elif today_locale == "en" %}Start{% else %}Начать{% endif %}</span>
+                  {% else %}
+                    <span class="muted today-status-next">{% if today_locale == "pl" %}Dalej{% elif today_locale == "en" %}Next{% else %}Далее{% endif %}</span>
+                  {% endif %}
+                </span>
+                <span class="task-arrow" aria-hidden="true">{% include 'components/icon.html' with name='chevron' %}</span>
               </a>
             {% endfor %}
             {% include "partials/daily_word_training.html" with course="pl" preferred_level=dashboard.level as_task_card=True only %}
@@ -114,6 +115,26 @@
           </div>
         {% endif %}
       </section>
+      {% if dashboard.available and recent_7_days or level_progress %}
+        <footer class="today-plan-footer">
+          {% if dashboard.available and recent_7_days %}
+            <div class="today-streak-strip" data-today-streak aria-label="{{ streak_strip_label }}">
+              <span class="today-streak-count"><strong>{{ dashboard.streak_days|ui_text }}</strong> {% translate "дн. подряд" %}{% if dashboard.streak_freeze_used %} <span class="streak-freeze-badge" data-streak-freeze>{{ streak_freeze_label }}</span>{% endif %}</span>
+              <span class="today-streak-dots" aria-hidden="true">
+                {% for day in recent_7_days %}
+                  <span class="today-streak-dot{% if day.active %} is-active{% endif %}{% if day.is_today %} is-today{% endif %}"></span>
+                {% endfor %}
+              </span>
+            </div>
+          {% endif %}
+          {% if level_progress %}
+            <div class="today-level-progress" data-level-progress>
+              <span class="today-level-progress-label" id="today-level-progress-label">{{ level_progress.label }}</span>
+              <progress aria-labelledby="today-level-progress-label" max="{{ level_progress.total }}" value="{{ level_progress.completed }}"></progress>
+            </div>
+          {% endif %}
+        </footer>
+      {% endif %}
     </section>
   </div>
   {% include 'partials/b2_listening_followup.html' %}
