@@ -419,6 +419,11 @@ p { line-height: 1.65; }
 .writing-prompt h2 { margin-bottom: .6rem; }
 .writing-hint { padding: .75rem 0; border-top: 1px solid var(--line); color: var(--muted); }
 .writing-hint summary { min-height: 44px; align-content: center; cursor: pointer; font-size: .85rem; }
+.writing-sources { display: grid; gap: .65rem; margin-block: .75rem; }
+.writing-source-card { padding: .85rem 1rem; background: var(--surface-soft); box-shadow: none; }
+.writing-source-card h3 { margin: 0 0 .35rem; font-size: .92rem; color: var(--primary-dark); }
+.writing-source-card p { margin: 0; font-size: .92rem; line-height: 1.5; }
+@media (min-width: 720px) { .writing-sources { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .writing-prompt textarea { width: 100%; resize: vertical; min-height: 14rem; padding: 1rem; border: 1px solid var(--line); border-radius: .9rem; background: var(--surface); color: var(--text); font: inherit; line-height: 1.8; }
 .writing-prompt textarea:focus-visible, .writing-prompt-select:focus-visible { outline: 3px solid var(--focus); border-color: var(--primary); }
 .writing-draft-meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .4rem 1rem; margin-top: .5rem; color: var(--muted); font-size: .74rem; }

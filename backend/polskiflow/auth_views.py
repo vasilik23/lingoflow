@@ -351,6 +351,10 @@ WRITING_PROMPTS = {
             "id": "source-comparison",
             "title": "Сравнение двух сообщений",
             "task": "Напиши 180–220 слов: сопоставь два сообщения об одном событии, отдели подтверждённые факты от оценок и сформулируй осторожный вывод.",
+            "sources": (
+                ("Źródło A · Komunikat urzędu miasta", "Od 1 maja w ścisłym centrum obowiązuje strefa ograniczonego ruchu. Urząd zapowiada dwa nowe parkingi przesiadkowe przy stacjach kolejowych oraz częstsze kursy autobusów w godzinach szczytu."),
+                ("Źródło B · Komentarz lokalnego portalu", "Część przedsiębiorców obawia się spadku liczby klientów w pierwszych tygodniach zmian. Z kolei mieszkańcy bocznych ulic liczą na mniejszy hałas, choć zwracają uwagę, że jeden z parkingów będzie gotowy dopiero jesienią."),
+            ),
             "hint": "Укажи источники и степень уверенности: «według», «źródło podaje», «prawdopodobnie», «nie można wykluczyć». ",
             "min_words": 180, "min_paragraphs": 3, "markers": ("według", "prawdopodobnie"),
             "checklist": (
