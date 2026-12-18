@@ -18417,3 +18417,27 @@ msgstr "Try a mini-lesson without signing up or create an account to save your p
 
 msgid "Сообщи об ошибке или предложи улучшение."
 msgstr "Report a bug or suggest an improvement."
+
+msgid "Точность по грамматическим навыкам"
+msgstr "Grammar skill accuracy"
+
+msgid "Стоит повторить"
+msgstr "Worth reviewing"
+
+msgid "Закрепить слабый навык"
+msgstr "Practise weak skill"
+
+msgid "Пройди первый урок уровня, чтобы увидеть точность по навыкам."
+msgstr "Complete the first lesson of this level to see skill accuracy."
+
+msgid "Разделы курса"
+msgstr "Course sections"
+
+msgid "Программа"
+msgstr "Curriculum"
+
+msgid "Навыки"
+msgstr "Skills"
+
+msgid "Итоги урока"
+msgstr "Lesson summary"

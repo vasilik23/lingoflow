@@ -19274,3 +19274,27 @@ msgstr "Wypróbuj krótką lekcję bez rejestracji lub załóż konto, aby zapis
 
 msgid "Сообщи об ошибке или предложи улучшение."
 msgstr "Zgłoś błąd lub zaproponuj ulepszenie."
+
+msgid "Точность по грамматическим навыкам"
+msgstr "Trafność w umiejętnościach gramatycznych"
+
+msgid "Стоит повторить"
+msgstr "Warto powtórzyć"
+
+msgid "Закрепить слабый навык"
+msgstr "Utrwal słabszą umiejętność"
+
+msgid "Пройди первый урок уровня, чтобы увидеть точность по навыкам."
+msgstr "Ukończ pierwszą lekcję poziomu, aby zobaczyć trafność umiejętności."
+
+msgid "Разделы курса"
+msgstr "Sekcje kursu"
+
+msgid "Программа"
+msgstr "Program"
+
+msgid "Навыки"
+msgstr "Umiejętności"
+
+msgid "Итоги урока"
+msgstr "Podsumowanie lekcji"

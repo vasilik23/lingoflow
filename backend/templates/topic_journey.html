@@ -4,13 +4,21 @@
 {% block toolbar_title %}<h1 class="study-title">{{ topic.title|ui_text }}</h1>{% endblock %}
 {% block content %}
 <div class="lesson-shell topic-journey">
-  <header class="lesson-header"><a class="back-button" href="{% url 'course' %}?level={{ journey.level }}&amp;show={{ topic.id|urlencode }}#topic-{{ topic.id }}" aria-label="{% translate 'Назад' %}">←</a><span class="level-badge">{{ journey.level }}</span></header>
-  <section class="card"><h2>{{ journey.goal }}</h2><p class="muted">{{ journey.scenario }}</p>
+  <header class="lesson-header">
+    <a class="back-button" href="{% url 'course' %}?level={{ journey.level }}&amp;show={{ topic.id|urlencode }}#topic-{{ topic.id }}" aria-label="{% translate 'Назад' %}">←</a>
+    <nav class="topic-breadcrumb" aria-label="{% translate 'Навигация' %}"><a href="{% url 'course' %}?level={{ journey.level }}">{% translate 'Курс' %}</a> / <span>{{ topic.title|ui_text }}</span></nav>
+    <span class="level-badge">{{ journey.level }}</span>
+  </header>
+  <section class="card topic-hero-card">
+    <h2>{{ journey.goal }}</h2>
+    <p class="muted">{{ done_count }} {% translate 'из' %} {{ steps|length }} {% translate 'заданий' %} · {{ total_minutes }} {% translate 'мин' %}</p>
+    <div class="course-progress-track" aria-hidden="true"><div class="course-progress-fill" style="width: {{ progress_percent }}%"></div></div>
+    <p class="muted">{{ journey.scenario }}</p>
     {% if not progress_available %}<p role="status" class="muted">{% translate 'Прогресс временно недоступен. Уроки по-прежнему можно проходить.' %}</p>{% endif %}
     {% if next_action %}<a class="button" data-journey-next href="{{ next_action.href }}">{% if next_action.needs_review %}{% translate 'Следующий шаг: закрепить' %}{% else %}{% translate 'Продолжить' %}{% endif %} · {{ next_action.title|ui_text }}</a>{% else %}<a class="button" data-journey-next href="#own-answer">{% translate 'Самостоятельный ответ' %}</a>{% endif %}
   </section>
   <ol class="journey-steps">
-    {% for step in steps %}<li><a class="task-card" href="{{ step.href }}"><span class="task-icon" aria-hidden="true">{{ forloop.counter }}</span><span class="task-copy"><strong>{{ step.title|ui_text }}{% if step.completed %} ✓{% endif %}</strong><small>{% if step.needs_review %}{% translate 'Следующий шаг: закрепить' %}{% else %}{{ step.description|ui_text }}{% endif %}</small></span><span class="task-arrow" aria-hidden="true">{% include 'components/icon.html' with name='arrow' %}</span></a></li>{% endfor %}
+    {% for step in steps %}<li><a class="task-card" href="{{ step.href }}"><span class="task-icon{% if step.completed %} is-done{% endif %}" aria-hidden="true">{% if step.completed %}✓{% else %}{{ forloop.counter }}{% endif %}</span><span class="task-copy"><strong>{{ step.title|ui_text }}</strong><small>{% if step.needs_review %}{% translate 'Следующий шаг: закрепить' %}{% else %}{{ step.description|ui_text }}{% endif %}</small></span><span class="task-status-label">{% if step.completed %}<span class="today-status-done">{% translate 'Готово' %}</span>{% elif step.is_next %}<span class="today-status-next">{% translate 'Начать' %}</span>{% else %}<span class="task-arrow" aria-hidden="true">{% include 'components/icon.html' with name='arrow' %}</span>{% endif %}</span></a></li>{% endfor %}
   </ol>
   <section class="card" id="own-answer" aria-labelledby="own-answer-title">
     <h2 id="own-answer-title">{% translate 'Самостоятельный ответ' %}</h2><p>{{ journey.prompt }}</p>

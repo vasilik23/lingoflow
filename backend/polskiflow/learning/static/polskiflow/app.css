@@ -3130,3 +3130,64 @@ section.run-review > h2, .run-review-source > h2 { font-size: 1.1rem; }
 @media (min-width: 420px) {
   .learning-section-nav[data-tab-count="3"] { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
+
+/* Wave 2 mockups: 07-Course, 08-Topic, 09-Skills, 10-Lesson, 11-Lesson-Result */
+.course-mode-tabs {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .35rem;
+  margin-bottom: .9rem; padding: .28rem; border: 1px solid var(--line);
+  border-radius: 999px; background: var(--surface-soft);
+}
+.course-mode-tabs a {
+  display: flex; align-items: center; justify-content: center; min-height: 2.35rem;
+  padding: .35rem .7rem; border-radius: 999px; font-size: .88rem; font-weight: 700;
+  color: var(--muted); text-decoration: none; text-align: center;
+}
+.course-mode-tabs a.active {
+  background: var(--surface); color: var(--text); box-shadow: var(--shadow);
+}
+.skills-map-shell { display: grid; gap: 1rem; }
+.skills-card { display: grid; gap: .9rem; }
+.skills-list { display: grid; gap: .85rem; }
+.skill-row {
+  display: grid; gap: .4rem; color: var(--text); text-decoration: none;
+}
+.skill-row-header {
+  display: flex; align-items: center; justify-content: space-between; gap: .75rem;
+  font-size: .95rem;
+}
+.skill-row-header span { color: var(--primary-dark); font-weight: 800; }
+.skills-focus-card {
+  display: grid; gap: .25rem; background: var(--surface-soft);
+  border-color: var(--line);
+}
+.skills-focus-card p { margin: 0; color: var(--muted); font-size: .92rem; }
+.skills-focus-action .button { width: 100%; margin: 0; }
+.topic-breadcrumb {
+  display: flex; align-items: center; gap: .4rem; flex: 1 1 auto;
+  font-size: .86rem; color: var(--muted);
+}
+.topic-breadcrumb a { color: var(--primary-dark); font-weight: 600; text-decoration: none; }
+.topic-hero-card { display: grid; gap: .65rem; background: var(--primary-soft); }
+.topic-hero-card h2 { margin: 0; color: var(--primary-dark); }
+.topic-hero-card p { margin: 0; }
+.journey-steps .task-icon.is-done { background: var(--green-soft); color: var(--green); }
+.task-status-label { display: inline-flex; align-items: center; justify-self: end; }
+.lesson-step-panel {
+  padding: .95rem 1.05rem; border-radius: var(--radius); background: var(--primary-soft);
+  display: grid; gap: .5rem; margin-bottom: .9rem;
+}
+.lesson-step-panel .progress-label { margin: 0; font-weight: 750; color: var(--primary-dark); }
+.lesson-step-meter {
+  width: 100%; height: .45rem; border: 0; border-radius: 999px; overflow: hidden;
+  accent-color: var(--primary);
+}
+.lesson-result-stats {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .65rem;
+  margin-block: .5rem 1rem;
+}
+.lesson-stat-card {
+  display: grid; gap: .15rem; padding: .8rem .75rem;
+  border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface);
+}
+.lesson-stat-card strong { font-size: clamp(1.1rem, 3vw, 1.35rem); color: var(--primary-dark); }
+.lesson-stat-card span { font-size: .8rem; color: var(--muted); }

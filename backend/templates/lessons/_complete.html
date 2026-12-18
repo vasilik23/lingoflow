@@ -11,6 +11,11 @@
     <p class="muted" data-result-score-label>{% if lesson_kind == "words" or lesson_kind == "review" %}{% translate "Отмечено «Знаю» · самооценка" %}{% else %}{% translate "Правильных ответов" %}{% endif %}</p>
     <strong class="score">{{ score|ui_text }} / {{ total|ui_text }}</strong>
   </div>
+  <div class="lesson-result-stats" aria-label="{% translate "Итоги урока" %}">
+    <div class="lesson-stat-card"><strong>{{ accuracy_percent|ui_text }}%</strong><span>{% translate "Точность" %}</span></div>
+    <div class="lesson-stat-card"><strong>{{ mistake_count|ui_text }}</strong><span>{% translate "Ошибки" %}</span></div>
+    <div class="lesson-stat-card"><strong>~{{ completed_lesson_minutes|default:4|ui_text }} {% translate "мин" %}</strong><span>{% translate "Время" %}</span></div>
+  </div>
   <p class="muted lesson-result-status">{% if saved %}{% translate "Результат сохранён." %}{% elif offline_result_json %}{% translate "Урок завершён. Сохраним результат в этом браузере и повторим отправку." %}{% else %}{% translate "Урок завершён, но сейчас не удалось сохранить прогресс." %}{% endif %}</p>
   {% if offline_result_json %}
     <div class="lesson-sync" data-lesson-result-sync data-queue-namespace="{{ offline_queue_namespace }}" data-result-payload="{{ offline_result_json }}" data-csrf-token="{{ csrf_token }}">

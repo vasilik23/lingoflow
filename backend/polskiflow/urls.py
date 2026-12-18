@@ -1,6 +1,7 @@
 from django.http import JsonResponse
 from django.urls import path
 from polskiflow.browser_reminders import browser_reminder
+from polskiflow.course_skills_views import course_skills
 from polskiflow.topic_journey_views import topic_journey
 from django.contrib import admin
 
@@ -88,6 +89,7 @@ urlpatterns = [
     path("", home, name="home"),
     path("tasks/", daily_tasks, name="daily-tasks"),
     path("course/", course, name="course"),
+    path("course/skills/", course_skills, name="course-skills"),
     path("course/topic/<slug:topic_id>/", topic_journey, name="topic-journey"),
     path("practice/pairs/", practice_pairs_view, name="practice-pairs"),
     path("practice/shadowing/", practice_shadowing_view, name="practice-shadowing"),

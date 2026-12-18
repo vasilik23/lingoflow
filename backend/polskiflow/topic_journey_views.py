@@ -42,5 +42,12 @@ def topic_journey(request, topic_id):
                       'needs_review': dashboard.available and lesson_id in latest and needs_recheck(
                           latest[lesson_id]['cards_known'], latest[lesson_id]['cards_total'])})
     next_action = next((s for s in steps if s['needs_review']), None) or next((s for s in steps if not s['completed']), None)
+    for step in steps:
+        step['is_next'] = next_action is not None and step['id'] == next_action['id']
+    done_count = sum(1 for step in steps if step['completed'])
+    total_minutes = sum(int(step.get('minutes') or 5) for step in steps)
+    progress_percent = round(done_count / len(steps) * 100) if steps else 0
     return render(request, 'topic_journey.html', {'topic': topic, 'journey': pilot, 'steps': steps,
-                                               'next_action': next_action, 'progress_available': dashboard.available})
+                                               'next_action': next_action, 'done_count': done_count,
+                                               'total_minutes': total_minutes, 'progress_percent': progress_percent,
+                                               'progress_available': dashboard.available})
