@@ -19298,3 +19298,27 @@ msgstr "Umiejętności"
 
 msgid "Итоги урока"
 msgstr "Podsumowanie lekcji"
+
+msgid "Разделы словаря"
+msgstr "Sekcje słownika"
+
+msgid "Статистика словаря"
+msgstr "Statystyki słownika"
+
+msgid "К повтору"
+msgstr "Do powtórki"
+
+msgid "В словаре"
+msgstr "W słowniku"
+
+msgid "Освоено"
+msgstr "Opanowane"
+
+msgid "Очередь ошибок"
+msgstr "Kolejka błędów"
+
+msgid "к повтору"
+msgstr "do powtórki"
+
+msgid "После верного ответа — похожий вопрос через интервал."
+msgstr "Po poprawnej odpowiedzi pojawi się podobne pytanie po przerwie."

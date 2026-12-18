@@ -9,7 +9,12 @@
 {% include "partials/practice_screen_header.html" with title=review_title description=review_description icon="checklist" back_url=practice_url back_label=practice_label only %}
 {% include "partials/personal_learning_nav.html" %}
 {% if not mistakes_available %}<p class="data-notice" role="status">{% translate "Список временно недоступен. Уроки продолжают работать." %}</p>
-{% elif mistake_groups %}<p><a class="compact-button" href="{% url 'mistake-practice' %}">{% translate "Начать тренировку ·" %} {{ mistake_count|ui_text }}</a></p>
+{% elif mistake_groups %}
+<section class="card mistakes-hero-card" aria-label="{% translate 'Очередь ошибок' %}">
+  <strong>{{ mistake_count|ui_text }} {% translate "к повтору" %}</strong>
+  <p class="muted">{% translate "После верного ответа — похожий вопрос через интервал." %}</p>
+  <a class="button" href="{% url 'mistake-practice' %}">{% translate "Начать тренировку ·" %} {{ mistake_count|ui_text }}</a>
+</section>
 {% if focus_groups %}
 <section class="card" aria-labelledby="mistake-focus-title">
   <h2 id="mistake-focus-title">{% translate "Что повторить" %}</h2>

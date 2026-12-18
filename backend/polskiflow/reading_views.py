@@ -272,13 +272,16 @@ def dictionary(request: HttpRequest) -> HttpResponse:
     filtered_words = _filter_dictionary_words(
         all_words, query=query, review_filter=review_filter
     )
+    due_count = count_due_words(all_words, timezone.localdate())
     return render(
         request,
         "reading/dictionary.html",
         {
             "words": filtered_words,
             "available": words is not None,
-            "can_practice": count_due_words(all_words, timezone.localdate()) > 0,
+            "can_practice": due_count > 0,
+            "due_count": due_count,
+            "mastered_count": max(len(all_words) - due_count, 0),
             "word_count": len(all_words),
             "result_count": len(filtered_words),
             "dictionary_query": query,
