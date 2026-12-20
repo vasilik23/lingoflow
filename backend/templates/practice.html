@@ -20,11 +20,6 @@
         <strong>{% translate "Работа над ошибками" %}</strong>{% if polish_mistake_count %}<span class="practice-tile-count">{{ polish_mistake_count|ui_text }}</span>{% endif %}
         <span class="practice-tile-direction" aria-hidden="true">{% include 'components/icon.html' with name='chevron' %}</span>
       </a>
-      <a class="practice-tile" href="{% url 'dictionary-practice' %}?from=practice">
-        <span class="practice-tile-icon" aria-hidden="true">{% include 'components/icon.html' with name='words' %}</span>
-        <strong>{% translate "Повторение слов" %}</strong>{% if polish_due_words %}<span class="practice-tile-count">{{ polish_due_words|ui_text }}</span>{% endif %}
-        <span class="practice-tile-direction" aria-hidden="true">{% include 'components/icon.html' with name='chevron' %}</span>
-      </a>
     </div>
   </section>{% endif %}
 

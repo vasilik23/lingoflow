@@ -9,9 +9,10 @@ from polskiflow.progress_store import CompletionHistoryPage, DashboardProgress
 class MenuSectionTests(TestCase):
     def test_account_navigation_links_existing_owner_pages_and_marks_current_page(self):
         import re
-        paths = ("/profile/", "/history/", "/settings/", "/privacy/")
+        paths = ("/profile/", "/settings/", "/privacy/")
         for language in ("ru", "pl", "en"):
             self.client.cookies["django_language"] = language
+            self.assertNotContains(self.client.get("/history/"), 'class="account-navigation')
             for path in paths:
                 with self.subTest(language=language, path=path):
                     response = self.client.get(path)
