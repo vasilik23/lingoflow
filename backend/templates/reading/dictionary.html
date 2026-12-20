@@ -19,26 +19,23 @@
       </div>
       <div class="card materials-search">
         <form class="catalog-filters dictionary-filters" method="get" action="{% url 'dictionary' %}" role="search">
-          <div class="catalog-search-field">
-            <label for="dictionary-search">{% translate "Поиск по словарю" %}</label>
+          <label class="visually-hidden" for="dictionary-search">{% translate "Поиск по словарю" %}</label>
+          <div class="filter-search-row">
             <input id="dictionary-search" type="search" name="q" value="{{ dictionary_query }}" maxlength="80" placeholder="{% translate "Слово, перевод или контекст" %}">
+            <button class="compact-button" type="submit">{% translate "Найти" %}</button>
           </div>
           <div class="dictionary-filter-grid">
-            <label for="dictionary-review">{% translate "Повторение" %}
-              <select id="dictionary-review" name="review">
-                <option value="">{% translate "Все слова" %}</option>
-                <option value="due"{% if review_filter == "due" %} selected{% endif %}>{% translate "К повторению" %}</option>
-                <option value="upcoming"{% if review_filter == "upcoming" %} selected{% endif %}>{% translate "Позже" %}</option>
-              </select>
-            </label>
-          </div>
-          <div class="catalog-filter-actions">
-            <button class="compact-button" type="submit">{% translate "Найти" %}</button>
+            <label for="dictionary-review" class="visually-hidden">{% translate "Повторение" %}</label>
+            <select id="dictionary-review" name="review" aria-label="{% translate "Повторение" %}">
+              <option value="">{% translate "Все слова" %}</option>
+              <option value="due"{% if review_filter == "due" %} selected{% endif %}>{% translate "К повторению" %}</option>
+              <option value="upcoming"{% if review_filter == "upcoming" %} selected{% endif %}>{% translate "Позже" %}</option>
+            </select>
             {% if filters_active %}<a class="compact-button secondary" href="{% url 'dictionary' %}">{% translate "Сбросить" %}</a>{% endif %}
           </div>
         </form>
       </div>
-      <p class="reading-result-summary" aria-live="polite">{% translate "Найдено слов:" %} <strong>{{ result_count|ui_text }}</strong> {% translate "из" %} {{ word_count|ui_text }}</p>
+      {% if filters_active %}<p class="reading-result-summary" aria-live="polite">{% translate "Найдено слов:" %} <strong>{{ result_count|ui_text }}</strong> {% translate "из" %} {{ word_count|ui_text }}</p>{% endif %}
     {% endif %}
     <section class="dictionary-list" aria-live="polite">
       {% for word in words %}
