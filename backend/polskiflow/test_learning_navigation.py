@@ -120,7 +120,7 @@ class LearningNavigationTests(TestCase):
                 self.assertNotContains(profile, 'class="toolbar-course-chip"')
                 settings = self.client.get(reverse("system-settings"))
                 self.assertContains(settings, f'study-course-setting" href="{switcher}"', count=1)
-                self.assertContains(profile, f'href="{reverse("learning-history")}"', count=3)
+                self.assertContains(profile, f'href="{reverse("learning-history")}"', count=2)
                 if code == "pl":
                     self.assertContains(response, f'href="{reverse("saved-learning")}"', count=1)
                     self.assertEqual(response.redirect_chain, [(reverse(destination), 302)])

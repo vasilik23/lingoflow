@@ -1,10 +1,12 @@
 {% extends "base.html" %}
 {% load i18n ui %}
 {% block title %}{% translate "Чтение · LingoFlow" %}{% endblock %}
-{% block toolbar_title %}<h1>{% translate "Читай по-польски" %}</h1>{% endblock %}
 {% block content %}
 <div class="materials-screen">
-  <header class="lesson-header"><a class="back-button" href="{% url 'practice-hub' %}" aria-label="{% translate 'Практика' %}">{% include 'components/icon.html' with name='back' %}</a></header>
+  {% url 'practice-hub' as practice_url %}
+  {% translate "Практика" as practice_label %}
+  {% translate "Читай по-польски" as reading_title %}
+  {% include "partials/practice_screen_header.html" with title=reading_title icon="reading" back_url=practice_url back_label=practice_label only %}
   <a class="card materials-row news-entry" href="{% url 'news-library' %}">
     <span class="materials-icon" aria-hidden="true">{% include "components/icon.html" with name="news" %}</span>
     <span><strong>{% translate "Новости на польском" %}</strong><small>{% translate "Свежие заголовки из польских RSS по разным темам." %}</small></span>

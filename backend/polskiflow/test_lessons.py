@@ -330,7 +330,9 @@ class LessonViewsTests(TestCase):
         self.assertNotContains(hub, "Аналитика обучения")
         for href in ("/reading/", "/exam/b1/", "/listening/", "/writing/", "/interaction/", "/diagnostic/"):
             self.assertContains(hub, f'href="{href}"')
-        self.assertContains(self.client.get("/practice/?view=reviews"), 'href="/dictionary/practice/?from=practice"')
+        review_page = self.client.get("/practice/?view=reviews")
+        self.assertContains(review_page, 'href="/mistakes/"')
+        self.assertNotContains(review_page, 'href="/dictionary/practice/?from=practice"')
 
     @patch("polskiflow.auth_views.load_dashboard_progress")
     def test_course_shows_only_next_or_selected_topic(self, load):

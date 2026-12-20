@@ -3,10 +3,8 @@
 {% block title %}{% translate "Сохранённое · LingoFlow" %}{% endblock %}
 {% block content %}
 <div class="materials-screen">
-  {% url 'global-search' as search_url %}
   {% translate "Сохранённое" as page_title %}
-  {% translate "Найти материалы" as search_label %}
-  {% include "partials/practice_screen_header.html" with title=page_title icon="bookmark" secondary_url=search_url secondary_label=search_label only %}
+  {% include "partials/practice_screen_header.html" with title=page_title icon="bookmark" only %}
   {% include "partials/saved_mode_tabs.html" with active="all" %}
   {% if not saved_available %}<p class="data-notice" role="alert">{% translate "Сохранённые материалы временно недоступны. Попробуй обновить страницу позже." %}</p>{% endif %}
   {% if saved_lessons %}
@@ -54,7 +52,7 @@
       <span class="complete-icon">{% include "components/icon.html" with name="bookmark" %}</span>
       <h2>{% translate "Сохранённых записей пока нет." %}</h2>
       <p>{% translate "Уроки и тексты, к которым хочется вернуться. Подборка синхронизируется между устройствами." %}</p>
-      <div class="materials-actions"><a class="compact-button" href="{% url 'course' %}">{% translate "Открыть курс" %}</a><a class="compact-button secondary" href="{% url 'reading-library' %}">{% translate "Открыть библиотеку" %}</a></div>
+      <div class="materials-actions"><a class="compact-button" href="{% url 'course' %}">{% translate "Открыть курс" %}</a></div>
     </section>
   {% endif %}
 </div>

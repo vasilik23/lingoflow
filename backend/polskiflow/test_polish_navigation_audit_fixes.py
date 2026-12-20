@@ -113,7 +113,7 @@ class PolishNavigationAuditTests(TestCase):
                 review = self.client.get("/practice/?view=reviews")
                 self.assertContains(review, 'aria-current="page" data-practice-tab="reviews"')
                 self.assertContains(review, 'id="daily-review"')
-                self.assertContains(review, 'href="/dictionary/practice/?from=practice"', count=1)
+                self.assertNotContains(review, 'href="/dictionary/practice/?from=practice"')
                 self.assertContains(review, 'href="/mistakes/"', count=1)
                 self.assertNotContains(review, 'href="/listening/"')
                 more = html.split('<details class="exercise-support polish-practice-tools">', 1)[1].split("</details>", 1)[0]
@@ -163,7 +163,7 @@ class PolishNavigationAuditTests(TestCase):
             practice = self.client.get("/practice/?view=reviews")
             self.assertNotContains(practice, "Повторить ·")
             self.assertContains(practice, '<strong>Работа над ошибками</strong><span class="practice-tile-count">1</span>')
-            self.assertContains(practice, '<strong>Повторение слов</strong><span class="practice-tile-count">1</span>')
+            self.assertNotContains(practice, '<strong>Повторение слов</strong>')
             notebook = self.client.get("/mistakes/")
             self.assertEqual(notebook.context["mistake_count"], 1)
             session = self.client.get("/mistakes/practice/")
@@ -181,7 +181,7 @@ class PolishNavigationAuditTests(TestCase):
             "polskiflow.auth_views.load_mistakes", return_value=[],
         ):
             self.assertContains(self.client.get("/"), "Повторить · 1")
-            self.assertContains(self.client.get("/practice/?view=reviews"), '<strong>Повторение слов</strong><span class="practice-tile-count">1</span>')
+            self.assertNotContains(self.client.get("/practice/?view=reviews"), '<strong>Повторение слов</strong>')
             session = self.client.get("/dictionary/practice/")
             self.assertEqual(session.context["total"], 1)
             self.assertEqual(session.context["question"]["id"], "due")

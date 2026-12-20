@@ -1290,7 +1290,7 @@ button:disabled { cursor: not-allowed; }
 .public-steps p { margin-block: .3rem 0; }
 .public-demo-form fieldset { margin-bottom: 1rem; }
 
-.account-navigation { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-bottom: 1.25rem; }
+.account-navigation { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-bottom: 1.25rem; }
 .account-navigation a { display: flex; align-items: center; justify-content: center; padding: .5rem .65rem; font-size: .85rem; font-weight: 700; overflow-wrap: anywhere; }
 .profile-header h2 { margin: 0 0 .35rem; font-size: clamp(1.5rem, 4vw, 2rem); overflow-wrap: anywhere; }
 @media (max-width: 480px) { .account-navigation { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
@@ -3123,14 +3123,14 @@ section.run-review > h2, .run-review-source > h2 { font-size: 1.1rem; }
 
 /* Wave 2 mockups: 07-Course, 08-Topic, 09-Skills, 10-Lesson, 11-Lesson-Result */
 .course-mode-tabs {
-  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .35rem;
-  margin-bottom: .9rem; padding: .28rem; border: 1px solid var(--line);
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .3rem;
+  margin-bottom: 1rem; padding: .28rem; border: 1px solid var(--line);
   border-radius: 999px; background: var(--surface-soft);
 }
 .course-mode-tabs a {
   display: flex; align-items: center; justify-content: center; min-height: 2.35rem;
-  padding: .35rem .7rem; border-radius: 999px; font-size: .88rem; font-weight: 700;
-  color: var(--muted); text-decoration: none; text-align: center;
+  padding: .35rem .45rem; border-radius: 999px; font-size: clamp(.76rem, 3.2vw, .88rem); font-weight: 700;
+  color: var(--muted); text-decoration: none; text-align: center; white-space: nowrap;
 }
 .course-mode-tabs a.active {
   background: var(--surface); color: var(--text); box-shadow: var(--shadow);
@@ -3187,7 +3187,7 @@ section.run-review > h2, .run-review-source > h2 { font-size: 1.1rem; }
 .lesson-stat-card span { font-size: .8rem; color: var(--muted); }
 
 /* Wave 3 mockups: 12-Words, 20-Errors */
-.dictionary-stats { margin-block: 0 1rem; }
+.dictionary-stats { margin-block: .75rem 1rem; }
 .mistakes-hero-card { display: grid; gap: .45rem; margin-bottom: 1rem; }
 .mistakes-hero-card strong { font-size: 1.15rem; color: var(--primary-dark); }
 .mistakes-hero-card p { margin: 0; font-size: .9rem; }
