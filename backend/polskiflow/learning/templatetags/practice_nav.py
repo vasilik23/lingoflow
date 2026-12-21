@@ -29,9 +29,8 @@ def practice_tabs(context, active, course=""):
         reviews = reverse("italian-phrase-review")
     else:
         reviews = hub + "?view=reviews#daily-review"
-    show_words = has_word_decks_for_request(request, code) if request else True
     return {
         "trainers": trainers, "reviews": reviews,
-        "show_words": show_words,
+        "show_words": False,
         "show_exam": code == "pl", "active": active,
     }

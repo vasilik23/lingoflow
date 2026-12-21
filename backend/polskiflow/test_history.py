@@ -193,7 +193,8 @@ class LearningHistoryViewTests(TestCase):
     @patch("polskiflow.history_views.load_writing_attempts", return_value=[])
     def test_exam_links_open_only_the_exam_panel_and_keep_the_period(self, writing, runs, history, _progress):
         initial = self.client.get("/history/")
-        for name in ("journal", "stats", "week", "exam"):
+        self.assertContains(initial, 'data-history-panel="week" open>')
+        for name in ("journal", "stats", "exam"):
             self.assertContains(initial, f'data-history-panel="{name}">')
         response = self.client.get("/history/?view=exam&period=7")
         self.assertContains(response, 'data-history-panel="exam" open>')
