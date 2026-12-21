@@ -7,7 +7,7 @@
   {% if lesson.question.audio or lesson.question.parts %}<link rel="stylesheet" href="{% static 'polskiflow/package-drills.css' %}?shell={{ pwa_shell_version }}">{% endif %}
 {% endblock %}
 {% block title %}{{ course.localized_title }} · LingoFlow{% endblock %}
-{% block toolbar_title %}{% if surface == 'progress' or surface == 'reading' %}{{ block.super }}{% else %}<h1>{% if surface == 'today' %}{% translate "Сегодня" %}{% elif surface == 'practice' %}{% translate "Практика" %}{% else %}{% translate "Курс" %}{% endif %}</h1>{% endif %}{% endblock %}
+{% block toolbar_title %}{% if surface == 'reading' %}{{ block.super }}{% elif surface == 'progress' %}<h1>{% translate "Прогресс и история" %}</h1>{% else %}<h1>{% if surface == 'today' %}{% translate "Сегодня" %}{% elif surface == 'practice' %}{% translate "Практика" %}{% else %}{% translate "Курс" %}{% endif %}</h1>{% endif %}{% endblock %}
 {% block content %}
 {% if learning_funnel_enabled and pilot and not unavailable and request.method == 'GET' %}
   {% if surface == 'today' %}<span hidden data-learning-event="today_open" data-learning-language="{{ course.id }}"></span>
@@ -26,7 +26,6 @@
       <header class="lesson-header"><a class="back-button" href="{{ topic_back_url }}" aria-label="{{ topic_copy.back }}">{% include 'components/icon.html' with name='back' %}</a></header>
     {% endif %}
   {% endif %}
-  {% if surface == "progress" %}{% include "partials/account_progress_header.html" %}{% endif %}
   {% if pilot and surface == "today" and study_mode.selected.code == course.id %}{% include "partials/today_course_header.html" with level=course.level %}{% endif %}
   {% if surface == "reading" %}
     {% translate "Чтение" as reading_title %}
@@ -36,7 +35,7 @@
     {% if completed_count %}{% firstof pilot.resume as resume_action %}{% else %}{% firstof pilot.start as resume_action %}{% endif %}
     {% include "partials/course_resume_card.html" with heading_id="italian-learn-next-title" lesson_title=next_lesson.title qualifier=display_level|default:course.level action=resume_action destination=next_lesson.url only %}
   {% endif %}
-  <section class="card lesson-workspace{% if surface == "today" %} today-focus-card{% endif %}">
+  <section class="card lesson-workspace{% if surface == "today" %} today-focus-card{% elif surface == "progress" %} compact-history-overview{% endif %}">
     <p class="eyebrow">{% if pilot %}{{ pilot.badge }}{% if lesson %} · {{ pilot.title }}{% endif %}{% else %}{{ course.localized_title }} · {% firstof lesson.level display_level course.level %}{% endif %}</p>
     {% if pilot and not lesson %}
       {% if surface != "practice" and surface != "reading" %}
@@ -44,6 +43,14 @@
         <p class="muted">{{ pilot.note }}</p>
       {% endif %}
       {% if not unavailable and surface != "practice" and surface != "reading" %}
+        {% if surface == "progress" %}
+          <div class="compact-history-meter">
+            <div class="profile-progress" role="progressbar" aria-label="{{ pilot.title }}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ progress_percent }}">
+              <span style="--value: {{ progress_percent }}%"></span>
+            </div>
+            <strong aria-hidden="true">{{ progress_percent }}%</strong>
+          </div>
+        {% endif %}
         <p>{{ pilot.progress }}: {{ completed_count }} / {{ activity_count }}</p>
         {% if surface == "progress" and topic_copy %}<p class="muted">{{ topic_copy.progress }}</p>{% endif %}
         {% if next_lesson and surface != "progress" and surface != "learn" %}
@@ -210,7 +217,11 @@
         <section class="package-course-tasks" aria-labelledby="package-course-tasks-title">
           <h3 id="package-course-tasks-title">{{ pilot.tasks }}</h3>
         {% endif %}
-        {% if surface == "progress" %}<section class="history-journal" aria-labelledby="italian-journal-title"><h2 id="italian-journal-title">{% translate "Завершённые занятия" %}</h2>{% endif %}
+        {% if surface == "progress" %}
+          <details class="exercise-support compact-history-panel" data-history-panel="journal" open>
+            <summary>{% include "components/icon.html" with name="book" %}<strong>{% translate "Завершённые занятия" %}</strong>{% include "components/icon.html" with name="chevron" %}</summary>
+            <section class="compact-history-body history-journal" id="italian-journal-title" aria-label="{% translate 'Завершённые занятия' %}">
+        {% endif %}
         <div class="study-level-cards package-course-task-list">
           {% for activity in activities %}
             <a class="task-card study-row" href="{{ activity.url }}">
@@ -222,7 +233,7 @@
             {% if surface == "progress" %}<p class="muted">{{ pilot.progress_empty }}</p>{% endif %}
           {% endfor %}
         </div>
-        {% if surface == "practice" %}</details>{% elif surface == "learn" or surface == "progress" %}</section>{% endif %}
+        {% if surface == "practice" %}</details>{% elif surface == "learn" %}</section>{% elif surface == "progress" %}</section></details>{% endif %}
       {% elif level_groups %}
         {% for group in level_groups %}
           <section aria-labelledby="package-level-{{ group.level }}" data-package-level="{{ group.level }}">
@@ -243,7 +254,7 @@
       {% endif %}
     {% endif %}
   </section>
-  {% if pilot and surface != "practice" and surface != "today" %}
+  {% if pilot and surface != "practice" and surface != "today" and surface != "progress" %}
     <div class="study-phrase-parts">
       {% if lesson %}<a class="compact-button secondary" href="{% url 'italian-pilot-home' %}">{{ pilot.home }}</a>{% endif %}
       <a class="compact-button secondary" href="{% url 'profile' %}">{% translate "К профилю" %}</a>
