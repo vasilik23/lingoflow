@@ -122,3 +122,22 @@ class PracticeDrillsTests(TestCase):
                 self.assertContains(res, "data-practice-shadowing-link")
                 self.assertContains(res, pairs_label)
                 self.assertContains(res, shadow_label)
+
+    def test_polish_b2_c1_c2_pairs_and_shadowing_work_with_audio(self):
+        for level in ("B2", "C1", "C2"):
+            with self.subTest(level=level), self._login("pl"), patch(
+                "polskiflow.practice_drills.load_profile_level", return_value=level
+            ):
+                pairs_res = self.client.get(reverse("practice-pairs"))
+                self.assertEqual(pairs_res.status_code, 200)
+                self.assertEqual(pairs_res.context["level"], level)
+                self.assertEqual(pairs_res.context["total_pairs"], 5)
+                self.assertContains(pairs_res, "data-pairs-game")
+                self.assertContains(pairs_res, "https://audio.example.com/polskiflow/audio/flashcards/")
+
+                shadow_res = self.client.get(reverse("practice-shadowing"))
+                self.assertEqual(shadow_res.status_code, 200)
+                self.assertEqual(shadow_res.context["level"], level)
+                self.assertEqual(len(shadow_res.context["items"]), 8)
+                self.assertContains(shadow_res, 'id="shadowing-items-data" type="application/json"')
+                self.assertContains(shadow_res, "https://audio.example.com/polskiflow/audio/flashcards/")
