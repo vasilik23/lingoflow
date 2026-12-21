@@ -15,11 +15,6 @@
       {% if scope_note %}<p class="muted" data-word-scope>{{ scope_note }}</p>{% endif %}
       {% if daily_scope %}<p class="muted" data-word-daily-scope>{{ daily_scope }}</p>{% endif %}
     </header>
-    <nav class="practice-section-nav" aria-label="{{ labels.title }}">
-      <a href="{{ cards_url }}">{{ labels.flashcards }}</a>
-      <a href="{{ choose_url }}"{% if not writing %} aria-current="page"{% endif %}>{{ labels.listening }}</a>
-      <a href="{{ write_url }}"{% if writing %} aria-current="page"{% endif %}>{{ labels.type }}</a>
-    </nav>
     {% if finished %}
       <h3 data-word-listen-complete>{% if batch %}{{ listen.round_complete }}{% else %}{{ labels.complete }}{% endif %}</h3>
       {% if round_score_label %}<p data-deck-score>{{ round_score_label }}: <strong>{{ round_score }} / {{ total }}</strong></p>
