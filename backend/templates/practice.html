@@ -5,25 +5,15 @@
 {% block toolbar_title %}<h1 id="practice-title">{% translate "Практика" %}</h1>{% endblock %}
 {% block content %}
 <div class="practice-design">
-  {% if request.GET.view == "reviews" %}{% practice_tabs "reviews" "pl" %}{% else %}{% practice_tabs "skills" "pl" %}{% endif %}
-  {% if recommendation and request.GET.view != "reviews" %}<section class="card polish-practice-focus" aria-labelledby="polish-practice-focus-title">
+  {% practice_tabs "skills" "pl" %}
+  {% if recommendation %}<section class="card polish-practice-focus" aria-labelledby="polish-practice-focus-title">
     <h2 id="polish-practice-focus-title">{% translate "Рекомендация" %}</h2>
       <a class="primary-button" data-polish-practice-focus href="{{ recommendation.href }}">
         <span>{{ recommendation.title|ui_text }}</span> {% include 'components/icon.html' with name='arrow' %}
       </a>
   </section>{% endif %}
 
-  {% if request.GET.view == "reviews" %}<section id="daily-review" aria-label="{% translate 'Повторить' %}">
-    <div class="practice-quick-links">
-      <a class="practice-tile" href="{% url 'mistake-notebook' %}">
-        <span class="practice-tile-icon" aria-hidden="true">{% include 'components/icon.html' with name='repeat' %}</span>
-        <strong>{% translate "Работа над ошибками" %}</strong>{% if polish_mistake_count %}<span class="practice-tile-count">{{ polish_mistake_count|ui_text }}</span>{% endif %}
-        <span class="practice-tile-direction" aria-hidden="true">{% include 'components/icon.html' with name='chevron' %}</span>
-      </a>
-    </div>
-  </section>{% endif %}
-
-  {% if request.GET.view != "reviews" %}<nav class="practice-quick-links" aria-label="{% translate 'Тренажёры' %}">
+  <nav class="practice-quick-links" aria-label="{% translate 'Тренажёры' %}">
       <a class="practice-tile" href="{% url 'reading-library' %}">
         <span class="practice-tile-icon" aria-hidden="true">{% include 'components/icon.html' with name='reading' %}</span>
         <strong>{% translate "Чтение" %}</strong>
@@ -49,7 +39,12 @@
         <strong>{% translate "Карта навыков" %}</strong>
         <span class="practice-tile-direction" aria-hidden="true">{% include 'components/icon.html' with name='chevron' %}</span>
       </a>
-  </nav>{% endif %}
+      <a class="practice-tile" href="{% url 'mistake-notebook' %}">
+        <span class="practice-tile-icon" aria-hidden="true">{% include 'components/icon.html' with name='repeat' %}</span>
+        <strong>{% translate "Работа над ошибками" %}</strong>{% if polish_mistake_count %}<span class="practice-tile-count">{{ polish_mistake_count|ui_text }}</span>{% endif %}
+        <span class="practice-tile-direction" aria-hidden="true">{% include 'components/icon.html' with name='chevron' %}</span>
+      </a>
+  </nav>
   {% if polish_exam_goal_error %}<p role="alert" class="error">{% translate "Не удалось сохранить настройки. Попробуй ещё раз." %}</p>{% endif %}
 </div>
 {% endblock %}

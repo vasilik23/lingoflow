@@ -32,5 +32,6 @@ def practice_tabs(context, active, course=""):
     return {
         "trainers": trainers, "reviews": reviews,
         "show_words": False,
+        "show_reviews": code != "pl",
         "show_exam": code == "pl", "active": active,
     }
