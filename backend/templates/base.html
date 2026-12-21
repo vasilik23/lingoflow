@@ -165,7 +165,8 @@
           const back = event.target.closest?.("a.back-button");
           if (!back || !document.referrer || window.history.length <= 1) return;
           try {
-            if (new URL(document.referrer).origin === window.location.origin) {
+            const referrerUrl = new URL(document.referrer);
+            if (referrerUrl.origin === window.location.origin && referrerUrl.pathname !== window.location.pathname) {
               event.preventDefault();
               window.history.back();
             }

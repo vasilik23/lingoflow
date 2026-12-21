@@ -2,10 +2,6 @@
 .privacy-page .reading-copy dd { margin-inline-start: 1rem; }
 .privacy-title-row { display: flex; flex-wrap: nowrap; align-items: center; gap: .65rem; margin-bottom: .55rem; }
 .privacy-title-row h1 { margin: 0; min-width: 0; }
-.privacy-back-icon { display: inline-flex; align-items: center; justify-content: center; width: 2.25rem; height: 2.25rem; flex-shrink: 0; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--text); text-decoration: none; }
-.privacy-back-icon:hover { background: var(--surface-soft); }
-.privacy-back-icon:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
-.privacy-back-icon .ui-icon { width: 1.1rem; height: 1.1rem; }
 @media (max-width: 560px) {
   .privacy-page .theme-control-guest {
     position: static;

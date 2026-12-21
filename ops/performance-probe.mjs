@@ -6,9 +6,9 @@ import {dirname, resolve, relative} from 'node:path';
 import {fileURLToPath} from 'node:url';
 
 export const ORIGIN = 'https://lingoflow-learn.vercel.app';
-const ROUTES = Object.freeze({intro: '/start/', login: '/login/', sources: '/sources/',
+const ROUTES = Object.freeze({register: '/register/', login: '/login/', sources: '/sources/',
   today: '/', course: '/course/', reading: '/reading/'});
-const PUBLIC = ['intro', 'login', 'sources'];
+const PUBLIC = ['register', 'login', 'sources'];
 const AUTHENTICATED = ['today', 'course', 'reading'];
 const fail = () => { throw new Error('Invalid performance evidence'); };
 const exact = (value, keys) => {

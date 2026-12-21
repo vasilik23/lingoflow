@@ -4,8 +4,6 @@ from urllib.parse import urlencode
 from django import template
 from django.urls import reverse
 
-from polskiflow.word_deck_views import has_word_decks_for_request
-
 register = template.Library()
 
 
