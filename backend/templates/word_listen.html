@@ -8,6 +8,7 @@
 {% block toolbar_title %}<h1>{{ labels.title }}</h1>{% endblock %}
 {% block content %}
 <div class="lesson-shell word-decks" data-word-language="{{ word_language }}">
+  <header class="lesson-header"><a class="back-button" href="{{ catalog_url }}" aria-label="{{ labels.catalog }}">{% include 'components/icon.html' with name='back' %}</a></header>
   <section class="card lesson-workspace word-deck-card">
     <header class="word-deck-header">
       <p class="eyebrow">{{ course_name }} · {{ selected_level }}</p>
@@ -92,9 +93,10 @@
       {% endif %}
     {% endif %}
   </section>
-  <div class="word-deck-actions">
-    {% if from_today and not finished %}<a class="compact-button secondary" href="{% url 'home' %}">{{ listen.today }}</a>{% endif %}
-    <a class="compact-button secondary" href="{{ catalog_url }}">{{ labels.catalog }}</a>
-  </div>
+  {% if from_today and not finished %}
+    <div class="word-deck-actions">
+      <a class="compact-button secondary" href="{% url 'home' %}">{{ listen.today }}</a>
+    </div>
+  {% endif %}
 </div>
 {% endblock %}

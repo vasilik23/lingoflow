@@ -10,6 +10,7 @@
 {% if not deck_title %}{% include "partials/words_mode_tabs.html" with active="decks" %}{% endif %}
 <div class="lesson-shell word-decks" data-word-language="{{ word_language }}">
   {% if deck_title %}
+    <header class="lesson-header"><a class="back-button" href="{{ catalog_url }}" aria-label="{{ labels.catalog }}">{% include 'components/icon.html' with name='back' %}</a></header>
     <section class="card lesson-workspace word-deck-card">
       <header class="word-deck-header">
         <p class="eyebrow">{{ course_name }} · {{ selected_level }}</p>
@@ -33,7 +34,6 @@
         </div>
       {% endif %}
     </section>
-    <div><a class="compact-button secondary" href="{{ catalog_url }}">{{ labels.catalog }}</a></div>
   {% else %}
     <section class="word-decks-section" aria-labelledby="word-topics-title">
       <div class="word-decks-section-head">
