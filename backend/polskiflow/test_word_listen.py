@@ -42,8 +42,8 @@ class WordListenTests(TestCase):
         for course in COURSE_COLUMNS:
             self.signin(course)
             url = reverse("word-listen", args=(course, "a1", "food"))
-            self.assertContains(self.client.get(reverse("word-deck", args=(course, "a1", "food"))),
-                                f'href="{url}"')
+            self.assertNotContains(self.client.get(reverse("word-deck", args=(course, "a1", "food"))),
+                                   'class="practice-section-nav"')
             first = self.client.get(url, {"from": "today"})
             self.assertContains(first, 'src="data:audio/mpeg;base64,')
             self.assertContains(first, 'name="answer"', count=4)
@@ -181,8 +181,7 @@ class WordListenTests(TestCase):
                 self.assertContains(first, 'src="data:audio/mpeg;base64,')
                 self.assertContains(first, f'id="word-translation" lang="{target}"')
                 self.assertNotContains(first, 'name="answer"')
-                self.assertContains(self.client.get(reverse("word-deck", args=(course, "a1", "food"))),
-                                    f'href="{path}?mode=write"')
+                self.assertNotContains(first, 'class="practice-section-nav"')
                 right = self.client.post(link, {"translation": answer, "intent": "check"})
                 self.assertTrue(right.context["correct"])
                 self.assertIn("no-store", right["Cache-Control"])
