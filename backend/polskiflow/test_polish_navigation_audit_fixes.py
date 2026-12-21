@@ -98,7 +98,7 @@ class PolishNavigationAuditTests(TestCase):
             ):
                 response = self.client.get("/practice/")
                 self.assertContains(response, 'class="nav-link ', count=5)
-                self.assertContains(response, "data-word-decks-link", count=1)
+                self.assertNotContains(response, "data-word-decks-link")
                 self.assertContains(response, 'aria-current="page" data-practice-tab="skills"')
                 self.assertContains(response, 'href="/practice/?view=reviews#daily-review"')
                 html = response.content.decode()

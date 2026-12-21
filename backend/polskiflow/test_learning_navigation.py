@@ -42,7 +42,7 @@ class LearningNavigationTests(TestCase):
                                 self.assertIn(f'href="{href}"', html)
                         elif path == '/dictionary/':
                             self.assertIn('words-mode-tabs', html)
-                            for href in ('/practice/words/', '/dictionary/', '/mistakes/'):
+                            for href in ('/practice/words/', '/dictionary/'):
                                 self.assertIn(f'href="{href}"', html)
                         elif path == '/reading/':
                             self.assertIn('class="back-button"', html)

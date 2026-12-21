@@ -66,7 +66,7 @@
     </div>
   </details>
   {% if weekly_review.available %}
-    <details class="exercise-support compact-history-panel" data-history-panel="week">
+    <details class="exercise-support compact-history-panel" data-history-panel="week"{% if history_open_panel == "week" or not history_open_panel %} open{% endif %}>
       <summary>{% include "components/icon.html" with name="calendar" %}<strong>{% translate "Итог недели" %}</strong>{% include "components/icon.html" with name="chevron" %}</summary>
       <section class="compact-history-body weekly-review" id="weekly-review-title" tabindex="-1" aria-label="{% translate "Итог недели" %}">
       <div class="weekly-review-summary">

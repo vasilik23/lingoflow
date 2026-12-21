@@ -221,7 +221,7 @@ class StudyModeTests(TestCase):
             self.assertContains(practice, 'id="spanish-interactive"')
             self.assertContains(practice, 'class="practice-section-nav"')
             self.assertContains(practice, 'aria-current="page" data-practice-tab="skills"')
-            self.assertContains(practice, 'data-word-decks-link', count=1)
+            self.assertNotContains(practice, 'data-word-decks-link')
             self.assertContains(self.client.get(reverse("word-decks")), 'aria-current="page" data-words-tab="decks"')
             reviews = self.client.get(reverse("practice-hub"), {"view": "reviews"})
             self.assertContains(reviews, 'aria-current="page" data-practice-tab="reviews"')
