@@ -174,3 +174,45 @@
   margin: 0;
   font-size: .88rem;
 }
+
+.word-topic-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+}
+
+.word-topic-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  min-block-size: 40px;
+  padding: .45rem .85rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: inherit;
+  text-decoration: none;
+  font-size: .92rem;
+  font-weight: 600;
+}
+
+.word-topic-chip.active {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+  color: var(--primary-ink, inherit);
+}
+
+.word-topic-count {
+  font-size: .8rem;
+  opacity: .75;
+}
+
+.word-topic-prompt {
+  margin: 0;
+  padding: .9rem 1rem;
+  border: 1px dashed var(--line);
+  border-radius: .95rem;
+  background: var(--surface-soft);
+  color: var(--muted, inherit);
+  font-size: .92rem;
+}

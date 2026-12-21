@@ -17,19 +17,19 @@ _COPY = {
     "ru": ("Карточки слов", "Выбери тему. Здесь только слова, без уроков и тестов.",
            "Уровень колоды", "слов", "Показать значение", "Назад", "Следующее слово", "Завершить",
            "Колода пройдена", "Повторить колоду", "К колодам", "К практике", "Карточка", "На слух", "Карточки", "Написать",
-           "Темы карточек", "Отдельные упражнения"),
+           "Темы карточек", "Отдельные упражнения", "Тренировки", "Тема", "Выбери тему выше, чтобы открыть тренировки по ней."),
     "pl": ("Fiszki ze słowami", "Wybierz temat. Tu są tylko słowa, bez lekcji i testów.",
            "Poziom zestawu", "słów", "Pokaż znaczenie", "Wstecz", "Następne słowo", "Zakończ",
            "Zestaw ukończony", "Powtórz zestaw", "Wróć do zestawów", "Wróć do ćwiczeń", "Fiszka", "Na słuch", "Fiszki", "Wpisz",
-           "Tematy fiszek", "Dodatkowe ćwiczenia"),
+           "Tematy fiszek", "Dodatkowe ćwiczenia", "Ćwiczenia", "Temat", "Wybierz temat powyżej, aby rozpocząć ćwiczenia."),
     "en": ("Word flashcards", "Choose a topic. Just vocabulary, no lessons or tests.",
            "Deck level", "words", "Show meaning", "Back", "Next word", "Finish",
            "Deck complete", "Repeat deck", "Back to decks", "Back to practice", "Card", "Listening", "Flashcards", "Type it",
-           "Topic decks", "Word exercises"),
+           "Topic decks", "Word exercises", "Exercises", "Topic", "Choose a topic above to start training."),
 }
 _KEYS = ("title", "intro", "level", "words", "reveal", "previous", "next", "finish", "complete",
          "restart", "catalog", "practice", "card", "listening", "flashcards", "type",
-         "topics_heading", "drills_heading")
+         "topics_heading", "drills_heading", "trainings_heading", "topic_label", "choose_topic_hint")
 
 
 _ITALIAN_SUPPLEMENTAL = {
@@ -104,12 +104,34 @@ def word_decks(request):
     course, locale, index, context = _context(request)
     level = active_deck_level(request, course)
     deck_level = level if level in DECKS else "b1"
+    level_decks = DECKS[deck_level]
+    requested_topic = request.GET.get("topic", "").strip()
+    selected_topic = requested_topic if requested_topic in level_decks else ""
+    selected_trainings = None
+    if selected_topic:
+        listen_url = reverse("word-listen", args=(course, deck_level, selected_topic))
+        selected_trainings = {
+            "topic_title": level_decks[selected_topic][0][index],
+            "deck_url": _url(course, deck_level, selected_topic),
+            "listen_url": listen_url,
+            "write_url": f"{listen_url}?mode=write",
+        }
     context.update(
         selected_level=deck_level.upper(), scope_note=_scope_note(course, level, locale),
         show_word_drills=course == "pl",
         drill_copy=drill_copy(),
-        decks=[{"title": titles[index], "count": len(words), "url": _url(course, deck_level, topic)}
-               for topic, (titles, words) in DECKS[deck_level].items()],
+        topics=[
+            {
+                "slug": topic,
+                "title": titles[index],
+                "count": len(words),
+                "href": f"?topic={topic}",
+                "active": topic == selected_topic,
+            }
+            for topic, (titles, words) in level_decks.items()
+        ],
+        selected_topic=selected_topic,
+        selected_trainings=selected_trainings,
     )
     return render(request, "word_decks.html", context)
 
