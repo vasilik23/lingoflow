@@ -19,10 +19,28 @@
     </div>
     {% if study_choice.error %}<p role="alert" class="form-error">{{ study_choice.error }}</p>{% endif %}
     <div>{% include "partials/study_language_select.html" %}</div>
+    <label data-course-level-field="pl"{% if study_choice.selected != "pl" %} hidden{% endif %}>
+      <span>{% translate "Уровень курса" %}</span>
+      <select id="profile-course-level" name="level">
+        {% for level in profile_levels %}
+          <option value="{{ level }}"{% if selected_course_level == level %} selected{% endif %}>{{ level }}</option>
+        {% endfor %}
+      </select>
+    </label>
     {% if study_choice.italian_available %}
       <p class="muted" id="italian-selection-scope">{{ study_choice.copy.italian_browser_hint }}</p>
     {% endif %}
     <button type="submit">{% if italian_first_start %}{% translate "Начать занятия" %}{% else %}{{ study_choice.copy.save }}{% endif %}</button>
   </form>
 </div>
+<script>
+  (function () {
+    const langSelect = document.querySelector('select[name="study_language"]');
+    const levelWrap = document.querySelector('[data-course-level-field="pl"]');
+    if (!langSelect || !levelWrap) return;
+    function sync() { levelWrap.hidden = langSelect.value !== "pl"; }
+    langSelect.addEventListener("change", sync);
+    sync();
+  }());
+</script>
 {% endblock %}
