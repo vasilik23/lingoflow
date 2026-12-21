@@ -1445,7 +1445,7 @@ def profile(request: HttpRequest, section: str = "profile") -> HttpResponse:
     elif not security_error and request.method == "POST" and (form_action == "profile" or section == "profile"):
         profile_form = {
             "display_name": request.POST.get("display_name", dashboard.display_name).strip(),
-            "level": request.POST.get("level", "").upper(),
+            "level": request.POST.get("level", dashboard.level).upper(),
             "daily_goal_lessons": request.POST.get("daily_goal_lessons", str(dashboard.daily_goal_lessons)),
             "daily_goal_minutes": request.POST.get("daily_goal_minutes", str(dashboard.daily_goal_minutes)),
         }

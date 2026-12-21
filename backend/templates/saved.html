@@ -3,6 +3,7 @@
 {% block title %}{% translate "Сохранённое · LingoFlow" %}{% endblock %}
 {% block content %}
 <div class="materials-screen">
+  {% include "partials/course_mode_tabs.html" with active="saved" %}
   {% translate "Сохранённое" as page_title %}
   {% include "partials/practice_screen_header.html" with title=page_title icon="bookmark" only %}
   {% include "partials/saved_mode_tabs.html" with active="all" %}
