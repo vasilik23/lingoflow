@@ -100,22 +100,15 @@ class PolishNavigationAuditTests(TestCase):
                 self.assertContains(response, 'class="nav-link ', count=5)
                 self.assertNotContains(response, "data-word-decks-link")
                 self.assertContains(response, 'aria-current="page" data-practice-tab="skills"')
-                self.assertContains(response, 'href="/practice/?view=reviews#daily-review"')
+                self.assertNotContains(response, 'data-practice-tab="reviews"')
                 html = response.content.decode()
                 if recommendation:
                     self.assertLess(html.index('id="polish-practice-focus-title"'), html.index('href="/listening/"'))
                     self.assertContains(response, 'data-polish-practice-focus href="/listening/?level=B2"')
                 else:
                     self.assertNotContains(response, "data-polish-practice-focus")
-                self.assertNotContains(response, 'id="daily-review"')
                 self.assertNotContains(response, 'href="/dictionary/practice/?from=practice"')
-                self.assertNotContains(response, 'href="/mistakes/"')
-                review = self.client.get("/practice/?view=reviews")
-                self.assertContains(review, 'aria-current="page" data-practice-tab="reviews"')
-                self.assertContains(review, 'id="daily-review"')
-                self.assertNotContains(review, 'href="/dictionary/practice/?from=practice"')
-                self.assertContains(review, 'href="/mistakes/"', count=1)
-                self.assertNotContains(review, 'href="/listening/"')
+                self.assertContains(response, 'href="/mistakes/"', count=1)
                 self.assertNotContains(response, "data-practice-pairs-link")
                 self.assertNotContains(response, "data-practice-shadowing-link")
                 words = self.client.get("/practice/words/")
@@ -161,7 +154,7 @@ class PolishNavigationAuditTests(TestCase):
             "polskiflow.auth_views.load_mistakes", return_value=queue,
         ), patch("polskiflow.mistake_views.load_mistakes", return_value=queue):
             self.assertContains(self.client.get("/"), "Повторить · 2")
-            practice = self.client.get("/practice/?view=reviews")
+            practice = self.client.get("/practice/")
             self.assertNotContains(practice, "Повторить ·")
             self.assertContains(practice, '<strong>Работа над ошибками</strong><span class="practice-tile-count">1</span>')
             self.assertNotContains(practice, '<strong>Повторение слов</strong>')
@@ -182,7 +175,7 @@ class PolishNavigationAuditTests(TestCase):
             "polskiflow.auth_views.load_mistakes", return_value=[],
         ):
             self.assertContains(self.client.get("/"), "Повторить · 1")
-            self.assertNotContains(self.client.get("/practice/?view=reviews"), '<strong>Повторение слов</strong>')
+            self.assertNotContains(self.client.get("/practice/"), '<strong>Повторение слов</strong>')
             session = self.client.get("/dictionary/practice/")
             self.assertEqual(session.context["total"], 1)
             self.assertEqual(session.context["question"]["id"], "due")
