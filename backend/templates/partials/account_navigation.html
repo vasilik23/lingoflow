@@ -3,4 +3,5 @@
   <a href="{% url 'profile' %}"{% if active == 'profile' %} aria-current="page"{% endif %}>{% include 'components/icon.html' with name='person' %}<span>{% translate "Профиль" %}</span></a>
   <a href="{% url 'system-settings' %}"{% if active == 'settings' %} aria-current="page"{% endif %}>{% include 'components/icon.html' with name='settings' %}<span>{% translate "Настройки" %}</span></a>
   <a href="{% url 'privacy' %}"{% if active == 'privacy' %} aria-current="page"{% endif %}>{% include 'components/icon.html' with name='shield' %}<span>{% translate "Приватность" %}</span></a>
+  <a href="{% url 'help-center' %}?from={{ request.path|urlencode }}"{% if active == 'help' %} aria-current="page"{% endif %}>{% include 'components/icon.html' with name='help' %}<span>{% translate "Помощь" %}</span></a>
 </nav>

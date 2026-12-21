@@ -45,7 +45,7 @@ class MulticourseUITests(TestCase):
         self.assertContains(lesson, 'data-spanish-rate="0.72"')
 
     def test_profile_keeps_study_language_and_interface_language_separate(self):
-        for code, name, tabs in (("pl", "Польский", 3), ("es", "Испанский", 3)):
+        for code, name, tabs in (("pl", "Польский", 4), ("es", "Испанский", 4)):
             with self.subTest(code=code):
                 self.sign_in(code)
                 profile = self.client.get(reverse("profile"))

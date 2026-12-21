@@ -21,6 +21,7 @@ class MenuSectionTests(TestCase):
                     self.assertIn(f'href="{path}" aria-current="page"', navigation)
                     for target in paths:
                         self.assertEqual(navigation.count(f'href="{target}"'), 1)
+                    self.assertEqual(navigation.count('href="/help/'), 1)
 
     def setUp(self):
         self.client.cookies[ACCESS_COOKIE] = "access"
@@ -63,12 +64,12 @@ class MenuSectionTests(TestCase):
                     else:
                         self.assertNotContains(response, marker)
         menu = pages["/profile/"].content.decode().split('class="user-menu-popover">', 1)[1].split('</details>', 1)[0]
-        self.assertEqual(menu.count('class="user-menu-link"'), 4)
+        self.assertEqual(menu.count('class="user-menu-link"'), 3)
         self.assertEqual(menu.count('class="user-menu-action"'), 1)
         self.assertNotIn('<details', menu)
 
     def test_avatar_marks_progress_current_and_keeps_help_separate(self):
-        for path, target in (("/history/", "/history/"), ("/help/?from=/reading/", "/help/?from=/help/")):
+        for path, target in (("/settings/", "/settings/"), ("/help/?from=/reading/", "/help/?from=/help/")):
             with self.subTest(path=path):
                 page = self.client.get(path)
                 menu = page.content.decode().split('class="user-menu-popover">', 1)[1].split('</details>', 1)[0]
