@@ -116,10 +116,11 @@ class PolishNavigationAuditTests(TestCase):
                 self.assertNotContains(review, 'href="/dictionary/practice/?from=practice"')
                 self.assertContains(review, 'href="/mistakes/"', count=1)
                 self.assertNotContains(review, 'href="/listening/"')
-                more = html.split('<details class="exercise-support polish-practice-tools">', 1)[1].split("</details>", 1)[0]
-                self.assertIn("data-practice-pairs-link", more)
-                self.assertIn("data-practice-shadowing-link", more)
-                self.assertNotIn('href="/listening/"', more)
+                self.assertNotContains(response, "data-practice-pairs-link")
+                self.assertNotContains(response, "data-practice-shadowing-link")
+                words = self.client.get("/practice/words/")
+                self.assertContains(words, "data-practice-pairs-link", count=1)
+                self.assertContains(words, "data-practice-shadowing-link", count=1)
 
     def test_daily_repeat_shows_the_combined_count_only_when_available(self):
         question = Question.objects.get(lesson_id="bio-reading-check", position=0)

@@ -44,33 +44,12 @@
         <strong>{% translate "Говорение" %}</strong>
         <span class="practice-tile-direction" aria-hidden="true">{% include 'components/icon.html' with name='chevron' %}</span>
       </a>
-  </nav>
-
-  {% get_current_language as practice_locale %}
-  <details class="exercise-support polish-practice-tools">
-    <summary>
-      {% include 'components/icon.html' with name='target' %}
-      <strong>{% if practice_locale == "pl" %}Więcej ćwiczeń{% elif practice_locale == "en" %}More practice tools{% else %}Другие тренажёры{% endif %}</strong>
-      {% include 'components/icon.html' with name='chevron' %}
-    </summary>
-    <div class="practice-quick-links">
-      <a class="practice-tile" href="{% url 'practice-pairs' %}" data-practice-pairs-link>
-        <span class="practice-tile-icon" aria-hidden="true">{% include 'components/icon.html' with name='words' %}</span>
-        <strong>{{ drill_copy.pairs_title }}</strong>
-        <span class="practice-tile-direction" aria-hidden="true">{% include 'components/icon.html' with name='chevron' %}</span>
-      </a>
-      <a class="practice-tile" href="{% url 'practice-shadowing' %}" data-practice-shadowing-link>
-        <span class="practice-tile-icon" aria-hidden="true">{% include 'components/icon.html' with name='audio' %}</span>
-        <strong>{{ drill_copy.shadowing_title }}</strong>
-        <span class="practice-tile-direction" aria-hidden="true">{% include 'components/icon.html' with name='chevron' %}</span>
-      </a>
       <a class="practice-tile" href="{% url 'diagnostic' %}">
         <span class="practice-tile-icon" aria-hidden="true">{% include 'components/icon.html' with name='checklist' %}</span>
         <strong>{% translate "Карта навыков" %}</strong>
         <span class="practice-tile-direction" aria-hidden="true">{% include 'components/icon.html' with name='chevron' %}</span>
       </a>
-    </div>
-  </details>{% endif %}
+  </nav>{% endif %}
   {% if polish_exam_goal_error %}<p role="alert" class="error">{% translate "Не удалось сохранить настройки. Попробуй ещё раз." %}</p>{% endif %}
 </div>
 {% endblock %}

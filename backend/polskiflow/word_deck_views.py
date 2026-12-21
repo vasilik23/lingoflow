@@ -7,6 +7,7 @@ from django.views.decorators.cache import never_cache
 from django.views.decorators.http import require_safe
 
 from polskiflow.auth_views import require_browser_user
+from polskiflow.practice_drills import drill_copy
 from polskiflow.progress_store import load_profile_level
 from polskiflow.study_mode import active_web_code
 from polskiflow.word_deck_data import COURSE_COLUMNS, COURSE_LOCALES, COURSE_NAMES, DECKS
@@ -101,6 +102,8 @@ def word_decks(request):
     deck_level = level if level in DECKS else "b1"
     context.update(
         selected_level=deck_level.upper(), scope_note=_scope_note(course, level, locale),
+        show_word_drills=course == "pl",
+        drill_copy=drill_copy(),
         decks=[{"title": titles[index], "count": len(words), "url": _url(course, deck_level, topic)}
                for topic, (titles, words) in DECKS[deck_level].items()],
     )

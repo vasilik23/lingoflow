@@ -108,7 +108,7 @@ class PracticeDrillsTests(TestCase):
             with self._login("pl"), patch("polskiflow.auth_views.load_dashboard_progress") as mock_dash:
                 mock_dash.return_value.level = "A1"
                 mock_dash.return_value.available = True
-                res = self.client.get(reverse("practice-hub"))
+                res = self.client.get(reverse("word-decks"))
                 self.assertEqual(res.status_code, 200)
                 self.assertContains(res, "data-practice-pairs-link")
                 self.assertContains(res, "data-practice-shadowing-link")
