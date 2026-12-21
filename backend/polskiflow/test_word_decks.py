@@ -49,12 +49,19 @@ class WordDeckTests(TestCase):
                         self.assertContains(self.client.get(reverse("practice-hub")), f'href="{self.catalog}"')
                 self.assertRedirects(self.client.get(old_url), self.catalog, fetch_redirect_response=False)
                 url = reverse("word-deck", args=(course, "a1", "home"))
+                listen_url = reverse("word-listen", args=(course, "a1", "home"))
                 with patch("polskiflow.word_deck_views.active_deck_level", return_value="a1"):
                     a1 = self.client.get(self.catalog)
-                    self.assertContains(a1, f'href="{url}"')
+                    self.assertContains(a1, "data-word-topic-prompt")
+                    self.assertContains(a1, 'href="?topic=home"')
                     self.assertContains(a1, "Работа")
                     self.assertNotContains(a1, "Покупки и возврат")
                     self.assertNotContains(a1, 'href="?level=')
+                    a1_selected = self.client.get(f"{self.catalog}?topic=home")
+                    self.assertNotContains(a1_selected, "data-word-topic-prompt")
+                    self.assertContains(a1_selected, f'href="{url}"')
+                    self.assertContains(a1_selected, f'href="{listen_url}"')
+                    self.assertContains(a1_selected, f'href="{listen_url}?mode=write"')
                 with patch("polskiflow.word_deck_views.active_deck_level", return_value="a2"):
                     a2 = self.client.get(self.catalog)
                     self.assertContains(a2, "Покупки и возврат")
@@ -117,7 +124,7 @@ class WordDeckTests(TestCase):
                 with self.subTest(course=course, level=level, topic=topic):
                     url = reverse("word-deck", args=(course, level, topic))
                     with patch("polskiflow.word_deck_views.active_deck_level", return_value=level):
-                        catalog = self.client.get(self.catalog)
+                        catalog = self.client.get(self.catalog, {"topic": topic})
                         self.assertNotContains(catalog, 'href="?level=')
                         self.assertContains(catalog, f'href="{url}"')
                         self.assertContains(catalog, title)
