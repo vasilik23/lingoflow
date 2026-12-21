@@ -17,14 +17,14 @@ class SeoEndpointsAndMetaTests(TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertEqual(response["Content-Type"], "application/xml; charset=utf-8")
         origin = settings.PUBLIC_APP_ORIGIN.rstrip("/")
-        for route in ("login", "register", "public-demo", "spanish-guest-demo", "italian-guest-demo", "privacy", "sources"):
+        for route in ("login", "register", "public-demo", "spanish-guest-demo", "italian-guest-demo", "privacy", "terms", "pricing", "sources"):
             self.assertContains(response, f"<loc>{origin}{reverse(route)}</loc>")
         self.assertNotContains(response, "/account/")
         self.assertNotContains(response, "/api/")
 
     def test_public_pages_include_seo_meta_and_canonical_tags(self):
         origin = settings.PUBLIC_APP_ORIGIN.rstrip("/")
-        for route in ("login", "public-demo"):
+        for route in ("login", "public-demo", "terms", "pricing"):
             with self.subTest(route=route):
                 path = reverse(route)
                 response = self.client.get(path)
@@ -33,3 +33,15 @@ class SeoEndpointsAndMetaTests(TestCase):
                 self.assertContains(response, f'<link rel="canonical" href="{origin}{path}">')
                 self.assertContains(response, '<meta property="og:title" content="LingoFlow">')
                 self.assertContains(response, '<meta name="twitter:card" content="summary">')
+
+    def test_terms_and_pricing_render_across_locales(self):
+        for lang, marker in (("ru", "Vasili Kamisarau"), ("pl", "Regulamin"), ("en", "Directive 2011/83/EU")):
+            with self.subTest(lang=lang):
+                self.client.cookies["django_language"] = lang
+                terms = self.client.get(reverse("terms"))
+                pricing = self.client.get(reverse("pricing"))
+                self.assertEqual(terms.status_code, 200)
+                self.assertEqual(pricing.status_code, 200)
+                self.assertContains(terms, marker)
+                self.assertContains(pricing, "Free")
+                self.assertContains(pricing, "Pro")

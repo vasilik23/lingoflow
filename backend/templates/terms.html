@@ -1,0 +1,33 @@
+{% extends "server_translated_base.html" %}
+{% load static %}
+{% block title %}{{ terms.title }} · LingoFlow{% endblock %}
+{% block toolbar_title %}<h1>{{ terms.title }}</h1>{% endblock %}
+{% block body_class %}privacy-page{% endblock %}
+{% block page_styles %}<link rel="stylesheet" href="{% static 'polskiflow/compact-pages.css' %}?shell={{ pwa_shell_version }}">{% endblock %}
+{% block content %}
+  <header class="content-header">
+    <div>
+      <div class="privacy-title-row">
+        <a class="back-button" href="{% if request.supabase_user %}{% url 'home' %}{% else %}{% url 'register' %}{% endif %}" aria-label="{{ terms.back_label }}">{% include 'components/icon.html' with name='back' %}</a>
+        <h1>{{ terms.title }}</h1>
+      </div>
+      <p class="muted">{{ terms.subtitle }}</p>
+    </div>
+  </header>
+
+  <section class="card reading-copy" aria-labelledby="terms-provider">
+    <h2 id="terms-provider">{{ terms.provider_title }}</h2>
+    <p>{{ terms.provider_body }} <a href="mailto:lingoflow.privacy@gmail.com">lingoflow.privacy@gmail.com</a></p>
+  </section>
+
+  <section class="card reading-copy" aria-labelledby="terms-service">
+    <h2 id="terms-service">{{ terms.service_title }}</h2>
+    <p>{{ terms.service_body }}</p>
+  </section>
+
+  <section class="card reading-copy" aria-labelledby="terms-eu">
+    <h2 id="terms-eu">{{ terms.eu_title }}</h2>
+    <p>{{ terms.eu_body }}</p>
+    <p><a href="{% url 'pricing' %}">{{ terms.pricing_link }}</a> · <a href="{% url 'privacy' %}">{{ terms.privacy_link }}</a></p>
+  </section>
+{% endblock %}
