@@ -43,6 +43,7 @@ from polskiflow.auth import (
 from polskiflow.auth_mail import mail_copy, report_mail_failure
 from polskiflow.b1_mock_store import load_b1_mock_attempts
 from polskiflow.canonical_host import email_callback_url
+from polskiflow.utm import clear_utm_cookie, extract_utm, read_utm_cookie
 from polskiflow.practice_preferences import excluded_practice_topics, persist_practice_topics, set_practice_topics
 from polskiflow.practice_preference_store import save_practice_preferences
 from polskiflow.domain.practice_recommendations import practice_recommendation
@@ -728,7 +729,9 @@ def register_view(request: HttpRequest) -> HttpResponse:
         else:
             try:
                 welcome_login = _signup_confirmation_url(request, destination)
-                options = {"study_language": "pl" if language == ITALIAN_PILOT_ID else language} if study_mode.enabled() else {}
+                options: dict[str, object] = {"study_language": "pl" if language == ITALIAN_PILOT_ID else language} if study_mode.enabled() else {}
+                if utm := (extract_utm(request) or read_utm_cookie(request)):
+                    options["utm"] = utm
                 session = sign_up(
                     email, password, email_redirect_to=welcome_login, **options
                 )
@@ -749,6 +752,7 @@ def register_view(request: HttpRequest) -> HttpResponse:
                         response = redirect("home")
                         select_italian_web(response, session.user)
                     set_auth_cookies(response, session)
+                    clear_utm_cookie(response)
                     return response
     return render(request, "auth/form.html", context)
 

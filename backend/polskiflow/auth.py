@@ -423,10 +423,16 @@ def sign_in(email: str, password: str) -> SupabaseSession:
 def sign_up(
     email: str, password: str, *, email_redirect_to: str | None = None,
     study_language: str | None = None,
+    utm: dict[str, str] | None = None,
 ) -> SupabaseSession | None:
     signup_payload: dict[str, object] = {"email": email, "password": password}
+    user_data: dict[str, object] = {}
     if study_language is not None:
-        signup_payload["data"] = {"lingoflow_study_language": study_language}
+        user_data["lingoflow_study_language"] = study_language
+    if utm:
+        user_data["lingoflow_utm"] = utm
+    if user_data:
+        signup_payload["data"] = user_data
     if email_redirect_to:
         signup_payload["options"] = {"email_redirect_to": email_redirect_to}
     payload = _auth_request("/auth/v1/signup", signup_payload)

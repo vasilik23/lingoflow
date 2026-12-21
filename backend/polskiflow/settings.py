@@ -46,6 +46,7 @@ MIDDLEWARE = [
     "polskiflow.beta_metrics.BetaMetricsMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",
     "polskiflow.locale_middleware.InterfaceLocaleMiddleware",
+    "polskiflow.utm.UtmAttributionMiddleware",
     "django.middleware.common.CommonMiddleware",
     "polskiflow.ai_speaking.SpeechUploadMiddleware",
     "django.middleware.csrf.CsrfViewMiddleware",
