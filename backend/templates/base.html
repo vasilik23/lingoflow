@@ -43,6 +43,14 @@
     <script src="{% static 'polskiflow/audio-session.js' %}?shell={{ pwa_shell_version }}" defer></script>
     <script src="{% static 'polskiflow/sound-feedback.js' %}?shell={{ pwa_shell_version }}" defer></script>
     <title>{% block title %}LingoFlow{% endblock %}</title>
+    <meta name="description" content="{% block meta_description %}{% translate 'LingoFlow — ежедневное изучение польского, испанского и итальянского: план на сегодня, чтение с озвучкой, карточки слов и практика.' %}{% endblock %}">
+    {% if public_app_origin and request.path %}<link rel="canonical" href="{{ public_app_origin }}{{ request.path }}">{% endif %}
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="LingoFlow">
+    <meta property="og:title" content="{% block og_title %}LingoFlow{% endblock %}">
+    <meta property="og:description" content="{% block og_description %}{% translate 'Ежедневное изучение польского, испанского и итальянского: план на сегодня, чтение с озвучкой и интерактивная практика.' %}{% endblock %}">
+    {% if public_app_origin and request.path %}<meta property="og:url" content="{{ public_app_origin }}{{ request.path }}">{% endif %}
+    <meta name="twitter:card" content="summary">
     <link rel="icon" href="{% static 'polskiflow/favicon.svg' %}?shell={{ pwa_shell_version }}" type="image/svg+xml">
     <link rel="manifest" href="{% url 'web-app-manifest' %}?language={{ LANGUAGE_CODE }}">
   </head>

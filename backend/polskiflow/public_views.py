@@ -1,12 +1,13 @@
 """Public introduction and session-free, read-only course mini-lessons."""
 from urllib.parse import urlencode
+from xml.sax.saxutils import escape
 
 from django.conf import settings
 from django.core import signing
-from django.http import Http404
+from django.http import Http404, HttpResponse
 from django.shortcuts import redirect, render
 from django.urls import reverse
-from django.views.decorators.http import require_http_methods
+from django.views.decorators.http import require_http_methods, require_safe
 from django.views.i18n import set_language
 
 from polskiflow.content import lesson_navigation
@@ -138,3 +139,52 @@ def public_demo(request):
                 context["trial_next"] = trial_next(locale, level)
         context['step'] = step
     return _private(render(request, 'public_demo.html', context, status=status))
+
+
+_SITEMAP_ROUTE_NAMES = (
+    "login",
+    "register",
+    "public-demo",
+    "spanish-guest-demo",
+    "italian-guest-demo",
+    "privacy",
+    "sources",
+)
+
+
+@require_safe
+def robots_txt(_request):
+    origin = settings.PUBLIC_APP_ORIGIN.rstrip("/")
+    lines = [
+        "User-agent: *",
+        "Allow: /",
+        "Disallow: /account/",
+        "Disallow: /profile/",
+        "Disallow: /api/",
+        "Disallow: /practice/",
+        "Disallow: /learn/",
+        "Disallow: /course/",
+        "Disallow: /history/",
+        "Disallow: /progress/",
+        "Disallow: /mistakes/",
+        "Disallow: /dictionary/",
+        "Disallow: /search/",
+        f"Sitemap: {origin}/sitemap.xml",
+    ]
+    return HttpResponse("\n".join(lines) + "\n", content_type="text/plain; charset=utf-8")
+
+
+@require_safe
+def sitemap_xml(_request):
+    origin = settings.PUBLIC_APP_ORIGIN.rstrip("/")
+    urls = "\n".join(
+        f"  <url><loc>{escape(origin + reverse(name))}</loc></url>"
+        for name in _SITEMAP_ROUTE_NAMES
+    )
+    body = (
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        f"{urls}\n"
+        "</urlset>\n"
+    )
+    return HttpResponse(body, content_type="application/xml; charset=utf-8")

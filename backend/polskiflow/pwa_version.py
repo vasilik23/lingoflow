@@ -4,6 +4,8 @@ import hashlib
 import os
 from pathlib import Path
 
+from django.conf import settings
+
 
 def build_shell_version(release_id: str, assets: tuple[bytes, ...] = ()) -> str:
     digest = hashlib.sha256()
@@ -54,4 +56,7 @@ PWA_SHELL_VERSION = current_shell_version()
 
 
 def pwa_shell_context(_request):
-    return {"pwa_shell_version": PWA_SHELL_VERSION}
+    return {
+        "pwa_shell_version": PWA_SHELL_VERSION,
+        "public_app_origin": settings.PUBLIC_APP_ORIGIN.rstrip("/"),
+    }
