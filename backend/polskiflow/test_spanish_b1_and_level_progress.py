@@ -34,6 +34,10 @@ class SpanishB1AndLevelProgressTests(TestCase):
                 "b1-rental-contract",
                 "b1-project-deadline",
                 "b1-travel-insurance",
+                "b1-bank-mortgage",
+                "b1-doctor-specialist",
+                "b1-car-rental",
+                "b1-volunteer-community",
             ):
                 with self.subTest(lesson_id=lesson_id):
                     lesson = BY_ID[lesson_id]
@@ -61,6 +65,10 @@ class SpanishB1AndLevelProgressTests(TestCase):
                 "b2-team-conflict",
                 "b2-customer-escalation",
                 "b2-sustainability-report",
+                "b2-ai-ethics",
+                "b2-urban-mobility",
+                "b2-consumer-rights",
+                "b2-career-feedback",
             ):
                 with self.subTest(lesson_id=lesson_id):
                     lesson = BY_ID[lesson_id]
