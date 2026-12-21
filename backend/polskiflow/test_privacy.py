@@ -37,7 +37,7 @@ class PrivacyPageTests(SimpleTestCase):
 
     def test_guest_privacy_shows_back_link_to_register(self):
         response = self.client.get("/privacy/")
-        self.assertContains(response, 'class="privacy-back-icon" href="/register/"')
+        self.assertContains(response, 'class="back-button" href="/register/"')
         self.assertEqual(response["Cache-Control"], "private, no-store")
 
     @override_settings(

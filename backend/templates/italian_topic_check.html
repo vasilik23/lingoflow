@@ -8,6 +8,7 @@
 {% block toolbar_title %}<h1>{{ labels.title }}</h1>{% endblock %}
 {% block content %}
 <div class="lesson-shell" data-course-id="it-pilot">
+  <header class="lesson-header"><a class="back-button" href="{% url 'practice-hub' %}" aria-label="{{ labels.back }}">{% include 'components/icon.html' with name='back' %}</a></header>
   <section class="card lesson-workspace package-review-card">
     <p class="eyebrow">{{ course_title }} · A1</p>
     {% if graded %}
@@ -53,6 +54,5 @@
       </form>
     {% endif %}
   </section>
-  <div class="package-course-actions"><a class="compact-button secondary" href="{% url 'practice-hub' %}">{{ labels.back }}</a></div>
 </div>
 {% endblock %}

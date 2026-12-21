@@ -1657,7 +1657,6 @@ section.run-review > h2, .run-review-source > h2 { font-size: 1.1rem; }
   .study-row { gap: .65rem; padding: .85rem; }
   .study-actions > :is(.compact-button, form) { flex: 1 1 100%; }
   .study-actions > form > .compact-button { width: 100%; }
-  .account-navigation-no-progress a { padding-inline: .25rem; }
 }
 .lesson-workspace > p[role="status"][autofocus] { margin: 0 0 .85rem; padding: .75rem; border-radius: .75rem; background: var(--surface-soft); }
 .lesson-workspace:has(textarea) > p[role="status"][autofocus] { color: var(--green); background: var(--green-soft); }
@@ -1670,8 +1669,6 @@ section.run-review > h2, .run-review-source > h2 { font-size: 1.1rem; }
 }
 .auth-page .page-shell:not(.with-nav) { padding-top: 4.25rem; }
 .daily-time-explanation { grid-column: 1 / -1; margin: -.55rem 0 0; font-size: .82rem; }
-.account-navigation-no-progress { display: flex; flex-wrap: wrap; }
-.account-navigation-no-progress a { flex: 1 1 auto; }
 @media (max-width: 380px) {
   .auth-panel { padding-inline: 1rem; }
 }
@@ -1808,8 +1805,6 @@ section.run-review > h2, .run-review-source > h2 { font-size: 1.1rem; }
   .daily-tasks-panel { padding: 1rem; }
   .study-audio button:first-child { flex-basis: 100%; }
 }
-.account-navigation-no-progress { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.account-navigation-no-progress a { min-width: 0; padding-inline: .25rem; text-align: center; }
 .profile-header .study-course-badge { margin-top: .35rem; }
 .study-review-empty { display: grid; gap: .6rem; padding: clamp(1.25rem, 4vw, 2rem); }
 .study-overview > .study-review-empty > :is(h2, p) { margin: 0; }
@@ -1997,7 +1992,6 @@ section.run-review > h2, .run-review-source > h2 { font-size: 1.1rem; }
   .app-toolbar .brand-mark { display: none; }
   .app-toolbar { width: min(calc(100% - 18rem), 70rem); margin-left: max(17rem, calc((100% + 13rem - 70rem) / 2)); }
 }
-.account-navigation-no-progress a { border-radius: var(--button-radius); }
 :where(.with-nav, .auth-entry-page) :is(input[type="email"], input[type="password"], input[type="search"], textarea) {
   border-radius: var(--radius-control);
 }
@@ -2252,7 +2246,6 @@ section.run-review > h2, .run-review-source > h2 { font-size: 1.1rem; }
 }
 @media (max-width: 480px) {
   .account-navigation a { padding-inline: .35rem; min-height: 3.35rem; }
-  .account-navigation-no-progress a { flex-direction: column; font-size: .73rem; }
 }
 
 /* Shared lesson controls and an accessible marker for the current step. */

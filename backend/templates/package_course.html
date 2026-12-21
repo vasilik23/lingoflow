@@ -7,7 +7,7 @@
   {% if lesson.question.audio or lesson.question.parts %}<link rel="stylesheet" href="{% static 'polskiflow/package-drills.css' %}?shell={{ pwa_shell_version }}">{% endif %}
 {% endblock %}
 {% block title %}{{ course.localized_title }} · LingoFlow{% endblock %}
-{% block toolbar_title %}{% if surface == 'progress' or surface == 'reading' %}{{ block.super }}{% else %}<h1>{% if surface == 'today' %}{% translate "Сегодня" %}{% elif surface == 'practice' %}{% translate "Практика" %}{% else %}{% translate "Учиться" %}{% endif %}</h1>{% endif %}{% endblock %}
+{% block toolbar_title %}{% if surface == 'progress' or surface == 'reading' %}{{ block.super }}{% else %}<h1>{% if surface == 'today' %}{% translate "Сегодня" %}{% elif surface == 'practice' %}{% translate "Практика" %}{% else %}{% translate "Курс" %}{% endif %}</h1>{% endif %}{% endblock %}
 {% block content %}
 {% if learning_funnel_enabled and pilot and not unavailable and request.method == 'GET' %}
   {% if surface == 'today' %}<span hidden data-learning-event="today_open" data-learning-language="{{ course.id }}"></span>
@@ -19,6 +19,13 @@
   {% elif surface == "learn" %}{% course_learn_tabs course.id 'course' %}{% endif %}
 {% endif %}
 <div class="lesson-shell{% if surface == "progress" %} history-screen compact-history{% endif %}" data-course-id="{{ course.id }}">
+  {% if lesson %}
+    {% if reading_return and not result.completion_saved %}
+      <header class="lesson-header"><a class="back-button" href="{{ reading_return }}" aria-label="{% translate 'Чтение' %}">{% include 'components/icon.html' with name='back' %}</a></header>
+    {% elif not reading_return and topic_back_url %}
+      <header class="lesson-header"><a class="back-button" href="{{ topic_back_url }}" aria-label="{{ topic_copy.back }}">{% include 'components/icon.html' with name='back' %}</a></header>
+    {% endif %}
+  {% endif %}
   {% if surface == "progress" %}{% include "partials/account_progress_header.html" %}{% endif %}
   {% if pilot and surface == "today" and study_mode.selected.code == course.id %}{% include "partials/today_course_header.html" with level=course.level %}{% endif %}
   {% if surface == "reading" %}
@@ -56,8 +63,6 @@
     {% endif %}
     {% if lesson %}
       <h2>{{ lesson.title }}</h2>
-      {% if reading_return and not result.completion_saved %}<a class="compact-button secondary package-topic-back" href="{{ reading_return }}">{% include 'components/icon.html' with name='back' %}<span>{% translate "Чтение" %}</span></a>
-      {% elif not reading_return and topic_back_url %}<a class="compact-button secondary package-topic-back" href="{{ topic_back_url }}">{% include 'components/icon.html' with name='back' %}<span>{{ topic_copy.back }}</span></a>{% endif %}
       {% if lesson.question.paragraphs %}
         <div class="spanish-reading-body" lang="{{ course.learning_language }}">
           {% for paragraph in lesson.question.paragraphs %}<p>{{ paragraph }}</p>{% endfor %}

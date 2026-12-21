@@ -55,7 +55,7 @@ test('probe uses a bounded, sequential, canonical GET allowlist and never follow
   }});
   assert.equal(calls.length,6);assert.equal(maximum,1);
   assert(Date.parse(result.report.finished_at)>=Date.parse(result.report.started_at));
-  assert.deepEqual([...new Set(calls.map(x=>x[0]))],[ORIGIN+'/start/',ORIGIN+'/login/',ORIGIN+'/sources/']);
+  assert.deepEqual([...new Set(calls.map(x=>x[0]))],[ORIGIN+'/register/',ORIGIN+'/login/',ORIGIN+'/sources/']);
   for(const [,options]of calls){assert.equal(options.method,'GET');assert.equal(options.redirect,'manual');assert(!('cookie'in options.headers));}
   assert(!JSON.stringify(result).includes('private'));assert(!JSON.stringify(result).includes('secret'));
   assert.equal(result.report.routes[0].all.app.p95_ms,7);

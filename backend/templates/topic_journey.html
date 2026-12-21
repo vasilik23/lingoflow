@@ -5,7 +5,7 @@
 {% block content %}
 <div class="lesson-shell topic-journey">
   <header class="lesson-header">
-    <a class="back-button" href="{% url 'course' %}?level={{ journey.level }}&amp;show={{ topic.id|urlencode }}#topic-{{ topic.id }}" aria-label="{% translate 'Назад' %}">←</a>
+    <a class="back-button" href="{% url 'course' %}?level={{ journey.level }}&amp;show={{ topic.id|urlencode }}#topic-{{ topic.id }}" aria-label="{% translate 'Назад' %}">{% include 'components/icon.html' with name='back' %}</a>
     <nav class="topic-breadcrumb" aria-label="{% translate 'Навигация' %}"><a href="{% url 'course' %}?level={{ journey.level }}">{% translate 'Курс' %}</a> / <span>{{ topic.title|ui_text }}</span></nav>
     <span class="level-badge">{{ journey.level }}</span>
   </header>
