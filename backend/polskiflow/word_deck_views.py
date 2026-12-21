@@ -34,8 +34,19 @@ _ITALIAN_SUPPLEMENTAL = {
 }
 
 
+_FALLBACK_NOTE = {
+    "ru": "Карточки для уровней B2–C2 пока в разработке — показываем слова B1.",
+    "pl": "Fiszki dla poziomów B2–C2 są jeszcze w przygotowaniu — pokazujemy słowa B1.",
+    "en": "Flashcards for B2–C2 are still in development — showing B1 words.",
+}
+
+
 def _scope_note(course, level, locale):
-    return _ITALIAN_SUPPLEMENTAL[locale] if course == "it-pilot" and level != "a1" else ""
+    if course == "it-pilot" and level != "a1":
+        return _ITALIAN_SUPPLEMENTAL[locale]
+    if level not in DECKS:
+        return _FALLBACK_NOTE[locale]
+    return ""
 
 
 def _context(request):
@@ -78,9 +89,7 @@ def active_deck_level(request, course=""):
 
 def has_word_decks_for_request(request, course=""):
     code = course or active_web_code(request)
-    if code not in COURSE_COLUMNS:
-        return False
-    return active_deck_level(request, code) in DECKS
+    return code in COURSE_COLUMNS
 
 
 @never_cache
@@ -89,12 +98,11 @@ def has_word_decks_for_request(request, course=""):
 def word_decks(request):
     course, locale, index, context = _context(request)
     level = active_deck_level(request, course)
-    if level not in DECKS:
-        return redirect("dictionary" if course == "pl" else "practice-hub")
+    deck_level = level if level in DECKS else "b1"
     context.update(
-        selected_level=level.upper(), scope_note=_scope_note(course, level, locale),
-        decks=[{"title": titles[index], "count": len(words), "url": _url(course, level, topic)}
-               for topic, (titles, words) in DECKS[level].items()],
+        selected_level=deck_level.upper(), scope_note=_scope_note(course, level, locale),
+        decks=[{"title": titles[index], "count": len(words), "url": _url(course, deck_level, topic)}
+               for topic, (titles, words) in DECKS[deck_level].items()],
     )
     return render(request, "word_decks.html", context)
 
