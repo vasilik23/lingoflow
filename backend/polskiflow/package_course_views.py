@@ -465,5 +465,6 @@ def package_surface(request, course, surface, *, pilot=False, selected=False):
         "topic_categories": italian_topic_categories(topic_groups, locale),
         "topic_copy": italian_topic_copy(locale) if pilot and selected else None,
         "completed_count": completed_count, "activity_count": activity_count,
+        "progress_percent": round(completed_count * 100 / activity_count) if activity_count else 0,
         **_pilot_context(pilot, surface, selected=selected),
     }, status=503 if pilot and rows is None else 200)

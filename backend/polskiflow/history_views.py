@@ -91,13 +91,29 @@ def learning_history(request: HttpRequest) -> HttpResponse:
 def _spanish_history(request, period, page):
     from polskiflow.domain.course_progress import spanish_history_page
     from polskiflow.spanish_interactive import _exercise_url
+    from polskiflow.spanish_lessons import LESSONS
+    from polskiflow.spanish_level import spanish_level_preference
     from polskiflow.spanish_pilot import _remote_rows, _store_key
 
     rows = _remote_rows(request, _store_key(request))
+    selected_level = spanish_level_preference(request) or "A1"
+    level_lessons = [lesson for lesson in LESSONS if lesson.level == selected_level]
+    course_total = len(LESSONS)
+    level_total = len(level_lessons)
+    course_completed = 0
+    level_completed = 0
+    weekly_completed = 0
+    weekly_active_days = 0
     entries = []
     has_next = False
     if rows is not None:
-        completions, has_next = spanish_history_page(rows, timezone.localdate(), days=PERIODS[period],
+        today = timezone.localdate()
+        course_completed = sum(1 for lesson in LESSONS if lesson.id in rows and rows[lesson.id].completed_on)
+        level_completed = sum(1 for lesson in level_lessons if lesson.id in rows and rows[lesson.id].completed_on)
+        week_entries, _ = spanish_history_page(rows, today, days=7, page=1, page_size=500)
+        weekly_completed = len(week_entries)
+        weekly_active_days = len({day for _, _, _, day in week_entries})
+        completions, has_next = spanish_history_page(rows, today, days=PERIODS[period],
                                                      page=page, page_size=50)
         for _, kind, material, day in completions:
             if kind == "lesson":
@@ -108,9 +124,15 @@ def _spanish_history(request, period, page):
                 url = _exercise_url(material.id, kind=kind)
             entries.append({"title": material.localized()["title"], "level": material.level, "kind": kind,
                             "completed_on": day, "url": url})
+    level_percent = round(level_completed * 100 / level_total) if level_total else 0
+    course_percent = round(course_completed * 100 / course_total) if course_total else 0
     response = render(request, "spanish_history.html", {
         "entries": entries, "available": rows is not None, "page": page, "period": period,
         "has_next": has_next, "has_previous": page > 1 and rows is not None,
+        "selected_level": selected_level,
+        "level_completed": level_completed, "level_total": level_total, "level_percent": level_percent,
+        "course_completed": course_completed, "course_total": course_total, "course_percent": course_percent,
+        "weekly_completed": weekly_completed, "weekly_active_days": weekly_active_days,
     })
     response["Cache-Control"] = "private, no-store"
     return response
