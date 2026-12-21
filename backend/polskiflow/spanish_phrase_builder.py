@@ -17,6 +17,10 @@ EXERCISES = {
     "b1-project-deadline": (("Necesito que", "revises", "el informe", "antes del jueves."), (2, 0, 3, 1)),
     "b2-policy-proposal": (("Es imprescindible", "que reduzcamos", "los trámites", "internos."), (2, 0, 3, 1)),
     "b2-customer-escalation": (("Nos comprometemos", "a aplicar", "un descuento", "en la factura."), (2, 0, 3, 1)),
+    "b1-doctor-specialist": (("La doctora", "me recomendó", "que descansara", "unos días."), (2, 0, 3, 1)),
+    "b1-volunteer-community": (("Llevamos tres meses", "organizando", "talleres gratuitos", "en el barrio."), (2, 0, 3, 1)),
+    "b2-urban-mobility": (("Apoyaremos", "el plan", "con tal de que", "se refuerce el autobús."), (2, 0, 3, 1)),
+    "b2-career-feedback": (("De haberlo", "sabido antes,", "habría presentado", "mi candidatura."), (2, 0, 3, 1)),
 }
 COPY = {
     "ru": {

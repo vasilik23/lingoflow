@@ -565,6 +565,134 @@
           "sha256": "e79ef5a87ff60cdf751a88a7269fa86a64e79976a20f6c5663c5c4ec57bf367f"
         }
       }
+    },
+    "b1-bank-mortgage": {
+      "lines": [
+        "Antes de que firmemos la hipoteca, necesito que me aclaren si la comisión de apertura es fija.",
+        "Por supuesto, le envío la hoja informativa hoy mismo para que pueda compararla con calma."
+      ],
+      "clips": {
+        "normal": {
+          "file": "b1-bank-mortgage-normal.mp3",
+          "sha256": "980bfec622f1711e2c6d850d445921e6259e10734f45732cc8158004bef38f1c"
+        },
+        "slow": {
+          "file": "b1-bank-mortgage-slow.mp3",
+          "sha256": "867efaa31524a1ba8adf4b82836b96b358ba349450f5c907a58cde614bf75637"
+        }
+      }
+    },
+    "b1-doctor-specialist": {
+      "lines": [
+        "La especialista me recomendó que descansara unos días y que evitara cargar peso en la espalda.",
+        "También me dijo que volviera en dos semanas si el dolor no disminuía con la fisioterapia."
+      ],
+      "clips": {
+        "normal": {
+          "file": "b1-doctor-specialist-normal.mp3",
+          "sha256": "bcbb19971aede0951e876ecdd04b2728ab6e2cd3a4c234068b0ce914c6c82837"
+        },
+        "slow": {
+          "file": "b1-doctor-specialist-slow.mp3",
+          "sha256": "2abdbd1500629887d4eaf9a10abbe485d13c1195829fb5f2d73d32ecc45bc821"
+        }
+      }
+    },
+    "b1-car-rental": {
+      "lines": [
+        "Si hubiera algún golpe durante el viaje, el seguro con franquicia cubriría casi todos los daños.",
+        "Pero si prefiere tranquilidad total, podría ampliar la cobertura por doce euros al día."
+      ],
+      "clips": {
+        "normal": {
+          "file": "b1-car-rental-normal.mp3",
+          "sha256": "07a8d0b50a2fe40b260a3d383e3d00024bb8bb02771d961090cb5c8253f4403e"
+        },
+        "slow": {
+          "file": "b1-car-rental-slow.mp3",
+          "sha256": "4c1efbeedb4429d340c0eb118eb884f694e17bfd18346c5f928059e99a3d84c9"
+        }
+      }
+    },
+    "b1-volunteer-community": {
+      "lines": [
+        "Llevamos tres meses organizando talleres gratuitos en el centro cívico para personas mayores.",
+        "Queremos seguir ampliando el horario porque cada semana se apunta más gente del barrio."
+      ],
+      "clips": {
+        "normal": {
+          "file": "b1-volunteer-community-normal.mp3",
+          "sha256": "13c8a923243a852b1f6d2679f23b2da1c44e4c3315ea2c33ee3dfec2f38afdf9"
+        },
+        "slow": {
+          "file": "b1-volunteer-community-slow.mp3",
+          "sha256": "ca878cb1a21dc5762f81c23db7b988d921df54c0722e20f06b956fc6f455c385"
+        }
+      }
+    },
+    "b2-ai-ethics": {
+      "lines": [
+        "A pesar de que el modelo predictivo sea muy preciso en las pruebas, debemos auditar los datos de entrenamiento.",
+        "De lo contrario, correríamos el riesgo de reproducir sesgos históricos sin darnos cuenta."
+      ],
+      "clips": {
+        "normal": {
+          "file": "b2-ai-ethics-normal.mp3",
+          "sha256": "6fdd23191f6b4bab58349326e6511e0a638fa1867f963cb578ecbc2b5e1c7593"
+        },
+        "slow": {
+          "file": "b2-ai-ethics-slow.mp3",
+          "sha256": "fd606d454277f355f22d14c0f706a434c8257f767425482fa24c23b0b9d78f5f"
+        }
+      }
+    },
+    "b2-urban-mobility": {
+      "lines": [
+        "Apoyaremos la peatonalización del centro con tal de que se refuerce antes la frecuencia del autobús nocturno.",
+        "De hecho, la asociación vecinal ya presentó un estudio que demuestra que el comercio local sale ganando."
+      ],
+      "clips": {
+        "normal": {
+          "file": "b2-urban-mobility-normal.mp3",
+          "sha256": "75cdc450618cb492797edd8e09ec25ece3a5c39bd7f26129a0a7b55805ca4a7f"
+        },
+        "slow": {
+          "file": "b2-urban-mobility-slow.mp3",
+          "sha256": "09b77fc9bf8f1cd518f9189e3900986b46185020248d3dc70b0266da7f8b511d"
+        }
+      }
+    },
+    "b2-consumer-rights": {
+      "lines": [
+        "Por mucho que la tienda insista en ofrecer solo un vale, la ley nos ampara para exigir el reembolso íntegro.",
+        "Además, si no responden por escrito en quince días, elevaremos la reclamación ante consumo."
+      ],
+      "clips": {
+        "normal": {
+          "file": "b2-consumer-rights-normal.mp3",
+          "sha256": "3544d44fedc9c91afe5440cdd6fb5dfb363126b1444b381ec02d63524a64efc7"
+        },
+        "slow": {
+          "file": "b2-consumer-rights-slow.mp3",
+          "sha256": "6d4feaf1f14486cfc7fbe4ebf618ba936850aee4dae6801a48e8d72a2c16dc6d"
+        }
+      }
+    },
+    "b2-career-feedback": {
+      "lines": [
+        "De haber sabido que buscaban perfil bilingüe para la sede de Madrid, habría presentado mi candidatura antes.",
+        "No obstante, la directora valoró mi trayectoria de modo muy positivo y me animó a liderar el nuevo equipo."
+      ],
+      "clips": {
+        "normal": {
+          "file": "b2-career-feedback-normal.mp3",
+          "sha256": "0ed5a3ce2c6ed6be1e4d18210f5d07280aec828da1dc4c330a459313d350624e"
+        },
+        "slow": {
+          "file": "b2-career-feedback-slow.mp3",
+          "sha256": "9467ec20f062edb42b51471043590bcbdfd247cf1fd0c681ea7af6f9dd0526fd"
+        }
+      }
     }
   },
   "phrases": {
@@ -1090,6 +1218,126 @@
         "slow": {
           "file": "b2-sustainability-report-phrase-slow.mp3",
           "sha256": "45eebf271c61d186f2dcbc4d4f695a3f5155ae19e9f7e5ac46a2f33bf99749ac"
+        }
+      }
+    },
+    "b1-bank-mortgage": {
+      "lines": [
+        "Antes de que firmemos la hipoteca, necesito revisar las comisiones."
+      ],
+      "clips": {
+        "normal": {
+          "file": "b1-bank-mortgage-phrase-normal.mp3",
+          "sha256": "658339911859a8bb5a0cb03207499c18c18ef061b4a6c1feaa926ed0e9c64a83"
+        },
+        "slow": {
+          "file": "b1-bank-mortgage-phrase-slow.mp3",
+          "sha256": "a53688bb5740f6de6cd610d1546ece8a5c25fa2905db81ee5cc633f718d26251"
+        }
+      }
+    },
+    "b1-doctor-specialist": {
+      "lines": [
+        "La doctora me recomendó que descansara unos días."
+      ],
+      "clips": {
+        "normal": {
+          "file": "b1-doctor-specialist-phrase-normal.mp3",
+          "sha256": "102efa30bfbf9e649cca3a96a04ccf57ad10a29b026c35743cb39815fe666046"
+        },
+        "slow": {
+          "file": "b1-doctor-specialist-phrase-slow.mp3",
+          "sha256": "8e92b45789785a84c5b9372d6b9ed232319311fc85aaaadb693a5035e0a2aece"
+        }
+      }
+    },
+    "b1-car-rental": {
+      "lines": [
+        "Si hubiera algún golpe, el seguro cubriría los daños."
+      ],
+      "clips": {
+        "normal": {
+          "file": "b1-car-rental-phrase-normal.mp3",
+          "sha256": "d8b3c4d9b6df6c3e4f35c92f40d524a394dbdc4ef2591615e15cce49d8439771"
+        },
+        "slow": {
+          "file": "b1-car-rental-phrase-slow.mp3",
+          "sha256": "348708303091aff17844c39c3b1cf0315f7735391547a3f0d304876aa583ab03"
+        }
+      }
+    },
+    "b1-volunteer-community": {
+      "lines": [
+        "Llevamos tres meses organizando talleres gratuitos en el barrio."
+      ],
+      "clips": {
+        "normal": {
+          "file": "b1-volunteer-community-phrase-normal.mp3",
+          "sha256": "7eb225fa88ae6e0b11e9956c4064a1a8ff605f8ed92d04b0bc3367b2da8f93e9"
+        },
+        "slow": {
+          "file": "b1-volunteer-community-phrase-slow.mp3",
+          "sha256": "7f58b9de4cdf026343ee6d81aa5f8d1c74993b87f4710a0c23b52f7d5f6141aa"
+        }
+      }
+    },
+    "b2-ai-ethics": {
+      "lines": [
+        "A pesar de que el modelo sea preciso, debemos auditar los datos."
+      ],
+      "clips": {
+        "normal": {
+          "file": "b2-ai-ethics-phrase-normal.mp3",
+          "sha256": "7ce0a3b88eb0277ccaeee916c3791ee09dc9e44370ec47b900d673cad16b7203"
+        },
+        "slow": {
+          "file": "b2-ai-ethics-phrase-slow.mp3",
+          "sha256": "393f078baabf3765f356f3beba1ad559dc0d34f226b1a2fc3957c8488258caf7"
+        }
+      }
+    },
+    "b2-urban-mobility": {
+      "lines": [
+        "Apoyaremos el plan con tal de que se refuerce el autobús."
+      ],
+      "clips": {
+        "normal": {
+          "file": "b2-urban-mobility-phrase-normal.mp3",
+          "sha256": "808618d96be44a7fafddb1d843daf2539c83b82c05154cfee9cb8bdb93b01b9e"
+        },
+        "slow": {
+          "file": "b2-urban-mobility-phrase-slow.mp3",
+          "sha256": "c06dfaf5e8e003fcacf357eedd23c72641821a3e9ee865cb25404950010721af"
+        }
+      }
+    },
+    "b2-consumer-rights": {
+      "lines": [
+        "Por mucho que insistan, exigiremos el reembolso íntegro."
+      ],
+      "clips": {
+        "normal": {
+          "file": "b2-consumer-rights-phrase-normal.mp3",
+          "sha256": "2a7041036b01ba4a30275a9dd90ea36bf292eb8790a5de3e8c6e421caf0f6a94"
+        },
+        "slow": {
+          "file": "b2-consumer-rights-phrase-slow.mp3",
+          "sha256": "6506507ee91a5d6403d992c92bccd7744d4785513b44427d45c6f888f6ca4d90"
+        }
+      }
+    },
+    "b2-career-feedback": {
+      "lines": [
+        "De haberlo sabido antes, habría presentado mi candidatura."
+      ],
+      "clips": {
+        "normal": {
+          "file": "b2-career-feedback-phrase-normal.mp3",
+          "sha256": "83691076ec7e7012aa16f8798044fa5ea529f3ef35f9efe437812e120aa19179"
+        },
+        "slow": {
+          "file": "b2-career-feedback-phrase-slow.mp3",
+          "sha256": "f551bd27079628c135dd013723a8e7cbc6fce79ce8157da6b3516efb4561c9ee"
         }
       }
     }

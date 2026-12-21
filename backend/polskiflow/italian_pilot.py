@@ -156,6 +156,21 @@ _TOPIC_GOALS = {
         "Poproś o hasło i powiedz, że Wi-Fi nie działa.",
         "Ask for the password and explain that the Wi-Fi is not working.",
     ),
+    "bank-card": (
+        "Спросить об оплате картой и сообщить, что карта не работает.",
+        "Zapytaj o płatność kartą i powiedz, że karta nie działa.",
+        "Ask to pay by card and explain that your card isn’t working.",
+    ),
+    "bike-rental": (
+        "Взять велосипед напрокат и узнать цену за час.",
+        "Wypożyczyć rower i zapytać o cenę za godzinę.",
+        "Rent a bike and ask the price per hour.",
+    ),
+    "hobbies-music": (
+        "Рассказать о своём хобби и спросить о любимой музыке.",
+        "Opowiedzieć o swoim hobby i zapytać o ulubioną muzykę.",
+        "Talk about your hobby and ask about favourite music.",
+    ),
     "library": (
         "Взять книгу в библиотеке и узнать срок возврата.",
         "Wypożycz książkę i zapytaj o termin zwrotu.",

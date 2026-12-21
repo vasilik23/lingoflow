@@ -16,6 +16,10 @@ EXERCISES = {
     "b1-travel-insurance": (("factura", "denuncia", "maleta"), 1),
     "b2-media-factcheck": (("copias", "fuentes", "pruebas"), 1),
     "b2-sustainability-report": (("locales", "regionales", "centrales"), 1),
+    "b1-bank-mortgage": (("hipoteca", "factura", "nómina"), 0),
+    "b1-car-rental": (("golpe", "vuelo", "cambio"), 0),
+    "b2-ai-ethics": (("auditar", "ocultar", "duplicar"), 0),
+    "b2-consumer-rights": (("crédito", "reembolso", "descuento"), 1),
 }
 COPY = {
     "ru": {

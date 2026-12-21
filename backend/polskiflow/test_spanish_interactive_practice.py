@@ -26,12 +26,20 @@ EXERCISES = {
     "b1-rental-contract": "data-spanish-roleplay",
     "b1-project-deadline": "data-phrase-builder",
     "b1-travel-insurance": "data-listening-gap",
+    "b1-bank-mortgage": "data-listening-gap",
+    "b1-doctor-specialist": "data-phrase-builder",
+    "b1-car-rental": "data-listening-gap",
+    "b1-volunteer-community": "data-phrase-builder",
     "b2-budget-negotiation": "data-spanish-roleplay",
     "b2-policy-proposal": "data-phrase-builder",
     "b2-media-factcheck": "data-listening-gap",
     "b2-team-conflict": "data-spanish-roleplay",
     "b2-customer-escalation": "data-phrase-builder",
     "b2-sustainability-report": "data-listening-gap",
+    "b2-ai-ethics": "data-listening-gap",
+    "b2-urban-mobility": "data-phrase-builder",
+    "b2-consumer-rights": "data-listening-gap",
+    "b2-career-feedback": "data-phrase-builder",
 }
 
 
@@ -169,8 +177,8 @@ class SpanishInteractivePracticeTests(TestCase):
     def test_next_caption_and_position_are_localized(self):
         route = reverse("spanish-interactive-practice", args=["cafe"])
         for locale, caption, position in (
-            ("pl", "Następne ćwiczenie", "Ćwiczenie 1 z 11 w tej grupie"),
-            ("en", "Next exercise", "Exercise 1 of 11 in this group"),
+            ("pl", "Następne ćwiczenie", "Ćwiczenie 1 z 15 w tej grupie"),
+            ("en", "Next exercise", "Exercise 1 of 15 in this group"),
         ):
             with self.subTest(locale=locale):
                 self.client.cookies["django_language"] = locale
