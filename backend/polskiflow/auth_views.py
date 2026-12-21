@@ -1143,9 +1143,11 @@ def study_language_preferences(request: HttpRequest) -> HttpResponse:
         raise Http404
     italian_start = request.GET.get("start") == "italian" and italian_pilot_allowed(request.supabase_user)
     context = study_mode.preference_context(request, web=True, selected=ITALIAN_PILOT_ID if italian_start else None)
+    selected_level = load_profile_level(request.supabase_access_token, request.supabase_user.id) or "A1"
     status = 200
     if request.method == "POST":
         language = request.POST.get("study_language")
+        requested_level = request.POST.get("level", "").strip().upper()
         destination = _polish_mode_return_to(request) if language == "pl" else reverse("home")
         if language == ITALIAN_PILOT_ID and italian_pilot_allowed(request.supabase_user):
             response = redirect("home")
@@ -1154,6 +1156,9 @@ def study_language_preferences(request: HttpRequest) -> HttpResponse:
         if language not in (course["code"] for course in context["courses"]):
             context["error"] = context["copy"]["invalid"]
             status = 400
+        elif language == "pl" and requested_level and requested_level not in PROFILE_LEVELS:
+            context["error"] = "Выберите уровень от A1 до C2"
+            status = 400
         else:
             try:
                 update_study_language(request.supabase_access_token, language)
@@ -1161,6 +1166,19 @@ def study_language_preferences(request: HttpRequest) -> HttpResponse:
                 context["error"] = context["copy"]["error"]
                 status = 503
             else:
+                if language == "pl" and requested_level in PROFILE_LEVELS:
+                    dashboard = load_dashboard_progress(
+                        request.supabase_access_token,
+                        request.supabase_user.id,
+                        (request.supabase_user.email or "ученик").split("@", 1)[0],
+                    )
+                    save_profile_settings(
+                        request.supabase_access_token,
+                        request.supabase_user.id,
+                        None,
+                        requested_level,
+                        dashboard.daily_goal_lessons,
+                    )
                 response = redirect(destination)
                 set_study_language_receipt(response, request, language)
                 clear_italian_web(response, request)
@@ -1168,6 +1186,8 @@ def study_language_preferences(request: HttpRequest) -> HttpResponse:
     return _no_store(render(request, "study_language_preferences.html", {
         "study_choice": context,
         "italian_first_start": italian_start,
+        "profile_levels": PROFILE_LEVELS,
+        "selected_course_level": selected_level,
     }, status=status))
 
 

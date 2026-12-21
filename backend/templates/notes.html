@@ -3,6 +3,7 @@
 {% block title %}{% translate "Мои заметки · LingoFlow" %}{% endblock %}
 {% block content %}
 <div class="materials-screen">
+  {% include "partials/course_mode_tabs.html" with active="saved" %}
   {% url 'saved-learning' as overview_url %}
   {% translate "Сохранённое" as overview_label %}
   {% translate "Мои заметки" as page_title %}

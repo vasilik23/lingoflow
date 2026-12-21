@@ -1,6 +1,7 @@
 {% extends "base.html" %}
 {% load i18n ui %}{% block title %}{% translate "Учебные подборки · LingoFlow" %}{% endblock %}{% block content %}
 <div class="materials-screen">
+  {% include "partials/course_mode_tabs.html" with active="saved" %}
   {% url 'saved-learning' as overview_url %}
   {% translate "Сохранённое" as overview_label %}
   {% translate "Подборки" as page_title %}
