@@ -105,7 +105,7 @@ class WordListenTests(TestCase):
                                      return_value={"preferred_level": "A2"})),
             ("it-pilot", "A1", "a1", patch("polskiflow.package_course_views.load_study_rows", return_value={})),
         )
-        self.assertIsNone(daily_word_training("pl", "B2"))
+        self.assertIn("/pl/b2/", daily_word_training("pl", "B2")["url"])
         for course, preferred, level, fixture in fixtures:
             self.signin(course)
             with fixture:

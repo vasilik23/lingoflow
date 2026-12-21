@@ -68,11 +68,13 @@ class WordDeckTests(TestCase):
                     self.assertContains(a2, "Транспорт и поездки")
                     self.assertNotContains(a2, "Работа")
                 with patch("polskiflow.word_deck_views.active_deck_level", return_value="c1"):
-                    fallback = self.client.get(self.catalog)
-                    self.assertEqual(fallback.status_code, 200)
-                    self.assertContains(fallback, "data-word-scope")
-                    if course != "it-pilot":
-                        self.assertContains(fallback, "B1")
+                    c1 = self.client.get(self.catalog)
+                    self.assertEqual(c1.status_code, 200)
+                    self.assertContains(c1, "Право и формальности")
+                    if course == "it-pilot":
+                        self.assertContains(c1, "data-word-scope")
+                    else:
+                        self.assertNotContains(c1, "data-word-scope")
                 first = self.client.get(url)
                 for label in (word, "стол", "Карточка 1 / 10"):
                     self.assertContains(first, label)
@@ -150,9 +152,10 @@ class WordDeckTests(TestCase):
                             self.assertNotContains(page, "data-word-scope")
 
     def test_every_level_has_complete_topics_with_unique_words(self):
-        self.assertEqual(LEVELS, ("A1", "A2", "B1"))
+        self.assertEqual(LEVELS, ("A1", "A2", "B1", "B2", "C1", "C2"))
         self.assertEqual(tuple(DECKS), tuple(level.lower() for level in LEVELS))
-        self.assertEqual({level: len(topics) for level, topics in DECKS.items()}, {"a1": 4, "a2": 4, "b1": 2})
+        self.assertEqual({level: len(topics) for level, topics in DECKS.items()},
+                         {"a1": 4, "a2": 4, "b1": 4, "b2": 4, "c1": 3, "c2": 3})
         for column in COURSE_COLUMNS.values():
             words = [row[column].casefold() for topics in DECKS.values() for _, rows in topics.values() for row in rows]
             self.assertEqual(len(set(words)), len(words))
