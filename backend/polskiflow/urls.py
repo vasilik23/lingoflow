@@ -28,7 +28,16 @@ from polskiflow.auth_views import b1_exam_prep, course, daily_tasks, forgot_pass
 from polskiflow.diagnostic_views import diagnostic
 from polskiflow.auth_views import learn_hub, study_language_preferences, study_languages
 from polskiflow.placement_views import placement_check
-from polskiflow.public_views import italian_guest_demo, public_about, public_demo, robots_txt, set_interface_language, sitemap_xml
+from polskiflow.public_views import (
+    italian_guest_demo,
+    pricing_view,
+    public_about,
+    public_demo,
+    robots_txt,
+    set_interface_language,
+    sitemap_xml,
+    terms_view,
+)
 from polskiflow.practice_drills import practice_pairs_view, practice_shadowing_view
 from polskiflow.spanish_interactive import spanish_interactive_complete, spanish_interactive_practice
 from polskiflow.spanish_mistakes import spanish_mistakes_view
@@ -116,6 +125,8 @@ urlpatterns = [
     path("start/", public_about, name="public-intro"),
     path("robots.txt", robots_txt, name="robots-txt"),
     path("sitemap.xml", sitemap_xml, name="sitemap-xml"),
+    path("terms/", terms_view, name="terms"),
+    path("pricing/", pricing_view, name="pricing"),
     path("demo/", public_demo, name="public-demo"),
     path("pilot/es/a1/cafe/", spanish_cafe_pilot, name="spanish-cafe-pilot"),
     path("pilot/es/a1/introductions/", spanish_cafe_pilot, {"lesson_id": "introductions"}, name="spanish-introductions-pilot"),
