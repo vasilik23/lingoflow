@@ -16,16 +16,20 @@ from polskiflow.word_deck_data import COURSE_COLUMNS, COURSE_LOCALES, COURSE_NAM
 _COPY = {
     "ru": ("Карточки слов", "Выбери тему. Здесь только слова, без уроков и тестов.",
            "Уровень колоды", "слов", "Показать значение", "Назад", "Следующее слово", "Завершить",
-           "Колода пройдена", "Повторить колоду", "К колодам", "К практике", "Карточка", "На слух", "Карточки", "Написать"),
+           "Колода пройдена", "Повторить колоду", "К колодам", "К практике", "Карточка", "На слух", "Карточки", "Написать",
+           "Темы карточек", "Отдельные упражнения"),
     "pl": ("Fiszki ze słowami", "Wybierz temat. Tu są tylko słowa, bez lekcji i testów.",
            "Poziom zestawu", "słów", "Pokaż znaczenie", "Wstecz", "Następne słowo", "Zakończ",
-           "Zestaw ukończony", "Powtórz zestaw", "Wróć do zestawów", "Wróć do ćwiczeń", "Fiszka", "Na słuch", "Fiszki", "Wpisz"),
+           "Zestaw ukończony", "Powtórz zestaw", "Wróć do zestawów", "Wróć do ćwiczeń", "Fiszka", "Na słuch", "Fiszki", "Wpisz",
+           "Tematy fiszek", "Dodatkowe ćwiczenia"),
     "en": ("Word flashcards", "Choose a topic. Just vocabulary, no lessons or tests.",
            "Deck level", "words", "Show meaning", "Back", "Next word", "Finish",
-           "Deck complete", "Repeat deck", "Back to decks", "Back to practice", "Card", "Listening", "Flashcards", "Type it"),
+           "Deck complete", "Repeat deck", "Back to decks", "Back to practice", "Card", "Listening", "Flashcards", "Type it",
+           "Topic decks", "Word exercises"),
 }
 _KEYS = ("title", "intro", "level", "words", "reveal", "previous", "next", "finish", "complete",
-         "restart", "catalog", "practice", "card", "listening", "flashcards", "type")
+         "restart", "catalog", "practice", "card", "listening", "flashcards", "type",
+         "topics_heading", "drills_heading")
 
 
 _ITALIAN_SUPPLEMENTAL = {

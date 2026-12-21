@@ -149,3 +149,28 @@
 .word-listen-write :is(button, input) {
   min-block-size: 44px;
 }
+
+.word-decks-section {
+  display: grid;
+  gap: .65rem;
+}
+
+.word-decks-section + .word-decks-section {
+  margin-top: .5rem;
+}
+
+.word-decks-section-head {
+  display: grid;
+  gap: .2rem;
+}
+
+.word-decks-section-head h2 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 750;
+}
+
+.word-decks-section-head p {
+  margin: 0;
+  font-size: .88rem;
+}
