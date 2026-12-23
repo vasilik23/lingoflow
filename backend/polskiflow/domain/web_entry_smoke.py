@@ -41,9 +41,11 @@ _RECOVERY_QUERY = urlencode({"next": "/demo/es/?phase=write"})
 CHECKS = (
     ("landing", "", (_field("email"), _field("password"), _link("/register/")), None),
     ("demo-pl", "demo/", (_link("/demo/?level=A1&step=exercise"),), None),
+    ("demo-en", "demo/en/", (_field("answer"),), None),
     ("demo-es", "demo/es/", (_field("answer"),), None),
     ("demo-it", "demo/it/", (_field("answer"),), None),
     _registration("/", "pl"),
+    _registration("/demo/en/", "en"),
     _registration("/demo/es/", "es"),
     _registration("/demo/it/", "it-pilot"),
     ("forgot-password", "forgot-password/", (_field("email"), _link("/login/")), None),

@@ -29,6 +29,7 @@ from polskiflow.diagnostic_views import diagnostic
 from polskiflow.auth_views import learn_hub, study_language_preferences, study_languages
 from polskiflow.placement_views import placement_check
 from polskiflow.public_views import (
+    english_guest_demo,
     italian_guest_demo,
     pricing_view,
     public_about,
@@ -180,6 +181,7 @@ urlpatterns = [
     path("practice/es/reading-vocab/<slug:reading_id>/<int:index>/", review_reading_vocab, name="spanish-reading-vocab-review"),
     path("learn/es/reading/<slug:reading_id>/", spanish_reading_detail, name="spanish-reading-detail"),
     path("learn/es/diagnostic/", spanish_diagnostic, name="spanish-diagnostic"),
+    path("demo/en/", english_guest_demo, name="english-guest-demo"),
     path("demo/it/", italian_guest_demo, name="italian-guest-demo"),
     path("demo/es/", spanish_guest_demo, name="spanish-guest-demo"),
     path("search/", global_search, name="global-search"),

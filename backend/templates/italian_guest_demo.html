@@ -5,10 +5,10 @@
 {% block body_class %}public-page{% endblock %}
 {% block content %}
 <div class="public-shell trial-shell">
-  {% include "partials/public_heading.html" with register_course="it-pilot" %}
+  {% include "partials/public_heading.html" with register_course=register_course|default:"it-pilot" %}
   {% include "partials/public_demo_nav.html" %}
   <section class="card onboarding-form trial-lesson{% if finished %} public-demo-result{% endif %}" aria-labelledby="trial-lesson-title">
-    {% include "partials/public_trial_header.html" with course="IT" badge="A1" description=note %}
+    {% include "partials/public_trial_header.html" with course=course_badge|default:"IT" badge="A1" description=note %}
     <ol class="public-demo-steps public-demo-steps-two" aria-label="{% translate 'Шаги мини-урока' %}">
       <li{% if not finished %} aria-current="step"{% endif %}>{% translate "Упражнение" %}</li>
       <li{% if finished %} aria-current="step"{% endif %}>{% translate "Результат" %}</li>
@@ -19,7 +19,7 @@
         {% csrf_token %}
         <fieldset class="spanish-question">
           <legend>{{ prompt }}</legend>
-          {% for key, option in choices %}<label class="placement-option"><input type="radio" name="answer" value="{{ key }}" required{% if selected_answer == key %} checked{% endif %}> <span lang="it">{{ option }}</span></label>{% endfor %}
+          {% for key, option in choices %}<label class="placement-option"><input type="radio" name="answer" value="{{ key }}" required{% if selected_answer == key %} checked{% endif %}> <span lang="{{ lang_attr|default:'it' }}">{{ option }}</span></label>{% endfor %}
         </fieldset>
         <button type="submit">{% translate "Проверить" %}</button>
       </form>
@@ -31,7 +31,7 @@
       {% if request.supabase_user %}
         <a class="compact-button" href="{{ start }}">{% translate "Продолжить" %}</a>
       {% endif %}
-      <a class="compact-button secondary" href="{% url 'italian-guest-demo' %}">{% translate "Попробовать ещё раз" %}</a>
+      <a class="compact-button secondary" href="{% url demo_url_name|default:'italian-guest-demo' %}">{% translate "Попробовать ещё раз" %}</a>
     </div>
     {% endif %}
   </section>

@@ -121,6 +121,7 @@ class PublicDemoTests(TestCase):
             ('/demo/?level=A1', 'pl'),
             ('/demo/?level=A2&step=exercise', 'pl'),
             ('/demo/?level=B1&mission=meeting', 'pl'),
+            ('/demo/en/', 'en'),
             ('/demo/es/', 'es'),
             ('/demo/it/', 'it'),
         ):
@@ -137,8 +138,22 @@ class PublicDemoTests(TestCase):
                 if 'mission=meeting' not in path:
                     self.assertContains(page, 'class="public-levels"')
                     self.assertContains(page, 'href="/demo/"')
+                    self.assertContains(page, 'href="/demo/en/"')
                     self.assertContains(page, 'href="/demo/es/"')
                     self.assertContains(page, 'href="/demo/it/"')
+
+    @override_settings(STUDY_LANGUAGE_SWITCH_ENABLED=True, ENGLISH_COURSE_ENABLED=True)
+    def test_english_guest_demo_checks_answer_without_progress(self):
+        guest = Client(enforce_csrf_checks=True)
+        guest.cookies["django_language"] = "ru"
+        demo = "/demo/en/"
+        self.assertContains(guest.get(demo), "Could I get a flat white to go, please?")
+        token = {"csrfmiddlewaretoken": guest.cookies["csrftoken"].value}
+        self.assertContains(guest.post(demo, {**token, "answer": "bill"}), "Не совсем")
+        done = guest.post(demo, {**token, "answer": "coffee"})
+        self.assertContains(done, "Верно!")
+        self.assertContains(done, "С чего начать на первой неделе")
+        self.assertContains(done, 'href="/register/?course=en"')
 
     def test_intro_omits_duplicate_sample_and_keeps_a2_demo_route(self):
         lesson = load_demo_lesson('A2')

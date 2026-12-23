@@ -619,6 +619,10 @@ def _italian_study_destination(next_url):
     return next_url == _italian_start_url() or next_url == reverse("italian-guest-demo")
 
 
+def _english_study_destination(next_url: str) -> bool:
+    return urlsplit(next_url).path == reverse("english-guest-demo")
+
+
 _RECOVERY_RETURN_COOKIE = "web_recovery_return"
 _RECOVERY_RETURN_SALT = "lingoflow.web-recovery-return"
 # Keep the course destination for a same-browser recovery without changing
@@ -698,6 +702,7 @@ def register_view(request: HttpRequest) -> HttpResponse:
         suggested = (
             requested_course if requested_course in registration_codes
             else ITALIAN_PILOT_ID if italian_signup and _italian_study_destination(next_url)
+            else "en" if "en" in registration_codes and _english_study_destination(next_url)
             else "es" if _spanish_study_destination(next_url) else "pl"
         )
         language = request.POST.get("study_language", suggested) if request.method == "POST" else suggested
@@ -706,12 +711,16 @@ def register_view(request: HttpRequest) -> HttpResponse:
         context["study_choice"] = study_mode.preference_context(request, selected=language, signup=True)
         context["spanish_guest_available"] = "es" in available
         context["italian_guest_available"] = italian_signup
+        context["english_guest_available"] = "en" in available
         if language == ITALIAN_PILOT_ID and italian_signup:
             context["guest_demo_url"] = reverse("italian-guest-demo")
             destination = _italian_start_url()
         elif language == "es" and "es" in available:
             context["guest_demo_url"] = reverse("spanish-guest-demo")
             destination = next_url if suggested == "es" else reverse("home")
+        elif language == "en" and "en" in available:
+            context["guest_demo_url"] = reverse("english-guest-demo")
+            destination = reverse("home")
         elif suggested != "pl" or _italian_study_destination(next_url):
             destination = reverse("onboarding")
     if request.method == "POST":

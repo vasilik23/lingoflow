@@ -12,6 +12,7 @@ from django.views.i18n import set_language
 
 from polskiflow.content import lesson_navigation
 from polskiflow.domain.lesson_feedback_hint import feedback_hint
+from polskiflow.english_course import english_course_enabled
 from polskiflow.italian_pilot import italian_public_entry_enabled, italian_web_selected
 from polskiflow.domain.public_demo import DEMO_SALT, checked_answer, demo_version
 from polskiflow.public_demo_store import DEMO_LESSONS, load_demo_lesson
@@ -26,9 +27,9 @@ def _private(response):
 
 
 _DEMO_LANG_LABELS = {
-    "ru": {"pl": "Польский", "es": "Испанский", "it": "Итальянский"},
-    "pl": {"pl": "Polski", "es": "Hiszpański", "it": "Włoski"},
-    "en": {"pl": "Polish", "es": "Spanish", "it": "Italian"},
+    "ru": {"pl": "Польский", "es": "Испанский", "it": "Итальянский", "en": "Английский"},
+    "pl": {"pl": "Polski", "es": "Hiszpański", "it": "Włoski", "en": "Angielski"},
+    "en": {"pl": "Polish", "es": "Spanish", "it": "Italian", "en": "English"},
 }
 
 
@@ -36,6 +37,8 @@ def demo_nav_items(active_code):
     locale = interface_language()
     labels = _DEMO_LANG_LABELS.get(locale, _DEMO_LANG_LABELS["ru"])
     items = [{"code": "pl", "label": labels["pl"], "url": reverse("public-demo"), "active": active_code == "pl"}]
+    if english_course_enabled():
+        items.append({"code": "en", "label": labels["en"], "url": reverse("english-guest-demo"), "active": active_code == "en"})
     if settings.SPANISH_CAFE_PILOT_OPEN_TO_LEARNERS:
         items.append({"code": "es", "label": labels["es"], "url": reverse("spanish-guest-demo"), "active": active_code == "es"})
     if italian_public_entry_enabled():
@@ -74,25 +77,78 @@ _ITALIAN_DEMO_COPY = {
 }
 
 
-@require_http_methods(["GET", "HEAD", "POST"])
-def italian_guest_demo(request):
-    if not italian_public_entry_enabled():
+_ENGLISH_DEMO_COPY = {
+    "ru": ("В кофейне на английском", "Как вежливо заказать кофе с собой?",
+           "Верно! Could I get a flat white to go, please? — естественная вежливая просьба в кофейне.",
+           "Не совсем. Попробуй найти вежливую просьбу с «Could I get…» и «to go».",
+           "Короткий мини-урок без регистрации. Ответы не сохраняются в прогресс."),
+    "pl": ("W kawiarni po angielsku", "Jak uprzejmie zamówić kawę na wynos?",
+           "Dobrze! Could I get a flat white to go, please? to naturalne i uprzejme zamówienie.",
+           "Niezupełnie. Poszukaj uprzejmej prośby z „Could I get…” i „to go”.",
+           "Krótka lekcja próbna bez rejestracji. Odpowiedzi nie zapisują się w postępie."),
+    "en": ("At an English café", "How do you politely order a coffee to go?",
+           "Correct! “Could I get a flat white to go, please?” is natural and polite.",
+           "Not quite. Look for the polite request using “Could I get…” and “to go”.",
+           "Short trial lesson without signing up. Answers are not saved to progress."),
+}
+
+
+def _simple_guest_demo(request, *, enabled, copy_map, choices, correct_key, course_code, course_badge, register_course, lang_attr, demo_url_name, start_url):
+    if not enabled:
         raise Http404
-    title, prompt, correct, retry, note = _ITALIAN_DEMO_COPY[interface_language()]
-    choices = (("thanks", "Grazie, arrivederci."), ("coffee", "Un caffè, per favore."),
-               ("location", "Dov’è la stazione?"))
+    title, prompt, correct, retry, note = copy_map[interface_language()]
     answer = request.POST.get("answer", "")
-    finished = request.method == "POST" and answer == "coffee"
+    finished = request.method == "POST" and answer == correct_key
     feedback = correct if finished else retry if request.method == "POST" else ""
-    start = reverse("study-language-preferences") + "?start=italian"
-    if italian_web_selected(request):
-        start = reverse("home")
     return _private(render(request, "italian_guest_demo.html", {
         "title": title, "prompt": prompt, "note": note, "choices": choices,
-        "finished": finished, "feedback": feedback, "selected_answer": answer, "start": start,
-        "demo_nav": demo_nav_items("it"),
-        "trial_next": trial_next(interface_language(), "it") if finished and not request.supabase_user else None,
+        "finished": finished, "feedback": feedback, "selected_answer": answer, "start": start_url,
+        "demo_nav": demo_nav_items(course_code),
+        "course_badge": course_badge,
+        "register_course": register_course,
+        "lang_attr": lang_attr,
+        "demo_url_name": demo_url_name,
+        "trial_next": trial_next(interface_language(), course_code) if finished and not request.supabase_user else None,
     }))
+
+
+@require_http_methods(["GET", "HEAD", "POST"])
+def italian_guest_demo(request):
+    start = reverse("home") if italian_web_selected(request) else reverse("study-language-preferences") + "?start=italian"
+    return _simple_guest_demo(
+        request,
+        enabled=italian_public_entry_enabled(),
+        copy_map=_ITALIAN_DEMO_COPY,
+        choices=(("thanks", "Grazie, arrivederci."), ("coffee", "Un caffè, per favore."), ("location", "Dov’è la stazione?")),
+        correct_key="coffee",
+        course_code="it",
+        course_badge="IT",
+        register_course="it-pilot",
+        lang_attr="it",
+        demo_url_name="italian-guest-demo",
+        start_url=start,
+    )
+
+
+@require_http_methods(["GET", "HEAD", "POST"])
+def english_guest_demo(request):
+    return _simple_guest_demo(
+        request,
+        enabled=english_course_enabled(),
+        copy_map=_ENGLISH_DEMO_COPY,
+        choices=(
+            ("bill", "Give me coffee now."),
+            ("coffee", "Could I get a flat white to go, please?"),
+            ("direction", "Where is the nearest station?"),
+        ),
+        correct_key="coffee",
+        course_code="en",
+        course_badge="EN",
+        register_course="en",
+        lang_attr="en",
+        demo_url_name="english-guest-demo",
+        start_url=reverse("home"),
+    )
 
 
 @require_http_methods(['GET', 'HEAD', 'POST'])
@@ -145,6 +201,7 @@ _SITEMAP_ROUTE_NAMES = (
     "login",
     "register",
     "public-demo",
+    "english-guest-demo",
     "spanish-guest-demo",
     "italian-guest-demo",
     "privacy",
