@@ -14,9 +14,9 @@ class OnboardingCopyTests(TestCase):
     def test_italian_signup_picker_has_one_level_label_in_each_locale(self):
         start = reverse("study-language-preferences") + "?start=italian"
         for locale, title in (
-            ("ru", "Итальянский A1 · Пилот"),
-            ("pl", "Włoski A1 · Pilotaż"),
-            ("en", "Italian A1 · Pilot"),
+            ("ru", "Итальянский · A1–B2"),
+            ("pl", "Włoski · A1–B2"),
+            ("en", "Italian · A1–B2"),
         ):
             with self.subTest(locale=locale):
                 self.client.cookies["django_language"] = locale

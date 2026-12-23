@@ -38,7 +38,7 @@ PREFERENCE_COPY = {
         "polish_route_title": "Это материал польского курса",
         "polish_route_body": "Сейчас активен другой язык. Чтобы открыть материал, переключись на польский.",
         "inactive_title": "Материал другого курса",
-        "inactive_body": "Сейчас активен итальянский пилот. Чтобы открыть этот материал, выбери нужный курс в настройках.",
+        "inactive_body": "Сейчас активен итальянский курс. Чтобы открыть этот материал, выбери нужный курс в настройках.",
         "change_course": "Выбрать курс",
         "open_polish": "Переключиться на польский", "stay": "Остаться в текущем курсе",
     },
@@ -67,7 +67,7 @@ PREFERENCE_COPY = {
         "polish_route_title": "To materiał z kursu polskiego",
         "polish_route_body": "Uczysz się teraz innego języka. Przełącz się na polski, aby otworzyć ten materiał.",
         "inactive_title": "Materiał z innego kursu",
-        "inactive_body": "Aktywny jest pilotaż włoskiego. Żeby otworzyć ten materiał, wybierz odpowiedni kurs w ustawieniach.",
+        "inactive_body": "Aktywny jest kurs włoskiego. Żeby otworzyć ten materiał, wybierz odpowiedni kurs w ustawieniach.",
         "change_course": "Wybierz kurs",
         "open_polish": "Przełącz na polski", "stay": "Zostań w bieżącym kursie",
     },
@@ -96,7 +96,7 @@ PREFERENCE_COPY = {
         "polish_route_title": "This material belongs to the Polish course",
         "polish_route_body": "Another study language is active. Switch to Polish to open this material.",
         "inactive_title": "Material from another course",
-        "inactive_body": "The Italian pilot is active. To open this material, choose the correct course in Settings.",
+        "inactive_body": "The Italian course is active. To open this material, choose the correct course in Settings.",
         "change_course": "Choose a course",
         "open_polish": "Switch to Polish", "stay": "Stay in your current course",
     },
@@ -158,7 +158,7 @@ def preference_context(request, *, selected=None, error="", web=False, signup=Fa
     if italian_available:
         catalogue = [*catalogue, {
             "code": ITALIAN_PILOT_ID, "name": italian_pilot_copy()["title"],
-            "level_range": "", "route": "italian-pilot-home",
+            "level_range": "A1–B2", "route": "italian-pilot-home",
         }]
     locale = (get_language() or "ru").split("-", 1)[0]
     copy = PREFERENCE_COPY.get(locale, PREFERENCE_COPY["ru"])
