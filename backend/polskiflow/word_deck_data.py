@@ -4,12 +4,13 @@ Each row contains Polish, Spanish, Italian, Russian, English, and a Polish
 definition to use when both the study and interface language are Polish.
 """
 
-COURSE_COLUMNS = {"pl": 0, "es": 1, "it-pilot": 2}
-COURSE_LOCALES = {"pl": "pl", "es": "es", "it-pilot": "it"}
+COURSE_COLUMNS = {"pl": 0, "es": 1, "it-pilot": 2, "en": 4}
+COURSE_LOCALES = {"pl": "pl", "es": "es", "it-pilot": "it", "en": "en"}
 COURSE_NAMES = {
     "pl": ("Польский", "Polski", "Polish"),
     "es": ("Испанский", "Hiszpański", "Spanish"),
     "it-pilot": ("Итальянский", "Włoski", "Italian"),
+    "en": ("Английский", "Angielski", "English"),
 }
 DECKS = {
     "a1": {

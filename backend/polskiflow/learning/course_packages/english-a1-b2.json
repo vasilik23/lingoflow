@@ -1,0 +1,3429 @@
+{
+  "catalog": {
+    "schema_version": 1,
+    "course_id": "en",
+    "learning_language": "en",
+    "title": {
+      "ru": "Английский",
+      "pl": "Angielski",
+      "en": "English"
+    },
+    "rules": {
+      "voice_locale": "en-US",
+      "tokenization": "whitespace",
+      "ignore_marks": []
+    },
+    "levels": [
+      {
+        "id": "A1",
+        "topics": [
+          {
+            "id": "en-a1-cafe",
+            "title": {
+              "ru": "В кафе (A1)",
+              "pl": "W kawiarni (A1)",
+              "en": "At the café (A1)"
+            },
+            "activities": [
+              {
+                "activity_id": "en-a1-cafe-reading",
+                "source_id": "en-a1-cafe-reading",
+                "kind": "lesson",
+                "title": {
+                  "ru": "Ключевая фраза: В кафе (A1)",
+                  "pl": "Kluczowy zwrot: W kawiarni (A1)",
+                  "en": "Key phrase: At the café (A1)"
+                },
+                "mode": "quiz"
+              },
+              {
+                "activity_id": "en-a1-cafe-listening",
+                "source_id": "en-a1-cafe-listening",
+                "kind": "listening_gap",
+                "title": {
+                  "ru": "Аудирование: впиши слово",
+                  "pl": "Słuchanie: wpisz słowo",
+                  "en": "Listening: type the word"
+                },
+                "lesson_id": "en-a1-cafe-reading",
+                "audio": {
+                  "normal": "polskiflow/audio/english/a1/en-a1-cafe-normal.mp3",
+                  "slow": "polskiflow/audio/english/a1/en-a1-cafe-slow.mp3"
+                }
+              },
+              {
+                "activity_id": "en-a1-cafe-phrase",
+                "source_id": "en-a1-cafe-phrase",
+                "kind": "phrase_builder",
+                "title": {
+                  "ru": "Собери фразу",
+                  "pl": "Ułóż zdanie",
+                  "en": "Build the sentence"
+                },
+                "lesson_id": "en-a1-cafe-reading"
+              },
+              {
+                "activity_id": "en-a1-cafe-writing",
+                "source_id": "en-a1-cafe-writing",
+                "kind": "lesson",
+                "title": {
+                  "ru": "Письменный ответ",
+                  "pl": "Odpowiedź pisemna",
+                  "en": "Written response"
+                },
+                "mode": "quiz"
+              },
+              {
+                "activity_id": "en-a1-cafe-dialogue",
+                "source_id": "en-a1-cafe-dialogue",
+                "kind": "roleplay",
+                "title": {
+                  "ru": "Мини-диалог",
+                  "pl": "Mini-dialog",
+                  "en": "Mini dialogue"
+                },
+                "lesson_id": "en-a1-cafe-reading"
+              }
+            ]
+          },
+          {
+            "id": "en-a1-directions",
+            "title": {
+              "ru": "В городе и маршрут (A1)",
+              "pl": "W mieście i kierunki (A1)",
+              "en": "Directions in town (A1)"
+            },
+            "activities": [
+              {
+                "activity_id": "en-a1-directions-reading",
+                "source_id": "en-a1-directions-reading",
+                "kind": "lesson",
+                "title": {
+                  "ru": "Ключевая фраза: В городе и маршрут (A1)",
+                  "pl": "Kluczowy zwrot: W mieście i kierunki (A1)",
+                  "en": "Key phrase: Directions in town (A1)"
+                },
+                "mode": "quiz"
+              },
+              {
+                "activity_id": "en-a1-directions-listening",
+                "source_id": "en-a1-directions-listening",
+                "kind": "listening_gap",
+                "title": {
+                  "ru": "Аудирование: впиши слово",
+                  "pl": "Słuchanie: wpisz słowo",
+                  "en": "Listening: type the word"
+                },
+                "lesson_id": "en-a1-directions-reading",
+                "audio": {
+                  "normal": "polskiflow/audio/english/a1/en-a1-directions-normal.mp3",
+                  "slow": "polskiflow/audio/english/a1/en-a1-directions-slow.mp3"
+                }
+              },
+              {
+                "activity_id": "en-a1-directions-phrase",
+                "source_id": "en-a1-directions-phrase",
+                "kind": "phrase_builder",
+                "title": {
+                  "ru": "Собери фразу",
+                  "pl": "Ułóż zdanie",
+                  "en": "Build the sentence"
+                },
+                "lesson_id": "en-a1-directions-reading"
+              },
+              {
+                "activity_id": "en-a1-directions-writing",
+                "source_id": "en-a1-directions-writing",
+                "kind": "lesson",
+                "title": {
+                  "ru": "Письменный ответ",
+                  "pl": "Odpowiedź pisemna",
+                  "en": "Written response"
+                },
+                "mode": "quiz"
+              },
+              {
+                "activity_id": "en-a1-directions-dialogue",
+                "source_id": "en-a1-directions-dialogue",
+                "kind": "roleplay",
+                "title": {
+                  "ru": "Мини-диалог",
+                  "pl": "Mini-dialog",
+                  "en": "Mini dialogue"
+                },
+                "lesson_id": "en-a1-directions-reading"
+              }
+            ]
+          },
+          {
+            "id": "en-a1-hotel",
+            "title": {
+              "ru": "Заселение в отель (A1)",
+              "pl": "Zameldowanie w hotelu (A1)",
+              "en": "Hotel check-in (A1)"
+            },
+            "activities": [
+              {
+                "activity_id": "en-a1-hotel-reading",
+                "source_id": "en-a1-hotel-reading",
+                "kind": "lesson",
+                "title": {
+                  "ru": "Ключевая фраза: Заселение в отель (A1)",
+                  "pl": "Kluczowy zwrot: Zameldowanie w hotelu (A1)",
+                  "en": "Key phrase: Hotel check-in (A1)"
+                },
+                "mode": "quiz"
+              },
+              {
+                "activity_id": "en-a1-hotel-listening",
+                "source_id": "en-a1-hotel-listening",
+                "kind": "listening_gap",
+                "title": {
+                  "ru": "Аудирование: впиши слово",
+                  "pl": "Słuchanie: wpisz słowo",
+                  "en": "Listening: type the word"
+                },
+                "lesson_id": "en-a1-hotel-reading",
+                "audio": {
+                  "normal": "polskiflow/audio/english/a1/en-a1-hotel-normal.mp3",
+                  "slow": "polskiflow/audio/english/a1/en-a1-hotel-slow.mp3"
+                }
+              },
+              {
+                "activity_id": "en-a1-hotel-phrase",
+                "source_id": "en-a1-hotel-phrase",
+                "kind": "phrase_builder",
+                "title": {
+                  "ru": "Собери фразу",
+                  "pl": "Ułóż zdanie",
+                  "en": "Build the sentence"
+                },
+                "lesson_id": "en-a1-hotel-reading"
+              },
+              {
+                "activity_id": "en-a1-hotel-writing",
+                "source_id": "en-a1-hotel-writing",
+                "kind": "lesson",
+                "title": {
+                  "ru": "Письменный ответ",
+                  "pl": "Odpowiedź pisemna",
+                  "en": "Written response"
+                },
+                "mode": "quiz"
+              },
+              {
+                "activity_id": "en-a1-hotel-dialogue",
+                "source_id": "en-a1-hotel-dialogue",
+                "kind": "roleplay",
+                "title": {
+                  "ru": "Мини-диалог",
+                  "pl": "Mini-dialog",
+                  "en": "Mini dialogue"
+                },
+                "lesson_id": "en-a1-hotel-reading"
+              }
+            ]
+          },
+          {
+            "id": "en-a1-shopping",
+            "title": {
+              "ru": "Покупки и оплата (A1)",
+              "pl": "Zakupy i płatność (A1)",
+              "en": "Shopping & paying (A1)"
+            },
+            "activities": [
+              {
+                "activity_id": "en-a1-shopping-reading",
+                "source_id": "en-a1-shopping-reading",
+                "kind": "lesson",
+                "title": {
+                  "ru": "Ключевая фраза: Покупки и оплата (A1)",
+                  "pl": "Kluczowy zwrot: Zakupy i płatność (A1)",
+                  "en": "Key phrase: Shopping & paying (A1)"
+                },
+                "mode": "quiz"
+              },
+              {
+                "activity_id": "en-a1-shopping-listening",
+                "source_id": "en-a1-shopping-listening",
+                "kind": "listening_gap",
+                "title": {
+                  "ru": "Аудирование: впиши слово",
+                  "pl": "Słuchanie: wpisz słowo",
+                  "en": "Listening: type the word"
+                },
+                "lesson_id": "en-a1-shopping-reading",
+                "audio": {
+                  "normal": "polskiflow/audio/english/a1/en-a1-shopping-normal.mp3",
+                  "slow": "polskiflow/audio/english/a1/en-a1-shopping-slow.mp3"
+                }
+              },
+              {
+                "activity_id": "en-a1-shopping-phrase",
+                "source_id": "en-a1-shopping-phrase",
+                "kind": "phrase_builder",
+                "title": {
+                  "ru": "Собери фразу",
+                  "pl": "Ułóż zdanie",
+                  "en": "Build the sentence"
+                },
+                "lesson_id": "en-a1-shopping-reading"
+              },
+              {
+                "activity_id": "en-a1-shopping-writing",
+                "source_id": "en-a1-shopping-writing",
+                "kind": "lesson",
+                "title": {
+                  "ru": "Письменный ответ",
+                  "pl": "Odpowiedź pisemna",
+                  "en": "Written response"
+                },
+                "mode": "quiz"
+              },
+              {
+                "activity_id": "en-a1-shopping-dialogue",
+                "source_id": "en-a1-shopping-dialogue",
+                "kind": "roleplay",
+                "title": {
+                  "ru": "Мини-диалог",
+                  "pl": "Mini-dialog",
+                  "en": "Mini dialogue"
+                },
+                "lesson_id": "en-a1-shopping-reading"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "A2",
+        "topics": [
+          {
+            "id": "en-a2-past-weekend",
+            "title": {
+              "ru": "Прошедшие выходные (A2)",
+              "pl": "Miniony weekend (A2)",
+              "en": "Past weekend (A2)"
+            },
+            "activities": [
+              {
+                "activity_id": "en-a2-past-weekend-reading",
+                "source_id": "en-a2-past-weekend-reading",
+                "kind": "lesson",
+                "title": {
+                  "ru": "Ключевая фраза: Прошедшие выходные (A2)",
+                  "pl": "Kluczowy zwrot: Miniony weekend (A2)",
+                  "en": "Key phrase: Past weekend (A2)"
+                },
+                "mode": "quiz"
+              },
+              {
+                "activity_id": "en-a2-past-weekend-listening",
+                "source_id": "en-a2-past-weekend-listening",
+                "kind": "listening_gap",
+                "title": {
+                  "ru": "Аудирование: впиши слово",
+                  "pl": "Słuchanie: wpisz słowo",
+                  "en": "Listening: type the word"
+                },
+                "lesson_id": "en-a2-past-weekend-reading",
+                "audio": {
+                  "normal": "polskiflow/audio/english/a2/en-a2-past-weekend-normal.mp3",
+                  "slow": "polskiflow/audio/english/a2/en-a2-past-weekend-slow.mp3"
+                }
+              },
+              {
+                "activity_id": "en-a2-past-weekend-phrase",
+                "source_id": "en-a2-past-weekend-phrase",
+                "kind": "phrase_builder",
+                "title": {
+                  "ru": "Собери фразу",
+                  "pl": "Ułóż zdanie",
+                  "en": "Build the sentence"
+                },
+                "lesson_id": "en-a2-past-weekend-reading"
+              },
+              {
+                "activity_id": "en-a2-past-weekend-writing",
+                "source_id": "en-a2-past-weekend-writing",
+                "kind": "lesson",
+                "title": {
+                  "ru": "Письменный ответ",
+                  "pl": "Odpowiedź pisemna",
+                  "en": "Written response"
+                },
+                "mode": "quiz"
+              },
+              {
+                "activity_id": "en-a2-past-weekend-dialogue",
+                "source_id": "en-a2-past-weekend-dialogue",
+                "kind": "roleplay",
+                "title": {
+                  "ru": "Мини-диалог",
+                  "pl": "Mini-dialog",
+                  "en": "Mini dialogue"
+                },
+                "lesson_id": "en-a2-past-weekend-reading"
+              }
+            ]
+          },
+          {
+            "id": "en-a2-doctor",
+            "title": {
+              "ru": "На приёме у врача (A2)",
+              "pl": "U lekarza (A2)",
+              "en": "At the doctor’s (A2)"
+            },
+            "activities": [
+              {
+                "activity_id": "en-a2-doctor-reading",
+                "source_id": "en-a2-doctor-reading",
+                "kind": "lesson",
+                "title": {
+                  "ru": "Ключевая фраза: На приёме у врача (A2)",
+                  "pl": "Kluczowy zwrot: U lekarza (A2)",
+                  "en": "Key phrase: At the doctor’s (A2)"
+                },
+                "mode": "quiz"
+              },
+              {
+                "activity_id": "en-a2-doctor-listening",
+                "source_id": "en-a2-doctor-listening",
+                "kind": "listening_gap",
+                "title": {
+                  "ru": "Аудирование: впиши слово",
+                  "pl": "Słuchanie: wpisz słowo",
+                  "en": "Listening: type the word"
+                },
+                "lesson_id": "en-a2-doctor-reading",
+                "audio": {
+                  "normal": "polskiflow/audio/english/a2/en-a2-doctor-normal.mp3",
+                  "slow": "polskiflow/audio/english/a2/en-a2-doctor-slow.mp3"
+                }
+              },
+              {
+                "activity_id": "en-a2-doctor-phrase",
+                "source_id": "en-a2-doctor-phrase",
+                "kind": "phrase_builder",
+                "title": {
+                  "ru": "Собери фразу",
+                  "pl": "Ułóż zdanie",
+                  "en": "Build the sentence"
+                },
+                "lesson_id": "en-a2-doctor-reading"
+              },
+              {
+                "activity_id": "en-a2-doctor-writing",
+                "source_id": "en-a2-doctor-writing",
+                "kind": "lesson",
+                "title": {
+                  "ru": "Письменный ответ",
+                  "pl": "Odpowiedź pisemna",
+                  "en": "Written response"
+                },
+                "mode": "quiz"
+              },
+              {
+                "activity_id": "en-a2-doctor-dialogue",
+                "source_id": "en-a2-doctor-dialogue",
+                "kind": "roleplay",
+                "title": {
+                  "ru": "Мини-диалог",
+                  "pl": "Mini-dialog",
+                  "en": "Mini dialogue"
+                },
+                "lesson_id": "en-a2-doctor-reading"
+              }
+            ]
+          },
+          {
+            "id": "en-a2-train-delay",
+            "title": {
+              "ru": "Задержка поезда (A2)",
+              "pl": "Opóźnienie pociągu (A2)",
+              "en": "Train delay (A2)"
+            },
+            "activities": [
+              {
+                "activity_id": "en-a2-train-delay-reading",
+                "source_id": "en-a2-train-delay-reading",
+                "kind": "lesson",
+                "title": {
+                  "ru": "Ключевая фраза: Задержка поезда (A2)",
+                  "pl": "Kluczowy zwrot: Opóźnienie pociągu (A2)",
+                  "en": "Key phrase: Train delay (A2)"
+                },
+                "mode": "quiz"
+              },
+              {
+                "activity_id": "en-a2-train-delay-listening",
+                "source_id": "en-a2-train-delay-listening",
+                "kind": "listening_gap",
+                "title": {
+                  "ru": "Аудирование: впиши слово",
+                  "pl": "Słuchanie: wpisz słowo",
+                  "en": "Listening: type the word"
+                },
+                "lesson_id": "en-a2-train-delay-reading",
+                "audio": {
+                  "normal": "polskiflow/audio/english/a2/en-a2-train-delay-normal.mp3",
+                  "slow": "polskiflow/audio/english/a2/en-a2-train-delay-slow.mp3"
+                }
+              },
+              {
+                "activity_id": "en-a2-train-delay-phrase",
+                "source_id": "en-a2-train-delay-phrase",
+                "kind": "phrase_builder",
+                "title": {
+                  "ru": "Собери фразу",
+                  "pl": "Ułóż zdanie",
+                  "en": "Build the sentence"
+                },
+                "lesson_id": "en-a2-train-delay-reading"
+              },
+              {
+                "activity_id": "en-a2-train-delay-writing",
+                "source_id": "en-a2-train-delay-writing",
+                "kind": "lesson",
+                "title": {
+                  "ru": "Письменный ответ",
+                  "pl": "Odpowiedź pisemna",
+                  "en": "Written response"
+                },
+                "mode": "quiz"
+              },
+              {
+                "activity_id": "en-a2-train-delay-dialogue",
+                "source_id": "en-a2-train-delay-dialogue",
+                "kind": "roleplay",
+                "title": {
+                  "ru": "Мини-диалог",
+                  "pl": "Mini-dialog",
+                  "en": "Mini dialogue"
+                },
+                "lesson_id": "en-a2-train-delay-reading"
+              }
+            ]
+          },
+          {
+            "id": "en-a2-apartment",
+            "title": {
+              "ru": "Жильё и быт (A2)",
+              "pl": "Mieszkanie i dom (A2)",
+              "en": "Apartment & utilities (A2)"
+            },
+            "activities": [
+              {
+                "activity_id": "en-a2-apartment-reading",
+                "source_id": "en-a2-apartment-reading",
+                "kind": "lesson",
+                "title": {
+                  "ru": "Ключевая фраза: Жильё и быт (A2)",
+                  "pl": "Kluczowy zwrot: Mieszkanie i dom (A2)",
+                  "en": "Key phrase: Apartment & utilities (A2)"
+                },
+                "mode": "quiz"
+              },
+              {
+                "activity_id": "en-a2-apartment-listening",
+                "source_id": "en-a2-apartment-listening",
+                "kind": "listening_gap",
+                "title": {
+                  "ru": "Аудирование: впиши слово",
+                  "pl": "Słuchanie: wpisz słowo",
+                  "en": "Listening: type the word"
+                },
+                "lesson_id": "en-a2-apartment-reading",
+                "audio": {
+                  "normal": "polskiflow/audio/english/a2/en-a2-apartment-normal.mp3",
+                  "slow": "polskiflow/audio/english/a2/en-a2-apartment-slow.mp3"
+                }
+              },
+              {
+                "activity_id": "en-a2-apartment-phrase",
+                "source_id": "en-a2-apartment-phrase",
+                "kind": "phrase_builder",
+                "title": {
+                  "ru": "Собери фразу",
+                  "pl": "Ułóż zdanie",
+                  "en": "Build the sentence"
+                },
+                "lesson_id": "en-a2-apartment-reading"
+              },
+              {
+                "activity_id": "en-a2-apartment-writing",
+                "source_id": "en-a2-apartment-writing",
+                "kind": "lesson",
+                "title": {
+                  "ru": "Письменный ответ",
+                  "pl": "Odpowiedź pisemna",
+                  "en": "Written response"
+                },
+                "mode": "quiz"
+              },
+              {
+                "activity_id": "en-a2-apartment-dialogue",
+                "source_id": "en-a2-apartment-dialogue",
+                "kind": "roleplay",
+                "title": {
+                  "ru": "Мини-диалог",
+                  "pl": "Mini-dialog",
+                  "en": "Mini dialogue"
+                },
+                "lesson_id": "en-a2-apartment-reading"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "B1",
+        "topics": [
+          {
+            "id": "en-b1-interview",
+            "title": {
+              "ru": "Собеседование и опыт (B1)",
+              "pl": "Rozmowa o pracę (B1)",
+              "en": "Job interview (B1)"
+            },
+            "activities": [
+              {
+                "activity_id": "en-b1-interview-reading",
+                "source_id": "en-b1-interview-reading",
+                "kind": "lesson",
+                "title": {
+                  "ru": "Ключевая фраза: Собеседование и опыт (B1)",
+                  "pl": "Kluczowy zwrot: Rozmowa o pracę (B1)",
+                  "en": "Key phrase: Job interview (B1)"
+                },
+                "mode": "quiz"
+              },
+              {
+                "activity_id": "en-b1-interview-listening",
+                "source_id": "en-b1-interview-listening",
+                "kind": "listening_gap",
+                "title": {
+                  "ru": "Аудирование: впиши слово",
+                  "pl": "Słuchanie: wpisz słowo",
+                  "en": "Listening: type the word"
+                },
+                "lesson_id": "en-b1-interview-reading",
+                "audio": {
+                  "normal": "polskiflow/audio/english/b1/en-b1-interview-normal.mp3",
+                  "slow": "polskiflow/audio/english/b1/en-b1-interview-slow.mp3"
+                }
+              },
+              {
+                "activity_id": "en-b1-interview-phrase",
+                "source_id": "en-b1-interview-phrase",
+                "kind": "phrase_builder",
+                "title": {
+                  "ru": "Собери фразу",
+                  "pl": "Ułóż zdanie",
+                  "en": "Build the sentence"
+                },
+                "lesson_id": "en-b1-interview-reading"
+              },
+              {
+                "activity_id": "en-b1-interview-writing",
+                "source_id": "en-b1-interview-writing",
+                "kind": "lesson",
+                "title": {
+                  "ru": "Письменный ответ",
+                  "pl": "Odpowiedź pisemna",
+                  "en": "Written response"
+                },
+                "mode": "quiz"
+              },
+              {
+                "activity_id": "en-b1-interview-dialogue",
+                "source_id": "en-b1-interview-dialogue",
+                "kind": "roleplay",
+                "title": {
+                  "ru": "Мини-диалог",
+                  "pl": "Mini-dialog",
+                  "en": "Mini dialogue"
+                },
+                "lesson_id": "en-b1-interview-reading"
+              }
+            ]
+          },
+          {
+            "id": "en-b1-rental",
+            "title": {
+              "ru": "Договор аренды (B1)",
+              "pl": "Umowa najmu (B1)",
+              "en": "Rental contract (B1)"
+            },
+            "activities": [
+              {
+                "activity_id": "en-b1-rental-reading",
+                "source_id": "en-b1-rental-reading",
+                "kind": "lesson",
+                "title": {
+                  "ru": "Ключевая фраза: Договор аренды (B1)",
+                  "pl": "Kluczowy zwrot: Umowa najmu (B1)",
+                  "en": "Key phrase: Rental contract (B1)"
+                },
+                "mode": "quiz"
+              },
+              {
+                "activity_id": "en-b1-rental-listening",
+                "source_id": "en-b1-rental-listening",
+                "kind": "listening_gap",
+                "title": {
+                  "ru": "Аудирование: впиши слово",
+                  "pl": "Słuchanie: wpisz słowo",
+                  "en": "Listening: type the word"
+                },
+                "lesson_id": "en-b1-rental-reading",
+                "audio": {
+                  "normal": "polskiflow/audio/english/b1/en-b1-rental-normal.mp3",
+                  "slow": "polskiflow/audio/english/b1/en-b1-rental-slow.mp3"
+                }
+              },
+              {
+                "activity_id": "en-b1-rental-phrase",
+                "source_id": "en-b1-rental-phrase",
+                "kind": "phrase_builder",
+                "title": {
+                  "ru": "Собери фразу",
+                  "pl": "Ułóż zdanie",
+                  "en": "Build the sentence"
+                },
+                "lesson_id": "en-b1-rental-reading"
+              },
+              {
+                "activity_id": "en-b1-rental-writing",
+                "source_id": "en-b1-rental-writing",
+                "kind": "lesson",
+                "title": {
+                  "ru": "Письменный ответ",
+                  "pl": "Odpowiedź pisemna",
+                  "en": "Written response"
+                },
+                "mode": "quiz"
+              },
+              {
+                "activity_id": "en-b1-rental-dialogue",
+                "source_id": "en-b1-rental-dialogue",
+                "kind": "roleplay",
+                "title": {
+                  "ru": "Мини-диалог",
+                  "pl": "Mini-dialog",
+                  "en": "Mini dialogue"
+                },
+                "lesson_id": "en-b1-rental-reading"
+              }
+            ]
+          },
+          {
+            "id": "en-b1-complaint",
+            "title": {
+              "ru": "Жалоба в сервис (B1)",
+              "pl": "Reklamacja usługi (B1)",
+              "en": "Service complaint (B1)"
+            },
+            "activities": [
+              {
+                "activity_id": "en-b1-complaint-reading",
+                "source_id": "en-b1-complaint-reading",
+                "kind": "lesson",
+                "title": {
+                  "ru": "Ключевая фраза: Жалоба в сервис (B1)",
+                  "pl": "Kluczowy zwrot: Reklamacja usługi (B1)",
+                  "en": "Key phrase: Service complaint (B1)"
+                },
+                "mode": "quiz"
+              },
+              {
+                "activity_id": "en-b1-complaint-listening",
+                "source_id": "en-b1-complaint-listening",
+                "kind": "listening_gap",
+                "title": {
+                  "ru": "Аудирование: впиши слово",
+                  "pl": "Słuchanie: wpisz słowo",
+                  "en": "Listening: type the word"
+                },
+                "lesson_id": "en-b1-complaint-reading",
+                "audio": {
+                  "normal": "polskiflow/audio/english/b1/en-b1-complaint-normal.mp3",
+                  "slow": "polskiflow/audio/english/b1/en-b1-complaint-slow.mp3"
+                }
+              },
+              {
+                "activity_id": "en-b1-complaint-phrase",
+                "source_id": "en-b1-complaint-phrase",
+                "kind": "phrase_builder",
+                "title": {
+                  "ru": "Собери фразу",
+                  "pl": "Ułóż zdanie",
+                  "en": "Build the sentence"
+                },
+                "lesson_id": "en-b1-complaint-reading"
+              },
+              {
+                "activity_id": "en-b1-complaint-writing",
+                "source_id": "en-b1-complaint-writing",
+                "kind": "lesson",
+                "title": {
+                  "ru": "Письменный ответ",
+                  "pl": "Odpowiedź pisemna",
+                  "en": "Written response"
+                },
+                "mode": "quiz"
+              },
+              {
+                "activity_id": "en-b1-complaint-dialogue",
+                "source_id": "en-b1-complaint-dialogue",
+                "kind": "roleplay",
+                "title": {
+                  "ru": "Мини-диалог",
+                  "pl": "Mini-dialog",
+                  "en": "Mini dialogue"
+                },
+                "lesson_id": "en-b1-complaint-reading"
+              }
+            ]
+          },
+          {
+            "id": "en-b1-hybrid-work",
+            "title": {
+              "ru": "Гибридный график (B1)",
+              "pl": "Praca hybrydowa (B1)",
+              "en": "Hybrid work (B1)"
+            },
+            "activities": [
+              {
+                "activity_id": "en-b1-hybrid-work-reading",
+                "source_id": "en-b1-hybrid-work-reading",
+                "kind": "lesson",
+                "title": {
+                  "ru": "Ключевая фраза: Гибридный график (B1)",
+                  "pl": "Kluczowy zwrot: Praca hybrydowa (B1)",
+                  "en": "Key phrase: Hybrid work (B1)"
+                },
+                "mode": "quiz"
+              },
+              {
+                "activity_id": "en-b1-hybrid-work-listening",
+                "source_id": "en-b1-hybrid-work-listening",
+                "kind": "listening_gap",
+                "title": {
+                  "ru": "Аудирование: впиши слово",
+                  "pl": "Słuchanie: wpisz słowo",
+                  "en": "Listening: type the word"
+                },
+                "lesson_id": "en-b1-hybrid-work-reading",
+                "audio": {
+                  "normal": "polskiflow/audio/english/b1/en-b1-hybrid-work-normal.mp3",
+                  "slow": "polskiflow/audio/english/b1/en-b1-hybrid-work-slow.mp3"
+                }
+              },
+              {
+                "activity_id": "en-b1-hybrid-work-phrase",
+                "source_id": "en-b1-hybrid-work-phrase",
+                "kind": "phrase_builder",
+                "title": {
+                  "ru": "Собери фразу",
+                  "pl": "Ułóż zdanie",
+                  "en": "Build the sentence"
+                },
+                "lesson_id": "en-b1-hybrid-work-reading"
+              },
+              {
+                "activity_id": "en-b1-hybrid-work-writing",
+                "source_id": "en-b1-hybrid-work-writing",
+                "kind": "lesson",
+                "title": {
+                  "ru": "Письменный ответ",
+                  "pl": "Odpowiedź pisemna",
+                  "en": "Written response"
+                },
+                "mode": "quiz"
+              },
+              {
+                "activity_id": "en-b1-hybrid-work-dialogue",
+                "source_id": "en-b1-hybrid-work-dialogue",
+                "kind": "roleplay",
+                "title": {
+                  "ru": "Мини-диалог",
+                  "pl": "Mini-dialog",
+                  "en": "Mini dialogue"
+                },
+                "lesson_id": "en-b1-hybrid-work-reading"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "B2",
+        "topics": [
+          {
+            "id": "en-b2-budget",
+            "title": {
+              "ru": "Переговоры о бюджете (B2)",
+              "pl": "Negocjacje budżetu (B2)",
+              "en": "Budget negotiation (B2)"
+            },
+            "activities": [
+              {
+                "activity_id": "en-b2-budget-reading",
+                "source_id": "en-b2-budget-reading",
+                "kind": "lesson",
+                "title": {
+                  "ru": "Ключевая фраза: Переговоры о бюджете (B2)",
+                  "pl": "Kluczowy zwrot: Negocjacje budżetu (B2)",
+                  "en": "Key phrase: Budget negotiation (B2)"
+                },
+                "mode": "quiz"
+              },
+              {
+                "activity_id": "en-b2-budget-listening",
+                "source_id": "en-b2-budget-listening",
+                "kind": "listening_gap",
+                "title": {
+                  "ru": "Аудирование: впиши слово",
+                  "pl": "Słuchanie: wpisz słowo",
+                  "en": "Listening: type the word"
+                },
+                "lesson_id": "en-b2-budget-reading",
+                "audio": {
+                  "normal": "polskiflow/audio/english/b2/en-b2-budget-normal.mp3",
+                  "slow": "polskiflow/audio/english/b2/en-b2-budget-slow.mp3"
+                }
+              },
+              {
+                "activity_id": "en-b2-budget-phrase",
+                "source_id": "en-b2-budget-phrase",
+                "kind": "phrase_builder",
+                "title": {
+                  "ru": "Собери фразу",
+                  "pl": "Ułóż zdanie",
+                  "en": "Build the sentence"
+                },
+                "lesson_id": "en-b2-budget-reading"
+              },
+              {
+                "activity_id": "en-b2-budget-writing",
+                "source_id": "en-b2-budget-writing",
+                "kind": "lesson",
+                "title": {
+                  "ru": "Письменный ответ",
+                  "pl": "Odpowiedź pisemna",
+                  "en": "Written response"
+                },
+                "mode": "quiz"
+              },
+              {
+                "activity_id": "en-b2-budget-dialogue",
+                "source_id": "en-b2-budget-dialogue",
+                "kind": "roleplay",
+                "title": {
+                  "ru": "Мини-диалог",
+                  "pl": "Mini-dialog",
+                  "en": "Mini dialogue"
+                },
+                "lesson_id": "en-b2-budget-reading"
+              }
+            ]
+          },
+          {
+            "id": "en-b2-ai-ethics",
+            "title": {
+              "ru": "Этика данных и ИИ (B2)",
+              "pl": "Etyka danych i AI (B2)",
+              "en": "AI & data ethics (B2)"
+            },
+            "activities": [
+              {
+                "activity_id": "en-b2-ai-ethics-reading",
+                "source_id": "en-b2-ai-ethics-reading",
+                "kind": "lesson",
+                "title": {
+                  "ru": "Ключевая фраза: Этика данных и ИИ (B2)",
+                  "pl": "Kluczowy zwrot: Etyka danych i AI (B2)",
+                  "en": "Key phrase: AI & data ethics (B2)"
+                },
+                "mode": "quiz"
+              },
+              {
+                "activity_id": "en-b2-ai-ethics-listening",
+                "source_id": "en-b2-ai-ethics-listening",
+                "kind": "listening_gap",
+                "title": {
+                  "ru": "Аудирование: впиши слово",
+                  "pl": "Słuchanie: wpisz słowo",
+                  "en": "Listening: type the word"
+                },
+                "lesson_id": "en-b2-ai-ethics-reading",
+                "audio": {
+                  "normal": "polskiflow/audio/english/b2/en-b2-ai-ethics-normal.mp3",
+                  "slow": "polskiflow/audio/english/b2/en-b2-ai-ethics-slow.mp3"
+                }
+              },
+              {
+                "activity_id": "en-b2-ai-ethics-phrase",
+                "source_id": "en-b2-ai-ethics-phrase",
+                "kind": "phrase_builder",
+                "title": {
+                  "ru": "Собери фразу",
+                  "pl": "Ułóż zdanie",
+                  "en": "Build the sentence"
+                },
+                "lesson_id": "en-b2-ai-ethics-reading"
+              },
+              {
+                "activity_id": "en-b2-ai-ethics-writing",
+                "source_id": "en-b2-ai-ethics-writing",
+                "kind": "lesson",
+                "title": {
+                  "ru": "Письменный ответ",
+                  "pl": "Odpowiedź pisemna",
+                  "en": "Written response"
+                },
+                "mode": "quiz"
+              },
+              {
+                "activity_id": "en-b2-ai-ethics-dialogue",
+                "source_id": "en-b2-ai-ethics-dialogue",
+                "kind": "roleplay",
+                "title": {
+                  "ru": "Мини-диалог",
+                  "pl": "Mini-dialog",
+                  "en": "Mini dialogue"
+                },
+                "lesson_id": "en-b2-ai-ethics-reading"
+              }
+            ]
+          },
+          {
+            "id": "en-b2-urban-policy",
+            "title": {
+              "ru": "Городская реформа (B2)",
+              "pl": "Reforma miejska (B2)",
+              "en": "Urban mobility (B2)"
+            },
+            "activities": [
+              {
+                "activity_id": "en-b2-urban-policy-reading",
+                "source_id": "en-b2-urban-policy-reading",
+                "kind": "lesson",
+                "title": {
+                  "ru": "Ключевая фраза: Городская реформа (B2)",
+                  "pl": "Kluczowy zwrot: Reforma miejska (B2)",
+                  "en": "Key phrase: Urban mobility (B2)"
+                },
+                "mode": "quiz"
+              },
+              {
+                "activity_id": "en-b2-urban-policy-listening",
+                "source_id": "en-b2-urban-policy-listening",
+                "kind": "listening_gap",
+                "title": {
+                  "ru": "Аудирование: впиши слово",
+                  "pl": "Słuchanie: wpisz słowo",
+                  "en": "Listening: type the word"
+                },
+                "lesson_id": "en-b2-urban-policy-reading",
+                "audio": {
+                  "normal": "polskiflow/audio/english/b2/en-b2-urban-policy-normal.mp3",
+                  "slow": "polskiflow/audio/english/b2/en-b2-urban-policy-slow.mp3"
+                }
+              },
+              {
+                "activity_id": "en-b2-urban-policy-phrase",
+                "source_id": "en-b2-urban-policy-phrase",
+                "kind": "phrase_builder",
+                "title": {
+                  "ru": "Собери фразу",
+                  "pl": "Ułóż zdanie",
+                  "en": "Build the sentence"
+                },
+                "lesson_id": "en-b2-urban-policy-reading"
+              },
+              {
+                "activity_id": "en-b2-urban-policy-writing",
+                "source_id": "en-b2-urban-policy-writing",
+                "kind": "lesson",
+                "title": {
+                  "ru": "Письменный ответ",
+                  "pl": "Odpowiedź pisemna",
+                  "en": "Written response"
+                },
+                "mode": "quiz"
+              },
+              {
+                "activity_id": "en-b2-urban-policy-dialogue",
+                "source_id": "en-b2-urban-policy-dialogue",
+                "kind": "roleplay",
+                "title": {
+                  "ru": "Мини-диалог",
+                  "pl": "Mini-dialog",
+                  "en": "Mini dialogue"
+                },
+                "lesson_id": "en-b2-urban-policy-reading"
+              }
+            ]
+          },
+          {
+            "id": "en-b2-consumer",
+            "title": {
+              "ru": "Права потребителей (B2)",
+              "pl": "Prawa konsumenta (B2)",
+              "en": "Consumer rights (B2)"
+            },
+            "activities": [
+              {
+                "activity_id": "en-b2-consumer-reading",
+                "source_id": "en-b2-consumer-reading",
+                "kind": "lesson",
+                "title": {
+                  "ru": "Ключевая фраза: Права потребителей (B2)",
+                  "pl": "Kluczowy zwrot: Prawa konsumenta (B2)",
+                  "en": "Key phrase: Consumer rights (B2)"
+                },
+                "mode": "quiz"
+              },
+              {
+                "activity_id": "en-b2-consumer-listening",
+                "source_id": "en-b2-consumer-listening",
+                "kind": "listening_gap",
+                "title": {
+                  "ru": "Аудирование: впиши слово",
+                  "pl": "Słuchanie: wpisz słowo",
+                  "en": "Listening: type the word"
+                },
+                "lesson_id": "en-b2-consumer-reading",
+                "audio": {
+                  "normal": "polskiflow/audio/english/b2/en-b2-consumer-normal.mp3",
+                  "slow": "polskiflow/audio/english/b2/en-b2-consumer-slow.mp3"
+                }
+              },
+              {
+                "activity_id": "en-b2-consumer-phrase",
+                "source_id": "en-b2-consumer-phrase",
+                "kind": "phrase_builder",
+                "title": {
+                  "ru": "Собери фразу",
+                  "pl": "Ułóż zdanie",
+                  "en": "Build the sentence"
+                },
+                "lesson_id": "en-b2-consumer-reading"
+              },
+              {
+                "activity_id": "en-b2-consumer-writing",
+                "source_id": "en-b2-consumer-writing",
+                "kind": "lesson",
+                "title": {
+                  "ru": "Письменный ответ",
+                  "pl": "Odpowiedź pisemna",
+                  "en": "Written response"
+                },
+                "mode": "quiz"
+              },
+              {
+                "activity_id": "en-b2-consumer-dialogue",
+                "source_id": "en-b2-consumer-dialogue",
+                "kind": "roleplay",
+                "title": {
+                  "ru": "Мини-диалог",
+                  "pl": "Mini-dialog",
+                  "en": "Mini dialogue"
+                },
+                "lesson_id": "en-b2-consumer-reading"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "choices": {
+    "en-a1-cafe-reading": {
+      "prompt": {
+        "ru": "Как заказать кофе с молоком?",
+        "pl": "Jak zamówić kawę z mlekiem?",
+        "en": "How do you order coffee with milk?"
+      },
+      "options": [
+        "A coffee with milk, please.",
+        "A tea without sugar, please.",
+        "The bill, please."
+      ],
+      "correct_index": 0,
+      "explanation": {
+        "ru": "With milk — «с молоком».",
+        "pl": "With milk znaczy „z mlekiem”.",
+        "en": "With milk means coffee served with milk."
+      }
+    }
+  },
+  "web_text": {
+    "en-a1-cafe-listening": {
+      "prompt": {
+        "ru": "Послушай и впиши пропущенное слово.",
+        "pl": "Posłuchaj i wpisz brakujące słowo.",
+        "en": "Listen and type the missing word."
+      },
+      "gap": [
+        "A coffee with ",
+        ", please."
+      ],
+      "answers": [
+        "milk"
+      ],
+      "retry": {
+        "ru": "Попробуй медленную запись.",
+        "pl": "Spróbuj wolniejszego nagrania.",
+        "en": "Try the slower recording."
+      },
+      "explanation": {
+        "ru": "A coffee with milk, please.",
+        "pl": "A coffee with milk, please.",
+        "en": "A coffee with milk, please."
+      }
+    },
+    "en-a1-cafe-writing": {
+      "prompt": {
+        "ru": "Попроси стакан воды по-английски.",
+        "pl": "Napisz po angielsku: Попроси стакан воды по-английски.",
+        "en": "Write in English (prompt): Попроси стакан воды по-английски."
+      },
+      "answers": [
+        "A glass of water, please.",
+        "Can I have a glass of water, please?"
+      ],
+      "explanation": {
+        "ru": "Например: A glass of water, please.",
+        "pl": "Na przykład: A glass of water, please.",
+        "en": "For example: A glass of water, please."
+      }
+    },
+    "en-a1-directions-reading": {
+      "paragraphs": [
+        "Go straight and turn left.",
+        "Where is the station?"
+      ],
+      "prompt": {
+        "ru": "Повтори ключевое слово из фразы: «Go straight and turn left.»",
+        "pl": "Wpisz kluczowe słowo ze zdania: „Go straight and turn left.”",
+        "en": "Type the key word from: “Go straight and turn left.”"
+      },
+      "answers": [
+        "left"
+      ],
+      "explanation": {
+        "ru": "Ключевая фраза: Go straight and turn left.",
+        "pl": "Kluczowe zdanie: Go straight and turn left.",
+        "en": "Key sentence: Go straight and turn left."
+      }
+    },
+    "en-a1-directions-listening": {
+      "prompt": {
+        "ru": "Послушай и впиши пропущенное слово.",
+        "pl": "Posłuchaj i wpisz brakujące słowo.",
+        "en": "Listen and type the missing word."
+      },
+      "gap": [
+        "Go straight and turn ",
+        "."
+      ],
+      "answers": [
+        "left"
+      ],
+      "retry": {
+        "ru": "Попробуй медленную запись.",
+        "pl": "Spróbuj wolniejszego nagrania.",
+        "en": "Try the slower recording."
+      },
+      "explanation": {
+        "ru": "Go straight and turn left.",
+        "pl": "Go straight and turn left.",
+        "en": "Go straight and turn left."
+      }
+    },
+    "en-a1-directions-writing": {
+      "prompt": {
+        "ru": "Спроси по-английски: «Где находится вокзал?»",
+        "pl": "Napisz po angielsku: Спроси по-английски: «Где находится вокзал?»",
+        "en": "Write in English (prompt): Спроси по-английски: «Где находится вокзал?»"
+      },
+      "answers": [
+        "Where is the station?",
+        "Excuse me, where is the station?"
+      ],
+      "explanation": {
+        "ru": "Например: Where is the station?",
+        "pl": "Na przykład: Where is the station?",
+        "en": "For example: Where is the station?"
+      }
+    },
+    "en-a1-hotel-reading": {
+      "paragraphs": [
+        "Breakfast is served until ten.",
+        "I have made a reservation."
+      ],
+      "prompt": {
+        "ru": "Повтори ключевое слово из фразы: «Breakfast is served until ten.»",
+        "pl": "Wpisz kluczowe słowo ze zdania: „Breakfast is served until ten.”",
+        "en": "Type the key word from: “Breakfast is served until ten.”"
+      },
+      "answers": [
+        "ten"
+      ],
+      "explanation": {
+        "ru": "Ключевая фраза: Breakfast is served until ten.",
+        "pl": "Kluczowe zdanie: Breakfast is served until ten.",
+        "en": "Key sentence: Breakfast is served until ten."
+      }
+    },
+    "en-a1-hotel-listening": {
+      "prompt": {
+        "ru": "Послушай и впиши пропущенное слово.",
+        "pl": "Posłuchaj i wpisz brakujące słowo.",
+        "en": "Listen and type the missing word."
+      },
+      "gap": [
+        "Breakfast is served until ",
+        "."
+      ],
+      "answers": [
+        "ten"
+      ],
+      "retry": {
+        "ru": "Попробуй медленную запись.",
+        "pl": "Spróbuj wolniejszego nagrania.",
+        "en": "Try the slower recording."
+      },
+      "explanation": {
+        "ru": "Breakfast is served until ten.",
+        "pl": "Breakfast is served until ten.",
+        "en": "Breakfast is served until ten."
+      }
+    },
+    "en-a1-hotel-writing": {
+      "prompt": {
+        "ru": "Спроси по-английски: «Во сколько завтрак?»",
+        "pl": "Napisz po angielsku: Спроси по-английски: «Во сколько завтрак?»",
+        "en": "Write in English (prompt): Спроси по-английски: «Во сколько завтрак?»"
+      },
+      "answers": [
+        "What time is breakfast?"
+      ],
+      "explanation": {
+        "ru": "Например: What time is breakfast?",
+        "pl": "Na przykład: What time is breakfast?",
+        "en": "For example: What time is breakfast?"
+      }
+    },
+    "en-a1-shopping-reading": {
+      "paragraphs": [
+        "Can I pay by card?",
+        "How much is this?"
+      ],
+      "prompt": {
+        "ru": "Повтори ключевое слово из фразы: «Can I pay by card?»",
+        "pl": "Wpisz kluczowe słowo ze zdania: „Can I pay by card?”",
+        "en": "Type the key word from: “Can I pay by card?”"
+      },
+      "answers": [
+        "card"
+      ],
+      "explanation": {
+        "ru": "Ключевая фраза: Can I pay by card?",
+        "pl": "Kluczowe zdanie: Can I pay by card?",
+        "en": "Key sentence: Can I pay by card?"
+      }
+    },
+    "en-a1-shopping-listening": {
+      "prompt": {
+        "ru": "Послушай и впиши пропущенное слово.",
+        "pl": "Posłuchaj i wpisz brakujące słowo.",
+        "en": "Listen and type the missing word."
+      },
+      "gap": [
+        "Can I pay by ",
+        "?"
+      ],
+      "answers": [
+        "card"
+      ],
+      "retry": {
+        "ru": "Попробуй медленную запись.",
+        "pl": "Spróbuj wolniejszego nagrania.",
+        "en": "Try the slower recording."
+      },
+      "explanation": {
+        "ru": "Can I pay by card?",
+        "pl": "Can I pay by card?",
+        "en": "Can I pay by card?"
+      }
+    },
+    "en-a1-shopping-writing": {
+      "prompt": {
+        "ru": "Спроси по-английски: «Сколько это стоит?»",
+        "pl": "Napisz po angielsku: Спроси по-английски: «Сколько это стоит?»",
+        "en": "Write in English (prompt): Спроси по-английски: «Сколько это стоит?»"
+      },
+      "answers": [
+        "How much is this?",
+        "How much does this cost?"
+      ],
+      "explanation": {
+        "ru": "Например: How much is this?",
+        "pl": "Na przykład: How much is this?",
+        "en": "For example: How much is this?"
+      }
+    },
+    "en-a2-past-weekend-reading": {
+      "paragraphs": [
+        "On Sunday we visited a museum.",
+        "Yesterday I went to the park."
+      ],
+      "prompt": {
+        "ru": "Повтори ключевое слово из фразы: «On Sunday we visited a museum.»",
+        "pl": "Wpisz kluczowe słowo ze zdania: „On Sunday we visited a museum.”",
+        "en": "Type the key word from: “On Sunday we visited a museum.”"
+      },
+      "answers": [
+        "visited"
+      ],
+      "explanation": {
+        "ru": "Ключевая фраза: On Sunday we visited a museum.",
+        "pl": "Kluczowe zdanie: On Sunday we visited a museum.",
+        "en": "Key sentence: On Sunday we visited a museum."
+      }
+    },
+    "en-a2-past-weekend-listening": {
+      "prompt": {
+        "ru": "Послушай и впиши пропущенное слово.",
+        "pl": "Posłuchaj i wpisz brakujące słowo.",
+        "en": "Listen and type the missing word."
+      },
+      "gap": [
+        "On Sunday we ",
+        " a museum."
+      ],
+      "answers": [
+        "visited"
+      ],
+      "retry": {
+        "ru": "Попробуй медленную запись.",
+        "pl": "Spróbuj wolniejszego nagrania.",
+        "en": "Try the slower recording."
+      },
+      "explanation": {
+        "ru": "On Sunday we visited a museum.",
+        "pl": "On Sunday we visited a museum.",
+        "en": "On Sunday we visited a museum."
+      }
+    },
+    "en-a2-past-weekend-writing": {
+      "prompt": {
+        "ru": "Напиши по-английски: «Вчера я посмотрел(а) хороший фильм».",
+        "pl": "Napisz po angielsku: Напиши по-английски: «Вчера я посмотрел(а) хороший фильм».",
+        "en": "Write in English (prompt): Напиши по-английски: «Вчера я посмотрел(а) хороший фильм»."
+      },
+      "answers": [
+        "Yesterday I watched a good film.",
+        "Yesterday I watched a good movie."
+      ],
+      "explanation": {
+        "ru": "Например: Yesterday I watched a good film.",
+        "pl": "Na przykład: Yesterday I watched a good film.",
+        "en": "For example: Yesterday I watched a good film."
+      }
+    },
+    "en-a2-doctor-reading": {
+      "paragraphs": [
+        "Take one tablet after meals.",
+        "I have a headache."
+      ],
+      "prompt": {
+        "ru": "Повтори ключевое слово из фразы: «Take one tablet after meals.»",
+        "pl": "Wpisz kluczowe słowo ze zdania: „Take one tablet after meals.”",
+        "en": "Type the key word from: “Take one tablet after meals.”"
+      },
+      "answers": [
+        "after"
+      ],
+      "explanation": {
+        "ru": "Ключевая фраза: Take one tablet after meals.",
+        "pl": "Kluczowe zdanie: Take one tablet after meals.",
+        "en": "Key sentence: Take one tablet after meals."
+      }
+    },
+    "en-a2-doctor-listening": {
+      "prompt": {
+        "ru": "Послушай и впиши пропущенное слово.",
+        "pl": "Posłuchaj i wpisz brakujące słowo.",
+        "en": "Listen and type the missing word."
+      },
+      "gap": [
+        "Take one tablet ",
+        " meals."
+      ],
+      "answers": [
+        "after"
+      ],
+      "retry": {
+        "ru": "Попробуй медленную запись.",
+        "pl": "Spróbuj wolniejszego nagrania.",
+        "en": "Try the slower recording."
+      },
+      "explanation": {
+        "ru": "Take one tablet after meals.",
+        "pl": "Take one tablet after meals.",
+        "en": "Take one tablet after meals."
+      }
+    },
+    "en-a2-doctor-writing": {
+      "prompt": {
+        "ru": "Скажи по-английски: «У меня болит голова».",
+        "pl": "Napisz po angielsku: Скажи по-английски: «У меня болит голова».",
+        "en": "Write in English (prompt): Скажи по-английски: «У меня болит голова»."
+      },
+      "answers": [
+        "I have a headache."
+      ],
+      "explanation": {
+        "ru": "Например: I have a headache.",
+        "pl": "Na przykład: I have a headache.",
+        "en": "For example: I have a headache."
+      }
+    },
+    "en-a2-train-delay-reading": {
+      "paragraphs": [
+        "The train is delayed by ten minutes.",
+        "I missed my connection."
+      ],
+      "prompt": {
+        "ru": "Повтори ключевое слово из фразы: «The train is delayed by ten minutes.»",
+        "pl": "Wpisz kluczowe słowo ze zdania: „The train is delayed by ten minutes.”",
+        "en": "Type the key word from: “The train is delayed by ten minutes.”"
+      },
+      "answers": [
+        "delayed"
+      ],
+      "explanation": {
+        "ru": "Ключевая фраза: The train is delayed by ten minutes.",
+        "pl": "Kluczowe zdanie: The train is delayed by ten minutes.",
+        "en": "Key sentence: The train is delayed by ten minutes."
+      }
+    },
+    "en-a2-train-delay-listening": {
+      "prompt": {
+        "ru": "Послушай и впиши пропущенное слово.",
+        "pl": "Posłuchaj i wpisz brakujące słowo.",
+        "en": "Listen and type the missing word."
+      },
+      "gap": [
+        "The train is ",
+        " by ten minutes."
+      ],
+      "answers": [
+        "delayed"
+      ],
+      "retry": {
+        "ru": "Попробуй медленную запись.",
+        "pl": "Spróbuj wolniejszego nagrania.",
+        "en": "Try the slower recording."
+      },
+      "explanation": {
+        "ru": "The train is delayed by ten minutes.",
+        "pl": "The train is delayed by ten minutes.",
+        "en": "The train is delayed by ten minutes."
+      }
+    },
+    "en-a2-train-delay-writing": {
+      "prompt": {
+        "ru": "Спроси по-английски: «Когда отправляется следующий поезд?»",
+        "pl": "Napisz po angielsku: Спроси по-английски: «Когда отправляется следующий поезд?»",
+        "en": "Write in English (prompt): Спроси по-английски: «Когда отправляется следующий поезд?»"
+      },
+      "answers": [
+        "When does the next train leave?"
+      ],
+      "explanation": {
+        "ru": "Например: When does the next train leave?",
+        "pl": "Na przykład: When does the next train leave?",
+        "en": "For example: When does the next train leave?"
+      }
+    },
+    "en-a2-apartment-reading": {
+      "paragraphs": [
+        "The heating is included in the rent.",
+        "Can I view the apartment tomorrow?"
+      ],
+      "prompt": {
+        "ru": "Повтори ключевое слово из фразы: «The heating is included in the rent.»",
+        "pl": "Wpisz kluczowe słowo ze zdania: „The heating is included in the rent.”",
+        "en": "Type the key word from: “The heating is included in the rent.”"
+      },
+      "answers": [
+        "included"
+      ],
+      "explanation": {
+        "ru": "Ключевая фраза: The heating is included in the rent.",
+        "pl": "Kluczowe zdanie: The heating is included in the rent.",
+        "en": "Key sentence: The heating is included in the rent."
+      }
+    },
+    "en-a2-apartment-listening": {
+      "prompt": {
+        "ru": "Послушай и впиши пропущенное слово.",
+        "pl": "Posłuchaj i wpisz brakujące słowo.",
+        "en": "Listen and type the missing word."
+      },
+      "gap": [
+        "The heating is ",
+        " in the rent."
+      ],
+      "answers": [
+        "included"
+      ],
+      "retry": {
+        "ru": "Попробуй медленную запись.",
+        "pl": "Spróbuj wolniejszego nagrania.",
+        "en": "Try the slower recording."
+      },
+      "explanation": {
+        "ru": "The heating is included in the rent.",
+        "pl": "The heating is included in the rent.",
+        "en": "The heating is included in the rent."
+      }
+    },
+    "en-a2-apartment-writing": {
+      "prompt": {
+        "ru": "Скажи по-английски: «Не работает стиральная машина».",
+        "pl": "Napisz po angielsku: Скажи по-английски: «Не работает стиральная машина».",
+        "en": "Write in English (prompt): Скажи по-английски: «Не работает стиральная машина»."
+      },
+      "answers": [
+        "The washing machine is not working.",
+        "The washing machine isn't working."
+      ],
+      "explanation": {
+        "ru": "Например: The washing machine is not working.",
+        "pl": "Na przykład: The washing machine is not working.",
+        "en": "For example: The washing machine is not working."
+      }
+    },
+    "en-b1-interview-reading": {
+      "paragraphs": [
+        "I have worked in this field for four years.",
+        "I have worked in this field for four years."
+      ],
+      "prompt": {
+        "ru": "Повтори ключевое слово из фразы: «I have worked in this field for four years.»",
+        "pl": "Wpisz kluczowe słowo ze zdania: „I have worked in this field for four years.”",
+        "en": "Type the key word from: “I have worked in this field for four years.”"
+      },
+      "answers": [
+        "worked"
+      ],
+      "explanation": {
+        "ru": "Ключевая фраза: I have worked in this field for four years.",
+        "pl": "Kluczowe zdanie: I have worked in this field for four years.",
+        "en": "Key sentence: I have worked in this field for four years."
+      }
+    },
+    "en-b1-interview-listening": {
+      "prompt": {
+        "ru": "Послушай и впиши пропущенное слово.",
+        "pl": "Posłuchaj i wpisz brakujące słowo.",
+        "en": "Listen and type the missing word."
+      },
+      "gap": [
+        "I have ",
+        " in this field for four years."
+      ],
+      "answers": [
+        "worked"
+      ],
+      "retry": {
+        "ru": "Попробуй медленную запись.",
+        "pl": "Spróbuj wolniejszego nagrania.",
+        "en": "Try the slower recording."
+      },
+      "explanation": {
+        "ru": "I have worked in this field for four years.",
+        "pl": "I have worked in this field for four years.",
+        "en": "I have worked in this field for four years."
+      }
+    },
+    "en-b1-interview-writing": {
+      "prompt": {
+        "ru": "Напиши по-английски: «Я ищу роль, где смогу расти».",
+        "pl": "Napisz po angielsku: Напиши по-английски: «Я ищу роль, где смогу расти».",
+        "en": "Write in English (prompt): Напиши по-английски: «Я ищу роль, где смогу расти»."
+      },
+      "answers": [
+        "I am looking for a role where I can grow."
+      ],
+      "explanation": {
+        "ru": "Например: I am looking for a role where I can grow.",
+        "pl": "Na przykład: I am looking for a role where I can grow.",
+        "en": "For example: I am looking for a role where I can grow."
+      }
+    },
+    "en-b1-rental-reading": {
+      "paragraphs": [
+        "The notice period is two months.",
+        "When is the deposit returned?"
+      ],
+      "prompt": {
+        "ru": "Повтори ключевое слово из фразы: «The notice period is two months.»",
+        "pl": "Wpisz kluczowe słowo ze zdania: „The notice period is two months.”",
+        "en": "Type the key word from: “The notice period is two months.”"
+      },
+      "answers": [
+        "period"
+      ],
+      "explanation": {
+        "ru": "Ключевая фраза: The notice period is two months.",
+        "pl": "Kluczowe zdanie: The notice period is two months.",
+        "en": "Key sentence: The notice period is two months."
+      }
+    },
+    "en-b1-rental-listening": {
+      "prompt": {
+        "ru": "Послушай и впиши пропущенное слово.",
+        "pl": "Posłuchaj i wpisz brakujące słowo.",
+        "en": "Listen and type the missing word."
+      },
+      "gap": [
+        "The notice ",
+        " is two months."
+      ],
+      "answers": [
+        "period"
+      ],
+      "retry": {
+        "ru": "Попробуй медленную запись.",
+        "pl": "Spróbuj wolniejszego nagrania.",
+        "en": "Try the slower recording."
+      },
+      "explanation": {
+        "ru": "The notice period is two months.",
+        "pl": "The notice period is two months.",
+        "en": "The notice period is two months."
+      }
+    },
+    "en-b1-rental-writing": {
+      "prompt": {
+        "ru": "Напиши по-английски: «Мне нужно проверить договор перед подписанием».",
+        "pl": "Napisz po angielsku: Напиши по-английски: «Мне нужно проверить договор перед подписанием».",
+        "en": "Write in English (prompt): Напиши по-английски: «Мне нужно проверить договор перед подписанием»."
+      },
+      "answers": [
+        "I need to check the contract before signing."
+      ],
+      "explanation": {
+        "ru": "Например: I need to check the contract before signing.",
+        "pl": "Na przykład: I need to check the contract before signing.",
+        "en": "For example: I need to check the contract before signing."
+      }
+    },
+    "en-b1-complaint-reading": {
+      "paragraphs": [
+        "The parcel still hasn't arrived.",
+        "The parcel still hasn't arrived."
+      ],
+      "prompt": {
+        "ru": "Повтори ключевое слово из фразы: «The parcel still hasn't arrived.»",
+        "pl": "Wpisz kluczowe słowo ze zdania: „The parcel still hasn't arrived.”",
+        "en": "Type the key word from: “The parcel still hasn't arrived.”"
+      },
+      "answers": [
+        "arrived"
+      ],
+      "explanation": {
+        "ru": "Ключевая фраза: The parcel still hasn't arrived.",
+        "pl": "Kluczowe zdanie: The parcel still hasn't arrived.",
+        "en": "Key sentence: The parcel still hasn't arrived."
+      }
+    },
+    "en-b1-complaint-listening": {
+      "prompt": {
+        "ru": "Послушай и впиши пропущенное слово.",
+        "pl": "Posłuchaj i wpisz brakujące słowo.",
+        "en": "Listen and type the missing word."
+      },
+      "gap": [
+        "The parcel still hasn’t ",
+        "."
+      ],
+      "answers": [
+        "arrived"
+      ],
+      "retry": {
+        "ru": "Попробуй медленную запись.",
+        "pl": "Spróbuj wolniejszego nagrania.",
+        "en": "Try the slower recording."
+      },
+      "explanation": {
+        "ru": "The parcel still hasn't arrived.",
+        "pl": "The parcel still hasn't arrived.",
+        "en": "The parcel still hasn't arrived."
+      }
+    },
+    "en-b1-complaint-writing": {
+      "prompt": {
+        "ru": "Напиши по-английски: «Мой заказ всё ещё не доставлен».",
+        "pl": "Napisz po angielsku: Напиши по-английски: «Мой заказ всё ещё не доставлен».",
+        "en": "Write in English (prompt): Напиши по-английски: «Мой заказ всё ещё не доставлен»."
+      },
+      "answers": [
+        "My order still has not been delivered.",
+        "My order still hasn't arrived."
+      ],
+      "explanation": {
+        "ru": "Например: My order still has not been delivered.",
+        "pl": "Na przykład: My order still has not been delivered.",
+        "en": "For example: My order still has not been delivered."
+      }
+    },
+    "en-b1-hybrid-work-reading": {
+      "paragraphs": [
+        "In my view, hybrid work improves focus.",
+        "In my view, hybrid work improves focus."
+      ],
+      "prompt": {
+        "ru": "Повтори ключевое слово из фразы: «In my view, hybrid work improves focus.»",
+        "pl": "Wpisz kluczowe słowo ze zdania: „In my view, hybrid work improves focus.”",
+        "en": "Type the key word from: “In my view, hybrid work improves focus.”"
+      },
+      "answers": [
+        "hybrid"
+      ],
+      "explanation": {
+        "ru": "Ключевая фраза: In my view, hybrid work improves focus.",
+        "pl": "Kluczowe zdanie: In my view, hybrid work improves focus.",
+        "en": "Key sentence: In my view, hybrid work improves focus."
+      }
+    },
+    "en-b1-hybrid-work-listening": {
+      "prompt": {
+        "ru": "Послушай и впиши пропущенное слово.",
+        "pl": "Posłuchaj i wpisz brakujące słowo.",
+        "en": "Listen and type the missing word."
+      },
+      "gap": [
+        "In my view, ",
+        " work improves focus."
+      ],
+      "answers": [
+        "hybrid"
+      ],
+      "retry": {
+        "ru": "Попробуй медленную запись.",
+        "pl": "Spróbuj wolniejszego nagrania.",
+        "en": "Try the slower recording."
+      },
+      "explanation": {
+        "ru": "In my view, hybrid work improves focus.",
+        "pl": "In my view, hybrid work improves focus.",
+        "en": "In my view, hybrid work improves focus."
+      }
+    },
+    "en-b1-hybrid-work-writing": {
+      "prompt": {
+        "ru": "Напиши по-английски: «Мы уже три месяца работаем в таком формате».",
+        "pl": "Napisz po angielsku: Напиши по-английски: «Мы уже три месяца работаем в таком формате».",
+        "en": "Write in English (prompt): Напиши по-английски: «Мы уже три месяца работаем в таком формате»."
+      },
+      "answers": [
+        "We have been working in this format for three months."
+      ],
+      "explanation": {
+        "ru": "Например: We have been working in this format for three months.",
+        "pl": "Na przykład: We have been working in this format for three months.",
+        "en": "For example: We have been working in this format for three months."
+      }
+    },
+    "en-b2-budget-reading": {
+      "paragraphs": [
+        "We can shift funds provided we maintain quality.",
+        "Had we known earlier, we would have saved time."
+      ],
+      "prompt": {
+        "ru": "Повтори ключевое слово из фразы: «We can shift funds provided we maintain quality.»",
+        "pl": "Wpisz kluczowe słowo ze zdania: „We can shift funds provided we maintain quality.”",
+        "en": "Type the key word from: “We can shift funds provided we maintain quality.”"
+      },
+      "answers": [
+        "provided"
+      ],
+      "explanation": {
+        "ru": "Ключевая фраза: We can shift funds provided we maintain quality.",
+        "pl": "Kluczowe zdanie: We can shift funds provided we maintain quality.",
+        "en": "Key sentence: We can shift funds provided we maintain quality."
+      }
+    },
+    "en-b2-budget-listening": {
+      "prompt": {
+        "ru": "Послушай и впиши пропущенное слово.",
+        "pl": "Posłuchaj i wpisz brakujące słowo.",
+        "en": "Listen and type the missing word."
+      },
+      "gap": [
+        "We can shift funds ",
+        " we maintain quality."
+      ],
+      "answers": [
+        "provided"
+      ],
+      "retry": {
+        "ru": "Попробуй медленную запись.",
+        "pl": "Spróbuj wolniejszego nagrania.",
+        "en": "Try the slower recording."
+      },
+      "explanation": {
+        "ru": "We can shift funds provided we maintain quality.",
+        "pl": "We can shift funds provided we maintain quality.",
+        "en": "We can shift funds provided we maintain quality."
+      }
+    },
+    "en-b2-budget-writing": {
+      "prompt": {
+        "ru": "Напиши по-английски: «Если бы мы знали раньше, мы бы скорректировали план».",
+        "pl": "Napisz po angielsku: Напиши по-английски: «Если бы мы знали раньше, мы бы скорректировали план».",
+        "en": "Write in English (prompt): Напиши по-английски: «Если бы мы знали раньше, мы бы скорректировали план»."
+      },
+      "answers": [
+        "Had we known earlier, we would have adjusted the plan.",
+        "If we had known earlier, we would have adjusted the plan."
+      ],
+      "explanation": {
+        "ru": "Например: Had we known earlier, we would have adjusted the plan.",
+        "pl": "Na przykład: Had we known earlier, we would have adjusted the plan.",
+        "en": "For example: Had we known earlier, we would have adjusted the plan."
+      }
+    },
+    "en-b2-ai-ethics-reading": {
+      "paragraphs": [
+        "Even though the model is accurate, we must audit the data.",
+        "Even though the model is accurate, we must audit the data."
+      ],
+      "prompt": {
+        "ru": "Повтори ключевое слово из фразы: «Even though the model is accurate, we must audit the data.»",
+        "pl": "Wpisz kluczowe słowo ze zdania: „Even though the model is accurate, we must audit the data.”",
+        "en": "Type the key word from: “Even though the model is accurate, we must audit the data.”"
+      },
+      "answers": [
+        "audit"
+      ],
+      "explanation": {
+        "ru": "Ключевая фраза: Even though the model is accurate, we must audit the data.",
+        "pl": "Kluczowe zdanie: Even though the model is accurate, we must audit the data.",
+        "en": "Key sentence: Even though the model is accurate, we must audit the data."
+      }
+    },
+    "en-b2-ai-ethics-listening": {
+      "prompt": {
+        "ru": "Послушай и впиши пропущенное слово.",
+        "pl": "Posłuchaj i wpisz brakujące słowo.",
+        "en": "Listen and type the missing word."
+      },
+      "gap": [
+        "Even though the model is accurate, we must ",
+        " the data."
+      ],
+      "answers": [
+        "audit"
+      ],
+      "retry": {
+        "ru": "Попробуй медленную запись.",
+        "pl": "Spróbuj wolniejszego nagrania.",
+        "en": "Try the slower recording."
+      },
+      "explanation": {
+        "ru": "Even though the model is accurate, we must audit the data.",
+        "pl": "Even though the model is accurate, we must audit the data.",
+        "en": "Even though the model is accurate, we must audit the data."
+      }
+    },
+    "en-b2-ai-ethics-writing": {
+      "prompt": {
+        "ru": "Напиши по-английски: «Без проверки мы рискуем воспроизвести предвзятость».",
+        "pl": "Napisz po angielsku: Напиши по-английски: «Без проверки мы рискуем воспроизвести предвзятость».",
+        "en": "Write in English (prompt): Напиши по-английски: «Без проверки мы рискуем воспроизвести предвзятость»."
+      },
+      "answers": [
+        "Without auditing, we run the risk of reproducing bias."
+      ],
+      "explanation": {
+        "ru": "Например: Without auditing, we run the risk of reproducing bias.",
+        "pl": "Na przykład: Without auditing, we run the risk of reproducing bias.",
+        "en": "For example: Without auditing, we run the risk of reproducing bias."
+      }
+    },
+    "en-b2-urban-policy-reading": {
+      "paragraphs": [
+        "We'll back the plan provided night buses increase.",
+        "We'll back the plan provided night buses increase."
+      ],
+      "prompt": {
+        "ru": "Повтори ключевое слово из фразы: «We'll back the plan provided night buses increase.»",
+        "pl": "Wpisz kluczowe słowo ze zdania: „We'll back the plan provided night buses increase.”",
+        "en": "Type the key word from: “We'll back the plan provided night buses increase.”"
+      },
+      "answers": [
+        "increase"
+      ],
+      "explanation": {
+        "ru": "Ключевая фраза: We'll back the plan provided night buses increase.",
+        "pl": "Kluczowe zdanie: We'll back the plan provided night buses increase.",
+        "en": "Key sentence: We'll back the plan provided night buses increase."
+      }
+    },
+    "en-b2-urban-policy-listening": {
+      "prompt": {
+        "ru": "Послушай и впиши пропущенное слово.",
+        "pl": "Posłuchaj i wpisz brakujące słowo.",
+        "en": "Listen and type the missing word."
+      },
+      "gap": [
+        "We’ll back the plan provided night buses ",
+        "."
+      ],
+      "answers": [
+        "increase"
+      ],
+      "retry": {
+        "ru": "Попробуй медленную запись.",
+        "pl": "Spróbuj wolniejszego nagrania.",
+        "en": "Try the slower recording."
+      },
+      "explanation": {
+        "ru": "We'll back the plan provided night buses increase.",
+        "pl": "We'll back the plan provided night buses increase.",
+        "en": "We'll back the plan provided night buses increase."
+      }
+    },
+    "en-b2-urban-policy-writing": {
+      "prompt": {
+        "ru": "Напиши по-английски: «Мы поддержим план при условии улучшения безопасности».",
+        "pl": "Napisz po angielsku: Напиши по-английски: «Мы поддержим план при условии улучшения безопасности».",
+        "en": "Write in English (prompt): Напиши по-английски: «Мы поддержим план при условии улучшения безопасности»."
+      },
+      "answers": [
+        "We will support the plan provided safety improves."
+      ],
+      "explanation": {
+        "ru": "Например: We will support the plan provided safety improves.",
+        "pl": "Na przykład: We will support the plan provided safety improves.",
+        "en": "For example: We will support the plan provided safety improves."
+      }
+    },
+    "en-b2-consumer-reading": {
+      "paragraphs": [
+        "No matter how much they insist, we demand a full refund.",
+        "The legal warranty is still valid."
+      ],
+      "prompt": {
+        "ru": "Повтори ключевое слово из фразы: «No matter how much they insist, we demand a full refund.»",
+        "pl": "Wpisz kluczowe słowo ze zdania: „No matter how much they insist, we demand a full refund.”",
+        "en": "Type the key word from: “No matter how much they insist, we demand a full refund.”"
+      },
+      "answers": [
+        "refund"
+      ],
+      "explanation": {
+        "ru": "Ключевая фраза: No matter how much they insist, we demand a full refund.",
+        "pl": "Kluczowe zdanie: No matter how much they insist, we demand a full refund.",
+        "en": "Key sentence: No matter how much they insist, we demand a full refund."
+      }
+    },
+    "en-b2-consumer-listening": {
+      "prompt": {
+        "ru": "Послушай и впиши пропущенное слово.",
+        "pl": "Posłuchaj i wpisz brakujące słowo.",
+        "en": "Listen and type the missing word."
+      },
+      "gap": [
+        "No matter how much they insist, we demand a full ",
+        "."
+      ],
+      "answers": [
+        "refund"
+      ],
+      "retry": {
+        "ru": "Попробуй медленную запись.",
+        "pl": "Spróbuj wolniejszego nagrania.",
+        "en": "Try the slower recording."
+      },
+      "explanation": {
+        "ru": "No matter how much they insist, we demand a full refund.",
+        "pl": "No matter how much they insist, we demand a full refund.",
+        "en": "No matter how much they insist, we demand a full refund."
+      }
+    },
+    "en-b2-consumer-writing": {
+      "prompt": {
+        "ru": "Напиши по-английски: «Мы подадим официальную жалобу в письменном виде».",
+        "pl": "Napisz po angielsku: Напиши по-английски: «Мы подадим официальную жалобу в письменном виде».",
+        "en": "Write in English (prompt): Напиши по-английски: «Мы подадим официальную жалобу в письменном виде»."
+      },
+      "answers": [
+        "We will submit a formal complaint in writing."
+      ],
+      "explanation": {
+        "ru": "Например: We will submit a formal complaint in writing.",
+        "pl": "Na przykład: We will submit a formal complaint in writing.",
+        "en": "For example: We will submit a formal complaint in writing."
+      }
+    }
+  },
+  "web_order": {
+    "en-a1-cafe-phrase": {
+      "prompt": {
+        "ru": "Собери английскую фразу по порядку.",
+        "pl": "Ułóż angielskie zdanie po kolei.",
+        "en": "Put the English sentence in order."
+      },
+      "parts": [
+        "milk, please.",
+        "A coffee",
+        "with"
+      ],
+      "order": [
+        1,
+        2,
+        0
+      ],
+      "retry": {
+        "ru": "Начни с: A coffee",
+        "pl": "Zacznij od: A coffee",
+        "en": "Start with: A coffee"
+      },
+      "explanation": {
+        "ru": "Верный порядок слов в английском предложении.",
+        "pl": "Poprawny szyk zdania po angielsku.",
+        "en": "Correct English word order."
+      }
+    },
+    "en-a1-directions-phrase": {
+      "prompt": {
+        "ru": "Собери английскую фразу по порядку.",
+        "pl": "Ułóż angielskie zdanie po kolei.",
+        "en": "Put the English sentence in order."
+      },
+      "parts": [
+        "and turn left.",
+        "Go",
+        "straight"
+      ],
+      "order": [
+        1,
+        2,
+        0
+      ],
+      "retry": {
+        "ru": "Начни с: Go",
+        "pl": "Zacznij od: Go",
+        "en": "Start with: Go"
+      },
+      "explanation": {
+        "ru": "Верный порядок слов в английском предложении.",
+        "pl": "Poprawny szyk zdania po angielsku.",
+        "en": "Correct English word order."
+      }
+    },
+    "en-a1-hotel-phrase": {
+      "prompt": {
+        "ru": "Собери английскую фразу по порядку.",
+        "pl": "Ułóż angielskie zdanie po kolei.",
+        "en": "Put the English sentence in order."
+      },
+      "parts": [
+        "a reservation.",
+        "I have",
+        "made"
+      ],
+      "order": [
+        1,
+        2,
+        0
+      ],
+      "retry": {
+        "ru": "Начни с: I have",
+        "pl": "Zacznij od: I have",
+        "en": "Start with: I have"
+      },
+      "explanation": {
+        "ru": "Верный порядок слов в английском предложении.",
+        "pl": "Poprawny szyk zdania po angielsku.",
+        "en": "Correct English word order."
+      }
+    },
+    "en-a1-shopping-phrase": {
+      "prompt": {
+        "ru": "Собери английскую фразу по порядку.",
+        "pl": "Ułóż angielskie zdanie po kolei.",
+        "en": "Put the English sentence in order."
+      },
+      "parts": [
+        "pay by card?",
+        "Can",
+        "I"
+      ],
+      "order": [
+        1,
+        2,
+        0
+      ],
+      "retry": {
+        "ru": "Начни с: Can",
+        "pl": "Zacznij od: Can",
+        "en": "Start with: Can"
+      },
+      "explanation": {
+        "ru": "Верный порядок слов в английском предложении.",
+        "pl": "Poprawny szyk zdania po angielsku.",
+        "en": "Correct English word order."
+      }
+    },
+    "en-a2-past-weekend-phrase": {
+      "prompt": {
+        "ru": "Собери английскую фразу по порядку.",
+        "pl": "Ułóż angielskie zdanie po kolei.",
+        "en": "Put the English sentence in order."
+      },
+      "parts": [
+        "to the park.",
+        "Yesterday",
+        "I went"
+      ],
+      "order": [
+        1,
+        2,
+        0
+      ],
+      "retry": {
+        "ru": "Начни с: Yesterday",
+        "pl": "Zacznij od: Yesterday",
+        "en": "Start with: Yesterday"
+      },
+      "explanation": {
+        "ru": "Верный порядок слов в английском предложении.",
+        "pl": "Poprawny szyk zdania po angielsku.",
+        "en": "Correct English word order."
+      }
+    },
+    "en-a2-doctor-phrase": {
+      "prompt": {
+        "ru": "Собери английскую фразу по порядку.",
+        "pl": "Ułóż angielskie zdanie po kolei.",
+        "en": "Put the English sentence in order."
+      },
+      "parts": [
+        "a sore throat.",
+        "I have",
+        "had"
+      ],
+      "order": [
+        1,
+        2,
+        0
+      ],
+      "retry": {
+        "ru": "Начни с: I have",
+        "pl": "Zacznij od: I have",
+        "en": "Start with: I have"
+      },
+      "explanation": {
+        "ru": "Верный порядок слов в английском предложении.",
+        "pl": "Poprawny szyk zdania po angielsku.",
+        "en": "Correct English word order."
+      }
+    },
+    "en-a2-train-delay-phrase": {
+      "prompt": {
+        "ru": "Собери английскую фразу по порядку.",
+        "pl": "Ułóż angielskie zdanie po kolei.",
+        "en": "Put the English sentence in order."
+      },
+      "parts": [
+        "my connection.",
+        "I",
+        "missed"
+      ],
+      "order": [
+        1,
+        2,
+        0
+      ],
+      "retry": {
+        "ru": "Начни с: I",
+        "pl": "Zacznij od: I",
+        "en": "Start with: I"
+      },
+      "explanation": {
+        "ru": "Верный порядок слов в английском предложении.",
+        "pl": "Poprawny szyk zdania po angielsku.",
+        "en": "Correct English word order."
+      }
+    },
+    "en-a2-apartment-phrase": {
+      "prompt": {
+        "ru": "Собери английскую фразу по порядку.",
+        "pl": "Ułóż angielskie zdanie po kolei.",
+        "en": "Put the English sentence in order."
+      },
+      "parts": [
+        "the apartment tomorrow?",
+        "Can I",
+        "view"
+      ],
+      "order": [
+        1,
+        2,
+        0
+      ],
+      "retry": {
+        "ru": "Начни с: Can I",
+        "pl": "Zacznij od: Can I",
+        "en": "Start with: Can I"
+      },
+      "explanation": {
+        "ru": "Верный порядок слов в английском предложении.",
+        "pl": "Poprawny szyk zdania po angielsku.",
+        "en": "Correct English word order."
+      }
+    },
+    "en-b1-interview-phrase": {
+      "prompt": {
+        "ru": "Собери английскую фразу по порядку.",
+        "pl": "Ułóż angielskie zdanie po kolei.",
+        "en": "Put the English sentence in order."
+      },
+      "parts": [
+        "lead in the team?",
+        "Which projects",
+        "would I"
+      ],
+      "order": [
+        1,
+        2,
+        0
+      ],
+      "retry": {
+        "ru": "Начни с: Which projects",
+        "pl": "Zacznij od: Which projects",
+        "en": "Start with: Which projects"
+      },
+      "explanation": {
+        "ru": "Верный порядок слов в английском предложении.",
+        "pl": "Poprawny szyk zdania po angielsku.",
+        "en": "Correct English word order."
+      }
+    },
+    "en-b1-rental-phrase": {
+      "prompt": {
+        "ru": "Собери английскую фразу по порядку.",
+        "pl": "Ułóż angielskie zdanie po kolei.",
+        "en": "Put the English sentence in order."
+      },
+      "parts": [
+        "returned?",
+        "When is",
+        "the deposit"
+      ],
+      "order": [
+        1,
+        2,
+        0
+      ],
+      "retry": {
+        "ru": "Начни с: When is",
+        "pl": "Zacznij od: When is",
+        "en": "Start with: When is"
+      },
+      "explanation": {
+        "ru": "Верный порядок слов в английском предложении.",
+        "pl": "Poprawny szyk zdania po angielsku.",
+        "en": "Correct English word order."
+      }
+    },
+    "en-b1-complaint-phrase": {
+      "prompt": {
+        "ru": "Собери английскую фразу по порядку.",
+        "pl": "Ułóż angielskie zdanie po kolei.",
+        "en": "Put the English sentence in order."
+      },
+      "parts": [
+        "a full refund.",
+        "I would like",
+        "to request"
+      ],
+      "order": [
+        1,
+        2,
+        0
+      ],
+      "retry": {
+        "ru": "Начни с: I would like",
+        "pl": "Zacznij od: I would like",
+        "en": "Start with: I would like"
+      },
+      "explanation": {
+        "ru": "Верный порядок слов в английском предложении.",
+        "pl": "Poprawny szyk zdania po angielsku.",
+        "en": "Correct English word order."
+      }
+    },
+    "en-b1-hybrid-work-phrase": {
+      "prompt": {
+        "ru": "Собери английскую фразу по порядку.",
+        "pl": "Ułóż angielskie zdanie po kolei.",
+        "en": "Put the English sentence in order."
+      },
+      "parts": [
+        "flexible hours.",
+        "We should",
+        "keep"
+      ],
+      "order": [
+        1,
+        2,
+        0
+      ],
+      "retry": {
+        "ru": "Начни с: We should",
+        "pl": "Zacznij od: We should",
+        "en": "Start with: We should"
+      },
+      "explanation": {
+        "ru": "Верный порядок слов в английском предложении.",
+        "pl": "Poprawny szyk zdania po angielsku.",
+        "en": "Correct English word order."
+      }
+    },
+    "en-b2-budget-phrase": {
+      "prompt": {
+        "ru": "Собери английскую фразу по порядку.",
+        "pl": "Ułóż angielskie zdanie po kolei.",
+        "en": "Put the English sentence in order."
+      },
+      "parts": [
+        "saved time.",
+        "Had we known earlier,",
+        "we would have"
+      ],
+      "order": [
+        1,
+        2,
+        0
+      ],
+      "retry": {
+        "ru": "Начни с: Had we known earlier,",
+        "pl": "Zacznij od: Had we known earlier,",
+        "en": "Start with: Had we known earlier,"
+      },
+      "explanation": {
+        "ru": "Верный порядок слов в английском предложении.",
+        "pl": "Poprawny szyk zdania po angielsku.",
+        "en": "Correct English word order."
+      }
+    },
+    "en-b2-ai-ethics-phrase": {
+      "prompt": {
+        "ru": "Собери английскую фразу по порядку.",
+        "pl": "Ułóż angielskie zdanie po kolei.",
+        "en": "Put the English sentence in order."
+      },
+      "parts": [
+        "is essential.",
+        "Human",
+        "oversight"
+      ],
+      "order": [
+        1,
+        2,
+        0
+      ],
+      "retry": {
+        "ru": "Начни с: Human",
+        "pl": "Zacznij od: Human",
+        "en": "Start with: Human"
+      },
+      "explanation": {
+        "ru": "Верный порядок слов в английском предложении.",
+        "pl": "Poprawny szyk zdania po angielsku.",
+        "en": "Correct English word order."
+      }
+    },
+    "en-b2-urban-policy-phrase": {
+      "prompt": {
+        "ru": "Собери английскую фразу по порядку.",
+        "pl": "Ułóż angielskie zdanie po kolei.",
+        "en": "Put the English sentence in order."
+      },
+      "parts": [
+        "benefit from it.",
+        "Local",
+        "shops"
+      ],
+      "order": [
+        1,
+        2,
+        0
+      ],
+      "retry": {
+        "ru": "Начни с: Local",
+        "pl": "Zacznij od: Local",
+        "en": "Start with: Local"
+      },
+      "explanation": {
+        "ru": "Верный порядок слов в английском предложении.",
+        "pl": "Poprawny szyk zdania po angielsku.",
+        "en": "Correct English word order."
+      }
+    },
+    "en-b2-consumer-phrase": {
+      "prompt": {
+        "ru": "Собери английскую фразу по порядку.",
+        "pl": "Ułóż angielskie zdanie po kolei.",
+        "en": "Put the English sentence in order."
+      },
+      "parts": [
+        "is still valid.",
+        "The legal",
+        "warranty"
+      ],
+      "order": [
+        1,
+        2,
+        0
+      ],
+      "retry": {
+        "ru": "Начни с: The legal",
+        "pl": "Zacznij od: The legal",
+        "en": "Start with: The legal"
+      },
+      "explanation": {
+        "ru": "Верный порядок слов в английском предложении.",
+        "pl": "Poprawny szyk zdania po angielsku.",
+        "en": "Correct English word order."
+      }
+    }
+  },
+  "web_dialogue": {
+    "en-a1-cafe-dialogue": {
+      "prompt": {
+        "ru": "Выбери подходящие реплики в диалоге.",
+        "pl": "Wybierz odpowiednie odpowiedzi w dialogu.",
+        "en": "Choose the right replies in the dialogue."
+      },
+      "nodes": {
+        "start": {
+          "line": "Hello! What would you like to drink?",
+          "choices": [
+            {
+              "label": "A coffee with milk, please.",
+              "target": "followup"
+            },
+            {
+              "label": "No, never mind.",
+              "target": "miss"
+            }
+          ]
+        },
+        "followup": {
+          "line": "Anything else?",
+          "choices": [
+            {
+              "label": "A glass of water, please.",
+              "target": "done"
+            },
+            {
+              "label": "Goodbye.",
+              "target": "miss"
+            }
+          ]
+        },
+        "miss": {
+          "line": "Sorry, could you rephrase that?",
+          "choices": [],
+          "result": "miss"
+        },
+        "done": {
+          "line": "Great, thank you!",
+          "choices": [],
+          "result": "success"
+        }
+      },
+      "results": {
+        "miss": {
+          "ru": "Попробуй так: A coffee with milk, please. -> A glass of water, please.",
+          "pl": "Spróbuj tak: A coffee with milk, please. -> A glass of water, please.",
+          "en": "Try: A coffee with milk, please. -> A glass of water, please."
+        },
+        "success": {
+          "ru": "Отличный диалог на английском!",
+          "pl": "Świetny dialog po angielsku!",
+          "en": "Great English dialogue!"
+        }
+      }
+    },
+    "en-a1-directions-dialogue": {
+      "prompt": {
+        "ru": "Выбери подходящие реплики в диалоге.",
+        "pl": "Wybierz odpowiednie odpowiedzi w dialogu.",
+        "en": "Choose the right replies in the dialogue."
+      },
+      "nodes": {
+        "start": {
+          "line": "Excuse me, can I help you?",
+          "choices": [
+            {
+              "label": "Where is the station?",
+              "target": "followup"
+            },
+            {
+              "label": "No, never mind.",
+              "target": "miss"
+            }
+          ]
+        },
+        "followup": {
+          "line": "Go straight and turn left at the corner.",
+          "choices": [
+            {
+              "label": "Thank you very much!",
+              "target": "done"
+            },
+            {
+              "label": "Goodbye.",
+              "target": "miss"
+            }
+          ]
+        },
+        "miss": {
+          "line": "Sorry, could you rephrase that?",
+          "choices": [],
+          "result": "miss"
+        },
+        "done": {
+          "line": "Great, thank you!",
+          "choices": [],
+          "result": "success"
+        }
+      },
+      "results": {
+        "miss": {
+          "ru": "Попробуй так: Where is the station? -> Thank you very much!",
+          "pl": "Spróbuj tak: Where is the station? -> Thank you very much!",
+          "en": "Try: Where is the station? -> Thank you very much!"
+        },
+        "success": {
+          "ru": "Отличный диалог на английском!",
+          "pl": "Świetny dialog po angielsku!",
+          "en": "Great English dialogue!"
+        }
+      }
+    },
+    "en-a1-hotel-dialogue": {
+      "prompt": {
+        "ru": "Выбери подходящие реплики в диалоге.",
+        "pl": "Wybierz odpowiednie odpowiedzi w dialogu.",
+        "en": "Choose the right replies in the dialogue."
+      },
+      "nodes": {
+        "start": {
+          "line": "Welcome! How can I help you?",
+          "choices": [
+            {
+              "label": "I have made a reservation.",
+              "target": "followup"
+            },
+            {
+              "label": "No, never mind.",
+              "target": "miss"
+            }
+          ]
+        },
+        "followup": {
+          "line": "Here is your room key.",
+          "choices": [
+            {
+              "label": "What time is breakfast?",
+              "target": "done"
+            },
+            {
+              "label": "Goodbye.",
+              "target": "miss"
+            }
+          ]
+        },
+        "miss": {
+          "line": "Sorry, could you rephrase that?",
+          "choices": [],
+          "result": "miss"
+        },
+        "done": {
+          "line": "Great, thank you!",
+          "choices": [],
+          "result": "success"
+        }
+      },
+      "results": {
+        "miss": {
+          "ru": "Попробуй так: I have made a reservation. -> What time is breakfast?",
+          "pl": "Spróbuj tak: I have made a reservation. -> What time is breakfast?",
+          "en": "Try: I have made a reservation. -> What time is breakfast?"
+        },
+        "success": {
+          "ru": "Отличный диалог на английском!",
+          "pl": "Świetny dialog po angielsku!",
+          "en": "Great English dialogue!"
+        }
+      }
+    },
+    "en-a1-shopping-dialogue": {
+      "prompt": {
+        "ru": "Выбери подходящие реплики в диалоге.",
+        "pl": "Wybierz odpowiednie odpowiedzi w dialogu.",
+        "en": "Choose the right replies in the dialogue."
+      },
+      "nodes": {
+        "start": {
+          "line": "Hello! Did you find everything?",
+          "choices": [
+            {
+              "label": "How much is this?",
+              "target": "followup"
+            },
+            {
+              "label": "No, never mind.",
+              "target": "miss"
+            }
+          ]
+        },
+        "followup": {
+          "line": "It is twelve euros.",
+          "choices": [
+            {
+              "label": "Can I pay by card?",
+              "target": "done"
+            },
+            {
+              "label": "Goodbye.",
+              "target": "miss"
+            }
+          ]
+        },
+        "miss": {
+          "line": "Sorry, could you rephrase that?",
+          "choices": [],
+          "result": "miss"
+        },
+        "done": {
+          "line": "Great, thank you!",
+          "choices": [],
+          "result": "success"
+        }
+      },
+      "results": {
+        "miss": {
+          "ru": "Попробуй так: How much is this? -> Can I pay by card?",
+          "pl": "Spróbuj tak: How much is this? -> Can I pay by card?",
+          "en": "Try: How much is this? -> Can I pay by card?"
+        },
+        "success": {
+          "ru": "Отличный диалог на английском!",
+          "pl": "Świetny dialog po angielsku!",
+          "en": "Great English dialogue!"
+        }
+      }
+    },
+    "en-a2-past-weekend-dialogue": {
+      "prompt": {
+        "ru": "Выбери подходящие реплики в диалоге.",
+        "pl": "Wybierz odpowiednie odpowiedzi w dialogu.",
+        "en": "Choose the right replies in the dialogue."
+      },
+      "nodes": {
+        "start": {
+          "line": "Hi! How was your weekend?",
+          "choices": [
+            {
+              "label": "Yesterday I went to the park.",
+              "target": "followup"
+            },
+            {
+              "label": "No, never mind.",
+              "target": "miss"
+            }
+          ]
+        },
+        "followup": {
+          "line": "Nice! What did you do on Sunday?",
+          "choices": [
+            {
+              "label": "On Sunday we visited a museum.",
+              "target": "done"
+            },
+            {
+              "label": "Goodbye.",
+              "target": "miss"
+            }
+          ]
+        },
+        "miss": {
+          "line": "Sorry, could you rephrase that?",
+          "choices": [],
+          "result": "miss"
+        },
+        "done": {
+          "line": "Great, thank you!",
+          "choices": [],
+          "result": "success"
+        }
+      },
+      "results": {
+        "miss": {
+          "ru": "Попробуй так: Yesterday I went to the park. -> On Sunday we visited a museum.",
+          "pl": "Spróbuj tak: Yesterday I went to the park. -> On Sunday we visited a museum.",
+          "en": "Try: Yesterday I went to the park. -> On Sunday we visited a museum."
+        },
+        "success": {
+          "ru": "Отличный диалог на английском!",
+          "pl": "Świetny dialog po angielsku!",
+          "en": "Great English dialogue!"
+        }
+      }
+    },
+    "en-a2-doctor-dialogue": {
+      "prompt": {
+        "ru": "Выбери подходящие реплики в диалоге.",
+        "pl": "Wybierz odpowiednie odpowiedzi w dialogu.",
+        "en": "Choose the right replies in the dialogue."
+      },
+      "nodes": {
+        "start": {
+          "line": "Good morning. What brings you here today?",
+          "choices": [
+            {
+              "label": "I have a headache.",
+              "target": "followup"
+            },
+            {
+              "label": "No, never mind.",
+              "target": "miss"
+            }
+          ]
+        },
+        "followup": {
+          "line": "How long have you felt like this?",
+          "choices": [
+            {
+              "label": "I have had a sore throat.",
+              "target": "done"
+            },
+            {
+              "label": "Goodbye.",
+              "target": "miss"
+            }
+          ]
+        },
+        "miss": {
+          "line": "Sorry, could you rephrase that?",
+          "choices": [],
+          "result": "miss"
+        },
+        "done": {
+          "line": "Great, thank you!",
+          "choices": [],
+          "result": "success"
+        }
+      },
+      "results": {
+        "miss": {
+          "ru": "Попробуй так: I have a headache. -> I have had a sore throat.",
+          "pl": "Spróbuj tak: I have a headache. -> I have had a sore throat.",
+          "en": "Try: I have a headache. -> I have had a sore throat."
+        },
+        "success": {
+          "ru": "Отличный диалог на английском!",
+          "pl": "Świetny dialog po angielsku!",
+          "en": "Great English dialogue!"
+        }
+      }
+    },
+    "en-a2-train-delay-dialogue": {
+      "prompt": {
+        "ru": "Выбери подходящие реплики в диалоге.",
+        "pl": "Wybierz odpowiednie odpowiedzi w dialogu.",
+        "en": "Choose the right replies in the dialogue."
+      },
+      "nodes": {
+        "start": {
+          "line": "Good morning, how can I help?",
+          "choices": [
+            {
+              "label": "I missed my connection.",
+              "target": "followup"
+            },
+            {
+              "label": "No, never mind.",
+              "target": "miss"
+            }
+          ]
+        },
+        "followup": {
+          "line": "I see. Would you like the next departure?",
+          "choices": [
+            {
+              "label": "When does the next train leave?",
+              "target": "done"
+            },
+            {
+              "label": "Goodbye.",
+              "target": "miss"
+            }
+          ]
+        },
+        "miss": {
+          "line": "Sorry, could you rephrase that?",
+          "choices": [],
+          "result": "miss"
+        },
+        "done": {
+          "line": "Great, thank you!",
+          "choices": [],
+          "result": "success"
+        }
+      },
+      "results": {
+        "miss": {
+          "ru": "Попробуй так: I missed my connection. -> When does the next train leave?",
+          "pl": "Spróbuj tak: I missed my connection. -> When does the next train leave?",
+          "en": "Try: I missed my connection. -> When does the next train leave?"
+        },
+        "success": {
+          "ru": "Отличный диалог на английском!",
+          "pl": "Świetny dialog po angielsku!",
+          "en": "Great English dialogue!"
+        }
+      }
+    },
+    "en-a2-apartment-dialogue": {
+      "prompt": {
+        "ru": "Выбери подходящие реплики в диалоге.",
+        "pl": "Wybierz odpowiednie odpowiedzi w dialogu.",
+        "en": "Choose the right replies in the dialogue."
+      },
+      "nodes": {
+        "start": {
+          "line": "Hello, calling about the flat?",
+          "choices": [
+            {
+              "label": "Can I view the apartment tomorrow?",
+              "target": "followup"
+            },
+            {
+              "label": "No, never mind.",
+              "target": "miss"
+            }
+          ]
+        },
+        "followup": {
+          "line": "Sure, any questions before visiting?",
+          "choices": [
+            {
+              "label": "Are utility bills included?",
+              "target": "done"
+            },
+            {
+              "label": "Goodbye.",
+              "target": "miss"
+            }
+          ]
+        },
+        "miss": {
+          "line": "Sorry, could you rephrase that?",
+          "choices": [],
+          "result": "miss"
+        },
+        "done": {
+          "line": "Great, thank you!",
+          "choices": [],
+          "result": "success"
+        }
+      },
+      "results": {
+        "miss": {
+          "ru": "Попробуй так: Can I view the apartment tomorrow? -> Are utility bills included?",
+          "pl": "Spróbuj tak: Can I view the apartment tomorrow? -> Are utility bills included?",
+          "en": "Try: Can I view the apartment tomorrow? -> Are utility bills included?"
+        },
+        "success": {
+          "ru": "Отличный диалог на английском!",
+          "pl": "Świetny dialog po angielsku!",
+          "en": "Great English dialogue!"
+        }
+      }
+    },
+    "en-b1-interview-dialogue": {
+      "prompt": {
+        "ru": "Выбери подходящие реплики в диалоге.",
+        "pl": "Wybierz odpowiednie odpowiedzi w dialogu.",
+        "en": "Choose the right replies in the dialogue."
+      },
+      "nodes": {
+        "start": {
+          "line": "Tell me about your background.",
+          "choices": [
+            {
+              "label": "I have worked in this field for four years.",
+              "target": "followup"
+            },
+            {
+              "label": "No, never mind.",
+              "target": "miss"
+            }
+          ]
+        },
+        "followup": {
+          "line": "Great. Do you have any questions for us?",
+          "choices": [
+            {
+              "label": "Which projects would I lead in the team?",
+              "target": "done"
+            },
+            {
+              "label": "Goodbye.",
+              "target": "miss"
+            }
+          ]
+        },
+        "miss": {
+          "line": "Sorry, could you rephrase that?",
+          "choices": [],
+          "result": "miss"
+        },
+        "done": {
+          "line": "Great, thank you!",
+          "choices": [],
+          "result": "success"
+        }
+      },
+      "results": {
+        "miss": {
+          "ru": "Попробуй так: I have worked in this field for four years. -> Which projects would I lead in the team?",
+          "pl": "Spróbuj tak: I have worked in this field for four years. -> Which projects would I lead in the team?",
+          "en": "Try: I have worked in this field for four years. -> Which projects would I lead in the team?"
+        },
+        "success": {
+          "ru": "Отличный диалог на английском!",
+          "pl": "Świetny dialog po angielsku!",
+          "en": "Great English dialogue!"
+        }
+      }
+    },
+    "en-b1-rental-dialogue": {
+      "prompt": {
+        "ru": "Выбери подходящие реплики в диалоге.",
+        "pl": "Wybierz odpowiednie odpowiedzi w dialogu.",
+        "en": "Choose the right replies in the dialogue."
+      },
+      "nodes": {
+        "start": {
+          "line": "Here is the draft rental agreement.",
+          "choices": [
+            {
+              "label": "When is the deposit returned?",
+              "target": "followup"
+            },
+            {
+              "label": "No, never mind.",
+              "target": "miss"
+            }
+          ]
+        },
+        "followup": {
+          "line": "Within fourteen days after moving out.",
+          "choices": [
+            {
+              "label": "And how long is the notice period?",
+              "target": "done"
+            },
+            {
+              "label": "Goodbye.",
+              "target": "miss"
+            }
+          ]
+        },
+        "miss": {
+          "line": "Sorry, could you rephrase that?",
+          "choices": [],
+          "result": "miss"
+        },
+        "done": {
+          "line": "Great, thank you!",
+          "choices": [],
+          "result": "success"
+        }
+      },
+      "results": {
+        "miss": {
+          "ru": "Попробуй так: When is the deposit returned? -> And how long is the notice period?",
+          "pl": "Spróbuj tak: When is the deposit returned? -> And how long is the notice period?",
+          "en": "Try: When is the deposit returned? -> And how long is the notice period?"
+        },
+        "success": {
+          "ru": "Отличный диалог на английском!",
+          "pl": "Świetny dialog po angielsku!",
+          "en": "Great English dialogue!"
+        }
+      }
+    },
+    "en-b1-complaint-dialogue": {
+      "prompt": {
+        "ru": "Выбери подходящие реплики в диалоге.",
+        "pl": "Wybierz odpowiednie odpowiedzi w dialogu.",
+        "en": "Choose the right replies in the dialogue."
+      },
+      "nodes": {
+        "start": {
+          "line": "Customer support, how may I help you?",
+          "choices": [
+            {
+              "label": "The parcel still hasn't arrived.",
+              "target": "followup"
+            },
+            {
+              "label": "No, never mind.",
+              "target": "miss"
+            }
+          ]
+        },
+        "followup": {
+          "line": "I apologise for the delay. How would you like to proceed?",
+          "choices": [
+            {
+              "label": "I would like to request a full refund.",
+              "target": "done"
+            },
+            {
+              "label": "Goodbye.",
+              "target": "miss"
+            }
+          ]
+        },
+        "miss": {
+          "line": "Sorry, could you rephrase that?",
+          "choices": [],
+          "result": "miss"
+        },
+        "done": {
+          "line": "Great, thank you!",
+          "choices": [],
+          "result": "success"
+        }
+      },
+      "results": {
+        "miss": {
+          "ru": "Попробуй так: The parcel still hasn't arrived. -> I would like to request a full refund.",
+          "pl": "Spróbuj tak: The parcel still hasn't arrived. -> I would like to request a full refund.",
+          "en": "Try: The parcel still hasn't arrived. -> I would like to request a full refund."
+        },
+        "success": {
+          "ru": "Отличный диалог на английском!",
+          "pl": "Świetny dialog po angielsku!",
+          "en": "Great English dialogue!"
+        }
+      }
+    },
+    "en-b1-hybrid-work-dialogue": {
+      "prompt": {
+        "ru": "Выбери подходящие реплики в диалоге.",
+        "pl": "Wybierz odpowiednie odpowiedzi w dialogu.",
+        "en": "Choose the right replies in the dialogue."
+      },
+      "nodes": {
+        "start": {
+          "line": "What schedule works best for the team?",
+          "choices": [
+            {
+              "label": "In my view, hybrid work improves focus.",
+              "target": "followup"
+            },
+            {
+              "label": "No, never mind.",
+              "target": "miss"
+            }
+          ]
+        },
+        "followup": {
+          "line": "Any other suggestion for next quarter?",
+          "choices": [
+            {
+              "label": "We should keep flexible hours.",
+              "target": "done"
+            },
+            {
+              "label": "Goodbye.",
+              "target": "miss"
+            }
+          ]
+        },
+        "miss": {
+          "line": "Sorry, could you rephrase that?",
+          "choices": [],
+          "result": "miss"
+        },
+        "done": {
+          "line": "Great, thank you!",
+          "choices": [],
+          "result": "success"
+        }
+      },
+      "results": {
+        "miss": {
+          "ru": "Попробуй так: In my view, hybrid work improves focus. -> We should keep flexible hours.",
+          "pl": "Spróbuj tak: In my view, hybrid work improves focus. -> We should keep flexible hours.",
+          "en": "Try: In my view, hybrid work improves focus. -> We should keep flexible hours."
+        },
+        "success": {
+          "ru": "Отличный диалог на английском!",
+          "pl": "Świetny dialog po angielsku!",
+          "en": "Great English dialogue!"
+        }
+      }
+    },
+    "en-b2-budget-dialogue": {
+      "prompt": {
+        "ru": "Выбери подходящие реплики в диалоге.",
+        "pl": "Wybierz odpowiednie odpowiedzi w dialogu.",
+        "en": "Choose the right replies in the dialogue."
+      },
+      "nodes": {
+        "start": {
+          "line": "The supplier delay affected our timeline.",
+          "choices": [
+            {
+              "label": "Had we known earlier, we would have saved time.",
+              "target": "followup"
+            },
+            {
+              "label": "No, never mind.",
+              "target": "miss"
+            }
+          ]
+        },
+        "followup": {
+          "line": "How do we recover the schedule?",
+          "choices": [
+            {
+              "label": "We can shift funds provided we maintain quality.",
+              "target": "done"
+            },
+            {
+              "label": "Goodbye.",
+              "target": "miss"
+            }
+          ]
+        },
+        "miss": {
+          "line": "Sorry, could you rephrase that?",
+          "choices": [],
+          "result": "miss"
+        },
+        "done": {
+          "line": "Great, thank you!",
+          "choices": [],
+          "result": "success"
+        }
+      },
+      "results": {
+        "miss": {
+          "ru": "Попробуй так: Had we known earlier, we would have saved time. -> We can shift funds provided we maintain quality.",
+          "pl": "Spróbuj tak: Had we known earlier, we would have saved time. -> We can shift funds provided we maintain quality.",
+          "en": "Try: Had we known earlier, we would have saved time. -> We can shift funds provided we maintain quality."
+        },
+        "success": {
+          "ru": "Отличный диалог на английском!",
+          "pl": "Świetny dialog po angielsku!",
+          "en": "Great English dialogue!"
+        }
+      }
+    },
+    "en-b2-ai-ethics-dialogue": {
+      "prompt": {
+        "ru": "Выбери подходящие реплики в диалоге.",
+        "pl": "Wybierz odpowiednie odpowiedzi w dialogu.",
+        "en": "Choose the right replies in the dialogue."
+      },
+      "nodes": {
+        "start": {
+          "line": "The new model scored 95% in testing.",
+          "choices": [
+            {
+              "label": "Even though the model is accurate, we must audit the data.",
+              "target": "followup"
+            },
+            {
+              "label": "No, never mind.",
+              "target": "miss"
+            }
+          ]
+        },
+        "followup": {
+          "line": "What safeguard should we add before launch?",
+          "choices": [
+            {
+              "label": "Human oversight is essential.",
+              "target": "done"
+            },
+            {
+              "label": "Goodbye.",
+              "target": "miss"
+            }
+          ]
+        },
+        "miss": {
+          "line": "Sorry, could you rephrase that?",
+          "choices": [],
+          "result": "miss"
+        },
+        "done": {
+          "line": "Great, thank you!",
+          "choices": [],
+          "result": "success"
+        }
+      },
+      "results": {
+        "miss": {
+          "ru": "Попробуй так: Even though the model is accurate, we must audit the data. -> Human oversight is essential.",
+          "pl": "Spróbuj tak: Even though the model is accurate, we must audit the data. -> Human oversight is essential.",
+          "en": "Try: Even though the model is accurate, we must audit the data. -> Human oversight is essential."
+        },
+        "success": {
+          "ru": "Отличный диалог на английском!",
+          "pl": "Świetny dialog po angielsku!",
+          "en": "Great English dialogue!"
+        }
+      }
+    },
+    "en-b2-urban-policy-dialogue": {
+      "prompt": {
+        "ru": "Выбери подходящие реплики в диалоге.",
+        "pl": "Wybierz odpowiednie odpowiedzi w dialogu.",
+        "en": "Choose the right replies in the dialogue."
+      },
+      "nodes": {
+        "start": {
+          "line": "What is your stance on the car-free zone?",
+          "choices": [
+            {
+              "label": "We'll back the plan provided night buses increase.",
+              "target": "followup"
+            },
+            {
+              "label": "No, never mind.",
+              "target": "miss"
+            }
+          ]
+        },
+        "followup": {
+          "line": "What about local businesses?",
+          "choices": [
+            {
+              "label": "Local shops benefit from it.",
+              "target": "done"
+            },
+            {
+              "label": "Goodbye.",
+              "target": "miss"
+            }
+          ]
+        },
+        "miss": {
+          "line": "Sorry, could you rephrase that?",
+          "choices": [],
+          "result": "miss"
+        },
+        "done": {
+          "line": "Great, thank you!",
+          "choices": [],
+          "result": "success"
+        }
+      },
+      "results": {
+        "miss": {
+          "ru": "Попробуй так: We'll back the plan provided night buses increase. -> Local shops benefit from it.",
+          "pl": "Spróbuj tak: We'll back the plan provided night buses increase. -> Local shops benefit from it.",
+          "en": "Try: We'll back the plan provided night buses increase. -> Local shops benefit from it."
+        },
+        "success": {
+          "ru": "Отличный диалог на английском!",
+          "pl": "Świetny dialog po angielsku!",
+          "en": "Great English dialogue!"
+        }
+      }
+    },
+    "en-b2-consumer-dialogue": {
+      "prompt": {
+        "ru": "Выбери подходящие реплики в диалоге.",
+        "pl": "Wybierz odpowiednie odpowiedzi w dialogu.",
+        "en": "Choose the right replies in the dialogue."
+      },
+      "nodes": {
+        "start": {
+          "line": "We can only offer you a store voucher.",
+          "choices": [
+            {
+              "label": "The legal warranty is still valid.",
+              "target": "followup"
+            },
+            {
+              "label": "No, never mind.",
+              "target": "miss"
+            }
+          ]
+        },
+        "followup": {
+          "line": "That is our standard policy.",
+          "choices": [
+            {
+              "label": "No matter how much they insist, we demand a full refund.",
+              "target": "done"
+            },
+            {
+              "label": "Goodbye.",
+              "target": "miss"
+            }
+          ]
+        },
+        "miss": {
+          "line": "Sorry, could you rephrase that?",
+          "choices": [],
+          "result": "miss"
+        },
+        "done": {
+          "line": "Great, thank you!",
+          "choices": [],
+          "result": "success"
+        }
+      },
+      "results": {
+        "miss": {
+          "ru": "Попробуй так: The legal warranty is still valid. -> No matter how much they insist, we demand a full refund.",
+          "pl": "Spróbuj tak: The legal warranty is still valid. -> No matter how much they insist, we demand a full refund.",
+          "en": "Try: The legal warranty is still valid. -> No matter how much they insist, we demand a full refund."
+        },
+        "success": {
+          "ru": "Отличный диалог на английском!",
+          "pl": "Świetny dialog po angielsku!",
+          "en": "Great English dialogue!"
+        }
+      }
+    }
+  }
+}
