@@ -261,6 +261,46 @@ _TOPIC_GOALS = {
         "Obronić prawo do pełnego zwrotu przez per quanto + congiuntivo.",
         "Assert consumer refund rights using per quanto + subjunctive.",
     ),
+    "b1-project-deadline": (
+        "Согласовать перенос сроков проекта и пообещать обновлённый план.",
+        "Uzgodnić przesunięcie terminu projektu i obiecać zaktualizowany plan.",
+        "Negotiate a project deadline extension and promise an updated plan.",
+    ),
+    "b1-medical-visit": (
+        "Описать длительность симптомов и уточнить побочные эффекты.",
+        "Opisać czas trwania objawów i zapytać o skutki uboczne.",
+        "Describe symptom duration and ask about side effects.",
+    ),
+    "b1-service-ticket": (
+        "Сообщить в поддержку о сбое после обновления и приложить скриншот.",
+        "Zgłosić wsparciu błąd po aktualizacji i dołączyć zrzut ekranu.",
+        "Report a post-update error to support and attach a screenshot.",
+    ),
+    "b1-course-feedback": (
+        "Дать конструктивный отзыв о темпе обучения и предложить улучшения.",
+        "Przekazać konstruktywną opinię o tempie nauki i zaproponować ulepszenia.",
+        "Give constructive feedback on course pacing and suggest improvements.",
+    ),
+    "b2-contract-terms": (
+        "Предложить поэтапную оплату и условный компромисс в переговорах.",
+        "Zaproponować płatność etapową i kompromis warunkowy w negocjacjach.",
+        "Propose milestone payments and a conditional compromise in negotiations.",
+    ),
+    "b2-media-sources": (
+        "Проверить первоисточник, методологию и различить корреляцию и причину.",
+        "Zweryfikować źródło pierwotne, metodologię oraz rozróżnić korelację i przyczynowość.",
+        "Verify primary sources, methodology, and distinguish correlation from causation.",
+    ),
+    "b2-async-work": (
+        "Аргументировать письменные обновления и правила для редких созвонов.",
+        "Uzasadnić pisemne aktualizacje i zasady zwoływania spotkań na żywo.",
+        "Advocate for written updates and clear rules for live calls.",
+    ),
+    "b2-sustainability": (
+        "Сформулировать измеримые цели по выбросам и шаги в логистике.",
+        "Sformułować mierzalne cele redukcji emisji i kroki w logistyce.",
+        "Formulate verifiable emissions targets and practical logistics steps.",
+    ),
     "library": (
         "Взять книгу в библиотеке и узнать срок возврата.",
         "Wypożycz książkę i zapytaj o termin zwrotu.",
