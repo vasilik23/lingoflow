@@ -26,7 +26,7 @@ class EnglishCourseTests(TestCase):
         pkg = english_course()
         self.assertIsNotNone(pkg)
         self.assertEqual(pkg.web_levels, ("A1", "A2", "B1", "B2"))
-        self.assertEqual(len(pkg.activities), 80)
+        self.assertEqual(len(pkg.activities), 160)
         courses = {c["code"]: c for c in study_languages_context()["courses"]}
         self.assertIn("en", courses)
         self.assertEqual(courses["en"]["name"], "Английский")
@@ -38,6 +38,7 @@ class EnglishCourseTests(TestCase):
         self.assertEqual(len(learn.context["level_groups"]), 4)
         self.assertContains(learn, "Ключевая фраза: В кафе (A1)")
         self.assertContains(learn, "Ключевая фраза: Права потребителей (B2)")
+        self.assertContains(learn, "Ключевая фраза: Экологические инициативы (B2)")
 
         for activity_id in (
             "en-a1-cafe-reading",
@@ -45,6 +46,7 @@ class EnglishCourseTests(TestCase):
             "en-a1-cafe-phrase",
             "en-a1-cafe-writing",
             "en-a1-cafe-dialogue",
+            "en-b2-sustainability-listening",
         ):
             with self.subTest(activity_id=activity_id), patch(
                 "polskiflow.package_course_views.load_study_rows", return_value={}
