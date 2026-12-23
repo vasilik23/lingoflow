@@ -217,6 +217,8 @@ _PRICING_COPY = {
         ),
         "cta_guest": "Создать аккаунт бесплатно",
         "cta_user": "К занятиям",
+        "pro_cta": "Оформить Pro",
+        "pro_active": "План Pro активен",
         "terms_link": "Условия и правила возврата в ЕС",
         "back_label": "Назад",
     },
@@ -240,6 +242,8 @@ _PRICING_COPY = {
         ),
         "cta_guest": "Załóż darmowe konto",
         "cta_user": "Przejdź do nauki",
+        "pro_cta": "Wybierz Pro",
+        "pro_active": "Plan Pro aktywny",
         "terms_link": "Regulamin i zwroty w UE",
         "back_label": "Wstecz",
     },
@@ -263,6 +267,8 @@ _PRICING_COPY = {
         ),
         "cta_guest": "Create a free account",
         "cta_user": "Continue learning",
+        "pro_cta": "Upgrade to Pro",
+        "pro_active": "Pro plan active",
         "terms_link": "Terms & EU refund rules",
         "back_label": "Back",
     },
@@ -278,9 +284,21 @@ def terms_view(request):
 
 @require_safe
 def pricing_view(request):
+    from polskiflow.billing import billing_enabled, has_pro_plan
+
     locale = interface_language()
-    copy = _PRICING_COPY.get(locale, _PRICING_COPY["ru"])
-    return _private(render(request, "pricing.html", {"pricing": copy}))
+    copy = dict(_PRICING_COPY.get(locale, _PRICING_COPY["ru"]))
+    enabled = billing_enabled()
+    if enabled:
+        copy["pro_price"] = settings.PRO_MONTHLY_PRICE_EUR
+    user = getattr(request, "supabase_user", None)
+    token = getattr(request, "supabase_access_token", None)
+    is_pro = has_pro_plan(token, str(user.id)) if enabled and user else False
+    return _private(render(request, "pricing.html", {
+        "pricing": copy,
+        "billing_enabled": enabled,
+        "is_pro": is_pro,
+    }))
 
 
 @require_safe

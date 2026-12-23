@@ -171,6 +171,26 @@ _TOPIC_GOALS = {
         "Opowiedzieć o swoim hobby i zapytać o ulubioną muzykę.",
         "Talk about your hobby and ask about favourite music.",
     ),
+    "a2-past-weekend": (
+        "Рассказать, что делал(а) на выходных, используя прошедшее время.",
+        "Opowiedzieć, co robiłeś(-aś) w weekend w czasie przeszłym.",
+        "Describe what you did at the weekend using the past tense.",
+    ),
+    "a2-restaurant-booking": (
+        "Забронировать столик на вечер и предупредить об аллергии.",
+        "Zarezerwować stolik na wieczór i zgłosić alergię.",
+        "Book a table for the evening and mention a food allergy.",
+    ),
+    "a2-doctor-follow-up": (
+        "Уточнить дозировку лекарства и спросить о повторном визите.",
+        "Dopytać o dawkowanie leku i termin wizyty kontrolnej.",
+        "Check medicine dosage and ask about a follow-up visit.",
+    ),
+    "a2-work-schedule": (
+        "Попросить перенести встречу и согласовать новое время.",
+        "Poprosić o przełożenie spotkania i ustalić nowy termin.",
+        "Ask to reschedule a meeting and agree on a new time.",
+    ),
     "library": (
         "Взять книгу в библиотеке и узнать срок возврата.",
         "Wypożycz książkę i zapytaj o termin zwrotu.",

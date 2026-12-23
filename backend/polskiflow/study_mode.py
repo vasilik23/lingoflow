@@ -252,7 +252,7 @@ class StudyModeMiddleware:
 
                 return italian_pilot_surface(request, surface, selected=True)
             foreign_route = route in {
-                "package-course-lesson", "unit-checkpoint", "practice-pairs", "practice-shadowing",
+                "package-course-lesson", "unit-checkpoint",
             } or bool(route and route.startswith("spanish-") and route != "spanish-guest-demo")
             if foreign_route:
                 return private(render(

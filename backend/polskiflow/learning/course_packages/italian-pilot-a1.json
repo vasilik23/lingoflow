@@ -2071,6 +2071,287 @@
             ]
           }
         ]
+      },
+      {
+        "id": "A2",
+        "topics": [
+          {
+            "id": "a2-past-weekend",
+            "title": {
+              "ru": "Прошедшие выходные (A2)",
+              "pl": "Miniony weekend (A2)",
+              "en": "Past weekend (A2)"
+            },
+            "activities": [
+              {
+                "activity_id": "a2-past-weekend-reading",
+                "source_id": "a2-past-weekend-reading",
+                "kind": "lesson",
+                "title": {
+                  "ru": "Прочитай, куда ездил Марко",
+                  "pl": "Przeczytaj, dokąd pojechał Marco",
+                  "en": "Read where Marco went"
+                },
+                "mode": "quiz"
+              },
+              {
+                "activity_id": "a2-past-weekend-listening",
+                "source_id": "a2-past-weekend-listening",
+                "kind": "listening_gap",
+                "title": {
+                  "ru": "Услышь глагол в прошлом",
+                  "pl": "Usłysz czasownik w czasie przeszłym",
+                  "en": "Listen for the past verb"
+                },
+                "lesson_id": "a2-past-weekend-reading",
+                "audio": {
+                  "normal": "polskiflow/audio/italian/a2/a2-past-weekend-normal.mp3",
+                  "slow": "polskiflow/audio/italian/a2/a2-past-weekend-slow.mp3"
+                }
+              },
+              {
+                "activity_id": "a2-past-weekend-phrase",
+                "source_id": "a2-past-weekend-phrase",
+                "kind": "phrase_builder",
+                "title": {
+                  "ru": "Расскажи о субботе",
+                  "pl": "Opowiedz o sobocie",
+                  "en": "Talk about Saturday"
+                },
+                "lesson_id": "a2-past-weekend-reading"
+              },
+              {
+                "activity_id": "a2-past-weekend-writing",
+                "source_id": "a2-past-weekend-writing",
+                "kind": "lesson",
+                "title": {
+                  "ru": "Напиши, что смотрел(а) фильм",
+                  "pl": "Napisz, że oglądałeś(-aś) film",
+                  "en": "Write that you watched a film"
+                },
+                "mode": "quiz"
+              },
+              {
+                "activity_id": "a2-past-weekend-dialogue",
+                "source_id": "a2-past-weekend-dialogue",
+                "kind": "roleplay",
+                "title": {
+                  "ru": "Разговор о выходных",
+                  "pl": "Rozmowa o weekendzie",
+                  "en": "Chatting about the weekend"
+                },
+                "lesson_id": "a2-past-weekend-reading"
+              }
+            ]
+          },
+          {
+            "id": "a2-restaurant-booking",
+            "title": {
+              "ru": "Бронь столика и аллергия (A2)",
+              "pl": "Rezerwacja stolika i alergia (A2)",
+              "en": "Table booking & allergies (A2)"
+            },
+            "activities": [
+              {
+                "activity_id": "a2-restaurant-booking-reading",
+                "source_id": "a2-restaurant-booking-reading",
+                "kind": "lesson",
+                "title": {
+                  "ru": "Прочитай о брони на ужин",
+                  "pl": "Przeczytaj o rezerwacji kolacji",
+                  "en": "Read about the dinner booking"
+                },
+                "mode": "quiz"
+              },
+              {
+                "activity_id": "a2-restaurant-booking-listening",
+                "source_id": "a2-restaurant-booking-listening",
+                "kind": "listening_gap",
+                "title": {
+                  "ru": "Услышь время брони",
+                  "pl": "Usłysz godzinę rezerwacji",
+                  "en": "Listen for the booking time"
+                },
+                "lesson_id": "a2-restaurant-booking-reading",
+                "audio": {
+                  "normal": "polskiflow/audio/italian/a2/a2-restaurant-booking-normal.mp3",
+                  "slow": "polskiflow/audio/italian/a2/a2-restaurant-booking-slow.mp3"
+                }
+              },
+              {
+                "activity_id": "a2-restaurant-booking-phrase",
+                "source_id": "a2-restaurant-booking-phrase",
+                "kind": "phrase_builder",
+                "title": {
+                  "ru": "Забронируй столик",
+                  "pl": "Zarezerwuj stolik",
+                  "en": "Reserve a table"
+                },
+                "lesson_id": "a2-restaurant-booking-reading"
+              },
+              {
+                "activity_id": "a2-restaurant-booking-writing",
+                "source_id": "a2-restaurant-booking-writing",
+                "kind": "lesson",
+                "title": {
+                  "ru": "Предупреди об аллергии",
+                  "pl": "Zgłoś alergię pokarmową",
+                  "en": "Mention a food allergy"
+                },
+                "mode": "quiz"
+              },
+              {
+                "activity_id": "a2-restaurant-booking-dialogue",
+                "source_id": "a2-restaurant-booking-dialogue",
+                "kind": "roleplay",
+                "title": {
+                  "ru": "Звонок в ресторан",
+                  "pl": "Telefon do restauracji",
+                  "en": "Calling the restaurant"
+                },
+                "lesson_id": "a2-restaurant-booking-reading"
+              }
+            ]
+          },
+          {
+            "id": "a2-doctor-follow-up",
+            "title": {
+              "ru": "Повторный визит к врачу (A2)",
+              "pl": "Wizyta kontrolna u lekarza (A2)",
+              "en": "Doctor follow-up (A2)"
+            },
+            "activities": [
+              {
+                "activity_id": "a2-doctor-follow-up-reading",
+                "source_id": "a2-doctor-follow-up-reading",
+                "kind": "lesson",
+                "title": {
+                  "ru": "Прочитай назначение врача",
+                  "pl": "Przeczytaj zalecenie lekarza",
+                  "en": "Read the doctor’s advice"
+                },
+                "mode": "quiz"
+              },
+              {
+                "activity_id": "a2-doctor-follow-up-listening",
+                "source_id": "a2-doctor-follow-up-listening",
+                "kind": "listening_gap",
+                "title": {
+                  "ru": "Услышь слово о приёме лекарства",
+                  "pl": "Usłysz słowo o dawkowaniu",
+                  "en": "Listen for the dosage word"
+                },
+                "lesson_id": "a2-doctor-follow-up-reading",
+                "audio": {
+                  "normal": "polskiflow/audio/italian/a2/a2-doctor-follow-up-normal.mp3",
+                  "slow": "polskiflow/audio/italian/a2/a2-doctor-follow-up-slow.mp3"
+                }
+              },
+              {
+                "activity_id": "a2-doctor-follow-up-phrase",
+                "source_id": "a2-doctor-follow-up-phrase",
+                "kind": "phrase_builder",
+                "title": {
+                  "ru": "Спроси о повторном визите",
+                  "pl": "Zapytaj o wizytę kontrolną",
+                  "en": "Ask about a follow-up visit"
+                },
+                "lesson_id": "a2-doctor-follow-up-reading"
+              },
+              {
+                "activity_id": "a2-doctor-follow-up-writing",
+                "source_id": "a2-doctor-follow-up-writing",
+                "kind": "lesson",
+                "title": {
+                  "ru": "Скажи, что стало лучше",
+                  "pl": "Powiedz, że czujesz się lepiej",
+                  "en": "Say you feel better"
+                },
+                "mode": "quiz"
+              },
+              {
+                "activity_id": "a2-doctor-follow-up-dialogue",
+                "source_id": "a2-doctor-follow-up-dialogue",
+                "kind": "roleplay",
+                "title": {
+                  "ru": "В кабинете врача",
+                  "pl": "W gabinecie lekarskim",
+                  "en": "At the doctor’s office"
+                },
+                "lesson_id": "a2-doctor-follow-up-reading"
+              }
+            ]
+          },
+          {
+            "id": "a2-work-schedule",
+            "title": {
+              "ru": "График и перенос встречи (A2)",
+              "pl": "Grafik i przełożenie spotkania (A2)",
+              "en": "Work schedule & rescheduling (A2)"
+            },
+            "activities": [
+              {
+                "activity_id": "a2-work-schedule-reading",
+                "source_id": "a2-work-schedule-reading",
+                "kind": "lesson",
+                "title": {
+                  "ru": "Прочитай о переносе созвона",
+                  "pl": "Przeczytaj o zmianie terminu",
+                  "en": "Read about the schedule change"
+                },
+                "mode": "quiz"
+              },
+              {
+                "activity_id": "a2-work-schedule-listening",
+                "source_id": "a2-work-schedule-listening",
+                "kind": "listening_gap",
+                "title": {
+                  "ru": "Услышь новый день встречи",
+                  "pl": "Usłysz nowy dzień spotkania",
+                  "en": "Listen for the new meeting day"
+                },
+                "lesson_id": "a2-work-schedule-reading",
+                "audio": {
+                  "normal": "polskiflow/audio/italian/a2/a2-work-schedule-normal.mp3",
+                  "slow": "polskiflow/audio/italian/a2/a2-work-schedule-slow.mp3"
+                }
+              },
+              {
+                "activity_id": "a2-work-schedule-phrase",
+                "source_id": "a2-work-schedule-phrase",
+                "kind": "phrase_builder",
+                "title": {
+                  "ru": "Попроси перенести встречу",
+                  "pl": "Poproś o przełożenie spotkania",
+                  "en": "Ask to reschedule"
+                },
+                "lesson_id": "a2-work-schedule-reading"
+              },
+              {
+                "activity_id": "a2-work-schedule-writing",
+                "source_id": "a2-work-schedule-writing",
+                "kind": "lesson",
+                "title": {
+                  "ru": "Предложи другое время",
+                  "pl": "Zaproponuj inną godzinę",
+                  "en": "Suggest another time"
+                },
+                "mode": "quiz"
+              },
+              {
+                "activity_id": "a2-work-schedule-dialogue",
+                "source_id": "a2-work-schedule-dialogue",
+                "kind": "roleplay",
+                "title": {
+                  "ru": "Согласование встречи",
+                  "pl": "Ustalanie terminu spotkania",
+                  "en": "Coordinating a meeting"
+                },
+                "lesson_id": "a2-work-schedule-reading"
+              }
+            ]
+          }
+        ]
       }
     ]
   },
@@ -4054,6 +4335,254 @@
         "pl": "Na przykład: Mi piace ascoltare la musica.",
         "en": "For example: Mi piace ascoltare la musica."
       }
+    },
+    "a2-past-weekend-reading": {
+      "paragraphs": [
+        "Sabato scorso Marco è andato al lago con gli amici.",
+        "Hanno camminato nel parco e la sera hanno mangiato una pizza insieme."
+      ],
+      "prompt": {
+        "ru": "Куда ездил Марко в прошлую субботу? Ответь по-итальянски.",
+        "pl": "Dokąd pojechał Marco w zeszłą sobotę? Odpowiedz po włosku.",
+        "en": "Where did Marco go last Saturday? Answer in Italian."
+      },
+      "answers": [
+        "al lago",
+        "lago"
+      ],
+      "explanation": {
+        "ru": "Марко ездил на озеро (al lago).",
+        "pl": "Marco pojechał nad jezioro (al lago).",
+        "en": "Marco went to the lake (al lago)."
+      }
+    },
+    "a2-past-weekend-listening": {
+      "prompt": {
+        "ru": "Послушай и впиши пропущенное слово.",
+        "pl": "Posłuchaj i wpisz brakujące słowo.",
+        "en": "Listen and type the missing word."
+      },
+      "gap": [
+        "Domenica ",
+        " visitato un museo."
+      ],
+      "answers": [
+        "abbiamo"
+      ],
+      "retry": {
+        "ru": "Попробуй медленную запись.",
+        "pl": "Spróbuj wolniejszego nagrania.",
+        "en": "Try the slower recording."
+      },
+      "explanation": {
+        "ru": "Domenica abbiamo visitato un museo — В воскресенье мы посетили музей.",
+        "pl": "Domenica abbiamo visitato un museo — W niedzielę zwiedziliśmy muzeum.",
+        "en": "Domenica abbiamo visitato un museo — On Sunday we visited a museum."
+      }
+    },
+    "a2-past-weekend-writing": {
+      "prompt": {
+        "ru": "Напиши по-итальянски: «Вчера я посмотрел(а) хороший фильм».",
+        "pl": "Napisz po włosku: „Wczoraj obejrzałem(-am) dobry film”.",
+        "en": "Write in Italian: “Yesterday I watched a good film.”"
+      },
+      "answers": [
+        "Ieri ho visto un bel film.",
+        "Ieri ho guardato un bel film."
+      ],
+      "explanation": {
+        "ru": "Например: Ieri ho visto un bel film.",
+        "pl": "Na przykład: Ieri ho visto un bel film.",
+        "en": "For example: Ieri ho visto un bel film."
+      }
+    },
+    "a2-restaurant-booking-reading": {
+      "paragraphs": [
+        "Sara ha prenotato un tavolo per quattro persone per venerdì sera.",
+        "Ha chiesto un posto tranquillo perché festeggiano il compleanno di Paolo."
+      ],
+      "prompt": {
+        "ru": "На сколько человек Сара забронировала столик? Ответь по-итальянски.",
+        "pl": "Dla ilu osób Sara zarezerwowała stolik? Odpowiedz po włosku.",
+        "en": "For how many people did Sara book a table? Answer in Italian."
+      },
+      "answers": [
+        "per quattro persone",
+        "quattro persone",
+        "quattro",
+        "4"
+      ],
+      "explanation": {
+        "ru": "На четыре человека (per quattro persone).",
+        "pl": "Dla czterech osób (per quattro persone).",
+        "en": "For four people (per quattro persone)."
+      }
+    },
+    "a2-restaurant-booking-listening": {
+      "prompt": {
+        "ru": "Послушай и впиши пропущенное слово.",
+        "pl": "Posłuchaj i wpisz brakujące słowo.",
+        "en": "Listen and type the missing word."
+      },
+      "gap": [
+        "Vorrei prenotare un tavolo per le ",
+        "."
+      ],
+      "answers": [
+        "otto",
+        "8"
+      ],
+      "retry": {
+        "ru": "Попробуй медленную запись.",
+        "pl": "Spróbuj wolniejszego nagrania.",
+        "en": "Try the slower recording."
+      },
+      "explanation": {
+        "ru": "Vorrei prenotare un tavolo per le otto — Я хотел(а) бы забронировать столик на восемь.",
+        "pl": "Vorrei prenotare un tavolo per le otto — Chciałbym zarezerwować stolik na ósmą.",
+        "en": "Vorrei prenotare un tavolo per le otto — I would like to book a table for eight."
+      }
+    },
+    "a2-restaurant-booking-writing": {
+      "prompt": {
+        "ru": "Напиши по-итальянски: «У меня аллергия на орехи».",
+        "pl": "Napisz po włosku: „Mam alergię na orzechy”.",
+        "en": "Write in Italian: “I am allergic to nuts.”"
+      },
+      "answers": [
+        "Sono allergico alle noci.",
+        "Sono allergica alle noci."
+      ],
+      "explanation": {
+        "ru": "Например: Sono allergico alle noci. (или allegra/allergica).",
+        "pl": "Na przykład: Sono allergico alle noci.",
+        "en": "For example: Sono allergico alle noci."
+      }
+    },
+    "a2-doctor-follow-up-reading": {
+      "paragraphs": [
+        "Dopo una settimana di riposo, Lucia torna dal medico per il controllo.",
+        "La dottoressa dice che deve continuare la terapia ancora per tre giorni."
+      ],
+      "prompt": {
+        "ru": "Сколько ещё дней Лючия должна продолжать лечение? Ответь по-итальянски.",
+        "pl": "Ile jeszcze dni Lucia ma kontynuować leczenie? Odpowiedz po włosku.",
+        "en": "For how many more days must Lucia continue the treatment? Answer in Italian."
+      },
+      "answers": [
+        "per tre giorni",
+        "tre giorni",
+        "tre",
+        "3"
+      ],
+      "explanation": {
+        "ru": "Ещё три дня (per tre giorni).",
+        "pl": "Przez trzy dni (per tre giorni).",
+        "en": "For three more days (per tre giorni)."
+      }
+    },
+    "a2-doctor-follow-up-listening": {
+      "prompt": {
+        "ru": "Послушай и впиши пропущенное слово.",
+        "pl": "Posłuchaj i wpisz brakujące słowo.",
+        "en": "Listen and type the missing word."
+      },
+      "gap": [
+        "Deve prendere una compressa ",
+        " i pasti."
+      ],
+      "answers": [
+        "dopo"
+      ],
+      "retry": {
+        "ru": "Попробуй медленную запись.",
+        "pl": "Spróbuj wolniejszego nagrania.",
+        "en": "Try the slower recording."
+      },
+      "explanation": {
+        "ru": "Deve prendere una compressa dopo i pasti — Нужно принимать по таблетке после еды.",
+        "pl": "Deve prendere una compressa dopo i pasti — Proszę brać tabletkę po posiłku.",
+        "en": "Deve prendere una compressa dopo i pasti — Take one tablet after meals."
+      }
+    },
+    "a2-doctor-follow-up-writing": {
+      "prompt": {
+        "ru": "Скажи по-итальянски: «Сегодня я чувствую себя намного лучше».",
+        "pl": "Powiedz po włosku: „Dzisiaj czuję się znacznie lepiej”.",
+        "en": "Say in Italian: “Today I feel much better.”"
+      },
+      "answers": [
+        "Oggi mi sento molto meglio.",
+        "Mi sento molto meglio oggi."
+      ],
+      "explanation": {
+        "ru": "Например: Oggi mi sento molto meglio.",
+        "pl": "Na przykład: Oggi mi sento molto meglio.",
+        "en": "For example: Oggi mi sento molto meglio."
+      }
+    },
+    "a2-work-schedule-reading": {
+      "paragraphs": [
+        "La riunione di martedì è stata spostata perché il cliente è in viaggio.",
+        "Il team si incontrerà giovedì mattina alle dieci in sala riunioni."
+      ],
+      "prompt": {
+        "ru": "На какой день перенесли встречу? Ответь по-итальянски.",
+        "pl": "Na jaki dzień przełożono spotkanie? Odpowiedz po włosku.",
+        "en": "Which day was the meeting moved to? Answer in Italian."
+      },
+      "answers": [
+        "giovedì",
+        "giovedi"
+      ],
+      "explanation": {
+        "ru": "На четверг (giovedì).",
+        "pl": "Na czwartek (giovedì).",
+        "en": "To Thursday (giovedì)."
+      }
+    },
+    "a2-work-schedule-listening": {
+      "prompt": {
+        "ru": "Послушай и впиши пропущенное слово.",
+        "pl": "Posłuchaj i wpisz brakujące słowo.",
+        "en": "Listen and type the missing word."
+      },
+      "gap": [
+        "Possiamo spostare la riunione a ",
+        "?"
+      ],
+      "answers": [
+        "venerdì",
+        "venerdi"
+      ],
+      "retry": {
+        "ru": "Попробуй медленную запись.",
+        "pl": "Spróbuj wolniejszego nagrania.",
+        "en": "Try the slower recording."
+      },
+      "explanation": {
+        "ru": "Possiamo spostare la riunione a venerdì? — Можем перенести встречу на пятницу?",
+        "pl": "Possiamo spostare la riunione a venerdì? — Czy możemy przełożyć spotkanie na piątek?",
+        "en": "Possiamo spostare la riunione a venerdì? — Can we move the meeting to Friday?"
+      }
+    },
+    "a2-work-schedule-writing": {
+      "prompt": {
+        "ru": "Напиши по-итальянски: «Я свободен(на) завтра утром».",
+        "pl": "Napisz po włosku: „Jestem wolny(-a) jutro rano”.",
+        "en": "Write in Italian: “I am free tomorrow morning.”"
+      },
+      "answers": [
+        "Sono libero domani mattina.",
+        "Sono libera domani mattina.",
+        "Domani mattina sono libero.",
+        "Domani mattina sono libera."
+      ],
+      "explanation": {
+        "ru": "Например: Sono libero/libera domani mattina.",
+        "pl": "Na przykład: Sono libero/libera domani mattina.",
+        "en": "For example: Sono libero/libera domani mattina."
+      }
     }
   },
   "web_order": {
@@ -4850,6 +5379,114 @@
         "ru": "Nel tempo libero suono il piano. Глагол suonare используется с музыкальными инструментами.",
         "pl": "Nel tempo libero suono il piano. Czasownika suonare używamy z instrumentami.",
         "en": "Nel tempo libero suono il piano. Use suonare for playing musical instruments."
+      }
+    },
+    "a2-past-weekend-phrase": {
+      "prompt": {
+        "ru": "Собери фразу: «В субботу я пошёл(-ла) в кино».",
+        "pl": "Ułóż zdanie: „W sobotę poszedłem(-am) do kina”.",
+        "en": "Build the sentence: “On Saturday I went to the cinema.”"
+      },
+      "parts": [
+        "al cinema.",
+        "Sabato",
+        "sono andato"
+      ],
+      "order": [
+        1,
+        2,
+        0
+      ],
+      "retry": {
+        "ru": "Начни с: Sabato",
+        "pl": "Zacznij od: Sabato",
+        "en": "Start with: Sabato"
+      },
+      "explanation": {
+        "ru": "Sabato sono andato al cinema. В passato prossimo глагол andare требует вспомогательного essere.",
+        "pl": "Sabato sono andato al cinema. Czasownik andare tworzy czas przeszły z essere.",
+        "en": "Sabato sono andato al cinema. Andare takes essere in passato prossimo."
+      }
+    },
+    "a2-restaurant-booking-phrase": {
+      "prompt": {
+        "ru": "Собери фразу: «Я хотел(а) бы забронировать столик на двоих».",
+        "pl": "Ułóż zdanie: „Chciałbym zarezerwować stolik dla dwojga”.",
+        "en": "Build the sentence: “I would like to book a table for two.”"
+      },
+      "parts": [
+        "per due.",
+        "Vorrei prenotare",
+        "un tavolo"
+      ],
+      "order": [
+        1,
+        2,
+        0
+      ],
+      "retry": {
+        "ru": "Начни с: Vorrei prenotare",
+        "pl": "Zacznij od: Vorrei prenotare",
+        "en": "Start with: Vorrei prenotare"
+      },
+      "explanation": {
+        "ru": "Vorrei prenotare un tavolo per due.",
+        "pl": "Vorrei prenotare un tavolo per due.",
+        "en": "Vorrei prenotare un tavolo per due."
+      }
+    },
+    "a2-doctor-follow-up-phrase": {
+      "prompt": {
+        "ru": "Собери фразу: «Когда мне нужно вернуться на осмотр?»",
+        "pl": "Ułóż zdanie: „Kiedy mam wrócić na kontrolę?”",
+        "en": "Build the sentence: “When should I come back for a check-up?”"
+      },
+      "parts": [
+        "per il controllo?",
+        "Quando devo",
+        "tornare"
+      ],
+      "order": [
+        1,
+        2,
+        0
+      ],
+      "retry": {
+        "ru": "Начни с: Quando devo",
+        "pl": "Zacznij od: Quando devo",
+        "en": "Start with: Quando devo"
+      },
+      "explanation": {
+        "ru": "Quando devo tornare per il controllo?",
+        "pl": "Quando devo tornare per il controllo?",
+        "en": "Quando devo tornare per il controllo?"
+      }
+    },
+    "a2-work-schedule-phrase": {
+      "prompt": {
+        "ru": "Собери фразу: «Можем ли мы перенести встречу?»",
+        "pl": "Ułóż zdanie: „Czy możemy przełożyć spotkanie?”",
+        "en": "Build the sentence: “Can we reschedule the meeting?”"
+      },
+      "parts": [
+        "la riunione?",
+        "Possiamo",
+        "spostare"
+      ],
+      "order": [
+        1,
+        2,
+        0
+      ],
+      "retry": {
+        "ru": "Начни с: Possiamo",
+        "pl": "Zacznij od: Possiamo",
+        "en": "Start with: Possiamo"
+      },
+      "explanation": {
+        "ru": "Possiamo spostare la riunione?",
+        "pl": "Possiamo spostare la riunione?",
+        "en": "Possiamo spostare la riunione?"
       }
     }
   },
@@ -6801,6 +7438,254 @@
           "ru": "Отличный диалог о хобби и музыке!",
           "pl": "Świetna rozmowa o hobby i muzyce!",
           "en": "Great conversation about hobbies and music!"
+        }
+      }
+    },
+    "a2-past-weekend-dialogue": {
+      "prompt": {
+        "ru": "Скажи, что в субботу ходил(а) в кино, и спроси, что делал собеседник.",
+        "pl": "Powiedz, że w sobotę byłeś(-aś) w kinie, i zapytaj, co robił rozmówca.",
+        "en": "Say you went to the cinema on Saturday and ask what they did."
+      },
+      "nodes": {
+        "start": {
+          "line": "Ciao! Com'è andato il fine settimana?",
+          "choices": [
+            {
+              "label": "Sabato sono andato al cinema.",
+              "target": "followup"
+            },
+            {
+              "label": "Vorrei un tavolo per due.",
+              "target": "miss-first"
+            }
+          ]
+        },
+        "followup": {
+          "line": "Bello! Ti è piaciuto il film?",
+          "choices": [
+            {
+              "label": "Sì, molto! E tu cosa hai fatto?",
+              "target": "done"
+            },
+            {
+              "label": "Il codice PIN è sbagliato.",
+              "target": "miss-second"
+            }
+          ]
+        },
+        "miss-first": {
+          "line": "Scusa, non ho capito.",
+          "choices": [],
+          "result": "miss"
+        },
+        "miss-second": {
+          "line": "Ma parlavi del film!",
+          "choices": [],
+          "result": "miss"
+        },
+        "done": {
+          "line": "Domenica abbiamo visitato un museo!",
+          "choices": [],
+          "result": "success"
+        }
+      },
+      "results": {
+        "miss": {
+          "ru": "Попробуй так: Sabato sono andato al cinema. Sì, molto! E tu cosa hai fatto?",
+          "pl": "Spróbuj tak: Sabato sono andato al cinema. Sì, molto! E tu cosa hai fatto?",
+          "en": "Try this: Sabato sono andato al cinema. Sì, molto! E tu cosa hai fatto?"
+        },
+        "success": {
+          "ru": "Отличный рассказ о выходных в passato prossimo!",
+          "pl": "Świetna rozmowa o weekendzie w czasie przeszłym!",
+          "en": "Great weekend chat using the past tense!"
+        }
+      }
+    },
+    "a2-restaurant-booking-dialogue": {
+      "prompt": {
+        "ru": "Забронируй столик на двоих и предупреди об аллергии на орехи.",
+        "pl": "Zarezerwuj stolik dla dwojga i uprzedź o alergii na orzechy.",
+        "en": "Book a table for two and mention a nut allergy."
+      },
+      "nodes": {
+        "start": {
+          "line": "Ristorante Da Luigi, buonasera!",
+          "choices": [
+            {
+              "label": "Vorrei prenotare un tavolo per due.",
+              "target": "followup"
+            },
+            {
+              "label": "Quanto costa un'ora?",
+              "target": "miss-first"
+            }
+          ]
+        },
+        "followup": {
+          "line": "Certamente, per le otto va bene? Avete esigenze particolari?",
+          "choices": [
+            {
+              "label": "Sì, grazie. Sono allergico alle noci.",
+              "target": "done"
+            },
+            {
+              "label": "Sono andato al parco.",
+              "target": "miss-second"
+            }
+          ]
+        },
+        "miss-first": {
+          "line": "Mi scusi, qui è un ristorante.",
+          "choices": [],
+          "result": "miss"
+        },
+        "miss-second": {
+          "line": "Va bene, ma per la cena?",
+          "choices": [],
+          "result": "miss"
+        },
+        "done": {
+          "line": "Perfetto, lo segniamo subito nella prenotazione.",
+          "choices": [],
+          "result": "success"
+        }
+      },
+      "results": {
+        "miss": {
+          "ru": "Попробуй так: Vorrei prenotare un tavolo per due. Sì, grazie. Sono allergico alle noci.",
+          "pl": "Spróbuj tak: Vorrei prenotare un tavolo per due. Sì, grazie. Sono allergico alle noci.",
+          "en": "Try this: Vorrei prenotare un tavolo per due. Sì, grazie. Sono allergico alle noci."
+        },
+        "success": {
+          "ru": "Столик забронирован, и кухня предупреждена об аллергии!",
+          "pl": "Stolik zarezerwowany, a kuchnia poinformowana o alergii!",
+          "en": "Table booked and allergy noted!"
+        }
+      }
+    },
+    "a2-doctor-follow-up-dialogue": {
+      "prompt": {
+        "ru": "Скажи врачу, что чувствуешь себя лучше, и спроси, когда вернуться на осмотр.",
+        "pl": "Powiedz lekarzowi, że czujesz się lepiej, i zapytaj o termin kontroli.",
+        "en": "Tell the doctor you feel better and ask when to come back for a check-up."
+      },
+      "nodes": {
+        "start": {
+          "line": "Buongiorno! Come si sente oggi?",
+          "choices": [
+            {
+              "label": "Oggi mi sento molto meglio.",
+              "target": "followup"
+            },
+            {
+              "label": "Posso pagare con la carta?",
+              "target": "miss-first"
+            }
+          ]
+        },
+        "followup": {
+          "line": "Mi fa piacere! Continui la terapia ancora tre giorni.",
+          "choices": [
+            {
+              "label": "Quando devo tornare per il controllo?",
+              "target": "done"
+            },
+            {
+              "label": "Suono il piano.",
+              "target": "miss-second"
+            }
+          ]
+        },
+        "miss-first": {
+          "line": "Prima facciamo la visita.",
+          "choices": [],
+          "result": "miss"
+        },
+        "miss-second": {
+          "line": "Bene, ma parliamo della terapia.",
+          "choices": [],
+          "result": "miss"
+        },
+        "done": {
+          "line": "Torni venerdì prossimo alla stessa ora.",
+          "choices": [],
+          "result": "success"
+        }
+      },
+      "results": {
+        "miss": {
+          "ru": "Попробуй так: Oggi mi sento molto meglio. Quando devo tornare per il controllo?",
+          "pl": "Spróbuj tak: Oggi mi sento molto meglio. Quando devo tornare per il controllo?",
+          "en": "Try this: Oggi mi sento molto meglio. Quando devo tornare per il controllo?"
+        },
+        "success": {
+          "ru": "Отлично! Ты сообщил(а) о самочувствии и уточнил(а) дату контроля.",
+          "pl": "Świetnie! Udało się opisać samopoczucie i ustalić kontrolę.",
+          "en": "Great! You reported your recovery and scheduled the follow-up."
+        }
+      }
+    },
+    "a2-work-schedule-dialogue": {
+      "prompt": {
+        "ru": "Попроси перенести встречу и предложи завтрашнее утро.",
+        "pl": "Poproś o przełożenie spotkania i zaproponuj jutrzejszy poranek.",
+        "en": "Ask to reschedule the meeting and offer tomorrow morning."
+      },
+      "nodes": {
+        "start": {
+          "line": "Ciao! Ci vediamo oggi alle quattro?",
+          "choices": [
+            {
+              "label": "Possiamo spostare la riunione?",
+              "target": "followup"
+            },
+            {
+              "label": "Vorrei noleggiare una bici.",
+              "target": "miss-first"
+            }
+          ]
+        },
+        "followup": {
+          "line": "Certo, quando saresti disponibile?",
+          "choices": [
+            {
+              "label": "Sono libero domani mattina.",
+              "target": "done"
+            },
+            {
+              "label": "Il Wi-Fi non funziona.",
+              "target": "miss-second"
+            }
+          ]
+        },
+        "miss-first": {
+          "line": "Non ho capito, parliamo della riunione?",
+          "choices": [],
+          "result": "miss"
+        },
+        "miss-second": {
+          "line": "Dimmi solo quando sei libero.",
+          "choices": [],
+          "result": "miss"
+        },
+        "done": {
+          "line": "Perfetto, allora ci vediamo domani alle dieci!",
+          "choices": [],
+          "result": "success"
+        }
+      },
+      "results": {
+        "miss": {
+          "ru": "Попробуй так: Possiamo spostare la riunione? Sono libero domani mattina.",
+          "pl": "Spróbuj tak: Possiamo spostare la riunione? Sono libero domani mattina.",
+          "en": "Try this: Possiamo spostare la riunione? Sono libero domani mattina."
+        },
+        "success": {
+          "ru": "Встреча успешно перенесена на удобное время!",
+          "pl": "Spotkanie zostało przełożone na dogodny termin!",
+          "en": "Meeting successfully rescheduled!"
         }
       }
     }

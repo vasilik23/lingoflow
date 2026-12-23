@@ -118,7 +118,7 @@ def word_decks(request):
         }
     context.update(
         selected_level=deck_level.upper(), scope_note=_scope_note(course, level, locale),
-        show_word_drills=course == "pl",
+        show_word_drills=course in ("pl", "it-pilot"),
         drill_copy=drill_copy(),
         topics=[
             {

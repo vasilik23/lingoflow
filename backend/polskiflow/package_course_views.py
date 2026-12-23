@@ -378,7 +378,7 @@ def _pilot_context(pilot, surface, *, selected=False):
 
 
 def _web_topics(course):
-    return course.catalog.as_dict()["levels"][0]["topics"]
+    return [topic for level in course.catalog.as_dict()["levels"] for topic in level["topics"]]
 
 
 def _web_topic_url(surface, topic_id):
@@ -452,7 +452,7 @@ def package_surface(request, course, surface, *, pilot=False, selected=False):
             # First completions are stable receipts; latest-review dates are not a day journal.
             streak = italian_activity_streak((rows[key].completed_on for key in done), today)
     level_groups = []
-    if not pilot and surface == "learn" and len(course.web_levels) > 1:
+    if surface == "learn" and len(course.web_levels) > 1:
         level_groups = [{"level": level, "activities": [item for item in state if item["level"] == level]}
                         for level in course.web_levels]
     return render(request, "package_course.html", {

@@ -28,6 +28,18 @@
     <ul>
       {% for item in pricing.pro_items %}<li>{{ item }}</li>{% endfor %}
     </ul>
+    {% if billing_enabled %}
+      {% if is_pro %}
+        <p><strong>{{ pricing.pro_active }}</strong></p>
+      {% elif request.supabase_user %}
+        <form method="post" action="{% url 'billing-checkout' %}">
+          {% csrf_token %}
+          <button type="submit" class="primary-button">{{ pricing.pro_cta }}</button>
+        </form>
+      {% else %}
+        <p><a class="primary-button" href="{% url 'register' %}">{{ pricing.cta_guest }}</a></p>
+      {% endif %}
+    {% endif %}
     <p class="muted"><a href="{% url 'terms' %}">{{ pricing.terms_link }}</a></p>
   </section>
 {% endblock %}
