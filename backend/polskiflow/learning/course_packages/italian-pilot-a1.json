@@ -2766,6 +2766,568 @@
             ]
           }
         ]
+      },
+      {
+        "id": "B1",
+        "topics": [
+          {
+            "id": "b1-job-interview",
+            "title": {
+              "ru": "Собеседование и опыт (B1)",
+              "pl": "Rozmowa o pracę (B1)",
+              "en": "Job interview (B1)"
+            },
+            "activities": [
+              {
+                "activity_id": "b1-job-interview-reading",
+                "source_id": "b1-job-interview-reading",
+                "kind": "lesson",
+                "title": {
+                  "ru": "Прочитай о собеседовании Джулии",
+                  "pl": "Przeczytaj o rozmowie Giulii",
+                  "en": "Read about Giulia’s interview"
+                },
+                "mode": "quiz"
+              },
+              {
+                "activity_id": "b1-job-interview-listening",
+                "source_id": "b1-job-interview-listening",
+                "kind": "listening_gap",
+                "title": {
+                  "ru": "Услышь ключевое слово опыта",
+                  "pl": "Usłysz słowo o doświadczeniu",
+                  "en": "Listen for the experience word"
+                },
+                "lesson_id": "b1-job-interview-reading",
+                "audio": {
+                  "normal": "polskiflow/audio/italian/b1/b1-job-interview-normal.mp3",
+                  "slow": "polskiflow/audio/italian/b1/b1-job-interview-slow.mp3"
+                }
+              },
+              {
+                "activity_id": "b1-job-interview-phrase",
+                "source_id": "b1-job-interview-phrase",
+                "kind": "phrase_builder",
+                "title": {
+                  "ru": "Уточни задачи в команде",
+                  "pl": "Zapytaj o zadania zespołu",
+                  "en": "Ask about team duties"
+                },
+                "lesson_id": "b1-job-interview-reading"
+              },
+              {
+                "activity_id": "b1-job-interview-writing",
+                "source_id": "b1-job-interview-writing",
+                "kind": "lesson",
+                "title": {
+                  "ru": "Скажи, что ищешь проект",
+                  "pl": "Powiedz, że szukasz projektu",
+                  "en": "Say you are looking for a project"
+                },
+                "mode": "quiz"
+              },
+              {
+                "activity_id": "b1-job-interview-dialogue",
+                "source_id": "b1-job-interview-dialogue",
+                "kind": "roleplay",
+                "title": {
+                  "ru": "На собеседовании",
+                  "pl": "Na rozmowie kwalifikacyjnej",
+                  "en": "In the job interview"
+                },
+                "lesson_id": "b1-job-interview-reading"
+              }
+            ]
+          },
+          {
+            "id": "b1-rental-contract",
+            "title": {
+              "ru": "Договор аренды (B1)",
+              "pl": "Umowa najmu (B1)",
+              "en": "Rental contract (B1)"
+            },
+            "activities": [
+              {
+                "activity_id": "b1-rental-contract-reading",
+                "source_id": "b1-rental-contract-reading",
+                "kind": "lesson",
+                "title": {
+                  "ru": "Прочитай условия аренды",
+                  "pl": "Przeczytaj warunki najmu",
+                  "en": "Read the lease terms"
+                },
+                "mode": "quiz"
+              },
+              {
+                "activity_id": "b1-rental-contract-listening",
+                "source_id": "b1-rental-contract-listening",
+                "kind": "listening_gap",
+                "title": {
+                  "ru": "Услышь срок уведомления",
+                  "pl": "Usłysz okres wypowiedzenia",
+                  "en": "Listen for the notice period"
+                },
+                "lesson_id": "b1-rental-contract-reading",
+                "audio": {
+                  "normal": "polskiflow/audio/italian/b1/b1-rental-contract-normal.mp3",
+                  "slow": "polskiflow/audio/italian/b1/b1-rental-contract-slow.mp3"
+                }
+              },
+              {
+                "activity_id": "b1-rental-contract-phrase",
+                "source_id": "b1-rental-contract-phrase",
+                "kind": "phrase_builder",
+                "title": {
+                  "ru": "Спроси про возврат залога",
+                  "pl": "Zapytaj o zwrot kaucji",
+                  "en": "Ask about deposit return"
+                },
+                "lesson_id": "b1-rental-contract-reading"
+              },
+              {
+                "activity_id": "b1-rental-contract-writing",
+                "source_id": "b1-rental-contract-writing",
+                "kind": "lesson",
+                "title": {
+                  "ru": "Уточни, что нужно подписать",
+                  "pl": "Zapytaj, co trzeba podpisać",
+                  "en": "Ask what must be signed"
+                },
+                "mode": "quiz"
+              },
+              {
+                "activity_id": "b1-rental-contract-dialogue",
+                "source_id": "b1-rental-contract-dialogue",
+                "kind": "roleplay",
+                "title": {
+                  "ru": "Согласование договора",
+                  "pl": "Ustalanie umowy najmu",
+                  "en": "Reviewing the lease"
+                },
+                "lesson_id": "b1-rental-contract-reading"
+              }
+            ]
+          },
+          {
+            "id": "b1-travel-claim",
+            "title": {
+              "ru": "Утеря багажа и страховка (B1)",
+              "pl": "Zagubiony bagaż (B1)",
+              "en": "Travel claim (B1)"
+            },
+            "activities": [
+              {
+                "activity_id": "b1-travel-claim-reading",
+                "source_id": "b1-travel-claim-reading",
+                "kind": "lesson",
+                "title": {
+                  "ru": "Прочитай о заявлении в аэропорту",
+                  "pl": "Przeczytaj o zgłoszeniu na lotnisku",
+                  "en": "Read the airport report"
+                },
+                "mode": "quiz"
+              },
+              {
+                "activity_id": "b1-travel-claim-listening",
+                "source_id": "b1-travel-claim-listening",
+                "kind": "listening_gap",
+                "title": {
+                  "ru": "Услышь документ для страховки",
+                  "pl": "Usłysz dokument do ubezpieczenia",
+                  "en": "Listen for the claim document"
+                },
+                "lesson_id": "b1-travel-claim-reading",
+                "audio": {
+                  "normal": "polskiflow/audio/italian/b1/b1-travel-claim-normal.mp3",
+                  "slow": "polskiflow/audio/italian/b1/b1-travel-claim-slow.mp3"
+                }
+              },
+              {
+                "activity_id": "b1-travel-claim-phrase",
+                "source_id": "b1-travel-claim-phrase",
+                "kind": "phrase_builder",
+                "title": {
+                  "ru": "Запроси письменную справку",
+                  "pl": "Poproś o zaświadczenie",
+                  "en": "Ask for a written report"
+                },
+                "lesson_id": "b1-travel-claim-reading"
+              },
+              {
+                "activity_id": "b1-travel-claim-writing",
+                "source_id": "b1-travel-claim-writing",
+                "kind": "lesson",
+                "title": {
+                  "ru": "Напиши о пропаже чемодана",
+                  "pl": "Napisz o zagubionej walizce",
+                  "en": "Write about the lost suitcase"
+                },
+                "mode": "quiz"
+              },
+              {
+                "activity_id": "b1-travel-claim-dialogue",
+                "source_id": "b1-travel-claim-dialogue",
+                "kind": "roleplay",
+                "title": {
+                  "ru": "В службе розыска багажа",
+                  "pl": "W biurze bagażowym",
+                  "en": "At lost luggage desk"
+                },
+                "lesson_id": "b1-travel-claim-reading"
+              }
+            ]
+          },
+          {
+            "id": "b1-remote-work",
+            "title": {
+              "ru": "Гибридный график (B1)",
+              "pl": "Praca hybrydowa (B1)",
+              "en": "Hybrid work (B1)"
+            },
+            "activities": [
+              {
+                "activity_id": "b1-remote-work-reading",
+                "source_id": "b1-remote-work-reading",
+                "kind": "lesson",
+                "title": {
+                  "ru": "Прочитай аргументы команды",
+                  "pl": "Przeczytaj argumenty zespołu",
+                  "en": "Read the team’s arguments"
+                },
+                "mode": "quiz"
+              },
+              {
+                "activity_id": "b1-remote-work-listening",
+                "source_id": "b1-remote-work-listening",
+                "kind": "listening_gap",
+                "title": {
+                  "ru": "Услышь формат работы",
+                  "pl": "Usłysz format pracy",
+                  "en": "Listen for the work format"
+                },
+                "lesson_id": "b1-remote-work-reading",
+                "audio": {
+                  "normal": "polskiflow/audio/italian/b1/b1-remote-work-normal.mp3",
+                  "slow": "polskiflow/audio/italian/b1/b1-remote-work-slow.mp3"
+                }
+              },
+              {
+                "activity_id": "b1-remote-work-phrase",
+                "source_id": "b1-remote-work-phrase",
+                "kind": "phrase_builder",
+                "title": {
+                  "ru": "Выскажи своё мнение",
+                  "pl": "Wyraź swoją opinię",
+                  "en": "State your opinion"
+                },
+                "lesson_id": "b1-remote-work-reading"
+              },
+              {
+                "activity_id": "b1-remote-work-writing",
+                "source_id": "b1-remote-work-writing",
+                "kind": "lesson",
+                "title": {
+                  "ru": "Напиши о плюсах гибкого графика",
+                  "pl": "Napisz o zaletach elastyczności",
+                  "en": "Write about flexible hours"
+                },
+                "mode": "quiz"
+              },
+              {
+                "activity_id": "b1-remote-work-dialogue",
+                "source_id": "b1-remote-work-dialogue",
+                "kind": "roleplay",
+                "title": {
+                  "ru": "Обсуждение графика",
+                  "pl": "Rozmowa o grafiku",
+                  "en": "Discussing work schedule"
+                },
+                "lesson_id": "b1-remote-work-reading"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "B2",
+        "topics": [
+          {
+            "id": "b2-budget-tradeoff",
+            "title": {
+              "ru": "Переговоры о бюджете (B2)",
+              "pl": "Negocjacje budżetu (B2)",
+              "en": "Budget trade-offs (B2)"
+            },
+            "activities": [
+              {
+                "activity_id": "b2-budget-tradeoff-reading",
+                "source_id": "b2-budget-tradeoff-reading",
+                "kind": "lesson",
+                "title": {
+                  "ru": "Прочитай о перераспределении",
+                  "pl": "Przeczytaj o przesunięciu środków",
+                  "en": "Read about reallocation"
+                },
+                "mode": "quiz"
+              },
+              {
+                "activity_id": "b2-budget-tradeoff-listening",
+                "source_id": "b2-budget-tradeoff-listening",
+                "kind": "listening_gap",
+                "title": {
+                  "ru": "Услышь ключевое условие",
+                  "pl": "Usłysz kluczowy warunek",
+                  "en": "Listen for the condition"
+                },
+                "lesson_id": "b2-budget-tradeoff-reading",
+                "audio": {
+                  "normal": "polskiflow/audio/italian/b2/b2-budget-tradeoff-normal.mp3",
+                  "slow": "polskiflow/audio/italian/b2/b2-budget-tradeoff-slow.mp3"
+                }
+              },
+              {
+                "activity_id": "b2-budget-tradeoff-phrase",
+                "source_id": "b2-budget-tradeoff-phrase",
+                "kind": "phrase_builder",
+                "title": {
+                  "ru": "Предложи компромисс",
+                  "pl": "Zaproponuj kompromis",
+                  "en": "Propose a trade-off"
+                },
+                "lesson_id": "b2-budget-tradeoff-reading"
+              },
+              {
+                "activity_id": "b2-budget-tradeoff-writing",
+                "source_id": "b2-budget-tradeoff-writing",
+                "kind": "lesson",
+                "title": {
+                  "ru": "Сформулируй упущенную возможность",
+                  "pl": "Opisz warunek przeszły",
+                  "en": "Write a past conditional"
+                },
+                "mode": "quiz"
+              },
+              {
+                "activity_id": "b2-budget-tradeoff-dialogue",
+                "source_id": "b2-budget-tradeoff-dialogue",
+                "kind": "roleplay",
+                "title": {
+                  "ru": "Совещание по бюджету",
+                  "pl": "Narada budżetowa",
+                  "en": "Budget meeting"
+                },
+                "lesson_id": "b2-budget-tradeoff-reading"
+              }
+            ]
+          },
+          {
+            "id": "b2-data-ethics",
+            "title": {
+              "ru": "Этика данных и ИИ (B2)",
+              "pl": "Etyka danych i AI (B2)",
+              "en": "Data ethics & AI (B2)"
+            },
+            "activities": [
+              {
+                "activity_id": "b2-data-ethics-reading",
+                "source_id": "b2-data-ethics-reading",
+                "kind": "lesson",
+                "title": {
+                  "ru": "Прочитай об аудите модели",
+                  "pl": "Przeczytaj o audycie modelu",
+                  "en": "Read about model auditing"
+                },
+                "mode": "quiz"
+              },
+              {
+                "activity_id": "b2-data-ethics-listening",
+                "source_id": "b2-data-ethics-listening",
+                "kind": "listening_gap",
+                "title": {
+                  "ru": "Услышь глагол проверки",
+                  "pl": "Usłysz czasownik kontroli",
+                  "en": "Listen for the audit verb"
+                },
+                "lesson_id": "b2-data-ethics-reading",
+                "audio": {
+                  "normal": "polskiflow/audio/italian/b2/b2-data-ethics-normal.mp3",
+                  "slow": "polskiflow/audio/italian/b2/b2-data-ethics-slow.mp3"
+                }
+              },
+              {
+                "activity_id": "b2-data-ethics-phrase",
+                "source_id": "b2-data-ethics-phrase",
+                "kind": "phrase_builder",
+                "title": {
+                  "ru": "Вырази уступку через benché",
+                  "pl": "Użyj spójnika benché",
+                  "en": "Use benché + subjunctive"
+                },
+                "lesson_id": "b2-data-ethics-reading"
+              },
+              {
+                "activity_id": "b2-data-ethics-writing",
+                "source_id": "b2-data-ethics-writing",
+                "kind": "lesson",
+                "title": {
+                  "ru": "Напиши о контроле человека",
+                  "pl": "Napisz o nadzorze człowieka",
+                  "en": "Write about human oversight"
+                },
+                "mode": "quiz"
+              },
+              {
+                "activity_id": "b2-data-ethics-dialogue",
+                "source_id": "b2-data-ethics-dialogue",
+                "kind": "roleplay",
+                "title": {
+                  "ru": "Дискуссия о рисках ИИ",
+                  "pl": "Dyskusja o ryzykach AI",
+                  "en": "Discussing AI risks"
+                },
+                "lesson_id": "b2-data-ethics-reading"
+              }
+            ]
+          },
+          {
+            "id": "b2-urban-policy",
+            "title": {
+              "ru": "Городская реформа (B2)",
+              "pl": "Reforma miejska (B2)",
+              "en": "Urban policy (B2)"
+            },
+            "activities": [
+              {
+                "activity_id": "b2-urban-policy-reading",
+                "source_id": "b2-urban-policy-reading",
+                "kind": "lesson",
+                "title": {
+                  "ru": "Прочитай о пешеходной зоне",
+                  "pl": "Przeczytaj o strefie pieszej",
+                  "en": "Read about the car-free zone"
+                },
+                "mode": "quiz"
+              },
+              {
+                "activity_id": "b2-urban-policy-listening",
+                "source_id": "b2-urban-policy-listening",
+                "kind": "listening_gap",
+                "title": {
+                  "ru": "Услышь условие жителей",
+                  "pl": "Usłysz warunek mieszkańców",
+                  "en": "Listen for the residents’ condition"
+                },
+                "lesson_id": "b2-urban-policy-reading",
+                "audio": {
+                  "normal": "polskiflow/audio/italian/b2/b2-urban-policy-normal.mp3",
+                  "slow": "polskiflow/audio/italian/b2/b2-urban-policy-slow.mp3"
+                }
+              },
+              {
+                "activity_id": "b2-urban-policy-phrase",
+                "source_id": "b2-urban-policy-phrase",
+                "kind": "phrase_builder",
+                "title": {
+                  "ru": "Поставь условие с a condizione che",
+                  "pl": "Postaw warunek z a condizione che",
+                  "en": "Set a condition"
+                },
+                "lesson_id": "b2-urban-policy-reading"
+              },
+              {
+                "activity_id": "b2-urban-policy-writing",
+                "source_id": "b2-urban-policy-writing",
+                "kind": "lesson",
+                "title": {
+                  "ru": "Поддержи план с оговоркой",
+                  "pl": "Poprzyj plan z zastrzeżeniem",
+                  "en": "Support with a proviso"
+                },
+                "mode": "quiz"
+              },
+              {
+                "activity_id": "b2-urban-policy-dialogue",
+                "source_id": "b2-urban-policy-dialogue",
+                "kind": "roleplay",
+                "title": {
+                  "ru": "Общественные слушания",
+                  "pl": "Konsultacje społeczne",
+                  "en": "Public consultation"
+                },
+                "lesson_id": "b2-urban-policy-reading"
+              }
+            ]
+          },
+          {
+            "id": "b2-consumer-rights",
+            "title": {
+              "ru": "Права потребителей (B2)",
+              "pl": "Prawa konsumenta (B2)",
+              "en": "Consumer rights (B2)"
+            },
+            "activities": [
+              {
+                "activity_id": "b2-consumer-rights-reading",
+                "source_id": "b2-consumer-rights-reading",
+                "kind": "lesson",
+                "title": {
+                  "ru": "Прочитай о гарантии и возврате",
+                  "pl": "Przeczytaj o gwarancji i zwrocie",
+                  "en": "Read about warranty & refund"
+                },
+                "mode": "quiz"
+              },
+              {
+                "activity_id": "b2-consumer-rights-listening",
+                "source_id": "b2-consumer-rights-listening",
+                "kind": "listening_gap",
+                "title": {
+                  "ru": "Услышь требование клиента",
+                  "pl": "Usłysz żądanie klienta",
+                  "en": "Listen for the client’s demand"
+                },
+                "lesson_id": "b2-consumer-rights-reading",
+                "audio": {
+                  "normal": "polskiflow/audio/italian/b2/b2-consumer-rights-normal.mp3",
+                  "slow": "polskiflow/audio/italian/b2/b2-consumer-rights-slow.mp3"
+                }
+              },
+              {
+                "activity_id": "b2-consumer-rights-phrase",
+                "source_id": "b2-consumer-rights-phrase",
+                "kind": "phrase_builder",
+                "title": {
+                  "ru": "Потребуй полный возврат",
+                  "pl": "Zażądaj pełnego zwrotu",
+                  "en": "Demand a full refund"
+                },
+                "lesson_id": "b2-consumer-rights-reading"
+              },
+              {
+                "activity_id": "b2-consumer-rights-writing",
+                "source_id": "b2-consumer-rights-writing",
+                "kind": "lesson",
+                "title": {
+                  "ru": "Сошлитесь на законную гарантию",
+                  "pl": "Powołaj się na gwarancję",
+                  "en": "Cite the legal warranty"
+                },
+                "mode": "quiz"
+              },
+              {
+                "activity_id": "b2-consumer-rights-dialogue",
+                "source_id": "b2-consumer-rights-dialogue",
+                "kind": "roleplay",
+                "title": {
+                  "ru": "Претензия в магазин",
+                  "pl": "Reklamacja w sklepie",
+                  "en": "Escalating a claim"
+                },
+                "lesson_id": "b2-consumer-rights-reading"
+              }
+            ]
+          }
+        ]
       }
     ]
   },
@@ -5360,6 +5922,492 @@
         "pl": "Na przykład: Ho già comprato i biglietti.",
         "en": "For example: Ho già comprato i biglietti."
       }
+    },
+    "b1-job-interview-reading": {
+      "paragraphs": [
+        "Giulia lavora da quattro anni come analista e cerca un ruolo con più responsabilità.",
+        "Durante il colloquio ha chiesto quali progetti dovrebbe seguire nel primo trimestre."
+      ],
+      "prompt": {
+        "ru": "Сколько лет Джулия работает аналитиком? Ответь по-итальянски.",
+        "pl": "Ile lat Giulia pracuje jako analityczka? Odpowiedz po włosku.",
+        "en": "How many years has Giulia worked as an analyst? Answer in Italian."
+      },
+      "answers": [
+        "quattro anni",
+        "da quattro anni",
+        "quattro",
+        "4"
+      ],
+      "explanation": {
+        "ru": "Четыре года (quattro anni).",
+        "pl": "Cztery lata (quattro anni).",
+        "en": "Four years (quattro anni)."
+      }
+    },
+    "b1-job-interview-listening": {
+      "prompt": {
+        "ru": "Послушай и впиши пропущенное слово.",
+        "pl": "Posłuchaj i wpisz brakujące słowo.",
+        "en": "Listen and type the missing word."
+      },
+      "gap": [
+        "Cerco un ruolo in cui possa ",
+        " con il team."
+      ],
+      "answers": [
+        "crescere"
+      ],
+      "retry": {
+        "ru": "Попробуй медленную запись.",
+        "pl": "Spróbuj wolniejszego nagrania.",
+        "en": "Try the slower recording."
+      },
+      "explanation": {
+        "ru": "Cerco un ruolo in cui possa crescere con il team — я ищу роль, в которой смогу расти вместе с командой.",
+        "pl": "Szukam roli, w której będę mógł/mogła rozwijać się z zespołem.",
+        "en": "I am looking for a role where I can grow with the team."
+      }
+    },
+    "b1-job-interview-writing": {
+      "prompt": {
+        "ru": "Напиши по-итальянски: «Я ищу проект, где смогу применить свой опыт».",
+        "pl": "Napisz po włosku: „Szukam projektu, w którym wykorzystam doświadczenie”.",
+        "en": "Write in Italian: “I am looking for a project where I can use my experience.”"
+      },
+      "answers": [
+        "Cerco un progetto in cui possa usare la mia esperienza.",
+        "Cerco un progetto dove possa usare la mia esperienza."
+      ],
+      "explanation": {
+        "ru": "Например: Cerco un progetto in cui possa usare la mia esperienza.",
+        "pl": "Na przykład: Cerco un progetto in cui possa usare la mia esperienza.",
+        "en": "For example: Cerco un progetto in cui possa usare la mia esperienza."
+      }
+    },
+    "b1-rental-contract-reading": {
+      "paragraphs": [
+        "Prima di firmare il contratto d'affitto, Marco controlla l'importo della caparra.",
+        "Vuole sapere anche quanti mesi di preavviso servono per lasciare l'appartamento."
+      ],
+      "prompt": {
+        "ru": "Что проверяет Марко перед подписанием договора? Ответь по-итальянски.",
+        "pl": "Co sprawdza Marco przed podpisaniem umowy? Odpowiedz po włosku.",
+        "en": "What does Marco check before signing the contract? Answer in Italian."
+      },
+      "answers": [
+        "la caparra",
+        "l'importo della caparra",
+        "l’importo della caparra",
+        "caparra"
+      ],
+      "explanation": {
+        "ru": "Размер залога (la caparra).",
+        "pl": "Wysokość kaucji (la caparra).",
+        "en": "The security deposit (la caparra)."
+      }
+    },
+    "b1-rental-contract-listening": {
+      "prompt": {
+        "ru": "Послушай и впиши пропущенное слово.",
+        "pl": "Posłuchaj i wpisz brakujące słowo.",
+        "en": "Listen and type the missing word."
+      },
+      "gap": [
+        "Il periodo di ",
+        " è di tre mesi."
+      ],
+      "answers": [
+        "preavviso"
+      ],
+      "retry": {
+        "ru": "Попробуй медленную запись.",
+        "pl": "Spróbuj wolniejszego nagrania.",
+        "en": "Try the slower recording."
+      },
+      "explanation": {
+        "ru": "Il periodo di preavviso è di tre mesi — срок уведомления составляет три месяца.",
+        "pl": "Okres wypowiedzenia wynosi trzy miesiące.",
+        "en": "The notice period is three months."
+      }
+    },
+    "b1-rental-contract-writing": {
+      "prompt": {
+        "ru": "Спроси по-итальянски: «Когда мне вернут залог?»",
+        "pl": "Zapytaj po włosku: „Kiedy zostanie zwrócona kaucja?”",
+        "en": "Ask in Italian: “When will the deposit be returned?”"
+      },
+      "answers": [
+        "Quando viene restituita la caparra?",
+        "Quando restituite la caparra?"
+      ],
+      "explanation": {
+        "ru": "Например: Quando viene restituita la caparra?",
+        "pl": "Na przykład: Quando viene restituita la caparra?",
+        "en": "For example: Quando viene restituita la caparra?"
+      }
+    },
+    "b1-travel-claim-reading": {
+      "paragraphs": [
+        "All'arrivo a Roma, la valigia di Elena non è arrivata sul nastro.",
+        "Ha presentato subito una denuncia allo sportello per chiedere il rimborso."
+      ],
+      "prompt": {
+        "ru": "Что оформила Елена у стойки в аэропорту? Ответь по-итальянски.",
+        "pl": "Co złożyła Elena przy stanowisku na lotnisku? Odpowiedz po włosku.",
+        "en": "What did Elena file at the airport desk? Answer in Italian."
+      },
+      "answers": [
+        "una denuncia",
+        "denuncia"
+      ],
+      "explanation": {
+        "ru": "Заявление о пропаже (una denuncia).",
+        "pl": "Zgłoszenie (una denuncia).",
+        "en": "A report (una denuncia)."
+      }
+    },
+    "b1-travel-claim-listening": {
+      "prompt": {
+        "ru": "Послушай и впиши пропущенное слово.",
+        "pl": "Posłuchaj i wpisz brakujące słowo.",
+        "en": "Listen and type the missing word."
+      },
+      "gap": [
+        "Per l'assicurazione serve la ",
+        " scritta."
+      ],
+      "answers": [
+        "denuncia"
+      ],
+      "retry": {
+        "ru": "Попробуй медленную запись.",
+        "pl": "Spróbuj wolniejszego nagrania.",
+        "en": "Try the slower recording."
+      },
+      "explanation": {
+        "ru": "Per l’assicurazione serve la denuncia scritta — для страховки нужна письменная справка.",
+        "pl": "Do ubezpieczenia potrzebne jest pisemne zgłoszenie.",
+        "en": "You need the written report for insurance."
+      }
+    },
+    "b1-travel-claim-writing": {
+      "prompt": {
+        "ru": "Напиши по-итальянски: «Мой чемодан не прибыл».",
+        "pl": "Napisz po włosku: „Moja walizka nie dotarła”.",
+        "en": "Write in Italian: “My suitcase did not arrive.”"
+      },
+      "answers": [
+        "La mia valigia non è arrivata."
+      ],
+      "explanation": {
+        "ru": "Например: La mia valigia non è arrivata.",
+        "pl": "Na przykład: La mia valigia non è arrivata.",
+        "en": "For example: La mia valigia non è arrivata."
+      }
+    },
+    "b1-remote-work-reading": {
+      "paragraphs": [
+        "Il team discute se lavorare in ufficio tutta la settimana o scegliere un modello ibrido.",
+        "Secondo Luca, due giorni da casa aiutano la concentrazione senza perdere il contatto."
+      ],
+      "prompt": {
+        "ru": "Какую модель работы поддерживает Лука? Ответь по-итальянски.",
+        "pl": "Jaki model pracy popiera Luca? Odpowiedz po włosku.",
+        "en": "Which work model does Luca support? Answer in Italian."
+      },
+      "answers": [
+        "un modello ibrido",
+        "modello ibrido",
+        "ibrido"
+      ],
+      "explanation": {
+        "ru": "Гибридную модель (un modello ibrido).",
+        "pl": "Model hybrydowy (un modello ibrido).",
+        "en": "A hybrid model (un modello ibrido)."
+      }
+    },
+    "b1-remote-work-listening": {
+      "prompt": {
+        "ru": "Послушай и впиши пропущенное слово.",
+        "pl": "Posłuchaj i wpisz brakujące słowo.",
+        "en": "Listen and type the missing word."
+      },
+      "gap": [
+        "Secondo me il lavoro ",
+        " migliora la produttività."
+      ],
+      "answers": [
+        "ibrido"
+      ],
+      "retry": {
+        "ru": "Попробуй медленную запись.",
+        "pl": "Spróbuj wolniejszego nagrania.",
+        "en": "Try the slower recording."
+      },
+      "explanation": {
+        "ru": "Secondo me il lavoro ibrido migliora la produttività — по-моему, гибридная работа повышает продуктивность.",
+        "pl": "Moim zdaniem praca hybrydowa zwiększa produktywność.",
+        "en": "In my opinion, hybrid work improves productivity."
+      }
+    },
+    "b1-remote-work-writing": {
+      "prompt": {
+        "ru": "Напиши по-итальянски: «По-моему, гибкий график полезен».",
+        "pl": "Napisz po włosku: „Moim zdaniem elastyczny grafik jest przydatny”.",
+        "en": "Write in Italian: “In my opinion, a flexible schedule is useful.”"
+      },
+      "answers": [
+        "Secondo me l'orario flessibile è utile.",
+        "Secondo me l’orario flessibile è utile."
+      ],
+      "explanation": {
+        "ru": "Например: Secondo me l’orario flessibile è utile.",
+        "pl": "Na przykład: Secondo me l’orario flessibile è utile.",
+        "en": "For example: Secondo me l’orario flessibile è utile."
+      }
+    },
+    "b2-budget-tradeoff-reading": {
+      "paragraphs": [
+        "Se avessimo previsto il ritardo prima, avremmo riservato una quota extra del budget.",
+        "Tuttavia possiamo spostare risorse da campagne secondarie purché manteniamo la qualità."
+      ],
+      "prompt": {
+        "ru": "При каком условии команда может перенести ресурсы? Ответь по-итальянски.",
+        "pl": "Pod jakim warunkiem zespół może przesunąć środki? Odpowiedz po włosku.",
+        "en": "On what condition can the team reallocate resources? Answer in Italian."
+      },
+      "answers": [
+        "purché manteniamo la qualità",
+        "manteniamo la qualità",
+        "la qualità"
+      ],
+      "explanation": {
+        "ru": "При условии сохранения качества (purché manteniamo la qualità).",
+        "pl": "Pod warunkiem utrzymania jakości.",
+        "en": "Provided we maintain quality (purché manteniamo la qualità)."
+      }
+    },
+    "b2-budget-tradeoff-listening": {
+      "prompt": {
+        "ru": "Послушай и впиши пропущенное слово.",
+        "pl": "Posłuchaj i wpisz brakujące słowo.",
+        "en": "Listen and type the missing word."
+      },
+      "gap": [
+        "Possiamo spostare risorse ",
+        " manteniamo la qualità."
+      ],
+      "answers": [
+        "purché",
+        "purche"
+      ],
+      "retry": {
+        "ru": "Попробуй медленную запись.",
+        "pl": "Spróbuj wolniejszego nagrania.",
+        "en": "Try the slower recording."
+      },
+      "explanation": {
+        "ru": "Purché + congiuntivo означает «при условии что».",
+        "pl": "Purché + congiuntivo znaczy „pod warunkiem że”.",
+        "en": "Purché + subjunctive means 'provided that'."
+      }
+    },
+    "b2-budget-tradeoff-writing": {
+      "prompt": {
+        "ru": "Напиши по-итальянски: «Если бы мы знали раньше, мы бы сэкономили время».",
+        "pl": "Napisz po włosku: „Gdybyśmy wiedzieli wcześniej, zaoszczędzilibyśmy czas”.",
+        "en": "Write in Italian: “Had we known earlier, we would have saved time.”"
+      },
+      "answers": [
+        "Se lo avessimo saputo prima, avremmo risparmiato tempo.",
+        "Se l'avessimo saputo prima, avremmo risparmiato tempo."
+      ],
+      "explanation": {
+        "ru": "Например: Se lo avessimo saputo prima, avremmo risparmiato tempo.",
+        "pl": "Na przykład: Se lo avessimo saputo prima, avremmo risparmiato tempo.",
+        "en": "For example: Se lo avessimo saputo prima, avremmo risparmiato tempo."
+      }
+    },
+    "b2-data-ethics-reading": {
+      "paragraphs": [
+        "Benché il modello sia molto preciso nei test, dobbiamo verificare i dati di addestramento.",
+        "Altrimenti rischieremmo di riprodurre pregiudizi storici senza accorgercene."
+      ],
+      "prompt": {
+        "ru": "Что нужно проверить, несмотря на точность модели? Ответь по-итальянски.",
+        "pl": "Co trzeba sprawdzić mimo dokładności modelu? Odpowiedz po włosku.",
+        "en": "What must be checked despite the model's accuracy? Answer in Italian."
+      },
+      "answers": [
+        "i dati di addestramento",
+        "i dati",
+        "dati"
+      ],
+      "explanation": {
+        "ru": "Обучающие данные (i dati di addestramento).",
+        "pl": "Dane treningowe (i dati di addestramento).",
+        "en": "The training data (i dati di addestramento)."
+      }
+    },
+    "b2-data-ethics-listening": {
+      "prompt": {
+        "ru": "Послушай и впиши пропущенное слово.",
+        "pl": "Posłuchaj i wpisz brakujące słowo.",
+        "en": "Listen and type the missing word."
+      },
+      "gap": [
+        "Benché il sistema sia veloce, dobbiamo ",
+        " i dati."
+      ],
+      "answers": [
+        "verificare"
+      ],
+      "retry": {
+        "ru": "Попробуй медленную запись.",
+        "pl": "Spróbuj wolniejszego nagrania.",
+        "en": "Try the slower recording."
+      },
+      "explanation": {
+        "ru": "Benché il sistema sia veloce, dobbiamo verificare i dati — хотя система быстра, мы должны проверить данные.",
+        "pl": "Choć system jest szybki, musimy zweryfikować dane.",
+        "en": "Although the system is fast, we must verify the data."
+      }
+    },
+    "b2-data-ethics-writing": {
+      "prompt": {
+        "ru": "Напиши по-итальянски: «Нужен контроль со стороны человека».",
+        "pl": "Napisz po włosku: „Potrzebny jest nadzór człowieka”.",
+        "en": "Write in Italian: “Human oversight is needed.”"
+      },
+      "answers": [
+        "Serve la supervisione umana.",
+        "È necessaria la supervisione umana."
+      ],
+      "explanation": {
+        "ru": "Например: Serve la supervisione umana.",
+        "pl": "Na przykład: Serve la supervisione umana.",
+        "en": "For example: Serve la supervisione umana."
+      }
+    },
+    "b2-urban-policy-reading": {
+      "paragraphs": [
+        "I residenti sosterranno l'area pedonale a condizione che aumentino i bus notturni.",
+        "Uno studio locale mostra infatti che i negozi di quartiere ne traggono vantaggio."
+      ],
+      "prompt": {
+        "ru": "Что показало местное исследование? Ответь по-итальянски.",
+        "pl": "Co wykazało lokalne badanie? Odpowiedz po włosku.",
+        "en": "What did the local study show? Answer in Italian."
+      },
+      "answers": [
+        "che i negozi di quartiere ne traggono vantaggio",
+        "i negozi ne traggono vantaggio"
+      ],
+      "explanation": {
+        "ru": "Местные магазины выигрывают (che i negozi di quartiere ne traggono vantaggio).",
+        "pl": "Lokalne sklepy na tym korzystają.",
+        "en": "Local shops benefit from it."
+      }
+    },
+    "b2-urban-policy-listening": {
+      "prompt": {
+        "ru": "Послушай и впиши пропущенное слово.",
+        "pl": "Posłuchaj i wpisz brakujące słowo.",
+        "en": "Listen and type the missing word."
+      },
+      "gap": [
+        "Sosterremo il piano a condizione che ",
+        " i bus."
+      ],
+      "answers": [
+        "aumentino"
+      ],
+      "retry": {
+        "ru": "Попробуй медленную запись.",
+        "pl": "Spróbuj wolniejszego nagrania.",
+        "en": "Try the slower recording."
+      },
+      "explanation": {
+        "ru": "A condizione che aumentino i bus — при условии что увеличат число автобусов.",
+        "pl": "Pod warunkiem że zwiększą liczbę autobusów.",
+        "en": "Provided that bus frequency increases."
+      }
+    },
+    "b2-urban-policy-writing": {
+      "prompt": {
+        "ru": "Напиши по-итальянски: «Мы примем план при условии улучшения безопасности».",
+        "pl": "Napisz po włosku: „Przyjmiemy plan pod warunkiem poprawy bezpieczeństwa”.",
+        "en": "Write in Italian: “We will accept the plan provided safety improves.”"
+      },
+      "answers": [
+        "Accetteremo il piano a condizione che migliori la sicurezza."
+      ],
+      "explanation": {
+        "ru": "Например: Accetteremo il piano a condizione che migliori la sicurezza.",
+        "pl": "Na przykład: Accetteremo il piano a condizione che migliori la sicurezza.",
+        "en": "For example: Accetteremo il piano a condizione che migliori la sicurezza."
+      }
+    },
+    "b2-consumer-rights-reading": {
+      "paragraphs": [
+        "Per quanto il negozio insista su un buono acquisto, la legge tutela il rimborso integrale.",
+        "In mancanza di risposta scritta entro quindici giorni, presenteremo un reclamo formale."
+      ],
+      "prompt": {
+        "ru": "Что защищает закон в данном случае? Ответь по-итальянски.",
+        "pl": "Czego broni prawo w tej sytuacji? Odpowiedz po włosku.",
+        "en": "What does the law protect in this case? Answer in Italian."
+      },
+      "answers": [
+        "il rimborso integrale",
+        "rimborso integrale",
+        "il rimborso"
+      ],
+      "explanation": {
+        "ru": "Полный возврат средств (il rimborso integrale).",
+        "pl": "Pełny zwrot środków (il rimborso integrale).",
+        "en": "The full refund (il rimborso integrale)."
+      }
+    },
+    "b2-consumer-rights-listening": {
+      "prompt": {
+        "ru": "Послушай и впиши пропущенное слово.",
+        "pl": "Posłuchaj i wpisz brakujące słowo.",
+        "en": "Listen and type the missing word."
+      },
+      "gap": [
+        "Esigiamo il ",
+        " integrale entro quindici giorni."
+      ],
+      "answers": [
+        "rimborso"
+      ],
+      "retry": {
+        "ru": "Попробуй медленную запись.",
+        "pl": "Spróbuj wolniejszego nagrania.",
+        "en": "Try the slower recording."
+      },
+      "explanation": {
+        "ru": "Esigiamo il rimborso integrale — мы требуем полный возврат средств.",
+        "pl": "Żądamy pełnego zwrotu środków.",
+        "en": "We demand a full refund."
+      }
+    },
+    "b2-consumer-rights-writing": {
+      "prompt": {
+        "ru": "Напиши по-итальянски: «Законная гарантия всё ещё действует».",
+        "pl": "Napisz po włosku: „Gwarancja prawna nadal obowiązuje”.",
+        "en": "Write in Italian: “The legal warranty is still valid.”"
+      },
+      "answers": [
+        "La garanzia legale è ancora valida."
+      ],
+      "explanation": {
+        "ru": "Например: La garanzia legale è ancora valida.",
+        "pl": "Na przykład: La garanzia legale è ancora valida.",
+        "en": "For example: La garanzia legale è ancora valida."
+      }
     }
   },
   "web_order": {
@@ -6426,6 +7474,222 @@
         "ru": "Potremmo partire presto.",
         "pl": "Potremmo partire presto.",
         "en": "Potremmo partire presto."
+      }
+    },
+    "b1-job-interview-phrase": {
+      "prompt": {
+        "ru": "Собери фразу: «Какие проекты я буду вести?»",
+        "pl": "Ułóż zdanie: „Jakie projekty będę prowadzić?”",
+        "en": "Build the sentence: “Which projects will I lead?”"
+      },
+      "parts": [
+        "dovrei seguire?",
+        "Quali progetti",
+        "nel team"
+      ],
+      "order": [
+        1,
+        2,
+        0
+      ],
+      "retry": {
+        "ru": "Начни с: Quali progetti",
+        "pl": "Zacznij od: Quali progetti",
+        "en": "Start with: Quali progetti"
+      },
+      "explanation": {
+        "ru": "Quali progetti nel team dovrei seguire?",
+        "pl": "Quali progetti nel team dovrei seguire?",
+        "en": "Quali progetti nel team dovrei seguire?"
+      }
+    },
+    "b1-rental-contract-phrase": {
+      "prompt": {
+        "ru": "Собери фразу: «Срок уведомления составляет три месяца».",
+        "pl": "Ułóż zdanie: „Okres wypowiedzenia wynosi trzy miesiące”.",
+        "en": "Build the sentence: “The notice period is three months.”"
+      },
+      "parts": [
+        "tre mesi.",
+        "Il periodo",
+        "di preavviso è di"
+      ],
+      "order": [
+        1,
+        2,
+        0
+      ],
+      "retry": {
+        "ru": "Начни с: Il periodo",
+        "pl": "Zacznij od: Il periodo",
+        "en": "Start with: Il periodo"
+      },
+      "explanation": {
+        "ru": "Il periodo di preavviso è di tre mesi.",
+        "pl": "Il periodo di preavviso è di tre mesi.",
+        "en": "Il periodo di preavviso è di tre mesi."
+      }
+    },
+    "b1-travel-claim-phrase": {
+      "prompt": {
+        "ru": "Собери фразу: «Мне нужна письменная справка для страховки».",
+        "pl": "Ułóż zdanie: „Potrzebuję pisemnego zgłoszenia do ubezpieczenia”.",
+        "en": "Build the sentence: “I need a written report for insurance.”"
+      },
+      "parts": [
+        "la denuncia scritta.",
+        "Per l'assicurazione",
+        "mi serve"
+      ],
+      "order": [
+        1,
+        2,
+        0
+      ],
+      "retry": {
+        "ru": "Начни с: Per l'assicurazione",
+        "pl": "Zacznij od: Per l'assicurazione",
+        "en": "Start with: Per l'assicurazione"
+      },
+      "explanation": {
+        "ru": "Per l’assicurazione mi serve la denuncia scritta.",
+        "pl": "Per l’assicurazione mi serve la denuncia scritta.",
+        "en": "Per l’assicurazione mi serve la denuncia scritta."
+      }
+    },
+    "b1-remote-work-phrase": {
+      "prompt": {
+        "ru": "Собери фразу: «По-моему, гибридная работа эффективнее».",
+        "pl": "Ułóż zdanie: „Moim zdaniem praca hybrydowa jest skuteczniejsza”.",
+        "en": "Build the sentence: “In my view, hybrid work is more effective.”"
+      },
+      "parts": [
+        "è più efficace.",
+        "Secondo me",
+        "il lavoro ibrido"
+      ],
+      "order": [
+        1,
+        2,
+        0
+      ],
+      "retry": {
+        "ru": "Начни с: Secondo me",
+        "pl": "Zacznij od: Secondo me",
+        "en": "Start with: Secondo me"
+      },
+      "explanation": {
+        "ru": "Secondo me il lavoro ibrido è più efficace.",
+        "pl": "Secondo me il lavoro ibrido è più efficace.",
+        "en": "Secondo me il lavoro ibrido è più efficace."
+      }
+    },
+    "b2-budget-tradeoff-phrase": {
+      "prompt": {
+        "ru": "Собери фразу: «Мы можем перенести ресурсы при сохранении качества».",
+        "pl": "Ułóż zdanie: „Możemy przesunąć zasoby, jeśli utrzymamy jakość”.",
+        "en": "Build the sentence: “We can shift resources provided we keep quality.”"
+      },
+      "parts": [
+        "manteniamo la qualità.",
+        "Possiamo spostare",
+        "risorse purché"
+      ],
+      "order": [
+        1,
+        2,
+        0
+      ],
+      "retry": {
+        "ru": "Начни с: Possiamo spostare",
+        "pl": "Zacznij od: Possiamo spostare",
+        "en": "Start with: Possiamo spostare"
+      },
+      "explanation": {
+        "ru": "Possiamo spostare risorse purché manteniamo la qualità.",
+        "pl": "Possiamo spostare risorse purché manteniamo la qualità.",
+        "en": "Possiamo spostare risorse purché manteniamo la qualità."
+      }
+    },
+    "b2-data-ethics-phrase": {
+      "prompt": {
+        "ru": "Собери фразу: «Хотя система точна, мы проверим данные».",
+        "pl": "Ułóż zdanie: „Choć system jest dokładny, sprawdzimy dane”.",
+        "en": "Build the sentence: “Although the system is accurate, we will check the data.”"
+      },
+      "parts": [
+        "verificheremo i dati.",
+        "Benché il sistema",
+        "sia preciso,"
+      ],
+      "order": [
+        1,
+        2,
+        0
+      ],
+      "retry": {
+        "ru": "Начни с: Benché il sistema",
+        "pl": "Zacznij od: Benché il sistema",
+        "en": "Start with: Benché il sistema"
+      },
+      "explanation": {
+        "ru": "Benché il sistema sia preciso, verificheremo i dati.",
+        "pl": "Benché il sistema sia preciso, verificheremo i dati.",
+        "en": "Benché il sistema sia preciso, verificheremo i dati."
+      }
+    },
+    "b2-urban-policy-phrase": {
+      "prompt": {
+        "ru": "Собери фразу: «Мы поддержим план при условии усиления автобусов».",
+        "pl": "Ułóż zdanie: „Poprzemy plan pod warunkiem częstszych autobusów”.",
+        "en": "Build the sentence: “We’ll back the plan provided buses increase.”"
+      },
+      "parts": [
+        "aumentino i bus.",
+        "Sosterremo il piano",
+        "a condizione che"
+      ],
+      "order": [
+        1,
+        2,
+        0
+      ],
+      "retry": {
+        "ru": "Начни с: Sosterremo il piano",
+        "pl": "Zacznij od: Sosterremo il piano",
+        "en": "Start with: Sosterremo il piano"
+      },
+      "explanation": {
+        "ru": "Sosterremo il piano a condizione che aumentino i bus.",
+        "pl": "Sosterremo il piano a condizione che aumentino i bus.",
+        "en": "Sosterremo il piano a condizione che aumentino i bus."
+      }
+    },
+    "b2-consumer-rights-phrase": {
+      "prompt": {
+        "ru": "Собери фразу: «Мы требуем полный возврат средств».",
+        "pl": "Ułóż zdanie: „Żądamy pełnego zwrotu środków”.",
+        "en": "Build the sentence: “We demand a full refund.”"
+      },
+      "parts": [
+        "integrale.",
+        "Esigiamo",
+        "il rimborso"
+      ],
+      "order": [
+        1,
+        2,
+        0
+      ],
+      "retry": {
+        "ru": "Начни с: Esigiamo",
+        "pl": "Zacznij od: Esigiamo",
+        "en": "Start with: Esigiamo"
+      },
+      "explanation": {
+        "ru": "Esigiamo il rimborso integrale.",
+        "pl": "Esigiamo il rimborso integrale.",
+        "en": "Esigiamo il rimborso integrale."
       }
     }
   },
@@ -8997,6 +10261,502 @@
           "ru": "Поездка на выходные полностью спланирована!",
           "pl": "Wyjazd weekendowy w pełni zaplanowany!",
           "en": "Weekend trip all planned!"
+        }
+      }
+    },
+    "b1-job-interview-dialogue": {
+      "prompt": {
+        "ru": "Скажи, что ищешь роль для роста, и спроси о проектах команды.",
+        "pl": "Powiedz, że szukasz roli rozwojowej, i zapytaj o projekty zespołu.",
+        "en": "Say you seek a role to grow in and ask about team projects."
+      },
+      "nodes": {
+        "start": {
+          "line": "Che cosa cerca nella prossima esperienza?",
+          "choices": [
+            {
+              "label": "Cerco un ruolo in cui possa crescere con il team.",
+              "target": "followup"
+            },
+            {
+              "label": "La mia valigia non è arrivata.",
+              "target": "miss-first"
+            }
+          ]
+        },
+        "followup": {
+          "line": "Ottimo! Vuole sapere altro sul reparto?",
+          "choices": [
+            {
+              "label": "Quali progetti nel team dovrei seguire?",
+              "target": "done"
+            },
+            {
+              "label": "Quando viene restituita la caparra?",
+              "target": "miss-second"
+            }
+          ]
+        },
+        "miss-first": {
+          "line": "Parliamo del lavoro!",
+          "choices": [],
+          "result": "miss"
+        },
+        "miss-second": {
+          "line": "Qui siamo in colloquio.",
+          "choices": [],
+          "result": "miss"
+        },
+        "done": {
+          "line": "Seguirà i progetti internazionali del trimestre.",
+          "choices": [],
+          "result": "success"
+        }
+      },
+      "results": {
+        "miss": {
+          "ru": "Попробуй так: Cerco un ruolo in cui possa crescere con il team. Quali progetti nel team dovrei seguire?",
+          "pl": "Spróbuj tak: Cerco un ruolo in cui possa crescere con il team. Quali progetti nel team dovrei seguire?",
+          "en": "Try this: Cerco un ruolo in cui possa crescere con il team. Quali progetti nel team dovrei seguire?"
+        },
+        "success": {
+          "ru": "Отличный диалог на собеседовании уровня B1!",
+          "pl": "Świetna rozmowa kwalifikacyjna na poziomie B1!",
+          "en": "Great B1 job interview dialogue!"
+        }
+      }
+    },
+    "b1-rental-contract-dialogue": {
+      "prompt": {
+        "ru": "Спроси о возврате залога и уточни срок уведомления.",
+        "pl": "Zapytaj o zwrot kaucji i okres wypowiedzenia.",
+        "en": "Ask about deposit return and clarify the notice period."
+      },
+      "nodes": {
+        "start": {
+          "line": "Ecco la bozza del contratto d'affitto.",
+          "choices": [
+            {
+              "label": "Quando viene restituita la caparra?",
+              "target": "followup"
+            },
+            {
+              "label": "Serve la supervisione umana.",
+              "target": "miss-first"
+            }
+          ]
+        },
+        "followup": {
+          "line": "Entro trenta giorni dalla consegna delle chiavi.",
+          "choices": [
+            {
+              "label": "E qual è il periodo di preavviso?",
+              "target": "done"
+            },
+            {
+              "label": "Esigiamo il rimborso integrale.",
+              "target": "miss-second"
+            }
+          ]
+        },
+        "miss-first": {
+          "line": "Parliamo del contratto d'affitto.",
+          "choices": [],
+          "result": "miss"
+        },
+        "miss-second": {
+          "line": "Qui si tratta di preavviso.",
+          "choices": [],
+          "result": "miss"
+        },
+        "done": {
+          "line": "Il periodo di preavviso è di tre mesi.",
+          "choices": [],
+          "result": "success"
+        }
+      },
+      "results": {
+        "miss": {
+          "ru": "Попробуй так: Quando viene restituita la caparra? E qual è il periodo di preavviso?",
+          "pl": "Spróbuj tak: Quando viene restituita la caparra? E qual è il periodo di preavviso?",
+          "en": "Try this: Quando viene restituita la caparra? E qual è il periodo di preavviso?"
+        },
+        "success": {
+          "ru": "Условия аренды и залога согласованы!",
+          "pl": "Warunki najmu i kaucji uzgodnione!",
+          "en": "Lease and deposit terms clarified!"
+        }
+      }
+    },
+    "b1-travel-claim-dialogue": {
+      "prompt": {
+        "ru": "Сообщи, что чемодан не прибыл, и попроси письменную справку для страховки.",
+        "pl": "Zgłoś brak walizki i poproś o zaświadczenie do ubezpieczenia.",
+        "en": "Report your lost suitcase and ask for a written report for insurance."
+      },
+      "nodes": {
+        "start": {
+          "line": "Ufficio bagagli smarriti, come posso aiutarla?",
+          "choices": [
+            {
+              "label": "La mia valigia non è arrivata.",
+              "target": "followup"
+            },
+            {
+              "label": "Secondo me il lavoro ibrido è più efficace.",
+              "target": "miss-first"
+            }
+          ]
+        },
+        "followup": {
+          "line": "Registriamo subito la pratica. Le serve altro?",
+          "choices": [
+            {
+              "label": "Per l'assicurazione mi serve la denuncia scritta.",
+              "target": "done"
+            },
+            {
+              "label": "Possiamo spostare risorse.",
+              "target": "miss-second"
+            }
+          ]
+        },
+        "miss-first": {
+          "line": "Mi scusi, qui gestiamo i bagagli.",
+          "choices": [],
+          "result": "miss"
+        },
+        "miss-second": {
+          "line": "Serve la ricevuta del bagaglio.",
+          "choices": [],
+          "result": "miss"
+        },
+        "done": {
+          "line": "Ecco il modulo firmato per la sua assicurazione.",
+          "choices": [],
+          "result": "success"
+        }
+      },
+      "results": {
+        "miss": {
+          "ru": "Попробуй так: La mia valigia non è arrivata. Per l'assicurazione mi serve la denuncia scritta.",
+          "pl": "Spróbuj tak: La mia valigia non è arrivata. Per l'assicurazione mi serve la denuncia scritta.",
+          "en": "Try this: La mia valigia non è arrivata. Per l'assicurazione mi serve la denuncia scritta."
+        },
+        "success": {
+          "ru": "Заявление оформлено, справка для страховки получена!",
+          "pl": "Zgłoszenie przyjęte, zaświadczenie gotowe!",
+          "en": "Claim filed and insurance report issued!"
+        }
+      }
+    },
+    "b1-remote-work-dialogue": {
+      "prompt": {
+        "ru": "Поддержи гибридную модель и скажи, что гибкий график полезен.",
+        "pl": "Poprzyj model hybrydowy i powiedz, że elastyczny grafik jest przydatny.",
+        "en": "Support hybrid work and say a flexible schedule is useful."
+      },
+      "nodes": {
+        "start": {
+          "line": "Quale organizzazione preferisci per il prossimo trimestre?",
+          "choices": [
+            {
+              "label": "Secondo me il lavoro ibrido è più efficace.",
+              "target": "followup"
+            },
+            {
+              "label": "La mia valigia non è arrivata.",
+              "target": "miss-first"
+            }
+          ]
+        },
+        "followup": {
+          "line": "Interessante! E per quanto riguarda gli orari?",
+          "choices": [
+            {
+              "label": "Secondo me l'orario flessibile è utile.",
+              "target": "done"
+            },
+            {
+              "label": "Quando viene restituita la caparra?",
+              "target": "miss-second"
+            }
+          ]
+        },
+        "miss-first": {
+          "line": "Parliamo dell'organizzazione del lavoro.",
+          "choices": [],
+          "result": "miss"
+        },
+        "miss-second": {
+          "line": "Restiamo sul tema degli orari.",
+          "choices": [],
+          "result": "miss"
+        },
+        "done": {
+          "line": "Perfetto, proponiamo due giorni da casa alla settimana!",
+          "choices": [],
+          "result": "success"
+        }
+      },
+      "results": {
+        "miss": {
+          "ru": "Попробуй так: Secondo me il lavoro ibrido è più efficace. Secondo me l'orario flessibile è utile.",
+          "pl": "Spróbuj tak: Secondo me il lavoro ibrido è più efficace. Secondo me l'orario flessibile è utile.",
+          "en": "Try this: Secondo me il lavoro ibrido è più efficace. Secondo me l'orario flessibile è utile."
+        },
+        "success": {
+          "ru": "Позиция по гибридному графику отлично аргументирована!",
+          "pl": "Stanowisko w sprawie pracy hybrydowej świetnie uzasadnione!",
+          "en": "Hybrid work argument presented clearly!"
+        }
+      }
+    },
+    "b2-budget-tradeoff-dialogue": {
+      "prompt": {
+        "ru": "Оцени прошлый шаг и предложи перенести ресурсы при сохранении качества.",
+        "pl": "Oceń wcześniejszy krok i zaproponuj przesunięcie środków przy utrzymaniu jakości.",
+        "en": "Assess the missed step and propose shifting resources provided quality holds."
+      },
+      "nodes": {
+        "start": {
+          "line": "Il fornitore ha accumulato un ritardo. Come procediamo?",
+          "choices": [
+            {
+              "label": "Se lo avessimo saputo prima, avremmo risparmiato tempo.",
+              "target": "followup"
+            },
+            {
+              "label": "La garanzia legale è ancora valida.",
+              "target": "miss-first"
+            }
+          ]
+        },
+        "followup": {
+          "line": "Vero. E adesso cosa proponi per rispettare la scadenza?",
+          "choices": [
+            {
+              "label": "Possiamo spostare risorse purché manteniamo la qualità.",
+              "target": "done"
+            },
+            {
+              "label": "Sosterremo il piano a condizione che aumentino i bus.",
+              "target": "miss-second"
+            }
+          ]
+        },
+        "miss-first": {
+          "line": "Parliamo del budget del progetto.",
+          "choices": [],
+          "result": "miss"
+        },
+        "miss-second": {
+          "line": "Concentriamoci sulle risorse interne.",
+          "choices": [],
+          "result": "miss"
+        },
+        "done": {
+          "line": "D'accordo, approviamo la riallocazione con questo vincolo.",
+          "choices": [],
+          "result": "success"
+        }
+      },
+      "results": {
+        "miss": {
+          "ru": "Попробуй так: Se lo avessimo saputo prima, avremmo risparmiato tempo. Possiamo spostare risorse purché manteniamo la qualità.",
+          "pl": "Spróbuj tak: Se lo avessimo saputo prima, avremmo risparmiato tempo. Possiamo spostare risorse purché manteniamo la qualità.",
+          "en": "Try this: Se lo avessimo saputo prima, avremmo risparmiato tempo. Possiamo spostare risorse purché manteniamo la qualità."
+        },
+        "success": {
+          "ru": "Переговоры по бюджету на уровне B2 проведены уверенно!",
+          "pl": "Negocjacje budżetowe na poziomie B2 przeprowadzone pewnie!",
+          "en": "B2 budget trade-off negotiated cleanly!"
+        }
+      }
+    },
+    "b2-data-ethics-dialogue": {
+      "prompt": {
+        "ru": "Уступи насчёт точности системы, но потребуй проверки данных и контроля человека.",
+        "pl": "Uznaj dokładność systemu, ale zażądaj weryfikacji danych i nadzoru człowieka.",
+        "en": "Concede test accuracy, then require data verification and human oversight."
+      },
+      "nodes": {
+        "start": {
+          "line": "Il nuovo algoritmo ha superato tutti i test di precisione.",
+          "choices": [
+            {
+              "label": "Benché il sistema sia preciso, verificheremo i dati.",
+              "target": "followup"
+            },
+            {
+              "label": "Esigiamo il rimborso integrale.",
+              "target": "miss-first"
+            }
+          ]
+        },
+        "followup": {
+          "line": "E dopo la verifica dei dati, cos'altro raccomanda?",
+          "choices": [
+            {
+              "label": "Serve la supervisione umana.",
+              "target": "done"
+            },
+            {
+              "label": "Quando viene restituita la caparra?",
+              "target": "miss-second"
+            }
+          ]
+        },
+        "miss-first": {
+          "line": "Parliamo dell'audit del modello.",
+          "choices": [],
+          "result": "miss"
+        },
+        "miss-second": {
+          "line": "Restiamo sul controllo del modello.",
+          "choices": [],
+          "result": "miss"
+        },
+        "done": {
+          "line": "Giusto, inseriremo la revisione umana obbligatoria.",
+          "choices": [],
+          "result": "success"
+        }
+      },
+      "results": {
+        "miss": {
+          "ru": "Попробуй так: Benché il sistema sia preciso, verificheremo i dati. Serve la supervisione umana.",
+          "pl": "Spróbuj tak: Benché il sistema sia preciso, verificheremo i dati. Serve la supervisione umana.",
+          "en": "Try this: Benché il sistema sia preciso, verificheremo i dati. Serve la supervisione umana."
+        },
+        "success": {
+          "ru": "Аргументация по этике данных на уровне B2 выстроена чётко!",
+          "pl": "Argumentacja dotycząca etyki danych na poziomie B2 gotowa!",
+          "en": "B2 data ethics argument delivered clearly!"
+        }
+      }
+    },
+    "b2-urban-policy-dialogue": {
+      "prompt": {
+        "ru": "Поддержи пешеходный план при условии усиления автобусов и улучшения безопасности.",
+        "pl": "Poprzyj plan pod warunkiem większej liczby autobusów i poprawy bezpieczeństwa.",
+        "en": "Back the plan provided buses increase and safety improves."
+      },
+      "nodes": {
+        "start": {
+          "line": "Cosa ne pensate della nuova area pedonale in centro?",
+          "choices": [
+            {
+              "label": "Sosterremo il piano a condizione che aumentino i bus.",
+              "target": "followup"
+            },
+            {
+              "label": "Serve la supervisione umana.",
+              "target": "miss-first"
+            }
+          ]
+        },
+        "followup": {
+          "line": "E per quanto riguarda le scuole vicine?",
+          "choices": [
+            {
+              "label": "Accetteremo il piano a condizione che migliori la sicurezza.",
+              "target": "done"
+            },
+            {
+              "label": "La mia valigia non è arrivata.",
+              "target": "miss-second"
+            }
+          ]
+        },
+        "miss-first": {
+          "line": "Parliamo della mobilità urbana.",
+          "choices": [],
+          "result": "miss"
+        },
+        "miss-second": {
+          "line": "Concentriamoci sulla sicurezza stradale.",
+          "choices": [],
+          "result": "miss"
+        },
+        "done": {
+          "line": "Perfetto, includiamo entrambe le condizioni nella delibera.",
+          "choices": [],
+          "result": "success"
+        }
+      },
+      "results": {
+        "miss": {
+          "ru": "Попробуй так: Sosterremo il piano a condizione che aumentino i bus. Accetteremo il piano a condizione che migliori la sicurezza.",
+          "pl": "Spróbuj tak: Sosterremo il piano a condizione che aumentino i bus. Accetteremo il piano a condizione che migliori la sicurezza.",
+          "en": "Try this: Sosterremo il piano a condizione che aumentino i bus. Accetteremo il piano a condizione che migliori la sicurezza."
+        },
+        "success": {
+          "ru": "Условия городской реформы сформулированы на уровне B2!",
+          "pl": "Warunki reformy miejskiej sformułowane na poziomie B2!",
+          "en": "Urban policy conditions negotiated at B2 level!"
+        }
+      }
+    },
+    "b2-consumer-rights-dialogue": {
+      "prompt": {
+        "ru": "Сошлитесь на действующую гарантию и потребуйте полный возврат средств.",
+        "pl": "Powołaj się na gwarancję i zażądaj pełnego zwrotu środków.",
+        "en": "Cite the valid legal warranty and demand a full refund."
+      },
+      "nodes": {
+        "start": {
+          "line": "Possiamo offrirle soltanto un buono acquisto.",
+          "choices": [
+            {
+              "label": "La garanzia legale è ancora valida.",
+              "target": "followup"
+            },
+            {
+              "label": "Possiamo spostare risorse.",
+              "target": "miss-first"
+            }
+          ]
+        },
+        "followup": {
+          "line": "Capisco, ma cosa richiede esattamente?",
+          "choices": [
+            {
+              "label": "Esigiamo il rimborso integrale.",
+              "target": "done"
+            },
+            {
+              "label": "Sosterremo il piano.",
+              "target": "miss-second"
+            }
+          ]
+        },
+        "miss-first": {
+          "line": "Qui gestiamo i reclami dei clienti.",
+          "choices": [],
+          "result": "miss"
+        },
+        "miss-second": {
+          "line": "Indichi la sua richiesta per il rimborso.",
+          "choices": [],
+          "result": "miss"
+        },
+        "done": {
+          "line": "Procediamo subito con il rimborso sul suo conto.",
+          "choices": [],
+          "result": "success"
+        }
+      },
+      "results": {
+        "miss": {
+          "ru": "Попробуй так: La garanzia legale è ancora valida. Esigiamo il rimborso integrale.",
+          "pl": "Spróbuj tak: La garanzia legale è ancora valida. Esigiamo il rimborso integrale.",
+          "en": "Try this: La garanzia legale è ancora valida. Esigiamo il rimborso integrale."
+        },
+        "success": {
+          "ru": "Претензия по правам потребителей на уровне B2 успешно предъявлена!",
+          "pl": "Reklamacja konsumencka na poziomie B2 złożona pomyślnie!",
+          "en": "B2 consumer claim asserted successfully!"
         }
       }
     }

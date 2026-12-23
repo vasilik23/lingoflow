@@ -221,6 +221,46 @@ _TOPIC_GOALS = {
         "Zaplanować wyjazd weekendowy i wybrać bilety.",
         "Plan a weekend trip and choose train or bus tickets.",
     ),
+    "b1-job-interview": (
+        "Рассказать о прошлом опыте и условиях работы на собеседовании.",
+        "Opowiedzieć o doświadczeniu i warunkach pracy na rozmowie.",
+        "Describe past experience and job terms in an interview.",
+    ),
+    "b1-rental-contract": (
+        "Обсудить договор аренды, залог и срок уведомления.",
+        "Omówić umowę najmu, kaucję i okres wypowiedzenia.",
+        "Discuss a rental contract, deposit, and notice period.",
+    ),
+    "b1-travel-claim": (
+        "Оформить заявление при утере багажа и запросить компенсацию.",
+        "Zgłosić zagubienie bagażu i złożyć wniosek o odszkodowanie.",
+        "File a lost luggage report and request compensation.",
+    ),
+    "b1-remote-work": (
+        "Высказать мнение о гибридном графике и аргументировать позицию.",
+        "Wyrazić opinię o pracy hybrydowej i uzasadnić stanowisko.",
+        "Express and justify an opinion on hybrid remote work.",
+    ),
+    "b2-budget-tradeoff": (
+        "Обсудить перераспределение бюджета и упущенную возможность в прошлом.",
+        "Omówić przesunięcie budżetu i warunek przeszły III stopnia.",
+        "Negotiate budget trade-offs using past unreal conditionals.",
+    ),
+    "b2-data-ethics": (
+        "Аргументировать необходимость аудита данных через benché + congiuntivo.",
+        "Uzasadnić potrzebę audytu danych używając benché + congiuntivo.",
+        "Argue for data auditing using benché + subjunctive.",
+    ),
+    "b2-urban-policy": (
+        "Поставить условие городской реформы через a condizione che + congiuntivo.",
+        "Postawić warunek zmian w mieście przez a condizione che + congiuntivo.",
+        "Set conditions for urban policy using a condizione che + subjunctive.",
+    ),
+    "b2-consumer-rights": (
+        "Отстоять право на возврат средств через per quanto + congiuntivo.",
+        "Obronić prawo do pełnego zwrotu przez per quanto + congiuntivo.",
+        "Assert consumer refund rights using per quanto + subjunctive.",
+    ),
     "library": (
         "Взять книгу в библиотеке и узнать срок возврата.",
         "Wypożycz książkę i zapytaj o termin zwrotu.",

@@ -33,9 +33,9 @@ _KEYS = ("title", "intro", "level", "words", "reveal", "previous", "next", "fini
 
 
 _ITALIAN_SUPPLEMENTAL = {
-    "ru": "Это дополнительные слова. Курс итальянского пока доступен только на A1.",
-    "pl": "To dodatkowe słownictwo. Kurs włoskiego jest na razie dostępny tylko na A1.",
-    "en": "This is extra vocabulary. The Italian course is currently available only at A1.",
+    "ru": "Это дополнительные слова. Курс итальянского сейчас охватывает уровни A1–B2.",
+    "pl": "To dodatkowe słownictwo. Kurs włoskiego obejmuje obecnie poziomy A1–B2.",
+    "en": "This is extra vocabulary. The Italian course currently covers levels A1–B2.",
 }
 
 
@@ -47,7 +47,7 @@ _FALLBACK_NOTE = {
 
 
 def _scope_note(course, level, locale):
-    if course == "it-pilot" and level != "a1":
+    if course == "it-pilot" and level in {"c1", "c2"}:
         return _ITALIAN_SUPPLEMENTAL[locale]
     if level not in DECKS:
         return _FALLBACK_NOTE[locale]

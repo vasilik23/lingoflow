@@ -157,7 +157,7 @@ class PracticeDrillsTests(TestCase):
             words = self.client.get(reverse("word-decks"))
             self.assertContains(words, "data-practice-pairs-link")
             self.assertContains(words, "data-practice-shadowing-link")
-            for level in ("A1", "A2"):
+            for level in ("A1", "A2", "B1", "B2"):
                 with self.subTest(level=level):
                     pairs_res = self.client.get(reverse("practice-pairs") + f"?level={level}")
                     self.assertEqual(pairs_res.status_code, 200)
