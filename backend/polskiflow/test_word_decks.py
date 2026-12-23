@@ -136,6 +136,15 @@ class WordDeckTests(TestCase):
                     self.assertContains(first, f'href="{self.catalog}"')
                     self.assertContains(self.client.get(url, {"card": "11"}), "Колода пройдена")
 
+    def test_word_decks_exposes_pairs_and_shadowing_drills_for_all_courses(self):
+        for course in ("pl", "es", "it-pilot", "en"):
+            with self.subTest(course=course):
+                self.sign_in(course)
+                page = self.client.get(self.catalog)
+                self.assertEqual(page.status_code, 200)
+                self.assertContains(page, "data-practice-pairs-link")
+                self.assertContains(page, "data-practice-shadowing-link")
+
     def test_italian_extra_vocabulary_levels_are_not_presented_as_courses(self):
         for course in ("it-pilot", "es", "pl"):
             self.sign_in(course)
