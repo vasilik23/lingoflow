@@ -191,6 +191,36 @@ _TOPIC_GOALS = {
         "Poprosić o przełożenie spotkania i ustalić nowy termin.",
         "Ask to reschedule a meeting and agree on a new time.",
     ),
+    "a2-apartment-hunting": (
+        "Уточнить аренду квартиры и какие коммунальные услуги включены.",
+        "Dopytać o wynajem mieszkania i wliczone opłaty.",
+        "Ask about an apartment rental and which utilities are included.",
+    ),
+    "a2-train-delay": (
+        "Узнать о задержке поезда и успеть на пересадку.",
+        "Dowiedzieć się o opóźnieniu pociągu i zdążyć na przesiadkę.",
+        "Check a train delay and ask about making a connection.",
+    ),
+    "a2-shopping-return": (
+        "Обменять размер или вернуть покупку по чеку.",
+        "Wymienić rozmiar lub zwrócić zakup na podstawie paragonu.",
+        "Exchange a size or return an item with a receipt.",
+    ),
+    "a2-city-directions": (
+        "Понять подробный маршрут с перекрёстками и транспортом.",
+        "Zrozumieć dokładną trasę z ulicami i transportem.",
+        "Follow detailed city directions with turns and transit.",
+    ),
+    "a2-tech-support": (
+        "Сообщить о сбое интернета и уточнить счёт.",
+        "Zgłosić awarię internetu i wyjaśnić fakturę.",
+        "Report an internet issue and clarify a monthly bill.",
+    ),
+    "a2-weekend-trip": (
+        "Спланировать поездку на выходные и выбрать билеты.",
+        "Zaplanować wyjazd weekendowy i wybrać bilety.",
+        "Plan a weekend trip and choose train or bus tickets.",
+    ),
     "library": (
         "Взять книгу в библиотеке и узнать срок возврата.",
         "Wypożycz książkę i zapytaj o termin zwrotu.",

@@ -491,6 +491,78 @@
           "sha256": "0a0508e4cd436249772ea2408cf77c5313c3875ca43773ed240e15bb26fa54cb"
         }
       }
+    },
+    "b1-consulta-especialista": {
+      "lines": [
+        "Seguir las pautas después de la consulta",
+        "Cuando salimos de la consulta de un especialista, es fácil olvidar algún detalle sobre las dosis o los ejercicios recomendados. Por eso, Laura siempre pide que le anoten las pautas por escrito antes de marcharse.",
+        "La semana pasada el traumatólogo le recomendó que descansara unos días y evitara cargar peso. Además, le indicó que pidiera cita de revisión en quince días si las molestias no disminuían.",
+        "Anotar cada indicación en el teléfono le ayudó a cumplir la fisioterapia sin dudas y a llegar preparada a la segunda visita."
+      ],
+      "clips": {
+        "normal": {
+          "file": "b1-consulta-especialista-normal.mp3",
+          "sha256": "6cb4946f60a2bc9f8eacdcac712b5ceba11f88a4d02ada35edf48c934f614271"
+        },
+        "slow": {
+          "file": "b1-consulta-especialista-slow.mp3",
+          "sha256": "e96e8a601079fcffcefc99242be818658b3b8dd04aee5917ae0271c186cca438"
+        }
+      }
+    },
+    "b1-coche-alquiler": {
+      "lines": [
+        "Revisar el coche y la póliza antes de salir",
+        "Al recoger un coche de alquiler en el aeropuerto, muchos viajeros tienen prisa y firman sin mirar la carrocería. Sin embargo, dedicar cinco minutos a hacer fotos evita malentendidos al devolver el vehículo.",
+        "También conviene preguntar qué cubriría el seguro si hubiera un pequeño golpe o un pinchazo en la carretera. A veces la franquicia básica es alta y compensa comparar el coste de ampliarla.",
+        "Si además se guarda el teléfono de asistencia en ruta antes de arrancar, cualquier imprevisto durante el viaje se resuelve con mucha más calma."
+      ],
+      "clips": {
+        "normal": {
+          "file": "b1-coche-alquiler-normal.mp3",
+          "sha256": "7296dd572eb9c3f8d5ea1b84f62b13ec6222b3660202b4aa9e718fee1d49d169"
+        },
+        "slow": {
+          "file": "b1-coche-alquiler-slow.mp3",
+          "sha256": "e2e31921b99ae7e939bb02a35cf3635b696273ea792f887e303a3a37e894c3ba"
+        }
+      }
+    },
+    "b2-etica-datos": {
+      "lines": [
+        "Auditar algoritmos antes de usarlos",
+        "Cada vez más empresas utilizan sistemas automatizados para filtrar currículos o priorizar solicitudes de crédito. A pesar de que estas herramientas prometan rapidez y objetividad, los especialistas advierten de que heredan los sesgos presentes en los datos históricos.",
+        "Si una organización no revisa periódicamente qué variables pesan más en la decisión, corre el riesgo de excluir sin motivo a determinados grupos de candidatos. Por ello, las auditorías independientes se han convertido en un requisito clave.",
+        "En última instancia, la supervisión humana permite corregir errores antes de que afecten a las personas y refuerza la confianza en la tecnología."
+      ],
+      "clips": {
+        "normal": {
+          "file": "b2-etica-datos-normal.mp3",
+          "sha256": "9c9e61b26e4e54a244a4b87c7ddcfcdefe35fd2c0501d2a2cd8b6217f464656f"
+        },
+        "slow": {
+          "file": "b2-etica-datos-slow.mp3",
+          "sha256": "8831395007fa43430ccdee2669998758f2fae3ecbfc555e45ca3dd016f800105"
+        }
+      }
+    },
+    "b2-evaluacion-carrera": {
+      "lines": [
+        "Preparar la entrevista de desarrollo profesional",
+        "Muchas personas llegan a su evaluación anual confiando en que la dirección recuerde todos sus logros. Sin embargo, de haber recopilado ejemplos concretos durante el año, habrían defendido su candidatura con mucha mayor solidez.",
+        "Llevar un registro breve con proyectos cerrados, mejoras medibles y problemas resueltos facilita una conversación constructiva. No obstante, también conviene escuchar qué competencias busca la empresa para el siguiente trimestre.",
+        "Cuando ambas partes alinean expectativas con claridad, es más fácil asumir nuevas responsabilidades y negociar formación o ascenso."
+      ],
+      "clips": {
+        "normal": {
+          "file": "b2-evaluacion-carrera-normal.mp3",
+          "sha256": "8c65e990aa17a16fbbf239d35d05cad8eb0740d6cae1fa79b7be2b9d394d6c8b"
+        },
+        "slow": {
+          "file": "b2-evaluacion-carrera-slow.mp3",
+          "sha256": "39c6a82560a44fddb9378a96403eb9da0d8150445d292defbd316715d3d1c36e"
+        }
+      }
     }
   }
 }
