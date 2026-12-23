@@ -17,30 +17,30 @@ _PILOT_COOKIE_SALT = "lingoflow.web-italian-pilot"
 _PACKAGE_PATH = Path(__file__).parent / "learning" / "course_packages" / "italian-pilot-a1.json"
 _COPY = {
     "ru": {
-        "title": "Итальянский A1 · Пилот", "badge": "Закрытый пилот",
-        "start": "Начать пилот", "resume": "Продолжить", "tasks": "Задания", "progress": "Готово",
-        "note": "Прогресс в пилоте сохраняется отдельно. Твой основной курс не переключается.",
-        "home": "К заданиям пилота", "progress_empty": "Здесь появятся пройденные задания.",
+        "title": "Итальянский", "badge": "Курс",
+        "start": "Начать курс", "resume": "Продолжить", "tasks": "Задания", "progress": "Готово",
+        "note": "Прогресс по итальянскому сохраняется отдельно. Твой основной курс не переключается.",
+        "home": "К заданиям курса", "progress_empty": "Здесь появятся пройденные задания.",
     },
     "pl": {
-        "title": "Włoski A1 · Pilotaż", "badge": "Zamknięty pilotaż",
-        "start": "Zacznij pilotaż", "resume": "Kontynuuj", "tasks": "Zadania", "progress": "Ukończono",
-        "note": "Postęp w pilotażu zapisuje się osobno. Twój główny kurs się nie zmienia.",
-        "home": "Do zadań pilotażu", "progress_empty": "Tutaj pojawią się ukończone zadania.",
+        "title": "Włoski", "badge": "Kurs",
+        "start": "Zacznij kurs", "resume": "Kontynuuj", "tasks": "Zadania", "progress": "Ukończono",
+        "note": "Postęp z włoskiego zapisuje się osobno. Twój główny kurs się nie zmienia.",
+        "home": "Do zadań kursu", "progress_empty": "Tutaj pojawią się ukończone zadania.",
     },
     "en": {
-        "title": "Italian A1 · Pilot", "badge": "Private pilot",
-        "start": "Start pilot", "resume": "Continue", "tasks": "Activities", "progress": "Completed",
-        "note": "Pilot progress is saved separately. Your main course stays the same.",
-        "home": "Back to pilot activities", "progress_empty": "Finished activities will appear here.",
+        "title": "Italian", "badge": "Course",
+        "start": "Start course", "resume": "Continue", "tasks": "Activities", "progress": "Completed",
+        "note": "Italian progress is saved separately. Your main course stays the same.",
+        "home": "Back to course activities", "progress_empty": "Finished activities will appear here.",
     },
 }
 
 
 _OPEN_LABELS = {
-    "ru": ("Ранний доступ", "Это пробный набор, а не полный курс A1."),
-    "pl": ("Wczesny dostęp", "To zestaw próbny, nie pełny kurs A1."),
-    "en": ("Early access", "This is a trial set, not a full A1 course."),
+    "ru": ("Курс A1–B2", "Курс итальянского языка: уроки, чтение, слова и практика A1–B2."),
+    "pl": ("Kurs A1–B2", "Kurs języka włoskiego: lekcje, czytanie, słowa i praktyka A1–B2."),
+    "en": ("Course A1–B2", "Italian course: lessons, reading, words, and practice for A1–B2."),
 }
 
 

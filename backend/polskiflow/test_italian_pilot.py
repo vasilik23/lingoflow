@@ -932,7 +932,7 @@ class ItalianPilotTests(TestCase):
             self.assertNotContains(other.get(reverse("profile")), f'href="{home}"')
             self.assertContains(other.get(reverse("study-language-preferences")), 'value="it-pilot"')
             landing = other.get(home)
-            self.assertContains(landing, "Ранний доступ")
+            self.assertContains(landing, "Курс A1–B2")
             self.assertNotContains(landing, "Закрытый пилот")
             self.assertContains(landing, "Готово: 0 / 279")
             self.assertEqual(landing["X-Robots-Tag"], "noindex, nofollow")
