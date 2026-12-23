@@ -2071,6 +2071,354 @@ READINGS: tuple[SpanishReading, ...] = (
             ),
         ),
     ),
+    SpanishReading(
+        id="b1-hipoteca-clara",
+        level="B1",
+        read_minutes=4,
+        title_es="Leer la letra pequeña antes de firmar",
+        titles={
+            "ru": "Мелкий шрифт перед подписанием договора",
+            "pl": "Drobny druk przed podpisaniem umowy",
+            "en": "Reading the fine print before signing",
+        },
+        summaries={
+            "ru": "Почему стоит сравнить предложения разных банков и проверить комиссии до сделки.",
+            "pl": "Dlaczego warto porównać oferty kilku banków i sprawdzić prowizje przed podpisaniem.",
+            "en": "Why comparing bank offers and checking fees before signing pays off.",
+        },
+        paragraphs=(
+            "Cuando Sofía y Daniel decidieron comprar su primer piso en Valencia, pensaron que lo más difícil sería encontrar la vivienda adecuada. Sin embargo, al pedir la hipoteca descubrieron que cada banco aplicaba comisiones y seguros distintos.",
+            "Antes de que firmaran ningún documento, una asesora independiente les recomendó solicitar la ficha informativa en tres entidades diferentes. Así pudieron comprobar qué coste tenía la apertura del préstamo y si había penalización por amortizar antes de tiempo.",
+            "Gracias a esa comparación, eligieron una oferta con condiciones claras y sin productos vinculados innecesarios. Hoy recomiendan a sus amigos leer cada cláusula con calma y preguntar todo lo que no quede claro.",
+        ),
+        glossary=(
+            ("la letra pequeña", "мелкий шрифт (скрытые условия)", "drobny druk", "the fine print"),
+            ("la hipoteca", "ипотека", "kredyt hipoteczny", "mortgage"),
+            ("la comisión de apertura", "комиссия за оформление", "prowizja za uruchomienie", "origination fee"),
+            ("amortizar antes de tiempo", "погасить досрочно", "spłacić przed terminem", "pay off early"),
+            ("productos vinculados", "навязанные доп. услуги", "produkty powiązane", "tied products"),
+        ),
+        questions=(
+            ReadingQuestion(
+                id="q1",
+                prompt={
+                    "ru": "Что удивило Софию и Даниэля при оформлении ипотеки?",
+                    "pl": "Co zaskoczyło Sofię i Daniela przy wniosku o kredyt?",
+                    "en": "What surprised Sofía and Daniel when applying for a mortgage?",
+                },
+                options=(
+                    "Que cada banco aplicaba comisiones y seguros distintos",
+                    "Que todos los bancos ofrecían exactamente el mismo contrato",
+                    "Que no hacía falta firmar ningún documento",
+                ),
+                correct=0,
+                explanation={
+                    "ru": "Каждый банк применял разные комиссии и страховки.",
+                    "pl": "Każdy bank stosował inne prowizje i ubezpieczenia.",
+                    "en": "Each bank applied different fees and insurance requirements.",
+                },
+            ),
+            ReadingQuestion(
+                id="q2",
+                prompt={
+                    "ru": "Что порекомендовала им независимая консультантка?",
+                    "pl": "Co zaleciła im niezależna doradczyni?",
+                    "en": "What did the independent advisor recommend?",
+                },
+                options=(
+                    "Firmar en el primer banco sin comparar",
+                    "Solicitar la ficha informativa en tres entidades diferentes",
+                    "Esperar cinco años antes de buscar piso",
+                ),
+                correct=1,
+                explanation={
+                    "ru": "Запросить информационный лист в трёх разных банках до подписания.",
+                    "pl": "Poprosić o kartę informacyjną w trzech różnych bankach.",
+                    "en": "Requesting the information sheet from three different banks.",
+                },
+            ),
+            ReadingQuestion(
+                id="q3",
+                prompt={
+                    "ru": "Какой итог они вынесли из своего опыта?",
+                    "pl": "Jaki wniosek wyciągnęli ze swojego doświadczenia?",
+                    "en": "What takeaway do they share from their experience?",
+                },
+                options=(
+                    "Leer cada cláusula con calma y preguntar lo que no quede claro",
+                    "Evitar hablar con el personal del banco",
+                    "Aceptar siempre todos los seguros adicionales",
+                ),
+                correct=0,
+                explanation={
+                    "ru": "Спокойно читать каждый пункт и спрашивать всё, что остаётся неясным.",
+                    "pl": "Spokojnie czytać każdy zapis i pytać o wszystko, co niejasne.",
+                    "en": "Reading every clause calmly and asking about anything unclear.",
+                },
+            ),
+        ),
+    ),
+    SpanishReading(
+        id="b1-voluntariado-barrio",
+        level="B1",
+        read_minutes=4,
+        title_es="Aprender y ayudar en el centro cívico",
+        titles={
+            "ru": "Учиться и помогать в общественном центре",
+            "pl": "Uczyć się i pomagać w domu kultury",
+            "en": "Learning and helping at the community centre",
+        },
+        summaries={
+            "ru": "Как соседские мастер-классы помогают новичкам практиковать язык и находить друзей.",
+            "pl": "Jak sąsiedzkie warsztaty pomagają ćwiczyć język i poznawać nowych ludzi.",
+            "en": "How neighbourhood workshops help newcomers practise Spanish and build connections.",
+        },
+        paragraphs=(
+            "Hace seis meses, varios vecinos de Bilbao empezaron a organizar intercambios de idiomas y talleres de informática en el centro cívico del barrio. La idea nació porque muchas personas mayores necesitaban ayuda con los trámites digitales y los recién llegados querían practicar español.",
+            "Hoy el grupo lleva más de veinte encuentros celebrados y sigue ampliando su horario cada trimestre. Mientras unos enseñan a usar aplicaciones bancarias o pedir cita médica por internet, otros comparten recetas, libros y consejos sobre la ciudad.",
+            "Quienes participan destacan que el ambiente relajado quita el miedo a equivocarse. Para muchos, una hora a la semana en la mesa del centro cívico vale tanto como varias clases teóricas.",
+        ),
+        glossary=(
+            ("el centro cívico", "общественный центр", "dom kultury / centrum lokalne", "community centre"),
+            ("los trámites digitales", "цифровые / онлайн-процедуры", "sprawy cyfrowe", "digital paperwork"),
+            ("los recién llegados", "недавно приехавшие", "nowo przybyli", "newcomers"),
+            ("seguir ampliando", "продолжать расширять", "nadal rozszerzać", "keep expanding"),
+            ("quitar el miedo", "снять страх", "przełamać strach", "take away the fear"),
+        ),
+        questions=(
+            ReadingQuestion(
+                id="q1",
+                prompt={
+                    "ru": "Почему возникла идея мастер-классов в общественном центре?",
+                    "pl": "Skąd wziął się pomysł warsztatów w domu kultury?",
+                    "en": "Why did the idea for the community workshops start?",
+                },
+                options=(
+                    "Porque personas mayores necesitaban ayuda digital y los recién llegados querían practicar español",
+                    "Porque cerraron todas las bibliotecas de Bilbao",
+                    "Para vender cursos caros de informática",
+                ),
+                correct=0,
+                explanation={
+                    "ru": "Пожилым людям нужна была помощь с онлайн-услугами, а приезжим — практика испанского.",
+                    "pl": "Seniorzy potrzebowali wsparcia cyfrowego, a przyjezdni praktyki hiszpańskiego.",
+                    "en": "Older residents needed digital help while newcomers wanted Spanish practice.",
+                },
+            ),
+            ReadingQuestion(
+                id="q2",
+                prompt={
+                    "ru": "Как развивается проект сейчас?",
+                    "pl": "Jak projekt rozwija się obecnie?",
+                    "en": "How is the project developing now?",
+                },
+                options=(
+                    "Ha terminado tras dos reuniones",
+                    "Lleva más de veinte encuentros y sigue ampliando su horario cada trimestre",
+                    "Solo acepta inscripciones una vez al año",
+                ),
+                correct=1,
+                explanation={
+                    "ru": "Прошло уже более двадцати встреч, и расписание продолжают расширять каждый квартал.",
+                    "pl": "Odbyło się ponad dwadzieścia spotkań, a grafik nadal się rozszerza co kwartał.",
+                    "en": "It has held over twenty meetups and keeps expanding its schedule every term.",
+                },
+            ),
+            ReadingQuestion(
+                id="q3",
+                prompt={
+                    "ru": "Что особенно ценят участники этих встреч?",
+                    "pl": "Co szczególnie cenią uczestnicy spotkań?",
+                    "en": "What do participants value most about these meetups?",
+                },
+                options=(
+                    "El ambiente relajado que quita el miedo a equivocarse",
+                    "Los exámenes escritos obligatorios cada viernes",
+                    "La obligación de hablar solo por teléfono",
+                ),
+                correct=0,
+                explanation={
+                    "ru": "Спокойную атмосферу, которая снимает страх ошибиться.",
+                    "pl": "Swobodną atmosferę, która zdejmuje lęk przed błędem.",
+                    "en": "The relaxed atmosphere that removes the fear of making mistakes.",
+                },
+            ),
+        ),
+    ),
+    SpanishReading(
+        id="b2-movilidad-urbana",
+        level="B2",
+        read_minutes=5,
+        title_es="Calles peatonales y transporte nocturno",
+        titles={
+            "ru": "Пешеходные улицы и ночной транспорт",
+            "pl": "Ulice piesze i komunikacja nocna",
+            "en": "Pedestrian streets and night transit",
+        },
+        summaries={
+            "ru": "Аргументы жителей, магазинов и муниципалитета в споре о центре без автомобилей.",
+            "pl": "Argumenty mieszkańców, sklepów i miasta w debacie o centrum bez samochodów.",
+            "en": "Arguments from residents, shops, and city hall in the car-free centre debate.",
+        },
+        paragraphs=(
+            "Cuando el ayuntamiento propuso cerrar al tráfico privado seis calles del casco antiguo, el debate se encendió en cuestión de días. Algunos comerciantes temían perder clientes que llegaban en coche desde las afueras, mientras otros vecinos celebraban la reducción del ruido.",
+            "Para buscar un consenso, la concejalía publicó datos de ciudades similares y abrió una consulta pública. Los informes mostraban que, tras ampliar las aceras, las ventas en comercios de proximidad crecían siempre que se mantuviera un transporte público frecuente.",
+            "Finalmente se aprobó una fase piloto de seis meses con tal de que se reforzaran los autobuses nocturnos y las zonas de carga y descarga por la mañana.",
+        ),
+        glossary=(
+            ("el casco antiguo", "исторический центр", "stare miasto", "historic centre"),
+            ("encenderse el debate", "вспыхнуть (о споре)", "rozgorzeć (o debacie)", "spark a heated debate"),
+            ("comercios de proximidad", "локальные магазины у дома", "lokalne sklepy", "neighbourhood shops"),
+            ("la consulta pública", "общественные консультации", "konsultacje społeczne", "public consultation"),
+            ("con tal de que", "при условии что", "pod warunkiem że", "provided that"),
+        ),
+        questions=(
+            ReadingQuestion(
+                id="q1",
+                prompt={
+                    "ru": "Чего опасались некоторые владельцы магазинов в начале спора?",
+                    "pl": "Czego obawiali się niektórzy właściciele sklepów na początku sporu?",
+                    "en": "What did some shopkeepers fear at the start of the debate?",
+                },
+                options=(
+                    "Perder clientes que llegaban en coche desde las afueras",
+                    "Que hubiera demasiados autobuses nocturnos",
+                    "Que las calles fueran demasiado silenciosas para dormir",
+                ),
+                correct=0,
+                explanation={
+                    "ru": "Потерять покупателей, приезжавших на машине из пригородов.",
+                    "pl": "Utraty klientów przyjeżdżających samochodem z przedmieść.",
+                    "en": "Losing customers who drove in from the suburbs.",
+                },
+            ),
+            ReadingQuestion(
+                id="q2",
+                prompt={
+                    "ru": "При каком условии росли продажи в локальных магазинах по данным отчётов?",
+                    "pl": "Pod jakim warunkiem rosła sprzedaż w lokalnych sklepach według raportów?",
+                    "en": "Under what condition did local shop sales grow according to reports?",
+                },
+                options=(
+                    "Si se cerraba también el metro los fines de semana",
+                    "Siempre que se mantuviera un transporte público frecuente",
+                    "Únicamente en invierno cuando llueve poco",
+                ),
+                correct=1,
+                explanation={
+                    "ru": "При условии сохранения частого общественного транспорта.",
+                    "pl": "Pod warunkiem utrzymania częstego transportu publicznego.",
+                    "en": "Provided frequent public transit was maintained.",
+                },
+            ),
+            ReadingQuestion(
+                id="q3",
+                prompt={
+                    "ru": "Как был запущен шестимесячный пилотный этап?",
+                    "pl": "Na jakich warunkach uruchomiono sześciomiesięczny pilotaż?",
+                    "en": "On what condition was the six-month pilot approved?",
+                },
+                options=(
+                    "Con tal de que se reforzaran los autobuses nocturnos y las zonas de carga matinales",
+                    "Eliminando todas las zonas de carga y descarga",
+                    "Prohibiendo caminar por las aceras por la noche",
+                ),
+                correct=0,
+                explanation={
+                    "ru": "При условии усиления ночных автобусов и утренних зон разгрузки.",
+                    "pl": "Pod warunkiem wzmocnienia autobusów nocnych i porannych stref dostaw.",
+                    "en": "Provided night buses and morning loading zones were reinforced.",
+                },
+            ),
+        ),
+    ),
+    SpanishReading(
+        id="b2-derechos-consumo",
+        level="B2",
+        read_minutes=5,
+        title_es="Garantías, vales y reclamaciones",
+        titles={
+            "ru": "Гарантии, ваучеры и претензии",
+            "pl": "Gwarancje, bony i reklamacje",
+            "en": "Warranties, vouchers, and claims",
+        },
+        summaries={
+            "ru": "Когда покупатель имеет право на полный возврат денег и как правильно оформить жалобу.",
+            "pl": "Kiedy kupujący ma prawo do pełnego zwrotu pieniędzy i jak złożyć reklamację.",
+            "en": "When buyers are entitled to a full refund and how to escalate a claim properly.",
+        },
+        paragraphs=(
+            "Muchas personas creen que, si un electrodoméstico falla a los pocos meses de comprarlo, la tienda puede limitarse a entregar un vale de compra. Sin embargo, la normativa de consumo distingue entre un cambio voluntario por gusto y una falta de conformidad del producto.",
+            "Por mucho que un comercio alegue sus políticas internas, la garantía legal obliga a reparar o sustituir el artículo sin coste alguno para el cliente. Si la reparación no es posible o se retrasa de forma injustificada, el comprador puede exigir una rebaja o el reembolso íntegro.",
+            "Para respaldar la solicitud conviene conservar el justificante de pago y presentar la reclamación por escrito. En caso de no recibir respuesta en el plazo establecido, las oficinas municipales de consumo tramitan la mediación gratuita.",
+        ),
+        glossary=(
+            ("el vale de compra", "магазинный ваучер", "bon zakupowy", "store voucher"),
+            ("la falta de conformidad", "несоответствие товара условиям / брак", "niezgodność towaru z umową", "lack of conformity / defect"),
+            ("por mucho que", "сколько бы ни", "choćby nie wiem jak", "no matter how much"),
+            ("el reembolso íntegro", "полный возврат средств", "pełny zwrot środków", "full refund"),
+            ("el justificante de pago", "подтверждение оплаты / чек", "dowód zakupu", "proof of payment"),
+        ),
+        questions=(
+            ReadingQuestion(
+                id="q1",
+                prompt={
+                    "ru": "Что различают нормы защиты прав потребителей?",
+                    "pl": "Co rozróżniają przepisy o ochronie konsumenta?",
+                    "en": "What does consumer law distinguish between?",
+                },
+                options=(
+                    "Un cambio voluntario por gusto y una falta de conformidad del producto",
+                    "Compras hechas en lunes y compras hechas en sábado",
+                    "Productos de madera y productos de metal",
+                ),
+                correct=0,
+                explanation={
+                    "ru": "Добровольный обмен по вкусу и несоответствие (брак) товара.",
+                    "pl": "Dobrowolną wymianę z wyboru i niezgodność towaru z umową.",
+                    "en": "A voluntary preference exchange versus a product defect / lack of conformity.",
+                },
+            ),
+            ReadingQuestion(
+                id="q2",
+                prompt={
+                    "ru": "Когда покупатель может требовать скидку или полный возврат денег?",
+                    "pl": "Kiedy kupujący może żądać obniżki ceny lub pełnego zwrotu?",
+                    "en": "When can the buyer demand a price reduction or full refund?",
+                },
+                options=(
+                    "Solo si pierde el justificante de pago",
+                    "Si la reparación no es posible o se retrasa de forma injustificada",
+                    "Únicamente antes de abrir la caja en la tienda",
+                ),
+                correct=1,
+                explanation={
+                    "ru": "Если ремонт невозможен или необоснованно затягивается.",
+                    "pl": "Jeśli naprawa nie jest możliwa lub nadmiernie się opóźnia.",
+                    "en": "When repair is impossible or unreasonably delayed.",
+                },
+            ),
+            ReadingQuestion(
+                id="q3",
+                prompt={
+                    "ru": "Что рекомендуется сделать для подтверждения претензии?",
+                    "pl": "Co warto zrobić, aby udokumentować reklamację?",
+                    "en": "What is recommended to back up a formal claim?",
+                },
+                options=(
+                    "Conservar el justificante de pago y presentar la reclamación por escrito",
+                    "Tirar la factura y discutir solo de palabra",
+                    "Esperar dos años antes de avisar a la tienda",
+                ),
+                correct=0,
+                explanation={
+                    "ru": "Сохранить чек/подтверждение оплаты и подать претензию в письменном виде.",
+                    "pl": "Zachować dowód zakupu i złożyć reklamację na piśmie.",
+                    "en": "Keep proof of payment and submit the complaint in writing.",
+                },
+            ),
+        ),
+    ),
 )
 
 BY_ID: dict[str, SpanishReading] = {item.id: item for item in READINGS}
@@ -2200,8 +2548,10 @@ READING_BY_MISSION = {
     "a2-weekend-plans": "a2-fin-de-semana", "a2-doctor-appointment": "a2-consulta-medica",
     "a2-apartment-repair": "a2-piso-nuevo", "a2-restaurant-allergy": "a2-cena-amigos",
     "b1-job-interview": "b1-cambio-profesional", "b1-rental-contract": "b1-alquiler-compartido",
+    "b1-bank-mortgage": "b1-hipoteca-clara", "b1-volunteer-community": "b1-voluntariado-barrio",
     "b2-media-factcheck": "b2-etica-algoritmos", "b2-sustainability-report": "b2-energia-renovable",
     "b2-team-conflict": "b2-trabajo-intergeneracional",
+    "b2-urban-mobility": "b2-movilidad-urbana", "b2-consumer-rights": "b2-derechos-consumo",
 }
 
 

@@ -48,11 +48,13 @@ class SpanishB1AndLevelProgressTests(TestCase):
 
             res_b1 = self.client.get("/learn/es/reading/?level=B1")
             self.assertEqual(res_b1.status_code, 200)
-            self.assertEqual(len(res_b1.context["readings"]), 4)
+            self.assertEqual(len(res_b1.context["readings"]), 6)
             self.assertContains(res_b1, "Cambiar de sector a los treinta")
             self.assertContains(res_b1, "Moverse en bicicleta por la ciudad")
             self.assertContains(res_b1, "Compartir piso en otra ciudad")
             self.assertContains(res_b1, "Descansar de las pantallas")
+            self.assertContains(res_b1, "Leer la letra pequeña antes de firmar")
+            self.assertContains(res_b1, "Aprender y ayudar en el centro cívico")
 
             b2 = self.client.get(reverse("learn-hub"), {"level": "B2"})
             self.assertContains(b2, 'data-spanish-learn-shelf="B2"')
@@ -79,11 +81,13 @@ class SpanishB1AndLevelProgressTests(TestCase):
 
             res_b2 = self.client.get("/learn/es/reading/?level=B2")
             self.assertEqual(res_b2.status_code, 200)
-            self.assertEqual(len(res_b2.context["readings"]), 4)
+            self.assertEqual(len(res_b2.context["readings"]), 6)
             self.assertContains(res_b2, "Algoritmos y decisiones cotidianas")
             self.assertContains(res_b2, "El reto del acceso a la vivienda")
             self.assertContains(res_b2, "Equipos de varias generaciones")
             self.assertContains(res_b2, "Transición energética en los barrios")
+            self.assertContains(res_b2, "Calles peatonales y transporte nocturno")
+            self.assertContains(res_b2, "Garantías, vales y reclamaciones")
 
             selected_text = res_b1.context["readings"][0]["url"]
             text_page = self.client.get(selected_text)

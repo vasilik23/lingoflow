@@ -419,6 +419,78 @@
           "sha256": "d9921c08aeaa39fa9a248224f49713f59ffcdf768ddb7c6da69cf887249c1ba1"
         }
       }
+    },
+    "b1-hipoteca-clara": {
+      "lines": [
+        "Leer la letra pequeña antes de firmar",
+        "Cuando Sofía y Daniel decidieron comprar su primer piso en Valencia, pensaron que lo más difícil sería encontrar la vivienda adecuada. Sin embargo, al pedir la hipoteca descubrieron que cada banco aplicaba comisiones y seguros distintos.",
+        "Antes de que firmaran ningún documento, una asesora independiente les recomendó solicitar la ficha informativa en tres entidades diferentes. Así pudieron comprobar qué coste tenía la apertura del préstamo y si había penalización por amortizar antes de tiempo.",
+        "Gracias a esa comparación, eligieron una oferta con condiciones claras y sin productos vinculados innecesarios. Hoy recomiendan a sus amigos leer cada cláusula con calma y preguntar todo lo que no quede claro."
+      ],
+      "clips": {
+        "normal": {
+          "file": "b1-hipoteca-clara-normal.mp3",
+          "sha256": "e7cd911131e7ff7cb8f6dc1f676af26b6f12719ff2c6b9f4ababcde5e39a3054"
+        },
+        "slow": {
+          "file": "b1-hipoteca-clara-slow.mp3",
+          "sha256": "e733808e4fdac21b68cb0993ae9be2f32a7e9ac445408957132b7970717ffa54"
+        }
+      }
+    },
+    "b1-voluntariado-barrio": {
+      "lines": [
+        "Aprender y ayudar en el centro cívico",
+        "Hace seis meses, varios vecinos de Bilbao empezaron a organizar intercambios de idiomas y talleres de informática en el centro cívico del barrio. La idea nació porque muchas personas mayores necesitaban ayuda con los trámites digitales y los recién llegados querían practicar español.",
+        "Hoy el grupo lleva más de veinte encuentros celebrados y sigue ampliando su horario cada trimestre. Mientras unos enseñan a usar aplicaciones bancarias o pedir cita médica por internet, otros comparten recetas, libros y consejos sobre la ciudad.",
+        "Quienes participan destacan que el ambiente relajado quita el miedo a equivocarse. Para muchos, una hora a la semana en la mesa del centro cívico vale tanto como varias clases teóricas."
+      ],
+      "clips": {
+        "normal": {
+          "file": "b1-voluntariado-barrio-normal.mp3",
+          "sha256": "7baa9d53231f2e8645c043d9b06d36e7d6d98c2be099840f82c00423054ec997"
+        },
+        "slow": {
+          "file": "b1-voluntariado-barrio-slow.mp3",
+          "sha256": "eaae684bae9edf1491c4329b15f4e23cfad4f2c8218dfd2713a656dc20679311"
+        }
+      }
+    },
+    "b2-movilidad-urbana": {
+      "lines": [
+        "Calles peatonales y transporte nocturno",
+        "Cuando el ayuntamiento propuso cerrar al tráfico privado seis calles del casco antiguo, el debate se encendió en cuestión de días. Algunos comerciantes temían perder clientes que llegaban en coche desde las afueras, mientras otros vecinos celebraban la reducción del ruido.",
+        "Para buscar un consenso, la concejalía publicó datos de ciudades similares y abrió una consulta pública. Los informes mostraban que, tras ampliar las aceras, las ventas en comercios de proximidad crecían siempre que se mantuviera un transporte público frecuente.",
+        "Finalmente se aprobó una fase piloto de seis meses con tal de que se reforzaran los autobuses nocturnos y las zonas de carga y descarga por la mañana."
+      ],
+      "clips": {
+        "normal": {
+          "file": "b2-movilidad-urbana-normal.mp3",
+          "sha256": "3ad6c9277af05a8017c9d916af8bc179a20eb7bda57f5527a6d767b40e3c05d7"
+        },
+        "slow": {
+          "file": "b2-movilidad-urbana-slow.mp3",
+          "sha256": "9f04c08f71dae0ea3f2bd244727c99646d0811daf11b6178e6e55a0be9a3528e"
+        }
+      }
+    },
+    "b2-derechos-consumo": {
+      "lines": [
+        "Garantías, vales y reclamaciones",
+        "Muchas personas creen que, si un electrodoméstico falla a los pocos meses de comprarlo, la tienda puede limitarse a entregar un vale de compra. Sin embargo, la normativa de consumo distingue entre un cambio voluntario por gusto y una falta de conformidad del producto.",
+        "Por mucho que un comercio alegue sus políticas internas, la garantía legal obliga a reparar o sustituir el artículo sin coste alguno para el cliente. Si la reparación no es posible o se retrasa de forma injustificada, el comprador puede exigir una rebaja o el reembolso íntegro.",
+        "Para respaldar la solicitud conviene conservar el justificante de pago y presentar la reclamación por escrito. En caso de no recibir respuesta en el plazo establecido, las oficinas municipales de consumo tramitan la mediación gratuita."
+      ],
+      "clips": {
+        "normal": {
+          "file": "b2-derechos-consumo-normal.mp3",
+          "sha256": "92bf182baedb12356ab013cfc270bf68a13f00c496270dcae55e9b16654e2855"
+        },
+        "slow": {
+          "file": "b2-derechos-consumo-slow.mp3",
+          "sha256": "0a0508e4cd436249772ea2408cf77c5313c3875ca43773ed240e15bb26fa54cb"
+        }
+      }
     }
   }
 }
