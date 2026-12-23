@@ -3045,6 +3045,282 @@
                 "lesson_id": "b1-remote-work-reading"
               }
             ]
+          },
+          {
+            "id": "b1-project-deadline",
+            "title": {
+              "ru": "Сроки проекта (B1)",
+              "pl": "Terminy projektu (B1)",
+              "en": "Project deadline (B1)"
+            },
+            "activities": [
+              {
+                "activity_id": "b1-project-deadline-reading",
+                "source_id": "b1-project-deadline-reading",
+                "kind": "lesson",
+                "title": {
+                  "ru": "Ключевая фраза: Сроки проекта (B1)",
+                  "pl": "Kluczowy zwrot: Terminy projektu (B1)",
+                  "en": "Key phrase: Project deadline (B1)"
+                },
+                "mode": "quiz"
+              },
+              {
+                "activity_id": "b1-project-deadline-listening",
+                "source_id": "b1-project-deadline-listening",
+                "kind": "listening_gap",
+                "title": {
+                  "ru": "Аудирование: впиши слово",
+                  "pl": "Słuchanie: wpisz słowo",
+                  "en": "Listening: type the word"
+                },
+                "lesson_id": "b1-project-deadline-reading",
+                "audio": {
+                  "normal": "polskiflow/audio/italian/b1/b1-project-deadline-normal.mp3",
+                  "slow": "polskiflow/audio/italian/b1/b1-project-deadline-slow.mp3"
+                }
+              },
+              {
+                "activity_id": "b1-project-deadline-phrase",
+                "source_id": "b1-project-deadline-phrase",
+                "kind": "phrase_builder",
+                "title": {
+                  "ru": "Собери фразу",
+                  "pl": "Ułóż zdanie",
+                  "en": "Build the sentence"
+                },
+                "lesson_id": "b1-project-deadline-reading"
+              },
+              {
+                "activity_id": "b1-project-deadline-writing",
+                "source_id": "b1-project-deadline-writing",
+                "kind": "lesson",
+                "title": {
+                  "ru": "Письменный ответ",
+                  "pl": "Odpowiedź pisemna",
+                  "en": "Written response"
+                },
+                "mode": "quiz"
+              },
+              {
+                "activity_id": "b1-project-deadline-dialogue",
+                "source_id": "b1-project-deadline-dialogue",
+                "kind": "roleplay",
+                "title": {
+                  "ru": "Мини-диалог",
+                  "pl": "Mini-dialog",
+                  "en": "Mini dialogue"
+                },
+                "lesson_id": "b1-project-deadline-reading"
+              }
+            ]
+          },
+          {
+            "id": "b1-medical-visit",
+            "title": {
+              "ru": "Консультация у врача (B1)",
+              "pl": "Wizyta u specjalisty (B1)",
+              "en": "Specialist visit (B1)"
+            },
+            "activities": [
+              {
+                "activity_id": "b1-medical-visit-reading",
+                "source_id": "b1-medical-visit-reading",
+                "kind": "lesson",
+                "title": {
+                  "ru": "Ключевая фраза: Консультация у врача (B1)",
+                  "pl": "Kluczowy zwrot: Wizyta u specjalisty (B1)",
+                  "en": "Key phrase: Specialist visit (B1)"
+                },
+                "mode": "quiz"
+              },
+              {
+                "activity_id": "b1-medical-visit-listening",
+                "source_id": "b1-medical-visit-listening",
+                "kind": "listening_gap",
+                "title": {
+                  "ru": "Аудирование: впиши слово",
+                  "pl": "Słuchanie: wpisz słowo",
+                  "en": "Listening: type the word"
+                },
+                "lesson_id": "b1-medical-visit-reading",
+                "audio": {
+                  "normal": "polskiflow/audio/italian/b1/b1-medical-visit-normal.mp3",
+                  "slow": "polskiflow/audio/italian/b1/b1-medical-visit-slow.mp3"
+                }
+              },
+              {
+                "activity_id": "b1-medical-visit-phrase",
+                "source_id": "b1-medical-visit-phrase",
+                "kind": "phrase_builder",
+                "title": {
+                  "ru": "Собери фразу",
+                  "pl": "Ułóż zdanie",
+                  "en": "Build the sentence"
+                },
+                "lesson_id": "b1-medical-visit-reading"
+              },
+              {
+                "activity_id": "b1-medical-visit-writing",
+                "source_id": "b1-medical-visit-writing",
+                "kind": "lesson",
+                "title": {
+                  "ru": "Письменный ответ",
+                  "pl": "Odpowiedź pisemna",
+                  "en": "Written response"
+                },
+                "mode": "quiz"
+              },
+              {
+                "activity_id": "b1-medical-visit-dialogue",
+                "source_id": "b1-medical-visit-dialogue",
+                "kind": "roleplay",
+                "title": {
+                  "ru": "Мини-диалог",
+                  "pl": "Mini-dialog",
+                  "en": "Mini dialogue"
+                },
+                "lesson_id": "b1-medical-visit-reading"
+              }
+            ]
+          },
+          {
+            "id": "b1-service-ticket",
+            "title": {
+              "ru": "Обращение в поддержку (B1)",
+              "pl": "Zgłoszenie do wsparcia (B1)",
+              "en": "Support ticket (B1)"
+            },
+            "activities": [
+              {
+                "activity_id": "b1-service-ticket-reading",
+                "source_id": "b1-service-ticket-reading",
+                "kind": "lesson",
+                "title": {
+                  "ru": "Ключевая фраза: Обращение в поддержку (B1)",
+                  "pl": "Kluczowy zwrot: Zgłoszenie do wsparcia (B1)",
+                  "en": "Key phrase: Support ticket (B1)"
+                },
+                "mode": "quiz"
+              },
+              {
+                "activity_id": "b1-service-ticket-listening",
+                "source_id": "b1-service-ticket-listening",
+                "kind": "listening_gap",
+                "title": {
+                  "ru": "Аудирование: впиши слово",
+                  "pl": "Słuchanie: wpisz słowo",
+                  "en": "Listening: type the word"
+                },
+                "lesson_id": "b1-service-ticket-reading",
+                "audio": {
+                  "normal": "polskiflow/audio/italian/b1/b1-service-ticket-normal.mp3",
+                  "slow": "polskiflow/audio/italian/b1/b1-service-ticket-slow.mp3"
+                }
+              },
+              {
+                "activity_id": "b1-service-ticket-phrase",
+                "source_id": "b1-service-ticket-phrase",
+                "kind": "phrase_builder",
+                "title": {
+                  "ru": "Собери фразу",
+                  "pl": "Ułóż zdanie",
+                  "en": "Build the sentence"
+                },
+                "lesson_id": "b1-service-ticket-reading"
+              },
+              {
+                "activity_id": "b1-service-ticket-writing",
+                "source_id": "b1-service-ticket-writing",
+                "kind": "lesson",
+                "title": {
+                  "ru": "Письменный ответ",
+                  "pl": "Odpowiedź pisemna",
+                  "en": "Written response"
+                },
+                "mode": "quiz"
+              },
+              {
+                "activity_id": "b1-service-ticket-dialogue",
+                "source_id": "b1-service-ticket-dialogue",
+                "kind": "roleplay",
+                "title": {
+                  "ru": "Мини-диалог",
+                  "pl": "Mini-dialog",
+                  "en": "Mini dialogue"
+                },
+                "lesson_id": "b1-service-ticket-reading"
+              }
+            ]
+          },
+          {
+            "id": "b1-course-feedback",
+            "title": {
+              "ru": "Обсуждение курса (B1)",
+              "pl": "Opinia o kursie (B1)",
+              "en": "Course feedback (B1)"
+            },
+            "activities": [
+              {
+                "activity_id": "b1-course-feedback-reading",
+                "source_id": "b1-course-feedback-reading",
+                "kind": "lesson",
+                "title": {
+                  "ru": "Ключевая фраза: Обсуждение курса (B1)",
+                  "pl": "Kluczowy zwrot: Opinia o kursie (B1)",
+                  "en": "Key phrase: Course feedback (B1)"
+                },
+                "mode": "quiz"
+              },
+              {
+                "activity_id": "b1-course-feedback-listening",
+                "source_id": "b1-course-feedback-listening",
+                "kind": "listening_gap",
+                "title": {
+                  "ru": "Аудирование: впиши слово",
+                  "pl": "Słuchanie: wpisz słowo",
+                  "en": "Listening: type the word"
+                },
+                "lesson_id": "b1-course-feedback-reading",
+                "audio": {
+                  "normal": "polskiflow/audio/italian/b1/b1-course-feedback-normal.mp3",
+                  "slow": "polskiflow/audio/italian/b1/b1-course-feedback-slow.mp3"
+                }
+              },
+              {
+                "activity_id": "b1-course-feedback-phrase",
+                "source_id": "b1-course-feedback-phrase",
+                "kind": "phrase_builder",
+                "title": {
+                  "ru": "Собери фразу",
+                  "pl": "Ułóż zdanie",
+                  "en": "Build the sentence"
+                },
+                "lesson_id": "b1-course-feedback-reading"
+              },
+              {
+                "activity_id": "b1-course-feedback-writing",
+                "source_id": "b1-course-feedback-writing",
+                "kind": "lesson",
+                "title": {
+                  "ru": "Письменный ответ",
+                  "pl": "Odpowiedź pisemna",
+                  "en": "Written response"
+                },
+                "mode": "quiz"
+              },
+              {
+                "activity_id": "b1-course-feedback-dialogue",
+                "source_id": "b1-course-feedback-dialogue",
+                "kind": "roleplay",
+                "title": {
+                  "ru": "Мини-диалог",
+                  "pl": "Mini-dialog",
+                  "en": "Mini dialogue"
+                },
+                "lesson_id": "b1-course-feedback-reading"
+              }
+            ]
           }
         ]
       },
@@ -3326,6 +3602,282 @@
                 "lesson_id": "b2-consumer-rights-reading"
               }
             ]
+          },
+          {
+            "id": "b2-contract-terms",
+            "title": {
+              "ru": "Переговоры по договору (B2)",
+              "pl": "Negocjacje umowy (B2)",
+              "en": "Contract negotiation (B2)"
+            },
+            "activities": [
+              {
+                "activity_id": "b2-contract-terms-reading",
+                "source_id": "b2-contract-terms-reading",
+                "kind": "lesson",
+                "title": {
+                  "ru": "Ключевая фраза: Переговоры по договору (B2)",
+                  "pl": "Kluczowy zwrot: Negocjacje umowy (B2)",
+                  "en": "Key phrase: Contract negotiation (B2)"
+                },
+                "mode": "quiz"
+              },
+              {
+                "activity_id": "b2-contract-terms-listening",
+                "source_id": "b2-contract-terms-listening",
+                "kind": "listening_gap",
+                "title": {
+                  "ru": "Аудирование: впиши слово",
+                  "pl": "Słuchanie: wpisz słowo",
+                  "en": "Listening: type the word"
+                },
+                "lesson_id": "b2-contract-terms-reading",
+                "audio": {
+                  "normal": "polskiflow/audio/italian/b2/b2-contract-terms-normal.mp3",
+                  "slow": "polskiflow/audio/italian/b2/b2-contract-terms-slow.mp3"
+                }
+              },
+              {
+                "activity_id": "b2-contract-terms-phrase",
+                "source_id": "b2-contract-terms-phrase",
+                "kind": "phrase_builder",
+                "title": {
+                  "ru": "Собери фразу",
+                  "pl": "Ułóż zdanie",
+                  "en": "Build the sentence"
+                },
+                "lesson_id": "b2-contract-terms-reading"
+              },
+              {
+                "activity_id": "b2-contract-terms-writing",
+                "source_id": "b2-contract-terms-writing",
+                "kind": "lesson",
+                "title": {
+                  "ru": "Письменный ответ",
+                  "pl": "Odpowiedź pisemna",
+                  "en": "Written response"
+                },
+                "mode": "quiz"
+              },
+              {
+                "activity_id": "b2-contract-terms-dialogue",
+                "source_id": "b2-contract-terms-dialogue",
+                "kind": "roleplay",
+                "title": {
+                  "ru": "Мини-диалог",
+                  "pl": "Mini-dialog",
+                  "en": "Mini dialogue"
+                },
+                "lesson_id": "b2-contract-terms-reading"
+              }
+            ]
+          },
+          {
+            "id": "b2-media-sources",
+            "title": {
+              "ru": "Проверка фактов (B2)",
+              "pl": "Weryfikacja faktów (B2)",
+              "en": "Fact-checking media (B2)"
+            },
+            "activities": [
+              {
+                "activity_id": "b2-media-sources-reading",
+                "source_id": "b2-media-sources-reading",
+                "kind": "lesson",
+                "title": {
+                  "ru": "Ключевая фраза: Проверка фактов (B2)",
+                  "pl": "Kluczowy zwrot: Weryfikacja faktów (B2)",
+                  "en": "Key phrase: Fact-checking media (B2)"
+                },
+                "mode": "quiz"
+              },
+              {
+                "activity_id": "b2-media-sources-listening",
+                "source_id": "b2-media-sources-listening",
+                "kind": "listening_gap",
+                "title": {
+                  "ru": "Аудирование: впиши слово",
+                  "pl": "Słuchanie: wpisz słowo",
+                  "en": "Listening: type the word"
+                },
+                "lesson_id": "b2-media-sources-reading",
+                "audio": {
+                  "normal": "polskiflow/audio/italian/b2/b2-media-sources-normal.mp3",
+                  "slow": "polskiflow/audio/italian/b2/b2-media-sources-slow.mp3"
+                }
+              },
+              {
+                "activity_id": "b2-media-sources-phrase",
+                "source_id": "b2-media-sources-phrase",
+                "kind": "phrase_builder",
+                "title": {
+                  "ru": "Собери фразу",
+                  "pl": "Ułóż zdanie",
+                  "en": "Build the sentence"
+                },
+                "lesson_id": "b2-media-sources-reading"
+              },
+              {
+                "activity_id": "b2-media-sources-writing",
+                "source_id": "b2-media-sources-writing",
+                "kind": "lesson",
+                "title": {
+                  "ru": "Письменный ответ",
+                  "pl": "Odpowiedź pisemna",
+                  "en": "Written response"
+                },
+                "mode": "quiz"
+              },
+              {
+                "activity_id": "b2-media-sources-dialogue",
+                "source_id": "b2-media-sources-dialogue",
+                "kind": "roleplay",
+                "title": {
+                  "ru": "Мини-диалог",
+                  "pl": "Mini-dialog",
+                  "en": "Mini dialogue"
+                },
+                "lesson_id": "b2-media-sources-reading"
+              }
+            ]
+          },
+          {
+            "id": "b2-async-work",
+            "title": {
+              "ru": "Асинхронная работа (B2)",
+              "pl": "Praca asynchroniczna (B2)",
+              "en": "Async work culture (B2)"
+            },
+            "activities": [
+              {
+                "activity_id": "b2-async-work-reading",
+                "source_id": "b2-async-work-reading",
+                "kind": "lesson",
+                "title": {
+                  "ru": "Ключевая фраза: Асинхронная работа (B2)",
+                  "pl": "Kluczowy zwrot: Praca asynchroniczna (B2)",
+                  "en": "Key phrase: Async work culture (B2)"
+                },
+                "mode": "quiz"
+              },
+              {
+                "activity_id": "b2-async-work-listening",
+                "source_id": "b2-async-work-listening",
+                "kind": "listening_gap",
+                "title": {
+                  "ru": "Аудирование: впиши слово",
+                  "pl": "Słuchanie: wpisz słowo",
+                  "en": "Listening: type the word"
+                },
+                "lesson_id": "b2-async-work-reading",
+                "audio": {
+                  "normal": "polskiflow/audio/italian/b2/b2-async-work-normal.mp3",
+                  "slow": "polskiflow/audio/italian/b2/b2-async-work-slow.mp3"
+                }
+              },
+              {
+                "activity_id": "b2-async-work-phrase",
+                "source_id": "b2-async-work-phrase",
+                "kind": "phrase_builder",
+                "title": {
+                  "ru": "Собери фразу",
+                  "pl": "Ułóż zdanie",
+                  "en": "Build the sentence"
+                },
+                "lesson_id": "b2-async-work-reading"
+              },
+              {
+                "activity_id": "b2-async-work-writing",
+                "source_id": "b2-async-work-writing",
+                "kind": "lesson",
+                "title": {
+                  "ru": "Письменный ответ",
+                  "pl": "Odpowiedź pisemna",
+                  "en": "Written response"
+                },
+                "mode": "quiz"
+              },
+              {
+                "activity_id": "b2-async-work-dialogue",
+                "source_id": "b2-async-work-dialogue",
+                "kind": "roleplay",
+                "title": {
+                  "ru": "Мини-диалог",
+                  "pl": "Mini-dialog",
+                  "en": "Mini dialogue"
+                },
+                "lesson_id": "b2-async-work-reading"
+              }
+            ]
+          },
+          {
+            "id": "b2-sustainability",
+            "title": {
+              "ru": "Экологическая повестка (B2)",
+              "pl": "Inicjatywy ekologiczne (B2)",
+              "en": "Sustainability initiatives (B2)"
+            },
+            "activities": [
+              {
+                "activity_id": "b2-sustainability-reading",
+                "source_id": "b2-sustainability-reading",
+                "kind": "lesson",
+                "title": {
+                  "ru": "Ключевая фраза: Экологическая повестка (B2)",
+                  "pl": "Kluczowy zwrot: Inicjatywy ekologiczne (B2)",
+                  "en": "Key phrase: Sustainability initiatives (B2)"
+                },
+                "mode": "quiz"
+              },
+              {
+                "activity_id": "b2-sustainability-listening",
+                "source_id": "b2-sustainability-listening",
+                "kind": "listening_gap",
+                "title": {
+                  "ru": "Аудирование: впиши слово",
+                  "pl": "Słuchanie: wpisz słowo",
+                  "en": "Listening: type the word"
+                },
+                "lesson_id": "b2-sustainability-reading",
+                "audio": {
+                  "normal": "polskiflow/audio/italian/b2/b2-sustainability-normal.mp3",
+                  "slow": "polskiflow/audio/italian/b2/b2-sustainability-slow.mp3"
+                }
+              },
+              {
+                "activity_id": "b2-sustainability-phrase",
+                "source_id": "b2-sustainability-phrase",
+                "kind": "phrase_builder",
+                "title": {
+                  "ru": "Собери фразу",
+                  "pl": "Ułóż zdanie",
+                  "en": "Build the sentence"
+                },
+                "lesson_id": "b2-sustainability-reading"
+              },
+              {
+                "activity_id": "b2-sustainability-writing",
+                "source_id": "b2-sustainability-writing",
+                "kind": "lesson",
+                "title": {
+                  "ru": "Письменный ответ",
+                  "pl": "Odpowiedź pisemna",
+                  "en": "Written response"
+                },
+                "mode": "quiz"
+              },
+              {
+                "activity_id": "b2-sustainability-dialogue",
+                "source_id": "b2-sustainability-dialogue",
+                "kind": "roleplay",
+                "title": {
+                  "ru": "Мини-диалог",
+                  "pl": "Mini-dialog",
+                  "en": "Mini dialogue"
+                },
+                "lesson_id": "b2-sustainability-reading"
+              }
+            ]
           }
         ]
       }
@@ -3364,6 +3916,150 @@
         "ru": "Arrivederci — до свидания.",
         "pl": "Arrivederci to pożegnanie.",
         "en": "Arrivederci means goodbye."
+      }
+    },
+    "b1-project-deadline-reading": {
+      "prompt": {
+        "ru": "Как вежливо предложить перенести срок сдачи на два дня?",
+        "pl": "Jak uprzejmie zaproponować przesunięcie terminu o dwa dni?",
+        "en": "How do you politely suggest moving a deadline by two days?"
+      },
+      "options": [
+        "Potremmo posticipare la consegna di due giorni?",
+        "Non finiremo mai questo lavoro.",
+        "Togliamo la scadenza oggi."
+      ],
+      "correct_index": 0,
+      "explanation": {
+        "ru": "Posticipare la consegna — перенести срок сдачи.",
+        "pl": "Posticipare la consegna oznacza przesunąć termin.",
+        "en": "'Posticipare la consegna' means to postpone the delivery."
+      }
+    },
+    "b1-medical-visit-reading": {
+      "prompt": {
+        "ru": "Как сказать, что симптом длится уже три дня?",
+        "pl": "Jak powiedzieć, że objaw trwa od trzech dni?",
+        "en": "How do you say a symptom has lasted three days?"
+      },
+      "options": [
+        "Ho questo fastidio da tre giorni.",
+        "Sono male in tre giorni.",
+        "Il dolore va tre giorni fa."
+      ],
+      "correct_index": 0,
+      "explanation": {
+        "ru": "Presente + da + длительность — действие длится до сих пор.",
+        "pl": "Presente + da opisuje czynność trwającą do teraz.",
+        "en": "Use present tense + 'da' for ongoing duration."
+      }
+    },
+    "b1-service-ticket-reading": {
+      "prompt": {
+        "ru": "Как сообщить, что приложение перестало открываться после обновления?",
+        "pl": "Jak zgłosić, że aplikacja przestała działać po aktualizacji?",
+        "en": "How do you report that the app stopped opening after an update?"
+      },
+      "options": [
+        "L'app si chiude da sola dopo l'ultimo aggiornamento.",
+        "Il telefono dorme oggi.",
+        "Ho comprato un biglietto."
+      ],
+      "correct_index": 0,
+      "explanation": {
+        "ru": "Dopo l'ultimo aggiornamento — после последнего обновления.",
+        "pl": "Dopo l'ultimo aggiornamento znaczy po ostatniej aktualizacji.",
+        "en": "'Dopo l'ultimo aggiornamento' means after the latest update."
+      }
+    },
+    "b1-course-feedback-reading": {
+      "prompt": {
+        "ru": "Как вежливо предложить добавить больше разговорной практики?",
+        "pl": "Jak uprzejmie zaproponować więcej ćwiczeń z mówienia?",
+        "en": "How do you politely suggest adding more speaking practice?"
+      },
+      "options": [
+        "Sarebbe utile avere più dialoghi pratici a lezione.",
+        "Il corso non serve a niente.",
+        "Non voglio più studiare."
+      ],
+      "correct_index": 0,
+      "explanation": {
+        "ru": "Sarebbe utile avere ... — вежливое предложение «Было бы полезно иметь…».",
+        "pl": "Sarebbe utile avere ... to uprzejma sugestia.",
+        "en": "'Sarebbe utile avere...' introduces a constructive suggestion."
+      }
+    },
+    "b2-contract-terms-reading": {
+      "prompt": {
+        "ru": "Какая формулировка дипломатично предлагает условный компромисс?",
+        "pl": "Które zdanie dyplomatycznie proponuje kompromis warunkowy?",
+        "en": "Which phrasing diplomatically proposes a conditional compromise?"
+      },
+      "options": [
+        "A condizione di estendere i tempi, possiamo mantenere la tariffa attuale.",
+        "Accettate subito o chiudiamo tutto.",
+        "Le vostre richieste sono assurde."
+      ],
+      "correct_index": 0,
+      "explanation": {
+        "ru": "A condizione di ... — деловой оборот «при условии…».",
+        "pl": "A condizione di ... znaczy „pod warunkiem…”.",
+        "en": "'A condizione di...' frames a conditional compromise."
+      }
+    },
+    "b2-media-sources-reading": {
+      "prompt": {
+        "ru": "Как корректно указать, что тезис не подтверждён первоисточниками?",
+        "pl": "Jak trafnie wskazać, że teza nie ma potwierdzenia w danych źródłowych?",
+        "en": "How do you point out that a claim lacks primary data?"
+      },
+      "options": [
+        "L'affermazione non è supportata da dati primari.",
+        "È tutto falso perché lo dico io.",
+        "Nessuno legge le fonti."
+      ],
+      "correct_index": 0,
+      "explanation": {
+        "ru": "Supportata da dati primari — подтверждено первичными данными.",
+        "pl": "Supportata da dati primari znaczy poparta danymi źródłowymi.",
+        "en": "'Supportata da dati primari' is precise and neutral."
+      }
+    },
+    "b2-async-work-reading": {
+      "prompt": {
+        "ru": "Как обосновать письменные апдейты вместо лишних созвонов?",
+        "pl": "Jak uzasadnić pisemne aktualizacje zamiast zbędnych spotkań?",
+        "en": "How do you justify written updates over frequent calls?"
+      },
+      "options": [
+        "Gli aggiornamenti scritti proteggono il lavoro concentrato tra fusi orari diversi.",
+        "Le riunioni sono sempre inutili.",
+        "Non mi piace parlare."
+      ],
+      "correct_index": 0,
+      "explanation": {
+        "ru": "Proteggere il lavoro concentrato — сохранять фокусное время команды.",
+        "pl": "Proteggere il lavoro concentrato oznacza chronić czas skupienia.",
+        "en": "'Proteggono il lavoro concentrato' explains the benefit clearly."
+      }
+    },
+    "b2-sustainability-reading": {
+      "prompt": {
+        "ru": "Как выразить важность измеримых целей вместо общих обещаний?",
+        "pl": "Jak wyrazić potrzebę mierzalnych celów zamiast ogólnych deklaracji?",
+        "en": "How do you stress measurable targets over vague pledges?"
+      },
+      "options": [
+        "Le promesse contano poco senza obiettivi verificabili sulle emissioni.",
+        "Le etichette verdi sono molto belle.",
+        "Tutti dovrebbero fare qualcosa."
+      ],
+      "correct_index": 0,
+      "explanation": {
+        "ru": "Obiettivi verificabili — проверяемые измеримые цели.",
+        "pl": "Obiettivi verificabili to mierzalne, weryfikowalne cele.",
+        "en": "'Obiettivi verificabili' emphasizes measurable accountability."
       }
     }
   },
@@ -6408,6 +7104,327 @@
         "pl": "Na przykład: La garanzia legale è ancora valida.",
         "en": "For example: La garanzia legale è ancora valida."
       }
+    },
+    "b1-project-deadline-listening": {
+      "prompt": {
+        "ru": "Послушай и впиши пропущенное слово.",
+        "pl": "Posłuchaj i wpisz brakujące słowo.",
+        "en": "Listen and type the missing word."
+      },
+      "gap": [
+        "Dobbiamo verificare le ",
+        " prima di venerdì."
+      ],
+      "answers": [
+        "priorità",
+        "priorita"
+      ],
+      "retry": {
+        "ru": "Попробуй медленную запись.",
+        "pl": "Spróbuj wolniejszego nagrania.",
+        "en": "Try the slower recording."
+      },
+      "explanation": {
+        "ru": "Dobbiamo verificare le priorità prima di venerdì.",
+        "pl": "Dobbiamo verificare le priorità prima di venerdì.",
+        "en": "Dobbiamo verificare le priorità prima di venerdì."
+      }
+    },
+    "b1-project-deadline-writing": {
+      "prompt": {
+        "ru": "Напиши коллеге, что отправишь обновлённый план до конца дня.",
+        "pl": "Napisz koledze, że wyślesz zaktualizowany plan do końca dnia.",
+        "en": "Write to a colleague that you will send the updated plan by evening."
+      },
+      "answers": [
+        "Invierò il piano aggiornato entro stasera.",
+        "Mando il piano aggiornato entro fine giornata."
+      ],
+      "explanation": {
+        "ru": "Например: Invierò il piano aggiornato entro stasera.",
+        "pl": "Na przykład: Invierò il piano aggiornato entro stasera.",
+        "en": "For example: Invierò il piano aggiornato entro stasera."
+      }
+    },
+    "b1-medical-visit-listening": {
+      "prompt": {
+        "ru": "Послушай и впиши пропущенное слово.",
+        "pl": "Posłuchaj i wpisz brakujące słowo.",
+        "en": "Listen and type the missing word."
+      },
+      "gap": [
+        "Prenda una ",
+        " due volte al giorno dopo i pasti."
+      ],
+      "answers": [
+        "compressa"
+      ],
+      "retry": {
+        "ru": "Попробуй медленную запись.",
+        "pl": "Spróbuj wolniejszego nagrania.",
+        "en": "Try the slower recording."
+      },
+      "explanation": {
+        "ru": "Prenda una compressa due volte al giorno dopo i pasti.",
+        "pl": "Prenda una compressa due volte al giorno dopo i pasti.",
+        "en": "Prenda una compressa due volte al giorno dopo i pasti."
+      }
+    },
+    "b1-medical-visit-writing": {
+      "prompt": {
+        "ru": "Спроси врача, есть ли у лекарства побочные эффекты.",
+        "pl": "Zapytaj lekarza, czy lek ma skutki uboczne.",
+        "en": "Ask the doctor if the medicine has side effects."
+      },
+      "answers": [
+        "Questo farmaco ha effetti collaterali?",
+        "Ci sono effetti collaterali per questo farmaco?"
+      ],
+      "explanation": {
+        "ru": "Например: Questo farmaco ha effetti collaterali?",
+        "pl": "Na przykład: Questo farmaco ha effetti collaterali?",
+        "en": "For example: Questo farmaco ha effetti collaterali?"
+      }
+    },
+    "b1-service-ticket-listening": {
+      "prompt": {
+        "ru": "Послушай и впиши пропущенное слово.",
+        "pl": "Posłuchaj i wpisz brakujące słowo.",
+        "en": "Listen and type the missing word."
+      },
+      "gap": [
+        "Provi a svuotare la ",
+        " del browser e riprovi."
+      ],
+      "answers": [
+        "cache"
+      ],
+      "retry": {
+        "ru": "Попробуй медленную запись.",
+        "pl": "Spróbuj wolniejszego nagrania.",
+        "en": "Try the slower recording."
+      },
+      "explanation": {
+        "ru": "Provi a svuotare la cache del browser e riprovi.",
+        "pl": "Provi a svuotare la cache del browser e riprovi.",
+        "en": "Provi a svuotare la cache del browser e riprovi."
+      }
+    },
+    "b1-service-ticket-writing": {
+      "prompt": {
+        "ru": "Напиши в поддержку, что не можешь войти после смены пароля.",
+        "pl": "Napisz do wsparcia, że nie możesz się zalogować po zmianie hasła.",
+        "en": "Tell support you cannot sign in after changing your password."
+      },
+      "answers": [
+        "Non riesco ad accedere dopo aver cambiato la password.",
+        "Non posso accedere dopo il cambio password."
+      ],
+      "explanation": {
+        "ru": "Например: Non riesco ad accedere dopo aver cambiato la password.",
+        "pl": "Na przykład: Non riesco ad accedere dopo aver cambiato la password.",
+        "en": "For example: Non riesco ad accedere dopo aver cambiato la password."
+      }
+    },
+    "b1-course-feedback-listening": {
+      "prompt": {
+        "ru": "Послушай и впиши пропущенное слово.",
+        "pl": "Posłuchaj i wpisz brakujące słowo.",
+        "en": "Listen and type the missing word."
+      },
+      "gap": [
+        "Le registrazioni audio aiutano molto a migliorare la ",
+        "."
+      ],
+      "answers": [
+        "pronuncia"
+      ],
+      "retry": {
+        "ru": "Попробуй медленную запись.",
+        "pl": "Spróbuj wolniejszego nagrania.",
+        "en": "Try the slower recording."
+      },
+      "explanation": {
+        "ru": "Le registrazioni audio aiutano molto a migliorare la pronuncia.",
+        "pl": "Le registrazioni audio aiutano molto a migliorare la pronuncia.",
+        "en": "Le registrazioni audio aiutano molto a migliorare la pronuncia."
+      }
+    },
+    "b1-course-feedback-writing": {
+      "prompt": {
+        "ru": "Напиши, что короткие ежедневные задания помогают тебе не терять ритм.",
+        "pl": "Napisz, że krótkie codzienne zadania pomagają Ci utrzymać rytm.",
+        "en": "Write that short daily tasks help you keep your study rhythm."
+      },
+      "answers": [
+        "Gli esercizi brevi ogni giorno mi aiutano a mantenere il ritmo.",
+        "I compiti brevi quotidiani mi aiutano a restare costante."
+      ],
+      "explanation": {
+        "ru": "Например: Gli esercizi brevi ogni giorno mi aiutano a mantenere il ritmo.",
+        "pl": "Na przykład: Gli esercizi brevi ogni giorno mi aiutano a mantenere il ritmo.",
+        "en": "For example: Gli esercizi brevi ogni giorno mi aiutano a mantenere il ritmo."
+      }
+    },
+    "b2-contract-terms-listening": {
+      "prompt": {
+        "ru": "Послушай и впиши пропущенное слово.",
+        "pl": "Posłuchaj i wpisz brakujące słowo.",
+        "en": "Listen and type the missing word."
+      },
+      "gap": [
+        "Entrambe le parti hanno concordato una clausola di ",
+        " flessibile."
+      ],
+      "answers": [
+        "rinnovo"
+      ],
+      "retry": {
+        "ru": "Попробуй медленную запись.",
+        "pl": "Spróbuj wolniejszego nagrania.",
+        "en": "Try the slower recording."
+      },
+      "explanation": {
+        "ru": "Entrambe le parti hanno concordato una clausola di rinnovo flessibile.",
+        "pl": "Entrambe le parti hanno concordato una clausola di rinnovo flessibile.",
+        "en": "Entrambe le parti hanno concordato una clausola di rinnovo flessibile."
+      }
+    },
+    "b2-contract-terms-writing": {
+      "prompt": {
+        "ru": "Предложи поэтапную оплату для снижения рисков сторон.",
+        "pl": "Zaproponuj płatność w etapach dla zmniejszenia ryzyka stron.",
+        "en": "Propose milestone-based payments to reduce risk for both sides."
+      },
+      "answers": [
+        "Potremmo suddividere il pagamento in fasi per ridurre il rischio per entrambe le parti.",
+        "Un pagamento a fasi ridurrebbe il rischio iniziale."
+      ],
+      "explanation": {
+        "ru": "Например: Potremmo suddividere il pagamento in fasi per ridurre il rischio per entrambe le parti.",
+        "pl": "Na przykład: Potremmo suddividere il pagamento in fasi per ridurre il rischio per entrambe le parti.",
+        "en": "For example: Potremmo suddividere il pagamento in fasi per ridurre il rischio per entrambe le parti."
+      }
+    },
+    "b2-media-sources-listening": {
+      "prompt": {
+        "ru": "Послушай и впиши пропущенное слово.",
+        "pl": "Posłuchaj i wpisz brakujące słowo.",
+        "en": "Listen and type the missing word."
+      },
+      "gap": [
+        "Occorre verificare la ",
+        " originale prima di citare uno studio."
+      ],
+      "answers": [
+        "metodologia"
+      ],
+      "retry": {
+        "ru": "Попробуй медленную запись.",
+        "pl": "Spróbuj wolniejszego nagrania.",
+        "en": "Try the slower recording."
+      },
+      "explanation": {
+        "ru": "Occorre verificare la metodologia originale prima di citare uno studio.",
+        "pl": "Occorre verificare la metodologia originale prima di citare uno studio.",
+        "en": "Occorre verificare la metodologia originale prima di citare uno studio."
+      }
+    },
+    "b2-media-sources-writing": {
+      "prompt": {
+        "ru": "Объясни, почему корреляция не доказывает причинно-следственную связь.",
+        "pl": "Wyjaśnij, dlaczego korelacja nie dowodzi przyczynowości.",
+        "en": "Explain why correlation does not prove causation."
+      },
+      "answers": [
+        "La correlazione non dimostra un rapporto di causa-effetto perché possono esserci altri fattori.",
+        "Correlazione non significa causalità senza prove controllate."
+      ],
+      "explanation": {
+        "ru": "Например: La correlazione non dimostra un rapporto di causa-effetto perché possono esserci altri fattori.",
+        "pl": "Na przykład: La correlazione non dimostra un rapporto di causa-effetto perché possono esserci altri fattori.",
+        "en": "For example: La correlazione non dimostra un rapporto di causa-effetto perché possono esserci altri fattori."
+      }
+    },
+    "b2-async-work-listening": {
+      "prompt": {
+        "ru": "Послушай и впиши пропущенное слово.",
+        "pl": "Posłuchaj i wpisz brakujące słowo.",
+        "en": "Listen and type the missing word."
+      },
+      "gap": [
+        "Una ",
+        " chiara riduce le riunioni di allineamento."
+      ],
+      "answers": [
+        "documentazione"
+      ],
+      "retry": {
+        "ru": "Попробуй медленную запись.",
+        "pl": "Spróbuj wolniejszego nagrania.",
+        "en": "Try the slower recording."
+      },
+      "explanation": {
+        "ru": "Una documentazione chiara riduce le riunioni di allineamento.",
+        "pl": "Una documentazione chiara riduce le riunioni di allineamento.",
+        "en": "Una documentazione chiara riduce le riunioni di allineamento."
+      }
+    },
+    "b2-async-work-writing": {
+      "prompt": {
+        "ru": "Сформулируй правило: когда всё-таки нужен живой созвон.",
+        "pl": "Sformułuj zasadę, kiedy potrzebne jest spotkanie na żywo.",
+        "en": "State a rule for when a live call is still necessary."
+      },
+      "answers": [
+        "Fissiamo una chiamata dal vivo solo per urgenze o scelte complesse.",
+        "Usiamo la chiamata solo quando un tema complesso resta bloccato per iscritto."
+      ],
+      "explanation": {
+        "ru": "Например: Fissiamo una chiamata dal vivo solo per urgenze o scelte complesse.",
+        "pl": "Na przykład: Fissiamo una chiamata dal vivo solo per urgenze o scelte complesse.",
+        "en": "For example: Fissiamo una chiamata dal vivo solo per urgenze o scelte complesse."
+      }
+    },
+    "b2-sustainability-listening": {
+      "prompt": {
+        "ru": "Послушай и впиши пропущенное слово.",
+        "pl": "Posłuchaj i wpisz brakujące słowo.",
+        "en": "Listen and type the missing word."
+      },
+      "gap": [
+        "Passare a ",
+        " riutilizzabili ha ridotto gli scarti in magazzino."
+      ],
+      "answers": [
+        "imballaggi"
+      ],
+      "retry": {
+        "ru": "Попробуй медленную запись.",
+        "pl": "Spróbuj wolniejszego nagrania.",
+        "en": "Try the slower recording."
+      },
+      "explanation": {
+        "ru": "Passare a imballaggi riutilizzabili ha ridotto gli scarti in magazzino.",
+        "pl": "Passare a imballaggi riutilizzabili ha ridotto gli scarti in magazzino.",
+        "en": "Passare a imballaggi riutilizzabili ha ridotto gli scarti in magazzino."
+      }
+    },
+    "b2-sustainability-writing": {
+      "prompt": {
+        "ru": "Опиши один конкретный шаг для снижения выбросов в логистике.",
+        "pl": "Opisz jeden konkretny krok zmniejszający emisje w logistyce.",
+        "en": "Describe one concrete step to lower logistics emissions."
+      },
+      "answers": [
+        "Consolidare le spedizioni regionali riduce i viaggi a vuoto e le emissioni.",
+        "Usare il trasporto ferroviario sulle tratte lunghe abbatte le emissioni."
+      ],
+      "explanation": {
+        "ru": "Например: Consolidare le spedizioni regionali riduce i viaggi a vuoto e le emissioni.",
+        "pl": "Na przykład: Consolidare le spedizioni regionali riduce i viaggi a vuoto e le emissioni.",
+        "en": "For example: Consolidare le spedizioni regionali riduce i viaggi a vuoto e le emissioni."
+      }
     }
   },
   "web_order": {
@@ -7690,6 +8707,270 @@
         "ru": "Esigiamo il rimborso integrale.",
         "pl": "Esigiamo il rimborso integrale.",
         "en": "Esigiamo il rimborso integrale."
+      }
+    },
+    "b1-project-deadline-phrase": {
+      "prompt": {
+        "ru": "Собери итальянскую фразу по порядку.",
+        "pl": "Ułóż włoskie zdanie po kolei.",
+        "en": "Put the Italian sentence in order."
+      },
+      "parts": [
+        "entro",
+        "aggiornato",
+        "Invierò",
+        "sera.",
+        "il",
+        "report"
+      ],
+      "order": [
+        2,
+        4,
+        5,
+        1,
+        0,
+        3
+      ],
+      "retry": {
+        "ru": "Начни с: Invierò",
+        "pl": "Zacznij od: Invierò",
+        "en": "Start with: Invierò"
+      },
+      "explanation": {
+        "ru": "Верный порядок слов в итальянском предложении.",
+        "pl": "Poprawny szyk zdania po włosku.",
+        "en": "Correct Italian word order."
+      }
+    },
+    "b1-medical-visit-phrase": {
+      "prompt": {
+        "ru": "Собери итальянскую фразу по порядку.",
+        "pl": "Ułóż włoskie zdanie po kolei.",
+        "en": "Put the Italian sentence in order."
+      },
+      "parts": [
+        "effetti",
+        "Questo",
+        "ha",
+        "collaterali?",
+        "farmaco"
+      ],
+      "order": [
+        1,
+        4,
+        2,
+        0,
+        3
+      ],
+      "retry": {
+        "ru": "Начни с: Questo",
+        "pl": "Zacznij od: Questo",
+        "en": "Start with: Questo"
+      },
+      "explanation": {
+        "ru": "Верный порядок слов в итальянском предложении.",
+        "pl": "Poprawny szyk zdania po włosku.",
+        "en": "Correct Italian word order."
+      }
+    },
+    "b1-service-ticket-phrase": {
+      "prompt": {
+        "ru": "Собери итальянскую фразу по порядку.",
+        "pl": "Ułóż włoskie zdanie po kolei.",
+        "en": "Put the Italian sentence in order."
+      },
+      "parts": [
+        "schermata",
+        "dell'errore.",
+        "Ho",
+        "la",
+        "allegato"
+      ],
+      "order": [
+        2,
+        4,
+        3,
+        0,
+        1
+      ],
+      "retry": {
+        "ru": "Начни с: Ho",
+        "pl": "Zacznij od: Ho",
+        "en": "Start with: Ho"
+      },
+      "explanation": {
+        "ru": "Верный порядок слов в итальянском предложении.",
+        "pl": "Poprawny szyk zdania po włosku.",
+        "en": "Correct Italian word order."
+      }
+    },
+    "b1-course-feedback-phrase": {
+      "prompt": {
+        "ru": "Собери итальянскую фразу по порядку.",
+        "pl": "Ułóż włoskie zdanie po kolei.",
+        "en": "Put the Italian sentence in order."
+      },
+      "parts": [
+        "esercizi",
+        "brevi",
+        "Preferisco",
+        "quotidiani.",
+        "fare"
+      ],
+      "order": [
+        2,
+        4,
+        0,
+        1,
+        3
+      ],
+      "retry": {
+        "ru": "Начни с: Preferisco",
+        "pl": "Zacznij od: Preferisco",
+        "en": "Start with: Preferisco"
+      },
+      "explanation": {
+        "ru": "Верный порядок слов в итальянском предложении.",
+        "pl": "Poprawny szyk zdania po włosku.",
+        "en": "Correct Italian word order."
+      }
+    },
+    "b2-contract-terms-phrase": {
+      "prompt": {
+        "ru": "Собери итальянскую фразу по порядку.",
+        "pl": "Ułóż włoskie zdanie po kolei.",
+        "en": "Put the Italian sentence in order."
+      },
+      "parts": [
+        "equilibrio",
+        "tra",
+        "Cerchiamo",
+        "un",
+        "qualità.",
+        "costi",
+        "e"
+      ],
+      "order": [
+        2,
+        3,
+        0,
+        1,
+        5,
+        6,
+        4
+      ],
+      "retry": {
+        "ru": "Начни с: Cerchiamo",
+        "pl": "Zacznij od: Cerchiamo",
+        "en": "Start with: Cerchiamo"
+      },
+      "explanation": {
+        "ru": "Верный порядок слов в итальянском предложении.",
+        "pl": "Poprawny szyk zdania po włosku.",
+        "en": "Correct Italian word order."
+      }
+    },
+    "b2-media-sources-phrase": {
+      "prompt": {
+        "ru": "Собери итальянскую фразу по порядку.",
+        "pl": "Ułóż włoskie zdanie po kolei.",
+        "en": "Put the Italian sentence in order."
+      },
+      "parts": [
+        "fuori",
+        "citazioni",
+        "Le",
+        "contesto",
+        "distorcono",
+        "il",
+        "significato."
+      ],
+      "order": [
+        2,
+        1,
+        0,
+        3,
+        4,
+        5,
+        6
+      ],
+      "retry": {
+        "ru": "Начни с: Le",
+        "pl": "Zacznij od: Le",
+        "en": "Start with: Le"
+      },
+      "explanation": {
+        "ru": "Верный порядок слов в итальянском предложении.",
+        "pl": "Poprawny szyk zdania po włosku.",
+        "en": "Correct Italian word order."
+      }
+    },
+    "b2-async-work-phrase": {
+      "prompt": {
+        "ru": "Собери итальянскую фразу по порядку.",
+        "pl": "Ułóż włoskie zdanie po kolei.",
+        "en": "Put the Italian sentence in order."
+      },
+      "parts": [
+        "accessibili",
+        "restano",
+        "scritte",
+        "Le",
+        "decisioni",
+        "a",
+        "tutti."
+      ],
+      "order": [
+        3,
+        4,
+        2,
+        1,
+        0,
+        5,
+        6
+      ],
+      "retry": {
+        "ru": "Начни с: Le",
+        "pl": "Zacznij od: Le",
+        "en": "Start with: Le"
+      },
+      "explanation": {
+        "ru": "Верный порядок слов в итальянском предложении.",
+        "pl": "Poprawny szyk zdania po włosku.",
+        "en": "Correct Italian word order."
+      }
+    },
+    "b2-sustainability-phrase": {
+      "prompt": {
+        "ru": "Собери итальянскую фразу по порядку.",
+        "pl": "Ułóż włoskie zdanie po kolei.",
+        "en": "Put the Italian sentence in order."
+      },
+      "parts": [
+        "verifiche",
+        "prevengono",
+        "Le",
+        "indipendenti",
+        "dichiarazioni",
+        "ingannevoli."
+      ],
+      "order": [
+        2,
+        0,
+        3,
+        1,
+        4,
+        5
+      ],
+      "retry": {
+        "ru": "Начни с: Le",
+        "pl": "Zacznij od: Le",
+        "en": "Start with: Le"
+      },
+      "explanation": {
+        "ru": "Верный порядок слов в итальянском предложении.",
+        "pl": "Poprawny szyk zdania po włosku.",
+        "en": "Correct Italian word order."
       }
     }
   },
@@ -10757,6 +12038,462 @@
           "ru": "Претензия по правам потребителей на уровне B2 успешно предъявлена!",
           "pl": "Reklamacja konsumencka na poziomie B2 złożona pomyślnie!",
           "en": "B2 consumer claim asserted successfully!"
+        }
+      }
+    },
+    "b1-project-deadline-dialogue": {
+      "prompt": {
+        "ru": "Выбери подходящие реплики в диалоге.",
+        "pl": "Wybierz odpowiednie odpowiedzi w dialogu.",
+        "en": "Choose the right replies in the dialogue."
+      },
+      "nodes": {
+        "start": {
+          "line": "Riusciamo a consegnare tutto domani mattina?",
+          "choices": [
+            {
+              "label": "Abbiamo trovato un errore, potremmo posticipare la consegna di un giorno?",
+              "target": "followup"
+            },
+            {
+              "label": "Vado in autobus.",
+              "target": "miss"
+            }
+          ]
+        },
+        "followup": {
+          "line": "Va bene. Quando puoi condividere il nuovo piano?",
+          "choices": [
+            {
+              "label": "Invierò il piano aggiornato entro stasera.",
+              "target": "done"
+            },
+            {
+              "label": "Un caffè, per favore.",
+              "target": "miss"
+            }
+          ]
+        },
+        "miss": {
+          "line": "Puoi chiarire i nuovi tempi?",
+          "choices": [],
+          "result": "miss"
+        },
+        "done": {
+          "line": "Perfetto, grazie per averci avvisato in anticipo!",
+          "choices": [],
+          "result": "success"
+        }
+      },
+      "results": {
+        "miss": {
+          "ru": "Попробуй так: Abbiamo trovato un errore, potremmo posticipare la consegna di un giorno? -> Invierò il piano aggiornato entro stasera.",
+          "pl": "Spróbuj tak: Abbiamo trovato un errore, potremmo posticipare la consegna di un giorno? -> Invierò il piano aggiornato entro stasera.",
+          "en": "Try: Abbiamo trovato un errore, potremmo posticipare la consegna di un giorno? -> Invierò il piano aggiornato entro stasera."
+        },
+        "success": {
+          "ru": "Отличный диалог на итальянском!",
+          "pl": "Świetny dialog po włosku!",
+          "en": "Great Italian dialogue!"
+        }
+      }
+    },
+    "b1-medical-visit-dialogue": {
+      "prompt": {
+        "ru": "Выбери подходящие реплики в диалоге.",
+        "pl": "Wybierz odpowiednie odpowiedzi w dialogu.",
+        "en": "Choose the right replies in the dialogue."
+      },
+      "nodes": {
+        "start": {
+          "line": "Da quanto tempo non si sente bene?",
+          "choices": [
+            {
+              "label": "Ho questa tosse da tre giorni.",
+              "target": "followup"
+            },
+            {
+              "label": "Il conto, per favore.",
+              "target": "miss"
+            }
+          ]
+        },
+        "followup": {
+          "line": "Le prescrivo una terapia per una settimana.",
+          "choices": [
+            {
+              "label": "Questo farmaco ha effetti collaterali?",
+              "target": "done"
+            },
+            {
+              "label": "Dov'è la stazione?",
+              "target": "miss"
+            }
+          ]
+        },
+        "miss": {
+          "line": "Mi descriva meglio i sintomi.",
+          "choices": [],
+          "result": "miss"
+        },
+        "done": {
+          "line": "Solo un po' di sonnolenza, quindi lo prenda la sera.",
+          "choices": [],
+          "result": "success"
+        }
+      },
+      "results": {
+        "miss": {
+          "ru": "Попробуй так: Ho questa tosse da tre giorni. -> Questo farmaco ha effetti collaterali?",
+          "pl": "Spróbuj tak: Ho questa tosse da tre giorni. -> Questo farmaco ha effetti collaterali?",
+          "en": "Try: Ho questa tosse da tre giorni. -> Questo farmaco ha effetti collaterali?"
+        },
+        "success": {
+          "ru": "Отличный диалог на итальянском!",
+          "pl": "Świetny dialog po włosku!",
+          "en": "Great Italian dialogue!"
+        }
+      }
+    },
+    "b1-service-ticket-dialogue": {
+      "prompt": {
+        "ru": "Выбери подходящие реплики в диалоге.",
+        "pl": "Wybierz odpowiednie odpowiedzi w dialogu.",
+        "en": "Choose the right replies in the dialogue."
+      },
+      "nodes": {
+        "start": {
+          "line": "Grazie per aver contattato l'assistenza. Qual è il problema?",
+          "choices": [
+            {
+              "label": "Non riesco ad accedere dopo aver cambiato la password.",
+              "target": "followup"
+            },
+            {
+              "label": "Ho prenotato un tavolo.",
+              "target": "miss"
+            }
+          ]
+        },
+        "followup": {
+          "line": "Può allegare un'immagine del messaggio di errore?",
+          "choices": [
+            {
+              "label": "Ho allegato la schermata dell'errore.",
+              "target": "done"
+            },
+            {
+              "label": "Piove molto oggi.",
+              "target": "miss"
+            }
+          ]
+        },
+        "miss": {
+          "line": "Può spiegare cosa succede quando prova ad accedere?",
+          "choices": [],
+          "result": "miss"
+        },
+        "done": {
+          "line": "Ricevuto, stiamo ripristinando il suo accesso.",
+          "choices": [],
+          "result": "success"
+        }
+      },
+      "results": {
+        "miss": {
+          "ru": "Попробуй так: Non riesco ad accedere dopo aver cambiato la password. -> Ho allegato la schermata dell'errore.",
+          "pl": "Spróbuj tak: Non riesco ad accedere dopo aver cambiato la password. -> Ho allegato la schermata dell'errore.",
+          "en": "Try: Non riesco ad accedere dopo aver cambiato la password. -> Ho allegato la schermata dell'errore."
+        },
+        "success": {
+          "ru": "Отличный диалог на итальянском!",
+          "pl": "Świetny dialog po włosku!",
+          "en": "Great Italian dialogue!"
+        }
+      }
+    },
+    "b1-course-feedback-dialogue": {
+      "prompt": {
+        "ru": "Выбери подходящие реплики в диалоге.",
+        "pl": "Wybierz odpowiednie odpowiedzi w dialogu.",
+        "en": "Choose the right replies in the dialogue."
+      },
+      "nodes": {
+        "start": {
+          "line": "Come ti trovi con il ritmo attuale del corso?",
+          "choices": [
+            {
+              "label": "Gli esercizi brevi ogni giorno mi aiutano a mantenere il ritmo.",
+              "target": "followup"
+            },
+            {
+              "label": "Il treno parte alle otto.",
+              "target": "miss"
+            }
+          ]
+        },
+        "followup": {
+          "line": "C'è qualcosa che vorresti aggiungere?",
+          "choices": [
+            {
+              "label": "Sarebbe utile avere più dialoghi pratici.",
+              "target": "done"
+            },
+            {
+              "label": "Abito a Milano.",
+              "target": "miss"
+            }
+          ]
+        },
+        "miss": {
+          "line": "Cosa funziona meglio per te?",
+          "choices": [],
+          "result": "miss"
+        },
+        "done": {
+          "line": "Ottimo spunto, lo inseriremo nel prossimo modulo!",
+          "choices": [],
+          "result": "success"
+        }
+      },
+      "results": {
+        "miss": {
+          "ru": "Попробуй так: Gli esercizi brevi ogni giorno mi aiutano a mantenere il ritmo. -> Sarebbe utile avere più dialoghi pratici.",
+          "pl": "Spróbuj tak: Gli esercizi brevi ogni giorno mi aiutano a mantenere il ritmo. -> Sarebbe utile avere più dialoghi pratici.",
+          "en": "Try: Gli esercizi brevi ogni giorno mi aiutano a mantenere il ritmo. -> Sarebbe utile avere più dialoghi pratici."
+        },
+        "success": {
+          "ru": "Отличный диалог на итальянском!",
+          "pl": "Świetny dialog po włosku!",
+          "en": "Great Italian dialogue!"
+        }
+      }
+    },
+    "b2-contract-terms-dialogue": {
+      "prompt": {
+        "ru": "Выбери подходящие реплики в диалоге.",
+        "pl": "Wybierz odpowiednie odpowiedzi w dialogu.",
+        "en": "Choose the right replies in the dialogue."
+      },
+      "nodes": {
+        "start": {
+          "line": "Il costo iniziale supera il budget previsto per questo trimestre.",
+          "choices": [
+            {
+              "label": "Potremmo suddividere il pagamento in fasi per ridurre l'impatto iniziale.",
+              "target": "followup"
+            },
+            {
+              "label": "Prenda l'autobus verde.",
+              "target": "miss"
+            }
+          ]
+        },
+        "followup": {
+          "line": "Questo aiuta. E per quanto riguarda la consegna?",
+          "choices": [
+            {
+              "label": "A condizione di definire l'ambito questa settimana, consegniamo in sei settimane.",
+              "target": "done"
+            },
+            {
+              "label": "Mi chiamo Marco.",
+              "target": "miss"
+            }
+          ]
+        },
+        "miss": {
+          "line": "Come potremmo strutturare l'accordo?",
+          "choices": [],
+          "result": "miss"
+        },
+        "done": {
+          "line": "Soluzione equilibrata: la inseriamo nella bozza.",
+          "choices": [],
+          "result": "success"
+        }
+      },
+      "results": {
+        "miss": {
+          "ru": "Попробуй так: Potremmo suddividere il pagamento in fasi per ridurre l'impatto iniziale. -> A condizione di definire l'ambito questa settimana, consegniamo in sei settimane.",
+          "pl": "Spróbuj tak: Potremmo suddividere il pagamento in fasi per ridurre l'impatto iniziale. -> A condizione di definire l'ambito questa settimana, consegniamo in sei settimane.",
+          "en": "Try: Potremmo suddividere il pagamento in fasi per ridurre l'impatto iniziale. -> A condizione di definire l'ambito questa settimana, consegniamo in sei settimane."
+        },
+        "success": {
+          "ru": "Отличный диалог на итальянском!",
+          "pl": "Świetny dialog po włosku!",
+          "en": "Great Italian dialogue!"
+        }
+      }
+    },
+    "b2-media-sources-dialogue": {
+      "prompt": {
+        "ru": "Выбери подходящие реплики в диалоге.",
+        "pl": "Wybierz odpowiednie odpowiedzi w dialogu.",
+        "en": "Choose the right replies in the dialogue."
+      },
+      "nodes": {
+        "start": {
+          "line": "Questo grafico virale mostra un calo improvviso. Lo pubblichiamo?",
+          "choices": [
+            {
+              "label": "Non ancora: l'affermazione non è supportata da dati primari.",
+              "target": "followup"
+            },
+            {
+              "label": "Ho una sorella.",
+              "target": "miss"
+            }
+          ]
+        },
+        "followup": {
+          "line": "Cosa conviene controllare per primo?",
+          "choices": [
+            {
+              "label": "Verifichiamo la metodologia originale e la dimensione del campione.",
+              "target": "done"
+            },
+            {
+              "label": "Vorrei un bicchiere d'acqua.",
+              "target": "miss"
+            }
+          ]
+        },
+        "miss": {
+          "line": "Perché preferisci aspettare?",
+          "choices": [],
+          "result": "miss"
+        },
+        "done": {
+          "line": "Ottima scelta: la precisione viene prima della fretta.",
+          "choices": [],
+          "result": "success"
+        }
+      },
+      "results": {
+        "miss": {
+          "ru": "Попробуй так: Non ancora: l'affermazione non è supportata da dati primari. -> Verifichiamo la metodologia originale e la dimensione del campione.",
+          "pl": "Spróbuj tak: Non ancora: l'affermazione non è supportata da dati primari. -> Verifichiamo la metodologia originale e la dimensione del campione.",
+          "en": "Try: Non ancora: l'affermazione non è supportata da dati primari. -> Verifichiamo la metodologia originale e la dimensione del campione."
+        },
+        "success": {
+          "ru": "Отличный диалог на итальянском!",
+          "pl": "Świetny dialog po włosku!",
+          "en": "Great Italian dialogue!"
+        }
+      }
+    },
+    "b2-async-work-dialogue": {
+      "prompt": {
+        "ru": "Выбери подходящие реплики в диалоге.",
+        "pl": "Wybierz odpowiednie odpowiedzi w dialogu.",
+        "en": "Choose the right replies in the dialogue."
+      },
+      "nodes": {
+        "start": {
+          "line": "Il calendario è pieno di brevi chiamate di aggiornamento.",
+          "choices": [
+            {
+              "label": "Gli aggiornamenti scritti proteggono il lavoro concentrato del team.",
+              "target": "followup"
+            },
+            {
+              "label": "La lezione inizia alle nove.",
+              "target": "miss"
+            }
+          ]
+        },
+        "followup": {
+          "line": "Quando manteniamo comunque una chiamata dal vivo?",
+          "choices": [
+            {
+              "label": "Solo per urgenze o decisioni complesse.",
+              "target": "done"
+            },
+            {
+              "label": "Abito vicino al parco.",
+              "target": "miss"
+            }
+          ]
+        },
+        "miss": {
+          "line": "Come evitiamo discussioni infinite in chat?",
+          "choices": [],
+          "result": "miss"
+        },
+        "done": {
+          "line": "Ottimo, proviamo questa regola dal prossimo sprint.",
+          "choices": [],
+          "result": "success"
+        }
+      },
+      "results": {
+        "miss": {
+          "ru": "Попробуй так: Gli aggiornamenti scritti proteggono il lavoro concentrato del team. -> Solo per urgenze o decisioni complesse.",
+          "pl": "Spróbuj tak: Gli aggiornamenti scritti proteggono il lavoro concentrato del team. -> Solo per urgenze o decisioni complesse.",
+          "en": "Try: Gli aggiornamenti scritti proteggono il lavoro concentrato del team. -> Solo per urgenze o decisioni complesse."
+        },
+        "success": {
+          "ru": "Отличный диалог на итальянском!",
+          "pl": "Świetny dialog po włosku!",
+          "en": "Great Italian dialogue!"
+        }
+      }
+    },
+    "b2-sustainability-dialogue": {
+      "prompt": {
+        "ru": "Выбери подходящие реплики в диалоге.",
+        "pl": "Wybierz odpowiednie odpowiedzi w dialogu.",
+        "en": "Choose the right replies in the dialogue."
+      },
+      "nodes": {
+        "start": {
+          "line": "Come possiamo rendere credibile il nostro rapporto ambientale?",
+          "choices": [
+            {
+              "label": "Le promesse contano poco senza obiettivi verificabili sulle emissioni.",
+              "target": "followup"
+            },
+            {
+              "label": "Sì, un caffè grazie.",
+              "target": "miss"
+            }
+          ]
+        },
+        "followup": {
+          "line": "Quale intervento concreto ha l'impatto più rapido?",
+          "choices": [
+            {
+              "label": "Consolidare le spedizioni regionali per ridurre i viaggi a vuoto.",
+              "target": "done"
+            },
+            {
+              "label": "Mio fratello vive a Roma.",
+              "target": "miss"
+            }
+          ]
+        },
+        "miss": {
+          "line": "Puoi indicare una misura più concreta?",
+          "choices": [],
+          "result": "miss"
+        },
+        "done": {
+          "line": "Perfetto, così abbiamo una base misurabile per il trimestre.",
+          "choices": [],
+          "result": "success"
+        }
+      },
+      "results": {
+        "miss": {
+          "ru": "Попробуй так: Le promesse contano poco senza obiettivi verificabili sulle emissioni. -> Consolidare le spedizioni regionali per ridurre i viaggi a vuoto.",
+          "pl": "Spróbuj tak: Le promesse contano poco senza obiettivi verificabili sulle emissioni. -> Consolidare le spedizioni regionali per ridurre i viaggi a vuoto.",
+          "en": "Try: Le promesse contano poco senza obiettivi verificabili sulle emissioni. -> Consolidare le spedizioni regionali per ridurre i viaggi a vuoto."
+        },
+        "success": {
+          "ru": "Отличный диалог на итальянском!",
+          "pl": "Świetny dialog po włosku!",
+          "en": "Great Italian dialogue!"
         }
       }
     }
