@@ -41,8 +41,8 @@ class WebEntrySmokeTests(TestCase):
         fetch.side_effect = self.rendered_route
         results = run_web_entry_smoke("https://example.test")
         self.assertEqual([x.name for x in results], [
-            "landing", "demo-pl", "demo-es", "demo-it", "register-pl",
-            "register-es", "register-it-pilot", "forgot-password",
+            "landing", "demo-pl", "demo-en", "demo-es", "demo-it", "register-pl",
+            "register-en", "register-es", "register-it-pilot", "forgot-password",
             "login-course-recovery", "recovery-return-to-course",
         ])
         self.assertEqual(fetch.call_count, len(results))

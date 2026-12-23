@@ -17,7 +17,7 @@ class SeoEndpointsAndMetaTests(TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertEqual(response["Content-Type"], "application/xml; charset=utf-8")
         origin = settings.PUBLIC_APP_ORIGIN.rstrip("/")
-        for route in ("login", "register", "public-demo", "spanish-guest-demo", "italian-guest-demo", "privacy", "terms", "pricing", "sources"):
+        for route in ("login", "register", "public-demo", "english-guest-demo", "spanish-guest-demo", "italian-guest-demo", "privacy", "terms", "pricing", "sources"):
             self.assertContains(response, f"<loc>{origin}{reverse(route)}</loc>")
         self.assertNotContains(response, "/account/")
         self.assertNotContains(response, "/api/")
