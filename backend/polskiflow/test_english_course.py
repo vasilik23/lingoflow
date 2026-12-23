@@ -1,0 +1,77 @@
+from unittest.mock import patch
+
+from django.test import TestCase, override_settings
+from django.urls import reverse
+
+from polskiflow.auth import ACCESS_COOKIE, SupabaseUser
+from polskiflow.english_course import english_course
+from polskiflow.study_languages import study_languages_context
+
+
+@override_settings(
+    STUDY_LANGUAGE_SWITCH_ENABLED=True,
+    STUDY_ACCOUNT_SYNC_ENABLED=True,
+)
+class EnglishCourseTests(TestCase):
+    def setUp(self):
+        super().setUp()
+        self.user = SupabaseUser("10000000-0000-4000-8000-000000000099", "en@example.test", study_language="en")
+        self.client.cookies[ACCESS_COOKIE] = "tok-en"
+        self.client.cookies["django_language"] = "ru"
+        patcher = patch("polskiflow.auth.authenticate_access_token", return_value=self.user)
+        patcher.start()
+        self.addCleanup(patcher.stop)
+
+    def test_english_a1_b2_package_is_registered_and_discoverable(self):
+        pkg = english_course()
+        self.assertIsNotNone(pkg)
+        self.assertEqual(pkg.web_levels, ("A1", "A2", "B1", "B2"))
+        self.assertEqual(len(pkg.activities), 80)
+        courses = {c["code"]: c for c in study_languages_context()["courses"]}
+        self.assertIn("en", courses)
+        self.assertEqual(courses["en"]["name"], "Английский")
+
+    def test_english_learn_hub_and_activities_render_with_audio(self):
+        with patch("polskiflow.package_course_views.load_study_rows", return_value={}):
+            learn = self.client.get(reverse("learn-hub"))
+        self.assertEqual(learn.status_code, 200)
+        self.assertEqual(len(learn.context["level_groups"]), 4)
+        self.assertContains(learn, "Ключевая фраза: В кафе (A1)")
+        self.assertContains(learn, "Ключевая фраза: Права потребителей (B2)")
+
+        for activity_id in (
+            "en-a1-cafe-reading",
+            "en-a1-cafe-listening",
+            "en-a1-cafe-phrase",
+            "en-a1-cafe-writing",
+            "en-a1-cafe-dialogue",
+        ):
+            with self.subTest(activity_id=activity_id), patch(
+                "polskiflow.package_course_views.load_study_rows", return_value={}
+            ):
+                res = self.client.get(reverse("package-course-lesson", args=["en", activity_id]))
+                self.assertEqual(res.status_code, 200)
+
+    def test_english_word_decks_pairs_and_shadowing_work_across_a1_b2(self):
+        words = self.client.get(reverse("word-decks"))
+        self.assertEqual(words.status_code, 200)
+        self.assertContains(words, "data-practice-pairs-link")
+        self.assertContains(words, "data-practice-shadowing-link")
+
+        deck = self.client.get(reverse("word-deck", args=("en", "a1", "cafe")))
+        self.assertEqual(deck.status_code, 200)
+        self.assertContains(deck, 'lang="en">menu')
+
+        for level in ("A1", "A2", "B1", "B2"):
+            with self.subTest(level=level):
+                pairs_res = self.client.get(reverse("practice-pairs") + f"?level={level}")
+                self.assertEqual(pairs_res.status_code, 200)
+                self.assertEqual(pairs_res.context["study_lang"], "en")
+                self.assertEqual(pairs_res.context["total_pairs"], 5)
+                self.assertContains(pairs_res, "data:audio/mpeg;base64,")
+
+                shadow_res = self.client.get(reverse("practice-shadowing") + f"?level={level}")
+                self.assertEqual(shadow_res.status_code, 200)
+                self.assertEqual(shadow_res.context["study_lang"], "en")
+                self.assertEqual(len(shadow_res.context["items"]), 8)
+                self.assertContains(shadow_res, "data:audio/mpeg;base64,")

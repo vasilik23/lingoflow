@@ -257,3 +257,4 @@ STRIPE_SECRET_KEY = os.environ.get("STRIPE_SECRET_KEY", "").strip()
 STRIPE_PRICE_ID_PRO = os.environ.get("STRIPE_PRICE_ID_PRO", "").strip()
 STRIPE_WEBHOOK_SECRET = os.environ.get("STRIPE_WEBHOOK_SECRET", "").strip()
 PRO_MONTHLY_PRICE_EUR = os.environ.get("PRO_MONTHLY_PRICE_EUR", "€7 / мес").strip()
+ENGLISH_COURSE_ENABLED = os.environ.get("ENGLISH_COURSE_ENABLED", "true").lower() == "true"

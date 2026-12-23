@@ -25,7 +25,14 @@ from polskiflow.italian_pilot import (
 )
 from polskiflow.italian_topic_categories import italian_topic_categories
 from polskiflow.package_activity_streak import italian_activity_streak
+from polskiflow.english_course import ENGLISH_COURSE_ID, english_course, english_course_enabled
 from polskiflow.package_courses import WEB_DIALOGUE_LIMIT, registered_package
+
+
+def _resolve_package(course_id):
+    if course_id == ENGLISH_COURSE_ID and english_course_enabled():
+        return english_course()
+    return registered_package(course_id)
 from polskiflow.study_review_store import finish_study_lesson, load_study_rows
 
 
@@ -153,7 +160,7 @@ def package_continuation(request, course, activity_id):
 def package_activity_api(request, course_id, activity_id):
     if not _valid_bearer(request):
         return _error_response("bearer_required", "A valid Bearer token is required", 401)
-    course = registered_package(course_id)
+    course = _resolve_package(course_id)
     if course is None or not course.supports_native(activity_id):
         return _error_response("lesson_not_found", "Active lesson was not found", 404)
     rows = _rows(request, course)
@@ -168,7 +175,7 @@ def package_activity_api(request, course_id, activity_id):
 def package_lesson(request, course_id, activity_id):
     from polskiflow.study_mode import active_code
 
-    course = registered_package(course_id)
+    course = _resolve_package(course_id)
     if course is None or active_code(request.supabase_user) != course_id or activity_id not in course.activities:
         raise Http404
     return _browser_lesson(request, course, activity_id)

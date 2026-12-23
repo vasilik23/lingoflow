@@ -260,9 +260,15 @@ class StudyModeMiddleware:
                     status=200 if safe_read else 409,
                 ))
         if route in SURFACES and safe_read:
+            from polskiflow.english_course import ENGLISH_COURSE_ID, english_course, english_course_enabled
             from polskiflow.package_courses import registered_package
 
-            if package := registered_package(course_code):
+            package = (
+                english_course()
+                if course_code == ENGLISH_COURSE_ID and english_course_enabled()
+                else registered_package(course_code)
+            )
+            if package:
                 from polskiflow.package_course_views import package_surface
 
                 return private(package_surface(request, package, SURFACES[route]))

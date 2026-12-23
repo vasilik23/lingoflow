@@ -22,6 +22,7 @@ from polskiflow.word_deck_data import DECKS
 PL_LEVELS = ("A1", "A2", "B1", "B2", "C1", "C2")
 ES_LEVELS = ("A1", "A2", "B1", "B2")
 IT_LEVELS = ("A1", "A2", "B1", "B2")
+EN_LEVELS = ("A1", "A2", "B1", "B2")
 
 COPY = {
     "ru": {
@@ -109,6 +110,8 @@ def _selected_level(request, study_lang: str) -> tuple[str, tuple[str, ...]]:
         levels = ES_LEVELS
     elif study_lang == "it-pilot":
         levels = IT_LEVELS
+    elif study_lang == "en":
+        levels = EN_LEVELS
     else:
         levels = PL_LEVELS
     raw = request.GET.get("level", "").strip().upper()
@@ -119,7 +122,7 @@ def _selected_level(request, study_lang: str) -> tuple[str, tuple[str, ...]]:
         from polskiflow.spanish_level import spanish_level_preference
 
         preferred = spanish_level_preference(request)
-    elif study_lang == "it-pilot":
+    elif study_lang in {"it-pilot", "en"}:
         preferred = "A1"
     else:
         preferred = str(load_profile_level(request.supabase_access_token, user.id) or "").upper()
@@ -128,22 +131,24 @@ def _selected_level(request, study_lang: str) -> tuple[str, tuple[str, ...]]:
     return "A1", levels
 
 
-def _italian_word_deck_pool(level: str, ui_lang: str) -> list[dict]:
+def _word_deck_pool(course: str, level: str, ui_lang: str) -> list[dict]:
+    from polskiflow.word_deck_data import COURSE_COLUMNS
     from polskiflow.word_listen import _audio
 
     level_decks = DECKS.get(level.lower(), {})
-    gloss_col = {"ru": 3, "pl": 0, "en": 4}.get(ui_lang, 3)
+    term_col = COURSE_COLUMNS[course]
+    gloss_col = 3 if (course == "en" and ui_lang == "en") else {"ru": 3, "pl": 0, "en": 4}.get(ui_lang, 3)
     items: list[dict] = []
     seen: set[str] = set()
     for topic, (_, words) in level_decks.items():
         for pos, row in enumerate(words, 1):
-            term = row[2].strip()
+            term = row[term_col].strip()
             if not term or term.lower() in seen:
                 continue
             seen.add(term.lower())
-            audio = _audio("it-pilot", level.lower(), topic, pos)
+            audio = _audio(course, level.lower(), topic, pos)
             items.append({
-                "id": f"it-{level.lower()}-{topic}-{pos}",
+                "id": f"{course}-{level.lower()}-{topic}-{pos}",
                 "term": term,
                 "translation": row[gloss_col],
                 "example": "",
@@ -245,8 +250,8 @@ def practice_pairs_view(request):
     level, levels = _selected_level(request, study_lang)
     if study_lang == "es":
         pool = _spanish_pairs_pool(level, ui_lang)
-    elif study_lang == "it-pilot":
-        pool = _italian_word_deck_pool(level, ui_lang)
+    elif study_lang in {"it-pilot", "en"}:
+        pool = _word_deck_pool(study_lang, level, ui_lang)
     else:
         pool = _polish_flashcard_pool(level, ui_lang)
 
@@ -277,8 +282,8 @@ def practice_shadowing_view(request):
     level, levels = _selected_level(request, study_lang)
     if study_lang == "es":
         pool = _spanish_shadowing_pool(level, ui_lang)
-    elif study_lang == "it-pilot":
-        pool = [item for item in _italian_word_deck_pool(level, ui_lang) if item.get("audio_normal")]
+    elif study_lang in {"it-pilot", "en"}:
+        pool = [item for item in _word_deck_pool(study_lang, level, ui_lang) if item.get("audio_normal")]
     else:
         pool = [item for item in _polish_flashcard_pool(level, ui_lang) if item.get("audio_normal")]
 

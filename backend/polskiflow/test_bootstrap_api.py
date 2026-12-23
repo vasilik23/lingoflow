@@ -60,7 +60,7 @@ class BootstrapApiTests(TestCase):
                 "daily_goal_lessons": 3,
                 "daily_goal_minutes": 15,
                 "study_language": "pl",
-                "available_study_languages": ["pl"],
+                "available_study_languages": ["en", "pl"],
                 "polish_exam_goal": False,
             },
         )

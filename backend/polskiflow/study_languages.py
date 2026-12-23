@@ -29,6 +29,11 @@ STUDY_LANGUAGES = (
         "en": ("Spanish", "Short scenario-based lessons and phrase reviews"),
     }, availability_flag="SPANISH_CAFE_PILOT_OPEN_TO_LEARNERS",
        review_query="phase=review", level_range="A1–B2"),
+    StudyLanguage("en", "learn-hub", {
+        "ru": ("Английский", "Уроки A1–B2, аудирование, фразы и диалоги"),
+        "pl": ("Angielski", "Lekcje A1–B2, słuchanie, zwroty i dialogi"),
+        "en": ("English", "A1–B2 lessons, listening, phrases, and dialogues"),
+    }, availability_flag="ENGLISH_COURSE_ENABLED", level_range="A1–B2"),
 )
 
 PAGE_COPY = {

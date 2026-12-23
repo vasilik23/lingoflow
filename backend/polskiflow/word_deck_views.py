@@ -73,6 +73,8 @@ def _url(course, level, topic, step=1):
 
 
 def _gloss_column(course, locale):
+    if course == "en" and locale == "en":
+        return 3
     return {"ru": 3, "pl": 5 if course == "pl" else 0, "en": 4}[locale]
 
 
@@ -81,7 +83,7 @@ def active_deck_level(request, course=""):
     if code == "es":
         from polskiflow.spanish_level import spanish_level_preference
         return (spanish_level_preference(request) or "A1").lower()
-    if code == "it-pilot":
+    if code in {"it-pilot", "en"}:
         return "a1"
     user = getattr(request, "supabase_user", None)
     token = getattr(request, "supabase_access_token", None)
@@ -118,7 +120,7 @@ def word_decks(request):
         }
     context.update(
         selected_level=deck_level.upper(), scope_note=_scope_note(course, level, locale),
-        show_word_drills=course in ("pl", "it-pilot"),
+        show_word_drills=course in ("pl", "it-pilot", "en"),
         drill_copy=drill_copy(),
         topics=[
             {

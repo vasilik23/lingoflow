@@ -54,7 +54,7 @@ class ProfileApiTests(TestCase):
                 "daily_goal_lessons": 4,
                 "daily_goal_minutes": 15,
                 "study_language": "pl",
-                "available_study_languages": ["pl"],
+                "available_study_languages": ["en", "pl"],
                 "polish_exam_goal": False,
             },
         )
@@ -79,7 +79,7 @@ class ProfileApiTests(TestCase):
                 "daily_goal_lessons": 6,
                 "daily_goal_minutes": 30,
                 "study_language": "pl",
-                "available_study_languages": ["pl"],
+                "available_study_languages": ["en", "pl"],
                 "polish_exam_goal": False,
             },
         )
