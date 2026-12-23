@@ -2419,6 +2419,354 @@ READINGS: tuple[SpanishReading, ...] = (
             ),
         ),
     ),
+    SpanishReading(
+        id="b1-consulta-especialista",
+        level="B1",
+        read_minutes=4,
+        title_es="Seguir las pautas después de la consulta",
+        titles={
+            "ru": "Выполнять рекомендации после приёма",
+            "pl": "Przestrzeganie zaleceń po wizycie",
+            "en": "Following medical advice after a visit",
+        },
+        summaries={
+            "ru": "Как пациенты фиксируют назначения врача и планируют контрольный визит.",
+            "pl": "Jak pacjenci zapisują zalecenia lekarza i planują wizytę kontrolną.",
+            "en": "How patients keep track of specialist instructions and schedule follow-ups.",
+        },
+        paragraphs=(
+            "Cuando salimos de la consulta de un especialista, es fácil olvidar algún detalle sobre las dosis o los ejercicios recomendados. Por eso, Laura siempre pide que le anoten las pautas por escrito antes de marcharse.",
+            "La semana pasada el traumatólogo le recomendó que descansara unos días y evitara cargar peso. Además, le indicó que pidiera cita de revisión en quince días si las molestias no disminuían.",
+            "Anotar cada indicación en el teléfono le ayudó a cumplir la fisioterapia sin dudas y a llegar preparada a la segunda visita.",
+        ),
+        glossary=(
+            ("las pautas", "рекомендации / предписания", "zalecenia", "guidelines / instructions"),
+            ("cargar peso", "поднимать тяжести", "dźwigać ciężary", "lift heavy weights"),
+            ("la cita de revisión", "повторный приём", "wizyta kontrolna", "follow-up appointment"),
+            ("disminuir", "уменьшаться / стихать", "zmniejszać się", "subside / decrease"),
+            ("cumplir con", "соблюдать / выполнять", "przestrzegać", "follow through with"),
+        ),
+        questions=(
+            ReadingQuestion(
+                id="q1",
+                prompt={
+                    "ru": "Что Лаура всегда просит сделать перед уходом от специалиста?",
+                    "pl": "O co Laura zawsze prosi przed wyjściem od specjalisty?",
+                    "en": "What does Laura always ask for before leaving a specialist?",
+                },
+                options=(
+                    "Que le anoten las pautas por escrito",
+                    "Que le cambien la receta por otra más cara",
+                    "Que no le den ninguna cita de revisión",
+                ),
+                correct=0,
+                explanation={
+                    "ru": "Она просит записать рекомендации письменно.",
+                    "pl": "Prosi o zapisanie zaleceń na piśmie.",
+                    "en": "She asks for the guidelines in writing.",
+                },
+            ),
+            ReadingQuestion(
+                id="q2",
+                prompt={
+                    "ru": "Что порекомендовал ей травматолог на прошлой неделе?",
+                    "pl": "Co zalecił jej ortopeda w zeszłym tygodniu?",
+                    "en": "What did the specialist recommend last week?",
+                },
+                options=(
+                    "Correr todos los días sin descanso",
+                    "Descansar unos días y evitar cargar peso",
+                    "Suspender la fisioterapia de inmediato",
+                ),
+                correct=1,
+                explanation={
+                    "ru": "Отдохнуть несколько дней и избегать поднятия тяжестей.",
+                    "pl": "Odpocząć kilka dni i unikać dźwigania.",
+                    "en": "Rest for a few days and avoid lifting heavy weights.",
+                },
+            ),
+            ReadingQuestion(
+                id="q3",
+                prompt={
+                    "ru": "Чем ей помогли заметки в телефоне?",
+                    "pl": "W czym pomogły jej notatki w telefonie?",
+                    "en": "How did notes on her phone help her?",
+                },
+                options=(
+                    "A cumplir la fisioterapia sin dudas y llegar preparada a la segunda visita",
+                    "A olvidar la hora de la consulta",
+                    "A evitar pedir cita de revisión",
+                ),
+                correct=0,
+                explanation={
+                    "ru": "Выполнять физиотерапию без сомнений и подготовиться ко второму визиту.",
+                    "pl": "Wykonywać fizjoterapię bez wątpliwości i przygotować się do drugiej wizyty.",
+                    "en": "Complete physiotherapy smoothly and arrive prepared for the second visit.",
+                },
+            ),
+        ),
+    ),
+    SpanishReading(
+        id="b1-coche-alquiler",
+        level="B1",
+        read_minutes=4,
+        title_es="Revisar el coche y la póliza antes de salir",
+        titles={
+            "ru": "Осмотр авто и страховки перед поездкой",
+            "pl": "Sprawdzenie auta i polisy przed wyjazdem",
+            "en": "Checking the rental car and policy before driving",
+        },
+        summaries={
+            "ru": "На что обратить внимание при получении арендованного автомобиля и выборе франшизы.",
+            "pl": "Na co zwrócić uwagę przy odbiorze wynajętego auta i wyborze udziału własnego.",
+            "en": "What to inspect when picking up a rental car and choosing excess coverage.",
+        },
+        paragraphs=(
+            "Al recoger un coche de alquiler en el aeropuerto, muchos viajeros tienen prisa y firman sin mirar la carrocería. Sin embargo, dedicar cinco minutos a hacer fotos evita malentendidos al devolver el vehículo.",
+            "También conviene preguntar qué cubriría el seguro si hubiera un pequeño golpe o un pinchazo en la carretera. A veces la franquicia básica es alta y compensa comparar el coste de ampliarla.",
+            "Si además se guarda el teléfono de asistencia en ruta antes de arrancar, cualquier imprevisto durante el viaje se resuelve con mucha más calma.",
+        ),
+        glossary=(
+            ("la carrocería", "кузов автомобиля", "karoseria", "car bodywork"),
+            ("el pinchazo", "прокол колеса", "przebicie opony", "flat tyre / puncture"),
+            ("la franquicia", "франшиза (по страховке)", "udział własny", "insurance excess / deductible"),
+            ("ampliar el seguro", "расширить страховку", "rozszerzyć ubezpieczenie", "extend insurance"),
+            ("la asistencia en ruta", "помощь на дороге", "pomoc drogowa", "roadside assistance"),
+        ),
+        questions=(
+            ReadingQuestion(
+                id="q1",
+                prompt={
+                    "ru": "Зачем тратить пять минут на фото автомобиля при получении?",
+                    "pl": "Po co poświęcić pięć minut na zdjęcia auta przy odbiorze?",
+                    "en": "Why spend five minutes taking photos when picking up the car?",
+                },
+                options=(
+                    "Para evitar malentendidos al devolver el vehículo",
+                    "Para pagar más por la gasolina",
+                    "Para no tener que firmar el contrato",
+                ),
+                correct=0,
+                explanation={
+                    "ru": "Чтобы избежать недоразумений при возврате машины.",
+                    "pl": "Aby uniknąć nieporozumień przy zwrocie samochodu.",
+                    "en": "To avoid misunderstandings when returning the vehicle.",
+                },
+            ),
+            ReadingQuestion(
+                id="q2",
+                prompt={
+                    "ru": "Что стоит уточнить про страховку перед выездом?",
+                    "pl": "O co warto zapytać w sprawie ubezpieczenia przed wyjazdem?",
+                    "en": "What is worth checking about insurance before setting off?",
+                },
+                options=(
+                    "Qué cubriría el seguro si hubiera un pequeño golpe o un pinchazo",
+                    "Si el coche tiene radio de color rojo",
+                    "Cuántos semáforos hay en la ciudad",
+                ),
+                correct=0,
+                explanation={
+                    "ru": "Что покроет страховка при небольшом ударе или проколе колеса.",
+                    "pl": "Co pokryłoby ubezpieczenie w razie stłuczki lub przebicia opony.",
+                    "en": "What the policy would cover in case of a minor bump or puncture.",
+                },
+            ),
+            ReadingQuestion(
+                id="q3",
+                prompt={
+                    "ru": "Что помогает спокойнее решить неожиданность в дороге?",
+                    "pl": "Co pomaga spokojniej rozwiązać niespodziankę na trasie?",
+                    "en": "What helps handle a road surprise more calmly?",
+                },
+                options=(
+                    "Guardar el teléfono de asistencia en ruta antes de arrancar",
+                    "Dejar el contrato en el hotel",
+                    "Apagar el teléfono durante todo el viaje",
+                ),
+                correct=0,
+                explanation={
+                    "ru": "Сохранить номер помощи на дороге ещё до начала поездки.",
+                    "pl": "Zapisać numer pomocy drogowej przed ruszeniem w trasę.",
+                    "en": "Saving the roadside assistance number before starting the trip.",
+                },
+            ),
+        ),
+    ),
+    SpanishReading(
+        id="b2-etica-datos",
+        level="B2",
+        read_minutes=5,
+        title_es="Auditar algoritmos antes de usarlos",
+        titles={
+            "ru": "Аудит алгоритмов перед внедрением",
+            "pl": "Audyt algorytmów przed wdrożeniem",
+            "en": "Auditing algorithms before deployment",
+        },
+        summaries={
+            "ru": "Почему точность модели на тестах не отменяет проверки данных и человеческого контроля.",
+            "pl": "Dlaczego dokładność modelu w testach nie zastępuje kontroli danych i nadzoru człowieka.",
+            "en": "Why high test accuracy does not replace data audits and human oversight.",
+        },
+        paragraphs=(
+            "Cada vez más empresas utilizan sistemas automatizados para filtrar currículos o priorizar solicitudes de crédito. A pesar de que estas herramientas prometan rapidez y objetividad, los especialistas advierten de que heredan los sesgos presentes en los datos históricos.",
+            "Si una organización no revisa periódicamente qué variables pesan más en la decisión, corre el riesgo de excluir sin motivo a determinados grupos de candidatos. Por ello, las auditorías independientes se han convertido en un requisito clave.",
+            "En última instancia, la supervisión humana permite corregir errores antes de que afecten a las personas y refuerza la confianza en la tecnología.",
+        ),
+        glossary=(
+            ("heredar sesgos", "наследовать предвзятость", "dziedziczyć uprzedzenia", "inherit biases"),
+            ("correr el riesgo de", "рисковать", "narażać się na ryzyko", "run the risk of"),
+            ("las variables", "переменные / факторы", "zmienne", "variables"),
+            ("la auditoría independiente", "независимый аудит", "niezależny audyt", "independent audit"),
+            ("la supervisión humana", "контроль со стороны человека", "nadzór człowieka", "human oversight"),
+        ),
+        questions=(
+            ReadingQuestion(
+                id="q1",
+                prompt={
+                    "ru": "О чём предупреждают специалисты при использовании автоматических систем?",
+                    "pl": "Przed czym ostrzegają eksperci przy używaniu systemów automatycznych?",
+                    "en": "What do specialists warn about when using automated systems?",
+                },
+                options=(
+                    "Que heredan los sesgos presentes en los datos históricos",
+                    "Que nunca pueden procesar más de diez solicitudes",
+                    "Que funcionan sin electricidad",
+                ),
+                correct=0,
+                explanation={
+                    "ru": "Они наследуют перекосы, присутствующие в исторических данных.",
+                    "pl": "Dziedziczą uprzedzenia obecne w danych historycznych.",
+                    "en": "They inherit biases present in historical training data.",
+                },
+            ),
+            ReadingQuestion(
+                id="q2",
+                prompt={
+                    "ru": "Какой риск возникает без регулярной проверки факторов решения?",
+                    "pl": "Jakie ryzyko powstaje bez regularnej kontroli czynników decyzji?",
+                    "en": "What risk arises without regularly reviewing decision variables?",
+                },
+                options=(
+                    "Excluir sin motivo a determinados grupos de candidatos",
+                    "Aumentar demasiado el número de entrevistas",
+                    "Perder el acceso a internet en la oficina",
+                ),
+                correct=0,
+                explanation={
+                    "ru": "Необоснованно отсеять отдельные группы кандидатов.",
+                    "pl": "Bezpodstawnie wykluczyć określone grupy kandydatów.",
+                    "en": "Unfairly excluding certain groups of applicants.",
+                },
+            ),
+            ReadingQuestion(
+                id="q3",
+                prompt={
+                    "ru": "Какую роль играет контроль со стороны человека?",
+                    "pl": "Jaką rolę odgrywa nadzór człowieka?",
+                    "en": "What role does human oversight play?",
+                },
+                options=(
+                    "Permite corregir errores a tiempo y refuerza la confianza en la tecnología",
+                    "Sustituye por completo la necesidad de guardar datos",
+                    "Hace que los procesos tarden el doble sin beneficio",
+                ),
+                correct=0,
+                explanation={
+                    "ru": "Позволяет вовремя исправлять ошибки и укрепляет доверие к технологиям.",
+                    "pl": "Pozwala korygować błędy na czas i wzmacnia zaufanie do technologii.",
+                    "en": "It catches errors early and strengthens trust in technology.",
+                },
+            ),
+        ),
+    ),
+    SpanishReading(
+        id="b2-evaluacion-carrera",
+        level="B2",
+        read_minutes=5,
+        title_es="Preparar la entrevista de desarrollo profesional",
+        titles={
+            "ru": "Подготовка к карьерному обзору",
+            "pl": "Przygotowanie do rozmowy rozwojowej",
+            "en": "Preparing for a career review",
+        },
+        summaries={
+            "ru": "Как представить свои результаты фактами, обсудить рост и не упустить новые роли.",
+            "pl": "Jak przedstawić wyniki faktami, omówić rozwój i wykorzystać nowe szanse.",
+            "en": "How to present achievements with evidence, discuss growth, and seize new roles.",
+        },
+        paragraphs=(
+            "Muchas personas llegan a su evaluación anual confiando en que la dirección recuerde todos sus logros. Sin embargo, de haber recopilado ejemplos concretos durante el año, habrían defendido su candidatura con mucha mayor solidez.",
+            "Llevar un registro breve con proyectos cerrados, mejoras medibles y problemas resueltos facilita una conversación constructiva. No obstante, también conviene escuchar qué competencias busca la empresa para el siguiente trimestre.",
+            "Cuando ambas partes alinean expectativas con claridad, es más fácil asumir nuevas responsabilidades y negociar formación o ascenso.",
+        ),
+        glossary=(
+            ("la evaluación anual", "ежегодная оценка работы", "roczna ocena pracy", "annual performance review"),
+            ("con mayor solidez", "более убедительно / основательно", "bardziej przekonująco", "more solidly"),
+            ("mejoras medibles", "измеримые улучшения", "mierzalne usprawnienia", "measurable improvements"),
+            ("alinear expectativas", "согласовать ожидания", "uzgodnić oczekiwania", "align expectations"),
+            ("asumir responsabilidades", "брать на себя ответственность", "przejmować odpowiedzialność", "take on responsibilities"),
+        ),
+        questions=(
+            ReadingQuestion(
+                id="q1",
+                prompt={
+                    "ru": "Что помогло бы сотрудникам убедительнее защитить свою кандидатуру?",
+                    "pl": "Co pomogłoby pracownikom solidniej obronić swoją kandydaturę?",
+                    "en": "What would have helped employees make a stronger case?",
+                },
+                options=(
+                    "Haber recopilado ejemplos concretos durante el año",
+                    "Evitar hablar de proyectos cerrados",
+                    "Esperar a que la dirección adivine sus metas",
+                ),
+                correct=0,
+                explanation={
+                    "ru": "Собранные в течение года конкретные примеры достижений.",
+                    "pl": "Zebrane w ciągu roku konkretne przykłady osiągnięć.",
+                    "en": "Having collected concrete examples throughout the year.",
+                },
+            ),
+            ReadingQuestion(
+                id="q2",
+                prompt={
+                    "ru": "Что ещё важно сделать помимо показа своих результатов?",
+                    "pl": "Co jeszcze warto zrobić poza przedstawieniem wyników?",
+                    "en": "What else matters besides presenting your results?",
+                },
+                options=(
+                    "Escuchar qué competencias busca la empresa para el siguiente trimestre",
+                    "Rechazar cualquier formación adicional",
+                    "Cambiar de equipo sin avisar",
+                ),
+                correct=0,
+                explanation={
+                    "ru": "Услышать, какие компетенции компания ищет на следующий квартал.",
+                    "pl": "Wysłuchać, jakich kompetencji firma szuka w kolejnym kwartale.",
+                    "en": "Listening to which skills the company needs next quarter.",
+                },
+            ),
+            ReadingQuestion(
+                id="q3",
+                prompt={
+                    "ru": "Что становится проще, когда ожидания сторон согласованы?",
+                    "pl": "Co staje się prostsze, gdy oczekiwania stron są uzgodnione?",
+                    "en": "What becomes easier once expectations are clearly aligned?",
+                },
+                options=(
+                    "Asumir nuevas responsabilidades y negociar formación o ascenso",
+                    "Eliminar todas las reuniones de equipo",
+                    "Reducir el número de proyectos activos a cero",
+                ),
+                correct=0,
+                explanation={
+                    "ru": "Брать новые задачи и обсуждать обучение или повышение.",
+                    "pl": "Przejmowanie nowych zadań i rozmowy o szkoleniu lub awansie.",
+                    "en": "Taking on new responsibilities and negotiating training or promotion.",
+                },
+            ),
+        ),
+    ),
 )
 
 BY_ID: dict[str, SpanishReading] = {item.id: item for item in READINGS}
@@ -2549,9 +2897,11 @@ READING_BY_MISSION = {
     "a2-apartment-repair": "a2-piso-nuevo", "a2-restaurant-allergy": "a2-cena-amigos",
     "b1-job-interview": "b1-cambio-profesional", "b1-rental-contract": "b1-alquiler-compartido",
     "b1-bank-mortgage": "b1-hipoteca-clara", "b1-volunteer-community": "b1-voluntariado-barrio",
+    "b1-doctor-specialist": "b1-consulta-especialista", "b1-car-rental": "b1-coche-alquiler",
     "b2-media-factcheck": "b2-etica-algoritmos", "b2-sustainability-report": "b2-energia-renovable",
     "b2-team-conflict": "b2-trabajo-intergeneracional",
     "b2-urban-mobility": "b2-movilidad-urbana", "b2-consumer-rights": "b2-derechos-consumo",
+    "b2-ai-ethics": "b2-etica-datos", "b2-career-feedback": "b2-evaluacion-carrera",
 }
 
 

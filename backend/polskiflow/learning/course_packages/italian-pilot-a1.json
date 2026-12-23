@@ -2350,6 +2350,420 @@
                 "lesson_id": "a2-work-schedule-reading"
               }
             ]
+          },
+          {
+            "id": "a2-apartment-hunting",
+            "title": {
+              "ru": "Поиск квартиры (A2)",
+              "pl": "Szukanie mieszkania (A2)",
+              "en": "Apartment hunting (A2)"
+            },
+            "activities": [
+              {
+                "activity_id": "a2-apartment-hunting-reading",
+                "source_id": "a2-apartment-hunting-reading",
+                "kind": "lesson",
+                "title": {
+                  "ru": "Прочитай объявление о квартире",
+                  "pl": "Przeczytaj ogłoszenie o mieszkaniu",
+                  "en": "Read the flat listing"
+                },
+                "mode": "quiz"
+              },
+              {
+                "activity_id": "a2-apartment-hunting-listening",
+                "source_id": "a2-apartment-hunting-listening",
+                "kind": "listening_gap",
+                "title": {
+                  "ru": "Услышь, что включено в цену",
+                  "pl": "Usłysz, co jest w cenie",
+                  "en": "Listen for what is included"
+                },
+                "lesson_id": "a2-apartment-hunting-reading",
+                "audio": {
+                  "normal": "polskiflow/audio/italian/a2/a2-apartment-hunting-normal.mp3",
+                  "slow": "polskiflow/audio/italian/a2/a2-apartment-hunting-slow.mp3"
+                }
+              },
+              {
+                "activity_id": "a2-apartment-hunting-phrase",
+                "source_id": "a2-apartment-hunting-phrase",
+                "kind": "phrase_builder",
+                "title": {
+                  "ru": "Спроси о коммунальных расходах",
+                  "pl": "Zapytaj o opłaty dodatkowe",
+                  "en": "Ask about utility charges"
+                },
+                "lesson_id": "a2-apartment-hunting-reading"
+              },
+              {
+                "activity_id": "a2-apartment-hunting-writing",
+                "source_id": "a2-apartment-hunting-writing",
+                "kind": "lesson",
+                "title": {
+                  "ru": "Спроси, можно ли посмотреть квартиру",
+                  "pl": "Zapytaj o obejrzenie mieszkania",
+                  "en": "Ask to view the flat"
+                },
+                "mode": "quiz"
+              },
+              {
+                "activity_id": "a2-apartment-hunting-dialogue",
+                "source_id": "a2-apartment-hunting-dialogue",
+                "kind": "roleplay",
+                "title": {
+                  "ru": "Звонок владельцу жилья",
+                  "pl": "Telefon do właściciela",
+                  "en": "Calling the landlord"
+                },
+                "lesson_id": "a2-apartment-hunting-reading"
+              }
+            ]
+          },
+          {
+            "id": "a2-train-delay",
+            "title": {
+              "ru": "Задержка поезда и пересадка (A2)",
+              "pl": "Opóźnienie pociągu i przesiadka (A2)",
+              "en": "Train delay & connection (A2)"
+            },
+            "activities": [
+              {
+                "activity_id": "a2-train-delay-reading",
+                "source_id": "a2-train-delay-reading",
+                "kind": "lesson",
+                "title": {
+                  "ru": "Прочитай объявление на вокзале",
+                  "pl": "Przeczytaj komunikat na dworcu",
+                  "en": "Read the station announcement"
+                },
+                "mode": "quiz"
+              },
+              {
+                "activity_id": "a2-train-delay-listening",
+                "source_id": "a2-train-delay-listening",
+                "kind": "listening_gap",
+                "title": {
+                  "ru": "Услышь длительность задержки",
+                  "pl": "Usłysz czas opóźnienia",
+                  "en": "Listen for the delay duration"
+                },
+                "lesson_id": "a2-train-delay-reading",
+                "audio": {
+                  "normal": "polskiflow/audio/italian/a2/a2-train-delay-normal.mp3",
+                  "slow": "polskiflow/audio/italian/a2/a2-train-delay-slow.mp3"
+                }
+              },
+              {
+                "activity_id": "a2-train-delay-phrase",
+                "source_id": "a2-train-delay-phrase",
+                "kind": "phrase_builder",
+                "title": {
+                  "ru": "Спроси про следующий поезд",
+                  "pl": "Zapytaj o następny pociąg",
+                  "en": "Ask about the next train"
+                },
+                "lesson_id": "a2-train-delay-reading"
+              },
+              {
+                "activity_id": "a2-train-delay-writing",
+                "source_id": "a2-train-delay-writing",
+                "kind": "lesson",
+                "title": {
+                  "ru": "Скажи, что опоздал(а) на пересадку",
+                  "pl": "Powiedz, że spóźniłeś(-aś) się na przesiadkę",
+                  "en": "Say you missed the connection"
+                },
+                "mode": "quiz"
+              },
+              {
+                "activity_id": "a2-train-delay-dialogue",
+                "source_id": "a2-train-delay-dialogue",
+                "kind": "roleplay",
+                "title": {
+                  "ru": "У стойки информации на вокзале",
+                  "pl": "W informacji na dworcu",
+                  "en": "At the station desk"
+                },
+                "lesson_id": "a2-train-delay-reading"
+              }
+            ]
+          },
+          {
+            "id": "a2-shopping-return",
+            "title": {
+              "ru": "Обмен и возврат покупки (A2)",
+              "pl": "Wymiana i zwrot zakupu (A2)",
+              "en": "Exchanges & returns (A2)"
+            },
+            "activities": [
+              {
+                "activity_id": "a2-shopping-return-reading",
+                "source_id": "a2-shopping-return-reading",
+                "kind": "lesson",
+                "title": {
+                  "ru": "Прочитай о возврате куртки",
+                  "pl": "Przeczytaj o zwrocie kurtki",
+                  "en": "Read about returning a jacket"
+                },
+                "mode": "quiz"
+              },
+              {
+                "activity_id": "a2-shopping-return-listening",
+                "source_id": "a2-shopping-return-listening",
+                "kind": "listening_gap",
+                "title": {
+                  "ru": "Услышь, что нужно для возврата",
+                  "pl": "Usłysz, co jest potrzebne do zwrotu",
+                  "en": "Listen for what is needed"
+                },
+                "lesson_id": "a2-shopping-return-reading",
+                "audio": {
+                  "normal": "polskiflow/audio/italian/a2/a2-shopping-return-normal.mp3",
+                  "slow": "polskiflow/audio/italian/a2/a2-shopping-return-slow.mp3"
+                }
+              },
+              {
+                "activity_id": "a2-shopping-return-phrase",
+                "source_id": "a2-shopping-return-phrase",
+                "kind": "phrase_builder",
+                "title": {
+                  "ru": "Попроси другой размер",
+                  "pl": "Poproś o inny rozmiar",
+                  "en": "Ask for a different size"
+                },
+                "lesson_id": "a2-shopping-return-reading"
+              },
+              {
+                "activity_id": "a2-shopping-return-writing",
+                "source_id": "a2-shopping-return-writing",
+                "kind": "lesson",
+                "title": {
+                  "ru": "Скажи, что хочешь вернуть товар",
+                  "pl": "Powiedz, że chcesz zwrócić towar",
+                  "en": "Say you want to return an item"
+                },
+                "mode": "quiz"
+              },
+              {
+                "activity_id": "a2-shopping-return-dialogue",
+                "source_id": "a2-shopping-return-dialogue",
+                "kind": "roleplay",
+                "title": {
+                  "ru": "На кассе магазина",
+                  "pl": "Przy kasie w sklepie",
+                  "en": "At the shop counter"
+                },
+                "lesson_id": "a2-shopping-return-reading"
+              }
+            ]
+          },
+          {
+            "id": "a2-city-directions",
+            "title": {
+              "ru": "Маршрут по городу (A2)",
+              "pl": "Trasa po mieście (A2)",
+              "en": "City route & directions (A2)"
+            },
+            "activities": [
+              {
+                "activity_id": "a2-city-directions-reading",
+                "source_id": "a2-city-directions-reading",
+                "kind": "lesson",
+                "title": {
+                  "ru": "Прочитай, как добраться до почты",
+                  "pl": "Przeczytaj, jak dojść na pocztę",
+                  "en": "Read how to reach the post office"
+                },
+                "mode": "quiz"
+              },
+              {
+                "activity_id": "a2-city-directions-listening",
+                "source_id": "a2-city-directions-listening",
+                "kind": "listening_gap",
+                "title": {
+                  "ru": "Услышь, куда повернуть",
+                  "pl": "Usłysz, gdzie skręcić",
+                  "en": "Listen for the turn"
+                },
+                "lesson_id": "a2-city-directions-reading",
+                "audio": {
+                  "normal": "polskiflow/audio/italian/a2/a2-city-directions-normal.mp3",
+                  "slow": "polskiflow/audio/italian/a2/a2-city-directions-slow.mp3"
+                }
+              },
+              {
+                "activity_id": "a2-city-directions-phrase",
+                "source_id": "a2-city-directions-phrase",
+                "kind": "phrase_builder",
+                "title": {
+                  "ru": "Спроси, сколько идти пешком",
+                  "pl": "Zapytaj, ile trwa spacer",
+                  "en": "Ask how long the walk takes"
+                },
+                "lesson_id": "a2-city-directions-reading"
+              },
+              {
+                "activity_id": "a2-city-directions-writing",
+                "source_id": "a2-city-directions-writing",
+                "kind": "lesson",
+                "title": {
+                  "ru": "Скажи, что нужно перейти площадь",
+                  "pl": "Powiedz, że trzeba przejść przez plac",
+                  "en": "Say you must cross the square"
+                },
+                "mode": "quiz"
+              },
+              {
+                "activity_id": "a2-city-directions-dialogue",
+                "source_id": "a2-city-directions-dialogue",
+                "kind": "roleplay",
+                "title": {
+                  "ru": "Уточнение маршрута на улице",
+                  "pl": "Pytanie o drogę na ulicy",
+                  "en": "Asking directions on the street"
+                },
+                "lesson_id": "a2-city-directions-reading"
+              }
+            ]
+          },
+          {
+            "id": "a2-tech-support",
+            "title": {
+              "ru": "Интернет и техподдержка (A2)",
+              "pl": "Internet i wsparcie techniczne (A2)",
+              "en": "Internet & tech support (A2)"
+            },
+            "activities": [
+              {
+                "activity_id": "a2-tech-support-reading",
+                "source_id": "a2-tech-support-reading",
+                "kind": "lesson",
+                "title": {
+                  "ru": "Прочитай о проблеме с роутером",
+                  "pl": "Przeczytaj o problemie z routerem",
+                  "en": "Read about the router issue"
+                },
+                "mode": "quiz"
+              },
+              {
+                "activity_id": "a2-tech-support-listening",
+                "source_id": "a2-tech-support-listening",
+                "kind": "listening_gap",
+                "title": {
+                  "ru": "Услышь совет оператора",
+                  "pl": "Usłysz radę konsultanta",
+                  "en": "Listen for the support tip"
+                },
+                "lesson_id": "a2-tech-support-reading",
+                "audio": {
+                  "normal": "polskiflow/audio/italian/a2/a2-tech-support-normal.mp3",
+                  "slow": "polskiflow/audio/italian/a2/a2-tech-support-slow.mp3"
+                }
+              },
+              {
+                "activity_id": "a2-tech-support-phrase",
+                "source_id": "a2-tech-support-phrase",
+                "kind": "phrase_builder",
+                "title": {
+                  "ru": "Скажи, что нет соединения",
+                  "pl": "Powiedz, że brak połączenia",
+                  "en": "Say there is no connection"
+                },
+                "lesson_id": "a2-tech-support-reading"
+              },
+              {
+                "activity_id": "a2-tech-support-writing",
+                "source_id": "a2-tech-support-writing",
+                "kind": "lesson",
+                "title": {
+                  "ru": "Спроси, когда придёт техник",
+                  "pl": "Zapytaj, kiedy przyjdzie technik",
+                  "en": "Ask when the technician comes"
+                },
+                "mode": "quiz"
+              },
+              {
+                "activity_id": "a2-tech-support-dialogue",
+                "source_id": "a2-tech-support-dialogue",
+                "kind": "roleplay",
+                "title": {
+                  "ru": "Звонок в поддержку",
+                  "pl": "Telefon do wsparcia",
+                  "en": "Calling support"
+                },
+                "lesson_id": "a2-tech-support-reading"
+              }
+            ]
+          },
+          {
+            "id": "a2-weekend-trip",
+            "title": {
+              "ru": "Поездка на выходные (A2)",
+              "pl": "Wyjazd weekendowy (A2)",
+              "en": "Weekend trip (A2)"
+            },
+            "activities": [
+              {
+                "activity_id": "a2-weekend-trip-reading",
+                "source_id": "a2-weekend-trip-reading",
+                "kind": "lesson",
+                "title": {
+                  "ru": "Прочитай о плане поездки в Болонью",
+                  "pl": "Przeczytaj o planie wyjazdu do Bolonii",
+                  "en": "Read about the Bologna trip plan"
+                },
+                "mode": "quiz"
+              },
+              {
+                "activity_id": "a2-weekend-trip-listening",
+                "source_id": "a2-weekend-trip-listening",
+                "kind": "listening_gap",
+                "title": {
+                  "ru": "Услышь время отправления",
+                  "pl": "Usłysz godzinę odjazdu",
+                  "en": "Listen for departure time"
+                },
+                "lesson_id": "a2-weekend-trip-reading",
+                "audio": {
+                  "normal": "polskiflow/audio/italian/a2/a2-weekend-trip-normal.mp3",
+                  "slow": "polskiflow/audio/italian/a2/a2-weekend-trip-slow.mp3"
+                }
+              },
+              {
+                "activity_id": "a2-weekend-trip-phrase",
+                "source_id": "a2-weekend-trip-phrase",
+                "kind": "phrase_builder",
+                "title": {
+                  "ru": "Предложи поехать рано утром",
+                  "pl": "Zaproponuj wyjazd wcześnie rano",
+                  "en": "Suggest leaving early"
+                },
+                "lesson_id": "a2-weekend-trip-reading"
+              },
+              {
+                "activity_id": "a2-weekend-trip-writing",
+                "source_id": "a2-weekend-trip-writing",
+                "kind": "lesson",
+                "title": {
+                  "ru": "Напиши, что уже купил(а) билеты",
+                  "pl": "Napisz, że kupiłeś(-aś) już bilety",
+                  "en": "Write that you bought tickets"
+                },
+                "mode": "quiz"
+              },
+              {
+                "activity_id": "a2-weekend-trip-dialogue",
+                "source_id": "a2-weekend-trip-dialogue",
+                "kind": "roleplay",
+                "title": {
+                  "ru": "Сборы в поездку с другом",
+                  "pl": "Planowanie wyjazdu ze znajomym",
+                  "en": "Planning a trip with a friend"
+                },
+                "lesson_id": "a2-weekend-trip-reading"
+              }
+            ]
           }
         ]
       }
@@ -4583,6 +4997,369 @@
         "pl": "Na przykład: Sono libero/libera domani mattina.",
         "en": "For example: Sono libero/libera domani mattina."
       }
+    },
+    "a2-apartment-hunting-reading": {
+      "paragraphs": [
+        "Anna cerca un bilocale vicino alla metro per il nuovo lavoro.",
+        "L'affitto è di settecento euro al mese, ma il riscaldamento è escluso."
+      ],
+      "prompt": {
+        "ru": "Что НЕ включено в аренду? Ответь по-итальянски.",
+        "pl": "Co NIE jest wliczone w czynsz? Odpowiedz po włosku.",
+        "en": "What is NOT included in the rent? Answer in Italian."
+      },
+      "answers": [
+        "il riscaldamento",
+        "riscaldamento"
+      ],
+      "explanation": {
+        "ru": "Отопление не включено (il riscaldamento).",
+        "pl": "Ogrzewanie nie jest wliczone (il riscaldamento).",
+        "en": "Heating is excluded (il riscaldamento)."
+      }
+    },
+    "a2-apartment-hunting-listening": {
+      "prompt": {
+        "ru": "Послушай и впиши пропущенное слово.",
+        "pl": "Posłuchaj i wpisz brakujące słowo.",
+        "en": "Listen and type the missing word."
+      },
+      "gap": [
+        "Le spese di condominio sono ",
+        "."
+      ],
+      "answers": [
+        "incluse"
+      ],
+      "retry": {
+        "ru": "Попробуй медленную запись.",
+        "pl": "Spróbuj wolniejszego nagrania.",
+        "en": "Try the slower recording."
+      },
+      "explanation": {
+        "ru": "Le spese di condominio sono incluse — коммунальные расходы дома включены.",
+        "pl": "Le spese di condominio sono incluse — opłaty administracyjne są wliczone.",
+        "en": "Le spese di condominio sono incluse — building fees are included."
+      }
+    },
+    "a2-apartment-hunting-writing": {
+      "prompt": {
+        "ru": "Спроси по-итальянски: «Можно посмотреть квартиру завтра?»",
+        "pl": "Zapytaj po włosku: „Czy mogę obejrzeć mieszkanie jutro?”",
+        "en": "Ask in Italian: “Can I view the apartment tomorrow?”"
+      },
+      "answers": [
+        "Posso vedere l'appartamento domani?",
+        "Posso vedere l’appartamento domani?"
+      ],
+      "explanation": {
+        "ru": "Например: Posso vedere l’appartamento domani?",
+        "pl": "Na przykład: Posso vedere l’appartamento domani?",
+        "en": "For example: Posso vedere l’appartamento domani?"
+      }
+    },
+    "a2-train-delay-reading": {
+      "paragraphs": [
+        "Il treno regionale per Torino ha un ritardo di venti minuti.",
+        "I passeggeri diretti a Milano devono cambiare binario al numero cinque."
+      ],
+      "prompt": {
+        "ru": "На сколько минут задерживается поезд? Ответь по-итальянски.",
+        "pl": "Ile minut opóźnienia ma pociąg? Odpowiedz po włosku.",
+        "en": "How many minutes is the train delayed? Answer in Italian."
+      },
+      "answers": [
+        "venti minuti",
+        "venti",
+        "20"
+      ],
+      "explanation": {
+        "ru": "На двадцать минут (venti minuti).",
+        "pl": "O dwadzieścia minut (venti minuti).",
+        "en": "By twenty minutes (venti minuti)."
+      }
+    },
+    "a2-train-delay-listening": {
+      "prompt": {
+        "ru": "Послушай и впиши пропущенное слово.",
+        "pl": "Posłuchaj i wpisz brakujące słowo.",
+        "en": "Listen and type the missing word."
+      },
+      "gap": [
+        "Il treno arriverà con dieci minuti di ",
+        "."
+      ],
+      "answers": [
+        "ritardo"
+      ],
+      "retry": {
+        "ru": "Попробуй медленную запись.",
+        "pl": "Spróbuj wolniejszego nagrania.",
+        "en": "Try the slower recording."
+      },
+      "explanation": {
+        "ru": "Il treno arriverà con dieci minuti di ritardo — поезд прибудет с задержкой 10 минут.",
+        "pl": "Il treno arriverà con dieci minuti di ritardo — pociąg przyjedzie z 10-minutowym opóźnieniem.",
+        "en": "Il treno arriverà con dieci minuti di ritardo — the train will arrive 10 minutes late."
+      }
+    },
+    "a2-train-delay-writing": {
+      "prompt": {
+        "ru": "Скажи по-итальянски: «Я опоздал(а) на пересадку».",
+        "pl": "Powiedz po włosku: „Spóźniłem(-am) się na przesiadkę”.",
+        "en": "Say in Italian: “I missed the connection.”"
+      },
+      "answers": [
+        "Ho perso la coincidenza."
+      ],
+      "explanation": {
+        "ru": "Например: Ho perso la coincidenza.",
+        "pl": "Na przykład: Ho perso la coincidenza.",
+        "en": "For example: Ho perso la coincidenza."
+      }
+    },
+    "a2-shopping-return-reading": {
+      "paragraphs": [
+        "Matteo ha comprato una giacca ieri, ma le maniche sono troppo corte.",
+        "Torna in negozio con lo scontrino per cambiarla con una taglia più grande."
+      ],
+      "prompt": {
+        "ru": "Что Маттео взял с собой в магазин для обмена? Ответь по-итальянски.",
+        "pl": "Co Matteo zabrał do sklepu na wymianę? Odpowiedz po włosku.",
+        "en": "What did Matteo bring to the shop for the exchange? Answer in Italian."
+      },
+      "answers": [
+        "lo scontrino",
+        "scontrino",
+        "con lo scontrino"
+      ],
+      "explanation": {
+        "ru": "Чек (lo scontrino).",
+        "pl": "Paragon (lo scontrino).",
+        "en": "The receipt (lo scontrino)."
+      }
+    },
+    "a2-shopping-return-listening": {
+      "prompt": {
+        "ru": "Послушай и впиши пропущенное слово.",
+        "pl": "Posłuchaj i wpisz brakujące słowo.",
+        "en": "Listen and type the missing word."
+      },
+      "gap": [
+        "Per il cambio serve lo ",
+        "."
+      ],
+      "answers": [
+        "scontrino"
+      ],
+      "retry": {
+        "ru": "Попробуй медленную запись.",
+        "pl": "Spróbuj wolniejszego nagrania.",
+        "en": "Try the slower recording."
+      },
+      "explanation": {
+        "ru": "Per il cambio serve lo scontrino — для обмена нужен чек.",
+        "pl": "Per il cambio serve lo scontrino — do wymiany potrzebny jest paragon.",
+        "en": "Per il cambio serve lo scontrino — you need the receipt for an exchange."
+      }
+    },
+    "a2-shopping-return-writing": {
+      "prompt": {
+        "ru": "Напиши по-итальянски: «Я бы хотел(а) вернуть эту куртку».",
+        "pl": "Napisz po włosku: „Chciałbym(-abym) zwrócić tę kurtkę”.",
+        "en": "Write in Italian: “I would like to return this jacket.”"
+      },
+      "answers": [
+        "Vorrei restituire questa giacca."
+      ],
+      "explanation": {
+        "ru": "Например: Vorrei restituire questa giacca.",
+        "pl": "Na przykład: Vorrei restituire questa giacca.",
+        "en": "For example: Vorrei restituire questa giacca."
+      }
+    },
+    "a2-city-directions-reading": {
+      "paragraphs": [
+        "Per andare all'ufficio postale devi attraversare la piazza principale.",
+        "Poi prendi la seconda strada a destra davanti alla farmacia."
+      ],
+      "prompt": {
+        "ru": "Какую улицу направо нужно выбрать? Ответь по-итальянски.",
+        "pl": "W którą ulicę w prawo trzeba skręcić? Odpowiedz po włosku.",
+        "en": "Which street on the right should you take? Answer in Italian."
+      },
+      "answers": [
+        "la seconda",
+        "la seconda strada",
+        "seconda"
+      ],
+      "explanation": {
+        "ru": "Вторую улицу направо (la seconda strada).",
+        "pl": "Drugą ulicę w prawo (la seconda strada).",
+        "en": "The second street on the right (la seconda strada)."
+      }
+    },
+    "a2-city-directions-listening": {
+      "prompt": {
+        "ru": "Послушай и впиши пропущенное слово.",
+        "pl": "Posłuchaj i wpisz brakujące słowo.",
+        "en": "Listen and type the missing word."
+      },
+      "gap": [
+        "Prenda la seconda strada a ",
+        "."
+      ],
+      "answers": [
+        "destra"
+      ],
+      "retry": {
+        "ru": "Попробуй медленную запись.",
+        "pl": "Spróbuj wolniejszego nagrania.",
+        "en": "Try the slower recording."
+      },
+      "explanation": {
+        "ru": "Prenda la seconda strada a destra — поверните на вторую улицу направо.",
+        "pl": "Prenda la seconda strada a destra — proszę skręcić w drugą w prawo.",
+        "en": "Prenda la seconda strada a destra — take the second street on the right."
+      }
+    },
+    "a2-city-directions-writing": {
+      "prompt": {
+        "ru": "Напиши по-итальянски: «Нужно перейти площадь».",
+        "pl": "Napisz po włosku: „Trzeba przejść przez plac”.",
+        "en": "Write in Italian: “You need to cross the square.”"
+      },
+      "answers": [
+        "Bisogna attraversare la piazza.",
+        "Deve attraversare la piazza.",
+        "Devi attraversare la piazza."
+      ],
+      "explanation": {
+        "ru": "Например: Bisogna attraversare la piazza.",
+        "pl": "Na przykład: Bisogna attraversare la piazza.",
+        "en": "For example: Bisogna attraversare la piazza."
+      }
+    },
+    "a2-tech-support-reading": {
+      "paragraphs": [
+        "Stamattina il router di casa lampeggia di rosso e non c'è linea.",
+        "Pietro chiama l'assistenza clienti che gli consiglia di riavviare il modem."
+      ],
+      "prompt": {
+        "ru": "Что посоветовала служба поддержки? Ответь по-итальянски.",
+        "pl": "Co doradziła obsługa klienta? Odpowiedz po włosku.",
+        "en": "What did customer support advise? Answer in Italian."
+      },
+      "answers": [
+        "riavviare il modem",
+        "di riavviare il modem",
+        "riavviare"
+      ],
+      "explanation": {
+        "ru": "Перезагрузить модем (riavviare il modem).",
+        "pl": "Uruchomić ponownie modem (riavviare il modem).",
+        "en": "Restart the modem (riavviare il modem)."
+      }
+    },
+    "a2-tech-support-listening": {
+      "prompt": {
+        "ru": "Послушай и впиши пропущенное слово.",
+        "pl": "Posłuchaj i wpisz brakujące słowo.",
+        "en": "Listen and type the missing word."
+      },
+      "gap": [
+        "Provi a ",
+        " il router per dieci secondi."
+      ],
+      "answers": [
+        "spegnere"
+      ],
+      "retry": {
+        "ru": "Попробуй медленную запись.",
+        "pl": "Spróbuj wolniejszego nagrania.",
+        "en": "Try the slower recording."
+      },
+      "explanation": {
+        "ru": "Provi a spegnere il router per dieci secondi — попробуйте выключить роутер на 10 секунд.",
+        "pl": "Provi a spegnere il router per dieci secondi — proszę wyłączyć router na 10 sekund.",
+        "en": "Provi a spegnere il router per dieci secondi — try turning off the router for 10 seconds."
+      }
+    },
+    "a2-tech-support-writing": {
+      "prompt": {
+        "ru": "Спроси по-итальянски: «Когда придёт техник?»",
+        "pl": "Zapytaj po włosku: „Kiedy przyjdzie technik?”",
+        "en": "Ask in Italian: “When will the technician come?”"
+      },
+      "answers": [
+        "Quando viene il tecnico?",
+        "Quando verrà il tecnico?"
+      ],
+      "explanation": {
+        "ru": "Например: Quando viene il tecnico?",
+        "pl": "Na przykład: Quando viene il tecnico?",
+        "en": "For example: Quando viene il tecnico?"
+      }
+    },
+    "a2-weekend-trip-reading": {
+      "paragraphs": [
+        "Elena e Luca hanno deciso di passare il fine settimana a Bologna.",
+        "Hanno già comprato i biglietti del treno per partire presto sabato mattina."
+      ],
+      "prompt": {
+        "ru": "Куда решили поехать Елена и Лука? Ответь по-итальянски.",
+        "pl": "Dokąd postanowili pojechać Elena i Luca? Odpowiedz po włosku.",
+        "en": "Where did Elena and Luca decide to go? Answer in Italian."
+      },
+      "answers": [
+        "a Bologna",
+        "Bologna"
+      ],
+      "explanation": {
+        "ru": "В Болонью (a Bologna).",
+        "pl": "Do Bolonii (a Bologna).",
+        "en": "To Bologna (a Bologna)."
+      }
+    },
+    "a2-weekend-trip-listening": {
+      "prompt": {
+        "ru": "Послушай и впиши пропущенное слово.",
+        "pl": "Posłuchaj i wpisz brakujące słowo.",
+        "en": "Listen and type the missing word."
+      },
+      "gap": [
+        "Il treno parte alle ",
+        " in punto."
+      ],
+      "answers": [
+        "sette",
+        "7"
+      ],
+      "retry": {
+        "ru": "Попробуй медленную запись.",
+        "pl": "Spróbuj wolniejszego nagrania.",
+        "en": "Try the slower recording."
+      },
+      "explanation": {
+        "ru": "Il treno parte alle sette in punto — поезд отправляется ровно в семь.",
+        "pl": "Il treno parte alle sette in punto — pociąg odjeżdża punktualnie o siódmej.",
+        "en": "Il treno parte alle sette in punto — the train leaves at seven sharp."
+      }
+    },
+    "a2-weekend-trip-writing": {
+      "prompt": {
+        "ru": "Напиши по-итальянски: «Я уже купил(а) билеты».",
+        "pl": "Napisz po włosku: „Kupiłem(-am) już bilety”.",
+        "en": "Write in Italian: “I already bought the tickets.”"
+      },
+      "answers": [
+        "Ho già comprato i biglietti."
+      ],
+      "explanation": {
+        "ru": "Например: Ho già comprato i biglietti.",
+        "pl": "Na przykład: Ho già comprato i biglietti.",
+        "en": "For example: Ho già comprato i biglietti."
+      }
     }
   },
   "web_order": {
@@ -5487,6 +6264,168 @@
         "ru": "Possiamo spostare la riunione?",
         "pl": "Possiamo spostare la riunione?",
         "en": "Possiamo spostare la riunione?"
+      }
+    },
+    "a2-apartment-hunting-phrase": {
+      "prompt": {
+        "ru": "Собери фразу: «Коммунальные расходы включены?»",
+        "pl": "Ułóż zdanie: „Czy opłaty są wliczone?”",
+        "en": "Build the sentence: “Are the utility fees included?”"
+      },
+      "parts": [
+        "sono incluse?",
+        "Le spese",
+        "di condominio"
+      ],
+      "order": [
+        1,
+        2,
+        0
+      ],
+      "retry": {
+        "ru": "Начни с: Le spese",
+        "pl": "Zacznij od: Le spese",
+        "en": "Start with: Le spese"
+      },
+      "explanation": {
+        "ru": "Le spese di condominio sono incluse?",
+        "pl": "Le spese di condominio sono incluse?",
+        "en": "Le spese di condominio sono incluse?"
+      }
+    },
+    "a2-train-delay-phrase": {
+      "prompt": {
+        "ru": "Собери фразу: «Когда отправляется следующий поезд?»",
+        "pl": "Ułóż zdanie: „Kiedy odjeżdża następny pociąg?”",
+        "en": "Build the sentence: “When does the next train leave?”"
+      },
+      "parts": [
+        "il prossimo treno?",
+        "Quando",
+        "parte"
+      ],
+      "order": [
+        1,
+        2,
+        0
+      ],
+      "retry": {
+        "ru": "Начни с: Quando",
+        "pl": "Zacznij od: Quando",
+        "en": "Start with: Quando"
+      },
+      "explanation": {
+        "ru": "Quando parte il prossimo treno?",
+        "pl": "Quando parte il prossimo treno?",
+        "en": "Quando parte il prossimo treno?"
+      }
+    },
+    "a2-shopping-return-phrase": {
+      "prompt": {
+        "ru": "Собери фразу: «Могу ли я поменять это на размер больше?»",
+        "pl": "Ułóż zdanie: „Czy mogę wymienić na większy rozmiar?”",
+        "en": "Build the sentence: “Can I exchange it for a larger size?”"
+      },
+      "parts": [
+        "una taglia più grande?",
+        "Posso cambiarla",
+        "con"
+      ],
+      "order": [
+        1,
+        2,
+        0
+      ],
+      "retry": {
+        "ru": "Начни с: Posso cambiarla",
+        "pl": "Zacznij od: Posso cambiarla",
+        "en": "Start with: Posso cambiarla"
+      },
+      "explanation": {
+        "ru": "Posso cambiarla con una taglia più grande?",
+        "pl": "Posso cambiarla con una taglia più grande?",
+        "en": "Posso cambiarla con una taglia più grande?"
+      }
+    },
+    "a2-city-directions-phrase": {
+      "prompt": {
+        "ru": "Собери фразу: «Сколько минут идти пешком?»",
+        "pl": "Ułóż zdanie: „Ile minut idzie się pieszo?”",
+        "en": "Build the sentence: “How many minutes is the walk?”"
+      },
+      "parts": [
+        "a piedi?",
+        "Quanti minuti",
+        "ci vogliono"
+      ],
+      "order": [
+        1,
+        2,
+        0
+      ],
+      "retry": {
+        "ru": "Начни с: Quanti minuti",
+        "pl": "Zacznij od: Quanti minuti",
+        "en": "Start with: Quanti minuti"
+      },
+      "explanation": {
+        "ru": "Quanti minuti ci vogliono a piedi?",
+        "pl": "Quanti minuti ci vogliono a piedi?",
+        "en": "Quanti minuti ci vogliono a piedi?"
+      }
+    },
+    "a2-tech-support-phrase": {
+      "prompt": {
+        "ru": "Собери фразу: «Дома не работает интернет».",
+        "pl": "Ułóż zdanie: „W domu nie działa internet”.",
+        "en": "Build the sentence: “The internet isn’t working at home.”"
+      },
+      "parts": [
+        "non funziona.",
+        "A casa",
+        "internet"
+      ],
+      "order": [
+        1,
+        2,
+        0
+      ],
+      "retry": {
+        "ru": "Начни с: A casa",
+        "pl": "Zacznij od: A casa",
+        "en": "Start with: A casa"
+      },
+      "explanation": {
+        "ru": "A casa internet non funziona.",
+        "pl": "A casa internet non funziona.",
+        "en": "A casa internet non funziona."
+      }
+    },
+    "a2-weekend-trip-phrase": {
+      "prompt": {
+        "ru": "Собери фразу: «Мы могли бы выехать рано утром».",
+        "pl": "Ułóż zdanie: „Moglibyśmy wyjechać wcześnie rano”.",
+        "en": "Build the sentence: “We could leave early in the morning.”"
+      },
+      "parts": [
+        "presto.",
+        "Potremmo",
+        "partire"
+      ],
+      "order": [
+        1,
+        2,
+        0
+      ],
+      "retry": {
+        "ru": "Начни с: Potremmo",
+        "pl": "Zacznij od: Potremmo",
+        "en": "Start with: Potremmo"
+      },
+      "explanation": {
+        "ru": "Potremmo partire presto.",
+        "pl": "Potremmo partire presto.",
+        "en": "Potremmo partire presto."
       }
     }
   },
@@ -7686,6 +8625,378 @@
           "ru": "Встреча успешно перенесена на удобное время!",
           "pl": "Spotkanie zostało przełożone na dogodny termin!",
           "en": "Meeting successfully rescheduled!"
+        }
+      }
+    },
+    "a2-apartment-hunting-dialogue": {
+      "prompt": {
+        "ru": "Спроси, включены ли коммунальные расходы, и договорись посмотреть квартиру завтра.",
+        "pl": "Zapytaj, czy opłaty są wliczone, i umów się na obejrzenie mieszkania jutro.",
+        "en": "Ask if building fees are included and ask to view the flat tomorrow."
+      },
+      "nodes": {
+        "start": {
+          "line": "Pronto, sono il proprietario dell'appartamento.",
+          "choices": [
+            {
+              "label": "Le spese di condominio sono incluse?",
+              "target": "followup"
+            },
+            {
+              "label": "Quando parte il treno?",
+              "target": "miss-first"
+            }
+          ]
+        },
+        "followup": {
+          "line": "Sì, sono incluse nell'affitto.",
+          "choices": [
+            {
+              "label": "Posso vedere l'appartamento domani?",
+              "target": "done"
+            },
+            {
+              "label": "Ho perso la coincidenza.",
+              "target": "miss-second"
+            }
+          ]
+        },
+        "miss-first": {
+          "line": "Mi scusi, ha sbagliato numero.",
+          "choices": [],
+          "result": "miss"
+        },
+        "miss-second": {
+          "line": "Parliamo dell'appartamento!",
+          "choices": [],
+          "result": "miss"
+        },
+        "done": {
+          "line": "Certo, ci vediamo domani alle cinque!",
+          "choices": [],
+          "result": "success"
+        }
+      },
+      "results": {
+        "miss": {
+          "ru": "Попробуй так: Le spese di condominio sono incluse? Posso vedere l'appartamento domani?",
+          "pl": "Spróbuj tak: Le spese di condominio sono incluse? Posso vedere l'appartamento domani?",
+          "en": "Try this: Le spese di condominio sono incluse? Posso vedere l'appartamento domani?"
+        },
+        "success": {
+          "ru": "Отлично! Ты уточнил(а) расходы и договорился(-ась) о просмотре.",
+          "pl": "Świetnie! Udało się ustalić opłaty i umówić oglądanie.",
+          "en": "Great! You checked the fees and scheduled a viewing."
+        }
+      }
+    },
+    "a2-train-delay-dialogue": {
+      "prompt": {
+        "ru": "Скажи, что опоздал(а) на пересадку, и спроси, когда отправляется следующий поезд.",
+        "pl": "Powiedz, że spóźniłeś(-aś) się na przesiadkę, i zapytaj o następny pociąg.",
+        "en": "Say you missed your connection and ask when the next train leaves."
+      },
+      "nodes": {
+        "start": {
+          "line": "Buongiorno, come posso aiutarla?",
+          "choices": [
+            {
+              "label": "Ho perso la coincidenza.",
+              "target": "followup"
+            },
+            {
+              "label": "Vorrei restituire questa giacca.",
+              "target": "miss-first"
+            }
+          ]
+        },
+        "followup": {
+          "line": "Capisco, il treno precedente era in ritardo.",
+          "choices": [
+            {
+              "label": "Quando parte il prossimo treno?",
+              "target": "done"
+            },
+            {
+              "label": "Le spese sono incluse?",
+              "target": "miss-second"
+            }
+          ]
+        },
+        "miss-first": {
+          "line": "Qui è la biglietteria.",
+          "choices": [],
+          "result": "miss"
+        },
+        "miss-second": {
+          "line": "Non capisco, chiede un biglietto?",
+          "choices": [],
+          "result": "miss"
+        },
+        "done": {
+          "line": "Tra venti minuti, dal binario quattro!",
+          "choices": [],
+          "result": "success"
+        }
+      },
+      "results": {
+        "miss": {
+          "ru": "Попробуй так: Ho perso la coincidenza. Quando parte il prossimo treno?",
+          "pl": "Spróbuj tak: Ho perso la coincidenza. Quando parte il prossimo treno?",
+          "en": "Try this: Ho perso la coincidenza. Quando parte il prossimo treno?"
+        },
+        "success": {
+          "ru": "Ты объяснил(а) ситуацию и узнал(а) время следующего поезда!",
+          "pl": "Wyjaśniłeś(-aś) sytuację i sprawdziłeś(-aś) kolejny pociąg!",
+          "en": "You explained the missed connection and found the next train!"
+        }
+      }
+    },
+    "a2-shopping-return-dialogue": {
+      "prompt": {
+        "ru": "Попроси обменять куртку на размер больше и покажи чек.",
+        "pl": "Poproś o wymianę kurtki na większy rozmiar.",
+        "en": "Ask to exchange the jacket for a larger size."
+      },
+      "nodes": {
+        "start": {
+          "line": "Salve! Desidera qualcosa?",
+          "choices": [
+            {
+              "label": "Posso cambiarla con una taglia più grande?",
+              "target": "followup"
+            },
+            {
+              "label": "Quando viene il tecnico?",
+              "target": "miss-first"
+            }
+          ]
+        },
+        "followup": {
+          "line": "Certamente! Ha lo scontrino con sé?",
+          "choices": [
+            {
+              "label": "Sì, ecco lo scontrino.",
+              "target": "done"
+            },
+            {
+              "label": "Potremmo partire presto.",
+              "target": "miss-second"
+            }
+          ]
+        },
+        "miss-first": {
+          "line": "Qui vendiamo abbigliamento.",
+          "choices": [],
+          "result": "miss"
+        },
+        "miss-second": {
+          "line": "Mi scusi, serve solo lo scontrino.",
+          "choices": [],
+          "result": "miss"
+        },
+        "done": {
+          "line": "Perfetto, eccole la taglia L!",
+          "choices": [],
+          "result": "success"
+        }
+      },
+      "results": {
+        "miss": {
+          "ru": "Попробуй так: Posso cambiarla con una taglia più grande? Sì, ecco lo scontrino.",
+          "pl": "Spróbuj tak: Posso cambiarla con una taglia più grande? Sì, ecco lo scontrino.",
+          "en": "Try this: Posso cambiarla con una taglia più grande? Sì, ecco lo scontrino."
+        },
+        "success": {
+          "ru": "Обмен размера прошёл без проблем!",
+          "pl": "Wymiana rozmiaru przebiegła pomyślnie!",
+          "en": "Size exchange completed smoothly!"
+        }
+      }
+    },
+    "a2-city-directions-dialogue": {
+      "prompt": {
+        "ru": "Спроси, как пройти к почте, и уточни, сколько минут идти пешком.",
+        "pl": "Zapytaj o drogę na pocztę i ile minut idzie się pieszo.",
+        "en": "Ask how to get to the post office and how many minutes the walk takes."
+      },
+      "nodes": {
+        "start": {
+          "line": "Mi dica, cerca qualcosa?",
+          "choices": [
+            {
+              "label": "Scusi, dov'è l'ufficio postale?",
+              "target": "followup"
+            },
+            {
+              "label": "A casa internet non funziona.",
+              "target": "miss-first"
+            }
+          ]
+        },
+        "followup": {
+          "line": "Bisogna attraversare la piazza e prendere la seconda a destra.",
+          "choices": [
+            {
+              "label": "Quanti minuti ci vogliono a piedi?",
+              "target": "done"
+            },
+            {
+              "label": "Ho già comprato i biglietti.",
+              "target": "miss-second"
+            }
+          ]
+        },
+        "miss-first": {
+          "line": "Non lavoro per il provider!",
+          "choices": [],
+          "result": "miss"
+        },
+        "miss-second": {
+          "line": "Vuole sapere quanto dista la posta?",
+          "choices": [],
+          "result": "miss"
+        },
+        "done": {
+          "line": "Circa cinque minuti!",
+          "choices": [],
+          "result": "success"
+        }
+      },
+      "results": {
+        "miss": {
+          "ru": "Попробуй так: Scusi, dov'è l'ufficio postale? Quanti minuti ci vogliono a piedi?",
+          "pl": "Spróbuj tak: Scusi, dov'è l'ufficio postale? Quanti minuti ci vogliono a piedi?",
+          "en": "Try this: Scusi, dov'è l'ufficio postale? Quanti minuti ci vogliono a piedi?"
+        },
+        "success": {
+          "ru": "Маршрут и время пути понятны!",
+          "pl": "Trasa i czas dojścia są jasne!",
+          "en": "Route and walking time are clear!"
+        }
+      }
+    },
+    "a2-tech-support-dialogue": {
+      "prompt": {
+        "ru": "Сообщи, что дома не работает интернет, и спроси, когда придёт техник.",
+        "pl": "Zgłoś brak internetu w domu i zapytaj, kiedy przyjdzie technik.",
+        "en": "Report that home internet isn't working and ask when a technician will come."
+      },
+      "nodes": {
+        "start": {
+          "line": "Assistenza tecnica, buongiorno!",
+          "choices": [
+            {
+              "label": "A casa internet non funziona.",
+              "target": "followup"
+            },
+            {
+              "label": "Quanti minuti ci vogliono a piedi?",
+              "target": "miss-first"
+            }
+          ]
+        },
+        "followup": {
+          "line": "Ho capito. Abbiamo già aperto una segnalazione.",
+          "choices": [
+            {
+              "label": "Quando viene il tecnico?",
+              "target": "done"
+            },
+            {
+              "label": "Prenda la seconda a destra.",
+              "target": "miss-second"
+            }
+          ]
+        },
+        "miss-first": {
+          "line": "Mi scusi, qui è l'assistenza internet.",
+          "choices": [],
+          "result": "miss"
+        },
+        "miss-second": {
+          "line": "Non ho capito, vuole fissare un appuntamento?",
+          "choices": [],
+          "result": "miss"
+        },
+        "done": {
+          "line": "Domani mattina tra le nove e le undici.",
+          "choices": [],
+          "result": "success"
+        }
+      },
+      "results": {
+        "miss": {
+          "ru": "Попробуй так: A casa internet non funziona. Quando viene il tecnico?",
+          "pl": "Spróbuj tak: A casa internet non funziona. Quando viene il tecnico?",
+          "en": "Try this: A casa internet non funziona. Quando viene il tecnico?"
+        },
+        "success": {
+          "ru": "Заявка оформлена и визит техника согласован!",
+          "pl": "Zgłoszenie przyjęte, wizyta technika ustalona!",
+          "en": "Ticket logged and technician visit scheduled!"
+        }
+      }
+    },
+    "a2-weekend-trip-dialogue": {
+      "prompt": {
+        "ru": "Скажи другу, что уже купил(а) билеты, и предложи выехать рано утром.",
+        "pl": "Powiedz znajomemu, że kupiłeś(-aś) już bilety, i zaproponuj wczesny wyjazd.",
+        "en": "Tell your friend you bought the tickets and suggest leaving early."
+      },
+      "nodes": {
+        "start": {
+          "line": "Allora, siamo pronti per Bologna?",
+          "choices": [
+            {
+              "label": "Ho già comprato i biglietti.",
+              "target": "followup"
+            },
+            {
+              "label": "Per il cambio serve lo scontrino.",
+              "target": "miss-first"
+            }
+          ]
+        },
+        "followup": {
+          "line": "Grandioso! A che ora preferisci partire?",
+          "choices": [
+            {
+              "label": "Potremmo partire presto.",
+              "target": "done"
+            },
+            {
+              "label": "Il riscaldamento è escluso.",
+              "target": "miss-second"
+            }
+          ]
+        },
+        "miss-first": {
+          "line": "Ma parliamo del viaggio!",
+          "choices": [],
+          "result": "miss"
+        },
+        "miss-second": {
+          "line": "Dimmi solo l'orario!",
+          "choices": [],
+          "result": "miss"
+        },
+        "done": {
+          "line": "Perfetto, prendiamo il treno delle sette!",
+          "choices": [],
+          "result": "success"
+        }
+      },
+      "results": {
+        "miss": {
+          "ru": "Попробуй так: Ho già comprato i biglietti. Potremmo partire presto.",
+          "pl": "Spróbuj так: Ho già comprato i biglietti. Potremmo partire presto.",
+          "en": "Try this: Ho già comprato i biglietti. Potremmo partire presto."
+        },
+        "success": {
+          "ru": "Поездка на выходные полностью спланирована!",
+          "pl": "Wyjazd weekendowy w pełni zaplanowany!",
+          "en": "Weekend trip all planned!"
         }
       }
     }
