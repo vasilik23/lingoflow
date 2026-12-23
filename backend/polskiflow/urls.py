@@ -38,6 +38,7 @@ from polskiflow.public_views import (
     sitemap_xml,
     terms_view,
 )
+from polskiflow.billing import billing_checkout_view, billing_webhook_view
 from polskiflow.practice_drills import practice_pairs_view, practice_shadowing_view
 from polskiflow.spanish_interactive import spanish_interactive_complete, spanish_interactive_practice
 from polskiflow.spanish_mistakes import spanish_mistakes_view
@@ -127,6 +128,8 @@ urlpatterns = [
     path("sitemap.xml", sitemap_xml, name="sitemap-xml"),
     path("terms/", terms_view, name="terms"),
     path("pricing/", pricing_view, name="pricing"),
+    path("billing/checkout/", billing_checkout_view, name="billing-checkout"),
+    path("billing/webhook/stripe/", billing_webhook_view, name="billing-webhook-stripe"),
     path("demo/", public_demo, name="public-demo"),
     path("pilot/es/a1/cafe/", spanish_cafe_pilot, name="spanish-cafe-pilot"),
     path("pilot/es/a1/introductions/", spanish_cafe_pilot, {"lesson_id": "introductions"}, name="spanish-introductions-pilot"),

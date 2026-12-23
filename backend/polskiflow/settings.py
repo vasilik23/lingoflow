@@ -238,3 +238,22 @@ AUDIO_BASE_URL = os.environ.get("AUDIO_BASE_URL", "").strip().rstrip("/")
 # Disabled until the owner verifies provider data controls and live quality.
 GROQ_SPEAKING_ENABLED = os.environ.get("GROQ_SPEAKING_ENABLED", "false").lower() == "true"
 GROQ_TRANSCRIPTION_MODEL = os.environ.get("GROQ_TRANSCRIPTION_MODEL", "whisper-large-v3-turbo")
+
+SENTRY_DSN = os.environ.get("SENTRY_DSN", "").strip()
+SENTRY_ENVIRONMENT = os.environ.get("SENTRY_ENVIRONMENT", "production" if VERCEL else "local").strip()
+SENTRY_TRACES_SAMPLE_RATE = float(os.environ.get("SENTRY_TRACES_SAMPLE_RATE", "0.05"))
+if SENTRY_DSN:
+    from polskiflow.monitoring import init_sentry
+
+    init_sentry(
+        SENTRY_DSN,
+        environment=SENTRY_ENVIRONMENT,
+        traces_sample_rate=SENTRY_TRACES_SAMPLE_RATE,
+    )
+
+BILLING_ENABLED = os.environ.get("BILLING_ENABLED", "false").lower() == "true"
+SUPABASE_SERVICE_ROLE_KEY = os.environ.get("SUPABASE_SERVICE_ROLE_KEY", "").strip()
+STRIPE_SECRET_KEY = os.environ.get("STRIPE_SECRET_KEY", "").strip()
+STRIPE_PRICE_ID_PRO = os.environ.get("STRIPE_PRICE_ID_PRO", "").strip()
+STRIPE_WEBHOOK_SECRET = os.environ.get("STRIPE_WEBHOOK_SECRET", "").strip()
+PRO_MONTHLY_PRICE_EUR = os.environ.get("PRO_MONTHLY_PRICE_EUR", "€7 / мес").strip()

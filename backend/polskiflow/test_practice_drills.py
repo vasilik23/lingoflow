@@ -141,3 +141,35 @@ class PracticeDrillsTests(TestCase):
                 self.assertEqual(len(shadow_res.context["items"]), 8)
                 self.assertContains(shadow_res, 'id="shadowing-items-data" type="application/json"')
                 self.assertContains(shadow_res, "https://audio.example.com/polskiflow/audio/flashcards/")
+
+    @override_settings(
+        ITALIAN_PILOT_OPEN_TO_LEARNERS=True,
+        STUDY_ACCOUNT_SYNC_ENABLED=True,
+        SUPABASE_URL="https://example.supabase.co",
+        SUPABASE_ANON_KEY="test-fixture",
+    )
+    def test_italian_pilot_pairs_and_shadowing_work_with_word_deck_audio(self):
+        user = SupabaseUser("10000000-0000-4000-8000-000000000001", "it@example.com", study_language="es")
+        self.client.cookies[ACCESS_COOKIE] = "token-it"
+        with patch("polskiflow.auth.authenticate_access_token", return_value=user):
+            self.assertEqual(self.client.post(reverse("study-language-preferences"),
+                                              {"study_language": "it-pilot"}).status_code, 302)
+            words = self.client.get(reverse("word-decks"))
+            self.assertContains(words, "data-practice-pairs-link")
+            self.assertContains(words, "data-practice-shadowing-link")
+            for level in ("A1", "A2"):
+                with self.subTest(level=level):
+                    pairs_res = self.client.get(reverse("practice-pairs") + f"?level={level}")
+                    self.assertEqual(pairs_res.status_code, 200)
+                    self.assertEqual(pairs_res.context["study_lang"], "it-pilot")
+                    self.assertEqual(pairs_res.context["level"], level)
+                    self.assertEqual(pairs_res.context["total_pairs"], 5)
+                    self.assertContains(pairs_res, "data-pairs-game")
+                    self.assertContains(pairs_res, "data:audio/mpeg;base64,")
+
+                    shadow_res = self.client.get(reverse("practice-shadowing") + f"?level={level}")
+                    self.assertEqual(shadow_res.status_code, 200)
+                    self.assertEqual(shadow_res.context["study_lang"], "it-pilot")
+                    self.assertEqual(shadow_res.context["level"], level)
+                    self.assertEqual(len(shadow_res.context["items"]), 8)
+                    self.assertContains(shadow_res, "data:audio/mpeg;base64,")

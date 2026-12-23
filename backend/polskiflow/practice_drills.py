@@ -16,10 +16,12 @@ from polskiflow.learning.models import Flashcard
 from polskiflow.learning.templatetags.ui import ui_text
 from polskiflow.progress_store import load_profile_level
 from polskiflow.spanish_lessons import LESSONS as ES_LESSONS, interface_language
-from polskiflow.study_mode import active_code
+from polskiflow.study_mode import active_web_code
+from polskiflow.word_deck_data import DECKS
 
 PL_LEVELS = ("A1", "A2", "B1", "B2", "C1", "C2")
 ES_LEVELS = ("A1", "A2", "B1", "B2")
+IT_LEVELS = ("A1", "A2")
 
 COPY = {
     "ru": {
@@ -103,7 +105,12 @@ def drill_copy(lang: str | None = None) -> dict[str, str]:
 
 
 def _selected_level(request, study_lang: str) -> tuple[str, tuple[str, ...]]:
-    levels = ES_LEVELS if study_lang == "es" else PL_LEVELS
+    if study_lang == "es":
+        levels = ES_LEVELS
+    elif study_lang == "it-pilot":
+        levels = IT_LEVELS
+    else:
+        levels = PL_LEVELS
     raw = request.GET.get("level", "").strip().upper()
     if raw in levels:
         return raw, levels
@@ -112,11 +119,38 @@ def _selected_level(request, study_lang: str) -> tuple[str, tuple[str, ...]]:
         from polskiflow.spanish_level import spanish_level_preference
 
         preferred = spanish_level_preference(request)
+    elif study_lang == "it-pilot":
+        preferred = "A1"
     else:
         preferred = str(load_profile_level(request.supabase_access_token, user.id) or "").upper()
     if preferred in levels:
         return preferred, levels
     return "A1", levels
+
+
+def _italian_word_deck_pool(level: str, ui_lang: str) -> list[dict]:
+    from polskiflow.word_listen import _audio
+
+    level_decks = DECKS.get(level.lower(), {})
+    gloss_col = {"ru": 3, "pl": 0, "en": 4}.get(ui_lang, 3)
+    items: list[dict] = []
+    seen: set[str] = set()
+    for topic, (_, words) in level_decks.items():
+        for pos, row in enumerate(words, 1):
+            term = row[2].strip()
+            if not term or term.lower() in seen:
+                continue
+            seen.add(term.lower())
+            audio = _audio("it-pilot", level.lower(), topic, pos)
+            items.append({
+                "id": f"it-{level.lower()}-{topic}-{pos}",
+                "term": term,
+                "translation": row[gloss_col],
+                "example": "",
+                "audio_normal": audio,
+                "audio_slow": audio,
+            })
+    return items
 
 
 def _polish_flashcard_pool(level: str, ui_lang: str) -> list[dict]:
@@ -206,10 +240,15 @@ def _choose_unambiguous_pairs(pool: list[dict], limit: int = 5) -> list[dict]:
 @require_browser_user
 @require_safe
 def practice_pairs_view(request):
-    study_lang = active_code(request.supabase_user)
+    study_lang = active_web_code(request)
     ui_lang = interface_language()
     level, levels = _selected_level(request, study_lang)
-    pool = _spanish_pairs_pool(level, ui_lang) if study_lang == "es" else _polish_flashcard_pool(level, ui_lang)
+    if study_lang == "es":
+        pool = _spanish_pairs_pool(level, ui_lang)
+    elif study_lang == "it-pilot":
+        pool = _italian_word_deck_pool(level, ui_lang)
+    else:
+        pool = _polish_flashcard_pool(level, ui_lang)
 
     chosen = _choose_unambiguous_pairs(pool)
     left_cards = [{"id": item["id"], "text": item["term"], "audio": item.get("audio_normal", "")} for item in chosen]
@@ -233,11 +272,13 @@ def practice_pairs_view(request):
 @require_browser_user
 @require_safe
 def practice_shadowing_view(request):
-    study_lang = active_code(request.supabase_user)
+    study_lang = active_web_code(request)
     ui_lang = interface_language()
     level, levels = _selected_level(request, study_lang)
     if study_lang == "es":
         pool = _spanish_shadowing_pool(level, ui_lang)
+    elif study_lang == "it-pilot":
+        pool = [item for item in _italian_word_deck_pool(level, ui_lang) if item.get("audio_normal")]
     else:
         pool = [item for item in _polish_flashcard_pool(level, ui_lang) if item.get("audio_normal")]
 
