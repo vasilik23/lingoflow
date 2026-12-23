@@ -21,7 +21,7 @@ from polskiflow.word_deck_data import DECKS
 
 PL_LEVELS = ("A1", "A2", "B1", "B2", "C1", "C2")
 ES_LEVELS = ("A1", "A2", "B1", "B2")
-IT_LEVELS = ("A1", "A2")
+IT_LEVELS = ("A1", "A2", "B1", "B2")
 
 COPY = {
     "ru": {

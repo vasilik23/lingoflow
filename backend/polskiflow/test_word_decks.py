@@ -139,15 +139,15 @@ class WordDeckTests(TestCase):
     def test_italian_extra_vocabulary_levels_are_not_presented_as_courses(self):
         for course in ("it-pilot", "es", "pl"):
             self.sign_in(course)
-            for level, topic in (("a1", "cafe"), ("a2", "pharmacy"), ("b1", "renting")):
-                show_note = course == "it-pilot" and level != "a1"
+            for level, topic in (("a1", "cafe"), ("a2", "pharmacy"), ("b1", "renting"), ("c1", "law-admin")):
+                show_note = course == "it-pilot" and level in {"c1", "c2"}
                 deck = reverse("word-deck", args=(course, level, topic))
                 audio = reverse("word-listen", args=(course, level, topic))
                 for url in (deck, audio, f"{audio}?mode=write"):
                     with self.subTest(course=course, level=level, url=url):
                         page = self.client.get(url)
                         if show_note:
-                            self.assertContains(page, "Курс итальянского пока доступен только на A1.", count=1)
+                            self.assertContains(page, "Курс итальянского сейчас охватывает уровни A1–B2.", count=1)
                         else:
                             self.assertNotContains(page, "data-word-scope")
 
