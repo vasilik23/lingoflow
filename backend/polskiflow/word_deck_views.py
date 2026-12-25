@@ -84,7 +84,8 @@ def active_deck_level(request, course=""):
         from polskiflow.spanish_level import spanish_level_preference
         return (spanish_level_preference(request) or "A1").lower()
     if code in {"it-pilot", "en"}:
-        return "a1"
+        from polskiflow.package_level import package_course_level
+        return package_course_level(request, code).lower()
     user = getattr(request, "supabase_user", None)
     token = getattr(request, "supabase_access_token", None)
     if user and token:

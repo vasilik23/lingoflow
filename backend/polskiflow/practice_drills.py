@@ -123,7 +123,8 @@ def _selected_level(request, study_lang: str) -> tuple[str, tuple[str, ...]]:
 
         preferred = spanish_level_preference(request)
     elif study_lang in {"it-pilot", "en"}:
-        preferred = "A1"
+        from polskiflow.package_level import package_course_level
+        preferred = package_course_level(request, study_lang)
     else:
         preferred = str(load_profile_level(request.supabase_access_token, user.id) or "").upper()
     if preferred in levels:
