@@ -76,7 +76,8 @@ class MulticourseUITests(TestCase):
             self.assertContains(screen, f'href="{reverse(name)}" aria-current="page"')
             self.assertContains(screen, f'href="{reverse("learning-history")}"')
         self.assertContains(self.client.get(reverse("system-settings")), "study-course-setting")
-        self.assertNotContains(self.client.get(reverse("system-settings")), 'name="daily_reminder_enabled"')
+        self.assertContains(self.client.get(reverse("system-settings")), 'name="daily_reminder_enabled"')
+        self.assertContains(self.client.get(reverse("system-settings")), 'name="daily_goal_minutes"')
 
     def test_polish_keeps_progress_and_reminders_with_same_account_navigation(self):
         self.sign_in("pl")

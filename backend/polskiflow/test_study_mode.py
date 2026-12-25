@@ -148,13 +148,10 @@ class StudyModeTests(TestCase):
                     profile = self.client.get(profile_url)
                     self.assertContains(profile, 'id="settings-account"')
                     self.assertContains(profile, 'name="display_name" type="text" value="Ada"', count=1)
-                    if course == "pl":
-                        self.assertContains(page, 'name="daily_reminder_enabled"')
-                        self.assertContains(page, 'name="daily_goal_minutes"')
-                    else:
-                        self.assertNotContains(page, 'name="daily_reminder_enabled"')
-                        self.assertNotContains(page, 'name="daily_goal_minutes"')
-                        self.assertContains(page, "Дневная цель и напоминания сейчас работают только в польском курсе.")
+                    self.assertContains(page, 'name="daily_reminder_enabled"')
+                    self.assertContains(page, 'name="daily_goal_minutes"')
+                    self.assertNotContains(page, "Дневная цель и напоминания сейчас работают только в польском курсе.")
+                    if course != "pl":
                         self.assertContains(profile, "<h2>Ada</h2>")
                         self.assertContains(profile, "data-account-profile-header", count=1)
                     result = self.client.post(profile_url, {
