@@ -13,7 +13,7 @@
   {% if surface == 'today' %}<span hidden data-learning-event="today_open" data-learning-language="{{ course.id }}"></span>
   {% elif lesson %}<span hidden data-learning-event="lesson_open" data-learning-language="{{ course.id }}" data-learning-lesson="{{ lesson.activity.activity_id }}" data-learning-skip-audio></span>{% endif %}
 {% endif %}
-{% if surface == "practice" and pilot and not lesson %}{% practice_tabs "skills" "it-pilot" %}{% endif %}
+{% if surface == "practice" and not lesson %}{% practice_tabs "skills" course.id %}{% endif %}
 {% if not lesson and topic_copy or not lesson and course.id == "en" %}
   {% if surface == "reading" %}{% course_learn_tabs course.id 'reading' %}
   {% elif surface == "learn" %}{% course_learn_tabs course.id 'course' %}{% endif %}
@@ -241,6 +241,7 @@
               </div>
             </div>
           </details>
+          {% if monthly %}{% include "partials/course_monthly_insights.html" with monthly=monthly only %}{% endif %}
           <details class="exercise-support compact-history-panel" data-history-panel="journal" open>
             <summary>{% include "components/icon.html" with name="book" %}<strong>{% translate "Завершённые занятия" %}</strong>{% include "components/icon.html" with name="chevron" %}</summary>
             <section class="compact-history-body history-journal" id="italian-journal-title" aria-label="{% translate 'Завершённые занятия' %}">

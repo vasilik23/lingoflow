@@ -106,14 +106,23 @@ class EnglishCourseTests(TestCase):
         self.assertContains(progress, "Общий результат · A1–B2")
         self.assertContains(progress, 'data-history-panel="week"')
         self.assertContains(progress, "Итог недели")
+        self.assertContains(progress, 'data-history-panel="stats"')
+        self.assertContains(progress, "Месячный обзор")
+        self.assertContains(progress, "Ритм занятий")
         self.assertContains(progress, 'data-history-panel="journal"')
         self.assertContains(progress, "Завершённые занятия")
 
     def test_english_reading_tabs_topic_goals_and_practice_tiles(self):
-        with patch("polskiflow.package_course_views.load_study_rows", return_value={}):
+        with (
+            patch("polskiflow.package_course_views.load_study_rows", return_value={}),
+            patch("polskiflow.italian_review_views.load_study_rows", return_value={}),
+        ):
             learn = self.client.get(reverse("learn-hub"))
             reading = self.client.get(reverse("english-reading"))
             practice = self.client.get(reverse("practice-hub"))
+            review = self.client.get(reverse("italian-phrase-review"))
+        search_words = self.client.get(reverse("global-search") + "?q=coffee")
+        search_reading = self.client.get(reverse("global-search") + "?q=кафе")
         self.assertEqual(learn.status_code, 200)
         self.assertContains(learn, reverse("english-reading"))
         self.assertContains(learn, "Заказать кофе, спросить счёт и уточнить детали заказа.")
@@ -123,3 +132,10 @@ class EnglishCourseTests(TestCase):
         self.assertEqual(practice.status_code, 200)
         self.assertContains(practice, "data-practice-pairs-link")
         self.assertContains(practice, "data-practice-shadowing-link")
+        self.assertContains(practice, reverse("italian-phrase-review"))
+        self.assertEqual(review.status_code, 200)
+        self.assertContains(review, 'data-course-id="en"')
+        self.assertEqual(search_words.status_code, 200)
+        self.assertContains(search_words, "Еда и напитки")
+        self.assertEqual(search_reading.status_code, 200)
+        self.assertContains(search_reading, "Утренний заказ в кафе")

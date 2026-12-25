@@ -11,8 +11,10 @@ from django.views.decorators.http import require_http_methods, require_POST
 
 from polskiflow.api_views import _mutation_rate_limit
 from polskiflow.auth_views import require_browser_user
-from polskiflow.italian_phrase_cards import PHRASES, scheduled_phrases
+from polskiflow.english_course import ENGLISH_COURSE_ID, english_course, english_course_enabled
+from polskiflow.italian_phrase_cards import phrases_for, scheduled_phrases
 from polskiflow.italian_pilot import ITALIAN_PILOT_ID, italian_pilot_course, italian_web_selected
+from polskiflow.study_mode import active_web_code
 from polskiflow.study_review_store import complete_study_review, load_study_rows, save_study_phrase
 
 
@@ -41,32 +43,55 @@ _COPY_KEYS = ("title", "empty", "recall", "reveal", "reviewed", "done", "next", 
 
 
 def _scope(request):
+    code = active_web_code(request)
+    if code == ENGLISH_COURSE_ID and english_course_enabled():
+        return request.supabase_access_token, request.supabase_user.id, ENGLISH_COURSE_ID
     if not italian_web_selected(request):
         raise Http404
     return request.supabase_access_token, request.supabase_user.id, ITALIAN_PILOT_ID
 
 
-def _render(request, *, rows=None, today=None, saved="", save_failed="", review_failed="", status=200):
+def _active_course(course_id):
+    return english_course() if course_id == ENGLISH_COURSE_ID else italian_pilot_course()
+
+
+def _render(request, *, course_id=ITALIAN_PILOT_ID, rows=None, today=None, saved="", save_failed="", review_failed="", status=200):
     locale = (get_language() or "ru").split("-", 1)[0]
     copy = dict(zip(_COPY_KEYS, _COPY.get(locale, _COPY["en"]), strict=True))
+    if course_id == ENGLISH_COURSE_ID:
+        copy["recall"] = {
+            "ru": "Вспомни фразу по-английски.",
+            "pl": "Przypomnij sobie zwrot po angielsku.",
+            "en": "Recall the phrase in English.",
+        }.get(locale, "Recall the phrase in English.")
+    course = _active_course(course_id)
     context = {
         "labels": copy, "unavailable": rows is None, "navigation_section_override": "practice",
-        "course_title": italian_pilot_course().localized_title,
+        "course_id": course_id, "course_title": course.localized_title,
+        "course_level": "A1–B2" if course_id == ENGLISH_COURSE_ID else "A1",
+        "lang_attr": "en" if course_id == ENGLISH_COURSE_ID else "it",
         "save_failed": save_failed, "review_failed": bool(review_failed),
     }
+    phrases = phrases_for(course_id)
     if rows is not None:
-        schedule = scheduled_phrases(rows)
+        schedule = scheduled_phrases(rows, course_id)
         due = [(date, key) for date, key in schedule if date <= today]
         active = review_failed or (due[0][1] if due else "")
         if active:
-            context.update(card=PHRASES[active], card_key=active, due_count=len(due))
+            context.update(card=phrases[active], card_key=active, due_count=len(due))
         if schedule and not due:
             context["next_review"] = schedule[0][0]
-        if saved in PHRASES and (row := rows.get(saved)) and row.completed_on and row.due_on:
-            course = italian_pilot_course()
+        if saved in phrases and (row := rows.get(saved)) and row.completed_on and row.due_on:
             next_id = course.next_id(course.completed(rows, web=True), after=saved, web=True)
-            context.update(saved_card=PHRASES[saved], saved_due=row.due_on,
-                           continue_url=reverse("italian-pilot-activity", args=(next_id,)) if next_id else reverse("learn-hub"))
+            if next_id:
+                continue_url = (
+                    reverse("package-course-lesson", args=(ENGLISH_COURSE_ID, next_id))
+                    if course_id == ENGLISH_COURSE_ID
+                    else reverse("italian-pilot-activity", args=(next_id,))
+                )
+            else:
+                continue_url = reverse("learn-hub")
+            context.update(saved_card=phrases[saved], saved_due=row.due_on, continue_url=continue_url)
     response = render(request, "italian_phrase_review.html", context, status=status)
     response["X-Robots-Tag"] = "noindex, nofollow"
     return response
@@ -77,16 +102,18 @@ def _render(request, *, rows=None, today=None, saved="", save_failed="", review_
 @require_browser_user
 def italian_phrase_review(request):
     scope = _scope(request)
+    course_id = scope[2]
     if request.method == "POST" and (limited := _mutation_rate_limit(request, "answer")):
         return limited
     rows = load_study_rows(*scope)
     if rows is None:
-        return _render(request, status=503)
+        return _render(request, course_id=course_id, status=503)
     today = timezone.localdate()
     if request.method != "POST":
-        return _render(request, rows=rows, today=today, saved=request.GET.get("saved", ""))
+        return _render(request, course_id=course_id, rows=rows, today=today, saved=request.GET.get("saved", ""))
+    phrases = phrases_for(course_id)
     keys = request.POST.getlist("card")
-    if len(keys) != 1 or keys[0] not in PHRASES:
+    if len(keys) != 1 or keys[0] not in phrases:
         raise Http404
     key = keys[0]
     if not (row := rows.get(key)) or not row.completed_on or not row.due_on:
@@ -95,7 +122,7 @@ def italian_phrase_review(request):
         updated = complete_study_review(*scope, key, today)
         if not (updated and updated.lesson_id == key and updated.completed_on
                 and updated.due_on and updated.due_on > today and updated.last_reviewed_on == today):
-            return _render(request, rows=rows, today=today, review_failed=key, status=503)
+            return _render(request, course_id=course_id, rows=rows, today=today, review_failed=key, status=503)
     return redirect("italian-phrase-review")
 
 
@@ -104,18 +131,19 @@ def italian_phrase_review(request):
 @require_browser_user
 def italian_phrase_save(request, activity_id):
     scope = _scope(request)
-    if activity_id not in PHRASES:
+    course_id = scope[2]
+    if activity_id not in phrases_for(course_id):
         raise Http404
     if limited := _mutation_rate_limit(request, "answer"):
         return limited
     rows = load_study_rows(*scope)
     if rows is None:
-        return _render(request, save_failed=activity_id, status=503)
+        return _render(request, course_id=course_id, save_failed=activity_id, status=503)
     if not (row := rows.get(activity_id)) or not row.completed_on:
         raise Http404
     today = timezone.localdate()
     if not row.due_on:
         updated = save_study_phrase(*scope, activity_id, today)
         if not (updated and updated.lesson_id == activity_id and updated.completed_on and updated.due_on):
-            return _render(request, rows=rows, today=today, save_failed=activity_id, status=503)
+            return _render(request, course_id=course_id, rows=rows, today=today, save_failed=activity_id, status=503)
     return redirect(f'{reverse("italian-phrase-review")}?{urlencode({"saved": activity_id})}')

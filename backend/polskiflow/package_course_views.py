@@ -18,13 +18,13 @@ from polskiflow.domain.choice_answers import InvalidChoice
 from polskiflow.domain.dialogue_flow import InvalidDialogueChoice
 from polskiflow.domain.today_activity import lesson_activity
 from polskiflow.italian_checkpoint import italian_checkpoint_title
-from polskiflow.italian_phrase_cards import PHRASES, phrase_controls, scheduled_phrases
+from polskiflow.italian_phrase_cards import phrase_controls, phrases_for, scheduled_phrases
 from polskiflow.italian_pilot import (
     ITALIAN_PILOT_ID, italian_pilot_allowed, italian_pilot_copy, italian_pilot_course,
     italian_topic_copy, italian_topic_goal, italian_web_selected,
 )
 from polskiflow.italian_topic_categories import italian_topic_categories
-from polskiflow.package_activity_streak import italian_activity_streak
+from polskiflow.package_activity_streak import italian_activity_streak, monthly_activity_insights
 from polskiflow.english_course import ENGLISH_COURSE_ID, english_course, english_course_enabled
 from polskiflow.package_courses import WEB_DIALOGUE_LIMIT, registered_package
 
@@ -247,7 +247,7 @@ def _browser_lesson(request, course, activity_id, *, pilot=False):
             lambda source: reverse("italian-pilot-reading")
             if source == ReadingOrigin("library", course.id) else None,
         )
-    if selected and activity_id in PHRASES:
+    if activity_id in phrases_for(course.id) and (selected or course.id == ENGLISH_COURSE_ID):
         row = rows.get(activity_id)
         context.update(phrase_activity=activity_id, phrase_controls=phrase_controls(),
                        phrase_is_saved=bool(row and row.completed_on and row.due_on))
@@ -462,8 +462,8 @@ def package_surface(request, course, surface, *, pilot=False, selected=False):
     review, streak = {}, None
     if rows is not None and (selected or not pilot):
         today = timezone.localdate()
-        if pilot and selected and surface in {"today", "practice", "progress"}:
-            scheduled = scheduled_phrases(rows)
+        if (selected or course.id == ENGLISH_COURSE_ID) and surface in {"today", "practice", "progress"}:
+            scheduled = scheduled_phrases(rows, course.id)
             review = {"phrase_controls": phrase_controls(), "has_saved_phrases": bool(scheduled),
                       "phrase_due_count": sum(due <= today for due, _ in scheduled)}
         if surface in {"today", "progress"}:
@@ -516,6 +516,9 @@ def package_surface(request, course, surface, *, pilot=False, selected=False):
         1 for item in all_state
         if item["completed_on"] and (today_date - item["completed_on"]).days < 7
     )
+    monthly = monthly_activity_insights(
+        (item["completed_on"] for item in all_state if item["completed_on"]), today_date
+    ) if surface == "progress" else None
     return render(request, "package_course.html", {
         "course": course, "surface": surface, "unavailable": rows is None,
         "display_level": display_level,
@@ -529,5 +532,6 @@ def package_surface(request, course, surface, *, pilot=False, selected=False):
         "progress_percent": round(completed_count * 100 / activity_count) if activity_count else 0,
         "level_completed": level_completed, "level_total": level_total, "level_percent": level_percent,
         "weekly_active_days": weekly_active_days, "weekly_completed": weekly_completed,
+        "monthly": monthly,
         **_pilot_context(pilot, surface, selected=selected),
     }, status=503 if pilot and rows is None else 200)
