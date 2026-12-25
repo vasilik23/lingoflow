@@ -102,6 +102,11 @@ class EnglishCourseTests(TestCase):
         self.assertContains(today, "data-study-today-primary")
         self.assertNotContains(today, "today-course-header")
         self.assertContains(progress, "compact-history-meter")
+        self.assertContains(progress, "Твой прогресс · B2")
+        self.assertContains(progress, "Общий результат · A1–B2")
+        self.assertContains(progress, 'data-history-panel="week"')
+        self.assertContains(progress, "Итог недели")
+        self.assertContains(progress, 'data-history-panel="journal"')
         self.assertContains(progress, "Завершённые занятия")
 
     def test_english_reading_tabs_topic_goals_and_practice_tiles(self):

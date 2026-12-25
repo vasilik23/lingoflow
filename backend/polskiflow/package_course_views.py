@@ -438,6 +438,7 @@ def package_surface(request, course, surface, *, pilot=False, selected=False):
          "completed": key in done, "completed_on": rows[key].completed_on if key in done else None}
         for key in course.activities
     ]
+    all_state = state
     completed_count, activity_count = len(done), len(state)
     next_lesson = next((item for item in state if item["id"] == next_id), None)
     if surface == "reading":
@@ -500,9 +501,24 @@ def package_surface(request, course, surface, *, pilot=False, selected=False):
             })
     from polskiflow.package_level import package_course_level
     selected_course_level = package_course_level(request, course.id) if course.id in {"it-pilot", "en"} else ""
+    display_level = selected_course_level or (next_lesson["level"] if next_lesson else course.level)
+    level_items = [item for item in all_state if item["level"] == display_level]
+    level_completed = sum(item["completed"] for item in level_items)
+    level_total = len(level_items)
+    level_percent = round(level_completed * 100 / level_total) if level_total else 0
+    today_date = timezone.localdate()
+    weekly_dates = {
+        item["completed_on"] for item in all_state
+        if item["completed_on"] and (today_date - item["completed_on"]).days < 7
+    }
+    weekly_active_days = len(weekly_dates)
+    weekly_completed = sum(
+        1 for item in all_state
+        if item["completed_on"] and (today_date - item["completed_on"]).days < 7
+    )
     return render(request, "package_course.html", {
         "course": course, "surface": surface, "unavailable": rows is None,
-        "display_level": selected_course_level or (next_lesson["level"] if next_lesson else course.level),
+        "display_level": display_level,
         "level_groups": level_groups,
         **review, "streak": streak,
         "checkpoint_title": italian_checkpoint_title() if pilot and selected and surface == "practice" else "",
@@ -511,5 +527,7 @@ def package_surface(request, course, surface, *, pilot=False, selected=False):
         "topic_copy": italian_topic_copy(locale) if pilot and selected else None,
         "completed_count": completed_count, "activity_count": activity_count,
         "progress_percent": round(completed_count * 100 / activity_count) if activity_count else 0,
+        "level_completed": level_completed, "level_total": level_total, "level_percent": level_percent,
+        "weekly_active_days": weekly_active_days, "weekly_completed": weekly_completed,
         **_pilot_context(pilot, surface, selected=selected),
     }, status=503 if pilot and rows is None else 200)

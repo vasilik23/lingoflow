@@ -91,7 +91,7 @@ class ItalianPilotTests(TestCase):
         self.assertContains(completion, f'data-next-course-lesson href="{second}"')
         self.assertIn("cafe", self.rows)
         self.assertContains(guest.get(reverse("home")), f'data-study-today-primary href="{second}"')
-        self.assertContains(guest.get(reverse("learning-history")), "Готово: 1 / 279")
+        self.assertContains(guest.get(reverse("learning-history")), "Общий результат · A1–B2: 1 / 279")
 
     @override_settings(ITALIAN_PILOT_OPEN_TO_LEARNERS=True)
     def test_confirmation_keeps_italian_intent_without_sending_real_mail(self):
@@ -156,7 +156,7 @@ class ItalianPilotTests(TestCase):
         outcome = submit(dialogue, dialogue_path=["0"], dialogue_reply="1")
         self.assertContains(outcome, "Il camerino è in fondo, a destra.")
         self.assertEqual(set(self.rows), set(keys))
-        self.assertContains(owner.get(reverse("learning-history")), "Готово: 5 / 279")
+        self.assertContains(owner.get(reverse("learning-history")), "Общий результат · A1–B2: 5 / 279")
 
     def test_restaurant_roundtrip_uses_existing_formats_and_progress(self):
         owner = self.browser("owner")
@@ -204,7 +204,7 @@ class ItalianPilotTests(TestCase):
         outcome = submit(dialogue, dialogue_path=["1"], dialogue_reply="1")
         self.assertContains(outcome, "Certo, le porto subito il conto.")
         self.assertEqual(set(self.rows), set(keys))
-        self.assertContains(owner.get(reverse("learning-history")), "Готово: 5 / 279")
+        self.assertContains(owner.get(reverse("learning-history")), "Общий результат · A1–B2: 5 / 279")
 
     def test_new_everyday_topics_can_be_completed_and_reviewed_independently(self):
         owner = self.browser("owner")
@@ -284,7 +284,7 @@ class ItalianPilotTests(TestCase):
                 })
                 self.assertContains(finished, result)
                 self.assertEqual(set(self.rows) - before, set(ids))
-        self.assertContains(owner.get(reverse("learning-history")), "Готово: 85 / 279")
+        self.assertContains(owner.get(reverse("learning-history")), "Общий результат · A1–B2: 85 / 279")
 
     def test_owner_only_and_not_registered_for_native_api(self):
         home = reverse("italian-pilot-home")
@@ -1052,7 +1052,7 @@ class ItalianPilotTests(TestCase):
         progress = owner.get(reverse("learning-history"))
         self.assertContains(progress, "<h1>Прогресс и история</h1>", count=1)
         self.assertContains(progress, 'id="italian-journal-title"', count=1)
-        self.assertContains(progress, "Готово: 1 / 279")
+        self.assertContains(progress, "Общий результат · A1–B2: 1 / 279")
         self.assertContains(progress, f'href="{first}"')
         self.assertNotContains(progress, f'href="{second}"')
         self.assertContains(owner.get(reverse("home")), f'data-study-today-primary href="{second}"')
@@ -1078,7 +1078,7 @@ class ItalianPilotTests(TestCase):
         with patch("polskiflow.spanish_pilot.spanish_study_state", return_value={}):
             self.assertNotContains(owner.get(reverse("home")), 'data-course-id="it-pilot"')
         self.assertRedirects(self.select_course(owner, "it-pilot"), reverse("home"), fetch_redirect_response=False)
-        self.assertContains(owner.get(reverse("learning-history")), "Готово: 1 / 279")
+        self.assertContains(owner.get(reverse("learning-history")), "Общий результат · A1–B2: 1 / 279")
 
     def test_inactive_course_deep_links_never_serve_foreign_content(self):
         owner = self.browser("owner")
