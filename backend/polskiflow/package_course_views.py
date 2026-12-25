@@ -437,7 +437,7 @@ def package_surface(request, course, surface, *, pilot=False, selected=False):
             item["url"] += reading_query(origin=ReadingOrigin("library", course.id))
         next_lesson = next((item for item in state if not item["completed"]), None)
         completed_count, activity_count = sum(item["completed"] for item in state), len(state)
-    elif pilot and surface == "practice":
+    elif surface == "practice":
         state = [item for item in state if course.activities[item["id"]]["kind"] in _PRACTICE_KINDS]
         next_lesson = next((item for item in state if not item["completed"]), None)
         completed_count, activity_count = sum(item["completed"] for item in state), len(state)
@@ -459,9 +459,31 @@ def package_surface(request, course, surface, *, pilot=False, selected=False):
             # First completions are stable receipts; latest-review dates are not a day journal.
             streak = italian_activity_streak((rows[key].completed_on for key in done), today)
     level_groups = []
-    if surface == "learn" and len(course.web_levels) > 1:
-        level_groups = [{"level": level, "activities": [item for item in state if item["level"] == level]}
-                        for level in course.web_levels]
+    if not pilot and surface in {"learn", "practice"} and len(course.web_levels) > 1:
+        by_id = {item["id"]: item for item in state}
+        open_topic = request.GET.get("topic")
+        for idx, level in enumerate(course.web_levels):
+            topics_in_level = []
+            for topic in _web_topics(course):
+                if not any((a := course.activities.get(e["activity_id"])) and a["level"] == level for e in topic["activities"]):
+                    continue
+                acts = [by_id[key] for e in topic["activities"] if (key := e["activity_id"]) in by_id]
+                if acts:
+                    topics_in_level.append({
+                        "id": topic["id"],
+                        "title": topic["title"].get(locale, topic["title"]["ru"]),
+                        "activities": acts,
+                        "done": sum(a["completed"] for a in acts),
+                        "open": topic["id"] == open_topic,
+                    })
+            level_acts = [item for item in state if item["level"] == level]
+            level_groups.append({
+                "level": level,
+                "activities": level_acts,
+                "topics": topics_in_level,
+                "done": sum(a["completed"] for a in level_acts),
+                "open": idx == 0 or any(t["open"] for t in topics_in_level),
+            })
     return render(request, "package_course.html", {
         "course": course, "surface": surface, "unavailable": rows is None,
         "display_level": next_lesson["level"] if next_lesson else course.level,

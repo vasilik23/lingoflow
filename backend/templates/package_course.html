@@ -2,7 +2,7 @@
 {% load i18n static course_nav practice_nav %}
 {% block page_styles %}
   {{ block.super }}
-  {% if lesson.question.dialogue or pilot and not lesson and surface != "today" and not unavailable or phrase_due_count or phrase_activity or streak or topic_back_url %}<link rel="stylesheet" href="{% static 'polskiflow/package-course.css' %}?shell={{ pwa_shell_version }}">{% endif %}
+  {% if lesson.question.dialogue or not lesson and surface != "today" and not unavailable or phrase_due_count or phrase_activity or streak or topic_back_url %}<link rel="stylesheet" href="{% static 'polskiflow/package-course.css' %}?shell={{ pwa_shell_version }}">{% endif %}
   {% if surface == "progress" %}<link rel="stylesheet" href="{% static 'polskiflow/history-progress.css' %}?shell={{ pwa_shell_version }}">{% endif %}
   {% if lesson.question.audio or lesson.question.parts %}<link rel="stylesheet" href="{% static 'polskiflow/package-drills.css' %}?shell={{ pwa_shell_version }}">{% endif %}
 {% endblock %}
@@ -235,29 +235,45 @@
         </div>
         {% if surface == "practice" %}</details>{% elif surface == "learn" %}</section>{% elif surface == "progress" %}</section></details>{% endif %}
       {% elif level_groups %}
-        {% for group in level_groups %}
-          <section aria-labelledby="package-level-{{ group.level }}" data-package-level="{{ group.level }}">
-            <h2 id="package-level-{{ group.level }}">{{ group.level }}</h2>
-            <ul>
-              {% for activity in group.activities %}
-                <li><a href="{{ activity.url }}">{{ activity.title }}</a>{% if activity.completed %} · {{ study_mode.copy.completed }}{% endif %}</li>
-              {% endfor %}
-            </ul>
-          </section>
-        {% endfor %}
-      {% else %}
-        <ul>
-          {% for activity in activities %}
-            <li><a href="{{ activity.url }}">{{ activity.title }}</a>{% if activity.completed %} · {{ study_mode.copy.completed }}{% endif %}</li>
+        <section class="package-course-tasks" aria-label="{{ course.localized_title }}">
+          {% for group in level_groups %}
+            <details class="exercise-support package-topic-category" id="package-level-{{ group.level }}" data-package-level="{{ group.level }}"{% if group.open %} open{% endif %}>
+              <summary>{% include "components/icon.html" with name="folder" %}<strong>{{ group.level }} · {{ group.done }} / {{ group.activities|length }}</strong>{% include "components/icon.html" with name="chevron" %}</summary>
+              <div class="package-topic-category-list">
+                {% for topic in group.topics %}
+                  <details class="exercise-support package-topic" data-package-topic="{{ topic.id }}" id="package-topic-{{ topic.id }}"{% if topic.open %} open{% endif %}>
+                    <summary>{{ topic.title }} · {{ topic.done }} / {{ topic.activities|length }}</summary>
+                    <div class="study-level-cards package-course-task-list">
+                      {% for activity in topic.activities %}
+                        <a class="task-card study-row" href="{{ activity.url }}">
+                          <span class="task-icon" aria-hidden="true">{{ forloop.counter }}</span>
+                          <span class="task-copy"><strong>{{ activity.title }}</strong></span>
+                          {% if activity.completed %}<span class="pill is-done">{{ study_mode.copy.completed }}</span>{% endif %}
+                        </a>
+                      {% endfor %}
+                    </div>
+                  </details>
+                {% endfor %}
+              </div>
+            </details>
           {% endfor %}
-        </ul>
+        </section>
+      {% else %}
+        <div class="study-level-cards package-course-task-list">
+          {% for activity in activities %}
+            <a class="task-card study-row" href="{{ activity.url }}">
+              <span class="task-icon" aria-hidden="true">{{ forloop.counter }}</span>
+              <span class="task-copy"><strong>{{ activity.title }}</strong></span>
+              {% if activity.completed %}<span class="pill is-done">{{ study_mode.copy.completed }}</span>{% endif %}
+            </a>
+          {% endfor %}
+        </div>
       {% endif %}
     {% endif %}
   </section>
-  {% if pilot and surface != "practice" and surface != "today" and surface != "progress" %}
+  {% if pilot and lesson and surface != "practice" and surface != "today" and surface != "progress" %}
     <div class="study-phrase-parts">
-      {% if lesson %}<a class="compact-button secondary" href="{% url 'italian-pilot-home' %}">{{ pilot.home }}</a>{% endif %}
-      <a class="compact-button secondary" href="{% url 'profile' %}">{% translate "К профилю" %}</a>
+      <a class="compact-button secondary" href="{% url 'italian-pilot-home' %}">{{ pilot.home }}</a>
     </div>
   {% endif %}
 </div>

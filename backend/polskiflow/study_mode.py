@@ -293,7 +293,7 @@ class StudyModeMiddleware:
                     catalog_level = request.GET.get("catalog_level") or (legacy_level if group else "")
                     interactive = interactive_catalog(
                         group,
-                        catalog_level or state.get("preferred_level") or legacy_level,
+                        state.get("preferred_level") or catalog_level or legacy_level,
                         completed_keys=completed_interactive_keys(request, remote_rows),
                     )
                 elif SURFACES[route] == "learn":
