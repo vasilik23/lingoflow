@@ -19355,3 +19355,9 @@ msgstr "Fiszki"
 
 msgid "Здесь появятся пройденные задания."
 msgstr "Tutaj pojawią się ukończone zadania."
+
+msgid "Пары"
+msgstr "Pary"
+
+msgid "Слушай и повторяй"
+msgstr "Słuchaj i powtarzaj"

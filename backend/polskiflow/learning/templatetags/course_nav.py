@@ -44,6 +44,10 @@ COURSE_TABS = {
         Tab("course", "learn-hub", "book", _("Курс")),
         Tab("reading", "italian-pilot-reading", "reading", READING),
     )),
+    "en": CourseTabs((
+        Tab("course", "learn-hub", "book", _("Курс")),
+        Tab("reading", "english-reading", "reading", READING),
+    )),
     "es": CourseTabs(
         (
             Tab("course", "learn-hub", "book", _("Курс"), keep_level=True),

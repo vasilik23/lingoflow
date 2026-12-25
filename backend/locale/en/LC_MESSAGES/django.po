@@ -18498,3 +18498,9 @@ msgstr "Flashcards"
 
 msgid "Здесь появятся пройденные задания."
 msgstr "Finished activities will appear here."
+
+msgid "Пары"
+msgstr "Pairs"
+
+msgid "Слушай и повторяй"
+msgstr "Listen & repeat"

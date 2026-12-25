@@ -14,7 +14,7 @@
   {% elif lesson %}<span hidden data-learning-event="lesson_open" data-learning-language="{{ course.id }}" data-learning-lesson="{{ lesson.activity.activity_id }}" data-learning-skip-audio></span>{% endif %}
 {% endif %}
 {% if surface == "practice" and pilot and not lesson %}{% practice_tabs "skills" "it-pilot" %}{% endif %}
-{% if pilot and topic_copy and not lesson %}
+{% if not lesson and topic_copy or not lesson and course.id == "en" %}
   {% if surface == "reading" %}{% course_learn_tabs course.id 'reading' %}
   {% elif surface == "learn" %}{% course_learn_tabs course.id 'course' %}{% endif %}
 {% endif %}
@@ -166,6 +166,20 @@
           <p class="muted package-streak-help">{{ streak.help_text }}</p>
         </section>
       {% endif %}
+      {% if surface == "practice" and not lesson and not unavailable %}
+        <div class="practice-quick-links spanish-quick-drills">
+          <a class="practice-tile" href="{% url 'practice-pairs' %}" data-practice-pairs-link>
+            <span class="practice-tile-icon" aria-hidden="true">{% include 'components/icon.html' with name='words' %}</span>
+            <strong>{% translate "Пары" %}</strong>
+            <span class="practice-tile-direction" aria-hidden="true">{% include 'components/icon.html' with name='chevron' %}</span>
+          </a>
+          <a class="practice-tile" href="{% url 'practice-shadowing' %}" data-practice-shadowing-link>
+            <span class="practice-tile-icon" aria-hidden="true">{% include 'components/icon.html' with name='audio' %}</span>
+            <strong>{% translate "Слушай и повторяй" %}</strong>
+            <span class="practice-tile-direction" aria-hidden="true">{% include 'components/icon.html' with name='chevron' %}</span>
+          </a>
+        </div>
+      {% endif %}
       {% if phrase_controls and surface == "practice" or phrase_due_count and surface == "today" %}
         <div class="study-phrase-parts package-course-actions">
           {% if surface == "today" %}<a class="compact-button secondary" href="{% url 'italian-phrase-review' %}">{{ phrase_controls.title }} · {{ phrase_due_count }}</a>{% endif %}
@@ -274,6 +288,7 @@
                 {% for topic in group.topics %}
                   <details class="exercise-support package-topic" data-package-topic="{{ topic.id }}" id="package-topic-{{ topic.id }}"{% if topic.open %} open{% endif %}>
                     <summary>{{ topic.title }} · {{ topic.done }} / {{ topic.activities|length }}</summary>
+                    {% if topic.goal %}<p class="muted package-topic-goal">{{ topic.goal }}</p>{% endif %}
                     <div class="study-level-cards package-course-task-list">
                       {% for activity in topic.activities %}
                         <a class="task-card study-row" href="{{ activity.url }}">

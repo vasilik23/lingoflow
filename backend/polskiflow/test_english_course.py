@@ -26,7 +26,7 @@ class EnglishCourseTests(TestCase):
         pkg = english_course()
         self.assertIsNotNone(pkg)
         self.assertEqual(pkg.web_levels, ("A1", "A2", "B1", "B2"))
-        self.assertEqual(len(pkg.activities), 160)
+        self.assertEqual(len(pkg.activities), 168)
         courses = {c["code"]: c for c in study_languages_context()["courses"]}
         self.assertIn("en", courses)
         self.assertEqual(courses["en"]["name"], "Английский")
@@ -103,3 +103,18 @@ class EnglishCourseTests(TestCase):
         self.assertNotContains(today, "today-course-header")
         self.assertContains(progress, "compact-history-meter")
         self.assertContains(progress, "Завершённые занятия")
+
+    def test_english_reading_tabs_topic_goals_and_practice_tiles(self):
+        with patch("polskiflow.package_course_views.load_study_rows", return_value={}):
+            learn = self.client.get(reverse("learn-hub"))
+            reading = self.client.get(reverse("english-reading"))
+            practice = self.client.get(reverse("practice-hub"))
+        self.assertEqual(learn.status_code, 200)
+        self.assertContains(learn, reverse("english-reading"))
+        self.assertContains(learn, "Заказать кофе, спросить счёт и уточнить детали заказа.")
+        self.assertEqual(reading.status_code, 200)
+        self.assertContains(reading, "Утренний заказ в кафе")
+        self.assertContains(reading, "Зелёные коридоры в городе")
+        self.assertEqual(practice.status_code, 200)
+        self.assertContains(practice, "data-practice-pairs-link")
+        self.assertContains(practice, "data-practice-shadowing-link")
