@@ -1,5 +1,7 @@
 {% load i18n %}
+{% if not study_mode or study_mode.selected.code == 'pl' %}
 <nav class="course-mode-tabs words-mode-tabs" aria-label="{% translate 'Разделы словаря' %}">
   <a href="{% url 'word-decks' %}"{% if active == 'decks' %} class="active" aria-current="page"{% endif %} data-words-tab="decks">{% translate "Карточки" %}</a>
   <a href="{% url 'dictionary' %}"{% if active == 'dictionary' %} aria-current="page" class="active"{% endif %}>{% translate "Словарь" %}</a>
 </nav>
+{% endif %}

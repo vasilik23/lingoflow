@@ -3,11 +3,6 @@
     <h2 id="spanish-interactive-title">{{ interactive.title }}{% if interactive.selected_level %} <small>· {{ study_mode.copy.level_prefix }} {{ interactive.selected_level }}</small>{% endif %}</h2>
     {% if not study_state.unavailable %}<p class="muted" data-interactive-progress>{{ interactive.progress_label }}</p>{% endif %}
   </div>
-  <nav class="practice-section-nav" aria-label="{{ interactive.level_filter }}">
-    {% for filter in interactive.filters %}
-      <a href="{{ filter.url }}"{% if filter.current %} aria-current="page"{% endif %}>{{ filter.label }}</a>
-    {% endfor %}
-  </nav>
   {% if not interactive.quick_start or study_state.unavailable %}<p class="muted">{{ interactive.summary }}</p>{% endif %}
   {% for group in interactive.groups %}
     <details class="card study-interactive-group"{% if group.open %} open{% endif %}>
