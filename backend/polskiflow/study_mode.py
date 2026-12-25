@@ -259,7 +259,8 @@ class StudyModeMiddleware:
                     request, "study_mode_polish_link.html", {"inactive_study_route": True},
                     status=200 if safe_read else 409,
                 ))
-        if route in SURFACES and safe_read:
+        package_surface_name = SURFACES.get(route) or ("progress" if route == "learning-history" else None)
+        if package_surface_name and safe_read:
             from polskiflow.english_course import ENGLISH_COURSE_ID, english_course, english_course_enabled
             from polskiflow.package_courses import registered_package
 
@@ -271,7 +272,8 @@ class StudyModeMiddleware:
             if package:
                 from polskiflow.package_course_views import package_surface
 
-                return private(package_surface(request, package, SURFACES[route]))
+                return private(package_surface(request, package, package_surface_name))
+        if route in SURFACES and safe_read:
             interactive = None
             spanish_reading = None
             learn_level = ""

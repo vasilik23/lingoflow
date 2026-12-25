@@ -18495,3 +18495,6 @@ msgstr "15 minutes a day · your own pace"
 
 msgid "Карточки"
 msgstr "Flashcards"
+
+msgid "Здесь появятся пройденные задания."
+msgstr "Finished activities will appear here."
