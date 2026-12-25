@@ -1368,67 +1368,40 @@ def profile(request: HttpRequest, section: str = "profile") -> HttpResponse:
         if old_next:
             return _no_store(redirect(f"{reverse('system-settings')}?{urlencode({'next': old_next})}#profile-course-level"))
     security_error = getattr(request, "_security_error", "")
-    if web_course != "pl":
-        from polskiflow.package_level import PACKAGE_COURSE_LEVELS, package_course_level, set_package_course_level
-        from polskiflow.spanish_level import SPANISH_LEVELS, set_spanish_level_receipt, spanish_level_preference
+    from polskiflow.package_level import PACKAGE_COURSE_LEVELS, package_course_level, set_package_course_level
+    from polskiflow.spanish_level import SPANISH_LEVELS, set_spanish_level_receipt, spanish_level_preference
 
-        is_spanish = web_course == "es"
-        is_package = web_course in {"it-pilot", "en"}
-        if section == "profile" and (request.method == "GET" or security_error):
-            if request.GET.get("spanish_level_saved") == "1" and web_course == "es":
-                return _no_store(redirect(reverse("system-settings") + "?spanish_level_saved=1#spanish-level-setting"))
-            display_name = load_profile_display_name(request.supabase_access_token, request.supabase_user.id)
-            return _no_store(render(request, "profile.html", {
-                **_account_settings_context(request, display_name),
-                "profile_course_level": spanish_level_preference(request) if is_spanish else package_course_level(request, web_course) if is_package else "",
-                "profile_display_name": display_name,
-                "profile_email": request.supabase_user.email,
-                "security_error": security_error,
-            }))
-
-        level = spanish_level_preference(request) if is_spanish else package_course_level(request, web_course) if is_package else ""
-        error = ""
-        status = 200
-        if request.method == "POST":
-            action = request.POST.get("form_action")
-            if is_spanish and action == "spanish_level":
-                level = request.POST.get("spanish_level")
-                if level not in ("", *SPANISH_LEVELS):
-                    error, status = "invalid", 400
-                else:
-                    try:
-                        update_spanish_level(request.supabase_access_token, level)
-                    except SupabaseAuthError:
-                        error, status = "error", 503
-                    else:
-                        response = redirect(reverse("system-settings") + "?spanish_level_saved=1#spanish-level-setting")
-                        set_spanish_level_receipt(response, request, level)
-                        return _no_store(response)
-            elif is_package and action == "package_level":
-                level = request.POST.get("spanish_level", "")
-                if level not in PACKAGE_COURSE_LEVELS:
-                    error, status = "invalid", 400
-                else:
-                    response = redirect(reverse("system-settings") + "?spanish_level_saved=1#spanish-level-setting")
-                    set_package_course_level(response, request, web_course, level)
-                    return _no_store(response)
-            else:
-                return _no_store(HttpResponse(status=409))
-        return _no_store(render(request, "settings.html", {
-            **_account_settings_context(request, load_profile_display_name(
-                request.supabase_access_token, request.supabase_user.id,
-            )),
-            "settings_course_level": level,
-            "spanish_levels": SPANISH_LEVELS if is_spanish else PACKAGE_COURSE_LEVELS if is_package else (),
-            "spanish_level": level,
-            "level_allow_auto": is_spanish,
-            "level_form_action": "spanish_level" if is_spanish else "package_level",
-            "spanish_level_error": error,
-            "spanish_level_saved": request.method == "GET" and request.GET.get("spanish_level_saved") == "1",
-            "interface_language_override": request.COOKIES.get(settings.LANGUAGE_COOKIE_NAME),
-        }, status=status))
+    is_spanish = web_course == "es"
+    is_package = web_course in {"it-pilot", "en"}
+    course_level_value = (
+        spanish_level_preference(request) if is_spanish
+        else package_course_level(request, web_course) if is_package
+        else ""
+    )
+    if web_course != "pl" and request.method == "POST":
+        action = request.POST.get("form_action")
+        if is_spanish and action == "spanish_level":
+            level = request.POST.get("spanish_level")
+            if level not in ("", *SPANISH_LEVELS):
+                return _no_store(HttpResponse(status=400))
+            try:
+                update_spanish_level(request.supabase_access_token, level)
+            except SupabaseAuthError:
+                return _no_store(HttpResponse(status=503))
+            response = redirect(reverse("system-settings") + "?spanish_level_saved=1")
+            set_spanish_level_receipt(response, request, level)
+            return _no_store(response)
+        if is_package and action == "package_level":
+            level = request.POST.get("spanish_level", "")
+            if level not in PACKAGE_COURSE_LEVELS:
+                return _no_store(HttpResponse(status=400))
+            response = redirect(reverse("system-settings") + "?spanish_level_saved=1")
+            set_package_course_level(response, request, web_course, level)
+            return _no_store(response)
+        if action not in {"profile", "reminders"}:
+            return _no_store(HttpResponse(status=409))
     form_action = request.POST.get("form_action") if request.method == "POST" else None
-    if form_action == "spanish_level":
+    if web_course == "pl" and form_action == "spanish_level":
         return _no_store(HttpResponse(status=409))
     if section == "settings" and request.method == "POST":
         if form_action == "restore_practice_topics":
@@ -1574,7 +1547,7 @@ def profile(request: HttpRequest, section: str = "profile") -> HttpResponse:
             "security_error": security_error,
             "practice_topics_error": practice_topics_error,
             **_account_settings_context(request, dashboard.display_name if dashboard.available else None),
-            "settings_course_level": profile_form["level"],
+            "settings_course_level": profile_form["level"] if web_course == "pl" else course_level_value,
             "polish_exam_goal": request.supabase_user.polish_exam_goal,
             "polish_exam_goal_error": request.GET.get("exam_goal_error") == "1",
             "reminder_preferences": reminder_preferences,
