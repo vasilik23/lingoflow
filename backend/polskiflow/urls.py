@@ -15,7 +15,7 @@ from polskiflow.course_reading_api import course_reading_v1
 from polskiflow.word_deck_views import word_deck, word_decks
 from polskiflow.word_listen import word_listen
 from polskiflow.package_course_views import (
-    italian_pilot_activity, italian_pilot_home, italian_pilot_reading, package_activity_api, package_lesson,
+    english_reading, italian_pilot_activity, italian_pilot_home, italian_pilot_reading, package_activity_api, package_lesson,
 )
 from polskiflow.italian_checkpoint import italian_checkpoint
 from polskiflow.italian_review_views import italian_phrase_review, italian_phrase_save
@@ -90,6 +90,7 @@ urlpatterns = [
     path("learn/courses/<slug:course_id>/<slug:activity_id>/", package_lesson, name="package-course-lesson"),
     path("learn/italian-pilot/", italian_pilot_home, name="italian-pilot-home"),
     path("learn/it/reading/", italian_pilot_reading, name="italian-pilot-reading"),
+    path("learn/en/reading/", english_reading, name="english-reading"),
     path("learn/italian-pilot/<slug:activity_id>/", italian_pilot_activity, name="italian-pilot-activity"),
     path("learn/languages/", study_languages, name="study-languages"),
     path("language/", set_interface_language, name="set-language"),

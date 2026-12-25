@@ -37,6 +37,16 @@
                 "mode": "quiz"
               },
               {
+                "activity_id": "en-a1-cafe-text-reading",
+                "source_id": "en-a1-cafe-text-reading",
+                "kind": "reading",
+                "title": {
+                  "ru": "Утренний заказ в кафе",
+                  "pl": "Poranne zamówienie w kawiarni",
+                  "en": "A morning order at the café"
+                }
+              },
+              {
                 "activity_id": "en-a1-cafe-listening",
                 "source_id": "en-a1-cafe-listening",
                 "kind": "listening_gap",
@@ -84,7 +94,12 @@
                 },
                 "lesson_id": "en-a1-cafe-reading"
               }
-            ]
+            ],
+            "goal": {
+              "ru": "Заказать кофе, спросить счёт и уточнить детали заказа.",
+              "pl": "Zamówić kawę, poprosić o rachunek i dopytać o szczegóły.",
+              "en": "Order coffee, ask for the bill, and clarify your order."
+            }
           },
           {
             "id": "en-a1-directions",
@@ -153,7 +168,12 @@
                 },
                 "lesson_id": "en-a1-directions-reading"
               }
-            ]
+            ],
+            "goal": {
+              "ru": "Спросить дорогу и понять простые ориентиры в городе.",
+              "pl": "Zapytać o drogę i zrozumieć proste wskazówki w mieście.",
+              "en": "Ask for directions and follow simple landmarks in town."
+            }
           },
           {
             "id": "en-a1-hotel",
@@ -173,6 +193,16 @@
                   "en": "Key phrase: Hotel check-in (A1)"
                 },
                 "mode": "quiz"
+              },
+              {
+                "activity_id": "en-a1-hotel-text-reading",
+                "source_id": "en-a1-hotel-text-reading",
+                "kind": "reading",
+                "title": {
+                  "ru": "Заселение в отель",
+                  "pl": "Zameldowanie w hotelu",
+                  "en": "Checking in at the hotel"
+                }
               },
               {
                 "activity_id": "en-a1-hotel-listening",
@@ -222,7 +252,12 @@
                 },
                 "lesson_id": "en-a1-hotel-reading"
               }
-            ]
+            ],
+            "goal": {
+              "ru": "Заселиться в отель, назвать бронь и уточнить время завтрака.",
+              "pl": "Zameldować się w hotelu, podać rezerwację i zapytać o śniadanie.",
+              "en": "Check in at a hotel, confirm a booking, and ask about breakfast."
+            }
           },
           {
             "id": "en-a1-shopping",
@@ -291,7 +326,12 @@
                 },
                 "lesson_id": "en-a1-shopping-reading"
               }
-            ]
+            ],
+            "goal": {
+              "ru": "Спросить цену, размер и оплатить покупку картой или наличными.",
+              "pl": "Zapytać o cenę, rozmiar i zapłacić kartą lub gotówką.",
+              "en": "Ask for the price and size, and pay by card or cash."
+            }
           },
           {
             "id": "en-a1-intro",
@@ -360,7 +400,12 @@
                 },
                 "lesson_id": "en-a1-intro-reading"
               }
-            ]
+            ],
+            "goal": {
+              "ru": "Познакомиться, назвать имя, страну и профессию.",
+              "pl": "Przedstawić się, podać imię, kraj i zawód.",
+              "en": "Introduce yourself and share your name, country, and job."
+            }
           },
           {
             "id": "en-a1-family",
@@ -429,7 +474,12 @@
                 },
                 "lesson_id": "en-a1-family-reading"
               }
-            ]
+            ],
+            "goal": {
+              "ru": "Рассказать о семье, близких и базовых привычках дома.",
+              "pl": "Opowiedzieć o rodzinie, bliskich i codziennych zwyczajach.",
+              "en": "Talk about your family, relatives, and everyday home routines."
+            }
           },
           {
             "id": "en-a1-time",
@@ -498,7 +548,12 @@
                 },
                 "lesson_id": "en-a1-time-reading"
               }
-            ]
+            ],
+            "goal": {
+              "ru": "Назвать время, дни недели и договориться о встрече.",
+              "pl": "Podać godzinę, dni tygodnia i umówić się na spotkanie.",
+              "en": "Tell the time, name days of the week, and arrange a meeting."
+            }
           },
           {
             "id": "en-a1-transport",
@@ -567,7 +622,12 @@
                 },
                 "lesson_id": "en-a1-transport-reading"
               }
-            ]
+            ],
+            "goal": {
+              "ru": "Купить билет и уточнить платформу, маршрут и пересадку.",
+              "pl": "Kupić bilet i dopytać o peron, trasę oraz przesiadkę.",
+              "en": "Buy a ticket and ask about platforms, routes, and transfers."
+            }
           }
         ]
       },
@@ -592,6 +652,16 @@
                   "en": "Key phrase: Past weekend (A2)"
                 },
                 "mode": "quiz"
+              },
+              {
+                "activity_id": "en-a2-weekend-text-reading",
+                "source_id": "en-a2-weekend-text-reading",
+                "kind": "reading",
+                "title": {
+                  "ru": "Выходные в Бате",
+                  "pl": "Weekend w Bath",
+                  "en": "A weekend trip to Bath"
+                }
               },
               {
                 "activity_id": "en-a2-past-weekend-listening",
@@ -641,7 +711,12 @@
                 },
                 "lesson_id": "en-a2-past-weekend-reading"
               }
-            ]
+            ],
+            "goal": {
+              "ru": "Рассказать о прошедших выходных и короткой поездке.",
+              "pl": "Opowiedzieć o minionym weekendzie i krótkim wyjeździe.",
+              "en": "Describe last weekend and a short trip in the past tense."
+            }
           },
           {
             "id": "en-a2-doctor",
@@ -710,7 +785,12 @@
                 },
                 "lesson_id": "en-a2-doctor-reading"
               }
-            ]
+            ],
+            "goal": {
+              "ru": "Описать самочувствие, симптомы и записаться на приём к врачу.",
+              "pl": "Opisać samopoczucie, objawy i umówić wizytę u lekarza.",
+              "en": "Describe symptoms, explain how you feel, and book a doctor's visit."
+            }
           },
           {
             "id": "en-a2-train-delay",
@@ -779,7 +859,12 @@
                 },
                 "lesson_id": "en-a2-train-delay-reading"
               }
-            ]
+            ],
+            "goal": {
+              "ru": "Разобраться с задержкой поезда и обменять билет на стойке.",
+              "pl": "Poradzić sobie z opóźnieniem pociągu i wymienić bilet.",
+              "en": "Handle a train delay and ask about alternative connections."
+            }
           },
           {
             "id": "en-a2-apartment",
@@ -848,7 +933,12 @@
                 },
                 "lesson_id": "en-a2-apartment-reading"
               }
-            ]
+            ],
+            "goal": {
+              "ru": "Обсудить аренду квартиры, условия и бытовые поломки.",
+              "pl": "Omówić wynajem mieszkania, warunki i drobne usterki.",
+              "en": "Discuss renting a flat, terms, and household repairs."
+            }
           },
           {
             "id": "en-a2-restaurant",
@@ -868,6 +958,16 @@
                   "en": "Key phrase: At the restaurant (A2)"
                 },
                 "mode": "quiz"
+              },
+              {
+                "activity_id": "en-a2-restaurant-text-reading",
+                "source_id": "en-a2-restaurant-text-reading",
+                "kind": "reading",
+                "title": {
+                  "ru": "Ужин с коллегой",
+                  "pl": "Kolacja ze współpracownikiem",
+                  "en": "Dinner with a colleague"
+                }
               },
               {
                 "activity_id": "en-a2-restaurant-listening",
@@ -917,7 +1017,12 @@
                 },
                 "lesson_id": "en-a2-restaurant-reading"
               }
-            ]
+            ],
+            "goal": {
+              "ru": "Забронировать столик, выбрать блюда и сообщить об аллергии.",
+              "pl": "Zarezerwować stolik, wybrać dania i zgłosić alergię.",
+              "en": "Book a table, choose dishes, and mention food allergies."
+            }
           },
           {
             "id": "en-a2-weather",
@@ -986,7 +1091,12 @@
                 },
                 "lesson_id": "en-a2-weather-reading"
               }
-            ]
+            ],
+            "goal": {
+              "ru": "Обсудить прогноз погоды и планы в зависимости от сезона.",
+              "pl": "Omówić prognozę pogody i plany zależne od pory roku.",
+              "en": "Talk about the weather forecast and seasonal plans."
+            }
           },
           {
             "id": "en-a2-bank",
@@ -1055,7 +1165,12 @@
                 },
                 "lesson_id": "en-a2-bank-reading"
               }
-            ]
+            ],
+            "goal": {
+              "ru": "Открыть счёт, уточнить комиссию и заблокировать карту.",
+              "pl": "Założyć konto, zapytać o prowizję i zastrzec kartę.",
+              "en": "Open a bank account, ask about fees, and report a lost card."
+            }
           },
           {
             "id": "en-a2-hobbies",
@@ -1124,7 +1239,12 @@
                 },
                 "lesson_id": "en-a2-hobbies-reading"
               }
-            ]
+            ],
+            "goal": {
+              "ru": "Рассказать об увлечениях, спорте и свободном времени.",
+              "pl": "Opowiedzieć o hobby, sporcie i spędzaniu wolnego czasu.",
+              "en": "Talk about hobbies, sports, and how you spend free time."
+            }
           }
         ]
       },
@@ -1149,6 +1269,16 @@
                   "en": "Key phrase: Job interview (B1)"
                 },
                 "mode": "quiz"
+              },
+              {
+                "activity_id": "en-b1-interview-text-reading",
+                "source_id": "en-b1-interview-text-reading",
+                "kind": "reading",
+                "title": {
+                  "ru": "Подготовка к собеседованию",
+                  "pl": "Przygotowanie do rozmowy o pracę",
+                  "en": "Preparing for a job interview"
+                }
               },
               {
                 "activity_id": "en-b1-interview-listening",
@@ -1198,7 +1328,12 @@
                 },
                 "lesson_id": "en-b1-interview-reading"
               }
-            ]
+            ],
+            "goal": {
+              "ru": "Ответить на вопросы о прошлом опыте и сильных сторонах.",
+              "pl": "Odpowiedzieć na pytania o doświadczenie i mocne strony.",
+              "en": "Answer job interview questions about experience and strengths."
+            }
           },
           {
             "id": "en-b1-rental",
@@ -1267,7 +1402,12 @@
                 },
                 "lesson_id": "en-b1-rental-reading"
               }
-            ]
+            ],
+            "goal": {
+              "ru": "Согласовать договор аренды, депозит и правила проживания.",
+              "pl": "Uzgodnić umowę najmu, kaucję i zasady zamieszkania.",
+              "en": "Negotiate a rental agreement, deposit, and house rules."
+            }
           },
           {
             "id": "en-b1-complaint",
@@ -1336,7 +1476,12 @@
                 },
                 "lesson_id": "en-b1-complaint-reading"
               }
-            ]
+            ],
+            "goal": {
+              "ru": "Вежливо оформить жалобу на сервис и запросить возврат.",
+              "pl": "Uprzejmie złożyć reklamację i poprosić o zwrot kosztów.",
+              "en": "Make a polite complaint about a service and request a refund."
+            }
           },
           {
             "id": "en-b1-hybrid-work",
@@ -1356,6 +1501,16 @@
                   "en": "Key phrase: Hybrid work (B1)"
                 },
                 "mode": "quiz"
+              },
+              {
+                "activity_id": "en-b1-hybrid-text-reading",
+                "source_id": "en-b1-hybrid-text-reading",
+                "kind": "reading",
+                "title": {
+                  "ru": "Гибридный график команды",
+                  "pl": "Hybrydowy tryb pracy zespołu",
+                  "en": "A team's hybrid work schedule"
+                }
               },
               {
                 "activity_id": "en-b1-hybrid-work-listening",
@@ -1405,7 +1560,12 @@
                 },
                 "lesson_id": "en-b1-hybrid-work-reading"
               }
-            ]
+            ],
+            "goal": {
+              "ru": "Согласовать гибридный график, созвоны и рабочие задачи.",
+              "pl": "Ustalić hybrydowy grafik, spotkania online i zadania.",
+              "en": "Coordinate a hybrid work schedule, calls, and deliverables."
+            }
           },
           {
             "id": "en-b1-travel",
@@ -1474,7 +1634,12 @@
                 },
                 "lesson_id": "en-b1-travel-reading"
               }
-            ]
+            ],
+            "goal": {
+              "ru": "Решить проблему с багажом, бронью или переносом рейса.",
+              "pl": "Rozwiązać problem z bagażem, rezerwacją lub zmianą lotu.",
+              "en": "Resolve issues with luggage, bookings, or flight changes."
+            }
           },
           {
             "id": "en-b1-team",
@@ -1543,7 +1708,12 @@
                 },
                 "lesson_id": "en-b1-team-reading"
               }
-            ]
+            ],
+            "goal": {
+              "ru": "Дать конструктивную обратную связь и распределить роли в команде.",
+              "pl": "Przekazać konstruktywny feedback i podzielić role w zespole.",
+              "en": "Give constructive feedback and align roles within a team."
+            }
           },
           {
             "id": "en-b1-health",
@@ -1612,7 +1782,12 @@
                 },
                 "lesson_id": "en-b1-health-reading"
               }
-            ]
+            ],
+            "goal": {
+              "ru": "Обсудить профилактику, образ жизни и рекомендации врача.",
+              "pl": "Omówić profilaktykę, styl życia i zalecenia lekarza.",
+              "en": "Discuss prevention, healthy habits, and medical advice."
+            }
           },
           {
             "id": "en-b1-tech",
@@ -1681,7 +1856,12 @@
                 },
                 "lesson_id": "en-b1-tech-reading"
               }
-            ]
+            ],
+            "goal": {
+              "ru": "Описать сбой в приложении или сети и объяснить шаги проверки.",
+              "pl": "Opisać awarię aplikacji lub sieci i kroki diagnostyki.",
+              "en": "Explain a software or network issue and troubleshooting steps."
+            }
           }
         ]
       },
@@ -1755,7 +1935,12 @@
                 },
                 "lesson_id": "en-b2-budget-reading"
               }
-            ]
+            ],
+            "goal": {
+              "ru": "Аргументировать перераспределение бюджета и приоритеты расходов.",
+              "pl": "Uzasadnić zmiany w budżecie i priorytety wydatków.",
+              "en": "Justify budget trade-offs and spending priorities clearly."
+            }
           },
           {
             "id": "en-b2-ai-ethics",
@@ -1775,6 +1960,16 @@
                   "en": "Key phrase: AI & data ethics (B2)"
                 },
                 "mode": "quiz"
+              },
+              {
+                "activity_id": "en-b2-ai-text-reading",
+                "source_id": "en-b2-ai-text-reading",
+                "kind": "reading",
+                "title": {
+                  "ru": "Прозрачность ИИ на рабочем месте",
+                  "pl": "Przejrzystość AI w miejscu pracy",
+                  "en": "AI transparency in the workplace"
+                }
               },
               {
                 "activity_id": "en-b2-ai-ethics-listening",
@@ -1824,7 +2019,12 @@
                 },
                 "lesson_id": "en-b2-ai-ethics-reading"
               }
-            ]
+            ],
+            "goal": {
+              "ru": "Обсудить риски, прозрачность и границы применения ИИ.",
+              "pl": "Omówić ryzyka, przejrzystość i granice użycia AI.",
+              "en": "Debate AI risks, transparency, and responsible boundaries."
+            }
           },
           {
             "id": "en-b2-urban-policy",
@@ -1893,7 +2093,12 @@
                 },
                 "lesson_id": "en-b2-urban-policy-reading"
               }
-            ]
+            ],
+            "goal": {
+              "ru": "Взвесить плюсы и минусы городских реформ и транспорта.",
+              "pl": "Ocenić plusy i minusy reform miejskich oraz transportu.",
+              "en": "Weigh trade-offs in urban policy and public transport."
+            }
           },
           {
             "id": "en-b2-consumer",
@@ -1962,7 +2167,12 @@
                 },
                 "lesson_id": "en-b2-consumer-reading"
               }
-            ]
+            ],
+            "goal": {
+              "ru": "Сравнить условия подписки и отстоять права потребителя.",
+              "pl": "Porównać warunki subskrypcji i bronić praw konsumenta.",
+              "en": "Compare subscription terms and defend consumer rights."
+            }
           },
           {
             "id": "en-b2-negotiation",
@@ -2031,7 +2241,12 @@
                 },
                 "lesson_id": "en-b2-negotiation-reading"
               }
-            ]
+            ],
+            "goal": {
+              "ru": "Провести переговоры о сроках, условиях и компромиссах.",
+              "pl": "Przeprowadzić negocjacje dotyczące terminów i kompromisów.",
+              "en": "Negotiate timelines, terms, and mutually acceptable compromises."
+            }
           },
           {
             "id": "en-b2-media",
@@ -2100,7 +2315,12 @@
                 },
                 "lesson_id": "en-b2-media-reading"
               }
-            ]
+            ],
+            "goal": {
+              "ru": "Критически оценить источник новостей и отделить факты от мнений.",
+              "pl": "Krytycznie ocenić źródło wiadomości i oddzielić fakty od opinii.",
+              "en": "Evaluate news sources critically and separate fact from opinion."
+            }
           },
           {
             "id": "en-b2-remote",
@@ -2169,7 +2389,12 @@
                 },
                 "lesson_id": "en-b2-remote-reading"
               }
-            ]
+            ],
+            "goal": {
+              "ru": "Обсудить асинхронную культуру и выгорание в удалённых командах.",
+              "pl": "Omówić komunikację asynchroniczną i wypalenie w pracy zdalnej.",
+              "en": "Discuss async culture and burnout in distributed teams."
+            }
           },
           {
             "id": "en-b2-sustainability",
@@ -2189,6 +2414,16 @@
                   "en": "Key phrase: Sustainability initiatives (B2)"
                 },
                 "mode": "quiz"
+              },
+              {
+                "activity_id": "en-b2-sustainability-text-reading",
+                "source_id": "en-b2-sustainability-text-reading",
+                "kind": "reading",
+                "title": {
+                  "ru": "Зелёные коридоры в городе",
+                  "pl": "Zielone korytarze w mieście",
+                  "en": "Urban green corridors"
+                }
               },
               {
                 "activity_id": "en-b2-sustainability-listening",
@@ -2238,7 +2473,12 @@
                 },
                 "lesson_id": "en-b2-sustainability-reading"
               }
-            ]
+            ],
+            "goal": {
+              "ru": "Аргументировать экологические инициативы и их экономический эффект.",
+              "pl": "Uzasadnić inicjatywy ekologiczne i ich wpływ ekonomiczny.",
+              "en": "Argue for sustainability measures and their economic impact."
+            }
           }
         ]
       }
@@ -4109,6 +4349,182 @@
         "ru": "Например: Consolidating regional shipments reduces empty truck miles and emissions.",
         "pl": "Na przykład: Consolidating regional shipments reduces empty truck miles and emissions.",
         "en": "For example: Consolidating regional shipments reduces empty truck miles and emissions."
+      }
+    },
+    "en-a1-cafe-text-reading": {
+      "paragraphs": [
+        "Emma stops by a small café near the station before work. She orders one flat white with oat milk and a warm croissant.",
+        "The barista asks if she wants to drink it there or take it away. Emma says she is in a hurry, so she takes it to go and pays by card."
+      ],
+      "prompt": {
+        "ru": "Как Эмма оплачивает свой заказ?",
+        "pl": "Jak Emma płaci za swoje zamówienie?",
+        "en": "How does Emma pay for her order?"
+      },
+      "answers": [
+        "by card",
+        "card",
+        "with a card",
+        "she pays by card"
+      ],
+      "explanation": {
+        "ru": "В конце текста сказано: «she takes it to go and pays by card» — она платит картой.",
+        "pl": "Na końcu tekstu czytamy: «she takes it to go and pays by card» — płaci kartą.",
+        "en": "The text says: “she takes it to go and pays by card.”"
+      }
+    },
+    "en-a1-hotel-text-reading": {
+      "paragraphs": [
+        "Liam arrives at the hotel at three in the afternoon. At reception, he gives his surname and shows his passport.",
+        "The receptionist hands him the key card for room 204 on the second floor and says breakfast is served from seven to ten."
+      ],
+      "prompt": {
+        "ru": "На каком этаже находится номер Лиама?",
+        "pl": "Na którym piętrze znajduje się pokój Liama?",
+        "en": "Which floor is Liam's room on?"
+      },
+      "answers": [
+        "second",
+        "2",
+        "2nd",
+        "the second floor",
+        "second floor"
+      ],
+      "explanation": {
+        "ru": "Номер 204 находится на втором этаже: «on the second floor».",
+        "pl": "Pokój 204 znajduje się na drugim piętrze: «on the second floor».",
+        "en": "Room 204 is on the second floor."
+      }
+    },
+    "en-a2-weekend-text-reading": {
+      "paragraphs": [
+        "Last Saturday, Sofia took an early train from London to Bath with her cousin. The weather was cool, but sunny enough for a long walk along the river.",
+        "After lunch, they visited the Roman Baths museum and bought a guidebook at the gift shop before catching the seven o'clock train back."
+      ],
+      "prompt": {
+        "ru": "Во сколько они сели на обратный поезд?",
+        "pl": "O której godzinie wsiedli do pociągu powrotnego?",
+        "en": "What time did they catch the train back?"
+      },
+      "answers": [
+        "7",
+        "7:00",
+        "seven",
+        "seven o'clock",
+        "at seven",
+        "7 pm"
+      ],
+      "explanation": {
+        "ru": "Они поехали обратно семичасовым поездом: «the seven o'clock train back».",
+        "pl": "Wrócili pociągiem o siódmej: «the seven o'clock train back».",
+        "en": "They caught the seven o'clock train back."
+      }
+    },
+    "en-a2-restaurant-text-reading": {
+      "paragraphs": [
+        "Mark booked a table for two at an Italian restaurant near the office. When the waiter brought the menu, Mark asked which pasta dishes were nut-free because his colleague has an allergy.",
+        "The waiter recommended the mushroom risotto and offered fresh sparkling water while they waited."
+      ],
+      "prompt": {
+        "ru": "Какое блюдо порекомендовал официант?",
+        "pl": "Jakie danie polecił kelner?",
+        "en": "Which dish did the waiter recommend?"
+      },
+      "answers": [
+        "mushroom risotto",
+        "risotto",
+        "the mushroom risotto"
+      ],
+      "explanation": {
+        "ru": "Официант посоветовал грибное ризотто: «the mushroom risotto».",
+        "pl": "Kelner polecił risotto z grzybami: «the mushroom risotto».",
+        "en": "The waiter recommended the mushroom risotto."
+      }
+    },
+    "en-b1-interview-text-reading": {
+      "paragraphs": [
+        "Before her interview for a product analyst role, Nora reviewed three projects from her previous job. She wanted to show not just the results, but how she resolved conflicting feedback from stakeholders.",
+        "During the call, the hiring manager spent most of the time asking about the dashboard redesign that cut weekly reporting time in half."
+      ],
+      "prompt": {
+        "ru": "Что помогло сократить время на еженедельные отчёты вдвое?",
+        "pl": "Co pomogło skrócić czas na cotygodniowe raporty o połowę?",
+        "en": "What cut weekly reporting time in half?"
+      },
+      "answers": [
+        "dashboard redesign",
+        "the dashboard redesign",
+        "redesigning the dashboard"
+      ],
+      "explanation": {
+        "ru": "Время отчётов вдвое сократил редизайн дашборда: «the dashboard redesign».",
+        "pl": "Czas raportowania skróciła przebudowa panelu: «the dashboard redesign».",
+        "en": "The dashboard redesign cut weekly reporting time in half."
+      }
+    },
+    "en-b1-hybrid-text-reading": {
+      "paragraphs": [
+        "Six months ago, our engineering team switched to two anchor days in the office—Tuesdays and Thursdays—while keeping Mondays, Wednesdays, and Fridays remote.",
+        "Because everyone knows when live workshops happen, calendar clutter dropped and deep-work mornings became much easier to protect."
+      ],
+      "prompt": {
+        "ru": "Сколько дней в неделю команда работает в офисе?",
+        "pl": "Ile dni w tygodniu zespół pracuje w biurze?",
+        "en": "How many days a week does the team work in the office?"
+      },
+      "answers": [
+        "2",
+        "two",
+        "two days"
+      ],
+      "explanation": {
+        "ru": "Команда работает в офисе два дня в неделю — по вторникам и четвергам.",
+        "pl": "Zespół pracuje w biurze dwa dni w tygodniu — we wtorki i czwartki.",
+        "en": "The team works in the office two days a week (Tuesdays and Thursdays)."
+      }
+    },
+    "en-b2-ai-text-reading": {
+      "paragraphs": [
+        "When companies adopt automated screening tools, employees often worry about opaque scoring criteria rather than the technology itself. Without clear appeal paths, even accurate models erode trust.",
+        "Practical governance starts by publishing plain-language documentation: what inputs a system reads, where human reviewers step in, and how errors can be challenged."
+      ],
+      "prompt": {
+        "ru": "Что в первую очередь подрывает доверие к автоматическому отбору без понятных правил?",
+        "pl": "Co przede wszystkim podważa zaufanie do automatycznej oceny bez jasnych zasad?",
+        "en": "What erodes trust when automated scoring lacks clear appeal paths?"
+      },
+      "answers": [
+        "opaque scoring criteria",
+        "opaque criteria",
+        "lack of clear appeal paths",
+        "even accurate models"
+      ],
+      "explanation": {
+        "ru": "Людей беспокоят непрозрачные критерии оценки и отсутствие понятной процедуры апелляции.",
+        "pl": "Pracowników niepokoją nieprzejrzyste kryteria oceny i brak jasnej ścieżki odwołania.",
+        "en": "Opaque scoring criteria and the lack of clear appeal paths erode trust."
+      }
+    },
+    "en-b2-sustainability-text-reading": {
+      "paragraphs": [
+        "Cities facing hotter summers increasingly replace wide asphalt medians with shaded tree corridors and permeable paving. Beyond lowering street temperatures by several degrees, these strips absorb sudden storm runoff.",
+        "Municipal planners note that upfront planting costs are offset over time by lower road maintenance and reduced peak electricity demand for air conditioning."
+      ],
+      "prompt": {
+        "ru": "Назови одну из причин, почему первоначальные затраты на озеленение окупаются со временем.",
+        "pl": "Podaj jeden z powodów, dla których początkowe koszty zazieleniania zwracają się z czasem.",
+        "en": "Name one reason why upfront planting costs are offset over time."
+      },
+      "answers": [
+        "lower road maintenance",
+        "reduced peak electricity demand",
+        "lower maintenance",
+        "reduced electricity demand"
+      ],
+      "explanation": {
+        "ru": "Затраты компенсируются меньшими расходами на ремонт дорог и снижением пикового спроса на кондиционирование.",
+        "pl": "Koszty rekompensują niższe wydatki na utrzymanie dróg i mniejsze zapotrzebowanie na prąd.",
+        "en": "Costs are offset by lower road maintenance and reduced peak electricity demand."
       }
     }
   },

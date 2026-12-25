@@ -201,6 +201,15 @@ def italian_pilot_reading(request):
     return italian_pilot_surface(request, "reading", selected=True)
 
 
+@require_browser_user
+def english_reading(request):
+    from polskiflow.study_mode import active_web_code, private
+
+    if not english_course_enabled() or active_web_code(request) != ENGLISH_COURSE_ID:
+        return redirect("learn-hub")
+    return private(package_surface(request, english_course(), "reading"))
+
+
 @never_cache
 @require_http_methods(["GET", "HEAD", "POST"])
 @require_browser_user
@@ -431,10 +440,11 @@ def package_surface(request, course, surface, *, pilot=False, selected=False):
     ]
     completed_count, activity_count = len(done), len(state)
     next_lesson = next((item for item in state if item["id"] == next_id), None)
-    if pilot and surface == "reading":
+    if surface == "reading":
         state = [item for item in state if course.is_web_reading(item["id"])]
         for item in state:
-            item["url"] += reading_query(origin=ReadingOrigin("library", course.id))
+            if pilot:
+                item["url"] += reading_query(origin=ReadingOrigin("library", course.id))
         next_lesson = next((item for item in state if not item["completed"]), None)
         completed_count, activity_count = sum(item["completed"] for item in state), len(state)
     elif surface == "practice":
@@ -459,7 +469,7 @@ def package_surface(request, course, surface, *, pilot=False, selected=False):
             # First completions are stable receipts; latest-review dates are not a day journal.
             streak = italian_activity_streak((rows[key].completed_on for key in done), today)
     level_groups = []
-    if not pilot and surface in {"learn", "practice"} and len(course.web_levels) > 1:
+    if not pilot and surface in {"learn", "practice", "reading"} and len(course.web_levels) > 1:
         from polskiflow.package_level import package_course_level
         preferred_level = package_course_level(request, course.id)
         by_id = {item["id"]: item for item in state}
@@ -471,9 +481,11 @@ def package_surface(request, course, surface, *, pilot=False, selected=False):
                     continue
                 acts = [by_id[key] for e in topic["activities"] if (key := e["activity_id"]) in by_id]
                 if acts:
+                    raw_goal = topic.get("goal") or {}
                     topics_in_level.append({
                         "id": topic["id"],
                         "title": topic["title"].get(locale, topic["title"]["ru"]),
+                        "goal": raw_goal.get(locale, raw_goal.get("ru", "")) if isinstance(raw_goal, dict) else "",
                         "activities": acts,
                         "done": sum(a["completed"] for a in acts),
                         "open": topic["id"] == open_topic,

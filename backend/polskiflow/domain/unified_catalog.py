@@ -75,13 +75,15 @@ class CourseCatalog:
             _list(level["topics"], f"{level_id}.topics", nonempty=True)
             seen_topics = set()
             for topic in level["topics"]:
-                _mapping(topic, f"{level_id}.topic", ("id", "title", "activities"))
+                _mapping(topic, f"{level_id}.topic", ("id", "title", "activities"), optional=("goal",))
                 topic_id = topic["id"]
                 path = f"{level_id}.{topic_id}"
                 _id(topic_id, f"{path}.id")
                 _check(topic_id not in seen_topics, path, "duplicate topic in level")
                 seen_topics.add(topic_id)
                 _title(topic["title"], f"{path}.title")
+                if "goal" in topic:
+                    _title(topic["goal"], f"{path}.goal")
                 _list(topic["activities"], f"{path}.activities", nonempty=True)
                 for activity in topic["activities"]:
                     self._add_activity(activity, path, level_id, topic_id)
