@@ -3,7 +3,6 @@
 {% block page_styles %}
   {{ block.super }}
   <link rel="stylesheet" href="{% static 'polskiflow/settings-groups.css' %}?shell={{ pwa_shell_version }}">
-  {% if spanish_levels %}<link rel="stylesheet" href="{% static 'polskiflow/study-profile-level.css' %}?shell={{ pwa_shell_version }}">{% endif %}
 {% endblock %}
 {% block title %}{% translate "Системные настройки" %} · LingoFlow{% endblock %}
 {% block toolbar_title %}<h1>{% translate "Системные настройки" %}</h1>{% endblock %}
@@ -31,11 +30,6 @@
     {% endif %}
   </section>
   {% endif %}
-  {% elif spanish_levels %}
-    <div class="card settings-learning-card">
-      {% if study_mode %}{% include "partials/study_course_setting.html" with level=settings_course_level|default:study_mode.selected.level_range embedded=True %}{% endif %}
-      {% include "partials/spanish_level_settings.html" %}
-    </div>
   {% elif study_mode %}
     {% include "partials/study_course_setting.html" with level=settings_course_level|default:study_mode.selected.level_range %}
   {% endif %}

@@ -82,12 +82,13 @@ class EnglishCourseTests(TestCase):
         with patch("polskiflow.auth_views.load_profile_display_name", return_value="Ada"):
             settings_page = self.client.get(reverse("system-settings"))
             self.assertEqual(settings_page.status_code, 200)
-            self.assertContains(settings_page, 'name="form_action" value="package_level"')
+            self.assertNotContains(settings_page, 'id="spanish-level-setting"')
+        with patch("polskiflow.auth_views.update_study_language"):
             saved = self.client.post(
-                reverse("system-settings"),
-                {"form_action": "package_level", "spanish_level": "B2"},
+                reverse("study-language-preferences"),
+                {"study_language": "en", "level": "B2"},
             )
-        self.assertRedirects(saved, reverse("system-settings") + "?spanish_level_saved=1#spanish-level-setting", fetch_redirect_response=False)
+        self.assertRedirects(saved, reverse("home"), fetch_redirect_response=False)
         words = self.client.get(reverse("word-decks"))
         self.assertEqual(words.context["selected_level"], "B2")
         self.assertEqual(self.client.get(reverse("practice-pairs")).context["level"], "B2")
@@ -99,5 +100,6 @@ class EnglishCourseTests(TestCase):
         self.assertEqual(opened, ["B2"])
         self.assertContains(today, "data-daily-word-training")
         self.assertContains(today, "data-study-today-primary")
+        self.assertNotContains(today, "today-course-header")
         self.assertContains(progress, "compact-history-meter")
         self.assertContains(progress, "Завершённые занятия")

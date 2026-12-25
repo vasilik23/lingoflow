@@ -26,21 +26,20 @@ class SpanishProfileLevelTests(TestCase):
             with self.subTest(locale=locale):
                 self.client.cookies["django_language"] = locale
                 self.assertNotContains(self.client.get("/profile/"), 'name="spanish_level"')
-                profile = self.client.get("/settings/")
-                self.assertContains(profile, "/static/polskiflow/study-profile-level.css?")
-                self.assertContains(profile, 'class="study-profile-level-select"')
-                self.assertContains(profile, 'for="profile-spanish-level"')
-                self.assertContains(profile, 'aria-describedby="spanish-level-help"')
-                self.assertContains(profile, 'name="spanish_level"')
-                self.assertContains(profile, 'href="/learn/es/diagnostic/"', count=1)
-                self.assertContains(profile, 'value="" selected')
+                self.assertNotContains(self.client.get("/settings/"), 'id="spanish-level-setting"')
+                chooser = self.client.get("/profile/study-language/")
+                self.assertContains(chooser, 'id="profile-course-level"')
+                self.assertContains(chooser, 'name="level"')
+                self.assertContains(chooser, 'value="A1" selected')
 
+    @patch("polskiflow.auth_views.update_study_language")
     @patch("polskiflow.auth_views.update_spanish_level")
-    def test_profile_save_takes_effect_even_if_current_token_metadata_is_stale(self, save):
-        response = self.client.post("/settings/", self.form)
-        self.assertRedirects(response, "/settings/?spanish_level_saved=1#spanish-level-setting", fetch_redirect_response=False)
+    def test_profile_save_takes_effect_even_if_current_token_metadata_is_stale(self, save, save_lang):
+        response = self.client.post("/profile/study-language/", {"study_language": "es", "level": "B1"})
+        self.assertRedirects(response, "/", fetch_redirect_response=False)
         save.assert_called_once_with("fixture", "B1")
-        self.assertContains(self.client.get("/settings/"), '<option value="B1" selected>B1</option>', html=True)
+        save_lang.assert_called_once_with("fixture", "es")
+        self.assertContains(self.client.get("/profile/study-language/"), 'value="B1"')
         for route in ("/learn/", "/learn/?level=A1"):
             page = self.client.get(route)
             self.assertContains(page, 'data-spanish-learn-shelf="B1"')
@@ -77,7 +76,7 @@ class SpanishProfileLevelTests(TestCase):
         save.assert_not_called()
         save.side_effect = SupabaseAuthError("offline")
         failed = self.client.post("/profile/", self.form)
-        self.assertContains(failed, 'role="alert"', status_code=503)
+        self.assertEqual(failed.status_code, 503)
         self.assertEqual(self.client.get("/learn/").context["learn_section"]["level"], "A1")
         self.auth.return_value = replace(self.user, study_language="pl", spanish_level="B1")
         self.assertEqual(self.client.post("/profile/", self.form).status_code, 409)

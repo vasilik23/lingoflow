@@ -1150,9 +1150,18 @@ def study_languages(request: HttpRequest) -> HttpResponse:
 def study_language_preferences(request: HttpRequest) -> HttpResponse:
     if not study_mode.enabled():
         raise Http404
+    from polskiflow.package_level import PACKAGE_COURSE_LEVELS, package_course_level, set_package_course_level
+    from polskiflow.spanish_level import set_spanish_level_receipt, spanish_level_preference
+
     italian_start = request.GET.get("start") == "italian" and italian_pilot_allowed(request.supabase_user)
     context = study_mode.preference_context(request, web=True, selected=ITALIAN_PILOT_ID if italian_start else None)
-    selected_level = load_profile_level(request.supabase_access_token, request.supabase_user.id) or "A1"
+    active_code = ITALIAN_PILOT_ID if italian_start else study_mode.active_web_code(request)
+    if active_code == "es":
+        selected_level = spanish_level_preference(request) or "A1"
+    elif active_code in {"it-pilot", "en"}:
+        selected_level = package_course_level(request, active_code)
+    else:
+        selected_level = load_profile_level(request.supabase_access_token, request.supabase_user.id) or "A1"
     status = 200
     if request.method == "POST":
         language = request.POST.get("study_language")
@@ -1161,6 +1170,8 @@ def study_language_preferences(request: HttpRequest) -> HttpResponse:
         if language == ITALIAN_PILOT_ID and italian_pilot_allowed(request.supabase_user):
             response = redirect("home")
             select_italian_web(response, request.supabase_user)
+            if requested_level in PACKAGE_COURSE_LEVELS:
+                set_package_course_level(response, request, ITALIAN_PILOT_ID, requested_level)
             return _no_store(response)
         if language not in (course["code"] for course in context["courses"]):
             context["error"] = context["copy"]["invalid"]
@@ -1168,9 +1179,14 @@ def study_language_preferences(request: HttpRequest) -> HttpResponse:
         elif language == "pl" and requested_level and requested_level not in PROFILE_LEVELS:
             context["error"] = "Выберите уровень от A1 до C2"
             status = 400
+        elif language in {"es", "en"} and requested_level and requested_level not in PACKAGE_COURSE_LEVELS:
+            context["error"] = "Выберите уровень от A1 до B2"
+            status = 400
         else:
             try:
                 update_study_language(request.supabase_access_token, language)
+                if language == "es" and requested_level in PACKAGE_COURSE_LEVELS:
+                    update_spanish_level(request.supabase_access_token, requested_level)
             except SupabaseAuthError:
                 context["error"] = context["copy"]["error"]
                 status = 503
@@ -1189,6 +1205,10 @@ def study_language_preferences(request: HttpRequest) -> HttpResponse:
                         dashboard.daily_goal_lessons,
                     )
                 response = redirect(destination)
+                if language == "es" and requested_level in PACKAGE_COURSE_LEVELS:
+                    set_spanish_level_receipt(response, request, requested_level)
+                elif language == "en" and requested_level in PACKAGE_COURSE_LEVELS:
+                    set_package_course_level(response, request, "en", requested_level)
                 set_study_language_receipt(response, request, language)
                 clear_italian_web(response, request)
                 return _no_store(response)
