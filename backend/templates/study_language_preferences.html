@@ -19,11 +19,11 @@
     </div>
     {% if study_choice.error %}<p role="alert" class="form-error">{{ study_choice.error }}</p>{% endif %}
     <div>{% include "partials/study_language_select.html" %}</div>
-    <label data-course-level-field="pl"{% if study_choice.selected != "pl" %} hidden{% endif %}>
+    <label data-course-level-field>
       <span>{% translate "Уровень курса" %}</span>
       <select id="profile-course-level" name="level">
         {% for level in profile_levels %}
-          <option value="{{ level }}"{% if selected_course_level == level %} selected{% endif %}>{{ level }}</option>
+          <option value="{{ level }}"{% if level == "C1" or level == "C2" %} data-polish-only{% endif %}{% if selected_course_level == level %} selected{% endif %}>{{ level }}</option>
         {% endfor %}
       </select>
     </label>
@@ -36,9 +36,18 @@
 <script>
   (function () {
     const langSelect = document.querySelector('select[name="study_language"]');
-    const levelWrap = document.querySelector('[data-course-level-field="pl"]');
-    if (!langSelect || !levelWrap) return;
-    function sync() { levelWrap.hidden = langSelect.value !== "pl"; }
+    const levelSelect = document.querySelector('#profile-course-level');
+    if (!langSelect || !levelSelect) return;
+    function sync() {
+      const isPolish = langSelect.value === "pl";
+      levelSelect.querySelectorAll('option[data-polish-only]').forEach(function (opt) {
+        opt.hidden = !isPolish;
+        opt.disabled = !isPolish;
+      });
+      if (!isPolish && (levelSelect.value === "C1" || levelSelect.value === "C2")) {
+        levelSelect.value = "B2";
+      }
+    }
     langSelect.addEventListener("change", sync);
     sync();
   }());

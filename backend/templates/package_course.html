@@ -26,7 +26,6 @@
       <header class="lesson-header"><a class="back-button" href="{{ topic_back_url }}" aria-label="{{ topic_copy.back }}">{% include 'components/icon.html' with name='back' %}</a></header>
     {% endif %}
   {% endif %}
-  {% if surface == "today" and study_mode.selected.code == course.id %}{% include "partials/today_course_header.html" with level=display_level|default:course.level %}{% endif %}
   {% if surface == "reading" %}
     {% translate "Чтение" as reading_title %}
     {% include "partials/course_reading_header.html" with title=reading_title eyebrow=course.localized_title level=display_level|default:course.level %}

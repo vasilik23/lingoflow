@@ -986,7 +986,7 @@ class ItalianPilotTests(TestCase):
         today = owner.get(reverse("home"))
         self.assertContains(today, 'data-course-id="it-pilot"')
         picker = reverse("study-language-preferences")
-        self.assertContains(today, f'href="{picker}" data-study-course-picker', count=1)
+        self.assertNotContains(today, "data-study-course-picker")
         self.assertContains(today, f'data-study-today-primary href="{first}"', count=1)
         self.assertNotContains(today, "Твой основной курс не переключается.")
         self.assertNotContains(today, f'href="{second}"')
