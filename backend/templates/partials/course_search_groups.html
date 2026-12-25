@@ -12,6 +12,7 @@
         <a class="card search-result-card" href="{{ item.url }}">
           <span class="search-result-icon" aria-hidden="true">
             {% if group.kind == "readings" %}{% include "components/icon.html" with name="reading" %}
+            {% elif group.kind == "words" %}{% include "components/icon.html" with name="words" %}
             {% else %}{% include "components/icon.html" with name="target" %}{% endif %}
           </span>
           <div>

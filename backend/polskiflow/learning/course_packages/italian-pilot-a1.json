@@ -2095,6 +2095,16 @@
                 "mode": "quiz"
               },
               {
+                "activity_id": "a2-past-weekend-text-reading",
+                "source_id": "a2-past-weekend-text-reading",
+                "kind": "reading",
+                "title": {
+                  "ru": "Выходные в Болонье",
+                  "pl": "Weekend w Bolonii",
+                  "en": "A weekend in Bologna"
+                }
+              },
+              {
                 "activity_id": "a2-past-weekend-listening",
                 "source_id": "a2-past-weekend-listening",
                 "kind": "listening_gap",
@@ -2162,6 +2172,16 @@
                   "en": "Read about the dinner booking"
                 },
                 "mode": "quiz"
+              },
+              {
+                "activity_id": "a2-restaurant-booking-text-reading",
+                "source_id": "a2-restaurant-booking-text-reading",
+                "kind": "reading",
+                "title": {
+                  "ru": "Бронь столика на ужин",
+                  "pl": "Rezerwacja stolika na kolację",
+                  "en": "Booking a table for dinner"
+                }
               },
               {
                 "activity_id": "a2-restaurant-booking-listening",
@@ -2790,6 +2810,16 @@
                 "mode": "quiz"
               },
               {
+                "activity_id": "b1-job-interview-text-reading",
+                "source_id": "b1-job-interview-text-reading",
+                "kind": "reading",
+                "title": {
+                  "ru": "Подготовка к собеседованию",
+                  "pl": "Przygotowanie do rozmowy o pracę",
+                  "en": "Preparing for a job interview"
+                }
+              },
+              {
                 "activity_id": "b1-job-interview-listening",
                 "source_id": "b1-job-interview-listening",
                 "kind": "listening_gap",
@@ -2995,6 +3025,16 @@
                   "en": "Read the team’s arguments"
                 },
                 "mode": "quiz"
+              },
+              {
+                "activity_id": "b1-remote-work-text-reading",
+                "source_id": "b1-remote-work-text-reading",
+                "kind": "reading",
+                "title": {
+                  "ru": "Гибридный формат в команде",
+                  "pl": "Praca hybrydowa w zespole",
+                  "en": "Hybrid work in the team"
+                }
               },
               {
                 "activity_id": "b1-remote-work-listening",
@@ -3416,6 +3456,16 @@
                 "mode": "quiz"
               },
               {
+                "activity_id": "b2-data-ethics-text-reading",
+                "source_id": "b2-data-ethics-text-reading",
+                "kind": "reading",
+                "title": {
+                  "ru": "Прозрачность алгоритмов и данных",
+                  "pl": "Przejrzystość algorytmów i danych",
+                  "en": "Transparency of algorithms and data"
+                }
+              },
+              {
                 "activity_id": "b2-data-ethics-listening",
                 "source_id": "b2-data-ethics-listening",
                 "kind": "listening_gap",
@@ -3828,6 +3878,16 @@
                   "en": "Key phrase: Sustainability initiatives (B2)"
                 },
                 "mode": "quiz"
+              },
+              {
+                "activity_id": "b2-sustainability-text-reading",
+                "source_id": "b2-sustainability-text-reading",
+                "kind": "reading",
+                "title": {
+                  "ru": "Зелёные кварталы города",
+                  "pl": "Zielone dzielnice miasta",
+                  "en": "Greener city neighbourhoods"
+                }
               },
               {
                 "activity_id": "b2-sustainability-listening",
@@ -7424,6 +7484,138 @@
         "ru": "Например: Consolidare le spedizioni regionali riduce i viaggi a vuoto e le emissioni.",
         "pl": "Na przykład: Consolidare le spedizioni regionali riduce i viaggi a vuoto e le emissioni.",
         "en": "For example: Consolidare le spedizioni regionali riduce i viaggi a vuoto e le emissioni."
+      }
+    },
+    "a2-past-weekend-text-reading": {
+      "paragraphs": [
+        "Sabato scorso Giulia e Marco sono andati a Bologna in treno. La mattina hanno visitato il centro storico e hanno preso un caffè sotto i portici.",
+        "Nel pomeriggio è cominciato a piovere, così sono entrati in una libreria e poi hanno cenato in una piccola trattoria vicino alla stazione."
+      ],
+      "prompt": {
+        "ru": "Куда зашли Джулия и Марко, когда начался дождь?",
+        "pl": "Dokąd weszli Giulia i Marco, gdy zaczęło padać?",
+        "en": "Where did Giulia and Marco go when it started raining?"
+      },
+      "answers": [
+        "libreria",
+        "in una libreria",
+        "in libreria",
+        "bookstore"
+      ],
+      "explanation": {
+        "ru": "Когда пошёл дождь, они зашли в книжный магазин: «sono entrati in una libreria».",
+        "pl": "Gdy zaczęło padać, weszli do księgarni: «sono entrati in una libreria».",
+        "en": "When it started raining, they went into a bookshop: “sono entrati in una libreria.”"
+      }
+    },
+    "a2-restaurant-booking-text-reading": {
+      "paragraphs": [
+        "Luca ha chiamato la trattoria «Da Piero» per prenotare un tavolo per quattro persone venerdì sera alle otto e mezza.",
+        "Ha chiesto un tavolo tranquillo lontano dalla cucina perché uno degli ospiti festeggia il compleanno e vuole parlare con calma."
+      ],
+      "prompt": {
+        "ru": "На сколько человек Лука забронировал столик?",
+        "pl": "Dla ilu osób Luca zarezerwował stolik?",
+        "en": "How many people did Luca book the table for?"
+      },
+      "answers": [
+        "4",
+        "quattro",
+        "per quattro",
+        "quattro persone",
+        "4 persone"
+      ],
+      "explanation": {
+        "ru": "Столик забронирован на четверых: «per quattro persone».",
+        "pl": "Stolik został zarezerwowany dla czterech osób: «per quattro persone».",
+        "en": "The table was booked for four people: “per quattro persone.”"
+      }
+    },
+    "b1-job-interview-text-reading": {
+      "paragraphs": [
+        "Prima del colloquio per il ruolo di coordinatrice di progetto, Elena ha riletto il proprio curriculum e ha preparato due esempi concreti di problemi risolti in squadra.",
+        "Durante l’incontro la responsabile delle risorse umane ha apprezzato soprattutto la chiarezza con cui Elena ha spiegato come gestisce le scadenze strette."
+      ],
+      "prompt": {
+        "ru": "Что особенно оценила HR-менеджер во время собеседования?",
+        "pl": "Co szczególnie doceniła menedżerka HR podczas rozmowy?",
+        "en": "What did the HR manager appreciate most during the interview?"
+      },
+      "answers": [
+        "chiarezza",
+        "la chiarezza",
+        "come gestisce le scadenze strette",
+        "scadenze strette"
+      ],
+      "explanation": {
+        "ru": "HR-менеджер особенно оценила ясность, с которой Элена объяснила работу со сжатыми сроками.",
+        "pl": "Doceniła jasność, z jaką Elena wyjaśniła zarządzanie napiętymi terminami.",
+        "en": "She appreciated the clarity with which Elena explained handling tight deadlines."
+      }
+    },
+    "b1-remote-work-text-reading": {
+      "paragraphs": [
+        "Da gennaio il nostro ufficio ha adottato un modello ibrido: due giorni in sede per le riunioni creative e tre giorni da remoto per il lavoro individuale.",
+        "Secondo il sondaggio interno, la soddisfazione del team è aumentata perché gli spostamenti settimanali si sono ridotti di oltre la metà."
+      ],
+      "prompt": {
+        "ru": "Сколько дней в неделю сотрудники работают из дома?",
+        "pl": "Ile dni w tygodniu pracownicy pracują zdalnie?",
+        "en": "How many days a week do employees work remotely?"
+      },
+      "answers": [
+        "3",
+        "tre",
+        "tre giorni",
+        "3 giorni"
+      ],
+      "explanation": {
+        "ru": "Сотрудники работают удалённо три дня в неделю: «tre giorni da remoto».",
+        "pl": "Pracują zdalnie trzy dni w tygodniu: «tre giorni da remoto».",
+        "en": "They work remotely three days a week: “tre giorni da remoto.”"
+      }
+    },
+    "b2-data-ethics-text-reading": {
+      "paragraphs": [
+        "Quando un’azienda utilizza sistemi automatici per valutare le richieste dei clienti, la trasparenza diventa essenziale tanto quanto la precisione tecnica.",
+        "Pubblicare criteri comprensibili e garantire una revisione umana in caso di errore permette di rafforzare la fiducia degli utenti senza rallentare il servizio."
+      ],
+      "prompt": {
+        "ru": "Что необходимо гарантировать пользователям на случай ошибки автоматической системы?",
+        "pl": "Co należy zagwarantować użytkownikom na wypadek błędu systemu?",
+        "en": "What should be guaranteed to users in case of a system error?"
+      },
+      "answers": [
+        "revisione umana",
+        "una revisione umana",
+        "human review"
+      ],
+      "explanation": {
+        "ru": "Необходимо гарантировать проверку человеком: «garantire una revisione umana».",
+        "pl": "Należy zagwarantować weryfikację przez człowieka: «una revisione umana».",
+        "en": "Human review should be guaranteed: “una revisione umana.”"
+      }
+    },
+    "b2-sustainability-text-reading": {
+      "paragraphs": [
+        "Negli ultimi anni molte città europee hanno trasformato vecchi parcheggi in piccoli parchi ombreggiati con pavimentazione permeabile per ridurre il calore estivo.",
+        "Oltre a migliorare la qualità dell’aria, questi interventi aiutano a trattenere l’acqua piovana durante i temporali intensi e riducono il carico sulla rete fognaria."
+      ],
+      "prompt": {
+        "ru": "Во что многие европейские города превратили старые парковки?",
+        "pl": "W co wiele europejskich miast przekształciło stare parkingi?",
+        "en": "What have many European cities turned old car parks into?"
+      },
+      "answers": [
+        "piccoli parchi",
+        "parchi",
+        "in piccoli parchi",
+        "piccoli parchi ombreggiati"
+      ],
+      "explanation": {
+        "ru": "Старые парковки превратили в небольшие тенистые парки: «in piccoli parchi ombreggiati».",
+        "pl": "Stare parkingi zamieniono w małe zacienione parki: «in piccoli parchi ombreggiati».",
+        "en": "Old car parks were turned into small shaded parks: “in piccoli parchi ombreggiati.”"
       }
     }
   },

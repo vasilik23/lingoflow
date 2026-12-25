@@ -156,10 +156,66 @@ PHRASES = {
     )),
 }
 
+ENGLISH_PHRASES = {
+    "en-a1-cafe-phrase": PhraseCard("A coffee with milk, please.", (
+        "Кофе с молоком, пожалуйста.", "Kawę z mlekiem, proszę.", "A coffee with milk, please.",
+    )),
+    "en-a1-directions-phrase": PhraseCard("Go straight and turn left.", (
+        "Идите прямо и поверните налево.", "Proszę iść prosto i skręcić w lewo.", "Go straight and turn left.",
+    )),
+    "en-a1-hotel-phrase": PhraseCard("I have made a reservation.", (
+        "У меня есть бронь.", "Mam rezerwację.", "I have made a reservation.",
+    )),
+    "en-a1-shopping-phrase": PhraseCard("Can I pay by card?", (
+        "Можно оплатить картой?", "Czy mogę zapłacić kartą?", "Can I pay by card?",
+    )),
+    "en-a2-past-weekend-phrase": PhraseCard("Yesterday I went to the park.", (
+        "Вчера я ходил в парк.", "Wczoraj poszedłem do parku.", "Yesterday I went to the park.",
+    )),
+    "en-a2-doctor-phrase": PhraseCard("I have had a sore throat.", (
+        "У меня болит горло.", "Boli mnie gardło.", "I have had a sore throat.",
+    )),
+    "en-a2-train-delay-phrase": PhraseCard("I missed my connection.", (
+        "Я опоздал на пересадку.", "Spóźniłem się na przesiadkę.", "I missed my connection.",
+    )),
+    "en-a2-restaurant-phrase": PhraseCard("We booked a table for two.", (
+        "Мы забронировали столик на двоих.", "Zarezerwowaliśmy stolik dla dwóch osób.", "We booked a table for two.",
+    )),
+    "en-b1-interview-phrase": PhraseCard("Which projects would I lead in the team?", (
+        "Какие проекты я бы вёл в команде?", "Jakie projekty prowadziłbym w zespole?", "Which projects would I lead in the team?",
+    )),
+    "en-b1-rental-phrase": PhraseCard("When is the deposit returned?", (
+        "Когда возвращают депозит?", "Kiedy zwracana jest kaucja?", "When is the deposit returned?",
+    )),
+    "en-b1-complaint-phrase": PhraseCard("I would like to request a full refund.", (
+        "Я хотел бы запросить полный возврат.", "Chciałbym poprosić o pełny zwrot kosztów.", "I would like to request a full refund.",
+    )),
+    "en-b1-hybrid-work-phrase": PhraseCard("We should keep flexible hours.", (
+        "Нам стоит сохранить гибкий график.", "Powinniśmy zachować elastyczne godziny.", "We should keep flexible hours.",
+    )),
+    "en-b2-budget-phrase": PhraseCard("Had we known earlier, we would have saved time.", (
+        "Если бы мы знали раньше, мы бы сэкономили время.", "Gdybyśmy wiedzieli wcześniej, zaoszczędzilibyśmy czas.", "Had we known earlier, we would have saved time.",
+    )),
+    "en-b2-ai-ethics-phrase": PhraseCard("Human oversight is essential.", (
+        "Контроль со стороны человека необходим.", "Nadzór człowieka jest niezbędny.", "Human oversight is essential.",
+    )),
+    "en-b2-negotiation-phrase": PhraseCard("We should find terms that ensure mutual benefit.", (
+        "Нам стоит найти условия для взаимной выгоды.", "Powinniśmy znaleźć warunki zapewniające obopólną korzyść.", "We should find terms that ensure mutual benefit.",
+    )),
+    "en-b2-sustainability-phrase": PhraseCard("Independent audits help prevent supply-chain greenwashing.", (
+        "Независимые аудиты помогают предотвратить гринвошинг в цепочке поставок.", "Niezależne audyty pomagają zapobiegać greenwashingowi w łańcuchu dostaw.", "Independent audits help prevent supply-chain greenwashing.",
+    )),
+}
 
-def scheduled_phrases(rows):
+
+def phrases_for(course_id):
+    return ENGLISH_PHRASES if course_id == "en" else PHRASES
+
+
+def scheduled_phrases(rows, course_id=None):
+    catalog = phrases_for(course_id) if course_id else PHRASES
     return sorted(
-        ((row.due_on, key) for key in PHRASES
+        ((row.due_on, key) for key in catalog
          if (row := rows.get(key)) is not None and row.completed_on and row.due_on),
         key=lambda item: item[0],
     )

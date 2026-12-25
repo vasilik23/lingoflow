@@ -91,12 +91,15 @@ def search_learning_catalog(query: str, limit: int = 12) -> dict:
         for reading in ReadingText.objects.filter(lookup, is_active=True)
         .order_by("level", "position", "id")[:limit]
     ]
+    lang = (get_language() or "ru").split("-", 1)[0].lower()
+    words = _search_word_decks("pl", _fold(query), lang, limit)
     return {
         "query": query,
         "topics": topics,
         "lessons": lessons,
         "readings": readings,
-        "total": len(topics) + len(lessons) + len(readings),
+        "words": words,
+        "total": len(topics) + len(lessons) + len(readings) + len(words),
     }
 
 
@@ -107,6 +110,32 @@ def _fold(text):
 
 def _matches(query, *parts):
     return any(query in _fold(part) for part in parts)
+
+
+def _search_word_decks(course_code, folded_query, lang, limit):
+    from polskiflow.word_deck_data import COURSE_COLUMNS, DECKS
+
+    study_col = COURSE_COLUMNS.get(course_code)
+    if study_col is None:
+        return []
+    title_idx = {"ru": 0, "pl": 1, "en": 2}.get(lang, 0)
+    ui_col = {"ru": 3, "pl": 0, "en": 4}.get(lang, 3)
+    matches = []
+    for level, topics in DECKS.items():
+        for slug, (titles, entries) in topics.items():
+            title = titles[title_idx]
+            word_hits = [row[study_col] for row in entries if _matches(folded_query, row[study_col], row[ui_col])]
+            if _matches(folded_query, title) or word_hits:
+                preview = ", ".join(word_hits[:3]) if word_hits else ", ".join(row[study_col] for row in entries[:3])
+                matches.append({
+                    "level": level.upper(),
+                    "title": title,
+                    "description": preview,
+                    "url": reverse("word-deck", args=(course_code, level, slug)),
+                })
+                if len(matches) == limit:
+                    return matches
+    return matches
 
 
 def search_active_course_catalog(course_code: str, query: str, limit: int = 12) -> dict:
@@ -140,29 +169,43 @@ def search_active_course_catalog(course_code: str, query: str, limit: int = 12) 
                                  "url": reverse("spanish-reading-detail", args=[reading.id])})
                 if len(readings) == limit:
                     break
-        groups = [("lessons", lessons), ("readings", readings)]
+        words = _search_word_decks(course_code, folded, lang, limit)
+        groups = [("lessons", lessons), ("readings", readings), ("words", words)]
     else:
+        from polskiflow.english_course import ENGLISH_COURSE_ID, english_course, english_course_enabled
         from polskiflow.italian_pilot import ITALIAN_PILOT_ID, italian_pilot_course
         from polskiflow.package_courses import registered_package
 
         pilot = course_code == ITALIAN_PILOT_ID
-        course = italian_pilot_course() if pilot else registered_package(course_code)
+        if pilot:
+            course = italian_pilot_course()
+        elif course_code == ENGLISH_COURSE_ID and english_course_enabled():
+            course = english_course()
+        else:
+            course = registered_package(course_code)
         if not course:
             return result
         activities = []
+        readings = []
         for activity_id in course.activities:
             title = course.title_for(activity_id)
             if _matches(folded, title):
                 url = (reverse("italian-pilot-activity", args=[activity_id]) if pilot
                        else reverse("package-course-lesson", args=[course_code, activity_id]))
-                activities.append({"level": course.activities[activity_id]["level"], "title": title, "url": url})
-                if len(activities) == limit:
-                    break
-        groups = [("activities", activities)]
+                entry = {"level": course.activities[activity_id]["level"], "title": title, "url": url}
+                if course.is_web_reading(activity_id):
+                    if len(readings) < limit:
+                        readings.append(entry)
+                elif len(activities) < limit:
+                    activities.append(entry)
+        words = _search_word_decks(course_code, folded, lang, limit)
+        groups = [("activities", activities), ("readings", readings), ("words", words)]
 
     result["groups"] = [{"kind": kind, "items": items} for kind, items in groups if items]
     for group in result["groups"]:
         if group["kind"] == "activities":
             group["label"] = {"ru": "Задания", "pl": "Zadania", "en": "Activities"}.get(lang, "Задания")
+        elif group["kind"] == "words":
+            group["label"] = {"ru": "Слова", "pl": "Słowa", "en": "Words"}.get(lang, "Слова")
     result["total"] = sum(len(items) for _, items in groups)
     return result

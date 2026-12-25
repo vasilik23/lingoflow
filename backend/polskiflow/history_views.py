@@ -104,6 +104,7 @@ def _spanish_history(request, period, page):
     level_completed = 0
     weekly_completed = 0
     weekly_active_days = 0
+    monthly = None
     entries = []
     has_next = False
     if rows is not None:
@@ -113,6 +114,10 @@ def _spanish_history(request, period, page):
         week_entries, _ = spanish_history_page(rows, today, days=7, page=1, page_size=500)
         weekly_completed = len(week_entries)
         weekly_active_days = len({day for _, _, _, day in week_entries})
+        from polskiflow.package_activity_streak import monthly_activity_insights
+        monthly = monthly_activity_insights(
+            (row.completed_on for row in rows.values() if row.completed_on), today
+        )
         completions, has_next = spanish_history_page(rows, today, days=PERIODS[period],
                                                      page=page, page_size=50)
         for _, kind, material, day in completions:
@@ -133,6 +138,7 @@ def _spanish_history(request, period, page):
         "level_completed": level_completed, "level_total": level_total, "level_percent": level_percent,
         "course_completed": course_completed, "course_total": course_total, "course_percent": course_percent,
         "weekly_completed": weekly_completed, "weekly_active_days": weekly_active_days,
+        "monthly": monthly,
     })
     response["Cache-Control"] = "private, no-store"
     return response

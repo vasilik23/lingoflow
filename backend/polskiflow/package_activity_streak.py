@@ -39,3 +39,27 @@ def italian_activity_streak(completion_dates, today):
         "count": count, "freeze": freeze, "week": week,
         "recent": recent.format(count=sum(day["active"] for day in week)),
     }
+
+
+def monthly_activity_insights(completion_dates, today):
+    """Build 28-day summary and 14-day bar chart matching Polish history insights."""
+    dates_28 = [d for d in completion_dates if d is not None and 0 <= (today - d).days < 28]
+    counts_14 = {}
+    for d in dates_28:
+        if (today - d).days < 14:
+            counts_14[d] = counts_14.get(d, 0) + 1
+    peak = max(counts_14.values(), default=0)
+    activity = []
+    for offset in range(13, -1, -1):
+        day = today - timedelta(days=offset)
+        count = counts_14.get(day, 0)
+        activity.append({
+            "date": day.strftime("%d.%m"),
+            "count": count,
+            "height": round(count * 100 / peak) if peak else 0,
+        })
+    return {
+        "completed_28_days": len(dates_28),
+        "active_28_days": len(set(dates_28)),
+        "activity": activity,
+    }

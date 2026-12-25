@@ -34,6 +34,7 @@
           </div>
         </div>
       </details>
+      {% if monthly %}{% include "partials/course_monthly_insights.html" with monthly=monthly only %}{% endif %}
     {% endif %}
 
     <details class="exercise-support compact-history-panel" data-history-panel="journal" open>
