@@ -1433,6 +1433,7 @@ window.PolskiFlowPolishMessages = {
   "Здесь нельзя курить.": "Tutaj nie wolno palić.",
   "Здесь остаются задания, в которых последний ответ был неверным. Правильный ответ при следующем прохождении уберёт запись автоматически.": "Tutaj pozostają zadania, w których ostatnia odpowiedź była błędna. Poprawna odpowiedź przy kolejnym podejściu automatycznie usunie wpis.",
   "Здесь появится перевод, и слово можно будет сохранить.": "Tutaj pojawi się tłumaczenie i możliwość zapisania słowa.",
+  "Здесь появятся пройденные задания.": "Tutaj pojawią się ukończone zadania.",
   "Здесь появятся уроки с результатом от 80%.": "Tutaj pojawią się lekcje z wynikiem co najmniej 80%.",
   "Здесь проверяется выбор ответа в конкретной ситуации. Это практика с прозрачными объяснениями, а не экзамен, сертификат или полная оценка языкового уровня.": "Tutaj sprawdzamy wybór odpowiedzi w konkretnej sytuacji. To ćwiczenie z jasnymi wyjaśnieniami, a nie egzamin, certyfikat lub pełna ocena poziomu językowego.",
   "Здесь требуется обоснование позиции.": "Potrzebne jest uzasadnienie stanowiska.",

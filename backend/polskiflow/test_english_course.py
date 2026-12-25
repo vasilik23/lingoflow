@@ -93,5 +93,11 @@ class EnglishCourseTests(TestCase):
         self.assertEqual(self.client.get(reverse("practice-pairs")).context["level"], "B2")
         with patch("polskiflow.package_course_views.load_study_rows", return_value={}):
             learn = self.client.get(reverse("learn-hub"))
+            today = self.client.get(reverse("home"))
+            progress = self.client.get(reverse("learning-history"))
         opened = [g["level"] for g in learn.context["level_groups"] if g["open"]]
         self.assertEqual(opened, ["B2"])
+        self.assertContains(today, "data-daily-word-training")
+        self.assertContains(today, "data-study-today-primary")
+        self.assertContains(progress, "compact-history-meter")
+        self.assertContains(progress, "Завершённые занятия")

@@ -1424,6 +1424,7 @@ window.PolskiFlowEnglishMessages = {
   "Здесь нельзя курить.": "No smoking in here.",
   "Здесь остаются задания, в которых последний ответ был неверным. Правильный ответ при следующем прохождении уберёт запись автоматически.": "Here are the tasks where the last answer was incorrect, and the correct answer on the next pass will remove the record automatically.",
   "Здесь появится перевод, и слово можно будет сохранить.": "There will be a translation and the word can be saved.",
+  "Здесь появятся пройденные задания.": "Finished activities will appear here.",
   "Здесь появятся уроки с результатом от 80%.": "Lessons with a score of at least 80% will appear here.",
   "Здесь проверяется выбор ответа в конкретной ситуации. Это практика с прозрачными объяснениями, а не экзамен, сертификат или полная оценка языкового уровня.": "It's a practice with transparent explanations, not an exam, a certificate, or a full assessment of language level.",
   "Здоровый образ жизни": "Healthy lifestyle",

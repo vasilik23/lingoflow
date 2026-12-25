@@ -441,7 +441,7 @@ def package_surface(request, course, surface, *, pilot=False, selected=False):
         state = [item for item in state if course.activities[item["id"]]["kind"] in _PRACTICE_KINDS]
         next_lesson = next((item for item in state if not item["completed"]), None)
         completed_count, activity_count = sum(item["completed"] for item in state), len(state)
-    elif pilot and surface == "progress":
+    elif surface == "progress":
         state = sorted((item for item in state if item["completed"]),
                        key=lambda item: item["completed_on"], reverse=True)
     locale = (get_language() or "ru").split("-", 1)[0].lower()
@@ -449,9 +449,9 @@ def package_surface(request, course, surface, *, pilot=False, selected=False):
         pilot and selected and surface in {"learn", "reading", "practice"} and rows is not None
     ) else []
     review, streak = {}, None
-    if pilot and selected and rows is not None:
+    if rows is not None and (selected or not pilot):
         today = timezone.localdate()
-        if surface in {"today", "practice", "progress"}:
+        if pilot and selected and surface in {"today", "practice", "progress"}:
             scheduled = scheduled_phrases(rows)
             review = {"phrase_controls": phrase_controls(), "has_saved_phrases": bool(scheduled),
                       "phrase_due_count": sum(due <= today for due, _ in scheduled)}
@@ -486,9 +486,11 @@ def package_surface(request, course, surface, *, pilot=False, selected=False):
                 "done": sum(a["completed"] for a in level_acts),
                 "open": (level == preferred_level and not open_topic) or any(t["open"] for t in topics_in_level),
             })
+    from polskiflow.package_level import package_course_level
+    selected_course_level = package_course_level(request, course.id) if course.id in {"it-pilot", "en"} else ""
     return render(request, "package_course.html", {
         "course": course, "surface": surface, "unavailable": rows is None,
-        "display_level": next_lesson["level"] if next_lesson else course.level,
+        "display_level": selected_course_level or (next_lesson["level"] if next_lesson else course.level),
         "level_groups": level_groups,
         **review, "streak": streak,
         "checkpoint_title": italian_checkpoint_title() if pilot and selected and surface == "practice" else "",
