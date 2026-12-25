@@ -460,9 +460,11 @@ def package_surface(request, course, surface, *, pilot=False, selected=False):
             streak = italian_activity_streak((rows[key].completed_on for key in done), today)
     level_groups = []
     if not pilot and surface in {"learn", "practice"} and len(course.web_levels) > 1:
+        from polskiflow.package_level import package_course_level
+        preferred_level = package_course_level(request, course.id)
         by_id = {item["id"]: item for item in state}
         open_topic = request.GET.get("topic")
-        for idx, level in enumerate(course.web_levels):
+        for level in course.web_levels:
             topics_in_level = []
             for topic in _web_topics(course):
                 if not any((a := course.activities.get(e["activity_id"])) and a["level"] == level for e in topic["activities"]):
@@ -482,7 +484,7 @@ def package_surface(request, course, surface, *, pilot=False, selected=False):
                 "activities": level_acts,
                 "topics": topics_in_level,
                 "done": sum(a["completed"] for a in level_acts),
-                "open": idx == 0 or any(t["open"] for t in topics_in_level),
+                "open": (level == preferred_level and not open_topic) or any(t["open"] for t in topics_in_level),
             })
     return render(request, "package_course.html", {
         "course": course, "surface": surface, "unavailable": rows is None,

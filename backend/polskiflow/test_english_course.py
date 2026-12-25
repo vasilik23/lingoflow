@@ -77,3 +77,21 @@ class EnglishCourseTests(TestCase):
                 self.assertEqual(shadow_res.context["study_lang"], "en")
                 self.assertEqual(len(shadow_res.context["items"]), 8)
                 self.assertContains(shadow_res, "data:audio/mpeg;base64,")
+
+    def test_english_level_setting_updates_words_drills_and_course(self):
+        with patch("polskiflow.auth_views.load_profile_display_name", return_value="Ada"):
+            settings_page = self.client.get(reverse("system-settings"))
+            self.assertEqual(settings_page.status_code, 200)
+            self.assertContains(settings_page, 'name="form_action" value="package_level"')
+            saved = self.client.post(
+                reverse("system-settings"),
+                {"form_action": "package_level", "spanish_level": "B2"},
+            )
+        self.assertRedirects(saved, reverse("system-settings") + "?spanish_level_saved=1#spanish-level-setting", fetch_redirect_response=False)
+        words = self.client.get(reverse("word-decks"))
+        self.assertEqual(words.context["selected_level"], "B2")
+        self.assertEqual(self.client.get(reverse("practice-pairs")).context["level"], "B2")
+        with patch("polskiflow.package_course_views.load_study_rows", return_value={}):
+            learn = self.client.get(reverse("learn-hub"))
+        opened = [g["level"] for g in learn.context["level_groups"] if g["open"]]
+        self.assertEqual(opened, ["B2"])
