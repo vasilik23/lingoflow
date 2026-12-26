@@ -195,6 +195,7 @@ _COURSE_META = {
         "questions": ITALIAN_QUESTIONS,
         "lang": "it",
         "route": "italian-diagnostic",
+        "title": {"ru": "Диагностика итальянского", "pl": "Diagnostyka włoskiego", "en": "Italian level check"},
         "eyebrow": {"ru": "Итальянский · A1–B2", "pl": "Włoski · A1–B2", "en": "Italian · A1–B2"},
         "back": {"ru": "К курсу итальянского", "pl": "Wróć do włoskiego", "en": "Back to Italian course"},
     },
@@ -202,6 +203,7 @@ _COURSE_META = {
         "questions": ENGLISH_QUESTIONS,
         "lang": "en",
         "route": "english-diagnostic",
+        "title": {"ru": "Диагностика английского", "pl": "Diagnostyka angielskiego", "en": "English level check"},
         "eyebrow": {"ru": "Английский · A1–B2", "pl": "Angielski · A1–B2", "en": "English · A1–B2"},
         "back": {"ru": "К курсу английского", "pl": "Wróć do angielskiego", "en": "Back to English course"},
     },
@@ -255,6 +257,7 @@ def _package_diagnostic(request, course_id):
     questions_bank = meta["questions"]
     lang = (get_language() or "ru").split("-", 1)[0].lower()
     copy = dict(BASE_COPY.get(lang, BASE_COPY["ru"]))
+    copy["title"] = meta["title"].get(lang, meta["title"]["ru"])
     copy["eyebrow"] = meta["eyebrow"].get(lang, meta["eyebrow"]["ru"])
     copy["back"] = meta["back"].get(lang, meta["back"]["ru"])
     copy["apply_level"] = {

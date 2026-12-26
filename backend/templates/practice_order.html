@@ -5,7 +5,7 @@
 {% block content %}
 <div class="lesson-shell" data-order-drill data-course-id="{{ study_lang }}">
   {% translate "Порядок слов" as order_title %}
-  {% include "partials/practice_screen_header.html" with title=order_title eyebrow=level level="" icon="book" back_url=practice_url back_label=copy.back %}
+  {% include "partials/practice_screen_header.html" with title=order_title eyebrow=level level="" icon="words" back_url=practice_url back_label=copy.back %}
 
   {% if results %}
     <section class="card lesson-workspace" data-order-results aria-labelledby="order-score-title">
