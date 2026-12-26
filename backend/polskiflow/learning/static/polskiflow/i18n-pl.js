@@ -2007,6 +2007,7 @@ window.PolskiFlowPolishMessages = {
   "Найди детали, решение и вывод": "Znajdź szczegóły, rozwiązanie i wniosek",
   "Найди метод, результат и ограничения": "Znajdź metodę, wynik i ograniczenia",
   "Найди мотивацию, действия и вывод": "Znajdź motywację, działania i wniosek",
+  "Найди ошибку": "Znajdź błąd",
   "Найди ошибку, совет и результат нового плана": "Znajdź błąd, radę i wynik nowego planu",
   "Найди причину конфликта и итоговый компромисс": "Znajdź przyczynę konfliktu i końcowy kompromis",
   "Найди проблему, решение и вывод": "Znajdź problem, rozwiązanie i wniosek",

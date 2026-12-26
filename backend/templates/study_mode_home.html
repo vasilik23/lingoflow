@@ -66,6 +66,11 @@
         <strong>{% translate "Перевод" %}</strong>
         <span class="practice-tile-direction" aria-hidden="true">{% include 'components/icon.html' with name='chevron' %}</span>
       </a>
+      <a class="practice-tile" href="{% url 'practice-errors' %}" data-practice-errors-link>
+        <span class="practice-tile-icon" aria-hidden="true">{% include 'components/icon.html' with name='checklist' %}</span>
+        <strong>{% translate "Найди ошибку" %}</strong>
+        <span class="practice-tile-direction" aria-hidden="true">{% include 'components/icon.html' with name='chevron' %}</span>
+      </a>
     </div>
     {% endif %}
     {% if interactive and practice_view == "exercises" %}

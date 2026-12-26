@@ -1969,6 +1969,7 @@ window.PolskiFlowEnglishMessages = {
   "Найди детали, решение и вывод": "Find details, solution and conclusion",
   "Найди метод, результат и ограничения": "Find the method, the result and the limitations",
   "Найди мотивацию, действия и вывод": "Find Motivation, Action and Conclusion",
+  "Найди ошибку": "Spot the error",
   "Найди ошибку, совет и результат нового плана": "Find the Error, Advice, and Result of a New Plan",
   "Найди причину конфликта и итоговый компромисс": "Find the cause of the conflict and the final compromise",
   "Найди проблему, решение и вывод": "Find the problem, solution and conclusion",

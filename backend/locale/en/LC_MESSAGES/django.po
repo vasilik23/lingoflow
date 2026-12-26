@@ -18507,3 +18507,6 @@ msgstr "Listen & repeat"
 
 msgid "Порядок слов"
 msgstr "Word order"
+
+msgid "Найди ошибку"
+msgstr "Spot the error"
