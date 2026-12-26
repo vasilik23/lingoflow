@@ -13,7 +13,13 @@
       <h2 id="spanish-diagnostic-result-title" tabindex="-1" data-scroll-feedback>{{ result.title }}</h2>
       <p>{{ result.score_line }}</p>
       <div class="study-actions spanish-diagnostic-actions">
-        <a class="primary-button" href="{{ result.open_level_url }}">{{ result.open_level_label }} {% include 'components/icon.html' with name='arrow' %}</a>
+        <form method="post" action="{% url 'study-language-preferences' %}">
+          {% csrf_token %}
+          <input type="hidden" name="study_language" value="es">
+          <input type="hidden" name="level" value="{{ result.recommended_level }}">
+          <button class="primary-button" type="submit">{{ result.apply_level_label }} {% include 'components/icon.html' with name='arrow' %}</button>
+        </form>
+        <a class="compact-button secondary" href="{{ result.open_level_url }}">{{ result.open_level_label }}</a>
         <a class="compact-button secondary" href="{% url 'spanish-diagnostic' %}">{{ copy.retry }}</a>
       </div>
       <p class="muted spanish-diagnostic-note">{{ copy.disclaimer }}</p>

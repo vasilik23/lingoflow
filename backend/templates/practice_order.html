@@ -43,6 +43,7 @@
         </fieldset>
       {% endfor %}
       <button type="submit" class="primary-button">{% translate "Проверить" %}</button>
+      <p class="data-notice" role="alert" hidden data-order-incomplete>{% translate "Ответь на все проверяемые вопросы." %}</p>
     </form>
   {% endif %}
 </div>
@@ -77,6 +78,22 @@
         tokens.forEach(function (btn) { btn.disabled = false; });
         render();
       });
+    }
+  });
+  var incompleteNotice = form.querySelector("[data-order-incomplete]");
+  form.addEventListener("submit", function (event) {
+    var firstEmpty = Array.from(form.querySelectorAll("[data-order-item]")).find(function (item) {
+      var input = item.querySelector("[data-order-input]");
+      return input && !input.value.trim();
+    });
+    if (firstEmpty) {
+      event.preventDefault();
+      if (incompleteNotice) {
+        incompleteNotice.hidden = false;
+      }
+      firstEmpty.scrollIntoView({ behavior: "smooth", block: "center" });
+    } else if (incompleteNotice) {
+      incompleteNotice.hidden = true;
     }
   });
 }());

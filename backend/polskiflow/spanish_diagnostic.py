@@ -258,9 +258,11 @@ def evaluate_spanish_diagnostic(answers: dict[str, int]) -> dict:
 @never_cache
 @require_http_methods(["GET", "POST"])
 def spanish_diagnostic(request: HttpRequest) -> HttpResponse:
+    from polskiflow.study_mode import active_web_code
+
     if request.supabase_user is None:
         return redirect("login")
-    if getattr(request.supabase_user, "study_language", "pl") != "es":
+    if active_web_code(request) != "es":
         return redirect("diagnostic")
     lang = interface_language()
     copy = COPY.get(lang, COPY["ru"])
@@ -280,10 +282,16 @@ def spanish_diagnostic(request: HttpRequest) -> HttpResponse:
         else:
             raw_result = evaluate_spanish_diagnostic(selected)
             rec = raw_result["recommended_level"]
+            apply_label = {
+                "ru": f"Применить уровень {rec}",
+                "pl": f"Ustaw poziom {rec}",
+                "en": f"Use level {rec}",
+            }.get(lang, f"Применить уровень {rec}")
             result = {
                 **raw_result,
                 "title": copy["result_title"].format(level=rec),
                 "score_line": copy["score_line"].format(score=raw_result["score"], total=raw_result["total"]),
+                "apply_level_label": apply_label,
                 "open_level_label": copy["open_level"].format(level=rec),
                 "open_level_url": f"{reverse('learn-hub')}?level={rec}",
                 "details": [

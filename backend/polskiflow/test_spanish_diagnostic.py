@@ -74,6 +74,8 @@ class SpanishDiagnosticTests(TestCase):
             done = self.client.post(reverse("spanish-diagnostic"), payload)
             self.assertEqual(done.status_code, 200)
             self.assertContains(done, 'data-recommended-level="B2"')
+            self.assertContains(done, 'name="study_language" value="es"')
+            self.assertContains(done, 'name="level" value="B2"')
             self.assertContains(done, f'href="{reverse("learn-hub")}?level=B2"')
             self.assertContains(done, '<details class="study-answer spanish-diagnostic-review">')
             self.assertContains(done, '<summary>Review answers</summary>')
