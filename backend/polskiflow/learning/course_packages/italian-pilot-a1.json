@@ -3363,6 +3363,20 @@
                   "en": "Mini dialogue"
                 },
                 "lesson_id": "a2-clothes-sizes-reading"
+              },
+              {
+                "activity_id": "a2-clothes-sizes-text-reading",
+                "source_id": "a2-clothes-sizes-text-reading",
+                "kind": "reading",
+                "title": {
+                  "ru": "Примерка в магазине",
+                  "pl": "Przymierzanie w sklepie",
+                  "en": "Trying on clothes"
+                },
+                "audio": {
+                  "normal": "polskiflow/audio/italian/reading/a2-clothes-sizes-text-reading-normal.mp3",
+                  "slow": "polskiflow/audio/italian/reading/a2-clothes-sizes-text-reading-slow.mp3"
+                }
               }
             ],
             "goal": {
@@ -3437,6 +3451,20 @@
                   "en": "Mini dialogue"
                 },
                 "lesson_id": "a2-car-rental-reading"
+              },
+              {
+                "activity_id": "a2-car-rental-text-reading",
+                "source_id": "a2-car-rental-text-reading",
+                "kind": "reading",
+                "title": {
+                  "ru": "Получение машины в аэропорту",
+                  "pl": "Odbiór auta na lotnisku",
+                  "en": "Picking up a rental car"
+                },
+                "audio": {
+                  "normal": "polskiflow/audio/italian/reading/a2-car-rental-text-reading-normal.mp3",
+                  "slow": "polskiflow/audio/italian/reading/a2-car-rental-text-reading-slow.mp3"
+                }
               }
             ],
             "goal": {
@@ -4612,6 +4640,20 @@
                   "en": "Mini dialogue"
                 },
                 "lesson_id": "b1-quarterly-review-reading"
+              },
+              {
+                "activity_id": "b1-quarterly-review-text-reading",
+                "source_id": "b1-quarterly-review-text-reading",
+                "kind": "reading",
+                "title": {
+                  "ru": "Подготовка квартального отчёта",
+                  "pl": "Przygotowanie raportu kwartalnego",
+                  "en": "Preparing the quarterly review"
+                },
+                "audio": {
+                  "normal": "polskiflow/audio/italian/reading/b1-quarterly-review-text-reading-normal.mp3",
+                  "slow": "polskiflow/audio/italian/reading/b1-quarterly-review-text-reading-slow.mp3"
+                }
               }
             ],
             "goal": {
@@ -5787,6 +5829,20 @@
                   "en": "Mini dialogue"
                 },
                 "lesson_id": "b2-energy-efficiency-reading"
+              },
+              {
+                "activity_id": "b2-energy-efficiency-text-reading",
+                "source_id": "b2-energy-efficiency-text-reading",
+                "kind": "reading",
+                "title": {
+                  "ru": "Модернизация отопления",
+                  "pl": "Modernizacja ogrzewania",
+                  "en": "Upgrading building heating"
+                },
+                "audio": {
+                  "normal": "polskiflow/audio/italian/reading/b2-energy-efficiency-text-reading-normal.mp3",
+                  "slow": "polskiflow/audio/italian/reading/b2-energy-efficiency-text-reading-slow.mp3"
+                }
               }
             ],
             "goal": {
@@ -11033,6 +11089,88 @@
         "ru": "Например: I contatori intelligenti aiutano a ridurre gli sprechi.",
         "pl": "Na przykład: I contatori intelligenti aiutano a ridurre gli sprechi.",
         "en": "For example: I contatori intelligenti aiutano a ridurre gli sprechi."
+      }
+    },
+    "a2-clothes-sizes-text-reading": {
+      "paragraphs": [
+        "Giulia cerca un cappotto leggero per la primavera e chiede alla commessa se è disponibile in blu.",
+        "Dopo averlo provato nei camerini, sceglie la taglia media e conserva lo scontrino per sicurezza."
+      ],
+      "prompt": {
+        "ru": "Что Джулия сохраняет на всякий случай после покупки?",
+        "pl": "Co Giulia zachowuje na wszelki wypadek po zakupie?",
+        "en": "What does Giulia keep just in case after buying?"
+      },
+      "answers": [
+        "lo scontrino",
+        "scontrino"
+      ],
+      "explanation": {
+        "ru": "Чек: «lo scontrino».",
+        "pl": "Paragon: «lo scontrino».",
+        "en": "The receipt («lo scontrino»)."
+      }
+    },
+    "a2-car-rental-text-reading": {
+      "paragraphs": [
+        "Al banco del noleggio, Luca controlla subito che l'assicurazione completa sia inclusa nel contratto.",
+        "Prima di partire, fa due foto alla carrozzeria e segna l'orario esatto per il rientro con il pieno."
+      ],
+      "prompt": {
+        "ru": "Что Лука делает перед выездом, кроме проверки страховки?",
+        "pl": "Co Luca robi przed wyjazdem poza sprawdzeniem ubezpieczenia?",
+        "en": "What does Luca do before driving off besides checking insurance?"
+      },
+      "answers": [
+        "fa due foto",
+        "due foto",
+        "fa due foto alla carrozzeria"
+      ],
+      "explanation": {
+        "ru": "Делает два фото кузова: «fa due foto alla carrozzeria».",
+        "pl": "Robi dwa zdjęcia karoserii: «fa due foto alla carrozzeria».",
+        "en": "He takes two photos of the car body."
+      }
+    },
+    "b1-quarterly-review-text-reading": {
+      "paragraphs": [
+        "Prima della riunione trimestrale, il responsabile raccoglie i dati delle vendite e confronta i risultati con gli obiettivi di gennaio.",
+        "Presentare tre numeri chiave su una sola pagina aiuta tutto il team a decidere le priorità senza perdere tempo."
+      ],
+      "prompt": {
+        "ru": "На скольких страницах лучше показать три ключевых числа?",
+        "pl": "Na ilu stronach najlepiej pokazać trzy kluczowe liczby?",
+        "en": "On how many pages is it best to show three key numbers?"
+      },
+      "answers": [
+        "una sola pagina",
+        "una pagina",
+        "1"
+      ],
+      "explanation": {
+        "ru": "На одной странице: «una sola pagina».",
+        "pl": "Na jednej stronie: «una sola pagina».",
+        "en": "On a single page («una sola pagina»)."
+      }
+    },
+    "b2-energy-efficiency-text-reading": {
+      "paragraphs": [
+        "Ridurre gli sprechi energetici negli edifici pubblici parte spesso da interventi semplici come la sostituzione degli infissi e l'isolamento dei tetti.",
+        "Quando questi lavori sono affiancati da contatori intelligenti, i comuni possono monitorare i consumi in tempo reale e pianificare risparmi duraturi."
+      ],
+      "prompt": {
+        "ru": "Что позволяет муниципалитетам отслеживать расход в реальном времени?",
+        "pl": "Co pozwala gminom monitorować zużycie w czasie rzeczywistym?",
+        "en": "What lets municipalities monitor usage in real time?"
+      },
+      "answers": [
+        "contatori intelligenti",
+        "i contatori intelligenti"
+      ],
+      "explanation": {
+        "ru": "Умные счётчики: «contatori intelligenti».",
+        "pl": "Inteligentne liczniki: «contatori intelligenti».",
+        "en": "Smart meters («contatori intelligenti»)."
       }
     }
   },
