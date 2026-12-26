@@ -32,7 +32,7 @@
       <div class="weekly-review-summary">
         <article class="card insight-stat"><span>{% translate "Активных дней" %}</span><strong>{{ weekly_review.active_days|ui_text }}</strong><small>{% translate "из последних 7" %}</small></article>
         <article class="card insight-stat"><span>{% translate "Завершено" %}</span><strong>{{ weekly_review.completed_lessons|ui_text }}</strong><small>{% if weekly_review.completed_delta > 0 %}{% translate "на" %} {{ weekly_review.completed_delta|ui_text }} {% translate "больше прошлой недели" %}{% elif weekly_review.completed_delta < 0 %}{% translate "на" %} {{ weekly_review.completed_delta|stringformat:"d"|slice:"1:" }} {% translate "меньше прошлой недели" %}{% else %}{% translate "как на прошлой неделе" %}{% endif %}</small></article>
-        <article class="card insight-stat"><span>{% translate "Точность" %}</span><strong>{% if weekly_review.accuracy != None %}{{ weekly_review.accuracy|ui_text }}%{% else %}—{% endif %}</strong><small>{% translate "Проверяемые ответы" %}: {{ weekly_review.answer_count|ui_text }}</small></article>
+        <article class="card insight-stat"><span>{% translate "Точность" %}</span><strong>{% if weekly_review.accuracy != None %}{{ weekly_review.accuracy|ui_text }}%{% else %}—{% endif %}</strong><small>{% translate "Проверяемые ответы" %}: {{ weekly_review.answer_count|ui_text }}{% if weekly_review.answer_count and weekly_review.answer_count < 10 %} · {{ "предварительно"|ui_text }}{% endif %}</small></article>
       </div>
       <p class="muted">{% translate "Самооценка карточек" %}: {{ weekly_review.self_known|ui_text }} / {{ weekly_review.self_total|ui_text }} · {% translate "Не входит в точность ответов." %}</p>
       {% if weekly_review.has_results %}
@@ -60,7 +60,7 @@
     <section class="insights-summary" aria-label="{% translate "Итоги за 28 дней" %}">
       <article class="card insight-stat"><span>{% translate "Занятий" %}</span><strong>{{ insights.completed_28_days|ui_text }}</strong><small>{% translate "завершено за 28 дней" %}</small></article>
       <article class="card insight-stat"><span>{% translate "Активных дней" %}</span><strong>{{ insights.active_28_days|ui_text }}</strong><small>{% translate "из последних 28" %}</small></article>
-      <article class="card insight-stat"><span>{% translate "Точность" %}</span><strong>{% if insights.accuracy != None %}{{ insights.accuracy|ui_text }}%{% else %}—{% endif %}</strong><small>{% translate "Проверяемые ответы" %}: {{ insights.answer_count|ui_text }}</small></article>
+      <article class="card insight-stat"><span>{% translate "Точность" %}</span><strong>{% if insights.accuracy != None %}{{ insights.accuracy|ui_text }}%{% else %}—{% endif %}</strong><small>{% translate "Проверяемые ответы" %}: {{ insights.answer_count|ui_text }}{% if insights.answer_count and insights.answer_count < 10 %} · {{ "предварительно"|ui_text }}{% endif %}</small></article>
     </section>
     <section class="insights-grid">
       <article class="card activity-panel" aria-labelledby="activity-title">
@@ -73,7 +73,7 @@
     <section class="skill-breakdown" aria-labelledby="skill-breakdown-title">
       <div class="section-heading"><div><h2 id="skill-breakdown-title">{% translate "По типам практики" %} · {% translate "Последние 30 дней" %}</h2></div></div>
       <p class="muted">{% translate "Самооценка карточек" %}: {{ insights.self_known|ui_text }} / {{ insights.self_total|ui_text }} · {% translate "Не входит в точность ответов." %}</p>
-      {% if insights.breakdown %}<div class="skill-breakdown-list">{% for item in insights.breakdown %}<article class="card skill-breakdown-item"><div><strong>{{ item.label|ui_text }}</strong><small>{% translate "Проверяемые ответы" %}: {{ item.answers|ui_text }}</small></div><div class="skill-meter" role="progressbar" aria-label="{{ item.label|ui_text }}: {{ item.accuracy|ui_text }}%" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ item.accuracy }}"><span style="--value: {{ item.accuracy }}%"></span></div><strong>{{ item.accuracy|ui_text }}%</strong></article>{% endfor %}</div>{% else %}<p class="card muted">{% translate "Заверши несколько уроков, чтобы увидеть распределение результатов." %}</p>{% endif %}
+      {% if insights.breakdown %}<div class="skill-breakdown-list">{% for item in insights.breakdown %}<article class="card skill-breakdown-item"><div><strong>{{ item.label|ui_text }}</strong><small>{% translate "Проверяемые ответы" %}: {{ item.answers|ui_text }}{% if item.answers and item.answers < 10 %} · {{ "предварительно"|ui_text }}{% endif %}</small></div><div class="skill-meter" role="progressbar" aria-label="{{ item.label|ui_text }}: {{ item.accuracy|ui_text }}%" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ item.accuracy }}"><span style="--value: {{ item.accuracy }}%"></span></div><strong>{{ item.accuracy|ui_text }}%</strong></article>{% endfor %}</div>{% else %}<p class="card muted">{% translate "Заверши несколько уроков, чтобы увидеть распределение результатов." %}</p>{% endif %}
     </section>
   {% else %}
     <p class="data-notice">{% if LANGUAGE_CODE == "en" %}Analytics is temporarily unavailable.{% elif LANGUAGE_CODE == "pl" %}Statystyki są chwilowo niedostępne.{% else %}Аналитика временно недоступна.{% endif %}</p>

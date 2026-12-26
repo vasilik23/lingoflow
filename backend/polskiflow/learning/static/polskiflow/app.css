@@ -601,7 +601,7 @@ p { line-height: 1.65; }
 .reading-paper p { max-width: 66ch; margin: 0 auto 1.1em; font-family: inherit; font-size: clamp(1.075rem, 2.3vw, 1.22rem); line-height: 1.78; overflow-wrap: anywhere; }
 .reading-paper p:last-child { margin-bottom: 0; }
 .reader-word { display: inline; width: auto; min-height: 0; margin: 0; padding: .03rem .08rem; border: 0; border-bottom: 1px solid color-mix(in srgb, var(--primary) 45%, transparent); border-radius: .2rem; background: transparent; color: inherit; font-family: inherit; font-size: inherit; font-weight: inherit; line-height: inherit; }
-.reader-word:hover, .reader-word.selected { background: var(--primary-soft); color: var(--primary-dark); }
+.reader-word:hover, .reader-word.selected { background: var(--primary-soft); color: var(--text); outline: 1.5px solid var(--primary); }
 .word-panel { align-self: start; padding: 1.2rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); box-shadow: var(--shadow); }
 .word-panel-placeholder { padding: 1.1rem .5rem; color: var(--muted); text-align: center; }
 .word-panel-placeholder > span { display: grid; place-items: center; margin-bottom: .8rem; color: var(--primary); }
@@ -1931,6 +1931,12 @@ section.run-review > h2, .run-review-source > h2 { font-size: 1.1rem; }
 }
 .app-toolbar .study-title { white-space: normal; overflow: visible; overflow-wrap: anywhere; }
 .toolbar-actions { position: relative; z-index: 25; display: flex; flex: none; align-items: center; padding: 2px; gap: 1px; }
+.app-toolbar .toolbar-course-pill {
+  display: inline-flex; align-items: center; min-height: 34px; margin: 0 2px 0 4px; padding: 0 .6rem;
+  border-radius: 999px; font-size: .78rem; font-weight: 700; letter-spacing: .02em;
+  color: var(--primary-dark); background: var(--primary-soft); text-decoration: none; white-space: nowrap;
+}
+.app-toolbar .toolbar-course-pill:hover { filter: brightness(.97); }
 .toolbar-actions::before {
   content: ""; position: absolute; z-index: -1; inset: 0; pointer-events: none;
   border: 1px solid var(--chrome-edge); border-radius: var(--button-radius);
@@ -3319,6 +3325,7 @@ section.run-review > h2, .run-review-source > h2 { font-size: 1.1rem; }
 @media (max-width: 759px) {
   .auth-hero { display: none; }
   .auth-entry-page .auth-shell { padding: 1.15rem; }
+  main, .app-shell { padding-bottom: calc(6.5rem + env(safe-area-inset-bottom)); }
 }
 @media (min-width: 760px) {
   .auth-split { grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); }

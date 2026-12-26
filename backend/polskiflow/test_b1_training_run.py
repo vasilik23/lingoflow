@@ -62,7 +62,7 @@ class B1TrainingRunTests(TestCase):
     def test_next_step_uses_skipped_part_or_daily_plan_without_inventing_grade(self):
         from polskiflow.domain.b1_run_review import run_next_step
         self.assertEqual(run_next_step([{'id': 'speaking', 'status': 'skipped'}])['href'],
-                         '/interaction/#speaking-practice')
+                         '/interaction/?level=B1#speaking-practice')
         successful = [{'id': 'grammar', 'status': 'scored', 'percent': 100},
                       {'id': 'writing', 'status': 'self_review'},
                       {'id': 'speaking', 'status': 'self_review'}]

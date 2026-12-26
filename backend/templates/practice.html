@@ -14,7 +14,7 @@
   </section>{% endif %}
 
   <nav class="practice-quick-links" aria-label="{% translate 'Тренажёры' %}">
-      <a class="practice-tile" href="{% url 'reading-library' %}">
+      <a class="practice-tile" href="{% url 'reading-library' %}?from=practice">
         <span class="practice-tile-icon" aria-hidden="true">{% include 'components/icon.html' with name='reading' %}</span>
         <strong>{% translate "Чтение" %}</strong>
         <span class="practice-tile-direction" aria-hidden="true">{% include 'components/icon.html' with name='chevron' %}</span>

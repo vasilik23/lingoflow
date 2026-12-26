@@ -261,7 +261,7 @@ _PRICING_COPY = {
         "free_price": "0 €",
         "free_items": (
             "Дневной план «Сегодня» и прогресс",
-            "Курсы PL (A1–C2), ES (A1–B2), IT (A1)",
+            "Курсы PL (A1–C2), ES, EN и IT (A1–B2)",
             "Чтение с озвучкой, словарь и карточки",
             "Интервальное повторение и работа над ошибками",
         ),
@@ -286,7 +286,7 @@ _PRICING_COPY = {
         "free_price": "0 €",
         "free_items": (
             "Plan dnia «Dzisiaj» i postępy",
-            "Kursy PL (A1–C2), ES (A1–B2), IT (A1)",
+            "Kursy PL (A1–C2), ES, EN i IT (A1–B2)",
             "Czytanie z lektorem, słownik i fiszki",
             "Powtórki interwałowe i praca nad błędami",
         ),
@@ -311,7 +311,7 @@ _PRICING_COPY = {
         "free_price": "€0",
         "free_items": (
             "Daily «Today» plan and progress tracking",
-            "PL (A1–C2), ES (A1–B2), and IT (A1) courses",
+            "PL (A1–C2), ES, EN, and IT (A1–B2) courses",
             "Audio reading, personal dictionary, and flashcards",
             "Spaced review and mistake practice",
         ),

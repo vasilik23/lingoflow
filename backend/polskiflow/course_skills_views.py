@@ -51,14 +51,19 @@ def course_skills(request: HttpRequest) -> HttpResponse:
             "attempted": attempted,
             "href": reverse("lesson", args=[grammar_lesson["id"]]),
         })
-        if len(skills) >= 6:
-            break
     attempted_skills = [item for item in skills if item["attempted"]]
     weakest_skill = (
         min(attempted_skills, key=lambda item: item["percent"])
         if attempted_skills
         else (skills[0] if skills else None)
     )
+    weakest_reason = ""
+    if weakest_skill:
+        weakest_reason = (
+            f"Точность {weakest_skill['percent']}% в уровне {selected_level}"
+            if weakest_skill["attempted"]
+            else f"Нет данных по уровню {selected_level} — начни с этого навыка"
+        )
     return render(
         request,
         "course_skills.html",
@@ -66,5 +71,6 @@ def course_skills(request: HttpRequest) -> HttpResponse:
             "selected_level": selected_level,
             "skills": skills,
             "weakest_skill": weakest_skill,
+            "weakest_reason": weakest_reason,
         },
     )
