@@ -3472,6 +3472,154 @@
               "pl": "Sprawdzić ubezpieczenie, paliwo i godzinę zwrotu auta.",
               "en": "Check insurance, fuel policy, and return time."
             }
+          },
+          {
+            "id": "a2-pet-care",
+            "title": {
+              "ru": "Ветеринар и питомец (A2)",
+              "pl": "Weterynarz i pupil (A2)",
+              "en": "Vet and pet care (A2)"
+            },
+            "activities": [
+              {
+                "activity_id": "a2-pet-care-reading",
+                "source_id": "a2-pet-care-reading",
+                "kind": "lesson",
+                "title": {
+                  "ru": "Ключевая фраза: Ветеринар и питомец (A2)",
+                  "pl": "Kluczowy zwrot: Weterynarz i pupil (A2)",
+                  "en": "Key phrase: Vet and pet care (A2)"
+                },
+                "mode": "quiz"
+              },
+              {
+                "activity_id": "a2-pet-care-listening",
+                "source_id": "a2-pet-care-listening",
+                "kind": "listening_gap",
+                "title": {
+                  "ru": "Аудирование: впиши слово",
+                  "pl": "Słuchanie: wpisz słowo",
+                  "en": "Listening: type the word"
+                },
+                "lesson_id": "a2-pet-care-reading",
+                "audio": {
+                  "normal": "polskiflow/audio/italian/a2/a2-pet-care-normal.mp3",
+                  "slow": "polskiflow/audio/italian/a2/a2-pet-care-slow.mp3"
+                }
+              },
+              {
+                "activity_id": "a2-pet-care-phrase",
+                "source_id": "a2-pet-care-phrase",
+                "kind": "phrase_builder",
+                "title": {
+                  "ru": "Собери фразу",
+                  "pl": "Ułóż zdanie",
+                  "en": "Build the sentence"
+                },
+                "lesson_id": "a2-pet-care-reading"
+              },
+              {
+                "activity_id": "a2-pet-care-writing",
+                "source_id": "a2-pet-care-writing",
+                "kind": "lesson",
+                "title": {
+                  "ru": "Письменный ответ",
+                  "pl": "Odpowiedź pisemna",
+                  "en": "Written response"
+                },
+                "mode": "quiz"
+              },
+              {
+                "activity_id": "a2-pet-care-dialogue",
+                "source_id": "a2-pet-care-dialogue",
+                "kind": "roleplay",
+                "title": {
+                  "ru": "Мини-диалог",
+                  "pl": "Mini-dialog",
+                  "en": "Mini dialogue"
+                },
+                "lesson_id": "a2-pet-care-reading"
+              }
+            ],
+            "goal": {
+              "ru": "Записать питомца на осмотр и уточнить кормление.",
+              "pl": "Umówić pupila na wizytę i zapytać o karmienie.",
+              "en": "Book a vet check-up and ask about feeding."
+            }
+          },
+          {
+            "id": "a2-local-events",
+            "title": {
+              "ru": "Концерт и выставка (A2)",
+              "pl": "Koncert i wystawa (A2)",
+              "en": "Concert and exhibition (A2)"
+            },
+            "activities": [
+              {
+                "activity_id": "a2-local-events-reading",
+                "source_id": "a2-local-events-reading",
+                "kind": "lesson",
+                "title": {
+                  "ru": "Ключевая фраза: Концерт и выставка (A2)",
+                  "pl": "Kluczowy zwrot: Koncert i wystawa (A2)",
+                  "en": "Key phrase: Concert and exhibition (A2)"
+                },
+                "mode": "quiz"
+              },
+              {
+                "activity_id": "a2-local-events-listening",
+                "source_id": "a2-local-events-listening",
+                "kind": "listening_gap",
+                "title": {
+                  "ru": "Аудирование: впиши слово",
+                  "pl": "Słuchanie: wpisz słowo",
+                  "en": "Listening: type the word"
+                },
+                "lesson_id": "a2-local-events-reading",
+                "audio": {
+                  "normal": "polskiflow/audio/italian/a2/a2-local-events-normal.mp3",
+                  "slow": "polskiflow/audio/italian/a2/a2-local-events-slow.mp3"
+                }
+              },
+              {
+                "activity_id": "a2-local-events-phrase",
+                "source_id": "a2-local-events-phrase",
+                "kind": "phrase_builder",
+                "title": {
+                  "ru": "Собери фразу",
+                  "pl": "Ułóż zdanie",
+                  "en": "Build the sentence"
+                },
+                "lesson_id": "a2-local-events-reading"
+              },
+              {
+                "activity_id": "a2-local-events-writing",
+                "source_id": "a2-local-events-writing",
+                "kind": "lesson",
+                "title": {
+                  "ru": "Письменный ответ",
+                  "pl": "Odpowiedź pisemna",
+                  "en": "Written response"
+                },
+                "mode": "quiz"
+              },
+              {
+                "activity_id": "a2-local-events-dialogue",
+                "source_id": "a2-local-events-dialogue",
+                "kind": "roleplay",
+                "title": {
+                  "ru": "Мини-диалог",
+                  "pl": "Mini-dialog",
+                  "en": "Mini dialogue"
+                },
+                "lesson_id": "a2-local-events-reading"
+              }
+            ],
+            "goal": {
+              "ru": "Купить билеты на мероприятие и уточнить вход.",
+              "pl": "Kupić bilety na wydarzenie i zapytać o wejście.",
+              "en": "Buy event tickets and check entrance details."
+            }
           }
         ]
       },
@@ -4660,6 +4808,80 @@
               "ru": "Подвести итоги квартала и наметить цели на следующий.",
               "pl": "Podsumować kwartał i ustalić cele na kolejny.",
               "en": "Summarise quarterly results and set next goals."
+            }
+          },
+          {
+            "id": "b1-vendor-negotiation",
+            "title": {
+              "ru": "Переговоры с подрядчиком (B1)",
+              "pl": "Negocjacje z dostawcą (B1)",
+              "en": "Vendor negotiation (B1)"
+            },
+            "activities": [
+              {
+                "activity_id": "b1-vendor-negotiation-reading",
+                "source_id": "b1-vendor-negotiation-reading",
+                "kind": "lesson",
+                "title": {
+                  "ru": "Ключевая фраза: Переговоры с подрядчиком (B1)",
+                  "pl": "Kluczowy zwrot: Negocjacje z dostawcą (B1)",
+                  "en": "Key phrase: Vendor negotiation (B1)"
+                },
+                "mode": "quiz"
+              },
+              {
+                "activity_id": "b1-vendor-negotiation-listening",
+                "source_id": "b1-vendor-negotiation-listening",
+                "kind": "listening_gap",
+                "title": {
+                  "ru": "Аудирование: впиши слово",
+                  "pl": "Słuchanie: wpisz słowo",
+                  "en": "Listening: type the word"
+                },
+                "lesson_id": "b1-vendor-negotiation-reading",
+                "audio": {
+                  "normal": "polskiflow/audio/italian/b1/b1-vendor-negotiation-normal.mp3",
+                  "slow": "polskiflow/audio/italian/b1/b1-vendor-negotiation-slow.mp3"
+                }
+              },
+              {
+                "activity_id": "b1-vendor-negotiation-phrase",
+                "source_id": "b1-vendor-negotiation-phrase",
+                "kind": "phrase_builder",
+                "title": {
+                  "ru": "Собери фразу",
+                  "pl": "Ułóż zdanie",
+                  "en": "Build the sentence"
+                },
+                "lesson_id": "b1-vendor-negotiation-reading"
+              },
+              {
+                "activity_id": "b1-vendor-negotiation-writing",
+                "source_id": "b1-vendor-negotiation-writing",
+                "kind": "lesson",
+                "title": {
+                  "ru": "Письменный ответ",
+                  "pl": "Odpowiedź pisemna",
+                  "en": "Written response"
+                },
+                "mode": "quiz"
+              },
+              {
+                "activity_id": "b1-vendor-negotiation-dialogue",
+                "source_id": "b1-vendor-negotiation-dialogue",
+                "kind": "roleplay",
+                "title": {
+                  "ru": "Мини-диалог",
+                  "pl": "Mini-dialog",
+                  "en": "Mini dialogue"
+                },
+                "lesson_id": "b1-vendor-negotiation-reading"
+              }
+            ],
+            "goal": {
+              "ru": "Согласовать сроки поставки и условия гарантии.",
+              "pl": "Ustalić terminy dostawy i warunki gwarancji.",
+              "en": "Align on delivery timelines and warranty terms."
             }
           }
         ]
@@ -5850,6 +6072,80 @@
               "pl": "Ocenić modernizację budynków i redukcję zużycia energii.",
               "en": "Assess building upgrades and energy savings."
             }
+          },
+          {
+            "id": "b2-cloud-migration",
+            "title": {
+              "ru": "Миграция в облако (B2)",
+              "pl": "Migracja do chmury (B2)",
+              "en": "Cloud migration (B2)"
+            },
+            "activities": [
+              {
+                "activity_id": "b2-cloud-migration-reading",
+                "source_id": "b2-cloud-migration-reading",
+                "kind": "lesson",
+                "title": {
+                  "ru": "Ключевая фраза: Миграция в облако (B2)",
+                  "pl": "Kluczowy zwrot: Migracja do chmury (B2)",
+                  "en": "Key phrase: Cloud migration (B2)"
+                },
+                "mode": "quiz"
+              },
+              {
+                "activity_id": "b2-cloud-migration-listening",
+                "source_id": "b2-cloud-migration-listening",
+                "kind": "listening_gap",
+                "title": {
+                  "ru": "Аудирование: впиши слово",
+                  "pl": "Słuchanie: wpisz słowo",
+                  "en": "Listening: type the word"
+                },
+                "lesson_id": "b2-cloud-migration-reading",
+                "audio": {
+                  "normal": "polskiflow/audio/italian/b2/b2-cloud-migration-normal.mp3",
+                  "slow": "polskiflow/audio/italian/b2/b2-cloud-migration-slow.mp3"
+                }
+              },
+              {
+                "activity_id": "b2-cloud-migration-phrase",
+                "source_id": "b2-cloud-migration-phrase",
+                "kind": "phrase_builder",
+                "title": {
+                  "ru": "Собери фразу",
+                  "pl": "Ułóż zdanie",
+                  "en": "Build the sentence"
+                },
+                "lesson_id": "b2-cloud-migration-reading"
+              },
+              {
+                "activity_id": "b2-cloud-migration-writing",
+                "source_id": "b2-cloud-migration-writing",
+                "kind": "lesson",
+                "title": {
+                  "ru": "Письменный ответ",
+                  "pl": "Odpowiedź pisemna",
+                  "en": "Written response"
+                },
+                "mode": "quiz"
+              },
+              {
+                "activity_id": "b2-cloud-migration-dialogue",
+                "source_id": "b2-cloud-migration-dialogue",
+                "kind": "roleplay",
+                "title": {
+                  "ru": "Мини-диалог",
+                  "pl": "Mini-dialog",
+                  "en": "Mini dialogue"
+                },
+                "lesson_id": "b2-cloud-migration-reading"
+              }
+            ],
+            "goal": {
+              "ru": "Спланировать поэтапный перенос сервисов без простоя.",
+              "pl": "Zaplanować etapowe przeniesienie usług bez przestojów.",
+              "en": "Plan phased service migration with zero downtime."
+            }
           }
         ]
       }
@@ -6464,6 +6760,78 @@
         "ru": "«Ripaga l’investimento nel medio periodo» — точная экономическая формула.",
         "pl": "«Ripaga l’investimento nel medio periodo» to trafny argument.",
         "en": "“Ripaga l’investimento nel medio periodo” is precise."
+      }
+    },
+    "a2-pet-care-reading": {
+      "prompt": {
+        "ru": "Как спросить, когда нужна следующая прививка?",
+        "pl": "Jak zapytać o termin kolejnego szczepienia?",
+        "en": "How do you ask when the next vaccination is due?"
+      },
+      "options": [
+        "Quando deve fare il prossimo vaccino?",
+        "Dove sta vaccino?",
+        "Quanto costa cane?"
+      ],
+      "correct_index": 0,
+      "explanation": {
+        "ru": "«Fare il vaccino» — естественная форма для прививки.",
+        "pl": "«Fare il vaccino» to naturalny zwrot.",
+        "en": "“Fare il vaccino” is natural Italian."
+      }
+    },
+    "a2-local-events-reading": {
+      "prompt": {
+        "ru": "Как спросить, во сколько открывается вход?",
+        "pl": "Jak zapytać, o której otwierają wejście?",
+        "en": "How do you ask when doors open?"
+      },
+      "options": [
+        "A che ora aprono le porte?",
+        "Dove sta porta?",
+        "Quando finisce tutto?"
+      ],
+      "correct_index": 0,
+      "explanation": {
+        "ru": "«A che ora aprono...» — точный вопрос про время.",
+        "pl": "«A che ora aprono...» to precyzyjne pytanie.",
+        "en": "“A che ora aprono le porte?” is clear."
+      }
+    },
+    "b1-vendor-negotiation-reading": {
+      "prompt": {
+        "ru": "Как вежливо предложить скидку при годовом контракте?",
+        "pl": "Jak uprzejmie zapytać o rabat przy umowie rocznej?",
+        "en": "How do you ask for a discount on an annual contract?"
+      },
+      "options": [
+        "Possiamo ottenere uno sconto con un contratto annuale?",
+        "Fate prezzo basso subito.",
+        "Non paghiamo tutto."
+      ],
+      "correct_index": 0,
+      "explanation": {
+        "ru": "«Ottenere uno sconto» — стандартная деловая формула.",
+        "pl": "«Ottenere uno sconto» to profesjonalny zwrot.",
+        "en": "“Ottenere uno sconto” is clear business Italian."
+      }
+    },
+    "b2-cloud-migration-reading": {
+      "prompt": {
+        "ru": "Как обосновать необходимость плана отката перед релизом?",
+        "pl": "Jak uzasadnić potrzebę planu wycofania przed wdrożeniem?",
+        "en": "How do you justify a rollback plan before launch?"
+      },
+      "options": [
+        "Una procedura di ripristino rapida protegge la continuità operativa.",
+        "Non ci saranno mai errori.",
+        "Spegniamo tutto per due giorni."
+      ],
+      "correct_index": 0,
+      "explanation": {
+        "ru": "«Continuità operativa» — точный термин для бесперебойной работы.",
+        "pl": "«Continuità operativa» oznacza ciągłość działania.",
+        "en": "“Continuità operativa” expresses business continuity accurately."
       }
     }
   },
@@ -11172,6 +11540,166 @@
         "pl": "Inteligentne liczniki: «contatori intelligenti».",
         "en": "Smart meters («contatori intelligenti»)."
       }
+    },
+    "a2-pet-care-listening": {
+      "prompt": {
+        "ru": "Послушай и впиши пропущенное слово.",
+        "pl": "Posłuchaj i wpisz brakujące słowo.",
+        "en": "Listen and type the missing word."
+      },
+      "gap": [
+        "Vorrei prenotare una ",
+        " per il mio cane."
+      ],
+      "answers": [
+        "visita"
+      ],
+      "retry": {
+        "ru": "Попробуй медленную запись.",
+        "pl": "Spróbuj wolniejszego nagrania.",
+        "en": "Try the slower recording."
+      },
+      "explanation": {
+        "ru": "Vorrei prenotare una visita per il mio cane.",
+        "pl": "Vorrei prenotare una visita per il mio cane.",
+        "en": "Vorrei prenotare una visita per il mio cane."
+      }
+    },
+    "a2-pet-care-writing": {
+      "prompt": {
+        "ru": "Напиши по-итальянски: «Кот чувствует себя хорошо».",
+        "pl": "Napisz po włosku: «Kot czuje się dobrze».",
+        "en": "Write in Italian: “The cat feels well.”"
+      },
+      "answers": [
+        "Il gatto sta bene.",
+        "Il gatto si sente bene."
+      ],
+      "explanation": {
+        "ru": "Например: Il gatto sta bene.",
+        "pl": "Na przykład: Il gatto sta bene.",
+        "en": "For example: Il gatto sta bene."
+      }
+    },
+    "a2-local-events-listening": {
+      "prompt": {
+        "ru": "Послушай и впиши пропущенное слово.",
+        "pl": "Posłuchaj i wpisz brakujące słowo.",
+        "en": "Listen and type the missing word."
+      },
+      "gap": [
+        "Ci sono ancora due ",
+        " per il concerto di sabato?"
+      ],
+      "answers": [
+        "posti"
+      ],
+      "retry": {
+        "ru": "Попробуй медленную запись.",
+        "pl": "Spróbuj wolniejszego nagrania.",
+        "en": "Try the slower recording."
+      },
+      "explanation": {
+        "ru": "Ci sono ancora due posti per il concerto di sabato?",
+        "pl": "Ci sono ancora due posti per il concerto di sabato?",
+        "en": "Ci sono ancora due posti per il concerto di sabato?"
+      }
+    },
+    "a2-local-events-writing": {
+      "prompt": {
+        "ru": "Напиши по-итальянски: «Выставка открыта до восьми».",
+        "pl": "Napisz po włosku: «Wystawa jest otwarta do ósmej».",
+        "en": "Write in Italian: “The exhibition is open until eight.”"
+      },
+      "answers": [
+        "La mostra è aperta fino alle otto.",
+        "La mostra resta aperta fino alle otto."
+      ],
+      "explanation": {
+        "ru": "Например: La mostra è aperta fino alle otto.",
+        "pl": "Na przykład: La mostra è aperta fino alle otto.",
+        "en": "For example: La mostra è aperta fino alle otto."
+      }
+    },
+    "b1-vendor-negotiation-listening": {
+      "prompt": {
+        "ru": "Послушай и впиши пропущенное слово.",
+        "pl": "Posłuchaj i wpisz brakujące słowo.",
+        "en": "Listen and type the missing word."
+      },
+      "gap": [
+        "Chiediamo una ",
+        " scritta di ventiquattro mesi."
+      ],
+      "answers": [
+        "garanzia"
+      ],
+      "retry": {
+        "ru": "Попробуй медленную запись.",
+        "pl": "Spróbuj wolniejszego nagrania.",
+        "en": "Try the slower recording."
+      },
+      "explanation": {
+        "ru": "Chiediamo una garanzia scritta di ventiquattro mesi.",
+        "pl": "Chiediamo una garanzia scritta di ventiquattro mesi.",
+        "en": "Chiediamo una garanzia scritta di ventiquattro mesi."
+      }
+    },
+    "b1-vendor-negotiation-writing": {
+      "prompt": {
+        "ru": "Напиши по-итальянски: «Условия оплаты должны быть ясными».",
+        "pl": "Napisz po włosku: «Warunki płatności muszą być jasne».",
+        "en": "Write in Italian: “Payment terms must be clear.”"
+      },
+      "answers": [
+        "Le condizioni di pagamento devono essere chiare.",
+        "I termini di pagamento devono essere chiari."
+      ],
+      "explanation": {
+        "ru": "Например: Le condizioni di pagamento devono essere chiare.",
+        "pl": "Na przykład: Le condizioni di pagamento devono essere chiare.",
+        "en": "For example: Le condizioni di pagamento devono essere chiare."
+      }
+    },
+    "b2-cloud-migration-listening": {
+      "prompt": {
+        "ru": "Послушай и впиши пропущенное слово.",
+        "pl": "Posłuchaj i wpisz brakujące słowo.",
+        "en": "Listen and type the missing word."
+      },
+      "gap": [
+        "La ",
+        " graduale evita interruzioni per gli utenti."
+      ],
+      "answers": [
+        "migrazione"
+      ],
+      "retry": {
+        "ru": "Попробуй медленную запись.",
+        "pl": "Spróbuj wolniejszego nagrania.",
+        "en": "Try the slower recording."
+      },
+      "explanation": {
+        "ru": "La migrazione graduale evita interruzioni per gli utenti.",
+        "pl": "La migrazione graduale evita interruzioni per gli utenti.",
+        "en": "La migrazione graduale evita interruzioni per gli utenti."
+      }
+    },
+    "b2-cloud-migration-writing": {
+      "prompt": {
+        "ru": "Напиши по-итальянски: «Резервные копии проверяются перед каждым этапом».",
+        "pl": "Napisz po włosku: «Kopie zapasowe są sprawdzane przed każdym etapem».",
+        "en": "Write in Italian: “Backups are verified before every phase.”"
+      },
+      "answers": [
+        "I backup vengono verificati prima di ogni fase.",
+        "Le copie di sicurezza vengono verificate prima di ogni fase."
+      ],
+      "explanation": {
+        "ru": "Например: I backup vengono verificati prima di ogni fase.",
+        "pl": "Na przykład: I backup vengono verificati prima di ogni fase.",
+        "en": "For example: I backup vengono verificati prima di ogni fase."
+      }
     }
   },
   "web_order": {
@@ -13361,6 +13889,114 @@
         "ru": "Начни с: Monitoriamo",
         "pl": "Zacznij od: Monitoriamo",
         "en": "Start with: Monitoriamo"
+      },
+      "explanation": {
+        "ru": "Верный порядок слов.",
+        "pl": "Poprawny szyk zdania.",
+        "en": "Correct word order."
+      }
+    },
+    "a2-pet-care-phrase": {
+      "prompt": {
+        "ru": "Собери фразу по порядку.",
+        "pl": "Ułóż zdanie po kolei.",
+        "en": "Put the sentence in order."
+      },
+      "parts": [
+        "il libretto",
+        "Ho portato",
+        "sanitario."
+      ],
+      "order": [
+        1,
+        0,
+        2
+      ],
+      "retry": {
+        "ru": "Начни с: Ho portato",
+        "pl": "Zacznij od: Ho portato",
+        "en": "Start with: Ho portato"
+      },
+      "explanation": {
+        "ru": "Верный порядок слов.",
+        "pl": "Poprawny szyk zdania.",
+        "en": "Correct word order."
+      }
+    },
+    "a2-local-events-phrase": {
+      "prompt": {
+        "ru": "Собери фразу по порядку.",
+        "pl": "Ułóż zdanie po kolei.",
+        "en": "Put the sentence in order."
+      },
+      "parts": [
+        "i biglietti",
+        "Abbiamo comprato",
+        "sul telefono."
+      ],
+      "order": [
+        1,
+        0,
+        2
+      ],
+      "retry": {
+        "ru": "Начни с: Abbiamo comprato",
+        "pl": "Zacznij od: Abbiamo comprato",
+        "en": "Start with: Abbiamo comprato"
+      },
+      "explanation": {
+        "ru": "Верный порядок слов.",
+        "pl": "Poprawny szyk zdania.",
+        "en": "Correct word order."
+      }
+    },
+    "b1-vendor-negotiation-phrase": {
+      "prompt": {
+        "ru": "Собери фразу по порядку.",
+        "pl": "Ułóż zdanie po kolei.",
+        "en": "Put the sentence in order."
+      },
+      "parts": [
+        "i tempi di consegna",
+        "Dobbiamo confermare",
+        "entro lunedì."
+      ],
+      "order": [
+        1,
+        0,
+        2
+      ],
+      "retry": {
+        "ru": "Начни с: Dobbiamo confermare",
+        "pl": "Zacznij od: Dobbiamo confermare",
+        "en": "Start with: Dobbiamo confermare"
+      },
+      "explanation": {
+        "ru": "Верный порядок слов.",
+        "pl": "Poprawny szyk zdania.",
+        "en": "Correct word order."
+      }
+    },
+    "b2-cloud-migration-phrase": {
+      "prompt": {
+        "ru": "Собери фразу по порядку.",
+        "pl": "Ułóż zdanie po kolei.",
+        "en": "Put the sentence in order."
+      },
+      "parts": [
+        "i dati critici",
+        "Sposteremo prima",
+        "in ambiente di test."
+      ],
+      "order": [
+        1,
+        0,
+        2
+      ],
+      "retry": {
+        "ru": "Начни с: Sposteremo prima",
+        "pl": "Zacznij od: Sposteremo prima",
+        "en": "Start with: Sposteremo prima"
       },
       "explanation": {
         "ru": "Верный порядок слов.",
@@ -18252,6 +18888,234 @@
           "ru": "Попробуй: Il risparmio in bolletta ripaga l’investimento nel medio periodo. -> Monitoriamo i consumi in tempo reale.",
           "pl": "Spróbuj: Il risparmio in bolletta ripaga l’investimento nel medio periodo. -> Monitoriamo i consumi in tempo reale.",
           "en": "Try: Il risparmio in bolletta ripaga l’investimento nel medio periodo. -> Monitoriamo i consumi in tempo reale."
+        },
+        "success": {
+          "ru": "Отличный диалог!",
+          "pl": "Świetny dialog!",
+          "en": "Great dialogue!"
+        }
+      }
+    },
+    "a2-pet-care-dialogue": {
+      "prompt": {
+        "ru": "Выбери подходящие реплики в диалоге.",
+        "pl": "Wybierz odpowiednie odpowiedzi w dialogu.",
+        "en": "Choose the right replies in the dialogue."
+      },
+      "nodes": {
+        "start": {
+          "line": "Buongiorno! Come sta il Suo cucciolo oggi?",
+          "choices": [
+            {
+              "label": "Quando deve fare il prossimo vaccino?",
+              "target": "followup"
+            },
+            {
+              "label": "Arrivederci.",
+              "target": "miss"
+            }
+          ]
+        },
+        "followup": {
+          "line": "Tra sei mesi, lo annotiamo subito.",
+          "choices": [
+            {
+              "label": "Ho portato il libretto sanitario.",
+              "target": "done"
+            },
+            {
+              "label": "Non importa.",
+              "target": "miss"
+            }
+          ]
+        },
+        "miss": {
+          "line": "Mi scusi, può ripetere?",
+          "choices": [],
+          "result": "miss"
+        },
+        "done": {
+          "line": "Perfetto, lo aggiorno adesso!",
+          "choices": [],
+          "result": "success"
+        }
+      },
+      "results": {
+        "miss": {
+          "ru": "Попробуй: Quando deve fare il prossimo vaccino? -> Ho portato il libretto sanitario.",
+          "pl": "Spróbuj: Quando deve fare il prossimo vaccino? -> Ho portato il libretto sanitario.",
+          "en": "Try: Quando deve fare il prossimo vaccino? -> Ho portato il libretto sanitario."
+        },
+        "success": {
+          "ru": "Отличный диалог!",
+          "pl": "Świetny dialog!",
+          "en": "Great dialogue!"
+        }
+      }
+    },
+    "a2-local-events-dialogue": {
+      "prompt": {
+        "ru": "Выбери подходящие реплики в диалоге.",
+        "pl": "Wybierz odpowiednie odpowiedzi w dialogu.",
+        "en": "Choose the right replies in the dialogue."
+      },
+      "nodes": {
+        "start": {
+          "line": "Benvenuti al teatro! Avete già i biglietti?",
+          "choices": [
+            {
+              "label": "Abbiamo comprato i biglietti sul telefono.",
+              "target": "followup"
+            },
+            {
+              "label": "Ciao.",
+              "target": "miss"
+            }
+          ]
+        },
+        "followup": {
+          "line": "Perfetto, il codice QR è valido.",
+          "choices": [
+            {
+              "label": "A che ora aprono le porte?",
+              "target": "done"
+            },
+            {
+              "label": "Non lo so.",
+              "target": "miss"
+            }
+          ]
+        },
+        "miss": {
+          "line": "Può ripetere, per favore?",
+          "choices": [],
+          "result": "miss"
+        },
+        "done": {
+          "line": "Alle diciannove e trenta, buona serata!",
+          "choices": [],
+          "result": "success"
+        }
+      },
+      "results": {
+        "miss": {
+          "ru": "Попробуй: Abbiamo comprato i biglietti sul telefono. -> A che ora aprono le porte?",
+          "pl": "Spróbuj: Abbiamo comprato i biglietti sul telefono. -> A che ora aprono le porte?",
+          "en": "Try: Abbiamo comprato i biglietti sul telefono. -> A che ora aprono le porte?"
+        },
+        "success": {
+          "ru": "Отличный диалог!",
+          "pl": "Świetny dialog!",
+          "en": "Great dialogue!"
+        }
+      }
+    },
+    "b1-vendor-negotiation-dialogue": {
+      "prompt": {
+        "ru": "Выбери подходящие реплики в диалоге.",
+        "pl": "Wybierz odpowiednie odpowiedzi w dialogu.",
+        "en": "Choose the right replies in the dialogue."
+      },
+      "nodes": {
+        "start": {
+          "line": "Ecco la nostra proposta commerciale per il nuovo anno.",
+          "choices": [
+            {
+              "label": "Possiamo ottenere uno sconto con un contratto annuale?",
+              "target": "followup"
+            },
+            {
+              "label": "No, basta.",
+              "target": "miss"
+            }
+          ]
+        },
+        "followup": {
+          "line": "Sì, un dieci per cento sul canone fisso.",
+          "choices": [
+            {
+              "label": "Dobbiamo confermare i tempi di consegna entro lunedì.",
+              "target": "done"
+            },
+            {
+              "label": "Mai.",
+              "target": "miss"
+            }
+          ]
+        },
+        "miss": {
+          "line": "Può chiarire la Sua richiesta?",
+          "choices": [],
+          "result": "miss"
+        },
+        "done": {
+          "line": "D’accordo, Le inviamo il testo definitivo domani!",
+          "choices": [],
+          "result": "success"
+        }
+      },
+      "results": {
+        "miss": {
+          "ru": "Попробуй: Possiamo ottenere uno sconto con un contratto annuale? -> Dobbiamo confermare i tempi di consegna entro lunedì.",
+          "pl": "Spróbuj: Possiamo ottenere uno sconto con un contratto annuale? -> Dobbiamo confermare i tempi di consegna entro lunedì.",
+          "en": "Try: Possiamo ottenere uno sconto con un contratto annuale? -> Dobbiamo confermare i tempi di consegna entro lunedì."
+        },
+        "success": {
+          "ru": "Отличный диалог!",
+          "pl": "Świetny dialog!",
+          "en": "Great dialogue!"
+        }
+      }
+    },
+    "b2-cloud-migration-dialogue": {
+      "prompt": {
+        "ru": "Выбери подходящие реплики в диалоге.",
+        "pl": "Wybierz odpowiednie odpowiedzi w dialogu.",
+        "en": "Choose the right replies in the dialogue."
+      },
+      "nodes": {
+        "start": {
+          "line": "Perché prepariamo un piano di rollback così dettagliato?",
+          "choices": [
+            {
+              "label": "Una procedura di ripristino rapida protegge la continuità operativa.",
+              "target": "followup"
+            },
+            {
+              "label": "Non serve.",
+              "target": "miss"
+            }
+          ]
+        },
+        "followup": {
+          "line": "E da quale ambiente partiamo venerdì?",
+          "choices": [
+            {
+              "label": "Sposteremo prima i dati critici in ambiente di test.",
+              "target": "done"
+            },
+            {
+              "label": "Non lo so.",
+              "target": "miss"
+            }
+          ]
+        },
+        "miss": {
+          "line": "Può spiegare meglio l’ordine delle fasi?",
+          "choices": [],
+          "result": "miss"
+        },
+        "done": {
+          "line": "Ottima strategia di sicurezza!",
+          "choices": [],
+          "result": "success"
+        }
+      },
+      "results": {
+        "miss": {
+          "ru": "Попробуй: Una procedura di ripristino rapida protegge la continuità operativa. -> Sposteremo prima i dati critici in ambiente di test.",
+          "pl": "Spróbuj: Una procedura di ripristino rapida protegge la continuità operativa. -> Sposteremo prima i dati critici in ambiente di test.",
+          "en": "Try: Una procedura di ripristino rapida protegge la continuità operativa. -> Sposteremo prima i dati critici in ambiente di test."
         },
         "success": {
           "ru": "Отличный диалог!",

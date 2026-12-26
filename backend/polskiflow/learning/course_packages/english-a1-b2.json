@@ -1284,6 +1284,80 @@
               "pl": "Wybrać rozmiar ubrania i zapytać o inny kolor.",
               "en": "Choose clothing sizes and ask for another colour."
             }
+          },
+          {
+            "id": "en-a1-hobbies-music",
+            "title": {
+              "ru": "Хобби и музыка (A1)",
+              "pl": "Hobby i muzyka (A1)",
+              "en": "Hobbies and music (A1)"
+            },
+            "activities": [
+              {
+                "activity_id": "en-a1-hobbies-music-reading",
+                "source_id": "en-a1-hobbies-music-reading",
+                "kind": "lesson",
+                "title": {
+                  "ru": "Ключевая фраза: Хобби и музыка (A1)",
+                  "pl": "Kluczowy zwrot: Hobby i muzyka (A1)",
+                  "en": "Key phrase: Hobbies and music (A1)"
+                },
+                "mode": "quiz"
+              },
+              {
+                "activity_id": "en-a1-hobbies-music-listening",
+                "source_id": "en-a1-hobbies-music-listening",
+                "kind": "listening_gap",
+                "title": {
+                  "ru": "Аудирование: впиши слово",
+                  "pl": "Słuchanie: wpisz słowo",
+                  "en": "Listening: type the word"
+                },
+                "lesson_id": "en-a1-hobbies-music-reading",
+                "audio": {
+                  "normal": "polskiflow/audio/english/a1/en-a1-hobbies-music-normal.mp3",
+                  "slow": "polskiflow/audio/english/a1/en-a1-hobbies-music-slow.mp3"
+                }
+              },
+              {
+                "activity_id": "en-a1-hobbies-music-phrase",
+                "source_id": "en-a1-hobbies-music-phrase",
+                "kind": "phrase_builder",
+                "title": {
+                  "ru": "Собери фразу",
+                  "pl": "Ułóż zdanie",
+                  "en": "Build the sentence"
+                },
+                "lesson_id": "en-a1-hobbies-music-reading"
+              },
+              {
+                "activity_id": "en-a1-hobbies-music-writing",
+                "source_id": "en-a1-hobbies-music-writing",
+                "kind": "lesson",
+                "title": {
+                  "ru": "Письменный ответ",
+                  "pl": "Odpowiedź pisemna",
+                  "en": "Written response"
+                },
+                "mode": "quiz"
+              },
+              {
+                "activity_id": "en-a1-hobbies-music-dialogue",
+                "source_id": "en-a1-hobbies-music-dialogue",
+                "kind": "roleplay",
+                "title": {
+                  "ru": "Мини-диалог",
+                  "pl": "Mini-dialog",
+                  "en": "Mini dialogue"
+                },
+                "lesson_id": "en-a1-hobbies-music-reading"
+              }
+            ],
+            "goal": {
+              "ru": "Рассказать о любимой музыке и занятиях в свободное время.",
+              "pl": "Opowiedzieć o ulubionej muzyce i czasie wolnym.",
+              "en": "Talk about favourite music and free-time hobbies."
+            }
           }
         ]
       },
@@ -2556,6 +2630,80 @@
               "ru": "Оформить читательский билет и продлить книги.",
               "pl": "Założyć kartę biblioteczną i przedłużyć książki.",
               "en": "Get a library card and renew books."
+            }
+          },
+          {
+            "id": "en-a2-bank-card",
+            "title": {
+              "ru": "Банк и карта (A2)",
+              "pl": "Bank i karta (A2)",
+              "en": "Bank and card (A2)"
+            },
+            "activities": [
+              {
+                "activity_id": "en-a2-bank-card-reading",
+                "source_id": "en-a2-bank-card-reading",
+                "kind": "lesson",
+                "title": {
+                  "ru": "Ключевая фраза: Банк и карта (A2)",
+                  "pl": "Kluczowy zwrot: Bank i karta (A2)",
+                  "en": "Key phrase: Bank and card (A2)"
+                },
+                "mode": "quiz"
+              },
+              {
+                "activity_id": "en-a2-bank-card-listening",
+                "source_id": "en-a2-bank-card-listening",
+                "kind": "listening_gap",
+                "title": {
+                  "ru": "Аудирование: впиши слово",
+                  "pl": "Słuchanie: wpisz słowo",
+                  "en": "Listening: type the word"
+                },
+                "lesson_id": "en-a2-bank-card-reading",
+                "audio": {
+                  "normal": "polskiflow/audio/english/a2/en-a2-bank-card-normal.mp3",
+                  "slow": "polskiflow/audio/english/a2/en-a2-bank-card-slow.mp3"
+                }
+              },
+              {
+                "activity_id": "en-a2-bank-card-phrase",
+                "source_id": "en-a2-bank-card-phrase",
+                "kind": "phrase_builder",
+                "title": {
+                  "ru": "Собери фразу",
+                  "pl": "Ułóż zdanie",
+                  "en": "Build the sentence"
+                },
+                "lesson_id": "en-a2-bank-card-reading"
+              },
+              {
+                "activity_id": "en-a2-bank-card-writing",
+                "source_id": "en-a2-bank-card-writing",
+                "kind": "lesson",
+                "title": {
+                  "ru": "Письменный ответ",
+                  "pl": "Odpowiedź pisemna",
+                  "en": "Written response"
+                },
+                "mode": "quiz"
+              },
+              {
+                "activity_id": "en-a2-bank-card-dialogue",
+                "source_id": "en-a2-bank-card-dialogue",
+                "kind": "roleplay",
+                "title": {
+                  "ru": "Мини-диалог",
+                  "pl": "Mini-dialog",
+                  "en": "Mini dialogue"
+                },
+                "lesson_id": "en-a2-bank-card-reading"
+              }
+            ],
+            "goal": {
+              "ru": "Заблокировать потерянную карту и заказать новую.",
+              "pl": "Zablokować zgubioną kartę i zamówić nową.",
+              "en": "Block a lost card and order a replacement."
             }
           }
         ]
@@ -3830,6 +3978,80 @@
               "pl": "Ustalić kaucję, opłaty i okres wypowiedzenia.",
               "en": "Clarify deposit, utilities, and notice period."
             }
+          },
+          {
+            "id": "en-b1-team-onboarding",
+            "title": {
+              "ru": "Онбординг в команде (B1)",
+              "pl": "Wdrożenie w zespole (B1)",
+              "en": "Team onboarding (B1)"
+            },
+            "activities": [
+              {
+                "activity_id": "en-b1-team-onboarding-reading",
+                "source_id": "en-b1-team-onboarding-reading",
+                "kind": "lesson",
+                "title": {
+                  "ru": "Ключевая фраза: Онбординг в команде (B1)",
+                  "pl": "Kluczowy zwrot: Wdrożenie w zespole (B1)",
+                  "en": "Key phrase: Team onboarding (B1)"
+                },
+                "mode": "quiz"
+              },
+              {
+                "activity_id": "en-b1-team-onboarding-listening",
+                "source_id": "en-b1-team-onboarding-listening",
+                "kind": "listening_gap",
+                "title": {
+                  "ru": "Аудирование: впиши слово",
+                  "pl": "Słuchanie: wpisz słowo",
+                  "en": "Listening: type the word"
+                },
+                "lesson_id": "en-b1-team-onboarding-reading",
+                "audio": {
+                  "normal": "polskiflow/audio/english/b1/en-b1-team-onboarding-normal.mp3",
+                  "slow": "polskiflow/audio/english/b1/en-b1-team-onboarding-slow.mp3"
+                }
+              },
+              {
+                "activity_id": "en-b1-team-onboarding-phrase",
+                "source_id": "en-b1-team-onboarding-phrase",
+                "kind": "phrase_builder",
+                "title": {
+                  "ru": "Собери фразу",
+                  "pl": "Ułóż zdanie",
+                  "en": "Build the sentence"
+                },
+                "lesson_id": "en-b1-team-onboarding-reading"
+              },
+              {
+                "activity_id": "en-b1-team-onboarding-writing",
+                "source_id": "en-b1-team-onboarding-writing",
+                "kind": "lesson",
+                "title": {
+                  "ru": "Письменный ответ",
+                  "pl": "Odpowiedź pisemna",
+                  "en": "Written response"
+                },
+                "mode": "quiz"
+              },
+              {
+                "activity_id": "en-b1-team-onboarding-dialogue",
+                "source_id": "en-b1-team-onboarding-dialogue",
+                "kind": "roleplay",
+                "title": {
+                  "ru": "Мини-диалог",
+                  "pl": "Mini-dialog",
+                  "en": "Mini dialogue"
+                },
+                "lesson_id": "en-b1-team-onboarding-reading"
+              }
+            ],
+            "goal": {
+              "ru": "Познакомиться с процессами команды и запросить доступы.",
+              "pl": "Poznać procesy zespołu i poprosić o dostępy.",
+              "en": "Learn team workflows and request system access."
+            }
           }
         ]
       },
@@ -5103,6 +5325,80 @@
               "pl": "Ustalić priorytety funkcji i uzasadnić przesunięcie wydania.",
               "en": "Prioritise features and justify scope trade-offs."
             }
+          },
+          {
+            "id": "en-b2-user-research",
+            "title": {
+              "ru": "Пользовательские исследования (B2)",
+              "pl": "Badania użytkowników (B2)",
+              "en": "User research (B2)"
+            },
+            "activities": [
+              {
+                "activity_id": "en-b2-user-research-reading",
+                "source_id": "en-b2-user-research-reading",
+                "kind": "lesson",
+                "title": {
+                  "ru": "Ключевая фраза: Пользовательские исследования (B2)",
+                  "pl": "Kluczowy zwrot: Badania użytkowników (B2)",
+                  "en": "Key phrase: User research (B2)"
+                },
+                "mode": "quiz"
+              },
+              {
+                "activity_id": "en-b2-user-research-listening",
+                "source_id": "en-b2-user-research-listening",
+                "kind": "listening_gap",
+                "title": {
+                  "ru": "Аудирование: впиши слово",
+                  "pl": "Słuchanie: wpisz słowo",
+                  "en": "Listening: type the word"
+                },
+                "lesson_id": "en-b2-user-research-reading",
+                "audio": {
+                  "normal": "polskiflow/audio/english/b2/en-b2-user-research-normal.mp3",
+                  "slow": "polskiflow/audio/english/b2/en-b2-user-research-slow.mp3"
+                }
+              },
+              {
+                "activity_id": "en-b2-user-research-phrase",
+                "source_id": "en-b2-user-research-phrase",
+                "kind": "phrase_builder",
+                "title": {
+                  "ru": "Собери фразу",
+                  "pl": "Ułóż zdanie",
+                  "en": "Build the sentence"
+                },
+                "lesson_id": "en-b2-user-research-reading"
+              },
+              {
+                "activity_id": "en-b2-user-research-writing",
+                "source_id": "en-b2-user-research-writing",
+                "kind": "lesson",
+                "title": {
+                  "ru": "Письменный ответ",
+                  "pl": "Odpowiedź pisemna",
+                  "en": "Written response"
+                },
+                "mode": "quiz"
+              },
+              {
+                "activity_id": "en-b2-user-research-dialogue",
+                "source_id": "en-b2-user-research-dialogue",
+                "kind": "roleplay",
+                "title": {
+                  "ru": "Мини-диалог",
+                  "pl": "Mini-dialog",
+                  "en": "Mini dialogue"
+                },
+                "lesson_id": "en-b2-user-research-reading"
+              }
+            ],
+            "goal": {
+              "ru": "Провести интервью без наводящих вопросов и обобщить инсайты.",
+              "pl": "Przeprowadzić wywiad bez pytań sugerujących i zebrać wnioski.",
+              "en": "Run unbiased interviews and synthesise insights."
+            }
           }
         ]
       }
@@ -5989,6 +6285,78 @@
         "ru": "«Focused milestone» и «lowers integration risk» — точная продуктовая лексика.",
         "pl": "«Focused milestone» to precyzyjny zwrot produktowy.",
         "en": "“Focused milestone” and “lowers integration risk” are clear."
+      }
+    },
+    "en-a1-hobbies-music-reading": {
+      "prompt": {
+        "ru": "Как спросить друга о его хобби?",
+        "pl": "Jak zapytać znajomego o jego hobby?",
+        "en": "How do you ask a friend about their hobbies?"
+      },
+      "options": [
+        "What do you like doing in your free time?",
+        "What is your hobby doing?",
+        "Where free time you have?"
+      ],
+      "correct_index": 0,
+      "explanation": {
+        "ru": "«What do you like doing in your free time?» — естественный вопрос.",
+        "pl": "«What do you like doing in your free time?» to naturalne pytanie.",
+        "en": "“What do you like doing in your free time?” is natural."
+      }
+    },
+    "en-a2-bank-card-reading": {
+      "prompt": {
+        "ru": "Как попросить новую банковскую карту?",
+        "pl": "Jak poprosić o nową kartę bankową?",
+        "en": "How do you ask for a replacement bank card?"
+      },
+      "options": [
+        "Could you issue a replacement debit card?",
+        "Give me card fast.",
+        "I want money plastic."
+      ],
+      "correct_index": 0,
+      "explanation": {
+        "ru": "«Issue a replacement card» — точная банковская формула.",
+        "pl": "«Issue a replacement card» to poprawny zwrot bankowy.",
+        "en": "“Issue a replacement card” is standard banking English."
+      }
+    },
+    "en-b1-team-onboarding-reading": {
+      "prompt": {
+        "ru": "Как попросить доступ к документации проекта?",
+        "pl": "Jak poprosić o dostęp do dokumentacji projektu?",
+        "en": "How do you ask for access to project documentation?"
+      },
+      "options": [
+        "Could you grant me access to the team wiki?",
+        "Give me wiki now.",
+        "Where I read files?"
+      ],
+      "correct_index": 0,
+      "explanation": {
+        "ru": "«Grant me access» — вежливая рабочая формула.",
+        "pl": "«Grant me access» to profesjonalna prośba.",
+        "en": "“Grant me access” is standard workplace phrasing."
+      }
+    },
+    "en-b2-user-research-reading": {
+      "prompt": {
+        "ru": "Как сформулировать правило против наводящих вопросов?",
+        "pl": "Jak sformułować zasadę unikania pytań sugerujących?",
+        "en": "How do you state the rule against leading questions?"
+      },
+      "options": [
+        "Ask participants about recent habits rather than hypothetical opinions.",
+        "Tell them which button is better.",
+        "Skip interviews and guess."
+      ],
+      "correct_index": 0,
+      "explanation": {
+        "ru": "«Hypothetical opinions» vs «recent habits» — основа качественных интервью.",
+        "pl": "Pytanie o nawyki zamiast opinii hipotetycznych to podstawa badań.",
+        "en": "Asking about recent habits avoids bias from hypotheticals."
       }
     }
   },
@@ -9344,6 +9712,166 @@
         "pl": "Jeden mierzalny cel: «one measurable goal».",
         "en": "One measurable goal."
       }
+    },
+    "en-a1-hobbies-music-listening": {
+      "prompt": {
+        "ru": "Послушай и впиши пропущенное слово.",
+        "pl": "Posłuchaj i wpisz brakujące słowo.",
+        "en": "Listen and type the missing word."
+      },
+      "gap": [
+        "I practise playing the ",
+        " every Sunday."
+      ],
+      "answers": [
+        "guitar"
+      ],
+      "retry": {
+        "ru": "Попробуй медленную запись.",
+        "pl": "Spróbuj wolniejszego nagrania.",
+        "en": "Try the slower recording."
+      },
+      "explanation": {
+        "ru": "I practise playing the guitar every Sunday.",
+        "pl": "I practise playing the guitar every Sunday.",
+        "en": "I practise playing the guitar every Sunday."
+      }
+    },
+    "en-a1-hobbies-music-writing": {
+      "prompt": {
+        "ru": "Напиши по-английски: «Я люблю фотографировать в парке».",
+        "pl": "Napisz po angielsku: «Lubię robić zdjęcia w parku».",
+        "en": "Write in English: “I like taking photos in the park.”"
+      },
+      "answers": [
+        "I like taking photos in the park.",
+        "I enjoy taking photos in the park."
+      ],
+      "explanation": {
+        "ru": "Например: I like taking photos in the park.",
+        "pl": "Na przykład: I like taking photos in the park.",
+        "en": "For example: I like taking photos in the park."
+      }
+    },
+    "en-a2-bank-card-listening": {
+      "prompt": {
+        "ru": "Послушай и впиши пропущенное слово.",
+        "pl": "Posłuchaj i wpisz brakujące słowo.",
+        "en": "Listen and type the missing word."
+      },
+      "gap": [
+        "Please block my debit card ",
+        "."
+      ],
+      "answers": [
+        "immediately"
+      ],
+      "retry": {
+        "ru": "Попробуй медленную запись.",
+        "pl": "Spróbuj wolniejszego nagrania.",
+        "en": "Try the slower recording."
+      },
+      "explanation": {
+        "ru": "Please block my debit card immediately.",
+        "pl": "Please block my debit card immediately.",
+        "en": "Please block my debit card immediately."
+      }
+    },
+    "en-a2-bank-card-writing": {
+      "prompt": {
+        "ru": "Напиши по-английски: «Я потерял свою карту сегодня утром».",
+        "pl": "Napisz po angielsku: «Zgubiłem swoją kartę dziś rano».",
+        "en": "Write in English: “I lost my card this morning.”"
+      },
+      "answers": [
+        "I lost my card this morning.",
+        "I lost my bank card this morning."
+      ],
+      "explanation": {
+        "ru": "Например: I lost my card this morning.",
+        "pl": "Na przykład: I lost my card this morning.",
+        "en": "For example: I lost my card this morning."
+      }
+    },
+    "en-b1-team-onboarding-listening": {
+      "prompt": {
+        "ru": "Послушай и впиши пропущенное слово.",
+        "pl": "Posłuchaj i wpisz brakujące słowo.",
+        "en": "Listen and type the missing word."
+      },
+      "gap": [
+        "Our onboarding ",
+        " covers all repository permissions."
+      ],
+      "answers": [
+        "checklist"
+      ],
+      "retry": {
+        "ru": "Попробуй медленную запись.",
+        "pl": "Spróbuj wolniejszego nagrania.",
+        "en": "Try the slower recording."
+      },
+      "explanation": {
+        "ru": "Our onboarding checklist covers all repository permissions.",
+        "pl": "Our onboarding checklist covers all repository permissions.",
+        "en": "Our onboarding checklist covers all repository permissions."
+      }
+    },
+    "en-b1-team-onboarding-writing": {
+      "prompt": {
+        "ru": "Напиши по-английски: «Я настроил локальную среду за час».",
+        "pl": "Napisz po angielsku: «Skonfigurowałem lokalne środowisko w godzinę».",
+        "en": "Write in English: “I set up the local environment in an hour.”"
+      },
+      "answers": [
+        "I set up the local environment in an hour.",
+        "I configured the local environment in an hour."
+      ],
+      "explanation": {
+        "ru": "Например: I set up the local environment in an hour.",
+        "pl": "Na przykład: I set up the local environment in an hour.",
+        "en": "For example: I set up the local environment in an hour."
+      }
+    },
+    "en-b2-user-research-listening": {
+      "prompt": {
+        "ru": "Послушай и впиши пропущенное слово.",
+        "pl": "Posłuchaj i wpisz brakujące słowo.",
+        "en": "Listen and type the missing word."
+      },
+      "gap": [
+        "Neutral questions reveal how users actually ",
+        "."
+      ],
+      "answers": [
+        "behave"
+      ],
+      "retry": {
+        "ru": "Попробуй медленную запись.",
+        "pl": "Spróbuj wolniejszego nagrania.",
+        "en": "Try the slower recording."
+      },
+      "explanation": {
+        "ru": "Neutral questions reveal how users actually behave.",
+        "pl": "Neutral questions reveal how users actually behave.",
+        "en": "Neutral questions reveal how users actually behave."
+      }
+    },
+    "en-b2-user-research-writing": {
+      "prompt": {
+        "ru": "Напиши по-английски: «Наблюдение за реальным использованием выявило барьер».",
+        "pl": "Napisz po angielsku: «Obserwacja prawdziwego użycia ujawniła barierę».",
+        "en": "Write in English: “Observing real usage revealed a barrier.”"
+      },
+      "answers": [
+        "Observing real usage revealed a barrier.",
+        "Observing actual usage revealed a barrier."
+      ],
+      "explanation": {
+        "ru": "Например: Observing real usage revealed a barrier.",
+        "pl": "Na przykład: Observing real usage revealed a barrier.",
+        "en": "For example: Observing real usage revealed a barrier."
+      }
     }
   },
   "web_order": {
@@ -11178,6 +11706,114 @@
         "ru": "Начни с: We should defer",
         "pl": "Zacznij od: We should defer",
         "en": "Start with: We should defer"
+      },
+      "explanation": {
+        "ru": "Верный порядок слов.",
+        "pl": "Poprawny szyk zdania.",
+        "en": "Correct word order."
+      }
+    },
+    "en-a1-hobbies-music-phrase": {
+      "prompt": {
+        "ru": "Собери фразу по порядку.",
+        "pl": "Ułóż zdanie po kolei.",
+        "en": "Put the sentence in order."
+      },
+      "parts": [
+        "to jazz music",
+        "We often listen",
+        "at home."
+      ],
+      "order": [
+        1,
+        0,
+        2
+      ],
+      "retry": {
+        "ru": "Начни с: We often listen",
+        "pl": "Zacznij od: We often listen",
+        "en": "Start with: We often listen"
+      },
+      "explanation": {
+        "ru": "Верный порядок слов.",
+        "pl": "Poprawny szyk zdania.",
+        "en": "Correct word order."
+      }
+    },
+    "en-a2-bank-card-phrase": {
+      "prompt": {
+        "ru": "Собери фразу по порядку.",
+        "pl": "Ułóż zdanie po kolei.",
+        "en": "Put the sentence in order."
+      },
+      "parts": [
+        "will arrive",
+        "The new card",
+        "in five days."
+      ],
+      "order": [
+        1,
+        0,
+        2
+      ],
+      "retry": {
+        "ru": "Начни с: The new card",
+        "pl": "Zacznij od: The new card",
+        "en": "Start with: The new card"
+      },
+      "explanation": {
+        "ru": "Верный порядок слов.",
+        "pl": "Poprawny szyk zdania.",
+        "en": "Correct word order."
+      }
+    },
+    "en-b1-team-onboarding-phrase": {
+      "prompt": {
+        "ru": "Собери фразу по порядку.",
+        "pl": "Ułóż zdanie po kolei.",
+        "en": "Put the sentence in order."
+      },
+      "parts": [
+        "our daily stand-up",
+        "We hold",
+        "at ten sharp."
+      ],
+      "order": [
+        1,
+        0,
+        2
+      ],
+      "retry": {
+        "ru": "Начни с: We hold",
+        "pl": "Zacznij od: We hold",
+        "en": "Start with: We hold"
+      },
+      "explanation": {
+        "ru": "Верный порядок слов.",
+        "pl": "Poprawny szyk zdania.",
+        "en": "Correct word order."
+      }
+    },
+    "en-b2-user-research-phrase": {
+      "prompt": {
+        "ru": "Собери фразу по порядку.",
+        "pl": "Ułóż zdanie po kolei.",
+        "en": "Put the sentence in order."
+      },
+      "parts": [
+        "from eight interviews",
+        "We synthesised",
+        "three recurring themes."
+      ],
+      "order": [
+        1,
+        2,
+        0
+      ],
+      "retry": {
+        "ru": "Начни с: We synthesised",
+        "pl": "Zacznij od: We synthesised",
+        "en": "Start with: We synthesised"
       },
       "explanation": {
         "ru": "Верный порядок слов.",
@@ -14827,6 +15463,234 @@
           "ru": "Попробуй: Shipping a focused milestone early lowers integration risk. -> We should defer secondary features until the Q2 launch.",
           "pl": "Spróbuj: Shipping a focused milestone early lowers integration risk. -> We should defer secondary features until the Q2 launch.",
           "en": "Try: Shipping a focused milestone early lowers integration risk. -> We should defer secondary features until the Q2 launch."
+        },
+        "success": {
+          "ru": "Отличный диалог!",
+          "pl": "Świetny dialog!",
+          "en": "Great dialogue!"
+        }
+      }
+    },
+    "en-a1-hobbies-music-dialogue": {
+      "prompt": {
+        "ru": "Выбери подходящие реплики в диалоге.",
+        "pl": "Wybierz odpowiednie odpowiedzi w dialogu.",
+        "en": "Choose the right replies in the dialogue."
+      },
+      "nodes": {
+        "start": {
+          "line": "Tell me about your weekend routine!",
+          "choices": [
+            {
+              "label": "What do you like doing in your free time?",
+              "target": "followup"
+            },
+            {
+              "label": "No, thanks.",
+              "target": "miss"
+            }
+          ]
+        },
+        "followup": {
+          "line": "I enjoy cooking and reading. And you?",
+          "choices": [
+            {
+              "label": "We often listen to jazz music at home.",
+              "target": "done"
+            },
+            {
+              "label": "Goodbye.",
+              "target": "miss"
+            }
+          ]
+        },
+        "miss": {
+          "line": "Could you repeat that?",
+          "choices": [],
+          "result": "miss"
+        },
+        "done": {
+          "line": "That sounds very relaxing!",
+          "choices": [],
+          "result": "success"
+        }
+      },
+      "results": {
+        "miss": {
+          "ru": "Попробуй: What do you like doing in your free time? -> We often listen to jazz music at home.",
+          "pl": "Spróbuj: What do you like doing in your free time? -> We often listen to jazz music at home.",
+          "en": "Try: What do you like doing in your free time? -> We often listen to jazz music at home."
+        },
+        "success": {
+          "ru": "Отличный диалог!",
+          "pl": "Świetny dialog!",
+          "en": "Great dialogue!"
+        }
+      }
+    },
+    "en-a2-bank-card-dialogue": {
+      "prompt": {
+        "ru": "Выбери подходящие реплики в диалоге.",
+        "pl": "Wybierz odpowiednie odpowiedzi w dialogu.",
+        "en": "Choose the right replies in the dialogue."
+      },
+      "nodes": {
+        "start": {
+          "line": "Your old card is now frozen. How else can I help?",
+          "choices": [
+            {
+              "label": "Could you issue a replacement debit card?",
+              "target": "followup"
+            },
+            {
+              "label": "No, thanks.",
+              "target": "miss"
+            }
+          ]
+        },
+        "followup": {
+          "line": "Certainly, I have ordered it to your home address.",
+          "choices": [
+            {
+              "label": "The new card will arrive in five days.",
+              "target": "done"
+            },
+            {
+              "label": "Goodbye.",
+              "target": "miss"
+            }
+          ]
+        },
+        "miss": {
+          "line": "Could you repeat that?",
+          "choices": [],
+          "result": "miss"
+        },
+        "done": {
+          "line": "Yes, by next Tuesday at the latest.",
+          "choices": [],
+          "result": "success"
+        }
+      },
+      "results": {
+        "miss": {
+          "ru": "Попробуй: Could you issue a replacement debit card? -> The new card will arrive in five days.",
+          "pl": "Spróbuj: Could you issue a replacement debit card? -> The new card will arrive in five days.",
+          "en": "Try: Could you issue a replacement debit card? -> The new card will arrive in five days."
+        },
+        "success": {
+          "ru": "Отличный диалог!",
+          "pl": "Świetny dialog!",
+          "en": "Great dialogue!"
+        }
+      }
+    },
+    "en-b1-team-onboarding-dialogue": {
+      "prompt": {
+        "ru": "Выбери подходящие реплики в диалоге.",
+        "pl": "Wybierz odpowiednie odpowiedzi w dialogu.",
+        "en": "Choose the right replies in the dialogue."
+      },
+      "nodes": {
+        "start": {
+          "line": "Welcome aboard! Do you need any tool permissions today?",
+          "choices": [
+            {
+              "label": "Could you grant me access to the team wiki?",
+              "target": "followup"
+            },
+            {
+              "label": "No, thanks.",
+              "target": "miss"
+            }
+          ]
+        },
+        "followup": {
+          "line": "Done! Also, here is our meeting schedule.",
+          "choices": [
+            {
+              "label": "We hold our daily stand-up at ten sharp.",
+              "target": "done"
+            },
+            {
+              "label": "Goodbye.",
+              "target": "miss"
+            }
+          ]
+        },
+        "miss": {
+          "line": "Could you repeat that?",
+          "choices": [],
+          "result": "miss"
+        },
+        "done": {
+          "line": "See you at ten tomorrow!",
+          "choices": [],
+          "result": "success"
+        }
+      },
+      "results": {
+        "miss": {
+          "ru": "Попробуй: Could you grant me access to the team wiki? -> We hold our daily stand-up at ten sharp.",
+          "pl": "Spróbuj: Could you grant me access to the team wiki? -> We hold our daily stand-up at ten sharp.",
+          "en": "Try: Could you grant me access to the team wiki? -> We hold our daily stand-up at ten sharp."
+        },
+        "success": {
+          "ru": "Отличный диалог!",
+          "pl": "Świetny dialog!",
+          "en": "Great dialogue!"
+        }
+      }
+    },
+    "en-b2-user-research-dialogue": {
+      "prompt": {
+        "ru": "Выбери подходящие реплики в диалоге.",
+        "pl": "Wybierz odpowiednie odpowiedzi w dialogu.",
+        "en": "Choose the right replies in the dialogue."
+      },
+      "nodes": {
+        "start": {
+          "line": "How should we structure tomorrow’s usability sessions?",
+          "choices": [
+            {
+              "label": "Ask participants about recent habits rather than hypothetical opinions.",
+              "target": "followup"
+            },
+            {
+              "label": "No, thanks.",
+              "target": "miss"
+            }
+          ]
+        },
+        "followup": {
+          "line": "And how will we summarise the findings?",
+          "choices": [
+            {
+              "label": "We synthesised three recurring themes from eight interviews.",
+              "target": "done"
+            },
+            {
+              "label": "Goodbye.",
+              "target": "miss"
+            }
+          ]
+        },
+        "miss": {
+          "line": "Could you repeat that?",
+          "choices": [],
+          "result": "miss"
+        },
+        "done": {
+          "line": "Clear structure, let’s share the summary on Friday!",
+          "choices": [],
+          "result": "success"
+        }
+      },
+      "results": {
+        "miss": {
+          "ru": "Попробуй: Ask participants about recent habits rather than hypothetical opinions. -> We synthesised three recurring themes from eight interviews.",
+          "pl": "Spróbuj: Ask participants about recent habits rather than hypothetical opinions. -> We synthesised three recurring themes from eight interviews.",
+          "en": "Try: Ask participants about recent habits rather than hypothetical opinions. -> We synthesised three recurring themes from eight interviews."
         },
         "success": {
           "ru": "Отличный диалог!",

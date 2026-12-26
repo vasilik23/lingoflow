@@ -446,6 +446,26 @@ _TOPIC_GOALS = {
         "Ocenić modernizację budynków i redukcję zużycia energii.",
         "Assess building upgrades and energy savings.",
     ),
+    "a2-pet-care": (
+        "Записать питомца на осмотр и уточнить кормление.",
+        "Umówić pupila na wizytę i zapytać o karmienie.",
+        "Book a vet check-up and ask about feeding.",
+    ),
+    "a2-local-events": (
+        "Купить билеты на мероприятие и уточнить вход.",
+        "Kupić bilety na wydarzenie i zapytać o wejście.",
+        "Buy event tickets and check entrance details.",
+    ),
+    "b1-vendor-negotiation": (
+        "Согласовать сроки поставки и условия гарантии.",
+        "Ustalić terminy dostawy i warunki gwarancji.",
+        "Align on delivery timelines and warranty terms.",
+    ),
+    "b2-cloud-migration": (
+        "Спланировать поэтапный перенос сервисов без простоя.",
+        "Zaplanować etapowe przeniesienie usług bez przestojów.",
+        "Plan phased service migration with zero downtime.",
+    ),
 }
 
 
