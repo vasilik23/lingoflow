@@ -17,6 +17,7 @@ from polskiflow.word_listen import word_listen
 from polskiflow.package_course_views import (
     english_reading, italian_pilot_activity, italian_pilot_home, italian_pilot_reading, package_activity_api, package_lesson,
 )
+from polskiflow.package_diagnostic import english_diagnostic, italian_diagnostic
 from polskiflow.italian_checkpoint import italian_checkpoint
 from polskiflow.italian_review_views import italian_phrase_review, italian_phrase_save
 from polskiflow.lesson_continuation_api import course_lesson_continuation_v1
@@ -90,7 +91,9 @@ urlpatterns = [
     path("learn/courses/<slug:course_id>/<slug:activity_id>/", package_lesson, name="package-course-lesson"),
     path("learn/italian-pilot/", italian_pilot_home, name="italian-pilot-home"),
     path("learn/it/reading/", italian_pilot_reading, name="italian-pilot-reading"),
+    path("learn/it/diagnostic/", italian_diagnostic, name="italian-diagnostic"),
     path("learn/en/reading/", english_reading, name="english-reading"),
+    path("learn/en/diagnostic/", english_diagnostic, name="english-diagnostic"),
     path("learn/italian-pilot/<slug:activity_id>/", italian_pilot_activity, name="italian-pilot-activity"),
     path("learn/languages/", study_languages, name="study-languages"),
     path("language/", set_interface_language, name="set-language"),

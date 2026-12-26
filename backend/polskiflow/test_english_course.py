@@ -139,3 +139,18 @@ class EnglishCourseTests(TestCase):
         self.assertContains(search_words, "Еда и напитки")
         self.assertEqual(search_reading.status_code, 200)
         self.assertContains(search_reading, "Утренний заказ в кафе")
+
+        with patch("polskiflow.package_course_views.load_study_rows", return_value={}):
+            reading_lesson = self.client.get(reverse("package-course-lesson", args=["en", "en-a1-cafe-text-reading"]))
+        self.assertEqual(reading_lesson.status_code, 200)
+        self.assertContains(reading_lesson, "en-a1-cafe-text-reading-normal.mp3")
+
+        diag_get = self.client.get(reverse("english-diagnostic"))
+        self.assertEqual(diag_get.status_code, 200)
+        self.assertContains(diag_get, "en_a1_1")
+        diag_post = self.client.post(reverse("english-diagnostic"), {
+            "en_a1_1": "0", "en_a1_2": "0", "en_a2_1": "0", "en_a2_2": "0",
+            "en_b1_1": "0", "en_b1_2": "0", "en_b2_1": "0", "en_b2_2": "0",
+        })
+        self.assertEqual(diag_post.status_code, 200)
+        self.assertContains(diag_post, 'data-recommended-level="B2"')

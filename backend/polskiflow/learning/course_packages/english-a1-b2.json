@@ -44,6 +44,10 @@
                   "ru": "Утренний заказ в кафе",
                   "pl": "Poranne zamówienie w kawiarni",
                   "en": "A morning order at the café"
+                },
+                "audio": {
+                  "normal": "polskiflow/audio/english/reading/en-a1-cafe-text-reading-normal.mp3",
+                  "slow": "polskiflow/audio/english/reading/en-a1-cafe-text-reading-slow.mp3"
                 }
               },
               {
@@ -202,6 +206,10 @@
                   "ru": "Заселение в отель",
                   "pl": "Zameldowanie w hotelu",
                   "en": "Checking in at the hotel"
+                },
+                "audio": {
+                  "normal": "polskiflow/audio/english/reading/en-a1-hotel-text-reading-normal.mp3",
+                  "slow": "polskiflow/audio/english/reading/en-a1-hotel-text-reading-slow.mp3"
                 }
               },
               {
@@ -661,6 +669,10 @@
                   "ru": "Выходные в Бате",
                   "pl": "Weekend w Bath",
                   "en": "A weekend trip to Bath"
+                },
+                "audio": {
+                  "normal": "polskiflow/audio/english/reading/en-a2-weekend-text-reading-normal.mp3",
+                  "slow": "polskiflow/audio/english/reading/en-a2-weekend-text-reading-slow.mp3"
                 }
               },
               {
@@ -967,6 +979,10 @@
                   "ru": "Ужин с коллегой",
                   "pl": "Kolacja ze współpracownikiem",
                   "en": "Dinner with a colleague"
+                },
+                "audio": {
+                  "normal": "polskiflow/audio/english/reading/en-a2-restaurant-text-reading-normal.mp3",
+                  "slow": "polskiflow/audio/english/reading/en-a2-restaurant-text-reading-slow.mp3"
                 }
               },
               {
@@ -1278,6 +1294,10 @@
                   "ru": "Подготовка к собеседованию",
                   "pl": "Przygotowanie do rozmowy o pracę",
                   "en": "Preparing for a job interview"
+                },
+                "audio": {
+                  "normal": "polskiflow/audio/english/reading/en-b1-interview-text-reading-normal.mp3",
+                  "slow": "polskiflow/audio/english/reading/en-b1-interview-text-reading-slow.mp3"
                 }
               },
               {
@@ -1510,6 +1530,10 @@
                   "ru": "Гибридный график команды",
                   "pl": "Hybrydowy tryb pracy zespołu",
                   "en": "A team's hybrid work schedule"
+                },
+                "audio": {
+                  "normal": "polskiflow/audio/english/reading/en-b1-hybrid-text-reading-normal.mp3",
+                  "slow": "polskiflow/audio/english/reading/en-b1-hybrid-text-reading-slow.mp3"
                 }
               },
               {
@@ -1969,6 +1993,10 @@
                   "ru": "Прозрачность ИИ на рабочем месте",
                   "pl": "Przejrzystość AI w miejscu pracy",
                   "en": "AI transparency in the workplace"
+                },
+                "audio": {
+                  "normal": "polskiflow/audio/english/reading/en-b2-ai-text-reading-normal.mp3",
+                  "slow": "polskiflow/audio/english/reading/en-b2-ai-text-reading-slow.mp3"
                 }
               },
               {
@@ -2423,6 +2451,10 @@
                   "ru": "Зелёные коридоры в городе",
                   "pl": "Zielone korytarze w mieście",
                   "en": "Urban green corridors"
+                },
+                "audio": {
+                  "normal": "polskiflow/audio/english/reading/en-b2-sustainability-text-reading-normal.mp3",
+                  "slow": "polskiflow/audio/english/reading/en-b2-sustainability-text-reading-slow.mp3"
                 }
               },
               {

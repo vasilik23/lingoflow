@@ -114,9 +114,13 @@ def _spanish_history(request, period, page):
         week_entries, _ = spanish_history_page(rows, today, days=7, page=1, page_size=500)
         weekly_completed = len(week_entries)
         weekly_active_days = len({day for _, _, _, day in week_entries})
+        from django.utils.translation import get_language
         from polskiflow.package_activity_streak import monthly_activity_insights
+        all_entries, _ = spanish_history_page(rows, today, days=30, page=1, page_size=500)
         monthly = monthly_activity_insights(
-            (row.completed_on for row in rows.values() if row.completed_on), today
+            ((day, kind) for _, kind, _, day in all_entries),
+            today,
+            locale=(get_language() or "ru").split("-", 1)[0].lower(),
         )
         completions, has_next = spanish_history_page(rows, today, days=PERIODS[period],
                                                      page=page, page_size=50)

@@ -44,6 +44,10 @@
                   "ru": "Заказ Марты",
                   "pl": "Zamówienie Marty",
                   "en": "Marta’s order"
+                },
+                "audio": {
+                  "normal": "polskiflow/audio/italian/reading/reading-menu-normal.mp3",
+                  "slow": "polskiflow/audio/italian/reading/reading-menu-slow.mp3"
                 }
               },
               {
@@ -123,6 +127,10 @@
                   "ru": "Поезд во Флоренцию",
                   "pl": "Pociąg do Florencji",
                   "en": "The train to Florence"
+                },
+                "audio": {
+                  "normal": "polskiflow/audio/italian/reading/reading-station-normal.mp3",
+                  "slow": "polskiflow/audio/italian/reading/reading-station-slow.mp3"
                 }
               },
               {
@@ -180,6 +188,10 @@
                   "ru": "Яблоки на рынке",
                   "pl": "Jabłka na targu",
                   "en": "Apples at the market"
+                },
+                "audio": {
+                  "normal": "polskiflow/audio/italian/reading/reading-market-normal.mp3",
+                  "slow": "polskiflow/audio/italian/reading/reading-market-slow.mp3"
                 }
               },
               {
@@ -248,6 +260,10 @@
                   "ru": "Дорога к музею",
                   "pl": "Droga do muzeum",
                   "en": "The way to the museum"
+                },
+                "audio": {
+                  "normal": "polskiflow/audio/italian/reading/reading-directions-normal.mp3",
+                  "slow": "polskiflow/audio/italian/reading/reading-directions-slow.mp3"
                 }
               },
               {
@@ -316,6 +332,10 @@
                   "ru": "Заселение и завтрак",
                   "pl": "Zameldowanie i śniadanie",
                   "en": "Check-in and breakfast"
+                },
+                "audio": {
+                  "normal": "polskiflow/audio/italian/reading/reading-hotel-normal.mp3",
+                  "slow": "polskiflow/audio/italian/reading/reading-hotel-slow.mp3"
                 }
               },
               {
@@ -384,6 +404,10 @@
                   "ru": "Запись на приём",
                   "pl": "Wizyta u lekarza",
                   "en": "A doctor’s appointment"
+                },
+                "audio": {
+                  "normal": "polskiflow/audio/italian/reading/reading-doctor-normal.mp3",
+                  "slow": "polskiflow/audio/italian/reading/reading-doctor-slow.mp3"
                 }
               },
               {
@@ -2102,6 +2126,10 @@
                   "ru": "Выходные в Болонье",
                   "pl": "Weekend w Bolonii",
                   "en": "A weekend in Bologna"
+                },
+                "audio": {
+                  "normal": "polskiflow/audio/italian/reading/a2-past-weekend-text-reading-normal.mp3",
+                  "slow": "polskiflow/audio/italian/reading/a2-past-weekend-text-reading-slow.mp3"
                 }
               },
               {
@@ -2181,6 +2209,10 @@
                   "ru": "Бронь столика на ужин",
                   "pl": "Rezerwacja stolika na kolację",
                   "en": "Booking a table for dinner"
+                },
+                "audio": {
+                  "normal": "polskiflow/audio/italian/reading/a2-restaurant-booking-text-reading-normal.mp3",
+                  "slow": "polskiflow/audio/italian/reading/a2-restaurant-booking-text-reading-slow.mp3"
                 }
               },
               {
@@ -2817,6 +2849,10 @@
                   "ru": "Подготовка к собеседованию",
                   "pl": "Przygotowanie do rozmowy o pracę",
                   "en": "Preparing for a job interview"
+                },
+                "audio": {
+                  "normal": "polskiflow/audio/italian/reading/b1-job-interview-text-reading-normal.mp3",
+                  "slow": "polskiflow/audio/italian/reading/b1-job-interview-text-reading-slow.mp3"
                 }
               },
               {
@@ -3034,6 +3070,10 @@
                   "ru": "Гибридный формат в команде",
                   "pl": "Praca hybrydowa w zespole",
                   "en": "Hybrid work in the team"
+                },
+                "audio": {
+                  "normal": "polskiflow/audio/italian/reading/b1-remote-work-text-reading-normal.mp3",
+                  "slow": "polskiflow/audio/italian/reading/b1-remote-work-text-reading-slow.mp3"
                 }
               },
               {
@@ -3463,6 +3503,10 @@
                   "ru": "Прозрачность алгоритмов и данных",
                   "pl": "Przejrzystość algorytmów i danych",
                   "en": "Transparency of algorithms and data"
+                },
+                "audio": {
+                  "normal": "polskiflow/audio/italian/reading/b2-data-ethics-text-reading-normal.mp3",
+                  "slow": "polskiflow/audio/italian/reading/b2-data-ethics-text-reading-slow.mp3"
                 }
               },
               {
@@ -3887,6 +3931,10 @@
                   "ru": "Зелёные кварталы города",
                   "pl": "Zielone dzielnice miasta",
                   "en": "Greener city neighbourhoods"
+                },
+                "audio": {
+                  "normal": "polskiflow/audio/italian/reading/b2-sustainability-text-reading-normal.mp3",
+                  "slow": "polskiflow/audio/italian/reading/b2-sustainability-text-reading-slow.mp3"
                 }
               },
               {
