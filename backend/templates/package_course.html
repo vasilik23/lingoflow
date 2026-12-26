@@ -3,6 +3,7 @@
 {% block page_styles %}
   {{ block.super }}
   {% if lesson.question.dialogue or not lesson and surface != "today" and not unavailable or phrase_due_count or phrase_activity or streak or topic_back_url %}<link rel="stylesheet" href="{% static 'polskiflow/package-course.css' %}?shell={{ pwa_shell_version }}">{% endif %}
+  {% if surface == "today" %}<link rel="stylesheet" href="{% static 'polskiflow/study-today.css' %}?shell={{ pwa_shell_version }}">{% endif %}
   {% if surface == "progress" %}<link rel="stylesheet" href="{% static 'polskiflow/history-progress.css' %}?shell={{ pwa_shell_version }}">{% endif %}
   {% if lesson.question.audio or lesson.question.parts %}<link rel="stylesheet" href="{% static 'polskiflow/package-drills.css' %}?shell={{ pwa_shell_version }}">{% endif %}
 {% endblock %}
@@ -34,7 +35,7 @@
     {% if pilot and completed_count %}{% firstof pilot.resume as resume_action %}{% elif pilot %}{% firstof pilot.start as resume_action %}{% else %}{% firstof study_mode.copy.start as resume_action %}{% endif %}
     {% include "partials/course_resume_card.html" with heading_id="italian-learn-next-title" lesson_title=next_lesson.title qualifier=display_level|default:course.level action=resume_action destination=next_lesson.url only %}
   {% endif %}
-  {% if lesson or unavailable or surface == "today" or surface == "progress" or surface == "learn" %}
+  {% if lesson or unavailable or surface == "today" or surface == "progress" or surface == "learn" and pilot %}
   <section class="card lesson-workspace{% if surface == "today" %} today-focus-card{% elif surface == "progress" %} compact-history-overview{% endif %}">
     <p class="eyebrow">{% if pilot %}{{ pilot.badge }}{% if lesson %} · {{ pilot.title }}{% endif %}{% else %}{{ course.localized_title }} · {% firstof lesson.level display_level course.level %}{% endif %}</p>
     {% if not lesson %}
@@ -60,6 +61,14 @@
             <p>{% if pilot %}{{ pilot.progress }}{% else %}{% translate "Готово" %}{% endif %}: {{ completed_count }} / {{ activity_count }}</p>
           {% endif %}
           {% if topic_copy %}<p class="muted">{{ topic_copy.progress }}</p>{% endif %}
+        {% elif surface == "today" %}
+          <div class="today-progress-banner" data-study-level-progress>
+            <div class="today-progress-summary">
+              <strong id="package-today-progress-label">{{ display_level|default:course.level }} · {% if level_total %}{{ level_percent }}{% else %}{{ progress_percent }}{% endif %}%</strong>
+              <span class="daily-task-count">{% if level_total %}{{ level_completed }} {% translate "из" %} {{ level_total }}{% else %}{{ completed_count }} {% translate "из" %} {{ activity_count }}{% endif %}</span>
+            </div>
+            <progress aria-labelledby="package-today-progress-label" max="{% if level_total %}{{ level_total }}{% else %}{{ activity_count }}{% endif %}" value="{% if level_total %}{{ level_completed }}{% else %}{{ completed_count }}{% endif %}"></progress>
+          </div>
         {% else %}
           <p>{% if pilot %}{{ pilot.progress }}{% else %}{% translate "Готово" %}{% endif %}: {{ completed_count }} / {{ activity_count }}</p>
         {% endif %}
@@ -74,9 +83,6 @@
     {% if unavailable %}
       <p role="status" class="data-notice">{{ study_mode.copy.learn_progress_unavailable }}</p>
       {% if surface == "today" %}{% url 'learn-hub' as destination %}{% include "partials/today_primary_action.html" with destination=destination label=study_mode.copy.back_to_lessons show_arrow=True only %}{% endif %}
-    {% endif %}
-    {% if surface == "today" and course.id == "it-pilot" or surface == "today" and course.id == "en" %}
-      <div class="study-phrase-parts package-course-actions">{% include "partials/daily_word_training.html" with course=course.id preferred_level=display_level|default:course.level only %}</div>
     {% endif %}
     {% if lesson %}
       <h2>{{ lesson.title }}</h2>
@@ -154,11 +160,6 @@
       {% if surface == "today" and streak.count %}
         {% include "partials/package_activity_streak.html" %}
       {% endif %}
-      {% if phrase_due_count and surface == "today" %}
-        <div class="study-phrase-parts package-course-actions">
-          <a class="compact-button secondary" href="{% url 'italian-phrase-review' %}">{{ phrase_controls.title }} · {{ phrase_due_count }}</a>
-        </div>
-      {% endif %}
       {% if surface == "today" and not next_lesson %}
         <h2 id="package-today-done">{{ study_mode.copy.all_done }}</h2>
         {% if pilot %}
@@ -170,6 +171,18 @@
       {% endif %}
     {% endif %}
   </section>
+  {% endif %}
+  {% if surface == "today" and not lesson %}
+    {% if course.id == "it-pilot" or course.id == "en" %}
+      {% include "partials/daily_word_training.html" with course=course.id preferred_level=display_level|default:course.level as_today_row=True only %}
+    {% endif %}
+    {% if not unavailable and phrase_due_count %}
+      <a class="study-today-secondary" href="{% url 'italian-phrase-review' %}">
+        <span class="task-icon" aria-hidden="true">{% include 'components/icon.html' with name='repeat' %}</span>
+        <span><strong>{{ phrase_controls.title }} · {{ phrase_due_count }}</strong></span>
+        {% include 'components/icon.html' with name='chevron' %}
+      </a>
+    {% endif %}
   {% endif %}
   {% if not lesson and not unavailable %}
     {% if surface == "practice" %}
@@ -213,7 +226,7 @@
         {% endif %}
       </div>
     {% endif %}
-    {% if surface == "reading" %}
+    {% if surface == "reading" or surface == "learn" and not pilot %}
       <p class="muted study-progress-summary">{% if pilot %}{{ pilot.progress }}{% else %}{% translate "Готово" %}{% endif %}: {{ completed_count }} / {{ activity_count }}</p>
     {% endif %}
     {% if surface == "progress" %}
@@ -240,20 +253,24 @@
           </div>
         </details>
         {% if monthly %}{% include "partials/course_monthly_insights.html" with monthly=monthly only %}{% endif %}
-        <details class="exercise-support compact-history-panel" data-history-panel="journal" open>
+        <details class="exercise-support compact-history-panel" data-history-panel="journal">
           <summary>{% include "components/icon.html" with name="book" %}<strong>{% translate "Завершённые занятия" %}</strong>{% include "components/icon.html" with name="chevron" %}</summary>
           <section class="compact-history-body history-journal" id="italian-journal-title" aria-label="{% translate 'Завершённые занятия' %}">
-            <div class="study-level-cards package-course-task-list">
-              {% for activity in activities %}
-                <a class="task-card study-row" href="{{ activity.url }}">
-                  <span class="task-icon" aria-hidden="true">{{ forloop.counter }}</span>
-                  <span class="task-copy"><strong>{{ activity.title }}</strong><small>{{ activity.completed_on|date:"j E Y" }}</small></span>
-                  {% if activity.completed %}<span class="pill is-done">{{ study_mode.copy.completed }}</span>{% endif %}
-                </a>
-              {% empty %}
-                <p class="muted">{% if pilot %}{{ pilot.progress_empty }}{% else %}{% translate "Здесь появятся пройденные задания." %}{% endif %}</p>
-              {% endfor %}
-            </div>
+            {% if activities %}
+              <ol class="history-list">
+                {% for activity in activities %}
+                  <li class="card history-item">
+                    <span class="history-icon" aria-hidden="true">{% include "components/icon.html" with name="book" %}</span>
+                    <div>
+                      <a href="{{ activity.url }}"><strong>{{ activity.title }}</strong></a>
+                      <small>{{ activity.level }} · <time datetime="{{ activity.completed_on|date:'Y-m-d' }}">{{ activity.completed_on|date:"j E Y" }}</time></small>
+                    </div>
+                  </li>
+                {% endfor %}
+              </ol>
+            {% else %}
+              <p class="muted">{% if pilot %}{{ pilot.progress_empty }}{% else %}{% translate "Здесь появятся пройденные задания." %}{% endif %}</p>
+            {% endif %}
           </section>
         </details>
       </div>

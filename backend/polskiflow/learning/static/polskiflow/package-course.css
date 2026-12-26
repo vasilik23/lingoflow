@@ -61,7 +61,7 @@
   font-weight: 600;
 }
 
-.package-review-reveal > p[lang="it"] {
+.package-review-reveal > p[lang] {
   margin-block: .5rem .75rem;
   font-weight: 650;
 }
@@ -98,4 +98,10 @@
   display: grid;
   gap: .5rem;
   padding: 0 .5rem .5rem;
+}
+
+@media (max-width: 480px) {
+  .package-topic-category-list {
+    padding: 0 .25rem .35rem;
+  }
 }

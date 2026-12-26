@@ -37,7 +37,7 @@
       {% if monthly %}{% include "partials/course_monthly_insights.html" with monthly=monthly only %}{% endif %}
     {% endif %}
 
-    <details class="exercise-support compact-history-panel" data-history-panel="journal" open>
+    <details class="exercise-support compact-history-panel" data-history-panel="journal"{% if request.GET.period or request.GET.page %} open{% endif %}>
       <summary aria-label="{% translate "Журнал" %}: {% translate "Завершённые занятия" %}">{% include "components/icon.html" with name="book" %}<strong>{% translate "Завершённые занятия" %}</strong>{% include "components/icon.html" with name="chevron" %}</summary>
       <section class="compact-history-body history-journal" id="spanish-history-title" aria-labelledby="spanish-history-title">
         <nav class="history-periods" aria-label="{% translate "Период истории" %}">
