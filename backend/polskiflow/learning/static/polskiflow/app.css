@@ -2144,12 +2144,16 @@ section.run-review > h2, .run-review-source > h2 { font-size: 1.1rem; }
 }
 .practice-tile > strong { min-width: 0; overflow-wrap: break-word; word-break: normal; }
 .practice-tile-icon,
-.practice-design .practice-quick-links a > .practice-tile-icon,
-.practice-quick-links a > .practice-tile-icon {
-  display: grid; place-items: center; flex: none; width: 2.85rem; height: 2.85rem;
-  border-radius: .95rem; background: var(--primary-soft); color: var(--primary-dark);
+.practice-design .practice-quick-links a > .practice-tile-icon {
+  display: grid; place-items: center; flex: none; width: 2.45rem; height: 2.45rem;
+  border-radius: .82rem; background: var(--primary-soft); color: var(--primary-dark);
 }
-.practice-tile-icon .ui-icon { width: 1.4rem; height: 1.4rem; }
+.practice-tile-icon .ui-icon { width: 1.25rem; height: 1.25rem; }
+.practice-quick-links a > .practice-tile-icon {
+  width: 2.85rem; height: 2.85rem; border-radius: .95rem;
+  background: var(--primary-soft); color: var(--primary-dark);
+}
+.practice-quick-links a > .practice-tile-icon .ui-icon { width: 1.4rem; height: 1.4rem; }
 .practice-design :is(.practice-quick-links a > .practice-tile-count, .practice-tile-count),
 .practice-quick-links a > .practice-tile-count {
   position: absolute; top: .6rem; right: .6rem;
