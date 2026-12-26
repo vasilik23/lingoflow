@@ -1034,6 +1034,80 @@
               "pl": "Opisać pokoje, meble i mieszkanie.",
               "en": "Describe rooms, furniture, and flat layout."
             }
+          },
+          {
+            "id": "en-a1-numbers-dates",
+            "title": {
+              "ru": "Числа и даты (A1)",
+              "pl": "Liczby i daty (A1)",
+              "en": "Numbers and dates (A1)"
+            },
+            "activities": [
+              {
+                "activity_id": "en-a1-numbers-dates-reading",
+                "source_id": "en-a1-numbers-dates-reading",
+                "kind": "lesson",
+                "title": {
+                  "ru": "Ключевая фраза: Числа и даты (A1)",
+                  "pl": "Kluczowy zwrot: Liczby i daty (A1)",
+                  "en": "Key phrase: Numbers and dates (A1)"
+                },
+                "mode": "quiz"
+              },
+              {
+                "activity_id": "en-a1-numbers-dates-listening",
+                "source_id": "en-a1-numbers-dates-listening",
+                "kind": "listening_gap",
+                "title": {
+                  "ru": "Аудирование: впиши слово",
+                  "pl": "Słuchanie: wpisz słowo",
+                  "en": "Listening: type the word"
+                },
+                "lesson_id": "en-a1-numbers-dates-reading",
+                "audio": {
+                  "normal": "polskiflow/audio/english/a1/en-a1-numbers-dates-normal.mp3",
+                  "slow": "polskiflow/audio/english/a1/en-a1-numbers-dates-slow.mp3"
+                }
+              },
+              {
+                "activity_id": "en-a1-numbers-dates-phrase",
+                "source_id": "en-a1-numbers-dates-phrase",
+                "kind": "phrase_builder",
+                "title": {
+                  "ru": "Собери фразу",
+                  "pl": "Ułóż zdanie",
+                  "en": "Build the sentence"
+                },
+                "lesson_id": "en-a1-numbers-dates-reading"
+              },
+              {
+                "activity_id": "en-a1-numbers-dates-writing",
+                "source_id": "en-a1-numbers-dates-writing",
+                "kind": "lesson",
+                "title": {
+                  "ru": "Письменный ответ",
+                  "pl": "Odpowiedź pisemna",
+                  "en": "Written response"
+                },
+                "mode": "quiz"
+              },
+              {
+                "activity_id": "en-a1-numbers-dates-dialogue",
+                "source_id": "en-a1-numbers-dates-dialogue",
+                "kind": "roleplay",
+                "title": {
+                  "ru": "Мини-диалог",
+                  "pl": "Mini-dialog",
+                  "en": "Mini dialogue"
+                },
+                "lesson_id": "en-a1-numbers-dates-reading"
+              }
+            ],
+            "goal": {
+              "ru": "Назвать дату, день рождения и записать номер телефона.",
+              "pl": "Podać datę, urodziny i zapisać numer telefonu.",
+              "en": "Say dates, birthdays, and write down phone numbers."
+            }
           }
         ]
       },
@@ -2056,6 +2130,80 @@
               "ru": "Пройти регистрацию на рейс, сдать багаж и найти выход на посадку.",
               "pl": "Przejść odprawę, nadać bagaż i znaleźć bramkę.",
               "en": "Check in for a flight, drop luggage, and find the gate."
+            }
+          },
+          {
+            "id": "en-a2-sports",
+            "title": {
+              "ru": "Спорт и активность (A2)",
+              "pl": "Sport i aktywność (A2)",
+              "en": "Sports and fitness (A2)"
+            },
+            "activities": [
+              {
+                "activity_id": "en-a2-sports-reading",
+                "source_id": "en-a2-sports-reading",
+                "kind": "lesson",
+                "title": {
+                  "ru": "Ключевая фраза: Спорт и активность (A2)",
+                  "pl": "Kluczowy zwrot: Sport i aktywność (A2)",
+                  "en": "Key phrase: Sports and fitness (A2)"
+                },
+                "mode": "quiz"
+              },
+              {
+                "activity_id": "en-a2-sports-listening",
+                "source_id": "en-a2-sports-listening",
+                "kind": "listening_gap",
+                "title": {
+                  "ru": "Аудирование: впиши слово",
+                  "pl": "Słuchanie: wpisz słowo",
+                  "en": "Listening: type the word"
+                },
+                "lesson_id": "en-a2-sports-reading",
+                "audio": {
+                  "normal": "polskiflow/audio/english/a2/en-a2-sports-normal.mp3",
+                  "slow": "polskiflow/audio/english/a2/en-a2-sports-slow.mp3"
+                }
+              },
+              {
+                "activity_id": "en-a2-sports-phrase",
+                "source_id": "en-a2-sports-phrase",
+                "kind": "phrase_builder",
+                "title": {
+                  "ru": "Собери фразу",
+                  "pl": "Ułóż zdanie",
+                  "en": "Build the sentence"
+                },
+                "lesson_id": "en-a2-sports-reading"
+              },
+              {
+                "activity_id": "en-a2-sports-writing",
+                "source_id": "en-a2-sports-writing",
+                "kind": "lesson",
+                "title": {
+                  "ru": "Письменный ответ",
+                  "pl": "Odpowiedź pisemna",
+                  "en": "Written response"
+                },
+                "mode": "quiz"
+              },
+              {
+                "activity_id": "en-a2-sports-dialogue",
+                "source_id": "en-a2-sports-dialogue",
+                "kind": "roleplay",
+                "title": {
+                  "ru": "Мини-диалог",
+                  "pl": "Mini-dialog",
+                  "en": "Mini dialogue"
+                },
+                "lesson_id": "en-a2-sports-reading"
+              }
+            ],
+            "goal": {
+              "ru": "Записаться на тренировку, обсудить пробежку и абонемент.",
+              "pl": "Zapisać się na trening i omówić aktywność.",
+              "en": "Book a training session and talk about fitness."
             }
           }
         ]
@@ -3080,6 +3228,80 @@
               "pl": "Omówić grupę docelową, komunikację i wyniki premiery.",
               "en": "Discuss target audience, messaging, and launch metrics."
             }
+          },
+          {
+            "id": "en-b1-environment",
+            "title": {
+              "ru": "Экология и быт (B1)",
+              "pl": "Ekologia na co dzień (B1)",
+              "en": "Everyday sustainability (B1)"
+            },
+            "activities": [
+              {
+                "activity_id": "en-b1-environment-reading",
+                "source_id": "en-b1-environment-reading",
+                "kind": "lesson",
+                "title": {
+                  "ru": "Ключевая фраза: Экология и быт (B1)",
+                  "pl": "Kluczowy zwrot: Ekologia na co dzień (B1)",
+                  "en": "Key phrase: Everyday sustainability (B1)"
+                },
+                "mode": "quiz"
+              },
+              {
+                "activity_id": "en-b1-environment-listening",
+                "source_id": "en-b1-environment-listening",
+                "kind": "listening_gap",
+                "title": {
+                  "ru": "Аудирование: впиши слово",
+                  "pl": "Słuchanie: wpisz słowo",
+                  "en": "Listening: type the word"
+                },
+                "lesson_id": "en-b1-environment-reading",
+                "audio": {
+                  "normal": "polskiflow/audio/english/b1/en-b1-environment-normal.mp3",
+                  "slow": "polskiflow/audio/english/b1/en-b1-environment-slow.mp3"
+                }
+              },
+              {
+                "activity_id": "en-b1-environment-phrase",
+                "source_id": "en-b1-environment-phrase",
+                "kind": "phrase_builder",
+                "title": {
+                  "ru": "Собери фразу",
+                  "pl": "Ułóż zdanie",
+                  "en": "Build the sentence"
+                },
+                "lesson_id": "en-b1-environment-reading"
+              },
+              {
+                "activity_id": "en-b1-environment-writing",
+                "source_id": "en-b1-environment-writing",
+                "kind": "lesson",
+                "title": {
+                  "ru": "Письменный ответ",
+                  "pl": "Odpowiedź pisemna",
+                  "en": "Written response"
+                },
+                "mode": "quiz"
+              },
+              {
+                "activity_id": "en-b1-environment-dialogue",
+                "source_id": "en-b1-environment-dialogue",
+                "kind": "roleplay",
+                "title": {
+                  "ru": "Мини-диалог",
+                  "pl": "Mini-dialog",
+                  "en": "Mini dialogue"
+                },
+                "lesson_id": "en-b1-environment-reading"
+              }
+            ],
+            "goal": {
+              "ru": "Обсудить сортировку отходов, экономию энергии и транспорт.",
+              "pl": "Omówić segregację odpadów i oszczędzanie energii.",
+              "en": "Discuss recycling, energy saving, and green commuting."
+            }
           }
         ]
       },
@@ -4103,6 +4325,80 @@
               "pl": "Omówić inflację, inwestycje i stabilność budżetu.",
               "en": "Discuss inflation, investment, and long-term budget resilience."
             }
+          },
+          {
+            "id": "en-b2-governance",
+            "title": {
+              "ru": "Корпоративное управление (B2)",
+              "pl": "Ład korporacyjny (B2)",
+              "en": "Corporate governance (B2)"
+            },
+            "activities": [
+              {
+                "activity_id": "en-b2-governance-reading",
+                "source_id": "en-b2-governance-reading",
+                "kind": "lesson",
+                "title": {
+                  "ru": "Ключевая фраза: Корпоративное управление (B2)",
+                  "pl": "Kluczowy zwrot: Ład korporacyjny (B2)",
+                  "en": "Key phrase: Corporate governance (B2)"
+                },
+                "mode": "quiz"
+              },
+              {
+                "activity_id": "en-b2-governance-listening",
+                "source_id": "en-b2-governance-listening",
+                "kind": "listening_gap",
+                "title": {
+                  "ru": "Аудирование: впиши слово",
+                  "pl": "Słuchanie: wpisz słowo",
+                  "en": "Listening: type the word"
+                },
+                "lesson_id": "en-b2-governance-reading",
+                "audio": {
+                  "normal": "polskiflow/audio/english/b2/en-b2-governance-normal.mp3",
+                  "slow": "polskiflow/audio/english/b2/en-b2-governance-slow.mp3"
+                }
+              },
+              {
+                "activity_id": "en-b2-governance-phrase",
+                "source_id": "en-b2-governance-phrase",
+                "kind": "phrase_builder",
+                "title": {
+                  "ru": "Собери фразу",
+                  "pl": "Ułóż zdanie",
+                  "en": "Build the sentence"
+                },
+                "lesson_id": "en-b2-governance-reading"
+              },
+              {
+                "activity_id": "en-b2-governance-writing",
+                "source_id": "en-b2-governance-writing",
+                "kind": "lesson",
+                "title": {
+                  "ru": "Письменный ответ",
+                  "pl": "Odpowiedź pisemna",
+                  "en": "Written response"
+                },
+                "mode": "quiz"
+              },
+              {
+                "activity_id": "en-b2-governance-dialogue",
+                "source_id": "en-b2-governance-dialogue",
+                "kind": "roleplay",
+                "title": {
+                  "ru": "Мини-диалог",
+                  "pl": "Mini-dialog",
+                  "en": "Mini dialogue"
+                },
+                "lesson_id": "en-b2-governance-reading"
+              }
+            ],
+            "goal": {
+              "ru": "Сформулировать правила прозрачности, отчётности и контроля рисков.",
+              "pl": "Sformułować zasady przejrzystości i kontroli ryzyka.",
+              "en": "Frame transparency rules, accountability, and risk oversight."
+            }
           }
         ]
       }
@@ -4773,6 +5069,78 @@
         "ru": "«Reduces exposure to ...» — снижает уязвимость к ...",
         "pl": "«Reduces exposure to ...» oznacza ogranicza ryzyko.",
         "en": "“Reduces exposure to” is precise financial phrasing."
+      }
+    },
+    "en-a1-numbers-dates-reading": {
+      "prompt": {
+        "ru": "Как спросить «Какое сегодня число?»",
+        "pl": "Jak zapytać «Jaka jest dzisiaj data?»",
+        "en": "How do you ask what today's date is?"
+      },
+      "options": [
+        "What is the date today?",
+        "Which number is day?",
+        "How date is today?"
+      ],
+      "correct_index": 0,
+      "explanation": {
+        "ru": "«What is the date today?» — естественный вопрос о дате.",
+        "pl": "«What is the date today?» to naturalne pytanie o datę.",
+        "en": "“What is the date today?” is the standard question."
+      }
+    },
+    "en-a2-sports-reading": {
+      "prompt": {
+        "ru": "Как сказать «Я хожу в зал два раза в неделю»?",
+        "pl": "Jak powiedzieć «Chodzę na siłownię dwa razy w tygodniu»?",
+        "en": "How do you say you go to the gym twice a week?"
+      },
+      "options": [
+        "I go to the gym twice a week.",
+        "I am going gym two times.",
+        "I go gym in twice."
+      ],
+      "correct_index": 0,
+      "explanation": {
+        "ru": "«Twice a week» — два раза в неделю.",
+        "pl": "«Twice a week» znaczy dwa razy w tygodniu.",
+        "en": "“Twice a week” expresses frequency cleanly."
+      }
+    },
+    "en-b1-environment-reading": {
+      "prompt": {
+        "ru": "Как сказать «Мы сократили использование одноразового пластика»?",
+        "pl": "Jak powiedzieć «Ograniczyliśmy zużycie plastiku»?",
+        "en": "How do you say we cut single-use plastic?"
+      },
+      "options": [
+        "We have reduced single-use plastic in the office.",
+        "We stopped plastic all.",
+        "Office has no plastic ever."
+      ],
+      "correct_index": 0,
+      "explanation": {
+        "ru": "«Reduce single-use plastic» — сократить одноразовый пластик.",
+        "pl": "«Reduce single-use plastic» to ograniczyć jednorazowy plastik.",
+        "en": "“Reduce single-use plastic” is the standard collocation."
+      }
+    },
+    "en-b2-governance-reading": {
+      "prompt": {
+        "ru": "Как подчеркнуть подотчётность руководства?",
+        "pl": "Jak podkreślić odpowiedzialność zarządu?",
+        "en": "How do you emphasise board accountability?"
+      },
+      "options": [
+        "Clear oversight mechanisms ensure accountability across departments.",
+        "Managers do whatever they want.",
+        "Accountability is optional here."
+      ],
+      "correct_index": 0,
+      "explanation": {
+        "ru": "«Ensure accountability» — обеспечивать подотчётность.",
+        "pl": "«Ensure accountability» oznacza zapewniać rozliczalność.",
+        "en": "“Ensure accountability” is formal governance phrasing."
       }
     }
   },
@@ -7483,6 +7851,166 @@
         "pl": "Na przykład: We need a financial buffer.",
         "en": "For example: We need a financial buffer."
       }
+    },
+    "en-a1-numbers-dates-listening": {
+      "prompt": {
+        "ru": "Послушай и впиши пропущенное слово.",
+        "pl": "Posłuchaj i wpisz brakujące słowo.",
+        "en": "Listen and type the missing word."
+      },
+      "gap": [
+        "My birthday is on the ",
+        " of May."
+      ],
+      "answers": [
+        "fifth"
+      ],
+      "retry": {
+        "ru": "Попробуй медленную запись.",
+        "pl": "Spróbuj wolniejszego nagrania.",
+        "en": "Try the slower recording."
+      },
+      "explanation": {
+        "ru": "My birthday is on the fifth of May.",
+        "pl": "My birthday is on the fifth of May.",
+        "en": "My birthday is on the fifth of May."
+      }
+    },
+    "en-a1-numbers-dates-writing": {
+      "prompt": {
+        "ru": "Напиши по-английски: «Сегодня пятница».",
+        "pl": "Напиши по-английски: «Сегодня пятница».",
+        "en": "Напиши по-английски: «Сегодня пятница»."
+      },
+      "answers": [
+        "Today is Friday.",
+        "It is Friday today."
+      ],
+      "explanation": {
+        "ru": "Например: Today is Friday.",
+        "pl": "Na przykład: Today is Friday.",
+        "en": "For example: Today is Friday."
+      }
+    },
+    "en-a2-sports-listening": {
+      "prompt": {
+        "ru": "Послушай и впиши пропущенное слово.",
+        "pl": "Posłuchaj i wpisz brakujące słowo.",
+        "en": "Listen and type the missing word."
+      },
+      "gap": [
+        "We usually go ",
+        " before work."
+      ],
+      "answers": [
+        "running"
+      ],
+      "retry": {
+        "ru": "Попробуй медленную запись.",
+        "pl": "Spróbuj wolniejszego nagrania.",
+        "en": "Try the slower recording."
+      },
+      "explanation": {
+        "ru": "We usually go running before work.",
+        "pl": "We usually go running before work.",
+        "en": "We usually go running before work."
+      }
+    },
+    "en-a2-sports-writing": {
+      "prompt": {
+        "ru": "Напиши по-английски: «Я люблю плавать».",
+        "pl": "Напиши по-английски: «Я люблю плавать».",
+        "en": "Напиши по-английски: «Я люблю плавать»."
+      },
+      "answers": [
+        "I like swimming.",
+        "I love swimming."
+      ],
+      "explanation": {
+        "ru": "Например: I like swimming.",
+        "pl": "Na przykład: I like swimming.",
+        "en": "For example: I like swimming."
+      }
+    },
+    "en-b1-environment-listening": {
+      "prompt": {
+        "ru": "Послушай и впиши пропущенное слово.",
+        "pl": "Posłuchaj i wpisz brakujące słowo.",
+        "en": "Listen and type the missing word."
+      },
+      "gap": [
+        "Switching off monitors saves ",
+        "."
+      ],
+      "answers": [
+        "electricity"
+      ],
+      "retry": {
+        "ru": "Попробуй медленную запись.",
+        "pl": "Spróbuj wolniejszego nagrania.",
+        "en": "Try the slower recording."
+      },
+      "explanation": {
+        "ru": "Switching off monitors saves electricity.",
+        "pl": "Switching off monitors saves electricity.",
+        "en": "Switching off monitors saves electricity."
+      }
+    },
+    "en-b1-environment-writing": {
+      "prompt": {
+        "ru": "Напиши по-английски: «Мы сортируем бумагу и стекло».",
+        "pl": "Напиши по-английски: «Мы сортируем бумагу и стекло».",
+        "en": "Напиши по-английски: «Мы сортируем бумагу и стекло»."
+      },
+      "answers": [
+        "We recycle paper and glass.",
+        "We sort paper and glass."
+      ],
+      "explanation": {
+        "ru": "Например: We recycle paper and glass.",
+        "pl": "Na przykład: We recycle paper and glass.",
+        "en": "For example: We recycle paper and glass."
+      }
+    },
+    "en-b2-governance-listening": {
+      "prompt": {
+        "ru": "Послушай и впиши пропущенное слово.",
+        "pl": "Posłuchaj i wpisz brakujące słowo.",
+        "en": "Listen and type the missing word."
+      },
+      "gap": [
+        "Quarterly reviews identify potential ",
+        " early."
+      ],
+      "answers": [
+        "conflicts"
+      ],
+      "retry": {
+        "ru": "Попробуй медленную запись.",
+        "pl": "Spróbuj wolniejszego nagrania.",
+        "en": "Try the slower recording."
+      },
+      "explanation": {
+        "ru": "Quarterly reviews identify potential conflicts early.",
+        "pl": "Quarterly reviews identify potential conflicts early.",
+        "en": "Quarterly reviews identify potential conflicts early."
+      }
+    },
+    "en-b2-governance-writing": {
+      "prompt": {
+        "ru": "Напиши по-английски: «Правила должны быть прозрачными».",
+        "pl": "Напиши по-английски: «Правила должны быть прозрачными».",
+        "en": "Напиши по-английски: «Правила должны быть прозрачными»."
+      },
+      "answers": [
+        "The rules must be transparent.",
+        "Rules should be transparent."
+      ],
+      "explanation": {
+        "ru": "Например: The rules must be transparent.",
+        "pl": "Na przykład: The rules must be transparent.",
+        "en": "For example: The rules must be transparent."
+      }
     }
   },
   "web_order": {
@@ -8993,6 +9521,114 @@
         "ru": "Начни с: Central banks",
         "pl": "Zacznij od: Central banks",
         "en": "Start with: Central banks"
+      },
+      "explanation": {
+        "ru": "Верный порядок слов.",
+        "pl": "Poprawny szyk zdania.",
+        "en": "Correct word order."
+      }
+    },
+    "en-a1-numbers-dates-phrase": {
+      "prompt": {
+        "ru": "Собери фразу по порядку.",
+        "pl": "Ułóż zdanie po kolei.",
+        "en": "Put the sentence in order."
+      },
+      "parts": [
+        "March tenth.",
+        "The course",
+        "starts on"
+      ],
+      "order": [
+        1,
+        2,
+        0
+      ],
+      "retry": {
+        "ru": "Начни с: The course",
+        "pl": "Zacznij od: The course",
+        "en": "Start with: The course"
+      },
+      "explanation": {
+        "ru": "Верный порядок слов.",
+        "pl": "Poprawny szyk zdania.",
+        "en": "Correct word order."
+      }
+    },
+    "en-a2-sports-phrase": {
+      "prompt": {
+        "ru": "Собери фразу по порядку.",
+        "pl": "Ułóż zdanie po kolei.",
+        "en": "Put the sentence in order."
+      },
+      "parts": [
+        "a month.",
+        "I joined",
+        "the sports club"
+      ],
+      "order": [
+        1,
+        2,
+        0
+      ],
+      "retry": {
+        "ru": "Начни с: I joined",
+        "pl": "Zacznij od: I joined",
+        "en": "Start with: I joined"
+      },
+      "explanation": {
+        "ru": "Верный порядок слов.",
+        "pl": "Poprawny szyk zdania.",
+        "en": "Correct word order."
+      }
+    },
+    "en-b1-environment-phrase": {
+      "prompt": {
+        "ru": "Собери фразу по порядку.",
+        "pl": "Ułóż zdanie po kolei.",
+        "en": "Put the sentence in order."
+      },
+      "parts": [
+        "public transit",
+        "Taking",
+        "cuts emissions."
+      ],
+      "order": [
+        1,
+        0,
+        2
+      ],
+      "retry": {
+        "ru": "Начни с: Taking",
+        "pl": "Zacznij od: Taking",
+        "en": "Start with: Taking"
+      },
+      "explanation": {
+        "ru": "Верный порядок слов.",
+        "pl": "Poprawny szyk zdania.",
+        "en": "Correct word order."
+      }
+    },
+    "en-b2-governance-phrase": {
+      "prompt": {
+        "ru": "Собери фразу по порядку.",
+        "pl": "Ułóż zdanie po kolei.",
+        "en": "Put the sentence in order."
+      },
+      "parts": [
+        "reviewed annually.",
+        "Compliance policies",
+        "must be"
+      ],
+      "order": [
+        1,
+        2,
+        0
+      ],
+      "retry": {
+        "ru": "Начни с: Compliance policies",
+        "pl": "Zacznij od: Compliance policies",
+        "en": "Start with: Compliance policies"
       },
       "explanation": {
         "ru": "Верный порядок слов.",
@@ -11958,6 +12594,234 @@
           "ru": "Попробуй: Diversifying revenue streams reduces exposure to seasonal downturns. -> We need a financial buffer.",
           "pl": "Spróbuj: Diversifying revenue streams reduces exposure to seasonal downturns. -> We need a financial buffer.",
           "en": "Try: Diversifying revenue streams reduces exposure to seasonal downturns. -> We need a financial buffer."
+        },
+        "success": {
+          "ru": "Отличный диалог!",
+          "pl": "Świetny dialog!",
+          "en": "Great dialogue!"
+        }
+      }
+    },
+    "en-a1-numbers-dates-dialogue": {
+      "prompt": {
+        "ru": "Выбери подходящие реплики в диалоге.",
+        "pl": "Wybierz odpowiednie odpowiedzi w dialogu.",
+        "en": "Choose the right replies in the dialogue."
+      },
+      "nodes": {
+        "start": {
+          "line": "When does the course begin?",
+          "choices": [
+            {
+              "label": "The course starts on March tenth.",
+              "target": "followup"
+            },
+            {
+              "label": "No, thanks.",
+              "target": "miss"
+            }
+          ]
+        },
+        "followup": {
+          "line": "And what is the date today?",
+          "choices": [
+            {
+              "label": "Today is Friday.",
+              "target": "done"
+            },
+            {
+              "label": "Goodbye.",
+              "target": "miss"
+            }
+          ]
+        },
+        "miss": {
+          "line": "Could you repeat that?",
+          "choices": [],
+          "result": "miss"
+        },
+        "done": {
+          "line": "Great, thank you!",
+          "choices": [],
+          "result": "success"
+        }
+      },
+      "results": {
+        "miss": {
+          "ru": "Попробуй: The course starts on March tenth. -> Today is Friday.",
+          "pl": "Spróbuj: The course starts on March tenth. -> Today is Friday.",
+          "en": "Try: The course starts on March tenth. -> Today is Friday."
+        },
+        "success": {
+          "ru": "Отличный диалог!",
+          "pl": "Świetny dialog!",
+          "en": "Great dialogue!"
+        }
+      }
+    },
+    "en-a2-sports-dialogue": {
+      "prompt": {
+        "ru": "Выбери подходящие реплики в диалоге.",
+        "pl": "Wybierz odpowiednie odpowiedzi w dialogu.",
+        "en": "Choose the right replies in the dialogue."
+      },
+      "nodes": {
+        "start": {
+          "line": "How often do you exercise?",
+          "choices": [
+            {
+              "label": "I go to the gym twice a week.",
+              "target": "followup"
+            },
+            {
+              "label": "No, thanks.",
+              "target": "miss"
+            }
+          ]
+        },
+        "followup": {
+          "line": "Do you train outdoors too?",
+          "choices": [
+            {
+              "label": "Yes, we usually go running before work.",
+              "target": "done"
+            },
+            {
+              "label": "Goodbye.",
+              "target": "miss"
+            }
+          ]
+        },
+        "miss": {
+          "line": "Could you repeat that?",
+          "choices": [],
+          "result": "miss"
+        },
+        "done": {
+          "line": "Great, thank you!",
+          "choices": [],
+          "result": "success"
+        }
+      },
+      "results": {
+        "miss": {
+          "ru": "Попробуй: I go to the gym twice a week. -> Yes, we usually go running before work.",
+          "pl": "Spróbuj: I go to the gym twice a week. -> Yes, we usually go running before work.",
+          "en": "Try: I go to the gym twice a week. -> Yes, we usually go running before work."
+        },
+        "success": {
+          "ru": "Отличный диалог!",
+          "pl": "Świetny dialog!",
+          "en": "Great dialogue!"
+        }
+      }
+    },
+    "en-b1-environment-dialogue": {
+      "prompt": {
+        "ru": "Выбери подходящие реплики в диалоге.",
+        "pl": "Wybierz odpowiednie odpowiedzi w dialogu.",
+        "en": "Choose the right replies in the dialogue."
+      },
+      "nodes": {
+        "start": {
+          "line": "What green habits does your team follow?",
+          "choices": [
+            {
+              "label": "We have reduced single-use plastic in the office.",
+              "target": "followup"
+            },
+            {
+              "label": "No, thanks.",
+              "target": "miss"
+            }
+          ]
+        },
+        "followup": {
+          "line": "Anything else?",
+          "choices": [
+            {
+              "label": "We recycle paper and glass.",
+              "target": "done"
+            },
+            {
+              "label": "Goodbye.",
+              "target": "miss"
+            }
+          ]
+        },
+        "miss": {
+          "line": "Could you repeat that?",
+          "choices": [],
+          "result": "miss"
+        },
+        "done": {
+          "line": "Great, thank you!",
+          "choices": [],
+          "result": "success"
+        }
+      },
+      "results": {
+        "miss": {
+          "ru": "Попробуй: We have reduced single-use plastic in the office. -> We recycle paper and glass.",
+          "pl": "Spróbuj: We have reduced single-use plastic in the office. -> We recycle paper and glass.",
+          "en": "Try: We have reduced single-use plastic in the office. -> We recycle paper and glass."
+        },
+        "success": {
+          "ru": "Отличный диалог!",
+          "pl": "Świetny dialog!",
+          "en": "Great dialogue!"
+        }
+      }
+    },
+    "en-b2-governance-dialogue": {
+      "prompt": {
+        "ru": "Выбери подходящие реплики в диалоге.",
+        "pl": "Wybierz odpowiednie odpowiedzi w dialogu.",
+        "en": "Choose the right replies in the dialogue."
+      },
+      "nodes": {
+        "start": {
+          "line": "How do you prevent compliance blind spots?",
+          "choices": [
+            {
+              "label": "Clear oversight mechanisms ensure accountability across departments.",
+              "target": "followup"
+            },
+            {
+              "label": "No, thanks.",
+              "target": "miss"
+            }
+          ]
+        },
+        "followup": {
+          "line": "How often are policies checked?",
+          "choices": [
+            {
+              "label": "Compliance policies must be reviewed annually.",
+              "target": "done"
+            },
+            {
+              "label": "Goodbye.",
+              "target": "miss"
+            }
+          ]
+        },
+        "miss": {
+          "line": "Could you repeat that?",
+          "choices": [],
+          "result": "miss"
+        },
+        "done": {
+          "line": "Great, thank you!",
+          "choices": [],
+          "result": "success"
+        }
+      },
+      "results": {
+        "miss": {
+          "ru": "Попробуй: Clear oversight mechanisms ensure accountability across departments. -> Compliance policies must be reviewed annually.",
+          "pl": "Spróbuj: Clear oversight mechanisms ensure accountability across departments. -> Compliance policies must be reviewed annually.",
+          "en": "Try: Clear oversight mechanisms ensure accountability across departments. -> Compliance policies must be reviewed annually."
         },
         "success": {
           "ru": "Отличный диалог!",

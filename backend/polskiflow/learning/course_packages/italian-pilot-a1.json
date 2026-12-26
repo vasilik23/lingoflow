@@ -2982,6 +2982,144 @@
                 "lesson_id": "a2-family-dinner-reading"
               }
             ]
+          },
+          {
+            "id": "a2-hobbies-weekends",
+            "title": {
+              "ru": "Хобби и выходные",
+              "pl": "Hobby i weekendy",
+              "en": "Hobbies and weekends"
+            },
+            "activities": [
+              {
+                "activity_id": "a2-hobbies-weekends-reading",
+                "source_id": "a2-hobbies-weekends-reading",
+                "kind": "lesson",
+                "title": {
+                  "ru": "Ключевая фраза: Хобби и выходные",
+                  "pl": "Kluczowy zwrot: Hobby i weekendy",
+                  "en": "Key phrase: Hobbies and weekends"
+                },
+                "mode": "quiz"
+              },
+              {
+                "activity_id": "a2-hobbies-weekends-listening",
+                "source_id": "a2-hobbies-weekends-listening",
+                "kind": "listening_gap",
+                "title": {
+                  "ru": "Аудирование: впиши слово",
+                  "pl": "Słuchanie: wpisz słowo",
+                  "en": "Listening: type the word"
+                },
+                "lesson_id": "a2-hobbies-weekends-reading",
+                "audio": {
+                  "normal": "polskiflow/audio/italian/a2/a2-hobbies-weekends-normal.mp3",
+                  "slow": "polskiflow/audio/italian/a2/a2-hobbies-weekends-slow.mp3"
+                }
+              },
+              {
+                "activity_id": "a2-hobbies-weekends-phrase",
+                "source_id": "a2-hobbies-weekends-phrase",
+                "kind": "phrase_builder",
+                "title": {
+                  "ru": "Собери фразу",
+                  "pl": "Ułóż zdanie",
+                  "en": "Build the sentence"
+                },
+                "lesson_id": "a2-hobbies-weekends-reading"
+              },
+              {
+                "activity_id": "a2-hobbies-weekends-writing",
+                "source_id": "a2-hobbies-weekends-writing",
+                "kind": "lesson",
+                "title": {
+                  "ru": "Письменный ответ",
+                  "pl": "Odpowiedź pisemna",
+                  "en": "Written response"
+                },
+                "mode": "quiz"
+              },
+              {
+                "activity_id": "a2-hobbies-weekends-dialogue",
+                "source_id": "a2-hobbies-weekends-dialogue",
+                "kind": "roleplay",
+                "title": {
+                  "ru": "Мини-диалог",
+                  "pl": "Mini-dialog",
+                  "en": "Mini dialogue"
+                },
+                "lesson_id": "a2-hobbies-weekends-reading"
+              }
+            ]
+          },
+          {
+            "id": "a2-bank-transfer",
+            "title": {
+              "ru": "Перевод и счёт",
+              "pl": "Przelew i konto",
+              "en": "Bank transfer"
+            },
+            "activities": [
+              {
+                "activity_id": "a2-bank-transfer-reading",
+                "source_id": "a2-bank-transfer-reading",
+                "kind": "lesson",
+                "title": {
+                  "ru": "Ключевая фраза: Перевод и счёт",
+                  "pl": "Kluczowy zwrot: Przelew i konto",
+                  "en": "Key phrase: Bank transfer"
+                },
+                "mode": "quiz"
+              },
+              {
+                "activity_id": "a2-bank-transfer-listening",
+                "source_id": "a2-bank-transfer-listening",
+                "kind": "listening_gap",
+                "title": {
+                  "ru": "Аудирование: впиши слово",
+                  "pl": "Słuchanie: wpisz słowo",
+                  "en": "Listening: type the word"
+                },
+                "lesson_id": "a2-bank-transfer-reading",
+                "audio": {
+                  "normal": "polskiflow/audio/italian/a2/a2-bank-transfer-normal.mp3",
+                  "slow": "polskiflow/audio/italian/a2/a2-bank-transfer-slow.mp3"
+                }
+              },
+              {
+                "activity_id": "a2-bank-transfer-phrase",
+                "source_id": "a2-bank-transfer-phrase",
+                "kind": "phrase_builder",
+                "title": {
+                  "ru": "Собери фразу",
+                  "pl": "Ułóż zdanie",
+                  "en": "Build the sentence"
+                },
+                "lesson_id": "a2-bank-transfer-reading"
+              },
+              {
+                "activity_id": "a2-bank-transfer-writing",
+                "source_id": "a2-bank-transfer-writing",
+                "kind": "lesson",
+                "title": {
+                  "ru": "Письменный ответ",
+                  "pl": "Odpowiedź pisemna",
+                  "en": "Written response"
+                },
+                "mode": "quiz"
+              },
+              {
+                "activity_id": "a2-bank-transfer-dialogue",
+                "source_id": "a2-bank-transfer-dialogue",
+                "kind": "roleplay",
+                "title": {
+                  "ru": "Мини-диалог",
+                  "pl": "Mini-dialog",
+                  "en": "Mini dialogue"
+                },
+                "lesson_id": "a2-bank-transfer-reading"
+              }
+            ]
           }
         ]
       },
@@ -3924,6 +4062,75 @@
                   "en": "Mini dialogue"
                 },
                 "lesson_id": "b1-project-review-reading"
+              }
+            ]
+          },
+          {
+            "id": "b1-software-update",
+            "title": {
+              "ru": "Обновление сервиса",
+              "pl": "Aktualizacja usługi",
+              "en": "Service update"
+            },
+            "activities": [
+              {
+                "activity_id": "b1-software-update-reading",
+                "source_id": "b1-software-update-reading",
+                "kind": "lesson",
+                "title": {
+                  "ru": "Ключевая фраза: Обновление сервиса",
+                  "pl": "Kluczowy zwrot: Aktualizacja usługi",
+                  "en": "Key phrase: Service update"
+                },
+                "mode": "quiz"
+              },
+              {
+                "activity_id": "b1-software-update-listening",
+                "source_id": "b1-software-update-listening",
+                "kind": "listening_gap",
+                "title": {
+                  "ru": "Аудирование: впиши слово",
+                  "pl": "Słuchanie: wpisz słowo",
+                  "en": "Listening: type the word"
+                },
+                "lesson_id": "b1-software-update-reading",
+                "audio": {
+                  "normal": "polskiflow/audio/italian/b1/b1-software-update-normal.mp3",
+                  "slow": "polskiflow/audio/italian/b1/b1-software-update-slow.mp3"
+                }
+              },
+              {
+                "activity_id": "b1-software-update-phrase",
+                "source_id": "b1-software-update-phrase",
+                "kind": "phrase_builder",
+                "title": {
+                  "ru": "Собери фразу",
+                  "pl": "Ułóż zdanie",
+                  "en": "Build the sentence"
+                },
+                "lesson_id": "b1-software-update-reading"
+              },
+              {
+                "activity_id": "b1-software-update-writing",
+                "source_id": "b1-software-update-writing",
+                "kind": "lesson",
+                "title": {
+                  "ru": "Письменный ответ",
+                  "pl": "Odpowiedź pisemna",
+                  "en": "Written response"
+                },
+                "mode": "quiz"
+              },
+              {
+                "activity_id": "b1-software-update-dialogue",
+                "source_id": "b1-software-update-dialogue",
+                "kind": "roleplay",
+                "title": {
+                  "ru": "Мини-диалог",
+                  "pl": "Mini-dialog",
+                  "en": "Mini dialogue"
+                },
+                "lesson_id": "b1-software-update-reading"
               }
             ]
           }
@@ -4870,6 +5077,75 @@
                 "lesson_id": "b2-climate-policy-reading"
               }
             ]
+          },
+          {
+            "id": "b2-media-literacy",
+            "title": {
+              "ru": "Медиаграмотность",
+              "pl": "Umiejętność oceny mediów",
+              "en": "Media literacy"
+            },
+            "activities": [
+              {
+                "activity_id": "b2-media-literacy-reading",
+                "source_id": "b2-media-literacy-reading",
+                "kind": "lesson",
+                "title": {
+                  "ru": "Ключевая фраза: Медиаграмотность",
+                  "pl": "Kluczowy zwrot: Umiejętność oceny mediów",
+                  "en": "Key phrase: Media literacy"
+                },
+                "mode": "quiz"
+              },
+              {
+                "activity_id": "b2-media-literacy-listening",
+                "source_id": "b2-media-literacy-listening",
+                "kind": "listening_gap",
+                "title": {
+                  "ru": "Аудирование: впиши слово",
+                  "pl": "Słuchanie: wpisz słowo",
+                  "en": "Listening: type the word"
+                },
+                "lesson_id": "b2-media-literacy-reading",
+                "audio": {
+                  "normal": "polskiflow/audio/italian/b2/b2-media-literacy-normal.mp3",
+                  "slow": "polskiflow/audio/italian/b2/b2-media-literacy-slow.mp3"
+                }
+              },
+              {
+                "activity_id": "b2-media-literacy-phrase",
+                "source_id": "b2-media-literacy-phrase",
+                "kind": "phrase_builder",
+                "title": {
+                  "ru": "Собери фразу",
+                  "pl": "Ułóż zdanie",
+                  "en": "Build the sentence"
+                },
+                "lesson_id": "b2-media-literacy-reading"
+              },
+              {
+                "activity_id": "b2-media-literacy-writing",
+                "source_id": "b2-media-literacy-writing",
+                "kind": "lesson",
+                "title": {
+                  "ru": "Письменный ответ",
+                  "pl": "Odpowiedź pisemna",
+                  "en": "Written response"
+                },
+                "mode": "quiz"
+              },
+              {
+                "activity_id": "b2-media-literacy-dialogue",
+                "source_id": "b2-media-literacy-dialogue",
+                "kind": "roleplay",
+                "title": {
+                  "ru": "Мини-диалог",
+                  "pl": "Mini-dialog",
+                  "en": "Mini dialogue"
+                },
+                "lesson_id": "b2-media-literacy-reading"
+              }
+            ]
           }
         ]
       }
@@ -5268,6 +5544,78 @@
         "ru": "«Potenziare il trasporto pubblico» — развивать общественный транспорт.",
         "pl": "«Potenziare» oznacza wzmacniać / rozwijać.",
         "en": "“Potenziare” means strengthen or expand."
+      }
+    },
+    "a2-hobbies-weekends-reading": {
+      "prompt": {
+        "ru": "Как сказать «В субботу я обычно катаюсь на велосипеде»?",
+        "pl": "Jak powiedzieć «W sobotę zwykle jeżdżę na rowerze»?",
+        "en": "How do you say you usually cycle on Saturday?"
+      },
+      "options": [
+        "Il sabato di solito vado in bicicletta.",
+        "Sabato vado a bici sempre.",
+        "Bicicletta è sabato."
+      ],
+      "correct_index": 0,
+      "explanation": {
+        "ru": "«Il sabato» — по субботам; «andare in bicicletta» — кататься на велосипеде.",
+        "pl": "«Il sabato» oznacza w soboty.",
+        "en": "“Il sabato” means on Saturdays."
+      }
+    },
+    "a2-bank-transfer-reading": {
+      "prompt": {
+        "ru": "Как спросить, есть ли комиссия за перевод?",
+        "pl": "Jak zapytać o prowizję za przelew?",
+        "en": "How do you ask if there is a transfer fee?"
+      },
+      "options": [
+        "C’è una commissione per questo bonifico?",
+        "Quanto costa banca?",
+        "Non voglio pagare soldi."
+      ],
+      "correct_index": 0,
+      "explanation": {
+        "ru": "«Bonifico» — банковский перевод; «commissione» — комиссия.",
+        "pl": "«Bonifico» to przelew, a «commissione» to prowizja.",
+        "en": "“Bonifico” is a bank transfer."
+      }
+    },
+    "b1-software-update-reading": {
+      "prompt": {
+        "ru": "Как сообщить пользователям о плановых работах?",
+        "pl": "Jak poinformować użytkowników o pracach serwisowych?",
+        "en": "How do you inform users about scheduled maintenance?"
+      },
+      "options": [
+        "Domani mattina è prevista una breve manutenzione tecnica.",
+        "Il sito si rompe domani.",
+        "Non aprite mai l'app."
+      ],
+      "correct_index": 0,
+      "explanation": {
+        "ru": "«Manutenzione tecnica» — техническое обслуживание.",
+        "pl": "«Manutenzione tecnica» oznacza prace techniczne.",
+        "en": "“Manutenzione tecnica” means technical maintenance."
+      }
+    },
+    "b2-media-literacy-reading": {
+      "prompt": {
+        "ru": "Как призвать проверять первоисточники новостей?",
+        "pl": "Jak zachęcić do sprawdzania źródeł wiadomości?",
+        "en": "How do you urge checking primary news sources?"
+      },
+      "options": [
+        "Prima di condividere una notizia conviene verificare la fonte originale.",
+        "Leggi solo i titoli.",
+        "Tutto su internet è vero."
+      ],
+      "correct_index": 0,
+      "explanation": {
+        "ru": "«Verificare la fonte originale» — проверить первоисточник.",
+        "pl": "«Verificare la fonte» znaczy sprawdzić źródło.",
+        "en": "“Verificare la fonte” means verify the source."
       }
     }
   },
@@ -9332,6 +9680,166 @@
         "pl": "Na przykład: Servono investimenti a lungo termine.",
         "en": "For example: Servono investimenti a lungo termine."
       }
+    },
+    "a2-hobbies-weekends-listening": {
+      "prompt": {
+        "ru": "Послушай и впиши пропущенное слово.",
+        "pl": "Posłuchaj i wpisz brakujące słowo.",
+        "en": "Listen and type the missing word."
+      },
+      "gap": [
+        "Nel tempo libero mi piace ",
+        " fotografie."
+      ],
+      "answers": [
+        "scattare"
+      ],
+      "retry": {
+        "ru": "Попробуй медленную запись.",
+        "pl": "Spróbuj wolniejszego nagrania.",
+        "en": "Try the slower recording."
+      },
+      "explanation": {
+        "ru": "Nel tempo libero mi piace scattare fotografie.",
+        "pl": "Nel tempo libero mi piace scattare fotografie.",
+        "en": "Nel tempo libero mi piace scattare fotografie."
+      }
+    },
+    "a2-hobbies-weekends-writing": {
+      "prompt": {
+        "ru": "Напиши по-итальянски: «Я люблю читать книги».",
+        "pl": "Напиши по-итальянски: «Я люблю читать книги».",
+        "en": "Напиши по-итальянски: «Я люблю читать книги»."
+      },
+      "answers": [
+        "Mi piace leggere libri.",
+        "Amo leggere libri."
+      ],
+      "explanation": {
+        "ru": "Например: Mi piace leggere libri.",
+        "pl": "Na przykład: Mi piace leggere libri.",
+        "en": "For example: Mi piace leggere libri."
+      }
+    },
+    "a2-bank-transfer-listening": {
+      "prompt": {
+        "ru": "Послушай и впиши пропущенное слово.",
+        "pl": "Posłuchaj i wpisz brakujące słowo.",
+        "en": "Listen and type the missing word."
+      },
+      "gap": [
+        "Inserisca il codice ",
+        " per confermare."
+      ],
+      "answers": [
+        "fiscale"
+      ],
+      "retry": {
+        "ru": "Попробуй медленную запись.",
+        "pl": "Spróbuj wolniejszego nagrania.",
+        "en": "Try the slower recording."
+      },
+      "explanation": {
+        "ru": "Inserisca il codice fiscale per confermare.",
+        "pl": "Inserisca il codice fiscale per confermare.",
+        "en": "Inserisca il codice fiscale per confermare."
+      }
+    },
+    "a2-bank-transfer-writing": {
+      "prompt": {
+        "ru": "Напиши по-итальянски: «Мне нужен чек».",
+        "pl": "Напиши по-итальянски: «Мне нужен чек».",
+        "en": "Напиши по-итальянски: «Мне нужен чек»."
+      },
+      "answers": [
+        "Mi serve la ricevuta.",
+        "Vorrei la ricevuta."
+      ],
+      "explanation": {
+        "ru": "Например: Mi serve la ricevuta.",
+        "pl": "Na przykład: Mi serve la ricevuta.",
+        "en": "For example: Mi serve la ricevuta."
+      }
+    },
+    "b1-software-update-listening": {
+      "prompt": {
+        "ru": "Послушай и впиши пропущенное слово.",
+        "pl": "Posłuchaj i wpisz brakujące słowo.",
+        "en": "Listen and type the missing word."
+      },
+      "gap": [
+        "L’aggiornamento migliora la ",
+        " dell’app."
+      ],
+      "answers": [
+        "stabilità"
+      ],
+      "retry": {
+        "ru": "Попробуй медленную запись.",
+        "pl": "Spróbuj wolniejszego nagrania.",
+        "en": "Try the slower recording."
+      },
+      "explanation": {
+        "ru": "L’aggiornamento migliora la stabilità dell’app.",
+        "pl": "L’aggiornamento migliora la stabilità dell’app.",
+        "en": "L’aggiornamento migliora la stabilità dell’app."
+      }
+    },
+    "b1-software-update-writing": {
+      "prompt": {
+        "ru": "Напиши по-итальянски: «Система работает стабильно».",
+        "pl": "Напиши по-итальянски: «Система работает стабильно».",
+        "en": "Напиши по-итальянски: «Система работает стабильно»."
+      },
+      "answers": [
+        "Il sistema funziona in modo stabile.",
+        "Il sistema è stabile."
+      ],
+      "explanation": {
+        "ru": "Например: Il sistema funziona in modo stabile.",
+        "pl": "Na przykład: Il sistema funziona in modo stabile.",
+        "en": "For example: Il sistema funziona in modo stabile."
+      }
+    },
+    "b2-media-literacy-listening": {
+      "prompt": {
+        "ru": "Послушай и впиши пропущенное слово.",
+        "pl": "Posłuchaj i wpisz brakujące słowo.",
+        "en": "Listen and type the missing word."
+      },
+      "gap": [
+        "I titoli sensazionalistici spesso distorcono il ",
+        "."
+      ],
+      "answers": [
+        "contesto"
+      ],
+      "retry": {
+        "ru": "Попробуй медленную запись.",
+        "pl": "Spróbuj wolniejszego nagrania.",
+        "en": "Try the slower recording."
+      },
+      "explanation": {
+        "ru": "I titoli sensazionalistici spesso distorcono il contesto.",
+        "pl": "I titoli sensazionalistici spesso distorcono il contesto.",
+        "en": "I titoli sensazionalistici spesso distorcono il contesto."
+      }
+    },
+    "b2-media-literacy-writing": {
+      "prompt": {
+        "ru": "Напиши по-итальянски: «Нужно проверять источники».",
+        "pl": "Напиши по-итальянски: «Нужно проверять источники».",
+        "en": "Напиши по-итальянски: «Нужно проверять источники»."
+      },
+      "answers": [
+        "Bisogna verificare le fonti.",
+        "Dobbiamo verificare le fonti."
+      ],
+      "explanation": {
+        "ru": "Например: Bisogna verificare le fonti.",
+        "pl": "Na przykład: Bisogna verificare le fonti.",
+        "en": "For example: Bisogna verificare le fonti."
+      }
     }
   },
   "web_order": {
@@ -11197,6 +11705,114 @@
         "ru": "Начни с: Investiamo",
         "pl": "Zacznij od: Investiamo",
         "en": "Start with: Investiamo"
+      },
+      "explanation": {
+        "ru": "Верный порядок слов.",
+        "pl": "Poprawny szyk zdania.",
+        "en": "Correct word order."
+      }
+    },
+    "a2-hobbies-weekends-phrase": {
+      "prompt": {
+        "ru": "Собери фразу по порядку.",
+        "pl": "Ułóż zdanie po kolei.",
+        "en": "Put the sentence in order."
+      },
+      "parts": [
+        "al parco",
+        "Andiamo spesso",
+        "la domenica."
+      ],
+      "order": [
+        1,
+        0,
+        2
+      ],
+      "retry": {
+        "ru": "Начни с: Andiamo spesso",
+        "pl": "Zacznij od: Andiamo spesso",
+        "en": "Start with: Andiamo spesso"
+      },
+      "explanation": {
+        "ru": "Верный порядок слов.",
+        "pl": "Poprawny szyk zdania.",
+        "en": "Correct word order."
+      }
+    },
+    "a2-bank-transfer-phrase": {
+      "prompt": {
+        "ru": "Собери фразу по порядку.",
+        "pl": "Ułóż zdanie po kolei.",
+        "en": "Put the sentence in order."
+      },
+      "parts": [
+        "un bonifico",
+        "Devo fare",
+        "entro venerdì."
+      ],
+      "order": [
+        1,
+        0,
+        2
+      ],
+      "retry": {
+        "ru": "Начни с: Devo fare",
+        "pl": "Zacznij od: Devo fare",
+        "en": "Start with: Devo fare"
+      },
+      "explanation": {
+        "ru": "Верный порядок слов.",
+        "pl": "Poprawny szyk zdania.",
+        "en": "Correct word order."
+      }
+    },
+    "b1-software-update-phrase": {
+      "prompt": {
+        "ru": "Собери фразу по порядку.",
+        "pl": "Ułóż zdanie po kolei.",
+        "en": "Put the sentence in order."
+      },
+      "parts": [
+        "alcuni errori",
+        "Abbiamo risolto",
+        "segnalati."
+      ],
+      "order": [
+        1,
+        0,
+        2
+      ],
+      "retry": {
+        "ru": "Начни с: Abbiamo risolto",
+        "pl": "Zacznij od: Abbiamo risolto",
+        "en": "Start with: Abbiamo risolto"
+      },
+      "explanation": {
+        "ru": "Верный порядок слов.",
+        "pl": "Poprawny szyk zdania.",
+        "en": "Correct word order."
+      }
+    },
+    "b2-media-literacy-phrase": {
+      "prompt": {
+        "ru": "Собери фразу по порядку.",
+        "pl": "Ułóż zdanie po kolei.",
+        "en": "Put the sentence in order."
+      },
+      "parts": [
+        "dati verificabili",
+        "Cerchiamo sempre",
+        "e citazioni."
+      ],
+      "order": [
+        1,
+        0,
+        2
+      ],
+      "retry": {
+        "ru": "Начни с: Cerchiamo sempre",
+        "pl": "Zacznij od: Cerchiamo sempre",
+        "en": "Start with: Cerchiamo sempre"
       },
       "explanation": {
         "ru": "Верный порядок слов.",
@@ -15404,6 +16020,234 @@
           "ru": "Попробуй: Potenziare il trasporto pubblico riduce traffico ed emissioni. -> Servono investimenti a lungo termine.",
           "pl": "Spróbuj: Potenziare il trasporto pubblico riduce traffico ed emissioni. -> Servono investimenti a lungo termine.",
           "en": "Try: Potenziare il trasporto pubblico riduce traffico ed emissioni. -> Servono investimenti a lungo termine."
+        },
+        "success": {
+          "ru": "Отличный диалог!",
+          "pl": "Świetny dialog!",
+          "en": "Great dialogue!"
+        }
+      }
+    },
+    "a2-hobbies-weekends-dialogue": {
+      "prompt": {
+        "ru": "Выбери подходящие реплики в диалоге.",
+        "pl": "Wybierz odpowiednie odpowiedzi w dialogu.",
+        "en": "Choose the right replies in the dialogue."
+      },
+      "nodes": {
+        "start": {
+          "line": "Cosa fai di solito nel fine settimana?",
+          "choices": [
+            {
+              "label": "Il sabato di solito vado in bicicletta.",
+              "target": "followup"
+            },
+            {
+              "label": "Non importa.",
+              "target": "miss"
+            }
+          ]
+        },
+        "followup": {
+          "line": "E la domenica?",
+          "choices": [
+            {
+              "label": "Andiamo spesso al parco la domenica.",
+              "target": "done"
+            },
+            {
+              "label": "Arrivederci.",
+              "target": "miss"
+            }
+          ]
+        },
+        "miss": {
+          "line": "Può ripetere?",
+          "choices": [],
+          "result": "miss"
+        },
+        "done": {
+          "line": "Perfetto, grazie!",
+          "choices": [],
+          "result": "success"
+        }
+      },
+      "results": {
+        "miss": {
+          "ru": "Попробуй: Il sabato di solito vado in bicicletta. -> Andiamo spesso al parco la domenica.",
+          "pl": "Spróbuj: Il sabato di solito vado in bicicletta. -> Andiamo spesso al parco la domenica.",
+          "en": "Try: Il sabato di solito vado in bicicletta. -> Andiamo spesso al parco la domenica."
+        },
+        "success": {
+          "ru": "Отличный диалог!",
+          "pl": "Świetny dialog!",
+          "en": "Great dialogue!"
+        }
+      }
+    },
+    "a2-bank-transfer-dialogue": {
+      "prompt": {
+        "ru": "Выбери подходящие реплики в диалоге.",
+        "pl": "Wybierz odpowiednie odpowiedzi w dialogu.",
+        "en": "Choose the right replies in the dialogue."
+      },
+      "nodes": {
+        "start": {
+          "line": "Come posso aiutarla allo sportello?",
+          "choices": [
+            {
+              "label": "Devo fare un bonifico entro venerdì.",
+              "target": "followup"
+            },
+            {
+              "label": "Non importa.",
+              "target": "miss"
+            }
+          ]
+        },
+        "followup": {
+          "line": "Certo, ecco il modulo.",
+          "choices": [
+            {
+              "label": "C’è una commissione per questo bonifico?",
+              "target": "done"
+            },
+            {
+              "label": "Arrivederci.",
+              "target": "miss"
+            }
+          ]
+        },
+        "miss": {
+          "line": "Può ripetere?",
+          "choices": [],
+          "result": "miss"
+        },
+        "done": {
+          "line": "Perfetto, grazie!",
+          "choices": [],
+          "result": "success"
+        }
+      },
+      "results": {
+        "miss": {
+          "ru": "Попробуй: Devo fare un bonifico entro venerdì. -> C’è una commissione per questo bonifico?",
+          "pl": "Spróbuj: Devo fare un bonifico entro venerdì. -> C’è una commissione per questo bonifico?",
+          "en": "Try: Devo fare un bonifico entro venerdì. -> C’è una commissione per questo bonifico?"
+        },
+        "success": {
+          "ru": "Отличный диалог!",
+          "pl": "Świetny dialog!",
+          "en": "Great dialogue!"
+        }
+      }
+    },
+    "b1-software-update-dialogue": {
+      "prompt": {
+        "ru": "Выбери подходящие реплики в диалоге.",
+        "pl": "Wybierz odpowiednie odpowiedzi w dialogu.",
+        "en": "Choose the right replies in the dialogue."
+      },
+      "nodes": {
+        "start": {
+          "line": "Quando rilasciamo la nuova versione?",
+          "choices": [
+            {
+              "label": "Domani mattina è prevista una breve manutenzione tecnica.",
+              "target": "followup"
+            },
+            {
+              "label": "Non importa.",
+              "target": "miss"
+            }
+          ]
+        },
+        "followup": {
+          "line": "Cosa cambia per gli utenti?",
+          "choices": [
+            {
+              "label": "L’aggiornamento migliora la stabilità dell’app.",
+              "target": "done"
+            },
+            {
+              "label": "Arrivederci.",
+              "target": "miss"
+            }
+          ]
+        },
+        "miss": {
+          "line": "Può ripetere?",
+          "choices": [],
+          "result": "miss"
+        },
+        "done": {
+          "line": "Perfetto, grazie!",
+          "choices": [],
+          "result": "success"
+        }
+      },
+      "results": {
+        "miss": {
+          "ru": "Попробуй: Domani mattina è prevista una breve manutenzione tecnica. -> L’aggiornamento migliora la stabilità dell’app.",
+          "pl": "Spróbuj: Domani mattina è prevista una breve manutenzione tecnica. -> L’aggiornamento migliora la stabilità dell’app.",
+          "en": "Try: Domani mattina è prevista una breve manutenzione tecnica. -> L’aggiornamento migliora la stabilità dell’app."
+        },
+        "success": {
+          "ru": "Отличный диалог!",
+          "pl": "Świetny dialog!",
+          "en": "Great dialogue!"
+        }
+      }
+    },
+    "b2-media-literacy-dialogue": {
+      "prompt": {
+        "ru": "Выбери подходящие реплики в диалоге.",
+        "pl": "Wybierz odpowiednie odpowiedzi w dialogu.",
+        "en": "Choose the right replies in the dialogue."
+      },
+      "nodes": {
+        "start": {
+          "line": "Come valutate l'affidabilità di un articolo?",
+          "choices": [
+            {
+              "label": "Prima di condividere una notizia conviene verificare la fonte originale.",
+              "target": "followup"
+            },
+            {
+              "label": "Non importa.",
+              "target": "miss"
+            }
+          ]
+        },
+        "followup": {
+          "line": "E per i titoli forti?",
+          "choices": [
+            {
+              "label": "I titoli sensazionalistici spesso distorcono il contesto.",
+              "target": "done"
+            },
+            {
+              "label": "Arrivederci.",
+              "target": "miss"
+            }
+          ]
+        },
+        "miss": {
+          "line": "Può ripetere?",
+          "choices": [],
+          "result": "miss"
+        },
+        "done": {
+          "line": "Perfetto, grazie!",
+          "choices": [],
+          "result": "success"
+        }
+      },
+      "results": {
+        "miss": {
+          "ru": "Попробуй: Prima di condividere una notizia conviene verificare la fonte originale. -> I titoli sensazionalistici spesso distorcono il contesto.",
+          "pl": "Spróbuj: Prima di condividere una notizia conviene verificare la fonte originale. -> I titoli sensazionalistici spesso distorcono il contesto.",
+          "en": "Try: Prima di condividere una notizia conviene verificare la fonte originale. -> I titoli sensazionalistici spesso distorcono il contesto."
         },
         "success": {
           "ru": "Отличный диалог!",

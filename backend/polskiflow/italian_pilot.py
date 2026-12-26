@@ -386,6 +386,26 @@ _TOPIC_GOALS = {
         "Uargumentować modernizację transportu i zielone inwestycje w mieście.",
         "Argue for upgrading city transit and long-term green investment.",
     ),
+    "a2-hobbies-weekends": (
+        "Рассказать о выходных, велосипеде, фотографии и прогулках.",
+        "Opowiedzieć o weekendzie, rowerze, fotografii i spacerach.",
+        "Talk about weekends, cycling, photography, and park walks.",
+    ),
+    "a2-bank-transfer": (
+        "Оформить банковский перевод и уточнить комиссию и квитанцию.",
+        "Zlecić przelew bankowy i zapytać o prowizję oraz potwierdzenie.",
+        "Make a bank transfer and check fees and receipts.",
+    ),
+    "b1-software-update": (
+        "Сообщить о плановом обновлении сервиса и улучшении стабильности.",
+        "Poinformować o aktualizacji usługi i poprawie stabilności.",
+        "Communicate scheduled maintenance and stability improvements.",
+    ),
+    "b2-media-literacy": (
+        "Проверить первоисточник новости и критически оценить заголовок.",
+        "Zweryfikować źródło wiadomości i krytycznie ocenić nagłówek.",
+        "Verify primary news sources and assess headlines critically.",
+    ),
 }
 
 
