@@ -326,6 +326,26 @@ _TOPIC_GOALS = {
         "Poproś o potrzebny rozmiar i zapytaj, gdzie jest przymierzalnia.",
         "Ask for your size and find the fitting room.",
     ),
+    "b1-banking-dispute": (
+        "Вежливо уточнить списание и оспорить незнакомый платёж.",
+        "Uprzejmie wyjaśnić obciążenie i zakwestionować nieznaną płatność.",
+        "Politely clarify a bank charge and dispute an unrecognised payment.",
+    ),
+    "b1-team-onboarding": (
+        "Спросить о рабочих инструментах и поблагодарить коллег за помощь.",
+        "Zapytać o narzędzia pracy i podziękować zespołowi za wsparcie.",
+        "Ask about team tools and thank colleagues for onboarding help.",
+    ),
+    "b2-energy-transition": (
+        "Аргументировать выгоду энергоперехода и снижение выбросов.",
+        "Uargumentować korzyści transformacji energetycznej i redukcji emisji.",
+        "Argue for urban energy transition and emissions reduction.",
+    ),
+    "b2-public-debate": (
+        "Корректно возразить в дискуссии и опереться на факты.",
+        "Kulturalnie polemizować w dyskusji i oprzeć się na faktach.",
+        "Disagree politely in a debate and anchor arguments in facts.",
+    ),
 }
 
 

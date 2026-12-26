@@ -3401,6 +3401,144 @@
                 "lesson_id": "b1-course-feedback-reading"
               }
             ]
+          },
+          {
+            "id": "b1-banking-dispute",
+            "title": {
+              "ru": "Банковский запрос",
+              "pl": "Zapytanie bankowe",
+              "en": "Bank inquiry"
+            },
+            "activities": [
+              {
+                "activity_id": "b1-banking-dispute-reading",
+                "source_id": "b1-banking-dispute-reading",
+                "kind": "lesson",
+                "title": {
+                  "ru": "Ключевая фраза: Банковский запрос",
+                  "pl": "Kluczowy zwrot: Zapytanie bankowe",
+                  "en": "Key phrase: Bank inquiry"
+                },
+                "mode": "quiz"
+              },
+              {
+                "activity_id": "b1-banking-dispute-listening",
+                "source_id": "b1-banking-dispute-listening",
+                "kind": "listening_gap",
+                "title": {
+                  "ru": "Аудирование: впиши слово",
+                  "pl": "Słuchanie: wpisz słowo",
+                  "en": "Listening: type the word"
+                },
+                "lesson_id": "b1-banking-dispute-reading",
+                "audio": {
+                  "normal": "polskiflow/audio/italian/b1/b1-banking-dispute-normal.mp3",
+                  "slow": "polskiflow/audio/italian/b1/b1-banking-dispute-slow.mp3"
+                }
+              },
+              {
+                "activity_id": "b1-banking-dispute-phrase",
+                "source_id": "b1-banking-dispute-phrase",
+                "kind": "phrase_builder",
+                "title": {
+                  "ru": "Собери фразу",
+                  "pl": "Ułóż zdanie",
+                  "en": "Build the sentence"
+                },
+                "lesson_id": "b1-banking-dispute-reading"
+              },
+              {
+                "activity_id": "b1-banking-dispute-writing",
+                "source_id": "b1-banking-dispute-writing",
+                "kind": "lesson",
+                "title": {
+                  "ru": "Письменный ответ",
+                  "pl": "Odpowiedź pisemna",
+                  "en": "Written response"
+                },
+                "mode": "quiz"
+              },
+              {
+                "activity_id": "b1-banking-dispute-dialogue",
+                "source_id": "b1-banking-dispute-dialogue",
+                "kind": "roleplay",
+                "title": {
+                  "ru": "Мини-диалог",
+                  "pl": "Mini-dialog",
+                  "en": "Mini dialogue"
+                },
+                "lesson_id": "b1-banking-dispute-reading"
+              }
+            ]
+          },
+          {
+            "id": "b1-team-onboarding",
+            "title": {
+              "ru": "Адаптация в команде",
+              "pl": "Wdrożenie w zespole",
+              "en": "Team onboarding"
+            },
+            "activities": [
+              {
+                "activity_id": "b1-team-onboarding-reading",
+                "source_id": "b1-team-onboarding-reading",
+                "kind": "lesson",
+                "title": {
+                  "ru": "Ключевая фраза: Адаптация в команде",
+                  "pl": "Kluczowy zwrot: Wdrożenie w zespole",
+                  "en": "Key phrase: Team onboarding"
+                },
+                "mode": "quiz"
+              },
+              {
+                "activity_id": "b1-team-onboarding-listening",
+                "source_id": "b1-team-onboarding-listening",
+                "kind": "listening_gap",
+                "title": {
+                  "ru": "Аудирование: впиши слово",
+                  "pl": "Słuchanie: wpisz słowo",
+                  "en": "Listening: type the word"
+                },
+                "lesson_id": "b1-team-onboarding-reading",
+                "audio": {
+                  "normal": "polskiflow/audio/italian/b1/b1-team-onboarding-normal.mp3",
+                  "slow": "polskiflow/audio/italian/b1/b1-team-onboarding-slow.mp3"
+                }
+              },
+              {
+                "activity_id": "b1-team-onboarding-phrase",
+                "source_id": "b1-team-onboarding-phrase",
+                "kind": "phrase_builder",
+                "title": {
+                  "ru": "Собери фразу",
+                  "pl": "Ułóż zdanie",
+                  "en": "Build the sentence"
+                },
+                "lesson_id": "b1-team-onboarding-reading"
+              },
+              {
+                "activity_id": "b1-team-onboarding-writing",
+                "source_id": "b1-team-onboarding-writing",
+                "kind": "lesson",
+                "title": {
+                  "ru": "Письменный ответ",
+                  "pl": "Odpowiedź pisemna",
+                  "en": "Written response"
+                },
+                "mode": "quiz"
+              },
+              {
+                "activity_id": "b1-team-onboarding-dialogue",
+                "source_id": "b1-team-onboarding-dialogue",
+                "kind": "roleplay",
+                "title": {
+                  "ru": "Мини-диалог",
+                  "pl": "Mini-dialog",
+                  "en": "Mini dialogue"
+                },
+                "lesson_id": "b1-team-onboarding-reading"
+              }
+            ]
           }
         ]
       },
@@ -3986,6 +4124,144 @@
                 "lesson_id": "b2-sustainability-reading"
               }
             ]
+          },
+          {
+            "id": "b2-energy-transition",
+            "title": {
+              "ru": "Энергопереход в городе",
+              "pl": "Transformacja energetyczna",
+              "en": "Urban energy transition"
+            },
+            "activities": [
+              {
+                "activity_id": "b2-energy-transition-reading",
+                "source_id": "b2-energy-transition-reading",
+                "kind": "lesson",
+                "title": {
+                  "ru": "Ключевая фраза: Энергопереход в городе",
+                  "pl": "Kluczowy zwrot: Transformacja energetyczna",
+                  "en": "Key phrase: Urban energy transition"
+                },
+                "mode": "quiz"
+              },
+              {
+                "activity_id": "b2-energy-transition-listening",
+                "source_id": "b2-energy-transition-listening",
+                "kind": "listening_gap",
+                "title": {
+                  "ru": "Аудирование: впиши слово",
+                  "pl": "Słuchanie: wpisz słowo",
+                  "en": "Listening: type the word"
+                },
+                "lesson_id": "b2-energy-transition-reading",
+                "audio": {
+                  "normal": "polskiflow/audio/italian/b2/b2-energy-transition-normal.mp3",
+                  "slow": "polskiflow/audio/italian/b2/b2-energy-transition-slow.mp3"
+                }
+              },
+              {
+                "activity_id": "b2-energy-transition-phrase",
+                "source_id": "b2-energy-transition-phrase",
+                "kind": "phrase_builder",
+                "title": {
+                  "ru": "Собери фразу",
+                  "pl": "Ułóż zdanie",
+                  "en": "Build the sentence"
+                },
+                "lesson_id": "b2-energy-transition-reading"
+              },
+              {
+                "activity_id": "b2-energy-transition-writing",
+                "source_id": "b2-energy-transition-writing",
+                "kind": "lesson",
+                "title": {
+                  "ru": "Письменный ответ",
+                  "pl": "Odpowiedź pisemna",
+                  "en": "Written response"
+                },
+                "mode": "quiz"
+              },
+              {
+                "activity_id": "b2-energy-transition-dialogue",
+                "source_id": "b2-energy-transition-dialogue",
+                "kind": "roleplay",
+                "title": {
+                  "ru": "Мини-диалог",
+                  "pl": "Mini-dialog",
+                  "en": "Mini dialogue"
+                },
+                "lesson_id": "b2-energy-transition-reading"
+              }
+            ]
+          },
+          {
+            "id": "b2-public-debate",
+            "title": {
+              "ru": "Аргументация в дискуссии",
+              "pl": "Argumentacja w dyskusji",
+              "en": "Structured debate"
+            },
+            "activities": [
+              {
+                "activity_id": "b2-public-debate-reading",
+                "source_id": "b2-public-debate-reading",
+                "kind": "lesson",
+                "title": {
+                  "ru": "Ключевая фраза: Аргументация в дискуссии",
+                  "pl": "Kluczowy zwrot: Argumentacja w dyskusji",
+                  "en": "Key phrase: Structured debate"
+                },
+                "mode": "quiz"
+              },
+              {
+                "activity_id": "b2-public-debate-listening",
+                "source_id": "b2-public-debate-listening",
+                "kind": "listening_gap",
+                "title": {
+                  "ru": "Аудирование: впиши слово",
+                  "pl": "Słuchanie: wpisz słowo",
+                  "en": "Listening: type the word"
+                },
+                "lesson_id": "b2-public-debate-reading",
+                "audio": {
+                  "normal": "polskiflow/audio/italian/b2/b2-public-debate-normal.mp3",
+                  "slow": "polskiflow/audio/italian/b2/b2-public-debate-slow.mp3"
+                }
+              },
+              {
+                "activity_id": "b2-public-debate-phrase",
+                "source_id": "b2-public-debate-phrase",
+                "kind": "phrase_builder",
+                "title": {
+                  "ru": "Собери фразу",
+                  "pl": "Ułóż zdanie",
+                  "en": "Build the sentence"
+                },
+                "lesson_id": "b2-public-debate-reading"
+              },
+              {
+                "activity_id": "b2-public-debate-writing",
+                "source_id": "b2-public-debate-writing",
+                "kind": "lesson",
+                "title": {
+                  "ru": "Письменный ответ",
+                  "pl": "Odpowiedź pisemna",
+                  "en": "Written response"
+                },
+                "mode": "quiz"
+              },
+              {
+                "activity_id": "b2-public-debate-dialogue",
+                "source_id": "b2-public-debate-dialogue",
+                "kind": "roleplay",
+                "title": {
+                  "ru": "Мини-диалог",
+                  "pl": "Mini-dialog",
+                  "en": "Mini dialogue"
+                },
+                "lesson_id": "b2-public-debate-reading"
+              }
+            ]
           }
         ]
       }
@@ -4168,6 +4444,78 @@
         "ru": "Obiettivi verificabili — проверяемые измеримые цели.",
         "pl": "Obiettivi verificabili to mierzalne, weryfikowalne cele.",
         "en": "'Obiettivi verificabili' emphasizes measurable accountability."
+      }
+    },
+    "b1-banking-dispute-reading": {
+      "prompt": {
+        "ru": "Как вежливо уточнить списание по счёту?",
+        "pl": "Jak uprzejmie zapytać o obciążenie konta?",
+        "en": "How do you politely ask about a charge?"
+      },
+      "options": [
+        "Vorrei chiarire questo addebito.",
+        "Dammi i soldi subito.",
+        "Non guardo il conto."
+      ],
+      "correct_index": 0,
+      "explanation": {
+        "ru": "«Vorrei chiarire questo addebito» — вежливый запрос.",
+        "pl": "«Vorrei chiarire questo addebito» to uprzejme zapytanie.",
+        "en": "“Vorrei chiarire questo addebito” is polite."
+      }
+    },
+    "b1-team-onboarding-reading": {
+      "prompt": {
+        "ru": "Как спросить у коллеги о рабочих инструментах?",
+        "pl": "Jak zapytać kolegę o narzędzia pracy?",
+        "en": "How do you ask a colleague about team tools?"
+      },
+      "options": [
+        "Quali strumenti usiamo ogni giorno?",
+        "Non voglio imparare.",
+        "Dov’è l’uscita?"
+      ],
+      "correct_index": 0,
+      "explanation": {
+        "ru": "«Quali strumenti usiamo...?» — естественный вопрос.",
+        "pl": "«Quali strumenti usiamo...?» to naturalne pytanie.",
+        "en": "“Quali strumenti usiamo...?” asks which tools you use."
+      }
+    },
+    "b2-energy-transition-reading": {
+      "prompt": {
+        "ru": "Как сформулировать аргумент в пользу солнечных панелей?",
+        "pl": "Jak uargumentować montaż paneli słonecznych?",
+        "en": "How do you argue for solar panels?"
+      },
+      "options": [
+        "L’investimento iniziale si ripaga nel medio periodo.",
+        "Il sole costa troppo.",
+        "Non serve energia."
+      ],
+      "correct_index": 0,
+      "explanation": {
+        "ru": "«Si ripaga nel medio periodo» — окупается в среднесрочной перспективе.",
+        "pl": "«Si ripaga nel medio periodo» znaczy zwraca się w średnim terminie.",
+        "en": "“Si ripaga nel medio periodo” means it pays off."
+      }
+    },
+    "b2-public-debate-reading": {
+      "prompt": {
+        "ru": "Как вежливо не согласиться с оппонентом?",
+        "pl": "Jak uprzejmie nie zgodzić się z rozmówcą?",
+        "en": "How do you politely disagree in a debate?"
+      },
+      "options": [
+        "Capisco il tuo punto, tuttavia i dati mostrano altro.",
+        "Hai torto e basta.",
+        "Non ascolto mai."
+      ],
+      "correct_index": 0,
+      "explanation": {
+        "ru": "«Capisco il tuo punto, tuttavia...» — корректное несогласие.",
+        "pl": "«Capisco il tuo punto, tuttavia...» to kulturalna polemika.",
+        "en": "“Capisco il tuo punto, tuttavia...” disagrees politely."
       }
     }
   },
@@ -7665,6 +8013,166 @@
         "pl": "Stare parkingi zamieniono w małe zacienione parki: «in piccoli parchi ombreggiati».",
         "en": "Old car parks were turned into small shaded parks: “in piccoli parchi ombreggiati.”"
       }
+    },
+    "b1-banking-dispute-listening": {
+      "prompt": {
+        "ru": "Послушай и впиши пропущенное слово.",
+        "pl": "Posłuchaj i wpisz brakujące słowo.",
+        "en": "Listen and type the missing word."
+      },
+      "gap": [
+        "Controllo subito il ",
+        " bancario."
+      ],
+      "answers": [
+        "movimento"
+      ],
+      "retry": {
+        "ru": "Попробуй медленную запись.",
+        "pl": "Spróbuj wolniejszego nagrania.",
+        "en": "Try the slower recording."
+      },
+      "explanation": {
+        "ru": "Controllo subito il movimento bancario.",
+        "pl": "Controllo subito il movimento bancario.",
+        "en": "Controllo subito il movimento bancario."
+      }
+    },
+    "b1-banking-dispute-writing": {
+      "prompt": {
+        "ru": "Напиши по-итальянски: «Я не узнаю этот платёж».",
+        "pl": "Napisz po włosku: Напиши по-итальянски: «Я не узнаю этот платёж».",
+        "en": "Write in Italian: Напиши по-итальянски: «Я не узнаю этот платёж»."
+      },
+      "answers": [
+        "Non riconosco questo pagamento.",
+        "Non riconosco questo addebito."
+      ],
+      "explanation": {
+        "ru": "Например: Non riconosco questo pagamento.",
+        "pl": "Na przykład: Non riconosco questo pagamento.",
+        "en": "For example: Non riconosco questo pagamento."
+      }
+    },
+    "b1-team-onboarding-listening": {
+      "prompt": {
+        "ru": "Послушай и впиши пропущенное слово.",
+        "pl": "Posłuchaj i wpisz brakujące słowo.",
+        "en": "Listen and type the missing word."
+      },
+      "gap": [
+        "Condividiamo gli appunti sul ",
+        " interno."
+      ],
+      "answers": [
+        "portale"
+      ],
+      "retry": {
+        "ru": "Попробуй медленную запись.",
+        "pl": "Spróbuj wolniejszego nagrania.",
+        "en": "Try the slower recording."
+      },
+      "explanation": {
+        "ru": "Condividiamo gli appunti sul portale interno.",
+        "pl": "Condividiamo gli appunti sul portale interno.",
+        "en": "Condividiamo gli appunti sul portale interno."
+      }
+    },
+    "b1-team-onboarding-writing": {
+      "prompt": {
+        "ru": "Напиши по-итальянски: «Спасибо за помощь».",
+        "pl": "Napisz po włosku: Напиши по-итальянски: «Спасибо за помощь».",
+        "en": "Write in Italian: Напиши по-итальянски: «Спасибо за помощь»."
+      },
+      "answers": [
+        "Grazie per l'aiuto.",
+        "Grazie dell'aiuto."
+      ],
+      "explanation": {
+        "ru": "Например: Grazie per l'aiuto.",
+        "pl": "Na przykład: Grazie per l'aiuto.",
+        "en": "For example: Grazie per l'aiuto."
+      }
+    },
+    "b2-energy-transition-listening": {
+      "prompt": {
+        "ru": "Послушай и впиши пропущенное слово.",
+        "pl": "Posłuchaj i wpisz brakujące słowo.",
+        "en": "Listen and type the missing word."
+      },
+      "gap": [
+        "Le comunità energetiche riducono i ",
+        "."
+      ],
+      "answers": [
+        "consumi"
+      ],
+      "retry": {
+        "ru": "Попробуй медленную запись.",
+        "pl": "Spróbuj wolniejszego nagrania.",
+        "en": "Try the slower recording."
+      },
+      "explanation": {
+        "ru": "Le comunità energetiche riducono i consumi.",
+        "pl": "Le comunità energetiche riducono i consumi.",
+        "en": "Le comunità energetiche riducono i consumi."
+      }
+    },
+    "b2-energy-transition-writing": {
+      "prompt": {
+        "ru": "Напиши по-итальянски: «Это снижает выбросы».",
+        "pl": "Napisz po włosku: Напиши по-итальянски: «Это снижает выбросы».",
+        "en": "Write in Italian: Напиши по-итальянски: «Это снижает выбросы»."
+      },
+      "answers": [
+        "Questo riduce le emissioni.",
+        "Riduce le emissioni."
+      ],
+      "explanation": {
+        "ru": "Например: Questo riduce le emissioni.",
+        "pl": "Na przykład: Questo riduce le emissioni.",
+        "en": "For example: Questo riduce le emissioni."
+      }
+    },
+    "b2-public-debate-listening": {
+      "prompt": {
+        "ru": "Послушай и впиши пропущенное слово.",
+        "pl": "Posłuchaj i wpisz brakujące słowo.",
+        "en": "Listen and type the missing word."
+      },
+      "gap": [
+        "È fondamentale distinguere i ",
+        " dalle opinioni."
+      ],
+      "answers": [
+        "fatti"
+      ],
+      "retry": {
+        "ru": "Попробуй медленную запись.",
+        "pl": "Spróbuj wolniejszego nagrania.",
+        "en": "Try the slower recording."
+      },
+      "explanation": {
+        "ru": "È fondamentale distinguere i fatti dalle opinioni.",
+        "pl": "È fondamentale distinguere i fatti dalle opinioni.",
+        "en": "È fondamentale distinguere i fatti dalle opinioni."
+      }
+    },
+    "b2-public-debate-writing": {
+      "prompt": {
+        "ru": "Напиши по-итальянски: «Давайте посмотрим на факты».",
+        "pl": "Napisz po włosku: Напиши по-итальянски: «Давайте посмотрим на факты».",
+        "en": "Write in Italian: Напиши по-итальянски: «Давайте посмотрим на факты»."
+      },
+      "answers": [
+        "Guardiamo i fatti.",
+        "Vediamo i fatti."
+      ],
+      "explanation": {
+        "ru": "Например: Guardiamo i fatti.",
+        "pl": "Na przykład: Guardiamo i fatti.",
+        "en": "For example: Guardiamo i fatti."
+      }
     }
   },
   "web_order": {
@@ -9211,6 +9719,114 @@
         "ru": "Верный порядок слов в итальянском предложении.",
         "pl": "Poprawny szyk zdania po włosku.",
         "en": "Correct Italian word order."
+      }
+    },
+    "b1-banking-dispute-phrase": {
+      "prompt": {
+        "ru": "Собери итальянскую фразу по порядку.",
+        "pl": "Ułóż włoskie zdanie po kolei.",
+        "en": "Put the Italian sentence in order."
+      },
+      "parts": [
+        "questo addebito.",
+        "Vorrei",
+        "verificare"
+      ],
+      "order": [
+        1,
+        2,
+        0
+      ],
+      "retry": {
+        "ru": "Начни с: Vorrei",
+        "pl": "Zacznij od: Vorrei",
+        "en": "Start with: Vorrei"
+      },
+      "explanation": {
+        "ru": "Верный порядок слов.",
+        "pl": "Poprawny szyk zdania.",
+        "en": "Correct word order."
+      }
+    },
+    "b1-team-onboarding-phrase": {
+      "prompt": {
+        "ru": "Собери итальянскую фразу по порядку.",
+        "pl": "Ułóż włoskie zdanie po kolei.",
+        "en": "Put the Italian sentence in order."
+      },
+      "parts": [
+        "il calendario.",
+        "Possiamo",
+        "aggiornare"
+      ],
+      "order": [
+        1,
+        2,
+        0
+      ],
+      "retry": {
+        "ru": "Начни с: Possiamo",
+        "pl": "Zacznij od: Possiamo",
+        "en": "Start with: Possiamo"
+      },
+      "explanation": {
+        "ru": "Верный порядок слов.",
+        "pl": "Poprawny szyk zdania.",
+        "en": "Correct word order."
+      }
+    },
+    "b2-energy-transition-phrase": {
+      "prompt": {
+        "ru": "Собери итальянскую фразу по порядку.",
+        "pl": "Ułóż włoskie zdanie po kolei.",
+        "en": "Put the Italian sentence in order."
+      },
+      "parts": [
+        "nel tempo.",
+        "I costi",
+        "diminuiscono"
+      ],
+      "order": [
+        1,
+        2,
+        0
+      ],
+      "retry": {
+        "ru": "Начни с: I costi",
+        "pl": "Zacznij od: I costi",
+        "en": "Start with: I costi"
+      },
+      "explanation": {
+        "ru": "Верный порядок слов.",
+        "pl": "Poprawny szyk zdania.",
+        "en": "Correct word order."
+      }
+    },
+    "b2-public-debate-phrase": {
+      "prompt": {
+        "ru": "Собери итальянскую фразу по порядку.",
+        "pl": "Ułóż włoskie zdanie po kolei.",
+        "en": "Put the Italian sentence in order."
+      },
+      "parts": [
+        "altra soluzione.",
+        "Potremmo",
+        "valutare un’"
+      ],
+      "order": [
+        1,
+        2,
+        0
+      ],
+      "retry": {
+        "ru": "Начни с: Potremmo",
+        "pl": "Zacznij od: Potremmo",
+        "en": "Start with: Potremmo"
+      },
+      "explanation": {
+        "ru": "Верный порядок слов.",
+        "pl": "Poprawny szyk zdania.",
+        "en": "Correct word order."
       }
     }
   },
@@ -12729,6 +13345,234 @@
           "ru": "Попробуй так: Le promesse contano poco senza obiettivi verificabili sulle emissioni. -> Consolidare le spedizioni regionali per ridurre i viaggi a vuoto.",
           "pl": "Spróbuj tak: Le promesse contano poco senza obiettivi verificabili sulle emissioni. -> Consolidare le spedizioni regionali per ridurre i viaggi a vuoto.",
           "en": "Try: Le promesse contano poco senza obiettivi verificabili sulle emissioni. -> Consolidare le spedizioni regionali per ridurre i viaggi a vuoto."
+        },
+        "success": {
+          "ru": "Отличный диалог на итальянском!",
+          "pl": "Świetny dialog po włosku!",
+          "en": "Great Italian dialogue!"
+        }
+      }
+    },
+    "b1-banking-dispute-dialogue": {
+      "prompt": {
+        "ru": "Выбери подходящие реплики в диалоге.",
+        "pl": "Wybierz odpowiednie odpowiedzi w dialogu.",
+        "en": "Choose the right replies in the dialogue."
+      },
+      "nodes": {
+        "start": {
+          "line": "Buongiorno, come posso aiutarla?",
+          "choices": [
+            {
+              "label": "Vorrei verificare questo addebito.",
+              "target": "followup"
+            },
+            {
+              "label": "Non importa.",
+              "target": "miss"
+            }
+          ]
+        },
+        "followup": {
+          "line": "Quando è stato effettuato?",
+          "choices": [
+            {
+              "label": "Ieri sera, ma non riconosco questo pagamento.",
+              "target": "done"
+            },
+            {
+              "label": "Arrivederci.",
+              "target": "miss"
+            }
+          ]
+        },
+        "miss": {
+          "line": "Può ripetere, per favore?",
+          "choices": [],
+          "result": "miss"
+        },
+        "done": {
+          "line": "Perfetto, procediamo subito!",
+          "choices": [],
+          "result": "success"
+        }
+      },
+      "results": {
+        "miss": {
+          "ru": "Попробуй: Vorrei verificare questo addebito. -> Ieri sera, ma non riconosco questo pagamento.",
+          "pl": "Spróbuj: Vorrei verificare questo addebito. -> Ieri sera, ma non riconosco questo pagamento.",
+          "en": "Try: Vorrei verificare questo addebito. -> Ieri sera, ma non riconosco questo pagamento."
+        },
+        "success": {
+          "ru": "Отличный диалог на итальянском!",
+          "pl": "Świetny dialog po włosku!",
+          "en": "Great Italian dialogue!"
+        }
+      }
+    },
+    "b1-team-onboarding-dialogue": {
+      "prompt": {
+        "ru": "Выбери подходящие реплики в диалоге.",
+        "pl": "Wybierz odpowiednie odpowiedzi w dialogu.",
+        "en": "Choose the right replies in the dialogue."
+      },
+      "nodes": {
+        "start": {
+          "line": "Benvenuta nel team!",
+          "choices": [
+            {
+              "label": "Quali strumenti usiamo ogni giorno?",
+              "target": "followup"
+            },
+            {
+              "label": "Non importa.",
+              "target": "miss"
+            }
+          ]
+        },
+        "followup": {
+          "line": "Usiamo il portale interno.",
+          "choices": [
+            {
+              "label": "Grazie per l'aiuto.",
+              "target": "done"
+            },
+            {
+              "label": "Arrivederci.",
+              "target": "miss"
+            }
+          ]
+        },
+        "miss": {
+          "line": "Può ripetere, per favore?",
+          "choices": [],
+          "result": "miss"
+        },
+        "done": {
+          "line": "Perfetto, procediamo subito!",
+          "choices": [],
+          "result": "success"
+        }
+      },
+      "results": {
+        "miss": {
+          "ru": "Попробуй: Quali strumenti usiamo ogni giorno? -> Grazie per l'aiuto.",
+          "pl": "Spróbuj: Quali strumenti usiamo ogni giorno? -> Grazie per l'aiuto.",
+          "en": "Try: Quali strumenti usiamo ogni giorno? -> Grazie per l'aiuto."
+        },
+        "success": {
+          "ru": "Отличный диалог на итальянском!",
+          "pl": "Świetny dialog po włosku!",
+          "en": "Great Italian dialogue!"
+        }
+      }
+    },
+    "b2-energy-transition-dialogue": {
+      "prompt": {
+        "ru": "Выбери подходящие реплики в диалоге.",
+        "pl": "Wybierz odpowiednie odpowiedzi w dialogu.",
+        "en": "Choose the right replies in the dialogue."
+      },
+      "nodes": {
+        "start": {
+          "line": "Qual è il vantaggio principale del piano?",
+          "choices": [
+            {
+              "label": "L’investimento iniziale si ripaga nel medio periodo.",
+              "target": "followup"
+            },
+            {
+              "label": "Non importa.",
+              "target": "miss"
+            }
+          ]
+        },
+        "followup": {
+          "line": "E per quanto riguarda l’impatto ambientale?",
+          "choices": [
+            {
+              "label": "Questo riduce le emissioni.",
+              "target": "done"
+            },
+            {
+              "label": "Arrivederci.",
+              "target": "miss"
+            }
+          ]
+        },
+        "miss": {
+          "line": "Può ripetere, per favore?",
+          "choices": [],
+          "result": "miss"
+        },
+        "done": {
+          "line": "Perfetto, procediamo subito!",
+          "choices": [],
+          "result": "success"
+        }
+      },
+      "results": {
+        "miss": {
+          "ru": "Попробуй: L’investimento iniziale si ripaga nel medio periodo. -> Questo riduce le emissioni.",
+          "pl": "Spróbuj: L’investimento iniziale si ripaga nel medio periodo. -> Questo riduce le emissioni.",
+          "en": "Try: L’investimento iniziale si ripaga nel medio periodo. -> Questo riduce le emissioni."
+        },
+        "success": {
+          "ru": "Отличный диалог на итальянском!",
+          "pl": "Świetny dialog po włosku!",
+          "en": "Great Italian dialogue!"
+        }
+      }
+    },
+    "b2-public-debate-dialogue": {
+      "prompt": {
+        "ru": "Выбери подходящие реплики в диалоге.",
+        "pl": "Wybierz odpowiednie odpowiedzi w dialogu.",
+        "en": "Choose the right replies in the dialogue."
+      },
+      "nodes": {
+        "start": {
+          "line": "Secondo me la proposta è troppo costosa.",
+          "choices": [
+            {
+              "label": "Capisco il tuo punto, tuttavia i dati mostrano altro.",
+              "target": "followup"
+            },
+            {
+              "label": "Non importa.",
+              "target": "miss"
+            }
+          ]
+        },
+        "followup": {
+          "line": "Allora cosa proponi?",
+          "choices": [
+            {
+              "label": "Guardiamo i fatti.",
+              "target": "done"
+            },
+            {
+              "label": "Arrivederci.",
+              "target": "miss"
+            }
+          ]
+        },
+        "miss": {
+          "line": "Può ripetere, per favore?",
+          "choices": [],
+          "result": "miss"
+        },
+        "done": {
+          "line": "Perfetto, procediamo subito!",
+          "choices": [],
+          "result": "success"
+        }
+      },
+      "results": {
+        "miss": {
+          "ru": "Попробуй: Capisco il tuo punto, tuttavia i dati mostrano altro. -> Guardiamo i fatti.",
+          "pl": "Spróbuj: Capisco il tuo punto, tuttavia i dati mostrano altro. -> Guardiamo i fatti.",
+          "en": "Try: Capisco il tuo punto, tuttavia i dati mostrano altro. -> Guardiamo i fatti."
         },
         "success": {
           "ru": "Отличный диалог на итальянском!",

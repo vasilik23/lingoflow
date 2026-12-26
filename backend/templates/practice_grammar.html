@@ -1,0 +1,51 @@
+{% extends "server_translated_base.html" %}
+{% load i18n %}
+{% block title %}{% translate "Грамматика" %} · LingoFlow{% endblock %}
+{% block body_class %}exercise-screen{% if study_lang == "es" %} exercise-screen-es{% endif %}{% endblock %}
+{% block content %}
+<div class="lesson-shell" data-grammar-drill data-course-id="{{ study_lang }}">
+  {% translate "Грамматика" as grammar_title %}
+  {% include "partials/practice_screen_header.html" with title=grammar_title eyebrow=level level="" icon="book" back_url=practice_url back_label=copy.back %}
+
+  {% if results %}
+    <section class="card lesson-workspace" data-grammar-results aria-labelledby="grammar-score-title">
+      <h2 id="grammar-score-title" tabindex="-1" data-scroll-feedback>{{ score }} / {{ total }}</h2>
+      <div class="study-actions">
+        <a class="primary-button" href="?level={{ level }}" data-grammar-next>{% translate "Повторить" %} {% include 'components/icon.html' with name='arrow' %}</a>
+        <a class="compact-button secondary" href="{{ practice_url }}">{{ copy.back }}</a>
+      </div>
+      <ol class="diagnostic-review-list">
+        {% for item in results %}
+          <li>
+            <strong>{{ item.tag }} · <span lang="{{ lang_attr }}">{{ item.sentence }}</span></strong>
+            <p class="{% if item.is_correct %}save-success{% else %}data-notice{% endif %}">
+              {% if item.is_correct %}✓ <span lang="{{ lang_attr }}">{{ item.correct_text }}</span>{% else %}✗ <span lang="{{ lang_attr }}">{{ item.chosen_text }}</span> → <span lang="{{ lang_attr }}">{{ item.correct_text }}</span>{% endif %}
+            </p>
+            <p class="muted">{{ item.explanation }}</p>
+          </li>
+        {% endfor %}
+      </ol>
+    </section>
+  {% else %}
+    <form method="post" class="card lesson-workspace" data-grammar-form>
+      {% csrf_token %}
+      {% for q in questions %}
+        <input type="hidden" name="question_ids" value="{{ q.id }}">
+        <fieldset class="diagnostic-question" aria-describedby="grammar-{{ q.id }}-sentence">
+          <legend>{{ forloop.counter }}. <span class="pill">{{ q.tag }}</span></legend>
+          <p id="grammar-{{ q.id }}-sentence" class="diagnostic-sentence" lang="{{ lang_attr }}">{{ q.sentence }}</p>
+          <div class="diagnostic-options">
+            {% for idx, opt in q.options %}
+              <label class="diagnostic-option">
+                <input type="radio" name="answer_{{ q.id }}" value="{{ idx }}"{% if q.selected == idx %} checked{% endif %} required>
+                <span lang="{{ lang_attr }}">{{ opt }}</span>
+              </label>
+            {% endfor %}
+          </div>
+        </fieldset>
+      {% endfor %}
+      <button type="submit" class="primary-button">{% translate "Проверить" %}</button>
+    </form>
+  {% endif %}
+</div>
+{% endblock %}

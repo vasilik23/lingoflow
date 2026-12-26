@@ -26,7 +26,7 @@ class EnglishCourseTests(TestCase):
         pkg = english_course()
         self.assertIsNotNone(pkg)
         self.assertEqual(pkg.web_levels, ("A1", "A2", "B1", "B2"))
-        self.assertEqual(len(pkg.activities), 168)
+        self.assertEqual(len(pkg.activities), 208)
         courses = {c["code"]: c for c in study_languages_context()["courses"]}
         self.assertIn("en", courses)
         self.assertEqual(courses["en"]["name"], "Английский")
@@ -154,3 +154,14 @@ class EnglishCourseTests(TestCase):
         })
         self.assertEqual(diag_post.status_code, 200)
         self.assertContains(diag_post, 'data-recommended-level="B2"')
+
+        grammar_get = self.client.get(reverse("practice-grammar"))
+        self.assertEqual(grammar_get.status_code, 200)
+        self.assertContains(grammar_get, "data-grammar-form")
+        q_ids = grammar_get.context["questions"]
+        payload = {"question_ids": [q["id"] for q in q_ids]}
+        for q in q_ids:
+            payload[f"answer_{q['id']}"] = "0"
+        grammar_post = self.client.post(reverse("practice-grammar"), payload)
+        self.assertEqual(grammar_post.status_code, 200)
+        self.assertContains(grammar_post, "5 / 5")
