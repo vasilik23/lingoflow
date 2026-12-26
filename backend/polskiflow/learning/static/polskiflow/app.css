@@ -1411,12 +1411,26 @@ button:disabled { cursor: not-allowed; }
 .practice-intro-row a { font-size: .85rem; }
 /* Fit tracks to their content area, not to the viewport or a fixed tile count. */
 .practice-quick-links {
-  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17.5rem), 1fr));
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--practice-tile-gap); margin-bottom: 1rem;
 }
-.practice-quick-links a { display: flex; align-items: center; gap: .6rem; min-width: 0; min-height: 3.5rem; padding: .75rem; border: 1px solid var(--line); border-radius: .9rem; background: var(--surface); color: var(--text); font-size: .9rem; font-weight: 700; line-height: 1.4; text-decoration: none; overflow-wrap: anywhere; }
+@media (min-width: 640px) {
+  .practice-quick-links {
+    grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr));
+  }
+}
+.practice-quick-links a {
+  position: relative;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  aspect-ratio: 1 / 1; min-width: 0; min-height: 7.5rem; padding: .9rem .65rem;
+  gap: .6rem; text-align: center;
+  border: 1px solid var(--line); border-radius: var(--radius);
+  background: var(--surface); color: var(--text);
+  font-size: .92rem; font-weight: 700; line-height: 1.28;
+  text-decoration: none; overflow-wrap: break-word; word-break: normal;
+}
 .practice-quick-links a:hover { border-color: var(--primary); background: var(--primary-soft); }
-.practice-quick-links a > span { display: grid; place-items: center; flex: 0 0 2rem; height: 2.5rem; color: var(--primary); }
+.practice-quick-links a > span { display: grid; place-items: center; flex: none; color: var(--primary); }
 .practice-catalog { margin-top: 1rem; }
 .practice-catalog > summary { padding: .8rem 1rem; border: 1px solid var(--line); border-radius: .9rem; background: var(--surface); font-weight: 700; cursor: pointer; }
 .practice-catalog[open] > summary { margin-bottom: 1rem; }
@@ -2118,12 +2132,14 @@ section.run-review > h2, .run-review-source > h2 { font-size: 1.1rem; }
   .today-lesson-alternative > .compact-button { flex: 1 1 100%; }
 }
 
-/* One visual rhythm for skill tiles, reviews and the interactive catalogue. */
+/* One visual rhythm for square skill tiles, reviews and the interactive catalogue. */
 .practice-design .practice-quick-links .practice-tile {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto auto;
-  gap: .5rem;
-  padding: .55rem .7rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: .6rem;
+  padding: .9rem .65rem;
   border-radius: var(--radius);
 }
 .practice-tile > strong { min-width: 0; overflow-wrap: break-word; word-break: normal; }
@@ -2133,19 +2149,29 @@ section.run-review > h2, .run-review-source > h2 { font-size: 1.1rem; }
   border-radius: .82rem; background: var(--primary-soft); color: var(--primary-dark);
 }
 .practice-tile-icon .ui-icon { width: 1.25rem; height: 1.25rem; }
-.practice-design :is(.practice-quick-links a > .practice-tile-count, .practice-tile-count) {
+.practice-quick-links a > .practice-tile-icon {
+  width: 2.85rem; height: 2.85rem; border-radius: .95rem;
+  background: var(--primary-soft); color: var(--primary-dark);
+}
+.practice-quick-links a > .practice-tile-icon .ui-icon { width: 1.4rem; height: 1.4rem; }
+.practice-design :is(.practice-quick-links a > .practice-tile-count, .practice-tile-count),
+.practice-quick-links a > .practice-tile-count {
+  position: absolute; top: .6rem; right: .6rem;
   display: inline-grid; place-items: center; min-width: 1.52rem; min-height: 1.52rem; height: auto;
   padding: .12rem .34rem; border-radius: 999px;
   background: var(--primary-soft); color: var(--primary-dark); font-size: .73rem;
   font-weight: 750; font-variant-numeric: tabular-nums; white-space: nowrap;
 }
-.practice-design :is(.practice-quick-links a > .practice-tile-direction, .practice-group-direction) {
+.practice-quick-links a > .practice-tile-direction,
+.practice-design .practice-quick-links a > .practice-tile-direction {
+  display: none;
+}
+.practice-design :is(.practice-group-direction) {
   display: grid; place-items: center; justify-self: end; width: 1.25rem; height: 1.25rem; color: var(--muted);
 }
 .practice-tile-direction .ui-icon, .practice-group-direction .ui-icon, .practice-design .task-arrow .ui-icon {
   width: 1.05rem; height: 1.05rem;
 }
-.practice-design .practice-tile > .practice-tile-direction:last-child { grid-column: 4; }
 .practice-design .study-interactive-group > summary {
   grid-template-columns: auto minmax(0, 1fr) auto auto;
   min-height: 3.75rem;
