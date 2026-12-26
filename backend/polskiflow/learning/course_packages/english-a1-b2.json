@@ -960,6 +960,80 @@
               "pl": "Opisać pogodę i dobrać ubranie.",
               "en": "Describe the weather and seasonal clothes."
             }
+          },
+          {
+            "id": "en-a1-home",
+            "title": {
+              "ru": "Дом и комнаты (A1)",
+              "pl": "Dom i pokoje (A1)",
+              "en": "Home and rooms (A1)"
+            },
+            "activities": [
+              {
+                "activity_id": "en-a1-home-reading",
+                "source_id": "en-a1-home-reading",
+                "kind": "lesson",
+                "title": {
+                  "ru": "Ключевая фраза: Дом и комнаты (A1)",
+                  "pl": "Kluczowy zwrot: Dom i pokoje (A1)",
+                  "en": "Key phrase: Home and rooms (A1)"
+                },
+                "mode": "quiz"
+              },
+              {
+                "activity_id": "en-a1-home-listening",
+                "source_id": "en-a1-home-listening",
+                "kind": "listening_gap",
+                "title": {
+                  "ru": "Аудирование: впиши слово",
+                  "pl": "Słuchanie: wpisz słowo",
+                  "en": "Listening: type the word"
+                },
+                "lesson_id": "en-a1-home-reading",
+                "audio": {
+                  "normal": "polskiflow/audio/english/a1/en-a1-home-normal.mp3",
+                  "slow": "polskiflow/audio/english/a1/en-a1-home-slow.mp3"
+                }
+              },
+              {
+                "activity_id": "en-a1-home-phrase",
+                "source_id": "en-a1-home-phrase",
+                "kind": "phrase_builder",
+                "title": {
+                  "ru": "Собери фразу",
+                  "pl": "Ułóż zdanie",
+                  "en": "Build the sentence"
+                },
+                "lesson_id": "en-a1-home-reading"
+              },
+              {
+                "activity_id": "en-a1-home-writing",
+                "source_id": "en-a1-home-writing",
+                "kind": "lesson",
+                "title": {
+                  "ru": "Письменный ответ",
+                  "pl": "Odpowiedź pisemna",
+                  "en": "Written response"
+                },
+                "mode": "quiz"
+              },
+              {
+                "activity_id": "en-a1-home-dialogue",
+                "source_id": "en-a1-home-dialogue",
+                "kind": "roleplay",
+                "title": {
+                  "ru": "Мини-диалог",
+                  "pl": "Mini-dialog",
+                  "en": "Mini dialogue"
+                },
+                "lesson_id": "en-a1-home-reading"
+              }
+            ],
+            "goal": {
+              "ru": "Описать комнаты, мебель и расположение вещей в квартире.",
+              "pl": "Opisać pokoje, meble i mieszkanie.",
+              "en": "Describe rooms, furniture, and flat layout."
+            }
           }
         ]
       },
@@ -1908,6 +1982,80 @@
               "ru": "Попросить лекарство от простуды и уточнить дозировку.",
               "pl": "Poprosić o lek i zapytać o dawkowanie.",
               "en": "Ask for medicine and check the dosage."
+            }
+          },
+          {
+            "id": "en-a2-flights",
+            "title": {
+              "ru": "Аэропорт и рейсы (A2)",
+              "pl": "Lotnisko i loty (A2)",
+              "en": "Airport and flights (A2)"
+            },
+            "activities": [
+              {
+                "activity_id": "en-a2-flights-reading",
+                "source_id": "en-a2-flights-reading",
+                "kind": "lesson",
+                "title": {
+                  "ru": "Ключевая фраза: Аэропорт и рейсы (A2)",
+                  "pl": "Kluczowy zwrot: Lotnisko i loty (A2)",
+                  "en": "Key phrase: Airport and flights (A2)"
+                },
+                "mode": "quiz"
+              },
+              {
+                "activity_id": "en-a2-flights-listening",
+                "source_id": "en-a2-flights-listening",
+                "kind": "listening_gap",
+                "title": {
+                  "ru": "Аудирование: впиши слово",
+                  "pl": "Słuchanie: wpisz słowo",
+                  "en": "Listening: type the word"
+                },
+                "lesson_id": "en-a2-flights-reading",
+                "audio": {
+                  "normal": "polskiflow/audio/english/a2/en-a2-flights-normal.mp3",
+                  "slow": "polskiflow/audio/english/a2/en-a2-flights-slow.mp3"
+                }
+              },
+              {
+                "activity_id": "en-a2-flights-phrase",
+                "source_id": "en-a2-flights-phrase",
+                "kind": "phrase_builder",
+                "title": {
+                  "ru": "Собери фразу",
+                  "pl": "Ułóż zdanie",
+                  "en": "Build the sentence"
+                },
+                "lesson_id": "en-a2-flights-reading"
+              },
+              {
+                "activity_id": "en-a2-flights-writing",
+                "source_id": "en-a2-flights-writing",
+                "kind": "lesson",
+                "title": {
+                  "ru": "Письменный ответ",
+                  "pl": "Odpowiedź pisemna",
+                  "en": "Written response"
+                },
+                "mode": "quiz"
+              },
+              {
+                "activity_id": "en-a2-flights-dialogue",
+                "source_id": "en-a2-flights-dialogue",
+                "kind": "roleplay",
+                "title": {
+                  "ru": "Мини-диалог",
+                  "pl": "Mini-dialog",
+                  "en": "Mini dialogue"
+                },
+                "lesson_id": "en-a2-flights-reading"
+              }
+            ],
+            "goal": {
+              "ru": "Пройти регистрацию на рейс, сдать багаж и найти выход на посадку.",
+              "pl": "Przejść odprawę, nadać bagaż i znaleźć bramkę.",
+              "en": "Check in for a flight, drop luggage, and find the gate."
             }
           }
         ]
@@ -2858,6 +3006,80 @@
               "pl": "Ustalić miejsce, agendę i zaproszenia.",
               "en": "Coordinate a venue, agenda, and invitations."
             }
+          },
+          {
+            "id": "en-b1-marketing",
+            "title": {
+              "ru": "Запуск продукта (B1)",
+              "pl": "Premiera produktu (B1)",
+              "en": "Product launch (B1)"
+            },
+            "activities": [
+              {
+                "activity_id": "en-b1-marketing-reading",
+                "source_id": "en-b1-marketing-reading",
+                "kind": "lesson",
+                "title": {
+                  "ru": "Ключевая фраза: Запуск продукта (B1)",
+                  "pl": "Kluczowy zwrot: Premiera produktu (B1)",
+                  "en": "Key phrase: Product launch (B1)"
+                },
+                "mode": "quiz"
+              },
+              {
+                "activity_id": "en-b1-marketing-listening",
+                "source_id": "en-b1-marketing-listening",
+                "kind": "listening_gap",
+                "title": {
+                  "ru": "Аудирование: впиши слово",
+                  "pl": "Słuchanie: wpisz słowo",
+                  "en": "Listening: type the word"
+                },
+                "lesson_id": "en-b1-marketing-reading",
+                "audio": {
+                  "normal": "polskiflow/audio/english/b1/en-b1-marketing-normal.mp3",
+                  "slow": "polskiflow/audio/english/b1/en-b1-marketing-slow.mp3"
+                }
+              },
+              {
+                "activity_id": "en-b1-marketing-phrase",
+                "source_id": "en-b1-marketing-phrase",
+                "kind": "phrase_builder",
+                "title": {
+                  "ru": "Собери фразу",
+                  "pl": "Ułóż zdanie",
+                  "en": "Build the sentence"
+                },
+                "lesson_id": "en-b1-marketing-reading"
+              },
+              {
+                "activity_id": "en-b1-marketing-writing",
+                "source_id": "en-b1-marketing-writing",
+                "kind": "lesson",
+                "title": {
+                  "ru": "Письменный ответ",
+                  "pl": "Odpowiedź pisemna",
+                  "en": "Written response"
+                },
+                "mode": "quiz"
+              },
+              {
+                "activity_id": "en-b1-marketing-dialogue",
+                "source_id": "en-b1-marketing-dialogue",
+                "kind": "roleplay",
+                "title": {
+                  "ru": "Мини-диалог",
+                  "pl": "Mini-dialog",
+                  "en": "Mini dialogue"
+                },
+                "lesson_id": "en-b1-marketing-reading"
+              }
+            ],
+            "goal": {
+              "ru": "Обсудить целевую аудиторию, позиционирование и метрики запуска.",
+              "pl": "Omówić grupę docelową, komunikację i wyniki premiery.",
+              "en": "Discuss target audience, messaging, and launch metrics."
+            }
           }
         ]
       },
@@ -3807,6 +4029,80 @@
               "pl": "Omówić zgodę użytkowników, dane i przejrzystość.",
               "en": "Discuss user consent, data retention, and transparency."
             }
+          },
+          {
+            "id": "en-b2-macro",
+            "title": {
+              "ru": "Экономика и рынки (B2)",
+              "pl": "Ekonomia i rynki (B2)",
+              "en": "Economy and markets (B2)"
+            },
+            "activities": [
+              {
+                "activity_id": "en-b2-macro-reading",
+                "source_id": "en-b2-macro-reading",
+                "kind": "lesson",
+                "title": {
+                  "ru": "Ключевая фраза: Экономика и рынки (B2)",
+                  "pl": "Kluczowy zwrot: Ekonomia i rynki (B2)",
+                  "en": "Key phrase: Economy and markets (B2)"
+                },
+                "mode": "quiz"
+              },
+              {
+                "activity_id": "en-b2-macro-listening",
+                "source_id": "en-b2-macro-listening",
+                "kind": "listening_gap",
+                "title": {
+                  "ru": "Аудирование: впиши слово",
+                  "pl": "Słuchanie: wpisz słowo",
+                  "en": "Listening: type the word"
+                },
+                "lesson_id": "en-b2-macro-reading",
+                "audio": {
+                  "normal": "polskiflow/audio/english/b2/en-b2-macro-normal.mp3",
+                  "slow": "polskiflow/audio/english/b2/en-b2-macro-slow.mp3"
+                }
+              },
+              {
+                "activity_id": "en-b2-macro-phrase",
+                "source_id": "en-b2-macro-phrase",
+                "kind": "phrase_builder",
+                "title": {
+                  "ru": "Собери фразу",
+                  "pl": "Ułóż zdanie",
+                  "en": "Build the sentence"
+                },
+                "lesson_id": "en-b2-macro-reading"
+              },
+              {
+                "activity_id": "en-b2-macro-writing",
+                "source_id": "en-b2-macro-writing",
+                "kind": "lesson",
+                "title": {
+                  "ru": "Письменный ответ",
+                  "pl": "Odpowiedź pisemna",
+                  "en": "Written response"
+                },
+                "mode": "quiz"
+              },
+              {
+                "activity_id": "en-b2-macro-dialogue",
+                "source_id": "en-b2-macro-dialogue",
+                "kind": "roleplay",
+                "title": {
+                  "ru": "Мини-диалог",
+                  "pl": "Mini-dialog",
+                  "en": "Mini dialogue"
+                },
+                "lesson_id": "en-b2-macro-reading"
+              }
+            ],
+            "goal": {
+              "ru": "Обсудить инфляцию, инвестиции и долгосрочную устойчивость бюджета.",
+              "pl": "Omówić inflację, inwestycje i stabilność budżetu.",
+              "en": "Discuss inflation, investment, and long-term budget resilience."
+            }
           }
         ]
       }
@@ -4405,6 +4701,78 @@
         "ru": "«Strictly necessary for the service» — точная юридическая формулировка.",
         "pl": "To precyzyjne sformułowanie z zakresu ochrony danych.",
         "en": "“Strictly necessary” matches privacy principles."
+      }
+    },
+    "en-a1-home-reading": {
+      "prompt": {
+        "ru": "Как сказать «В моей комнате есть стол и лампа»?",
+        "pl": "Jak powiedzieć «W moim pokoju jest stół i lampa»?",
+        "en": "How do you say there is a desk and a lamp in your room?"
+      },
+      "options": [
+        "There is a desk and a lamp in my room.",
+        "There are a desk in my room.",
+        "My room have desk."
+      ],
+      "correct_index": 0,
+      "explanation": {
+        "ru": "В единственном числе перечисления начинаются с «There is».",
+        "pl": "Dla liczby pojedynczej na początku używamy «There is».",
+        "en": "Start singular lists with «There is»."
+      }
+    },
+    "en-a2-flights-reading": {
+      "prompt": {
+        "ru": "Как спросить, с какого выхода начинается посадка?",
+        "pl": "Jak zapytać o numer bramki?",
+        "en": "How do you ask which gate the flight leaves from?"
+      },
+      "options": [
+        "Which gate does the flight leave from?",
+        "Where goes plane door?",
+        "What gate is flying?"
+      ],
+      "correct_index": 0,
+      "explanation": {
+        "ru": "«Which gate does ... leave from?» — с какого выхода отправляется рейс?",
+        "pl": "«Which gate does ... leave from?» znaczy z której bramki odlatuje?",
+        "en": "“Which gate does ... leave from?” asks for the departure gate."
+      }
+    },
+    "en-b1-marketing-reading": {
+      "prompt": {
+        "ru": "Как сказать «Кампания увеличила приток новых пользователей»?",
+        "pl": "Jak powiedzieć «Kampania zwiększyła liczbę nowych użytkowników»?",
+        "en": "How do you say the campaign increased new sign-ups?"
+      },
+      "options": [
+        "The campaign boosted new user sign-ups by twenty percent.",
+        "Campaign made users bigger.",
+        "New users went campaign."
+      ],
+      "correct_index": 0,
+      "explanation": {
+        "ru": "«Boosted ... by twenty percent» — увеличила на 20%.",
+        "pl": "«Boosted ... by 20%» znaczy zwiększyła o 20%.",
+        "en": "“Boosted ... by 20%” expresses measurable growth."
+      }
+    },
+    "en-b2-macro-reading": {
+      "prompt": {
+        "ru": "Как корректно сформулировать вывод о диверсификации?",
+        "pl": "Jak profesjonalnie sformułować wniosek o dywersyfikacji?",
+        "en": "How do you state a conclusion on diversification?"
+      },
+      "options": [
+        "Diversifying revenue streams reduces exposure to seasonal downturns.",
+        "Many money ways is good.",
+        "Seasonal drops never happen."
+      ],
+      "correct_index": 0,
+      "explanation": {
+        "ru": "«Reduces exposure to ...» — снижает уязвимость к ...",
+        "pl": "«Reduces exposure to ...» oznacza ogranicza ryzyko.",
+        "en": "“Reduces exposure to” is precise financial phrasing."
       }
     }
   },
@@ -6955,6 +7323,166 @@
         "pl": "Co kwartał: «every quarter».",
         "en": "Every quarter."
       }
+    },
+    "en-a1-home-listening": {
+      "prompt": {
+        "ru": "Послушай и впиши пропущенное слово.",
+        "pl": "Posłuchaj i wpisz brakujące słowo.",
+        "en": "Listen and type the missing word."
+      },
+      "gap": [
+        "The kitchen is next to the ",
+        " room."
+      ],
+      "answers": [
+        "living"
+      ],
+      "retry": {
+        "ru": "Попробуй медленную запись.",
+        "pl": "Spróbuj wolniejszego nagrania.",
+        "en": "Try the slower recording."
+      },
+      "explanation": {
+        "ru": "The kitchen is next to the living room.",
+        "pl": "The kitchen is next to the living room.",
+        "en": "The kitchen is next to the living room."
+      }
+    },
+    "en-a1-home-writing": {
+      "prompt": {
+        "ru": "Напиши по-английски: «Квартира светлая и тихая».",
+        "pl": "Напиши по-английски: «Квартира светлая и тихая».",
+        "en": "Напиши по-английски: «Квартира светлая и тихая»."
+      },
+      "answers": [
+        "The flat is bright and quiet.",
+        "My flat is bright and quiet."
+      ],
+      "explanation": {
+        "ru": "Например: The flat is bright and quiet.",
+        "pl": "Na przykład: The flat is bright and quiet.",
+        "en": "For example: The flat is bright and quiet."
+      }
+    },
+    "en-a2-flights-listening": {
+      "prompt": {
+        "ru": "Послушай и впиши пропущенное слово.",
+        "pl": "Posłuchaj i wpisz brakujące słowo.",
+        "en": "Listen and type the missing word."
+      },
+      "gap": [
+        "Boarding starts twenty minutes before ",
+        "."
+      ],
+      "answers": [
+        "departure"
+      ],
+      "retry": {
+        "ru": "Попробуй медленную запись.",
+        "pl": "Spróbuj wolniejszego nagrania.",
+        "en": "Try the slower recording."
+      },
+      "explanation": {
+        "ru": "Boarding starts twenty minutes before departure.",
+        "pl": "Boarding starts twenty minutes before departure.",
+        "en": "Boarding starts twenty minutes before departure."
+      }
+    },
+    "en-a2-flights-writing": {
+      "prompt": {
+        "ru": "Напиши по-английски: «У меня одно место багажа».",
+        "pl": "Напиши по-английски: «У меня одно место багажа».",
+        "en": "Напиши по-английски: «У меня одно место багажа»."
+      },
+      "answers": [
+        "I have one piece of luggage.",
+        "I have one suitcase."
+      ],
+      "explanation": {
+        "ru": "Например: I have one piece of luggage.",
+        "pl": "Na przykład: I have one piece of luggage.",
+        "en": "For example: I have one piece of luggage."
+      }
+    },
+    "en-b1-marketing-listening": {
+      "prompt": {
+        "ru": "Послушай и впиши пропущенное слово.",
+        "pl": "Posłuchaj i wpisz brakujące słowo.",
+        "en": "Listen and type the missing word."
+      },
+      "gap": [
+        "Clear onboarding improved weekly ",
+        "."
+      ],
+      "answers": [
+        "retention"
+      ],
+      "retry": {
+        "ru": "Попробуй медленную запись.",
+        "pl": "Spróbuj wolniejszego nagrania.",
+        "en": "Try the slower recording."
+      },
+      "explanation": {
+        "ru": "Clear onboarding improved weekly retention.",
+        "pl": "Clear onboarding improved weekly retention.",
+        "en": "Clear onboarding improved weekly retention."
+      }
+    },
+    "en-b1-marketing-writing": {
+      "prompt": {
+        "ru": "Напиши по-английски: «Нам стоит протестировать два варианта».",
+        "pl": "Напиши по-английски: «Нам стоит протестировать два варианта».",
+        "en": "Напиши по-английски: «Нам стоит протестировать два варианта»."
+      },
+      "answers": [
+        "We should test two options.",
+        "We should test two versions."
+      ],
+      "explanation": {
+        "ru": "Например: We should test two options.",
+        "pl": "Na przykład: We should test two options.",
+        "en": "For example: We should test two options."
+      }
+    },
+    "en-b2-macro-listening": {
+      "prompt": {
+        "ru": "Послушай и впиши пропущенное слово.",
+        "pl": "Posłuchaj i wpisz brakujące słowo.",
+        "en": "Listen and type the missing word."
+      },
+      "gap": [
+        "Long-term growth relies on steady ",
+        "."
+      ],
+      "answers": [
+        "productivity"
+      ],
+      "retry": {
+        "ru": "Попробуй медленную запись.",
+        "pl": "Spróbuj wolniejszego nagrania.",
+        "en": "Try the slower recording."
+      },
+      "explanation": {
+        "ru": "Long-term growth relies on steady productivity.",
+        "pl": "Long-term growth relies on steady productivity.",
+        "en": "Long-term growth relies on steady productivity."
+      }
+    },
+    "en-b2-macro-writing": {
+      "prompt": {
+        "ru": "Напиши по-английски: «Нам нужна финансовая подушка».",
+        "pl": "Напиши по-английски: «Нам нужна финансовая подушка».",
+        "en": "Напиши по-английски: «Нам нужна финансовая подушка»."
+      },
+      "answers": [
+        "We need a financial buffer.",
+        "We need a cash reserve."
+      ],
+      "explanation": {
+        "ru": "Например: We need a financial buffer.",
+        "pl": "Na przykład: We need a financial buffer.",
+        "en": "For example: We need a financial buffer."
+      }
     }
   },
   "web_order": {
@@ -8357,6 +8885,114 @@
         "ru": "Начни с: We never sell",
         "pl": "Zacznij od: We never sell",
         "en": "Start with: We never sell"
+      },
+      "explanation": {
+        "ru": "Верный порядок слов.",
+        "pl": "Poprawny szyk zdania.",
+        "en": "Correct word order."
+      }
+    },
+    "en-a1-home-phrase": {
+      "prompt": {
+        "ru": "Собери фразу по порядку.",
+        "pl": "Ułóż zdanie po kolei.",
+        "en": "Put the sentence in order."
+      },
+      "parts": [
+        "two windows.",
+        "Our flat",
+        "has"
+      ],
+      "order": [
+        1,
+        2,
+        0
+      ],
+      "retry": {
+        "ru": "Начни с: Our flat",
+        "pl": "Zacznij od: Our flat",
+        "en": "Start with: Our flat"
+      },
+      "explanation": {
+        "ru": "Верный порядок слов.",
+        "pl": "Poprawny szyk zdania.",
+        "en": "Correct word order."
+      }
+    },
+    "en-a2-flights-phrase": {
+      "prompt": {
+        "ru": "Собери фразу по порядку.",
+        "pl": "Ułóż zdanie po kolei.",
+        "en": "Put the sentence in order."
+      },
+      "parts": [
+        "your passport",
+        "Please show",
+        "at the desk."
+      ],
+      "order": [
+        1,
+        0,
+        2
+      ],
+      "retry": {
+        "ru": "Начни с: Please show",
+        "pl": "Zacznij od: Please show",
+        "en": "Start with: Please show"
+      },
+      "explanation": {
+        "ru": "Верный порядок слов.",
+        "pl": "Poprawny szyk zdania.",
+        "en": "Correct word order."
+      }
+    },
+    "en-b1-marketing-phrase": {
+      "prompt": {
+        "ru": "Собери фразу по порядку.",
+        "pl": "Ułóż zdanie po kolei.",
+        "en": "Put the sentence in order."
+      },
+      "parts": [
+        "clearer copy.",
+        "We should test",
+        "two versions of"
+      ],
+      "order": [
+        1,
+        2,
+        0
+      ],
+      "retry": {
+        "ru": "Начни с: We should test",
+        "pl": "Zacznij od: We should test",
+        "en": "Start with: We should test"
+      },
+      "explanation": {
+        "ru": "Верный порядок слов.",
+        "pl": "Poprawny szyk zdania.",
+        "en": "Correct word order."
+      }
+    },
+    "en-b2-macro-phrase": {
+      "prompt": {
+        "ru": "Собери фразу по порядку.",
+        "pl": "Ułóż zdanie po kolei.",
+        "en": "Put the sentence in order."
+      },
+      "parts": [
+        "inflationary",
+        "Central banks",
+        "monitor trends."
+      ],
+      "order": [
+        1,
+        2,
+        0
+      ],
+      "retry": {
+        "ru": "Начни с: Central banks",
+        "pl": "Zacznij od: Central banks",
+        "en": "Start with: Central banks"
       },
       "explanation": {
         "ru": "Верный порядок слов.",
@@ -11094,6 +11730,234 @@
           "ru": "Попробуй: We collect only the data strictly necessary for the service. -> Yes, users can delete their account at any time.",
           "pl": "Spróbuj: We collect only the data strictly necessary for the service. -> Yes, users can delete their account at any time.",
           "en": "Try: We collect only the data strictly necessary for the service. -> Yes, users can delete their account at any time."
+        },
+        "success": {
+          "ru": "Отличный диалог!",
+          "pl": "Świetny dialog!",
+          "en": "Great dialogue!"
+        }
+      }
+    },
+    "en-a1-home-dialogue": {
+      "prompt": {
+        "ru": "Выбери подходящие реплики в диалоге.",
+        "pl": "Wybierz odpowiednie odpowiedzi w dialogu.",
+        "en": "Choose the right replies in the dialogue."
+      },
+      "nodes": {
+        "start": {
+          "line": "What is your new flat like?",
+          "choices": [
+            {
+              "label": "The flat is bright and quiet.",
+              "target": "followup"
+            },
+            {
+              "label": "No, thanks.",
+              "target": "miss"
+            }
+          ]
+        },
+        "followup": {
+          "line": "How many windows does it have?",
+          "choices": [
+            {
+              "label": "Our flat has two windows.",
+              "target": "done"
+            },
+            {
+              "label": "Goodbye.",
+              "target": "miss"
+            }
+          ]
+        },
+        "miss": {
+          "line": "Could you repeat that?",
+          "choices": [],
+          "result": "miss"
+        },
+        "done": {
+          "line": "Great, thank you!",
+          "choices": [],
+          "result": "success"
+        }
+      },
+      "results": {
+        "miss": {
+          "ru": "Попробуй: The flat is bright and quiet. -> Our flat has two windows.",
+          "pl": "Spróbuj: The flat is bright and quiet. -> Our flat has two windows.",
+          "en": "Try: The flat is bright and quiet. -> Our flat has two windows."
+        },
+        "success": {
+          "ru": "Отличный диалог!",
+          "pl": "Świetny dialog!",
+          "en": "Great dialogue!"
+        }
+      }
+    },
+    "en-a2-flights-dialogue": {
+      "prompt": {
+        "ru": "Выбери подходящие реплики в диалоге.",
+        "pl": "Wybierz odpowiednie odpowiedzi w dialogu.",
+        "en": "Choose the right replies in the dialogue."
+      },
+      "nodes": {
+        "start": {
+          "line": "Good morning, where are you flying today?",
+          "choices": [
+            {
+              "label": "To Dublin. Which gate does the flight leave from?",
+              "target": "followup"
+            },
+            {
+              "label": "No, thanks.",
+              "target": "miss"
+            }
+          ]
+        },
+        "followup": {
+          "line": "Gate twelve. Any bags to check?",
+          "choices": [
+            {
+              "label": "Yes, I have one piece of luggage.",
+              "target": "done"
+            },
+            {
+              "label": "Goodbye.",
+              "target": "miss"
+            }
+          ]
+        },
+        "miss": {
+          "line": "Could you repeat that?",
+          "choices": [],
+          "result": "miss"
+        },
+        "done": {
+          "line": "Great, thank you!",
+          "choices": [],
+          "result": "success"
+        }
+      },
+      "results": {
+        "miss": {
+          "ru": "Попробуй: To Dublin. Which gate does the flight leave from? -> Yes, I have one piece of luggage.",
+          "pl": "Spróbuj: To Dublin. Which gate does the flight leave from? -> Yes, I have one piece of luggage.",
+          "en": "Try: To Dublin. Which gate does the flight leave from? -> Yes, I have one piece of luggage."
+        },
+        "success": {
+          "ru": "Отличный диалог!",
+          "pl": "Świetny dialog!",
+          "en": "Great dialogue!"
+        }
+      }
+    },
+    "en-b1-marketing-dialogue": {
+      "prompt": {
+        "ru": "Выбери подходящие реплики в диалоге.",
+        "pl": "Wybierz odpowiednie odpowiedzi w dialogu.",
+        "en": "Choose the right replies in the dialogue."
+      },
+      "nodes": {
+        "start": {
+          "line": "How did the beta launch go?",
+          "choices": [
+            {
+              "label": "The campaign boosted new user sign-ups by twenty percent.",
+              "target": "followup"
+            },
+            {
+              "label": "No, thanks.",
+              "target": "miss"
+            }
+          ]
+        },
+        "followup": {
+          "line": "What are we testing next?",
+          "choices": [
+            {
+              "label": "We should test two versions of clearer copy.",
+              "target": "done"
+            },
+            {
+              "label": "Goodbye.",
+              "target": "miss"
+            }
+          ]
+        },
+        "miss": {
+          "line": "Could you repeat that?",
+          "choices": [],
+          "result": "miss"
+        },
+        "done": {
+          "line": "Great, thank you!",
+          "choices": [],
+          "result": "success"
+        }
+      },
+      "results": {
+        "miss": {
+          "ru": "Попробуй: The campaign boosted new user sign-ups by twenty percent. -> We should test two versions of clearer copy.",
+          "pl": "Spróbuj: The campaign boosted new user sign-ups by twenty percent. -> We should test two versions of clearer copy.",
+          "en": "Try: The campaign boosted new user sign-ups by twenty percent. -> We should test two versions of clearer copy."
+        },
+        "success": {
+          "ru": "Отличный диалог!",
+          "pl": "Świetny dialog!",
+          "en": "Great dialogue!"
+        }
+      }
+    },
+    "en-b2-macro-dialogue": {
+      "prompt": {
+        "ru": "Выбери подходящие реплики в диалоге.",
+        "pl": "Wybierz odpowiednie odpowiedzi w dialogu.",
+        "en": "Choose the right replies in the dialogue."
+      },
+      "nodes": {
+        "start": {
+          "line": "How do we protect margins next year?",
+          "choices": [
+            {
+              "label": "Diversifying revenue streams reduces exposure to seasonal downturns.",
+              "target": "followup"
+            },
+            {
+              "label": "No, thanks.",
+              "target": "miss"
+            }
+          ]
+        },
+        "followup": {
+          "line": "And what about reserves?",
+          "choices": [
+            {
+              "label": "We need a financial buffer.",
+              "target": "done"
+            },
+            {
+              "label": "Goodbye.",
+              "target": "miss"
+            }
+          ]
+        },
+        "miss": {
+          "line": "Could you repeat that?",
+          "choices": [],
+          "result": "miss"
+        },
+        "done": {
+          "line": "Great, thank you!",
+          "choices": [],
+          "result": "success"
+        }
+      },
+      "results": {
+        "miss": {
+          "ru": "Попробуй: Diversifying revenue streams reduces exposure to seasonal downturns. -> We need a financial buffer.",
+          "pl": "Spróbuj: Diversifying revenue streams reduces exposure to seasonal downturns. -> We need a financial buffer.",
+          "en": "Try: Diversifying revenue streams reduces exposure to seasonal downturns. -> We need a financial buffer."
         },
         "success": {
           "ru": "Отличный диалог!",

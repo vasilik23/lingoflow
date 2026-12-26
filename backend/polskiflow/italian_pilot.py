@@ -366,6 +366,26 @@ _TOPIC_GOALS = {
         "Omówić wyraźną zgodę użytkownika i ochronę danych osobowych.",
         "Discuss explicit user consent and personal data protection.",
     ),
+    "a2-museum-visit": (
+        "Купить билет на выставку и уточнить правила посещения музея.",
+        "Kupić bilet na wystawę i zapytać o zasady zwiedzania muzeum.",
+        "Buy an exhibition ticket and check museum visiting rules.",
+    ),
+    "a2-family-dinner": (
+        "Поблагодарить за угощение и поддержать беседу за семейным ужином.",
+        "Podziękować za kolację i podtrzymać rozmowę przy stole.",
+        "Compliment the meal and keep conversation going at a family dinner.",
+    ),
+    "b1-project-review": (
+        "Подвести итоги спринта и согласовать приоритеты следующей фазы.",
+        "Podsumować sprint i ustalić priorytety kolejnego etapu.",
+        "Summarise sprint results and align next-phase priorities.",
+    ),
+    "b2-climate-policy": (
+        "Аргументировать модернизацию транспорта и зелёные инвестиции в городе.",
+        "Uargumentować modernizację transportu i zielone inwestycje w mieście.",
+        "Argue for upgrading city transit and long-term green investment.",
+    ),
 }
 
 

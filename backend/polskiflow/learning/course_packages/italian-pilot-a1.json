@@ -2844,6 +2844,144 @@
                 "lesson_id": "a2-weekend-trip-reading"
               }
             ]
+          },
+          {
+            "id": "a2-museum-visit",
+            "title": {
+              "ru": "Выставка в музее",
+              "pl": "Wystawa w muzeum",
+              "en": "Museum exhibition"
+            },
+            "activities": [
+              {
+                "activity_id": "a2-museum-visit-reading",
+                "source_id": "a2-museum-visit-reading",
+                "kind": "lesson",
+                "title": {
+                  "ru": "Ключевая фраза: Выставка в музее",
+                  "pl": "Kluczowy zwrot: Wystawa w muzeum",
+                  "en": "Key phrase: Museum exhibition"
+                },
+                "mode": "quiz"
+              },
+              {
+                "activity_id": "a2-museum-visit-listening",
+                "source_id": "a2-museum-visit-listening",
+                "kind": "listening_gap",
+                "title": {
+                  "ru": "Аудирование: впиши слово",
+                  "pl": "Słuchanie: wpisz słowo",
+                  "en": "Listening: type the word"
+                },
+                "lesson_id": "a2-museum-visit-reading",
+                "audio": {
+                  "normal": "polskiflow/audio/italian/a2/a2-museum-visit-normal.mp3",
+                  "slow": "polskiflow/audio/italian/a2/a2-museum-visit-slow.mp3"
+                }
+              },
+              {
+                "activity_id": "a2-museum-visit-phrase",
+                "source_id": "a2-museum-visit-phrase",
+                "kind": "phrase_builder",
+                "title": {
+                  "ru": "Собери фразу",
+                  "pl": "Ułóż zdanie",
+                  "en": "Build the sentence"
+                },
+                "lesson_id": "a2-museum-visit-reading"
+              },
+              {
+                "activity_id": "a2-museum-visit-writing",
+                "source_id": "a2-museum-visit-writing",
+                "kind": "lesson",
+                "title": {
+                  "ru": "Письменный ответ",
+                  "pl": "Odpowiedź pisemna",
+                  "en": "Written response"
+                },
+                "mode": "quiz"
+              },
+              {
+                "activity_id": "a2-museum-visit-dialogue",
+                "source_id": "a2-museum-visit-dialogue",
+                "kind": "roleplay",
+                "title": {
+                  "ru": "Мини-диалог",
+                  "pl": "Mini-dialog",
+                  "en": "Mini dialogue"
+                },
+                "lesson_id": "a2-museum-visit-reading"
+              }
+            ]
+          },
+          {
+            "id": "a2-family-dinner",
+            "title": {
+              "ru": "Семейный ужин",
+              "pl": "Rodzinna kolacja",
+              "en": "Family dinner"
+            },
+            "activities": [
+              {
+                "activity_id": "a2-family-dinner-reading",
+                "source_id": "a2-family-dinner-reading",
+                "kind": "lesson",
+                "title": {
+                  "ru": "Ключевая фраза: Семейный ужин",
+                  "pl": "Kluczowy zwrot: Rodzinna kolacja",
+                  "en": "Key phrase: Family dinner"
+                },
+                "mode": "quiz"
+              },
+              {
+                "activity_id": "a2-family-dinner-listening",
+                "source_id": "a2-family-dinner-listening",
+                "kind": "listening_gap",
+                "title": {
+                  "ru": "Аудирование: впиши слово",
+                  "pl": "Słuchanie: wpisz słowo",
+                  "en": "Listening: type the word"
+                },
+                "lesson_id": "a2-family-dinner-reading",
+                "audio": {
+                  "normal": "polskiflow/audio/italian/a2/a2-family-dinner-normal.mp3",
+                  "slow": "polskiflow/audio/italian/a2/a2-family-dinner-slow.mp3"
+                }
+              },
+              {
+                "activity_id": "a2-family-dinner-phrase",
+                "source_id": "a2-family-dinner-phrase",
+                "kind": "phrase_builder",
+                "title": {
+                  "ru": "Собери фразу",
+                  "pl": "Ułóż zdanie",
+                  "en": "Build the sentence"
+                },
+                "lesson_id": "a2-family-dinner-reading"
+              },
+              {
+                "activity_id": "a2-family-dinner-writing",
+                "source_id": "a2-family-dinner-writing",
+                "kind": "lesson",
+                "title": {
+                  "ru": "Письменный ответ",
+                  "pl": "Odpowiedź pisemna",
+                  "en": "Written response"
+                },
+                "mode": "quiz"
+              },
+              {
+                "activity_id": "a2-family-dinner-dialogue",
+                "source_id": "a2-family-dinner-dialogue",
+                "kind": "roleplay",
+                "title": {
+                  "ru": "Мини-диалог",
+                  "pl": "Mini-dialog",
+                  "en": "Mini dialogue"
+                },
+                "lesson_id": "a2-family-dinner-reading"
+              }
+            ]
           }
         ]
       },
@@ -3717,6 +3855,75 @@
                   "en": "Mini dialogue"
                 },
                 "lesson_id": "b1-health-habits-reading"
+              }
+            ]
+          },
+          {
+            "id": "b1-project-review",
+            "title": {
+              "ru": "Итоги спринта",
+              "pl": "Podsumowanie sprintu",
+              "en": "Sprint review"
+            },
+            "activities": [
+              {
+                "activity_id": "b1-project-review-reading",
+                "source_id": "b1-project-review-reading",
+                "kind": "lesson",
+                "title": {
+                  "ru": "Ключевая фраза: Итоги спринта",
+                  "pl": "Kluczowy zwrot: Podsumowanie sprintu",
+                  "en": "Key phrase: Sprint review"
+                },
+                "mode": "quiz"
+              },
+              {
+                "activity_id": "b1-project-review-listening",
+                "source_id": "b1-project-review-listening",
+                "kind": "listening_gap",
+                "title": {
+                  "ru": "Аудирование: впиши слово",
+                  "pl": "Słuchanie: wpisz słowo",
+                  "en": "Listening: type the word"
+                },
+                "lesson_id": "b1-project-review-reading",
+                "audio": {
+                  "normal": "polskiflow/audio/italian/b1/b1-project-review-normal.mp3",
+                  "slow": "polskiflow/audio/italian/b1/b1-project-review-slow.mp3"
+                }
+              },
+              {
+                "activity_id": "b1-project-review-phrase",
+                "source_id": "b1-project-review-phrase",
+                "kind": "phrase_builder",
+                "title": {
+                  "ru": "Собери фразу",
+                  "pl": "Ułóż zdanie",
+                  "en": "Build the sentence"
+                },
+                "lesson_id": "b1-project-review-reading"
+              },
+              {
+                "activity_id": "b1-project-review-writing",
+                "source_id": "b1-project-review-writing",
+                "kind": "lesson",
+                "title": {
+                  "ru": "Письменный ответ",
+                  "pl": "Odpowiedź pisemna",
+                  "en": "Written response"
+                },
+                "mode": "quiz"
+              },
+              {
+                "activity_id": "b1-project-review-dialogue",
+                "source_id": "b1-project-review-dialogue",
+                "kind": "roleplay",
+                "title": {
+                  "ru": "Мини-диалог",
+                  "pl": "Mini-dialog",
+                  "en": "Mini dialogue"
+                },
+                "lesson_id": "b1-project-review-reading"
               }
             ]
           }
@@ -4594,6 +4801,75 @@
                 "lesson_id": "b2-digital-privacy-reading"
               }
             ]
+          },
+          {
+            "id": "b2-climate-policy",
+            "title": {
+              "ru": "Климатическая повестка",
+              "pl": "Polityka klimatyczna",
+              "en": "Climate policy"
+            },
+            "activities": [
+              {
+                "activity_id": "b2-climate-policy-reading",
+                "source_id": "b2-climate-policy-reading",
+                "kind": "lesson",
+                "title": {
+                  "ru": "Ключевая фраза: Климатическая повестка",
+                  "pl": "Kluczowy zwrot: Polityka klimatyczna",
+                  "en": "Key phrase: Climate policy"
+                },
+                "mode": "quiz"
+              },
+              {
+                "activity_id": "b2-climate-policy-listening",
+                "source_id": "b2-climate-policy-listening",
+                "kind": "listening_gap",
+                "title": {
+                  "ru": "Аудирование: впиши слово",
+                  "pl": "Słuchanie: wpisz słowo",
+                  "en": "Listening: type the word"
+                },
+                "lesson_id": "b2-climate-policy-reading",
+                "audio": {
+                  "normal": "polskiflow/audio/italian/b2/b2-climate-policy-normal.mp3",
+                  "slow": "polskiflow/audio/italian/b2/b2-climate-policy-slow.mp3"
+                }
+              },
+              {
+                "activity_id": "b2-climate-policy-phrase",
+                "source_id": "b2-climate-policy-phrase",
+                "kind": "phrase_builder",
+                "title": {
+                  "ru": "Собери фразу",
+                  "pl": "Ułóż zdanie",
+                  "en": "Build the sentence"
+                },
+                "lesson_id": "b2-climate-policy-reading"
+              },
+              {
+                "activity_id": "b2-climate-policy-writing",
+                "source_id": "b2-climate-policy-writing",
+                "kind": "lesson",
+                "title": {
+                  "ru": "Письменный ответ",
+                  "pl": "Odpowiedź pisemna",
+                  "en": "Written response"
+                },
+                "mode": "quiz"
+              },
+              {
+                "activity_id": "b2-climate-policy-dialogue",
+                "source_id": "b2-climate-policy-dialogue",
+                "kind": "roleplay",
+                "title": {
+                  "ru": "Мини-диалог",
+                  "pl": "Mini-dialog",
+                  "en": "Mini dialogue"
+                },
+                "lesson_id": "b2-climate-policy-reading"
+              }
+            ]
           }
         ]
       }
@@ -4920,6 +5196,78 @@
         "ru": "«Consenso esplicito» — явное согласие.",
         "pl": "«Consenso esplicito» to wyraźna zgoda.",
         "en": "“Consenso esplicito” means explicit consent."
+      }
+    },
+    "a2-museum-visit-reading": {
+      "prompt": {
+        "ru": "Как спросить, можно ли фотографировать без вспышки?",
+        "pl": "Jak zapytać, czy można robić zdjęcia bez lampy?",
+        "en": "How do you ask if photos without flash are allowed?"
+      },
+      "options": [
+        "Posso fare foto senza flash?",
+        "Dove sono le camere?",
+        "Non guardo i quadri."
+      ],
+      "correct_index": 0,
+      "explanation": {
+        "ru": "«Senza flash» — без вспышки.",
+        "pl": "«Senza flash» znaczy bez lampy błyskowej.",
+        "en": "“Senza flash” means without flash."
+      }
+    },
+    "a2-family-dinner-reading": {
+      "prompt": {
+        "ru": "Как похвалить блюдо на ужине?",
+        "pl": "Jak pochwalić danie podczas kolacji?",
+        "en": "How do you compliment a dish at dinner?"
+      },
+      "options": [
+        "Questa pasta è davvero squisita!",
+        "Non ho fame oggi.",
+        "Il tavolo è piccolo."
+      ],
+      "correct_index": 0,
+      "explanation": {
+        "ru": "«Davvero squisita» — по-настоящему восхитительна.",
+        "pl": "«Davvero squisita» znaczy naprawdę wyśmienita.",
+        "en": "“Davvero squisita” means truly delicious."
+      }
+    },
+    "b1-project-review-reading": {
+      "prompt": {
+        "ru": "Как подвести итог выполненной задачи на встрече?",
+        "pl": "Jak podsumować ukończone zadanie na spotkaniu?",
+        "en": "How do you summarise a completed task in a meeting?"
+      },
+      "options": [
+        "Abbiamo completato tutte le attività previste in tempo.",
+        "Non abbiamo fatto nulla.",
+        "Il piano è sparito."
+      ],
+      "correct_index": 0,
+      "explanation": {
+        "ru": "«In tempo» / «nei tempi previsti» — вовремя.",
+        "pl": "«In tempo» oznacza na czas.",
+        "en": "“In tempo” means on schedule."
+      }
+    },
+    "b2-climate-policy-reading": {
+      "prompt": {
+        "ru": "Как аргументировать модернизацию городского транспорта?",
+        "pl": "Jak uargumentować modernizację transportu miejskiego?",
+        "en": "How do you argue for upgrading public transit?"
+      },
+      "options": [
+        "Potenziare il trasporto pubblico riduce traffico ed emissioni.",
+        "Le strade sono lunghe.",
+        "Nessuno prende l'autobus."
+      ],
+      "correct_index": 0,
+      "explanation": {
+        "ru": "«Potenziare il trasporto pubblico» — развивать общественный транспорт.",
+        "pl": "«Potenziare» oznacza wzmacniać / rozwijać.",
+        "en": "“Potenziare” means strengthen or expand."
       }
     }
   },
@@ -8824,6 +9172,166 @@
         "pl": "Na przykład: Proteggiamo i dati personali.",
         "en": "For example: Proteggiamo i dati personali."
       }
+    },
+    "a2-museum-visit-listening": {
+      "prompt": {
+        "ru": "Послушай и впиши пропущенное слово.",
+        "pl": "Posłuchaj i wpisz brakujące słowo.",
+        "en": "Listen and type the missing word."
+      },
+      "gap": [
+        "La mostra chiude alle ",
+        " di sera."
+      ],
+      "answers": [
+        "sette"
+      ],
+      "retry": {
+        "ru": "Попробуй медленную запись.",
+        "pl": "Spróbuj wolniejszego nagrania.",
+        "en": "Try the slower recording."
+      },
+      "explanation": {
+        "ru": "La mostra chiude alle sette di sera.",
+        "pl": "La mostra chiude alle sette di sera.",
+        "en": "La mostra chiude alle sette di sera."
+      }
+    },
+    "a2-museum-visit-writing": {
+      "prompt": {
+        "ru": "Напиши по-итальянски: «Где находится вход?»",
+        "pl": "Напиши по-итальянски: «Где находится вход?»",
+        "en": "Напиши по-итальянски: «Где находится вход?»"
+      },
+      "answers": [
+        "Dov'è l'ingresso?",
+        "Dove si trova l'ingresso?"
+      ],
+      "explanation": {
+        "ru": "Например: Dov'è l'ingresso?",
+        "pl": "Na przykład: Dov'è l'ingresso?",
+        "en": "For example: Dov'è l'ingresso?"
+      }
+    },
+    "a2-family-dinner-listening": {
+      "prompt": {
+        "ru": "Послушай и впиши пропущенное слово.",
+        "pl": "Posłuchaj i wpisz brakujące słowo.",
+        "en": "Listen and type the missing word."
+      },
+      "gap": [
+        "Prepariamo il dolce insieme dopo ",
+        "."
+      ],
+      "answers": [
+        "cena"
+      ],
+      "retry": {
+        "ru": "Попробуй медленную запись.",
+        "pl": "Spróbuj wolniejszego nagrania.",
+        "en": "Try the slower recording."
+      },
+      "explanation": {
+        "ru": "Prepariamo il dolce insieme dopo cena.",
+        "pl": "Prepariamo il dolce insieme dopo cena.",
+        "en": "Prepariamo il dolce insieme dopo cena."
+      }
+    },
+    "a2-family-dinner-writing": {
+      "prompt": {
+        "ru": "Напиши по-итальянски: «Спасибо за приглашение».",
+        "pl": "Напиши по-итальянски: «Спасибо за приглашение».",
+        "en": "Напиши по-итальянски: «Спасибо за приглашение»."
+      },
+      "answers": [
+        "Grazie per l'invito.",
+        "Grazie dell'invito."
+      ],
+      "explanation": {
+        "ru": "Например: Grazie per l'invito.",
+        "pl": "Na przykład: Grazie per l'invito.",
+        "en": "For example: Grazie per l'invito."
+      }
+    },
+    "b1-project-review-listening": {
+      "prompt": {
+        "ru": "Послушай и впиши пропущенное слово.",
+        "pl": "Posłuchaj i wpisz brakujące słowo.",
+        "en": "Listen and type the missing word."
+      },
+      "gap": [
+        "La prossima settimana analizziamo i ",
+        " degli utenti."
+      ],
+      "answers": [
+        "risultati"
+      ],
+      "retry": {
+        "ru": "Попробуй медленную запись.",
+        "pl": "Spróbuj wolniejszego nagrania.",
+        "en": "Try the slower recording."
+      },
+      "explanation": {
+        "ru": "La prossima settimana analizziamo i risultati degli utenti.",
+        "pl": "La prossima settimana analizziamo i risultati degli utenti.",
+        "en": "La prossima settimana analizziamo i risultati degli utenti."
+      }
+    },
+    "b1-project-review-writing": {
+      "prompt": {
+        "ru": "Напиши по-итальянски: «Мы готовы к следующему этапу».",
+        "pl": "Напиши по-итальянски: «Мы готовы к следующему этапу».",
+        "en": "Напиши по-итальянски: «Мы готовы к следующему этапу»."
+      },
+      "answers": [
+        "Siamo pronti per la prossima fase.",
+        "Siamo pronti per il prossimo passo."
+      ],
+      "explanation": {
+        "ru": "Например: Siamo pronti per la prossima fase.",
+        "pl": "Na przykład: Siamo pronti per la prossima fase.",
+        "en": "For example: Siamo pronti per la prossima fase."
+      }
+    },
+    "b2-climate-policy-listening": {
+      "prompt": {
+        "ru": "Послушай и впиши пропущенное слово.",
+        "pl": "Posłuchaj i wpisz brakujące słowo.",
+        "en": "Listen and type the missing word."
+      },
+      "gap": [
+        "Gli incentivi verdi accelerano la ",
+        "."
+      ],
+      "answers": [
+        "transizione"
+      ],
+      "retry": {
+        "ru": "Попробуй медленную запись.",
+        "pl": "Spróbuj wolniejszego nagrania.",
+        "en": "Try the slower recording."
+      },
+      "explanation": {
+        "ru": "Gli incentivi verdi accelerano la transizione.",
+        "pl": "Gli incentivi verdi accelerano la transizione.",
+        "en": "Gli incentivi verdi accelerano la transizione."
+      }
+    },
+    "b2-climate-policy-writing": {
+      "prompt": {
+        "ru": "Напиши по-итальянски: «Нужны долгосрочные инвестиции».",
+        "pl": "Напиши по-итальянски: «Нужны долгосрочные инвестиции».",
+        "en": "Напиши по-итальянски: «Нужны долгосрочные инвестиции»."
+      },
+      "answers": [
+        "Servono investimenti a lungo termine.",
+        "Abbiamo bisogno di investimenti a lungo termine."
+      ],
+      "explanation": {
+        "ru": "Например: Servono investimenti a lungo termine.",
+        "pl": "Na przykład: Servono investimenti a lungo termine.",
+        "en": "For example: Servono investimenti a lungo termine."
+      }
     }
   },
   "web_order": {
@@ -10581,6 +11089,114 @@
         "ru": "Начни с: Raccogliamo",
         "pl": "Zacznij od: Raccogliamo",
         "en": "Start with: Raccogliamo"
+      },
+      "explanation": {
+        "ru": "Верный порядок слов.",
+        "pl": "Poprawny szyk zdania.",
+        "en": "Correct word order."
+      }
+    },
+    "a2-museum-visit-phrase": {
+      "prompt": {
+        "ru": "Собери фразу по порядку.",
+        "pl": "Ułóż zdanie po kolei.",
+        "en": "Put the sentence in order."
+      },
+      "parts": [
+        "due biglietti",
+        "Vorrei",
+        "con audioguida."
+      ],
+      "order": [
+        1,
+        0,
+        2
+      ],
+      "retry": {
+        "ru": "Начни с: Vorrei",
+        "pl": "Zacznij od: Vorrei",
+        "en": "Start with: Vorrei"
+      },
+      "explanation": {
+        "ru": "Верный порядок слов.",
+        "pl": "Poprawny szyk zdania.",
+        "en": "Correct word order."
+      }
+    },
+    "a2-family-dinner-phrase": {
+      "prompt": {
+        "ru": "Собери фразу по порядку.",
+        "pl": "Ułóż zdanie po kolei.",
+        "en": "Put the sentence in order."
+      },
+      "parts": [
+        "di più",
+        "Vuoi ancora",
+        "un po’"
+      ],
+      "order": [
+        1,
+        2,
+        0
+      ],
+      "retry": {
+        "ru": "Начни с: Vuoi ancora",
+        "pl": "Zacznij od: Vuoi ancora",
+        "en": "Start with: Vuoi ancora"
+      },
+      "explanation": {
+        "ru": "Верный порядок слов.",
+        "pl": "Poprawny szyk zdania.",
+        "en": "Correct word order."
+      }
+    },
+    "b1-project-review-phrase": {
+      "prompt": {
+        "ru": "Собери фразу по порядку.",
+        "pl": "Ułóż zdanie po kolei.",
+        "en": "Put the sentence in order."
+      },
+      "parts": [
+        "priorità chiare",
+        "Dobbiamo",
+        "definire"
+      ],
+      "order": [
+        1,
+        2,
+        0
+      ],
+      "retry": {
+        "ru": "Начни с: Dobbiamo",
+        "pl": "Zacznij od: Dobbiamo",
+        "en": "Start with: Dobbiamo"
+      },
+      "explanation": {
+        "ru": "Верный порядок слов.",
+        "pl": "Poprawny szyk zdania.",
+        "en": "Correct word order."
+      }
+    },
+    "b2-climate-policy-phrase": {
+      "prompt": {
+        "ru": "Собери фразу по порядку.",
+        "pl": "Ułóż zdanie po kolei.",
+        "en": "Put the sentence in order."
+      },
+      "parts": [
+        "più pulite",
+        "Investiamo",
+        "in reti"
+      ],
+      "order": [
+        1,
+        2,
+        0
+      ],
+      "retry": {
+        "ru": "Начни с: Investiamo",
+        "pl": "Zacznij od: Investiamo",
+        "en": "Start with: Investiamo"
       },
       "explanation": {
         "ru": "Верный порядок слов.",
@@ -14560,6 +15176,234 @@
           "ru": "Попробуй: Il trattamento dei dati richiede un consenso esplicito. -> L’utente può revocare il consenso in qualsiasi momento.",
           "pl": "Spróbuj: Il trattamento dei dati richiede un consenso esplicito. -> L’utente può revocare il consenso in qualsiasi momento.",
           "en": "Try: Il trattamento dei dati richiede un consenso esplicito. -> L’utente può revocare il consenso in qualsiasi momento."
+        },
+        "success": {
+          "ru": "Отличный диалог!",
+          "pl": "Świetny dialog!",
+          "en": "Great dialogue!"
+        }
+      }
+    },
+    "a2-museum-visit-dialogue": {
+      "prompt": {
+        "ru": "Выбери подходящие реплики в диалоге.",
+        "pl": "Wybierz odpowiednie odpowiedzi w dialogu.",
+        "en": "Choose the right replies in the dialogue."
+      },
+      "nodes": {
+        "start": {
+          "line": "Buongiorno, benvenuti al museo!",
+          "choices": [
+            {
+              "label": "Vorrei due biglietti con audioguida.",
+              "target": "followup"
+            },
+            {
+              "label": "Non importa.",
+              "target": "miss"
+            }
+          ]
+        },
+        "followup": {
+          "line": "Certo. Ha altre domande?",
+          "choices": [
+            {
+              "label": "Posso fare foto senza flash?",
+              "target": "done"
+            },
+            {
+              "label": "Arrivederci.",
+              "target": "miss"
+            }
+          ]
+        },
+        "miss": {
+          "line": "Può ripetere?",
+          "choices": [],
+          "result": "miss"
+        },
+        "done": {
+          "line": "Perfetto, grazie!",
+          "choices": [],
+          "result": "success"
+        }
+      },
+      "results": {
+        "miss": {
+          "ru": "Попробуй: Vorrei due biglietti con audioguida. -> Posso fare foto senza flash?",
+          "pl": "Spróbuj: Vorrei due biglietti con audioguida. -> Posso fare foto senza flash?",
+          "en": "Try: Vorrei due biglietti con audioguida. -> Posso fare foto senza flash?"
+        },
+        "success": {
+          "ru": "Отличный диалог!",
+          "pl": "Świetny dialog!",
+          "en": "Great dialogue!"
+        }
+      }
+    },
+    "a2-family-dinner-dialogue": {
+      "prompt": {
+        "ru": "Выбери подходящие реплики в диалоге.",
+        "pl": "Wybierz odpowiednie odpowiedzi w dialogu.",
+        "en": "Choose the right replies in the dialogue."
+      },
+      "nodes": {
+        "start": {
+          "line": "Ti è piaciuta la cena di stasera?",
+          "choices": [
+            {
+              "label": "Questa pasta è davvero squisita!",
+              "target": "followup"
+            },
+            {
+              "label": "Non importa.",
+              "target": "miss"
+            }
+          ]
+        },
+        "followup": {
+          "line": "Che bello! Grazie di essere venuto.",
+          "choices": [
+            {
+              "label": "Grazie per l'invito.",
+              "target": "done"
+            },
+            {
+              "label": "Arrivederci.",
+              "target": "miss"
+            }
+          ]
+        },
+        "miss": {
+          "line": "Può ripetere?",
+          "choices": [],
+          "result": "miss"
+        },
+        "done": {
+          "line": "Perfetto, grazie!",
+          "choices": [],
+          "result": "success"
+        }
+      },
+      "results": {
+        "miss": {
+          "ru": "Попробуй: Questa pasta è davvero squisita! -> Grazie per l'invito.",
+          "pl": "Spróbuj: Questa pasta è davvero squisita! -> Grazie per l'invito.",
+          "en": "Try: Questa pasta è davvero squisita! -> Grazie per l'invito."
+        },
+        "success": {
+          "ru": "Отличный диалог!",
+          "pl": "Świetny dialog!",
+          "en": "Great dialogue!"
+        }
+      }
+    },
+    "b1-project-review-dialogue": {
+      "prompt": {
+        "ru": "Выбери подходящие реплики в диалоге.",
+        "pl": "Wybierz odpowiednie odpowiedzi w dialogu.",
+        "en": "Choose the right replies in the dialogue."
+      },
+      "nodes": {
+        "start": {
+          "line": "Come è andato lo sprint questa settimana?",
+          "choices": [
+            {
+              "label": "Abbiamo completato tutte le attività previste in tempo.",
+              "target": "followup"
+            },
+            {
+              "label": "Non importa.",
+              "target": "miss"
+            }
+          ]
+        },
+        "followup": {
+          "line": "Ottimo, e adesso?",
+          "choices": [
+            {
+              "label": "Siamo pronti per la prossima fase.",
+              "target": "done"
+            },
+            {
+              "label": "Arrivederci.",
+              "target": "miss"
+            }
+          ]
+        },
+        "miss": {
+          "line": "Può ripetere?",
+          "choices": [],
+          "result": "miss"
+        },
+        "done": {
+          "line": "Perfetto, grazie!",
+          "choices": [],
+          "result": "success"
+        }
+      },
+      "results": {
+        "miss": {
+          "ru": "Попробуй: Abbiamo completato tutte le attività previste in tempo. -> Siamo pronti per la prossima fase.",
+          "pl": "Spróbuj: Abbiamo completato tutte le attività previste in tempo. -> Siamo pronti per la prossima fase.",
+          "en": "Try: Abbiamo completato tutte le attività previste in tempo. -> Siamo pronti per la prossima fase."
+        },
+        "success": {
+          "ru": "Отличный диалог!",
+          "pl": "Świetny dialog!",
+          "en": "Great dialogue!"
+        }
+      }
+    },
+    "b2-climate-policy-dialogue": {
+      "prompt": {
+        "ru": "Выбери подходящие реплики в диалоге.",
+        "pl": "Wybierz odpowiednie odpowiedzi w dialogu.",
+        "en": "Choose the right replies in the dialogue."
+      },
+      "nodes": {
+        "start": {
+          "line": "Qual è la priorità per le grandi città?",
+          "choices": [
+            {
+              "label": "Potenziare il trasporto pubblico riduce traffico ed emissioni.",
+              "target": "followup"
+            },
+            {
+              "label": "Non importa.",
+              "target": "miss"
+            }
+          ]
+        },
+        "followup": {
+          "line": "Cosa serve per realizzarlo?",
+          "choices": [
+            {
+              "label": "Servono investimenti a lungo termine.",
+              "target": "done"
+            },
+            {
+              "label": "Arrivederci.",
+              "target": "miss"
+            }
+          ]
+        },
+        "miss": {
+          "line": "Può ripetere?",
+          "choices": [],
+          "result": "miss"
+        },
+        "done": {
+          "line": "Perfetto, grazie!",
+          "choices": [],
+          "result": "success"
+        }
+      },
+      "results": {
+        "miss": {
+          "ru": "Попробуй: Potenziare il trasporto pubblico riduce traffico ed emissioni. -> Servono investimenti a lungo termine.",
+          "pl": "Spróbuj: Potenziare il trasporto pubblico riduce traffico ed emissioni. -> Servono investimenti a lungo termine.",
+          "en": "Try: Potenziare il trasporto pubblico riduce traffico ed emissioni. -> Servono investimenti a lungo termine."
         },
         "success": {
           "ru": "Отличный диалог!",
