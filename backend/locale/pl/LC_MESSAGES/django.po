@@ -19361,3 +19361,6 @@ msgstr "Pary"
 
 msgid "Слушай и повторяй"
 msgstr "Słuchaj i powtarzaj"
+
+msgid "Порядок слов"
+msgstr "Szyk zdania"

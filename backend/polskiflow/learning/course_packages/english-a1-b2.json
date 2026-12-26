@@ -872,6 +872,94 @@
                 "lesson_id": "en-a1-leisure-reading"
               }
             ]
+          },
+          {
+            "id": "en-a1-weather",
+            "title": {
+              "ru": "Погода и одежда (A1)",
+              "pl": "Pogoda i ubrania (A1)",
+              "en": "Weather and clothes (A1)"
+            },
+            "activities": [
+              {
+                "activity_id": "en-a1-weather-reading",
+                "source_id": "en-a1-weather-reading",
+                "kind": "lesson",
+                "title": {
+                  "ru": "Ключевая фраза: Погода и одежда (A1)",
+                  "pl": "Kluczowy zwrot: Pogoda i ubrania (A1)",
+                  "en": "Key phrase: Weather and clothes (A1)"
+                },
+                "mode": "quiz"
+              },
+              {
+                "activity_id": "en-a1-weather-text-reading",
+                "source_id": "en-a1-weather-text-reading",
+                "kind": "reading",
+                "title": {
+                  "ru": "Прогноз погоды на неделю",
+                  "pl": "Prognoza pogody na tydzień",
+                  "en": "Weekly weather forecast"
+                },
+                "audio": {
+                  "normal": "polskiflow/audio/english/reading/en-a1-weather-text-reading-normal.mp3",
+                  "slow": "polskiflow/audio/english/reading/en-a1-weather-text-reading-slow.mp3"
+                }
+              },
+              {
+                "activity_id": "en-a1-weather-listening",
+                "source_id": "en-a1-weather-listening",
+                "kind": "listening_gap",
+                "title": {
+                  "ru": "Аудирование: впиши слово",
+                  "pl": "Słuchanie: wpisz słowo",
+                  "en": "Listening: type the word"
+                },
+                "lesson_id": "en-a1-weather-reading",
+                "audio": {
+                  "normal": "polskiflow/audio/english/a1/en-a1-weather-normal.mp3",
+                  "slow": "polskiflow/audio/english/a1/en-a1-weather-slow.mp3"
+                }
+              },
+              {
+                "activity_id": "en-a1-weather-phrase",
+                "source_id": "en-a1-weather-phrase",
+                "kind": "phrase_builder",
+                "title": {
+                  "ru": "Собери фразу",
+                  "pl": "Ułóż zdanie",
+                  "en": "Build the sentence"
+                },
+                "lesson_id": "en-a1-weather-reading"
+              },
+              {
+                "activity_id": "en-a1-weather-writing",
+                "source_id": "en-a1-weather-writing",
+                "kind": "lesson",
+                "title": {
+                  "ru": "Письменный ответ",
+                  "pl": "Odpowiedź pisemna",
+                  "en": "Written response"
+                },
+                "mode": "quiz"
+              },
+              {
+                "activity_id": "en-a1-weather-dialogue",
+                "source_id": "en-a1-weather-dialogue",
+                "kind": "roleplay",
+                "title": {
+                  "ru": "Мини-диалог",
+                  "pl": "Mini-dialog",
+                  "en": "Mini dialogue"
+                },
+                "lesson_id": "en-a1-weather-reading"
+              }
+            ],
+            "goal": {
+              "ru": "Описать погоду и выбрать одежду по сезону.",
+              "pl": "Opisać pogodę i dobrać ubranie.",
+              "en": "Describe the weather and seasonal clothes."
+            }
           }
         ]
       },
@@ -1733,6 +1821,94 @@
                 "lesson_id": "en-a2-museum-reading"
               }
             ]
+          },
+          {
+            "id": "en-a2-pharmacy",
+            "title": {
+              "ru": "Аптека (A2)",
+              "pl": "Apteka (A2)",
+              "en": "At the pharmacy (A2)"
+            },
+            "activities": [
+              {
+                "activity_id": "en-a2-pharmacy-reading",
+                "source_id": "en-a2-pharmacy-reading",
+                "kind": "lesson",
+                "title": {
+                  "ru": "Ключевая фраза: Аптека (A2)",
+                  "pl": "Kluczowy zwrot: Apteka (A2)",
+                  "en": "Key phrase: At the pharmacy (A2)"
+                },
+                "mode": "quiz"
+              },
+              {
+                "activity_id": "en-a2-pharmacy-text-reading",
+                "source_id": "en-a2-pharmacy-text-reading",
+                "kind": "reading",
+                "title": {
+                  "ru": "Визит в аптеку",
+                  "pl": "Wizyta w aptece",
+                  "en": "A visit to the pharmacy"
+                },
+                "audio": {
+                  "normal": "polskiflow/audio/english/reading/en-a2-pharmacy-text-reading-normal.mp3",
+                  "slow": "polskiflow/audio/english/reading/en-a2-pharmacy-text-reading-slow.mp3"
+                }
+              },
+              {
+                "activity_id": "en-a2-pharmacy-listening",
+                "source_id": "en-a2-pharmacy-listening",
+                "kind": "listening_gap",
+                "title": {
+                  "ru": "Аудирование: впиши слово",
+                  "pl": "Słuchanie: wpisz słowo",
+                  "en": "Listening: type the word"
+                },
+                "lesson_id": "en-a2-pharmacy-reading",
+                "audio": {
+                  "normal": "polskiflow/audio/english/a2/en-a2-pharmacy-normal.mp3",
+                  "slow": "polskiflow/audio/english/a2/en-a2-pharmacy-slow.mp3"
+                }
+              },
+              {
+                "activity_id": "en-a2-pharmacy-phrase",
+                "source_id": "en-a2-pharmacy-phrase",
+                "kind": "phrase_builder",
+                "title": {
+                  "ru": "Собери фразу",
+                  "pl": "Ułóż zdanie",
+                  "en": "Build the sentence"
+                },
+                "lesson_id": "en-a2-pharmacy-reading"
+              },
+              {
+                "activity_id": "en-a2-pharmacy-writing",
+                "source_id": "en-a2-pharmacy-writing",
+                "kind": "lesson",
+                "title": {
+                  "ru": "Письменный ответ",
+                  "pl": "Odpowiedź pisemna",
+                  "en": "Written response"
+                },
+                "mode": "quiz"
+              },
+              {
+                "activity_id": "en-a2-pharmacy-dialogue",
+                "source_id": "en-a2-pharmacy-dialogue",
+                "kind": "roleplay",
+                "title": {
+                  "ru": "Мини-диалог",
+                  "pl": "Mini-dialog",
+                  "en": "Mini dialogue"
+                },
+                "lesson_id": "en-a2-pharmacy-reading"
+              }
+            ],
+            "goal": {
+              "ru": "Попросить лекарство от простуды и уточнить дозировку.",
+              "pl": "Poprosić o lek i zapytać o dawkowanie.",
+              "en": "Ask for medicine and check the dosage."
+            }
           }
         ]
       },
@@ -2594,6 +2770,94 @@
                 "lesson_id": "en-b1-insurance-reading"
               }
             ]
+          },
+          {
+            "id": "en-b1-events-org",
+            "title": {
+              "ru": "Организация встречи (B1)",
+              "pl": "Organizacja spotkania (B1)",
+              "en": "Organising an event (B1)"
+            },
+            "activities": [
+              {
+                "activity_id": "en-b1-events-org-reading",
+                "source_id": "en-b1-events-org-reading",
+                "kind": "lesson",
+                "title": {
+                  "ru": "Ключевая фраза: Организация встречи (B1)",
+                  "pl": "Kluczowy zwrot: Organizacja spotkania (B1)",
+                  "en": "Key phrase: Organising an event (B1)"
+                },
+                "mode": "quiz"
+              },
+              {
+                "activity_id": "en-b1-events-org-text-reading",
+                "source_id": "en-b1-events-org-text-reading",
+                "kind": "reading",
+                "title": {
+                  "ru": "Подготовка командного воркшопа",
+                  "pl": "Przygotowanie warsztatu zespołu",
+                  "en": "Preparing a team workshop"
+                },
+                "audio": {
+                  "normal": "polskiflow/audio/english/reading/en-b1-events-org-text-reading-normal.mp3",
+                  "slow": "polskiflow/audio/english/reading/en-b1-events-org-text-reading-slow.mp3"
+                }
+              },
+              {
+                "activity_id": "en-b1-events-org-listening",
+                "source_id": "en-b1-events-org-listening",
+                "kind": "listening_gap",
+                "title": {
+                  "ru": "Аудирование: впиши слово",
+                  "pl": "Słuchanie: wpisz słowo",
+                  "en": "Listening: type the word"
+                },
+                "lesson_id": "en-b1-events-org-reading",
+                "audio": {
+                  "normal": "polskiflow/audio/english/b1/en-b1-events-org-normal.mp3",
+                  "slow": "polskiflow/audio/english/b1/en-b1-events-org-slow.mp3"
+                }
+              },
+              {
+                "activity_id": "en-b1-events-org-phrase",
+                "source_id": "en-b1-events-org-phrase",
+                "kind": "phrase_builder",
+                "title": {
+                  "ru": "Собери фразу",
+                  "pl": "Ułóż zdanie",
+                  "en": "Build the sentence"
+                },
+                "lesson_id": "en-b1-events-org-reading"
+              },
+              {
+                "activity_id": "en-b1-events-org-writing",
+                "source_id": "en-b1-events-org-writing",
+                "kind": "lesson",
+                "title": {
+                  "ru": "Письменный ответ",
+                  "pl": "Odpowiedź pisemna",
+                  "en": "Written response"
+                },
+                "mode": "quiz"
+              },
+              {
+                "activity_id": "en-b1-events-org-dialogue",
+                "source_id": "en-b1-events-org-dialogue",
+                "kind": "roleplay",
+                "title": {
+                  "ru": "Мини-диалог",
+                  "pl": "Mini-dialog",
+                  "en": "Mini dialogue"
+                },
+                "lesson_id": "en-b1-events-org-reading"
+              }
+            ],
+            "goal": {
+              "ru": "Согласовать площадку, повестку и рассылку приглашений.",
+              "pl": "Ustalić miejsce, agendę i zaproszenia.",
+              "en": "Coordinate a venue, agenda, and invitations."
+            }
           }
         ]
       },
@@ -3455,6 +3719,94 @@
                 "lesson_id": "en-b2-leadership-reading"
               }
             ]
+          },
+          {
+            "id": "en-b2-ethics-law",
+            "title": {
+              "ru": "Право и приватность (B2)",
+              "pl": "Prawo i prywatność (B2)",
+              "en": "Privacy and regulation (B2)"
+            },
+            "activities": [
+              {
+                "activity_id": "en-b2-ethics-law-reading",
+                "source_id": "en-b2-ethics-law-reading",
+                "kind": "lesson",
+                "title": {
+                  "ru": "Ключевая фраза: Право и приватность (B2)",
+                  "pl": "Kluczowy zwrot: Prawo i prywatność (B2)",
+                  "en": "Key phrase: Privacy and regulation (B2)"
+                },
+                "mode": "quiz"
+              },
+              {
+                "activity_id": "en-b2-ethics-law-text-reading",
+                "source_id": "en-b2-ethics-law-text-reading",
+                "kind": "reading",
+                "title": {
+                  "ru": "Принцип минимизации данных",
+                  "pl": "Zasada minimalizacji danych",
+                  "en": "Data minimisation in practice"
+                },
+                "audio": {
+                  "normal": "polskiflow/audio/english/reading/en-b2-ethics-law-text-reading-normal.mp3",
+                  "slow": "polskiflow/audio/english/reading/en-b2-ethics-law-text-reading-slow.mp3"
+                }
+              },
+              {
+                "activity_id": "en-b2-ethics-law-listening",
+                "source_id": "en-b2-ethics-law-listening",
+                "kind": "listening_gap",
+                "title": {
+                  "ru": "Аудирование: впиши слово",
+                  "pl": "Słuchanie: wpisz słowo",
+                  "en": "Listening: type the word"
+                },
+                "lesson_id": "en-b2-ethics-law-reading",
+                "audio": {
+                  "normal": "polskiflow/audio/english/b2/en-b2-ethics-law-normal.mp3",
+                  "slow": "polskiflow/audio/english/b2/en-b2-ethics-law-slow.mp3"
+                }
+              },
+              {
+                "activity_id": "en-b2-ethics-law-phrase",
+                "source_id": "en-b2-ethics-law-phrase",
+                "kind": "phrase_builder",
+                "title": {
+                  "ru": "Собери фразу",
+                  "pl": "Ułóż zdanie",
+                  "en": "Build the sentence"
+                },
+                "lesson_id": "en-b2-ethics-law-reading"
+              },
+              {
+                "activity_id": "en-b2-ethics-law-writing",
+                "source_id": "en-b2-ethics-law-writing",
+                "kind": "lesson",
+                "title": {
+                  "ru": "Письменный ответ",
+                  "pl": "Odpowiedź pisemna",
+                  "en": "Written response"
+                },
+                "mode": "quiz"
+              },
+              {
+                "activity_id": "en-b2-ethics-law-dialogue",
+                "source_id": "en-b2-ethics-law-dialogue",
+                "kind": "roleplay",
+                "title": {
+                  "ru": "Мини-диалог",
+                  "pl": "Mini-dialog",
+                  "en": "Mini dialogue"
+                },
+                "lesson_id": "en-b2-ethics-law-reading"
+              }
+            ],
+            "goal": {
+              "ru": "Обсудить согласие пользователей, хранение данных и прозрачность.",
+              "pl": "Omówić zgodę użytkowników, dane i przejrzystość.",
+              "en": "Discuss user consent, data retention, and transparency."
+            }
           }
         ]
       }
@@ -3981,6 +4333,78 @@
         "ru": "«Weigh a trade-off» — взвесить компромисс / цену решения.",
         "pl": "«Weigh a trade-off» znaczy rozważyć kompromis.",
         "en": "“Weigh a trade-off” frames risks constructively."
+      }
+    },
+    "en-a1-weather-reading": {
+      "prompt": {
+        "ru": "Как сказать «Сегодня солнечно и тепло»?",
+        "pl": "Jak powiedzieć «Dziś jest słonecznie i ciepło»?",
+        "en": "How do you say it is sunny and warm today?"
+      },
+      "options": [
+        "Today it is sunny and warm.",
+        "Today is sun and warm.",
+        "It have sunny today."
+      ],
+      "correct_index": 0,
+      "explanation": {
+        "ru": "В безличных фразах о погоде используется «It is + прилагательное».",
+        "pl": "W opisach pogody używamy «It is + przymiotnik».",
+        "en": "Weather statements use «It is + adjective»."
+      }
+    },
+    "en-a2-pharmacy-reading": {
+      "prompt": {
+        "ru": "Как спросить, как принимать лекарство?",
+        "pl": "Jak zapytać o dawkowanie leku?",
+        "en": "How do you ask how to take medicine?"
+      },
+      "options": [
+        "How often should I take these tablets?",
+        "How many do I eat?",
+        "When are tablets going?"
+      ],
+      "correct_index": 0,
+      "explanation": {
+        "ru": "«How often should I take...?» — как часто принимать?",
+        "pl": "«How often should I take...?» znaczy jak często brać?",
+        "en": "“How often should I take...?” asks for dosage frequency."
+      }
+    },
+    "en-b1-events-org-reading": {
+      "prompt": {
+        "ru": "Как предложить перенести встречу на четверг?",
+        "pl": "Jak zaproponować przeniesienie spotkania na czwartek?",
+        "en": "How do you propose moving a meeting to Thursday?"
+      },
+      "options": [
+        "Could we reschedule the workshop to Thursday?",
+        "Let us move Thursday workshop.",
+        "Workshop goes Thursday maybe."
+      ],
+      "correct_index": 0,
+      "explanation": {
+        "ru": "«Reschedule ... to [day]» — перенести на другой день.",
+        "pl": "«Reschedule ... to» znaczy przełożyć na...",
+        "en": "“Reschedule ... to” means move to another day."
+      }
+    },
+    "en-b2-ethics-law-reading": {
+      "prompt": {
+        "ru": "Как в деловом стиле сказать о минимизации сбора данных?",
+        "pl": "Jak formalnie powiedzieć o minimalizacji danych?",
+        "en": "How do you state data minimisation formally?"
+      },
+      "options": [
+        "We collect only the data strictly necessary for the service.",
+        "We take all data just in case.",
+        "Data is collected without rules."
+      ],
+      "correct_index": 0,
+      "explanation": {
+        "ru": "«Strictly necessary for the service» — точная юридическая формулировка.",
+        "pl": "To precyzyjne sformułowanie z zakresu ochrony danych.",
+        "en": "“Strictly necessary” matches privacy principles."
       }
     }
   },
@@ -6285,6 +6709,252 @@
         "pl": "Z powodu zbyt wielu pytań konfiguracyjnych na starcie.",
         "en": "Because onboarding asked too many setup questions up front."
       }
+    },
+    "en-a1-weather-listening": {
+      "prompt": {
+        "ru": "Послушай и впиши пропущенное слово.",
+        "pl": "Posłuchaj i wpisz brakujące słowo.",
+        "en": "Listen and type the missing word."
+      },
+      "gap": [
+        "Take an ",
+        " because it might rain."
+      ],
+      "answers": [
+        "umbrella"
+      ],
+      "retry": {
+        "ru": "Попробуй медленную запись.",
+        "pl": "Spróbuj wolniejszego nagrania.",
+        "en": "Try the slower recording."
+      },
+      "explanation": {
+        "ru": "Take an umbrella because it might rain.",
+        "pl": "Take an umbrella because it might rain.",
+        "en": "Take an umbrella because it might rain."
+      }
+    },
+    "en-a1-weather-writing": {
+      "prompt": {
+        "ru": "Напиши по-английски: «На улице холодно».",
+        "pl": "Напиши по-английски: «На улице холодно».",
+        "en": "Напиши по-английски: «На улице холодно»."
+      },
+      "answers": [
+        "It is cold outside.",
+        "It's cold outside."
+      ],
+      "explanation": {
+        "ru": "Например: It is cold outside.",
+        "pl": "Na przykład: It is cold outside.",
+        "en": "For example: It is cold outside."
+      }
+    },
+    "en-a2-pharmacy-listening": {
+      "prompt": {
+        "ru": "Послушай и впиши пропущенное слово.",
+        "pl": "Posłuchaj i wpisz brakujące słowo.",
+        "en": "Listen and type the missing word."
+      },
+      "gap": [
+        "Take one tablet ",
+        " meals."
+      ],
+      "answers": [
+        "after"
+      ],
+      "retry": {
+        "ru": "Попробуй медленную запись.",
+        "pl": "Spróbuj wolniejszego nagrania.",
+        "en": "Try the slower recording."
+      },
+      "explanation": {
+        "ru": "Take one tablet after meals.",
+        "pl": "Take one tablet after meals.",
+        "en": "Take one tablet after meals."
+      }
+    },
+    "en-a2-pharmacy-writing": {
+      "prompt": {
+        "ru": "Напиши по-английски: «У меня болит голова».",
+        "pl": "Напиши по-английски: «У меня болит голова».",
+        "en": "Напиши по-английски: «У меня болит голова»."
+      },
+      "answers": [
+        "I have a headache.",
+        "I've got a headache."
+      ],
+      "explanation": {
+        "ru": "Например: I have a headache.",
+        "pl": "Na przykład: I have a headache.",
+        "en": "For example: I have a headache."
+      }
+    },
+    "en-b1-events-org-listening": {
+      "prompt": {
+        "ru": "Послушай и впиши пропущенное слово.",
+        "pl": "Posłuchaj i wpisz brakujące słowo.",
+        "en": "Listen and type the missing word."
+      },
+      "gap": [
+        "I will send the calendar ",
+        " shortly."
+      ],
+      "answers": [
+        "invite"
+      ],
+      "retry": {
+        "ru": "Попробуй медленную запись.",
+        "pl": "Spróbuj wolniejszego nagrania.",
+        "en": "Try the slower recording."
+      },
+      "explanation": {
+        "ru": "I will send the calendar invite shortly.",
+        "pl": "I will send the calendar invite shortly.",
+        "en": "I will send the calendar invite shortly."
+      }
+    },
+    "en-b1-events-org-writing": {
+      "prompt": {
+        "ru": "Напиши по-английски: «Пожалуйста, подтвердите участие».",
+        "pl": "Напиши по-английски: «Пожалуйста, подтвердите участие».",
+        "en": "Напиши по-английски: «Пожалуйста, подтвердите участие»."
+      },
+      "answers": [
+        "Please confirm your attendance.",
+        "Could you confirm your attendance?"
+      ],
+      "explanation": {
+        "ru": "Например: Please confirm your attendance.",
+        "pl": "Na przykład: Please confirm your attendance.",
+        "en": "For example: Please confirm your attendance."
+      }
+    },
+    "en-b2-ethics-law-listening": {
+      "prompt": {
+        "ru": "Послушай и впиши пропущенное слово.",
+        "pl": "Posłuchaj i wpisz brakujące słowo.",
+        "en": "Listen and type the missing word."
+      },
+      "gap": [
+        "Users can delete their account at any ",
+        "."
+      ],
+      "answers": [
+        "time"
+      ],
+      "retry": {
+        "ru": "Попробуй медленную запись.",
+        "pl": "Spróbuj wolniejszego nagrania.",
+        "en": "Try the slower recording."
+      },
+      "explanation": {
+        "ru": "Users can delete their account at any time.",
+        "pl": "Users can delete their account at any time.",
+        "en": "Users can delete their account at any time."
+      }
+    },
+    "en-b2-ethics-law-writing": {
+      "prompt": {
+        "ru": "Напиши по-английски: «Данные надёжно защищены».",
+        "pl": "Напиши по-английски: «Данные надёжно защищены».",
+        "en": "Напиши по-английски: «Данные надёжно защищены»."
+      },
+      "answers": [
+        "Your data is securely protected.",
+        "The data is securely protected."
+      ],
+      "explanation": {
+        "ru": "Например: Your data is securely protected.",
+        "pl": "Na przykład: Your data is securely protected.",
+        "en": "For example: Your data is securely protected."
+      }
+    },
+    "en-a1-weather-text-reading": {
+      "paragraphs": [
+        "On Monday morning the sky is clear and sunny, so Maya wears sunglasses on her walk to the station.",
+        "By Wednesday afternoon cooler wind arrives from the coast, and she packs a light raincoat in her bag."
+      ],
+      "prompt": {
+        "ru": "Что Майя кладёт в сумку в среду?",
+        "pl": "Co Maya pakuje do torby w środę?",
+        "en": "What does Maya pack in her bag on Wednesday?"
+      },
+      "answers": [
+        "raincoat",
+        "a raincoat",
+        "a light raincoat",
+        "light raincoat"
+      ],
+      "explanation": {
+        "ru": "Лёгкий дождевик: «a light raincoat».",
+        "pl": "Lekki płaszcz przeciwdeszczowy: «a light raincoat».",
+        "en": "She packs a light raincoat."
+      }
+    },
+    "en-a2-pharmacy-text-reading": {
+      "paragraphs": [
+        "Oliver caught a mild cold after travelling in the rain. At the pharmacy, he asked for throat lozenges and vitamin C.",
+        "The pharmacist advised him to drink warm tea and rest for two days before returning to the gym."
+      ],
+      "prompt": {
+        "ru": "На сколько дней фармацевт посоветовал отложить зал?",
+        "pl": "Na ile dni farmaceuta zalecił przerwę od siłowni?",
+        "en": "For how many days did the pharmacist advise resting before the gym?"
+      },
+      "answers": [
+        "2",
+        "two",
+        "two days",
+        "for two days"
+      ],
+      "explanation": {
+        "ru": "На два дня: «rest for two days».",
+        "pl": "Na dwa dni: «for two days».",
+        "en": "For two days."
+      }
+    },
+    "en-b1-events-org-text-reading": {
+      "paragraphs": [
+        "Two weeks before the quarterly workshop, Clara checked room capacity, projector cables, and catering preferences with every attendee.",
+        "Sending the agenda three days in advance gave remote colleagues enough time to prepare questions."
+      ],
+      "prompt": {
+        "ru": "За сколько дней до воркшопа Клара отправила повестку?",
+        "pl": "Na ile dni przed warsztatem Clara wysłała agendę?",
+        "en": "How many days in advance did Clara send the agenda?"
+      },
+      "answers": [
+        "3",
+        "three",
+        "three days",
+        "three days in advance"
+      ],
+      "explanation": {
+        "ru": "За три дня: «three days in advance».",
+        "pl": "Trzy dni wcześniej.",
+        "en": "Three days in advance."
+      }
+    },
+    "en-b2-ethics-law-text-reading": {
+      "paragraphs": [
+        "Product teams sometimes assume that storing extra user attributes will be useful later, yet unused fields increase security risk and compliance overhead.",
+        "By auditing forms every quarter and removing optional tracking, companies reduce exposure while keeping core flows fast."
+      ],
+      "prompt": {
+        "ru": "Как часто команды проверяют формы в этом подходе?",
+        "pl": "Jak często zespoły sprawdzają formularze w tym podejściu?",
+        "en": "How often do teams audit forms in this approach?"
+      },
+      "answers": [
+        "every quarter",
+        "quarterly"
+      ],
+      "explanation": {
+        "ru": "Каждый квартал: «every quarter».",
+        "pl": "Co kwartał: «every quarter».",
+        "en": "Every quarter."
+      }
     }
   },
   "web_order": {
@@ -7579,6 +8249,114 @@
         "ru": "Начни с: Prioritising quality",
         "pl": "Zacznij od: Prioritising quality",
         "en": "Start with: Prioritising quality"
+      },
+      "explanation": {
+        "ru": "Верный порядок слов.",
+        "pl": "Poprawny szyk zdania.",
+        "en": "Correct word order."
+      }
+    },
+    "en-a1-weather-phrase": {
+      "prompt": {
+        "ru": "Собери фразу по порядку.",
+        "pl": "Ułóż zdanie po kolei.",
+        "en": "Put the sentence in order."
+      },
+      "parts": [
+        "warm coat.",
+        "I need",
+        "a"
+      ],
+      "order": [
+        1,
+        2,
+        0
+      ],
+      "retry": {
+        "ru": "Начни с: I need",
+        "pl": "Zacznij od: I need",
+        "en": "Start with: I need"
+      },
+      "explanation": {
+        "ru": "Верный порядок слов.",
+        "pl": "Poprawny szyk zdania.",
+        "en": "Correct word order."
+      }
+    },
+    "en-a2-pharmacy-phrase": {
+      "prompt": {
+        "ru": "Собери фразу по порядку.",
+        "pl": "Ułóż zdanie po kolei.",
+        "en": "Put the sentence in order."
+      },
+      "parts": [
+        "throat lozenges,",
+        "I need",
+        "please."
+      ],
+      "order": [
+        1,
+        0,
+        2
+      ],
+      "retry": {
+        "ru": "Начни с: I need",
+        "pl": "Zacznij od: I need",
+        "en": "Start with: I need"
+      },
+      "explanation": {
+        "ru": "Верный порядок слов.",
+        "pl": "Poprawny szyk zdania.",
+        "en": "Correct word order."
+      }
+    },
+    "en-b1-events-org-phrase": {
+      "prompt": {
+        "ru": "Собери фразу по порядку.",
+        "pl": "Ułóż zdanie po kolei.",
+        "en": "Put the sentence in order."
+      },
+      "parts": [
+        "for twenty guests.",
+        "We booked",
+        "a room"
+      ],
+      "order": [
+        1,
+        2,
+        0
+      ],
+      "retry": {
+        "ru": "Начни с: We booked",
+        "pl": "Zacznij od: We booked",
+        "en": "Start with: We booked"
+      },
+      "explanation": {
+        "ru": "Верный порядок слов.",
+        "pl": "Poprawny szyk zdania.",
+        "en": "Correct word order."
+      }
+    },
+    "en-b2-ethics-law-phrase": {
+      "prompt": {
+        "ru": "Собери фразу по порядку.",
+        "pl": "Ułóż zdanie po kolei.",
+        "en": "Put the sentence in order."
+      },
+      "parts": [
+        "personal data.",
+        "We never sell",
+        "or share"
+      ],
+      "order": [
+        1,
+        2,
+        0
+      ],
+      "retry": {
+        "ru": "Начни с: We never sell",
+        "pl": "Zacznij od: We never sell",
+        "en": "Start with: We never sell"
       },
       "explanation": {
         "ru": "Верный порядок слов.",
@@ -10093,6 +10871,234 @@
           "ru": "Отличный диалог на английском!",
           "pl": "Świetny dialog po angielsku!",
           "en": "Great English dialogue!"
+        }
+      }
+    },
+    "en-a1-weather-dialogue": {
+      "prompt": {
+        "ru": "Выбери подходящие реплики в диалоге.",
+        "pl": "Wybierz odpowiednie odpowiedzi w dialogu.",
+        "en": "Choose the right replies in the dialogue."
+      },
+      "nodes": {
+        "start": {
+          "line": "What is the weather like?",
+          "choices": [
+            {
+              "label": "Today it is sunny and warm.",
+              "target": "followup"
+            },
+            {
+              "label": "No, thanks.",
+              "target": "miss"
+            }
+          ]
+        },
+        "followup": {
+          "line": "Should I wear a jacket?",
+          "choices": [
+            {
+              "label": "No, you don't need a warm coat.",
+              "target": "done"
+            },
+            {
+              "label": "Goodbye.",
+              "target": "miss"
+            }
+          ]
+        },
+        "miss": {
+          "line": "Could you repeat that?",
+          "choices": [],
+          "result": "miss"
+        },
+        "done": {
+          "line": "Great, thank you!",
+          "choices": [],
+          "result": "success"
+        }
+      },
+      "results": {
+        "miss": {
+          "ru": "Попробуй: Today it is sunny and warm. -> No, you don't need a warm coat.",
+          "pl": "Spróbuj: Today it is sunny and warm. -> No, you don't need a warm coat.",
+          "en": "Try: Today it is sunny and warm. -> No, you don't need a warm coat."
+        },
+        "success": {
+          "ru": "Отличный диалог!",
+          "pl": "Świetny dialog!",
+          "en": "Great dialogue!"
+        }
+      }
+    },
+    "en-a2-pharmacy-dialogue": {
+      "prompt": {
+        "ru": "Выбери подходящие реплики в диалоге.",
+        "pl": "Wybierz odpowiednie odpowiedzi w dialogu.",
+        "en": "Choose the right replies in the dialogue."
+      },
+      "nodes": {
+        "start": {
+          "line": "Hello, how can I help?",
+          "choices": [
+            {
+              "label": "I have a headache.",
+              "target": "followup"
+            },
+            {
+              "label": "No, thanks.",
+              "target": "miss"
+            }
+          ]
+        },
+        "followup": {
+          "line": "Here are some tablets.",
+          "choices": [
+            {
+              "label": "How often should I take these tablets?",
+              "target": "done"
+            },
+            {
+              "label": "Goodbye.",
+              "target": "miss"
+            }
+          ]
+        },
+        "miss": {
+          "line": "Could you repeat that?",
+          "choices": [],
+          "result": "miss"
+        },
+        "done": {
+          "line": "Great, thank you!",
+          "choices": [],
+          "result": "success"
+        }
+      },
+      "results": {
+        "miss": {
+          "ru": "Попробуй: I have a headache. -> How often should I take these tablets?",
+          "pl": "Spróbuj: I have a headache. -> How often should I take these tablets?",
+          "en": "Try: I have a headache. -> How often should I take these tablets?"
+        },
+        "success": {
+          "ru": "Отличный диалог!",
+          "pl": "Świetny dialog!",
+          "en": "Great dialogue!"
+        }
+      }
+    },
+    "en-b1-events-org-dialogue": {
+      "prompt": {
+        "ru": "Выбери подходящие реплики в диалоге.",
+        "pl": "Wybierz odpowiednie odpowiedzi w dialogu.",
+        "en": "Choose the right replies in the dialogue."
+      },
+      "nodes": {
+        "start": {
+          "line": "Is the conference room ready?",
+          "choices": [
+            {
+              "label": "Yes, we booked a room for twenty guests.",
+              "target": "followup"
+            },
+            {
+              "label": "No, thanks.",
+              "target": "miss"
+            }
+          ]
+        },
+        "followup": {
+          "line": "Great, what about the calendar?",
+          "choices": [
+            {
+              "label": "I will send the calendar invite shortly.",
+              "target": "done"
+            },
+            {
+              "label": "Goodbye.",
+              "target": "miss"
+            }
+          ]
+        },
+        "miss": {
+          "line": "Could you repeat that?",
+          "choices": [],
+          "result": "miss"
+        },
+        "done": {
+          "line": "Great, thank you!",
+          "choices": [],
+          "result": "success"
+        }
+      },
+      "results": {
+        "miss": {
+          "ru": "Попробуй: Yes, we booked a room for twenty guests. -> I will send the calendar invite shortly.",
+          "pl": "Spróbuj: Yes, we booked a room for twenty guests. -> I will send the calendar invite shortly.",
+          "en": "Try: Yes, we booked a room for twenty guests. -> I will send the calendar invite shortly."
+        },
+        "success": {
+          "ru": "Отличный диалог!",
+          "pl": "Świetny dialog!",
+          "en": "Great dialogue!"
+        }
+      }
+    },
+    "en-b2-ethics-law-dialogue": {
+      "prompt": {
+        "ru": "Выбери подходящие реплики в диалоге.",
+        "pl": "Wybierz odpowiednie odpowiedzi w dialogu.",
+        "en": "Choose the right replies in the dialogue."
+      },
+      "nodes": {
+        "start": {
+          "line": "How do you handle user records?",
+          "choices": [
+            {
+              "label": "We collect only the data strictly necessary for the service.",
+              "target": "followup"
+            },
+            {
+              "label": "No, thanks.",
+              "target": "miss"
+            }
+          ]
+        },
+        "followup": {
+          "line": "Can users opt out?",
+          "choices": [
+            {
+              "label": "Yes, users can delete their account at any time.",
+              "target": "done"
+            },
+            {
+              "label": "Goodbye.",
+              "target": "miss"
+            }
+          ]
+        },
+        "miss": {
+          "line": "Could you repeat that?",
+          "choices": [],
+          "result": "miss"
+        },
+        "done": {
+          "line": "Great, thank you!",
+          "choices": [],
+          "result": "success"
+        }
+      },
+      "results": {
+        "miss": {
+          "ru": "Попробуй: We collect only the data strictly necessary for the service. -> Yes, users can delete their account at any time.",
+          "pl": "Spróbuj: We collect only the data strictly necessary for the service. -> Yes, users can delete their account at any time.",
+          "en": "Try: We collect only the data strictly necessary for the service. -> Yes, users can delete their account at any time."
+        },
+        "success": {
+          "ru": "Отличный диалог!",
+          "pl": "Świetny dialog!",
+          "en": "Great dialogue!"
         }
       }
     }

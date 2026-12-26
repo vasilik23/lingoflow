@@ -176,6 +176,11 @@
             <strong>{% translate "Грамматика" %}</strong>
             <span class="practice-tile-direction" aria-hidden="true">{% include 'components/icon.html' with name='chevron' %}</span>
           </a>
+          <a class="practice-tile" href="{% url 'practice-order' %}" data-practice-order-link>
+            <span class="practice-tile-icon" aria-hidden="true">{% include 'components/icon.html' with name='words' %}</span>
+            <strong>{% translate "Порядок слов" %}</strong>
+            <span class="practice-tile-direction" aria-hidden="true">{% include 'components/icon.html' with name='chevron' %}</span>
+          </a>
         </div>
       {% endif %}
       {% if phrase_controls and surface == "practice" or phrase_due_count and surface == "today" %}

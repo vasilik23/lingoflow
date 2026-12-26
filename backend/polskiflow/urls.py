@@ -43,6 +43,7 @@ from polskiflow.public_views import (
 from polskiflow.billing import billing_checkout_view, billing_webhook_view
 from polskiflow.practice_drills import practice_pairs_view, practice_shadowing_view
 from polskiflow.grammar_drills import practice_grammar_view
+from polskiflow.order_drills import practice_order_view
 from polskiflow.spanish_interactive import spanish_interactive_complete, spanish_interactive_practice
 from polskiflow.spanish_mistakes import spanish_mistakes_view
 from polskiflow.spanish_pilot import spanish_cafe_pilot, spanish_guest_demo, spanish_vocab_review, spanish_vocab_toggle
@@ -110,6 +111,7 @@ urlpatterns = [
     path("practice/pairs/", practice_pairs_view, name="practice-pairs"),
     path("practice/shadowing/", practice_shadowing_view, name="practice-shadowing"),
     path("practice/grammar/", practice_grammar_view, name="practice-grammar"),
+    path("practice/order/", practice_order_view, name="practice-order"),
     path("practice/es/mistakes/", spanish_mistakes_view, name="spanish-mistakes"),
     path("practice/es/interactive/<slug:lesson_id>/", spanish_interactive_practice, name="spanish-interactive-practice"),
     path("practice/es/interactive/<slug:lesson_id>/<slug:kind>/", spanish_interactive_practice, name="spanish-interactive-practice-kind"),

@@ -318,7 +318,7 @@ class LessonViewsTests(TestCase):
         hub = self.client.get("/practice/")
         self.assertContains(hub, "Практика")
         self.assertNotContains(hub, 'class="practice-hub-card')
-        self.assertContains(hub, 'class="practice-tile"', count=7)
+        self.assertContains(hub, 'class="practice-tile"', count=8)
         self.assertContains(hub, 'aria-current="page" data-practice-tab="skills"')
         self.assertNotContains(hub, 'data-practice-tab="reviews"')
         self.assertNotContains(hub, "data-word-decks-link")
