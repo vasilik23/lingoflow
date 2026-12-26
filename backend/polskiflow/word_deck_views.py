@@ -108,33 +108,35 @@ def word_decks(request):
     level = active_deck_level(request, course)
     deck_level = level if level in DECKS else "b1"
     level_decks = DECKS[deck_level]
-    requested_topic = request.GET.get("topic", "").strip()
-    selected_topic = requested_topic if requested_topic in level_decks else ""
-    selected_trainings = None
-    if selected_topic:
-        listen_url = reverse("word-listen", args=(course, deck_level, selected_topic))
-        selected_trainings = {
-            "topic_title": level_decks[selected_topic][0][index],
-            "deck_url": _url(course, deck_level, selected_topic),
-            "listen_url": listen_url,
-            "write_url": f"{listen_url}?mode=write",
-        }
+    requested_training = request.GET.get("training", "").strip()
+    selected_training = requested_training if requested_training in {"flashcards", "listen", "write"} else ""
+    training_label_key = {"flashcards": "flashcards", "listen": "listening", "write": "type"}.get(selected_training, "")
+    selected_training_label = context["labels"][training_label_key] if training_label_key else ""
+
+    def _topic_href(topic_slug):
+        if selected_training == "flashcards":
+            return _url(course, deck_level, topic_slug)
+        if selected_training == "listen":
+            return reverse("word-listen", args=(course, deck_level, topic_slug))
+        if selected_training == "write":
+            return f"{reverse('word-listen', args=(course, deck_level, topic_slug))}?mode=write"
+        return f"?topic={topic_slug}"
+
     context.update(
         selected_level=deck_level.upper(), scope_note=_scope_note(course, level, locale),
         show_word_drills=course in COURSE_COLUMNS,
         drill_copy=drill_copy(),
+        selected_training=selected_training,
+        selected_training_label=selected_training_label,
         topics=[
             {
                 "slug": topic,
                 "title": titles[index],
                 "count": len(words),
-                "href": f"?topic={topic}",
-                "active": topic == selected_topic,
+                "href": _topic_href(topic),
             }
             for topic, (titles, words) in level_decks.items()
         ],
-        selected_topic=selected_topic,
-        selected_trainings=selected_trainings,
     )
     return render(request, "word_decks.html", context)
 
@@ -157,7 +159,7 @@ def word_deck(request, course_id, level, topic):
     context.update(
         deck_title=titles[index], selected_level=level.upper(), total=len(words),
         scope_note=_scope_note(course, level, locale),
-        catalog_url=reverse("word-decks"), position=pos,
+        catalog_url=f"{reverse('word-decks')}?training=flashcards", position=pos,
         deck_url=_url(course, level, topic), finished=pos > len(words),
         listen_url=reverse("word-listen", args=(course, level, topic)),
     )
