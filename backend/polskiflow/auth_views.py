@@ -1166,9 +1166,9 @@ def study_language_preferences(request: HttpRequest) -> HttpResponse:
     if request.method == "POST":
         language = request.POST.get("study_language")
         requested_level = request.POST.get("level", "").strip().upper()
-        destination = _polish_mode_return_to(request) if language == "pl" else reverse("home")
+        destination = _polish_mode_return_to(request) if language == "pl" else _shared_surface_return_to(request)
         if language == ITALIAN_PILOT_ID and italian_pilot_allowed(request.supabase_user):
-            response = redirect("home")
+            response = redirect(destination)
             select_italian_web(response, request.supabase_user)
             if requested_level in PACKAGE_COURSE_LEVELS:
                 set_package_course_level(response, request, ITALIAN_PILOT_ID, requested_level)
@@ -1218,6 +1218,21 @@ def study_language_preferences(request: HttpRequest) -> HttpResponse:
         "profile_levels": PROFILE_LEVELS,
         "selected_course_level": selected_level,
     }, status=status))
+
+
+def _shared_surface_return_to(request):
+    target = request.POST.get("return_to", "")
+    if not target.startswith("/") or target.startswith("//") or "\\" in target:
+        return reverse("home")
+    try:
+        parts = urlsplit(target)
+        if parts.scheme or parts.netloc or resolve(parts.path).url_name not in {
+            "home", "learn-hub", "practice-hub", "word-decks", "learning-history",
+        }:
+            return reverse("home")
+    except (Resolver404, ValueError):
+        return reverse("home")
+    return target
 
 
 def _polish_mode_return_to(request):

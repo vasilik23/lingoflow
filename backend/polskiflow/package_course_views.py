@@ -233,7 +233,8 @@ def _browser_lesson(request, course, activity_id, *, pilot=False):
     rows = _rows(request, course)
 
     selected = pilot and italian_web_selected(request)
-    section = "practice" if selected and course.activities[activity_id]["kind"] in _PRACTICE_KINDS else "learn"
+    is_active = selected or (not pilot and course.id == ENGLISH_COURSE_ID)
+    section = "practice" if is_active and course.activities[activity_id]["kind"] in _PRACTICE_KINDS else "learn"
     context = {
         "course": course, "surface": section,
         **_pilot_context(pilot, section, selected=selected),
@@ -241,20 +242,21 @@ def _browser_lesson(request, course, activity_id, *, pilot=False):
     if rows is None:
         return render(request, "package_course.html", {**context, "unavailable": True}, status=503)
     context["lesson"] = _detail(course, activity_id, rows, web=True)
-    if selected and course.is_web_reading(activity_id):
+    if is_active and course.is_web_reading(activity_id):
+        reading_route = "italian-pilot-reading" if pilot else "english-reading"
         _, context["reading_return"] = reading_origin(
             request.GET,
-            lambda source: reverse("italian-pilot-reading")
+            lambda source: reverse(reading_route)
             if source == ReadingOrigin("library", course.id) else None,
         )
-    if activity_id in phrases_for(course.id) and (selected or course.id == ENGLISH_COURSE_ID):
+    if activity_id in phrases_for(course.id) and is_active:
         row = rows.get(activity_id)
         context.update(phrase_activity=activity_id, phrase_controls=phrase_controls(),
                        phrase_is_saved=bool(row and row.completed_on and row.due_on))
     question = context["lesson"]["question"]
     locale = (get_language() or "ru").split("-", 1)[0]
     practice_topic = None
-    if selected:
+    if is_active:
         for topic in _web_topics(course):
             if any(entry["activity_id"] == activity_id for entry in topic["activities"]):
                 topic_back_url = _web_topic_url(section, topic["id"])
@@ -403,7 +405,7 @@ def _web_topic_url(surface, topic_id):
 
 
 def _practice_activity_url(course, activity_id, topic_id):
-    return _lesson_url(course.id, activity_id, pilot=True) + "?" + urlencode({"practice_topic": topic_id})
+    return _lesson_url(course.id, activity_id, pilot=(course.id == ITALIAN_PILOT_ID)) + "?" + urlencode({"practice_topic": topic_id})
 
 
 def _web_topic_groups(course, state, locale, surface, open_topic):
@@ -444,7 +446,7 @@ def package_surface(request, course, surface, *, pilot=False, selected=False):
     if surface == "reading":
         state = [item for item in state if course.is_web_reading(item["id"])]
         for item in state:
-            if pilot:
+            if pilot or course.id == ENGLISH_COURSE_ID:
                 item["url"] += reading_query(origin=ReadingOrigin("library", course.id))
         next_lesson = next((item for item in state if not item["completed"]), None)
         completed_count, activity_count = sum(item["completed"] for item in state), len(state)

@@ -198,3 +198,16 @@ class EnglishCourseTests(TestCase):
         tr_post = self.client.post(reverse("practice-translate"), t_payload)
         self.assertEqual(tr_post.status_code, 200)
         self.assertContains(tr_post, "5 / 5")
+
+        # Per-course level cookie isolation and return_to preservation on language switch
+        from polskiflow.package_level import package_course_level
+        with patch("polskiflow.auth_views.update_study_language"):
+            switched_practice = self.client.post(
+                reverse("study-language-preferences"),
+                {"study_language": "en", "level": "B1", "return_to": reverse("practice-hub")},
+            )
+        self.assertRedirects(switched_practice, reverse("practice-hub"), fetch_redirect_response=False)
+        req_en = self.client.request().wsgi_request
+        req_en.supabase_user = self.user
+        self.assertEqual(package_course_level(req_en, "en"), "B1")
+        self.assertEqual(package_course_level(req_en, "it-pilot"), "A1")

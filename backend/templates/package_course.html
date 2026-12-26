@@ -34,43 +34,10 @@
     {% if pilot and completed_count %}{% firstof pilot.resume as resume_action %}{% elif pilot %}{% firstof pilot.start as resume_action %}{% else %}{% firstof study_mode.copy.start as resume_action %}{% endif %}
     {% include "partials/course_resume_card.html" with heading_id="italian-learn-next-title" lesson_title=next_lesson.title qualifier=display_level|default:course.level action=resume_action destination=next_lesson.url only %}
   {% endif %}
+  {% if lesson or unavailable or surface == "today" or surface == "progress" or surface == "learn" %}
   <section class="card lesson-workspace{% if surface == "today" %} today-focus-card{% elif surface == "progress" %} compact-history-overview{% endif %}">
     <p class="eyebrow">{% if pilot %}{{ pilot.badge }}{% if lesson %} · {{ pilot.title }}{% endif %}{% else %}{{ course.localized_title }} · {% firstof lesson.level display_level course.level %}{% endif %}</p>
     {% if not lesson %}
-      {% if surface == "practice" %}
-        <div class="practice-quick-links spanish-quick-drills">
-          <a class="practice-tile" href="{% url 'practice-pairs' %}" data-practice-pairs-link>
-            <span class="practice-tile-icon" aria-hidden="true">{% include 'components/icon.html' with name='words' %}</span>
-            <strong>{% translate "Пары" %}</strong>
-            <span class="practice-tile-direction" aria-hidden="true">{% include 'components/icon.html' with name='chevron' %}</span>
-          </a>
-          <a class="practice-tile" href="{% url 'practice-shadowing' %}" data-practice-shadowing-link>
-            <span class="practice-tile-icon" aria-hidden="true">{% include 'components/icon.html' with name='audio' %}</span>
-            <strong>{% translate "Слушай и повторяй" %}</strong>
-            <span class="practice-tile-direction" aria-hidden="true">{% include 'components/icon.html' with name='chevron' %}</span>
-          </a>
-          <a class="practice-tile" href="{% url 'practice-grammar' %}" data-practice-grammar-link>
-            <span class="practice-tile-icon" aria-hidden="true">{% include 'components/icon.html' with name='book' %}</span>
-            <strong>{% translate "Грамматика" %}</strong>
-            <span class="practice-tile-direction" aria-hidden="true">{% include 'components/icon.html' with name='chevron' %}</span>
-          </a>
-          <a class="practice-tile" href="{% url 'practice-order' %}" data-practice-order-link>
-            <span class="practice-tile-icon" aria-hidden="true">{% include 'components/icon.html' with name='words' %}</span>
-            <strong>{% translate "Порядок слов" %}</strong>
-            <span class="practice-tile-direction" aria-hidden="true">{% include 'components/icon.html' with name='chevron' %}</span>
-          </a>
-          <a class="practice-tile" href="{% url 'practice-translate' %}" data-practice-translate-link>
-            <span class="practice-tile-icon" aria-hidden="true">{% include 'components/icon.html' with name='write' %}</span>
-            <strong>{% translate "Перевод" %}</strong>
-            <span class="practice-tile-direction" aria-hidden="true">{% include 'components/icon.html' with name='chevron' %}</span>
-          </a>
-          <a class="practice-tile" href="{% url 'practice-errors' %}" data-practice-errors-link>
-            <span class="practice-tile-icon" aria-hidden="true">{% include 'components/icon.html' with name='checklist' %}</span>
-            <strong>{% translate "Найди ошибку" %}</strong>
-            <span class="practice-tile-direction" aria-hidden="true">{% include 'components/icon.html' with name='chevron' %}</span>
-          </a>
-        </div>
-      {% endif %}
       {% if pilot and surface != "practice" and surface != "reading" %}
         {% if surface != "today" or study_mode.selected.code != course.id %}<h2>{{ pilot.title }}</h2>{% endif %}
         <p class="muted">{{ pilot.note }}</p>
@@ -186,34 +153,112 @@
     {% elif not unavailable %}
       {% if surface == "today" and streak.count %}
         {% include "partials/package_activity_streak.html" %}
-      {% elif surface == "progress" and streak %}
-        <section class="package-course-tasks" aria-labelledby="package-streak-title">
-          <h3 id="package-streak-title">{{ streak.title }}</h3>
-          {% include "partials/package_activity_streak.html" %}
-          <p class="muted package-streak-help">{{ streak.help_text }}</p>
-        </section>
       {% endif %}
-      {% if phrase_controls and surface == "practice" or phrase_due_count and surface == "today" %}
+      {% if phrase_due_count and surface == "today" %}
         <div class="study-phrase-parts package-course-actions">
-          {% if surface == "today" %}<a class="compact-button secondary" href="{% url 'italian-phrase-review' %}">{{ phrase_controls.title }} · {{ phrase_due_count }}</a>{% endif %}
-          {% if checkpoint_title %}<a class="compact-button secondary" href="{% url 'italian-topic-check' %}">{{ checkpoint_title }}</a>{% endif %}
-        </div>
-      {% elif surface == "progress" and has_saved_phrases %}
-        <div class="study-phrase-parts package-course-actions">
-          <a class="compact-button secondary" href="{% url 'italian-phrase-review' %}">{{ phrase_controls.title }}{% if phrase_due_count %} · {{ phrase_due_count }}{% endif %}</a>
+          <a class="compact-button secondary" href="{% url 'italian-phrase-review' %}">{{ phrase_controls.title }} · {{ phrase_due_count }}</a>
         </div>
       {% endif %}
-      {% if surface == "today" %}
-        {% if not next_lesson %}
-          <h2 id="package-today-done">{{ study_mode.copy.all_done }}</h2>
-          {% if pilot %}
-            {% url 'learn-hub' as destination %}
-            {% include "partials/today_primary_action.html" with destination=destination label=study_mode.copy.back_to_lessons description_id="package-today-done" show_arrow=True only %}
-          {% else %}
-            <a class="primary-button" href="{% url 'learn-hub' %}">{{ study_mode.copy.back_to_lessons }}</a>
-          {% endif %}
+      {% if surface == "today" and not next_lesson %}
+        <h2 id="package-today-done">{{ study_mode.copy.all_done }}</h2>
+        {% if pilot %}
+          {% url 'learn-hub' as destination %}
+          {% include "partials/today_primary_action.html" with destination=destination label=study_mode.copy.back_to_lessons description_id="package-today-done" show_arrow=True only %}
+        {% else %}
+          <a class="primary-button" href="{% url 'learn-hub' %}">{{ study_mode.copy.back_to_lessons }}</a>
         {% endif %}
-      {% elif topic_categories %}
+      {% endif %}
+    {% endif %}
+  </section>
+  {% endif %}
+  {% if not lesson and not unavailable %}
+    {% if surface == "practice" %}
+      <div class="practice-design">
+        <div class="practice-quick-links spanish-quick-drills">
+          <a class="practice-tile" href="{% url 'practice-pairs' %}" data-practice-pairs-link>
+            <span class="practice-tile-icon" aria-hidden="true">{% include 'components/icon.html' with name='words' %}</span>
+            <strong>{% translate "Пары" %}</strong>
+            <span class="practice-tile-direction" aria-hidden="true">{% include 'components/icon.html' with name='chevron' %}</span>
+          </a>
+          <a class="practice-tile" href="{% url 'practice-shadowing' %}" data-practice-shadowing-link>
+            <span class="practice-tile-icon" aria-hidden="true">{% include 'components/icon.html' with name='audio' %}</span>
+            <strong>{% translate "Слушай и повторяй" %}</strong>
+            <span class="practice-tile-direction" aria-hidden="true">{% include 'components/icon.html' with name='chevron' %}</span>
+          </a>
+          <a class="practice-tile" href="{% url 'practice-grammar' %}" data-practice-grammar-link>
+            <span class="practice-tile-icon" aria-hidden="true">{% include 'components/icon.html' with name='book' %}</span>
+            <strong>{% translate "Грамматика" %}</strong>
+            <span class="practice-tile-direction" aria-hidden="true">{% include 'components/icon.html' with name='chevron' %}</span>
+          </a>
+          <a class="practice-tile" href="{% url 'practice-order' %}" data-practice-order-link>
+            <span class="practice-tile-icon" aria-hidden="true">{% include 'components/icon.html' with name='words' %}</span>
+            <strong>{% translate "Порядок слов" %}</strong>
+            <span class="practice-tile-direction" aria-hidden="true">{% include 'components/icon.html' with name='chevron' %}</span>
+          </a>
+          <a class="practice-tile" href="{% url 'practice-translate' %}" data-practice-translate-link>
+            <span class="practice-tile-icon" aria-hidden="true">{% include 'components/icon.html' with name='write' %}</span>
+            <strong>{% translate "Перевод" %}</strong>
+            <span class="practice-tile-direction" aria-hidden="true">{% include 'components/icon.html' with name='chevron' %}</span>
+          </a>
+          <a class="practice-tile" href="{% url 'practice-errors' %}" data-practice-errors-link>
+            <span class="practice-tile-icon" aria-hidden="true">{% include 'components/icon.html' with name='checklist' %}</span>
+            <strong>{% translate "Найди ошибку" %}</strong>
+            <span class="practice-tile-direction" aria-hidden="true">{% include 'components/icon.html' with name='chevron' %}</span>
+          </a>
+        </div>
+        {% if checkpoint_title %}
+          <div class="study-phrase-parts package-course-actions">
+            <a class="compact-button secondary" href="{% url 'italian-topic-check' %}">{{ checkpoint_title }}</a>
+          </div>
+        {% endif %}
+      </div>
+    {% endif %}
+    {% if surface == "reading" %}
+      <p class="muted study-progress-summary">{% if pilot %}{{ pilot.progress }}{% else %}{% translate "Готово" %}{% endif %}: {{ completed_count }} / {{ activity_count }}</p>
+    {% endif %}
+    {% if surface == "progress" %}
+      <div class="compact-history-panels">
+        {% if streak %}
+          <section class="package-course-tasks" aria-labelledby="package-streak-title">
+            <h3 id="package-streak-title">{{ streak.title }}</h3>
+            {% include "partials/package_activity_streak.html" %}
+            <p class="muted package-streak-help">{{ streak.help_text }}</p>
+          </section>
+        {% endif %}
+        {% if has_saved_phrases %}
+          <div class="study-phrase-parts package-course-actions">
+            <a class="compact-button secondary" href="{% url 'italian-phrase-review' %}">{{ phrase_controls.title }}{% if phrase_due_count %} · {{ phrase_due_count }}{% endif %}</a>
+          </div>
+        {% endif %}
+        <details class="exercise-support compact-history-panel" data-history-panel="week" open>
+          <summary>{% include "components/icon.html" with name="calendar" %}<strong>{% translate "Итог недели" %}</strong>{% include "components/icon.html" with name="chevron" %}</summary>
+          <div class="compact-history-body weekly-review" id="weekly-review-title" tabindex="-1">
+            <div class="weekly-review-summary">
+              <article class="card insight-stat"><span>{% translate "Активных дней" %}</span><strong>{{ weekly_active_days }}</strong><small>{% translate "из последних 7" %}</small></article>
+              <article class="card insight-stat"><span>{% translate "Завершено" %}</span><strong>{{ weekly_completed }}</strong><small>{% translate "7 дней" %}</small></article>
+            </div>
+          </div>
+        </details>
+        {% if monthly %}{% include "partials/course_monthly_insights.html" with monthly=monthly only %}{% endif %}
+        <details class="exercise-support compact-history-panel" data-history-panel="journal" open>
+          <summary>{% include "components/icon.html" with name="book" %}<strong>{% translate "Завершённые занятия" %}</strong>{% include "components/icon.html" with name="chevron" %}</summary>
+          <section class="compact-history-body history-journal" id="italian-journal-title" aria-label="{% translate 'Завершённые занятия' %}">
+            <div class="study-level-cards package-course-task-list">
+              {% for activity in activities %}
+                <a class="task-card study-row" href="{{ activity.url }}">
+                  <span class="task-icon" aria-hidden="true">{{ forloop.counter }}</span>
+                  <span class="task-copy"><strong>{{ activity.title }}</strong><small>{{ activity.completed_on|date:"j E Y" }}</small></span>
+                  {% if activity.completed %}<span class="pill is-done">{{ study_mode.copy.completed }}</span>{% endif %}
+                </a>
+              {% empty %}
+                <p class="muted">{% if pilot %}{{ pilot.progress_empty }}{% else %}{% translate "Здесь появятся пройденные задания." %}{% endif %}</p>
+              {% endfor %}
+            </div>
+          </section>
+        </details>
+      </div>
+    {% elif surface != "today" %}
+      {% if topic_categories %}
         <section class="package-course-tasks" aria-labelledby="package-course-tasks-title">
           <h3 id="package-course-tasks-title">{% if surface == "reading" %}{% translate "Чтение" %}{% elif surface == "learn" %}{% translate "Темы курса" %}{% else %}{{ pilot.tasks }}{% endif %}</h3>
           {% for category in topic_categories %}
@@ -250,35 +295,6 @@
             </details>
           {% endfor %}
         </section>
-      {% elif surface == "progress" %}
-        <div class="compact-history-panels">
-          <details class="exercise-support compact-history-panel" data-history-panel="week" open>
-            <summary>{% include "components/icon.html" with name="calendar" %}<strong>{% translate "Итог недели" %}</strong>{% include "components/icon.html" with name="chevron" %}</summary>
-            <div class="compact-history-body weekly-review" id="weekly-review-title" tabindex="-1">
-              <div class="weekly-review-summary">
-                <article class="card insight-stat"><span>{% translate "Активных дней" %}</span><strong>{{ weekly_active_days }}</strong><small>{% translate "из последних 7" %}</small></article>
-                <article class="card insight-stat"><span>{% translate "Завершено" %}</span><strong>{{ weekly_completed }}</strong><small>{% translate "7 дней" %}</small></article>
-              </div>
-            </div>
-          </details>
-          {% if monthly %}{% include "partials/course_monthly_insights.html" with monthly=monthly only %}{% endif %}
-          <details class="exercise-support compact-history-panel" data-history-panel="journal" open>
-            <summary>{% include "components/icon.html" with name="book" %}<strong>{% translate "Завершённые занятия" %}</strong>{% include "components/icon.html" with name="chevron" %}</summary>
-            <section class="compact-history-body history-journal" id="italian-journal-title" aria-label="{% translate 'Завершённые занятия' %}">
-              <div class="study-level-cards package-course-task-list">
-                {% for activity in activities %}
-                  <a class="task-card study-row" href="{{ activity.url }}">
-                    <span class="task-icon" aria-hidden="true">{{ forloop.counter }}</span>
-                    <span class="task-copy"><strong>{{ activity.title }}</strong><small>{{ activity.completed_on|date:"j E Y" }}</small></span>
-                    {% if activity.completed %}<span class="pill is-done">{{ study_mode.copy.completed }}</span>{% endif %}
-                  </a>
-                {% empty %}
-                  <p class="muted">{% if pilot %}{{ pilot.progress_empty }}{% else %}{% translate "Здесь появятся пройденные задания." %}{% endif %}</p>
-                {% endfor %}
-              </div>
-            </section>
-          </details>
-        </div>
       {% elif pilot %}
         {% if surface == "practice" %}
         <details class="exercise-support package-course-tasks">
@@ -287,23 +303,16 @@
         <section class="package-course-tasks" aria-labelledby="package-course-tasks-title">
           <h3 id="package-course-tasks-title">{{ pilot.tasks }}</h3>
         {% endif %}
-        {% if surface == "progress" %}
-          <details class="exercise-support compact-history-panel" data-history-panel="journal" open>
-            <summary>{% include "components/icon.html" with name="book" %}<strong>{% translate "Завершённые занятия" %}</strong>{% include "components/icon.html" with name="chevron" %}</summary>
-            <section class="compact-history-body history-journal" id="italian-journal-title" aria-label="{% translate 'Завершённые занятия' %}">
-        {% endif %}
         <div class="study-level-cards package-course-task-list">
           {% for activity in activities %}
             <a class="task-card study-row" href="{{ activity.url }}">
               <span class="task-icon" aria-hidden="true">{{ forloop.counter }}</span>
-              <span class="task-copy"><strong>{{ activity.title }}</strong>{% if surface == "progress" %}<small>{{ activity.completed_on|date:"j E Y" }}</small>{% endif %}</span>
+              <span class="task-copy"><strong>{{ activity.title }}</strong></span>
               {% if activity.completed %}<span class="pill is-done">{{ study_mode.copy.completed }}</span>{% endif %}
             </a>
-          {% empty %}
-            {% if surface == "progress" %}<p class="muted">{{ pilot.progress_empty }}</p>{% endif %}
           {% endfor %}
         </div>
-        {% if surface == "practice" %}</details>{% elif surface == "learn" %}</section>{% elif surface == "progress" %}</section></details>{% endif %}
+        {% if surface == "practice" %}</details>{% elif surface == "learn" %}</section>{% endif %}
       {% elif level_groups %}
         <section class="package-course-tasks" aria-label="{{ course.localized_title }}">
           {% for group in level_groups %}
@@ -341,7 +350,7 @@
         </div>
       {% endif %}
     {% endif %}
-  </section>
+  {% endif %}
   {% if pilot and lesson and surface != "practice" and surface != "today" and surface != "progress" %}
     <div class="study-phrase-parts">
       <a class="compact-button secondary" href="{% url 'italian-pilot-home' %}">{{ pilot.home }}</a>

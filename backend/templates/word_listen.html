@@ -93,10 +93,5 @@
       {% endif %}
     {% endif %}
   </section>
-  {% if from_today and not finished %}
-    <div class="word-deck-actions">
-      <a class="compact-button secondary" href="{% url 'home' %}">{{ listen.today }}</a>
-    </div>
-  {% endif %}
 </div>
 {% endblock %}
