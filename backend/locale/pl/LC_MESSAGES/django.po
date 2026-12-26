@@ -19364,3 +19364,6 @@ msgstr "Słuchaj i powtarzaj"
 
 msgid "Порядок слов"
 msgstr "Szyk zdania"
+
+msgid "Найди ошибку"
+msgstr "Znajdź błąd"
