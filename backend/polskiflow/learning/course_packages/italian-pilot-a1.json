@@ -2045,6 +2045,20 @@
                 "mode": "quiz"
               },
               {
+                "activity_id": "daily-routine-text-reading",
+                "source_id": "daily-routine-text-reading",
+                "kind": "reading",
+                "title": {
+                  "ru": "Утро Клары в Риме",
+                  "pl": "Poranek Klary w Rzymie",
+                  "en": "Chiara's morning in Rome"
+                },
+                "audio": {
+                  "normal": "polskiflow/audio/italian/reading/daily-routine-text-reading-normal.mp3",
+                  "slow": "polskiflow/audio/italian/reading/daily-routine-text-reading-slow.mp3"
+                }
+              },
+              {
                 "activity_id": "hobbies-music-listening",
                 "source_id": "hobbies-music-listening",
                 "kind": "listening_gap",
@@ -2492,6 +2506,20 @@
                 "mode": "quiz"
               },
               {
+                "activity_id": "a2-train-delay-text-reading",
+                "source_id": "a2-train-delay-text-reading",
+                "kind": "reading",
+                "title": {
+                  "ru": "Задержка поезда в Милане",
+                  "pl": "Opóźnienie pociągu w Mediolanie",
+                  "en": "A train delay in Milan"
+                },
+                "audio": {
+                  "normal": "polskiflow/audio/italian/reading/a2-train-delay-text-reading-normal.mp3",
+                  "slow": "polskiflow/audio/italian/reading/a2-train-delay-text-reading-slow.mp3"
+                }
+              },
+              {
                 "activity_id": "a2-train-delay-listening",
                 "source_id": "a2-train-delay-listening",
                 "kind": "listening_gap",
@@ -2923,6 +2951,20 @@
                   "en": "Read the lease terms"
                 },
                 "mode": "quiz"
+              },
+              {
+                "activity_id": "b1-rental-contract-text-reading",
+                "source_id": "b1-rental-contract-text-reading",
+                "kind": "reading",
+                "title": {
+                  "ru": "Договор аренды квартиры",
+                  "pl": "Umowa najmu mieszkania",
+                  "en": "Signing a rental contract"
+                },
+                "audio": {
+                  "normal": "polskiflow/audio/italian/reading/b1-rental-contract-text-reading-normal.mp3",
+                  "slow": "polskiflow/audio/italian/reading/b1-rental-contract-text-reading-slow.mp3"
+                }
               },
               {
                 "activity_id": "b1-rental-contract-listening",
@@ -3715,6 +3757,20 @@
                   "en": "Read about the car-free zone"
                 },
                 "mode": "quiz"
+              },
+              {
+                "activity_id": "b2-urban-policy-text-reading",
+                "source_id": "b2-urban-policy-text-reading",
+                "kind": "reading",
+                "title": {
+                  "ru": "Транспортная реформа в центре",
+                  "pl": "Reforma transportu w centrum",
+                  "en": "Urban transport reform"
+                },
+                "audio": {
+                  "normal": "polskiflow/audio/italian/reading/b2-urban-policy-text-reading-normal.mp3",
+                  "slow": "polskiflow/audio/italian/reading/b2-urban-policy-text-reading-slow.mp3"
+                }
               },
               {
                 "activity_id": "b2-urban-policy-listening",
@@ -8172,6 +8228,93 @@
         "ru": "Например: Guardiamo i fatti.",
         "pl": "Na przykład: Guardiamo i fatti.",
         "en": "For example: Guardiamo i fatti."
+      }
+    },
+    "daily-routine-text-reading": {
+      "paragraphs": [
+        "Chiara si sveglia alle sette e prepara subito un caffè. Alle otto esce di casa e va al lavoro in autobus.",
+        "Durante il tragitto ascolta un podcast in italiano per iniziare la giornata con calma."
+      ],
+      "prompt": {
+        "ru": "На чём Клара ездит на работу?",
+        "pl": "Czym Chiara jedzie do pracy?",
+        "en": "How does Chiara go to work?"
+      },
+      "answers": [
+        "autobus",
+        "in autobus",
+        "bus",
+        "by bus"
+      ],
+      "explanation": {
+        "ru": "Она ездит на автобусе: «va al lavoro in autobus».",
+        "pl": "Jeździ autobusem: «in autobus».",
+        "en": "She goes to work by bus: “in autobus”."
+      }
+    },
+    "a2-train-delay-text-reading": {
+      "paragraphs": [
+        "Stamattina il treno per Torino ha avuto venti minuti di ritardo a causa del maltempo. Matteo è andato allo sportello per chiedere se poteva prendere la coincidenza successiva.",
+        "L’impiegata gli ha confermato che il biglietto restava valido sul treno delle dieci e mezza senza costi aggiuntivi."
+      ],
+      "prompt": {
+        "ru": "На сколько минут задержался поезд?",
+        "pl": "O ile minut opóźnił się pociąg?",
+        "en": "How many minutes was the train delayed?"
+      },
+      "answers": [
+        "20",
+        "venti",
+        "venti minuti",
+        "20 minuti"
+      ],
+      "explanation": {
+        "ru": "Поезд опоздал на двадцать минут: «venti minuti di ritardo».",
+        "pl": "Pociąg miał dwadzieścia minut opóźnienia.",
+        "en": "The train was delayed by twenty minutes."
+      }
+    },
+    "b1-rental-contract-text-reading": {
+      "paragraphs": [
+        "Prima di firmare il contratto d’affitto, Lorenzo ha controllato con attenzione le clausole sulle spese condominiali e sul deposito cauzionale.",
+        "La proprietaria ha accettato di inserire un’appendice scritta che chiarisce quali riparazioni spettano all’inquilino e quali al proprietario."
+      ],
+      "prompt": {
+        "ru": "Что уточнили в письменном приложении к договору?",
+        "pl": "Co doprecyzowano w pisemnym załączniku?",
+        "en": "What was clarified in the written addendum?"
+      },
+      "answers": [
+        "riparazioni",
+        "le riparazioni",
+        "spettano le riparazioni"
+      ],
+      "explanation": {
+        "ru": "В приложении уточнили, какие ремонтные работы оплачивает арендатор, а какие — собственник.",
+        "pl": "Wyjaśniono podział odpowiedzialności za naprawy.",
+        "en": "It clarified which repairs belong to the tenant and which to the owner."
+      }
+    },
+    "b2-urban-policy-text-reading": {
+      "paragraphs": [
+        "Per ridurre il traffico nelle ore di punta, il comune ha ampliato le corsie preferenziali per i tram e introdotto tariffe integrate tra metro e autobus.",
+        "I primi dati trimestrali mostrano un calo sensibile dei tempi di percorrenza e una maggiore puntualità sulle linee principali."
+      ],
+      "prompt": {
+        "ru": "Что показала статистика за первый квартал?",
+        "pl": "Co pokazały dane za pierwszy kwartał?",
+        "en": "What did the first quarterly figures show?"
+      },
+      "answers": [
+        "calo dei tempi",
+        "maggiore puntualità",
+        "tempi di percorrenza",
+        "puntualità"
+      ],
+      "explanation": {
+        "ru": "Сокращение времени в пути и рост пунктуальности на основных маршрутах.",
+        "pl": "Spadek czasu przejazdu i większą punktualność.",
+        "en": "Shorter travel times and higher punctuality on main lines."
       }
     }
   },
