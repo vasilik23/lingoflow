@@ -21,7 +21,8 @@
         <h3 data-word-deck-complete>{{ labels.complete }}</h3>
         <p class="muted">{{ total }} {{ labels.words }}</p>
         <div class="word-deck-actions">
-          <a class="primary-button" href="{{ deck_url }}">{{ labels.restart }}</a>
+          {% if next_topic_url %}<a class="primary-button" href="{{ next_topic_url }}" data-next-word-topic>{{ next_topic_title }}</a>{% endif %}
+          <a class="{% if next_topic_url %}compact-button secondary{% else %}primary-button{% endif %}" href="{{ deck_url }}">{{ labels.restart }}</a>
           <a class="compact-button secondary" href="{{ catalog_url }}">{{ labels.catalog }}</a>
         </div>
       {% else %}

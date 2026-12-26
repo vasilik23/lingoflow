@@ -1,0 +1,45 @@
+{% load i18n %}
+<section class="card lesson-workspace today-focus-card">
+  <p class="eyebrow">{% if pilot %}{{ pilot.badge }}{% else %}{{ course.localized_title }} · {{ display_level|default:course.level }}{% endif %}</p>
+  {% if pilot %}
+    {% if study_mode.selected.code != course.id %}<h2>{{ pilot.title }}</h2>{% endif %}
+    <p class="muted">{{ pilot.note }}</p>
+  {% endif %}
+  {% if unavailable %}
+    <p role="status" class="data-notice">{{ study_mode.copy.learn_progress_unavailable }}</p>
+    {% url 'learn-hub' as destination %}
+    {% include "partials/today_primary_action.html" with destination=destination label=study_mode.copy.back_to_lessons show_arrow=True only %}
+  {% else %}
+    <div class="today-progress-banner" data-study-level-progress>
+      <div class="today-progress-summary">
+        <strong id="package-today-progress-label">{{ display_level|default:course.level }} · {% if level_total %}{{ level_percent }}{% else %}{{ progress_percent }}{% endif %}%</strong>
+        <span class="daily-task-count">{% if level_total %}{{ level_completed }} {% translate "из" %} {{ level_total }}{% else %}{{ completed_count }} {% translate "из" %} {{ activity_count }}{% endif %}</span>
+      </div>
+      <progress aria-labelledby="package-today-progress-label" max="{% if level_total %}{{ level_total }}{% else %}{{ activity_count }}{% endif %}" value="{% if level_total %}{{ level_completed }}{% else %}{{ completed_count }}{% endif %}"></progress>
+    </div>
+    {% if next_lesson %}
+      <h2 id="package-today-next">{{ next_lesson.title }}</h2>
+      {% if pilot and completed_count %}{% firstof pilot.resume as action_label %}{% elif pilot %}{% firstof pilot.start as action_label %}{% else %}{% firstof study_mode.copy.start as action_label %}{% endif %}
+      {% include "partials/today_primary_action.html" with destination=next_lesson.url label=action_label description_id="package-today-next" show_arrow=True only %}
+    {% else %}
+      <h2 id="package-today-done">{{ study_mode.copy.all_done }}</h2>
+      {% if pilot %}
+        {% url 'learn-hub' as destination %}
+        {% include "partials/today_primary_action.html" with destination=destination label=study_mode.copy.back_to_lessons description_id="package-today-done" show_arrow=True only %}
+      {% else %}
+        <a class="primary-button" href="{% url 'learn-hub' %}">{{ study_mode.copy.back_to_lessons }}</a>
+      {% endif %}
+    {% endif %}
+    {% if streak.count %}{% include "partials/package_activity_streak.html" %}{% endif %}
+  {% endif %}
+</section>
+{% if course.id == "it-pilot" or course.id == "en" %}
+  {% include "partials/daily_word_training.html" with course=course.id preferred_level=display_level|default:course.level as_today_row=True only %}
+{% endif %}
+{% if not unavailable and phrase_due_count %}
+  <a class="study-today-secondary" href="{% url 'italian-phrase-review' %}">
+    <span class="task-icon" aria-hidden="true">{% include 'components/icon.html' with name='repeat' %}</span>
+    <span><strong>{{ phrase_controls.title }} · {{ phrase_due_count }}</strong></span>
+    {% include 'components/icon.html' with name='chevron' %}
+  </a>
+{% endif %}

@@ -156,12 +156,22 @@ def word_deck(request, course_id, level, topic):
     pos = sizes.get(request.GET.get("card", "1"))
     if pos is None:
         raise Http404
+    topic_keys = tuple(DECKS.get(level, {}))
+    next_topic_url = ""
+    next_topic_title = ""
+    if pos > len(words) and topic in topic_keys:
+        next_idx = topic_keys.index(topic) + 1
+        if next_idx < len(topic_keys):
+            next_slug = topic_keys[next_idx]
+            next_topic_url = _url(course, level, next_slug)
+            next_topic_title = DECKS[level][next_slug][0][index]
     context.update(
         deck_title=titles[index], selected_level=level.upper(), total=len(words),
         scope_note=_scope_note(course, level, locale),
         audio_url="",
         catalog_url=f"{reverse('word-decks')}?training=flashcards", position=pos,
         deck_url=_url(course, level, topic), finished=pos > len(words),
+        next_topic_url=next_topic_url, next_topic_title=next_topic_title,
         listen_url=reverse("word-listen", args=(course, level, topic)),
     )
     if pos > len(words):

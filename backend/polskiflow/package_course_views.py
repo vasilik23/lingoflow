@@ -454,9 +454,29 @@ def package_surface(request, course, surface, *, pilot=False, selected=False):
         state = [item for item in state if course.activities[item["id"]]["kind"] in _PRACTICE_KINDS]
         next_lesson = next((item for item in state if not item["completed"]), None)
         completed_count, activity_count = sum(item["completed"] for item in state), len(state)
-    elif surface == "progress":
+    progress_period = "all"
+    progress_page = 1
+    has_previous = False
+    has_next = False
+    if surface == "progress":
         state = sorted((item for item in state if item["completed"]),
                        key=lambda item: item["completed_on"], reverse=True)
+        raw_period = request.GET.get("period", "all")
+        if raw_period in {"7", "30", "90", "all"}:
+            progress_period = raw_period
+        if progress_period != "all":
+            cutoff_days = int(progress_period)
+            today_ref = timezone.localdate()
+            state = [item for item in state if (today_ref - item["completed_on"]).days < cutoff_days]
+        try:
+            progress_page = max(1, int(request.GET.get("page", "1")))
+        except ValueError:
+            progress_page = 1
+        page_size = 20
+        start_idx = (progress_page - 1) * page_size
+        has_previous = progress_page > 1
+        has_next = len(state) > start_idx + page_size
+        state = state[start_idx:start_idx + page_size]
     locale = (get_language() or "ru").split("-", 1)[0].lower()
     topic_groups = _web_topic_groups(course, state, locale, surface, request.GET.get("topic")) if (
         pilot and selected and surface in {"learn", "reading", "practice"} and rows is not None
@@ -542,6 +562,8 @@ def package_surface(request, course, surface, *, pilot=False, selected=False):
         **review, "streak": streak,
         "checkpoint_title": italian_checkpoint_title() if pilot and selected and surface == "practice" else "",
         "activities": state, "next_lesson": next_lesson,
+        "period": progress_period, "page": progress_page,
+        "has_previous": has_previous, "has_next": has_next,
         "topic_categories": italian_topic_categories(topic_groups, locale),
         "topic_copy": italian_topic_copy(locale) if pilot and selected else None,
         "completed_count": completed_count, "activity_count": activity_count,

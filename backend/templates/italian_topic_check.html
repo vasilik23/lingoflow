@@ -37,7 +37,7 @@
     {% else %}
       <p class="muted">{{ labels.intro }}</p>
       {% if incomplete %}<p role="alert">{{ labels.invalid }}</p>{% endif %}
-      <form method="post">
+      <form method="post" data-question-stepper>
         {% csrf_token %}
         {% for question in questions %}
           <fieldset class="spanish-reading-question">
@@ -55,4 +55,8 @@
     {% endif %}
   </section>
 </div>
+{% endblock %}
+{% block scripts %}
+{{ block.super }}
+<script src="{% static 'polskiflow/question-stepper.js' %}?shell={{ pwa_shell_version }}" defer></script>
 {% endblock %}
