@@ -3187,6 +3187,20 @@
                   "en": "Mini dialogue"
                 },
                 "lesson_id": "a2-grocery-market-reading"
+              },
+              {
+                "activity_id": "a2-grocery-market-text-reading",
+                "source_id": "a2-grocery-market-text-reading",
+                "kind": "reading",
+                "title": {
+                  "ru": "Утренний рынок на площади",
+                  "pl": "Poranny targ na placu",
+                  "en": "Morning market on the square"
+                },
+                "audio": {
+                  "normal": "polskiflow/audio/italian/reading/a2-grocery-market-text-reading-normal.mp3",
+                  "slow": "polskiflow/audio/italian/reading/a2-grocery-market-text-reading-slow.mp3"
+                }
               }
             ],
             "goal": {
@@ -3261,6 +3275,20 @@
                   "en": "Mini dialogue"
                 },
                 "lesson_id": "a2-post-package-reading"
+              },
+              {
+                "activity_id": "a2-post-package-text-reading",
+                "source_id": "a2-post-package-text-reading",
+                "kind": "reading",
+                "title": {
+                  "ru": "Отслеживание посылки",
+                  "pl": "Śledzenie przesyłki",
+                  "en": "Tracking a parcel"
+                },
+                "audio": {
+                  "normal": "polskiflow/audio/italian/reading/a2-post-package-text-reading-normal.mp3",
+                  "slow": "polskiflow/audio/italian/reading/a2-post-package-text-reading-slow.mp3"
+                }
               }
             ],
             "goal": {
@@ -4348,6 +4376,20 @@
                   "en": "Mini dialogue"
                 },
                 "lesson_id": "b1-client-meeting-reading"
+              },
+              {
+                "activity_id": "b1-client-meeting-text-reading",
+                "source_id": "b1-client-meeting-text-reading",
+                "kind": "reading",
+                "title": {
+                  "ru": "Итоги встречи с клиентом",
+                  "pl": "Podsumowanie spotkania z klientem",
+                  "en": "Wrapping up a client call"
+                },
+                "audio": {
+                  "normal": "polskiflow/audio/italian/reading/b1-client-meeting-text-reading-normal.mp3",
+                  "slow": "polskiflow/audio/italian/reading/b1-client-meeting-text-reading-slow.mp3"
+                }
               }
             ],
             "goal": {
@@ -5435,6 +5477,20 @@
                   "en": "Mini dialogue"
                 },
                 "lesson_id": "b2-sustainable-cities-reading"
+              },
+              {
+                "activity_id": "b2-sustainable-cities-text-reading",
+                "source_id": "b2-sustainable-cities-text-reading",
+                "kind": "reading",
+                "title": {
+                  "ru": "Зелёные коридоры мегаполиса",
+                  "pl": "Zielone korytarze metropolii",
+                  "en": "Green urban corridors"
+                },
+                "audio": {
+                  "normal": "polskiflow/audio/italian/reading/b2-sustainable-cities-text-reading-normal.mp3",
+                  "slow": "polskiflow/audio/italian/reading/b2-sustainable-cities-text-reading-slow.mp3"
+                }
               }
             ],
             "goal": {
@@ -10367,6 +10423,88 @@
         "ru": "Например: Le città hanno bisogno di più parchi e alberi.",
         "pl": "Na przykład: Le città hanno bisogno di più parchi e alberi.",
         "en": "For example: Le città hanno bisogno di più parchi e alberi."
+      }
+    },
+    "a2-grocery-market-text-reading": {
+      "paragraphs": [
+        "Ogni sabato mattina Giulia va al mercato rionale con una borsa di tela per comprare verdure di stagione.",
+        "Preferisce arrivare prima delle nove perché trova formaggi freschi e pane ancora caldo."
+      ],
+      "prompt": {
+        "ru": "До которого часа Джулия предпочитает приходить на рынок?",
+        "pl": "Przed którą godziną Giulia woli przychodzić na targ?",
+        "en": "Before what time does Giulia prefer arriving at the market?"
+      },
+      "answers": [
+        "prima delle nove",
+        "delle nove",
+        "9"
+      ],
+      "explanation": {
+        "ru": "До девяти утра: «prima delle nove».",
+        "pl": "Przed dziewiątą: «prima delle nove».",
+        "en": "Before nine."
+      }
+    },
+    "a2-post-package-text-reading": {
+      "paragraphs": [
+        "Quando spedisce un pacco importante, Marco sceglie sempre la consegna tracciata allo sportello postale.",
+        "Conserva la ricevuta con il codice fino a quando il destinatario conferma l'arrivo."
+      ],
+      "prompt": {
+        "ru": "Что Марко хранит до подтверждения доставки?",
+        "pl": "Co Marco zachowuje do potwierdzenia dostawy?",
+        "en": "What does Marco keep until delivery is confirmed?"
+      },
+      "answers": [
+        "la ricevuta",
+        "la ricevuta con il codice"
+      ],
+      "explanation": {
+        "ru": "Квитанцию с кодом: «la ricevuta con il codice».",
+        "pl": "Potwierdzenie z kodem: «la ricevuta con il codice».",
+        "en": "The receipt with the code."
+      }
+    },
+    "b1-client-meeting-text-reading": {
+      "paragraphs": [
+        "Al termine di una riunione operativa, inviare un breve riepilogo scritto evita malintesi nelle settimane successive.",
+        "Elencare scadenze, responsabili e punti aperti permette al cliente di confermare le priorità in pochi minuti."
+      ],
+      "prompt": {
+        "ru": "Что помогает избежать недопонимания после встречи?",
+        "pl": "Co pomaga uniknąć nieporozumień po spotkaniu?",
+        "en": "What helps avoid misunderstandings after a meeting?"
+      },
+      "answers": [
+        "un breve riepilogo scritto",
+        "riepilogo scritto",
+        "un riepilogo scritto"
+      ],
+      "explanation": {
+        "ru": "Краткое письменное резюме: «un breve riepilogo scritto».",
+        "pl": "Krótkie pisemne podsumowanie: «un breve riepilogo scritto».",
+        "en": "A short written summary."
+      }
+    },
+    "b2-sustainable-cities-text-reading": {
+      "paragraphs": [
+        "Trasformare viali asfaltati in corridoi alberati con piste ciclabili riduce le isole di calore estive e migliora la sicurezza dei pedoni.",
+        "Tuttavia, questi interventi funzionano davvero solo se vengono accompagnati da un trasporto pubblico frequente verso i quartieri periferici."
+      ],
+      "prompt": {
+        "ru": "С чем нужно сочетать зелёные коридоры для реального эффекта?",
+        "pl": "Z czym trzeba połączyć zielone korytarze, aby działały?",
+        "en": "What must green corridors be paired with to truly work?"
+      },
+      "answers": [
+        "trasporto pubblico frequente",
+        "un trasporto pubblico frequente"
+      ],
+      "explanation": {
+        "ru": "С частым общественным транспортом: «trasporto pubblico frequente».",
+        "pl": "Z częstym transportem publicznym: «trasporto pubblico frequente».",
+        "en": "Frequent public transport."
       }
     }
   },
