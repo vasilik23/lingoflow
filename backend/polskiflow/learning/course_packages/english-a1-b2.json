@@ -1175,6 +1175,20 @@
                   "en": "Mini dialogue"
                 },
                 "lesson_id": "en-a1-weather-seasons-reading"
+              },
+              {
+                "activity_id": "en-a1-weather-seasons-text-reading",
+                "source_id": "en-a1-weather-seasons-text-reading",
+                "kind": "reading",
+                "title": {
+                  "ru": "Прогулка в разную погоду",
+                  "pl": "Spacer w różną pogodę",
+                  "en": "Walking in all seasons"
+                },
+                "audio": {
+                  "normal": "polskiflow/audio/english/reading/en-a1-weather-seasons-text-reading-normal.mp3",
+                  "slow": "polskiflow/audio/english/reading/en-a1-weather-seasons-text-reading-slow.mp3"
+                }
               }
             ],
             "goal": {
@@ -2346,6 +2360,20 @@
                   "en": "Mini dialogue"
                 },
                 "lesson_id": "en-a2-home-chores-reading"
+              },
+              {
+                "activity_id": "en-a2-home-chores-text-reading",
+                "source_id": "en-a2-home-chores-text-reading",
+                "kind": "reading",
+                "title": {
+                  "ru": "Расписание уборки дома",
+                  "pl": "Harmonogram sprzątania",
+                  "en": "Weekly cleaning routine"
+                },
+                "audio": {
+                  "normal": "polskiflow/audio/english/reading/en-a2-home-chores-text-reading-normal.mp3",
+                  "slow": "polskiflow/audio/english/reading/en-a2-home-chores-text-reading-slow.mp3"
+                }
               }
             ],
             "goal": {
@@ -3517,6 +3545,20 @@
                   "en": "Mini dialogue"
                 },
                 "lesson_id": "en-b1-travel-plans-reading"
+              },
+              {
+                "activity_id": "en-b1-travel-plans-text-reading",
+                "source_id": "en-b1-travel-plans-text-reading",
+                "kind": "reading",
+                "title": {
+                  "ru": "Спокойная пересадка в поездке",
+                  "pl": "Spokojna przesiadka w podróży",
+                  "en": "Planning calm connections"
+                },
+                "audio": {
+                  "normal": "polskiflow/audio/english/reading/en-b1-travel-plans-text-reading-normal.mp3",
+                  "slow": "polskiflow/audio/english/reading/en-b1-travel-plans-text-reading-slow.mp3"
+                }
               }
             ],
             "goal": {
@@ -4688,6 +4730,20 @@
                   "en": "Mini dialogue"
                 },
                 "lesson_id": "en-b2-cloud-security-reading"
+              },
+              {
+                "activity_id": "en-b2-cloud-security-text-reading",
+                "source_id": "en-b2-cloud-security-text-reading",
+                "kind": "reading",
+                "title": {
+                  "ru": "Принцип минимальных прав",
+                  "pl": "Zasada najmniejszych uprawnień",
+                  "en": "Least-privilege cloud access"
+                },
+                "audio": {
+                  "normal": "polskiflow/audio/english/reading/en-b2-cloud-security-text-reading-normal.mp3",
+                  "slow": "polskiflow/audio/english/reading/en-b2-cloud-security-text-reading-slow.mp3"
+                }
               }
             ],
             "goal": {
@@ -8538,6 +8594,89 @@
         "ru": "Например: Two-factor authentication is mandatory.",
         "pl": "Na przykład: Two-factor authentication is mandatory.",
         "en": "For example: Two-factor authentication is mandatory."
+      }
+    },
+    "en-a1-weather-seasons-text-reading": {
+      "paragraphs": [
+        "In spring, mornings are often cool, so Mia keeps a light jacket by the front door.",
+        "In summer, she prefers walking after seven o'clock when the air feels fresh and calm."
+      ],
+      "prompt": {
+        "ru": "Когда Миа предпочитает гулять летом?",
+        "pl": "Kiedy Mia woli spacerować latem?",
+        "en": "When does Mia prefer walking in summer?"
+      },
+      "answers": [
+        "after seven",
+        "after seven o'clock",
+        "after 7"
+      ],
+      "explanation": {
+        "ru": "После семи часов: «after seven o'clock».",
+        "pl": "Po siódmej: «after seven o'clock».",
+        "en": "After seven o'clock."
+      }
+    },
+    "en-a2-home-chores-text-reading": {
+      "paragraphs": [
+        "Sharing household chores works best when everyone handles one small task each evening instead of leaving everything for Sunday.",
+        "Tom empties the dishwasher after dinner, while Nina waters the balcony plants and sorts the recycling."
+      ],
+      "prompt": {
+        "ru": "Что Том делает после ужина?",
+        "pl": "Co robi Tom po kolacji?",
+        "en": "What does Tom do after dinner?"
+      },
+      "answers": [
+        "empties the dishwasher",
+        "he empties the dishwasher"
+      ],
+      "explanation": {
+        "ru": "Он разгружает посудомойку: «empties the dishwasher».",
+        "pl": "Opróżnia zmywarkę: «empties the dishwasher».",
+        "en": "He empties the dishwasher."
+      }
+    },
+    "en-b1-travel-plans-text-reading": {
+      "paragraphs": [
+        "Tight ten-minute train transfers look efficient on paper, yet a single late arrival can disrupt an entire afternoon.",
+        "Experienced travellers leave at least forty minutes between platforms and book refundable tickets whenever plans might shift."
+      ],
+      "prompt": {
+        "ru": "Сколько времени опытные путешественники оставляют между поездами?",
+        "pl": "Ile czasu doświadczeni podróżni zostawiają między pociągami?",
+        "en": "How much time do experienced travellers leave between trains?"
+      },
+      "answers": [
+        "at least forty minutes",
+        "forty minutes",
+        "40 minutes"
+      ],
+      "explanation": {
+        "ru": "Минимум сорок минут: «at least forty minutes».",
+        "pl": "Co najmniej czterdzieści minut: «at least forty minutes».",
+        "en": "At least forty minutes."
+      }
+    },
+    "en-b2-cloud-security-text-reading": {
+      "paragraphs": [
+        "Granting broad administrator rights to every microservice simplifies initial setup, yet a single leaked token then exposes the whole environment.",
+        "Modern engineering teams scope service accounts to specific buckets, rotate access keys every ninety days, and require hardware-backed verification for production changes."
+      ],
+      "prompt": {
+        "ru": "Как часто команды меняют ключи доступа в этом подходе?",
+        "pl": "Jak często zespoły rotują klucze dostępu w tym podejściu?",
+        "en": "How often do teams rotate access keys in this approach?"
+      },
+      "answers": [
+        "every ninety days",
+        "every 90 days",
+        "ninety days"
+      ],
+      "explanation": {
+        "ru": "Каждые девяносто дней: «every ninety days».",
+        "pl": "Co dziewięćdziesiąt dni: «every ninety days».",
+        "en": "Every ninety days."
       }
     }
   },
