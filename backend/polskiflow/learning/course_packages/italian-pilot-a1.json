@@ -3120,6 +3120,154 @@
                 "lesson_id": "a2-bank-transfer-reading"
               }
             ]
+          },
+          {
+            "id": "a2-grocery-market",
+            "title": {
+              "ru": "Продуктовый рынок (A2)",
+              "pl": "Targ spożywczy (A2)",
+              "en": "Grocery market (A2)"
+            },
+            "activities": [
+              {
+                "activity_id": "a2-grocery-market-reading",
+                "source_id": "a2-grocery-market-reading",
+                "kind": "lesson",
+                "title": {
+                  "ru": "Ключевая фраза: Продуктовый рынок (A2)",
+                  "pl": "Kluczowy zwrot: Targ spożywczy (A2)",
+                  "en": "Key phrase: Grocery market (A2)"
+                },
+                "mode": "quiz"
+              },
+              {
+                "activity_id": "a2-grocery-market-listening",
+                "source_id": "a2-grocery-market-listening",
+                "kind": "listening_gap",
+                "title": {
+                  "ru": "Аудирование: впиши слово",
+                  "pl": "Słuchanie: wpisz słowo",
+                  "en": "Listening: type the word"
+                },
+                "lesson_id": "a2-grocery-market-reading",
+                "audio": {
+                  "normal": "polskiflow/audio/italian/a2/a2-grocery-market-normal.mp3",
+                  "slow": "polskiflow/audio/italian/a2/a2-grocery-market-slow.mp3"
+                }
+              },
+              {
+                "activity_id": "a2-grocery-market-phrase",
+                "source_id": "a2-grocery-market-phrase",
+                "kind": "phrase_builder",
+                "title": {
+                  "ru": "Собери фразу",
+                  "pl": "Ułóż zdanie",
+                  "en": "Build the sentence"
+                },
+                "lesson_id": "a2-grocery-market-reading"
+              },
+              {
+                "activity_id": "a2-grocery-market-writing",
+                "source_id": "a2-grocery-market-writing",
+                "kind": "lesson",
+                "title": {
+                  "ru": "Письменный ответ",
+                  "pl": "Odpowiedź pisemna",
+                  "en": "Written response"
+                },
+                "mode": "quiz"
+              },
+              {
+                "activity_id": "a2-grocery-market-dialogue",
+                "source_id": "a2-grocery-market-dialogue",
+                "kind": "roleplay",
+                "title": {
+                  "ru": "Мини-диалог",
+                  "pl": "Mini-dialog",
+                  "en": "Mini dialogue"
+                },
+                "lesson_id": "a2-grocery-market-reading"
+              }
+            ],
+            "goal": {
+              "ru": "Выбрать свежие продукты и попросить нарезать сыр.",
+              "pl": "Wybrać świeże produkty i poprosić o pokrojenie sera.",
+              "en": "Pick fresh produce and ask for sliced cheese."
+            }
+          },
+          {
+            "id": "a2-post-package",
+            "title": {
+              "ru": "Отправка посылки (A2)",
+              "pl": "Wysyłka paczki (A2)",
+              "en": "Sending a parcel (A2)"
+            },
+            "activities": [
+              {
+                "activity_id": "a2-post-package-reading",
+                "source_id": "a2-post-package-reading",
+                "kind": "lesson",
+                "title": {
+                  "ru": "Ключевая фраза: Отправка посылки (A2)",
+                  "pl": "Kluczowy zwrot: Wysyłka paczki (A2)",
+                  "en": "Key phrase: Sending a parcel (A2)"
+                },
+                "mode": "quiz"
+              },
+              {
+                "activity_id": "a2-post-package-listening",
+                "source_id": "a2-post-package-listening",
+                "kind": "listening_gap",
+                "title": {
+                  "ru": "Аудирование: впиши слово",
+                  "pl": "Słuchanie: wpisz słowo",
+                  "en": "Listening: type the word"
+                },
+                "lesson_id": "a2-post-package-reading",
+                "audio": {
+                  "normal": "polskiflow/audio/italian/a2/a2-post-package-normal.mp3",
+                  "slow": "polskiflow/audio/italian/a2/a2-post-package-slow.mp3"
+                }
+              },
+              {
+                "activity_id": "a2-post-package-phrase",
+                "source_id": "a2-post-package-phrase",
+                "kind": "phrase_builder",
+                "title": {
+                  "ru": "Собери фразу",
+                  "pl": "Ułóż zdanie",
+                  "en": "Build the sentence"
+                },
+                "lesson_id": "a2-post-package-reading"
+              },
+              {
+                "activity_id": "a2-post-package-writing",
+                "source_id": "a2-post-package-writing",
+                "kind": "lesson",
+                "title": {
+                  "ru": "Письменный ответ",
+                  "pl": "Odpowiedź pisemna",
+                  "en": "Written response"
+                },
+                "mode": "quiz"
+              },
+              {
+                "activity_id": "a2-post-package-dialogue",
+                "source_id": "a2-post-package-dialogue",
+                "kind": "roleplay",
+                "title": {
+                  "ru": "Мини-диалог",
+                  "pl": "Mini-dialog",
+                  "en": "Mini dialogue"
+                },
+                "lesson_id": "a2-post-package-reading"
+              }
+            ],
+            "goal": {
+              "ru": "Отправить посылку и уточнить номер отслеживания.",
+              "pl": "Nadać paczkę i zapytać o numer śledzenia.",
+              "en": "Send a parcel and ask for a tracking number."
+            }
           }
         ]
       },
@@ -4133,6 +4281,80 @@
                 "lesson_id": "b1-software-update-reading"
               }
             ]
+          },
+          {
+            "id": "b1-client-meeting",
+            "title": {
+              "ru": "Встреча с клиентом (B1)",
+              "pl": "Spotkanie z klientem (B1)",
+              "en": "Client meeting (B1)"
+            },
+            "activities": [
+              {
+                "activity_id": "b1-client-meeting-reading",
+                "source_id": "b1-client-meeting-reading",
+                "kind": "lesson",
+                "title": {
+                  "ru": "Ключевая фраза: Встреча с клиентом (B1)",
+                  "pl": "Kluczowy zwrot: Spotkanie z klientem (B1)",
+                  "en": "Key phrase: Client meeting (B1)"
+                },
+                "mode": "quiz"
+              },
+              {
+                "activity_id": "b1-client-meeting-listening",
+                "source_id": "b1-client-meeting-listening",
+                "kind": "listening_gap",
+                "title": {
+                  "ru": "Аудирование: впиши слово",
+                  "pl": "Słuchanie: wpisz słowo",
+                  "en": "Listening: type the word"
+                },
+                "lesson_id": "b1-client-meeting-reading",
+                "audio": {
+                  "normal": "polskiflow/audio/italian/b1/b1-client-meeting-normal.mp3",
+                  "slow": "polskiflow/audio/italian/b1/b1-client-meeting-slow.mp3"
+                }
+              },
+              {
+                "activity_id": "b1-client-meeting-phrase",
+                "source_id": "b1-client-meeting-phrase",
+                "kind": "phrase_builder",
+                "title": {
+                  "ru": "Собери фразу",
+                  "pl": "Ułóż zdanie",
+                  "en": "Build the sentence"
+                },
+                "lesson_id": "b1-client-meeting-reading"
+              },
+              {
+                "activity_id": "b1-client-meeting-writing",
+                "source_id": "b1-client-meeting-writing",
+                "kind": "lesson",
+                "title": {
+                  "ru": "Письменный ответ",
+                  "pl": "Odpowiedź pisemna",
+                  "en": "Written response"
+                },
+                "mode": "quiz"
+              },
+              {
+                "activity_id": "b1-client-meeting-dialogue",
+                "source_id": "b1-client-meeting-dialogue",
+                "kind": "roleplay",
+                "title": {
+                  "ru": "Мини-диалог",
+                  "pl": "Mini-dialog",
+                  "en": "Mini dialogue"
+                },
+                "lesson_id": "b1-client-meeting-reading"
+              }
+            ],
+            "goal": {
+              "ru": "Согласовать ожидания клиента и следующие шаги.",
+              "pl": "Ustalić oczekiwania klienta i kolejne kroki.",
+              "en": "Align on client expectations and next steps."
+            }
           }
         ]
       },
@@ -5146,6 +5368,80 @@
                 "lesson_id": "b2-media-literacy-reading"
               }
             ]
+          },
+          {
+            "id": "b2-sustainable-cities",
+            "title": {
+              "ru": "Устойчивые города (B2)",
+              "pl": "Zrównoważone miasta (B2)",
+              "en": "Sustainable cities (B2)"
+            },
+            "activities": [
+              {
+                "activity_id": "b2-sustainable-cities-reading",
+                "source_id": "b2-sustainable-cities-reading",
+                "kind": "lesson",
+                "title": {
+                  "ru": "Ключевая фраза: Устойчивые города (B2)",
+                  "pl": "Kluczowy zwrot: Zrównoważone miasta (B2)",
+                  "en": "Key phrase: Sustainable cities (B2)"
+                },
+                "mode": "quiz"
+              },
+              {
+                "activity_id": "b2-sustainable-cities-listening",
+                "source_id": "b2-sustainable-cities-listening",
+                "kind": "listening_gap",
+                "title": {
+                  "ru": "Аудирование: впиши слово",
+                  "pl": "Słuchanie: wpisz słowo",
+                  "en": "Listening: type the word"
+                },
+                "lesson_id": "b2-sustainable-cities-reading",
+                "audio": {
+                  "normal": "polskiflow/audio/italian/b2/b2-sustainable-cities-normal.mp3",
+                  "slow": "polskiflow/audio/italian/b2/b2-sustainable-cities-slow.mp3"
+                }
+              },
+              {
+                "activity_id": "b2-sustainable-cities-phrase",
+                "source_id": "b2-sustainable-cities-phrase",
+                "kind": "phrase_builder",
+                "title": {
+                  "ru": "Собери фразу",
+                  "pl": "Ułóż zdanie",
+                  "en": "Build the sentence"
+                },
+                "lesson_id": "b2-sustainable-cities-reading"
+              },
+              {
+                "activity_id": "b2-sustainable-cities-writing",
+                "source_id": "b2-sustainable-cities-writing",
+                "kind": "lesson",
+                "title": {
+                  "ru": "Письменный ответ",
+                  "pl": "Odpowiedź pisemna",
+                  "en": "Written response"
+                },
+                "mode": "quiz"
+              },
+              {
+                "activity_id": "b2-sustainable-cities-dialogue",
+                "source_id": "b2-sustainable-cities-dialogue",
+                "kind": "roleplay",
+                "title": {
+                  "ru": "Мини-диалог",
+                  "pl": "Mini-dialog",
+                  "en": "Mini dialogue"
+                },
+                "lesson_id": "b2-sustainable-cities-reading"
+              }
+            ],
+            "goal": {
+              "ru": "Обсудить зелёные зоны и сокращение трафика в мегаполисе.",
+              "pl": "Omówić tereny zielone i ograniczanie ruchu w mieście.",
+              "en": "Discuss green spaces and urban traffic reduction."
+            }
           }
         ]
       }
@@ -5616,6 +5912,78 @@
         "ru": "«Verificare la fonte originale» — проверить первоисточник.",
         "pl": "«Verificare la fonte» znaczy sprawdzić źródło.",
         "en": "“Verificare la fonte” means verify the source."
+      }
+    },
+    "a2-grocery-market-reading": {
+      "prompt": {
+        "ru": "Как попросить взвесить килограмм помидоров?",
+        "pl": "Jak poprosić o kilogram pomidorów?",
+        "en": "How do you ask for a kilo of tomatoes?"
+      },
+      "options": [
+        "Mi dà un chilo di pomodori maturi, per favore?",
+        "Voglio pomodoro grande.",
+        "Quanto costa tutto mercato?"
+      ],
+      "correct_index": 0,
+      "explanation": {
+        "ru": "«Mi dà un chilo di...» — естественная форма на рынке.",
+        "pl": "«Mi dà un chilo di...» to naturalny zwrot na targu.",
+        "en": "“Mi dà un chilo di...” is natural at a market."
+      }
+    },
+    "a2-post-package-reading": {
+      "prompt": {
+        "ru": "Как спросить, когда доставят посылку?",
+        "pl": "Jak zapytać, kiedy dotrze paczka?",
+        "en": "How do you ask when the parcel will arrive?"
+      },
+      "options": [
+        "Quando arriverà il pacco a destinazione?",
+        "Dove sta pacco adesso?",
+        "Quanto pesa lettera?"
+      ],
+      "correct_index": 0,
+      "explanation": {
+        "ru": "«Quando arriverà...» — вежливый вопрос в будущем времени.",
+        "pl": "«Quando arriverà...» to uprzejme pytanie w czasie przyszłym.",
+        "en": "“Quando arriverà...” uses the simple future politely."
+      }
+    },
+    "b1-client-meeting-reading": {
+      "prompt": {
+        "ru": "Как вежливо предложить подвести итоги встречи?",
+        "pl": "Jak uprzejmie zaproponować podsumowanie spotkania?",
+        "en": "How do you politely suggest summarizing the meeting?"
+      },
+      "options": [
+        "Riassumiamo i prossimi passi prima di chiudere.",
+        "Finiamo tutto subito.",
+        "Non serve parlare ancora."
+      ],
+      "correct_index": 0,
+      "explanation": {
+        "ru": "«Riassumiamo i prossimi passi» — деловой стандарт.",
+        "pl": "«Riassumiamo i prossimi passi» to profesjonalny zwrot.",
+        "en": "“Riassumiamo i prossimi passi” is standard business Italian."
+      }
+    },
+    "b2-sustainable-cities-reading": {
+      "prompt": {
+        "ru": "Как аргументировать расширение пешеходных зон?",
+        "pl": "Jak uargumentować rozszerzenie stref pieszych?",
+        "en": "How do you argue for expanding pedestrian zones?"
+      },
+      "options": [
+        "Le zone pedonali migliorano la qualità dell’aria e il commercio locale.",
+        "Le auto devono entrare ovunque.",
+        "Nessuno cammina in centro."
+      ],
+      "correct_index": 0,
+      "explanation": {
+        "ru": "«Migliorano la qualità dell’aria» — точная публицистическая формула.",
+        "pl": "«Migliorano la qualità dell’aria» to trafny argument.",
+        "en": "“Migliorano la qualità dell’aria” is clear civic phrasing."
       }
     }
   },
@@ -9840,6 +10208,166 @@
         "pl": "Na przykład: Bisogna verificare le fonti.",
         "en": "For example: Bisogna verificare le fonti."
       }
+    },
+    "a2-grocery-market-listening": {
+      "prompt": {
+        "ru": "Послушай и впиши пропущенное слово.",
+        "pl": "Posłuchaj i wpisz brakujące słowo.",
+        "en": "Listen and type the missing word."
+      },
+      "gap": [
+        "Vorrei due etti di ",
+        " stagionato."
+      ],
+      "answers": [
+        "formaggio"
+      ],
+      "retry": {
+        "ru": "Попробуй медленную запись.",
+        "pl": "Spróbuj wolniejszego nagrania.",
+        "en": "Try the slower recording."
+      },
+      "explanation": {
+        "ru": "Vorrei due etti di formaggio stagionato.",
+        "pl": "Vorrei due etti di formaggio stagionato.",
+        "en": "Vorrei due etti di formaggio stagionato."
+      }
+    },
+    "a2-grocery-market-writing": {
+      "prompt": {
+        "ru": "Напиши по-итальянски: «Сколько стоят эти яблоки?»",
+        "pl": "Napisz po włosku: «Ile kosztują te jabłka?»",
+        "en": "Write in Italian: “How much are these apples?”"
+      },
+      "answers": [
+        "Quanto costano queste mele?",
+        "Quanto vengono queste mele?"
+      ],
+      "explanation": {
+        "ru": "Например: Quanto costano queste mele?",
+        "pl": "Na przykład: Quanto costano queste mele?",
+        "en": "For example: Quanto costano queste mele?"
+      }
+    },
+    "a2-post-package-listening": {
+      "prompt": {
+        "ru": "Послушай и впиши пропущенное слово.",
+        "pl": "Posłuchaj i wpisz brakujące słowo.",
+        "en": "Listen and type the missing word."
+      },
+      "gap": [
+        "Vorrei ",
+        " questo pacco con tracciamento."
+      ],
+      "answers": [
+        "spedire"
+      ],
+      "retry": {
+        "ru": "Попробуй медленную запись.",
+        "pl": "Spróbuj wolniejszego nagrania.",
+        "en": "Try the slower recording."
+      },
+      "explanation": {
+        "ru": "Vorrei spedire questo pacco con tracciamento.",
+        "pl": "Vorrei spedire questo pacco con tracciamento.",
+        "en": "Vorrei spedire questo pacco con tracciamento."
+      }
+    },
+    "a2-post-package-writing": {
+      "prompt": {
+        "ru": "Напиши по-итальянски: «Вот адрес получателя».",
+        "pl": "Napisz po włosku: «Oto adres odbiorcy».",
+        "en": "Write in Italian: “Here is the recipient’s address.”"
+      },
+      "answers": [
+        "Ecco l'indirizzo del destinatario.",
+        "Ecco l’indirizzo del destinatario."
+      ],
+      "explanation": {
+        "ru": "Например: Ecco l'indirizzo del destinatario.",
+        "pl": "Na przykład: Ecco l'indirizzo del destinatario.",
+        "en": "For example: Ecco l'indirizzo del destinatario."
+      }
+    },
+    "b1-client-meeting-listening": {
+      "prompt": {
+        "ru": "Послушай и впиши пропущенное слово.",
+        "pl": "Posłuchaj i wpisz brakujące słowo.",
+        "en": "Listen and type the missing word."
+      },
+      "gap": [
+        "Confermiamo gli ",
+        " prima di iniziare la fase due."
+      ],
+      "answers": [
+        "obiettivi"
+      ],
+      "retry": {
+        "ru": "Попробуй медленную запись.",
+        "pl": "Spróbuj wolniejszego nagrania.",
+        "en": "Try the slower recording."
+      },
+      "explanation": {
+        "ru": "Confermiamo gli obiettivi prima di iniziare la fase due.",
+        "pl": "Confermiamo gli obiettivi prima di iniziare la fase due.",
+        "en": "Confermiamo gli obiettivi prima di iniziare la fase due."
+      }
+    },
+    "b1-client-meeting-writing": {
+      "prompt": {
+        "ru": "Напиши по-итальянски: «Мы готовы ответить на ваши вопросы».",
+        "pl": "Napisz po włosku: «Jesteśmy gotowi odpowiedzieć na Państwa pytania».",
+        "en": "Write in Italian: “We are ready to answer your questions.”"
+      },
+      "answers": [
+        "Siamo pronti a rispondere alle vostre domande.",
+        "Siamo pronti a rispondere alle Sue domande."
+      ],
+      "explanation": {
+        "ru": "Например: Siamo pronti a rispondere alle vostre domande.",
+        "pl": "Na przykład: Siamo pronti a rispondere alle vostre domande.",
+        "en": "For example: Siamo pronti a rispondere alle vostre domande."
+      }
+    },
+    "b2-sustainable-cities-listening": {
+      "prompt": {
+        "ru": "Послушай и впиши пропущенное слово.",
+        "pl": "Posłuchaj i wpisz brakujące słowo.",
+        "en": "Listen and type the missing word."
+      },
+      "gap": [
+        "Le piste ciclabili sicure riducono il ",
+        " privato."
+      ],
+      "answers": [
+        "traffico"
+      ],
+      "retry": {
+        "ru": "Попробуй медленную запись.",
+        "pl": "Spróbuj wolniejszego nagrania.",
+        "en": "Try the slower recording."
+      },
+      "explanation": {
+        "ru": "Le piste ciclabili sicure riducono il traffico privato.",
+        "pl": "Le piste ciclabili sicure riducono il traffico privato.",
+        "en": "Le piste ciclabili sicure riducono il traffico privato."
+      }
+    },
+    "b2-sustainable-cities-writing": {
+      "prompt": {
+        "ru": "Напиши по-итальянски: «Городам нужно больше парков и деревьев».",
+        "pl": "Napisz po włosku: «Miasta potrzebują więcej parków i drzew».",
+        "en": "Write in Italian: “Cities need more parks and trees.”"
+      },
+      "answers": [
+        "Le città hanno bisogno di più parchi e alberi.",
+        "Alle città servono più parchi e alberi."
+      ],
+      "explanation": {
+        "ru": "Например: Le città hanno bisogno di più parchi e alberi.",
+        "pl": "Na przykład: Le città hanno bisogno di più parchi e alberi.",
+        "en": "For example: Le città hanno bisogno di più parchi e alberi."
+      }
     }
   },
   "web_order": {
@@ -11813,6 +12341,114 @@
         "ru": "Начни с: Cerchiamo sempre",
         "pl": "Zacznij od: Cerchiamo sempre",
         "en": "Start with: Cerchiamo sempre"
+      },
+      "explanation": {
+        "ru": "Верный порядок слов.",
+        "pl": "Poprawny szyk zdania.",
+        "en": "Correct word order."
+      }
+    },
+    "a2-grocery-market-phrase": {
+      "prompt": {
+        "ru": "Собери фразу по порядку.",
+        "pl": "Ułóż zdanie po kolei.",
+        "en": "Put the sentence in order."
+      },
+      "parts": [
+        "di pane",
+        "Prendo anche",
+        "fresco."
+      ],
+      "order": [
+        1,
+        0,
+        2
+      ],
+      "retry": {
+        "ru": "Начни с: Prendo anche",
+        "pl": "Zacznij od: Prendo anche",
+        "en": "Start with: Prendo anche"
+      },
+      "explanation": {
+        "ru": "Верный порядок слов.",
+        "pl": "Poprawny szyk zdania.",
+        "en": "Correct word order."
+      }
+    },
+    "a2-post-package-phrase": {
+      "prompt": {
+        "ru": "Собери фразу по порядку.",
+        "pl": "Ułóż zdanie po kolei.",
+        "en": "Put the sentence in order."
+      },
+      "parts": [
+        "il codice",
+        "Mi può dare",
+        "di spedizione?"
+      ],
+      "order": [
+        1,
+        0,
+        2
+      ],
+      "retry": {
+        "ru": "Начни с: Mi può dare",
+        "pl": "Zacznij od: Mi può dare",
+        "en": "Start with: Mi può dare"
+      },
+      "explanation": {
+        "ru": "Верный порядок слов.",
+        "pl": "Poprawny szyk zdania.",
+        "en": "Correct word order."
+      }
+    },
+    "b1-client-meeting-phrase": {
+      "prompt": {
+        "ru": "Собери фразу по порядку.",
+        "pl": "Ułóż zdanie po kolei.",
+        "en": "Put the sentence in order."
+      },
+      "parts": [
+        "il riepilogo",
+        "Le invierò",
+        "entro domani."
+      ],
+      "order": [
+        1,
+        0,
+        2
+      ],
+      "retry": {
+        "ru": "Начни с: Le invierò",
+        "pl": "Zacznij od: Le invierò",
+        "en": "Start with: Le invierò"
+      },
+      "explanation": {
+        "ru": "Верный порядок слов.",
+        "pl": "Poprawny szyk zdania.",
+        "en": "Correct word order."
+      }
+    },
+    "b2-sustainable-cities-phrase": {
+      "prompt": {
+        "ru": "Собери фразу по порядку.",
+        "pl": "Ułóż zdanie po kolei.",
+        "en": "Put the sentence in order."
+      },
+      "parts": [
+        "il trasporto pubblico",
+        "Occorre potenziare",
+        "nelle periferie."
+      ],
+      "order": [
+        1,
+        0,
+        2
+      ],
+      "retry": {
+        "ru": "Начни с: Occorre potenziare",
+        "pl": "Zacznij od: Occorre potenziare",
+        "en": "Start with: Occorre potenziare"
       },
       "explanation": {
         "ru": "Верный порядок слов.",
@@ -16248,6 +16884,234 @@
           "ru": "Попробуй: Prima di condividere una notizia conviene verificare la fonte originale. -> I titoli sensazionalistici spesso distorcono il contesto.",
           "pl": "Spróbuj: Prima di condividere una notizia conviene verificare la fonte originale. -> I titoli sensazionalistici spesso distorcono il contesto.",
           "en": "Try: Prima di condividere una notizia conviene verificare la fonte originale. -> I titoli sensazionalistici spesso distorcono il contesto."
+        },
+        "success": {
+          "ru": "Отличный диалог!",
+          "pl": "Świetny dialog!",
+          "en": "Great dialogue!"
+        }
+      }
+    },
+    "a2-grocery-market-dialogue": {
+      "prompt": {
+        "ru": "Выбери подходящие реплики в диалоге.",
+        "pl": "Wybierz odpowiednie odpowiedzi w dialogu.",
+        "en": "Choose the right replies in the dialogue."
+      },
+      "nodes": {
+        "start": {
+          "line": "Buongiorno! Cosa Le preparo oggi?",
+          "choices": [
+            {
+              "label": "Mi dà un chilo di pomodori maturi, per favore?",
+              "target": "followup"
+            },
+            {
+              "label": "Arrivederci.",
+              "target": "miss"
+            }
+          ]
+        },
+        "followup": {
+          "line": "Subito! Altro?",
+          "choices": [
+            {
+              "label": "Prendo anche di pane fresco.",
+              "target": "done"
+            },
+            {
+              "label": "No, niente.",
+              "target": "miss"
+            }
+          ]
+        },
+        "miss": {
+          "line": "Mi scusi, può ripetere?",
+          "choices": [],
+          "result": "miss"
+        },
+        "done": {
+          "line": "Ecco a Lei, buona giornata!",
+          "choices": [],
+          "result": "success"
+        }
+      },
+      "results": {
+        "miss": {
+          "ru": "Попробуй: Mi dà un chilo di pomodori maturi, per favore? -> Prendo anche di pane fresco.",
+          "pl": "Spróbuj: Mi dà un chilo di pomodori maturi, per favore? -> Prendo anche di pane fresco.",
+          "en": "Try: Mi dà un chilo di pomodori maturi, per favore? -> Prendo anche di pane fresco."
+        },
+        "success": {
+          "ru": "Отличный диалог!",
+          "pl": "Świetny dialog!",
+          "en": "Great dialogue!"
+        }
+      }
+    },
+    "a2-post-package-dialogue": {
+      "prompt": {
+        "ru": "Выбери подходящие реплики в диалоге.",
+        "pl": "Wybierz odpowiednie odpowiedzi w dialogu.",
+        "en": "Choose the right replies in the dialogue."
+      },
+      "nodes": {
+        "start": {
+          "line": "Buongiorno, invia una lettera o un pacco?",
+          "choices": [
+            {
+              "label": "Quando arriverà il pacco a destinazione?",
+              "target": "followup"
+            },
+            {
+              "label": "Ciao.",
+              "target": "miss"
+            }
+          ]
+        },
+        "followup": {
+          "line": "In tre giorni lavorativi con corriere espresso.",
+          "choices": [
+            {
+              "label": "Mi può dare il codice di spedizione?",
+              "target": "done"
+            },
+            {
+              "label": "Non importa.",
+              "target": "miss"
+            }
+          ]
+        },
+        "miss": {
+          "line": "Può ripetere, per favore?",
+          "choices": [],
+          "result": "miss"
+        },
+        "done": {
+          "line": "Certamente, è stampato sulla ricevuta.",
+          "choices": [],
+          "result": "success"
+        }
+      },
+      "results": {
+        "miss": {
+          "ru": "Попробуй: Quando arriverà il pacco a destinazione? -> Mi può dare il codice di spedizione?",
+          "pl": "Spróbuj: Quando arriverà il pacco a destinazione? -> Mi può dare il codice di spedizione?",
+          "en": "Try: Quando arriverà il pacco a destinazione? -> Mi può dare il codice di spedizione?"
+        },
+        "success": {
+          "ru": "Отличный диалог!",
+          "pl": "Świetny dialog!",
+          "en": "Great dialogue!"
+        }
+      }
+    },
+    "b1-client-meeting-dialogue": {
+      "prompt": {
+        "ru": "Выбери подходящие реплики в диалоге.",
+        "pl": "Wybierz odpowiednie odpowiedzi w dialogu.",
+        "en": "Choose the right replies in the dialogue."
+      },
+      "nodes": {
+        "start": {
+          "line": "Abbiamo coperto tutti i punti dell’agenda?",
+          "choices": [
+            {
+              "label": "Riassumiamo i prossimi passi prima di chiudere.",
+              "target": "followup"
+            },
+            {
+              "label": "No, basta.",
+              "target": "miss"
+            }
+          ]
+        },
+        "followup": {
+          "line": "Ottimo, quando riceveremo il verbale?",
+          "choices": [
+            {
+              "label": "Le invierò il riepilogo entro domani.",
+              "target": "done"
+            },
+            {
+              "label": "Forse mai.",
+              "target": "miss"
+            }
+          ]
+        },
+        "miss": {
+          "line": "Può chiarire questo punto?",
+          "choices": [],
+          "result": "miss"
+        },
+        "done": {
+          "line": "Perfetto, grazie per la collaborazione!",
+          "choices": [],
+          "result": "success"
+        }
+      },
+      "results": {
+        "miss": {
+          "ru": "Попробуй: Riassumiamo i prossimi passi prima di chiudere. -> Le invierò il riepilogo entro domani.",
+          "pl": "Spróbuj: Riassumiamo i prossimi passi prima di chiudere. -> Le invierò il riepilogo entro domani.",
+          "en": "Try: Riassumiamo i prossimi passi prima di chiudere. -> Le invierò il riepilogo entro domani."
+        },
+        "success": {
+          "ru": "Отличный диалог!",
+          "pl": "Świetny dialog!",
+          "en": "Great dialogue!"
+        }
+      }
+    },
+    "b2-sustainable-cities-dialogue": {
+      "prompt": {
+        "ru": "Выбери подходящие реплики в диалоге.",
+        "pl": "Wybierz odpowiednie odpowiedzi w dialogu.",
+        "en": "Choose the right replies in the dialogue."
+      },
+      "nodes": {
+        "start": {
+          "line": "Qual è il beneficio principale del centro senza auto?",
+          "choices": [
+            {
+              "label": "Le zone pedonali migliorano la qualità dell’aria e il commercio locale.",
+              "target": "followup"
+            },
+            {
+              "label": "Non cambia nulla.",
+              "target": "miss"
+            }
+          ]
+        },
+        "followup": {
+          "line": "E come si muoveranno i pendolari?",
+          "choices": [
+            {
+              "label": "Occorre potenziare il trasporto pubblico nelle periferie.",
+              "target": "done"
+            },
+            {
+              "label": "Non lo so.",
+              "target": "miss"
+            }
+          ]
+        },
+        "miss": {
+          "line": "Può motivare la Sua proposta?",
+          "choices": [],
+          "result": "miss"
+        },
+        "done": {
+          "line": "Ottima visione di lungo periodo!",
+          "choices": [],
+          "result": "success"
+        }
+      },
+      "results": {
+        "miss": {
+          "ru": "Попробуй: Le zone pedonali migliorano la qualità dell’aria e il commercio locale. -> Occorre potenziare il trasporto pubblico nelle periferie.",
+          "pl": "Spróbuj: Le zone pedonali migliorano la qualità dell’aria e il commercio locale. -> Occorre potenziare il trasporto pubblico nelle periferie.",
+          "en": "Try: Le zone pedonali migliorano la qualità dell’aria e il commercio locale. -> Occorre potenziare il trasporto pubblico nelle periferie."
         },
         "success": {
           "ru": "Отличный диалог!",

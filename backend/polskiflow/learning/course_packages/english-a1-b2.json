@@ -1108,6 +1108,80 @@
               "pl": "Podać datę, urodziny i zapisać numer telefonu.",
               "en": "Say dates, birthdays, and write down phone numbers."
             }
+          },
+          {
+            "id": "en-a1-weather-seasons",
+            "title": {
+              "ru": "Погода и времена года (A1)",
+              "pl": "Pogoda i pory roku (A1)",
+              "en": "Weather and seasons (A1)"
+            },
+            "activities": [
+              {
+                "activity_id": "en-a1-weather-seasons-reading",
+                "source_id": "en-a1-weather-seasons-reading",
+                "kind": "lesson",
+                "title": {
+                  "ru": "Ключевая фраза: Погода и времена года (A1)",
+                  "pl": "Kluczowy zwrot: Pogoda i pory roku (A1)",
+                  "en": "Key phrase: Weather and seasons (A1)"
+                },
+                "mode": "quiz"
+              },
+              {
+                "activity_id": "en-a1-weather-seasons-listening",
+                "source_id": "en-a1-weather-seasons-listening",
+                "kind": "listening_gap",
+                "title": {
+                  "ru": "Аудирование: впиши слово",
+                  "pl": "Słuchanie: wpisz słowo",
+                  "en": "Listening: type the word"
+                },
+                "lesson_id": "en-a1-weather-seasons-reading",
+                "audio": {
+                  "normal": "polskiflow/audio/english/a1/en-a1-weather-seasons-normal.mp3",
+                  "slow": "polskiflow/audio/english/a1/en-a1-weather-seasons-slow.mp3"
+                }
+              },
+              {
+                "activity_id": "en-a1-weather-seasons-phrase",
+                "source_id": "en-a1-weather-seasons-phrase",
+                "kind": "phrase_builder",
+                "title": {
+                  "ru": "Собери фразу",
+                  "pl": "Ułóż zdanie",
+                  "en": "Build the sentence"
+                },
+                "lesson_id": "en-a1-weather-seasons-reading"
+              },
+              {
+                "activity_id": "en-a1-weather-seasons-writing",
+                "source_id": "en-a1-weather-seasons-writing",
+                "kind": "lesson",
+                "title": {
+                  "ru": "Письменный ответ",
+                  "pl": "Odpowiedź pisemna",
+                  "en": "Written response"
+                },
+                "mode": "quiz"
+              },
+              {
+                "activity_id": "en-a1-weather-seasons-dialogue",
+                "source_id": "en-a1-weather-seasons-dialogue",
+                "kind": "roleplay",
+                "title": {
+                  "ru": "Мини-диалог",
+                  "pl": "Mini-dialog",
+                  "en": "Mini dialogue"
+                },
+                "lesson_id": "en-a1-weather-seasons-reading"
+              }
+            ],
+            "goal": {
+              "ru": "Спросить о погоде и сказать, что надеть.",
+              "pl": "Zapytać o pogodę i powiedzieć, co założyć.",
+              "en": "Ask about the weather and say what to wear."
+            }
           }
         ]
       },
@@ -2204,6 +2278,80 @@
               "ru": "Записаться на тренировку, обсудить пробежку и абонемент.",
               "pl": "Zapisać się na trening i omówić aktywność.",
               "en": "Book a training session and talk about fitness."
+            }
+          },
+          {
+            "id": "en-a2-home-chores",
+            "title": {
+              "ru": "Домашние дела (A2)",
+              "pl": "Obowiązki domowe (A2)",
+              "en": "Home chores (A2)"
+            },
+            "activities": [
+              {
+                "activity_id": "en-a2-home-chores-reading",
+                "source_id": "en-a2-home-chores-reading",
+                "kind": "lesson",
+                "title": {
+                  "ru": "Ключевая фраза: Домашние дела (A2)",
+                  "pl": "Kluczowy zwrot: Obowiązki domowe (A2)",
+                  "en": "Key phrase: Home chores (A2)"
+                },
+                "mode": "quiz"
+              },
+              {
+                "activity_id": "en-a2-home-chores-listening",
+                "source_id": "en-a2-home-chores-listening",
+                "kind": "listening_gap",
+                "title": {
+                  "ru": "Аудирование: впиши слово",
+                  "pl": "Słuchanie: wpisz słowo",
+                  "en": "Listening: type the word"
+                },
+                "lesson_id": "en-a2-home-chores-reading",
+                "audio": {
+                  "normal": "polskiflow/audio/english/a2/en-a2-home-chores-normal.mp3",
+                  "slow": "polskiflow/audio/english/a2/en-a2-home-chores-slow.mp3"
+                }
+              },
+              {
+                "activity_id": "en-a2-home-chores-phrase",
+                "source_id": "en-a2-home-chores-phrase",
+                "kind": "phrase_builder",
+                "title": {
+                  "ru": "Собери фразу",
+                  "pl": "Ułóż zdanie",
+                  "en": "Build the sentence"
+                },
+                "lesson_id": "en-a2-home-chores-reading"
+              },
+              {
+                "activity_id": "en-a2-home-chores-writing",
+                "source_id": "en-a2-home-chores-writing",
+                "kind": "lesson",
+                "title": {
+                  "ru": "Письменный ответ",
+                  "pl": "Odpowiedź pisemna",
+                  "en": "Written response"
+                },
+                "mode": "quiz"
+              },
+              {
+                "activity_id": "en-a2-home-chores-dialogue",
+                "source_id": "en-a2-home-chores-dialogue",
+                "kind": "roleplay",
+                "title": {
+                  "ru": "Мини-диалог",
+                  "pl": "Mini-dialog",
+                  "en": "Mini dialogue"
+                },
+                "lesson_id": "en-a2-home-chores-reading"
+              }
+            ],
+            "goal": {
+              "ru": "Распределить обязанности по дому на неделю.",
+              "pl": "Podzielić obowiązki domowe na tydzień.",
+              "en": "Share household chores for the week."
             }
           }
         ]
@@ -3302,6 +3450,80 @@
               "pl": "Omówić segregację odpadów i oszczędzanie energii.",
               "en": "Discuss recycling, energy saving, and green commuting."
             }
+          },
+          {
+            "id": "en-b1-travel-plans",
+            "title": {
+              "ru": "Планирование поездки (B1)",
+              "pl": "Planowanie podróży (B1)",
+              "en": "Travel planning (B1)"
+            },
+            "activities": [
+              {
+                "activity_id": "en-b1-travel-plans-reading",
+                "source_id": "en-b1-travel-plans-reading",
+                "kind": "lesson",
+                "title": {
+                  "ru": "Ключевая фраза: Планирование поездки (B1)",
+                  "pl": "Kluczowy zwrot: Planowanie podróży (B1)",
+                  "en": "Key phrase: Travel planning (B1)"
+                },
+                "mode": "quiz"
+              },
+              {
+                "activity_id": "en-b1-travel-plans-listening",
+                "source_id": "en-b1-travel-plans-listening",
+                "kind": "listening_gap",
+                "title": {
+                  "ru": "Аудирование: впиши слово",
+                  "pl": "Słuchanie: wpisz słowo",
+                  "en": "Listening: type the word"
+                },
+                "lesson_id": "en-b1-travel-plans-reading",
+                "audio": {
+                  "normal": "polskiflow/audio/english/b1/en-b1-travel-plans-normal.mp3",
+                  "slow": "polskiflow/audio/english/b1/en-b1-travel-plans-slow.mp3"
+                }
+              },
+              {
+                "activity_id": "en-b1-travel-plans-phrase",
+                "source_id": "en-b1-travel-plans-phrase",
+                "kind": "phrase_builder",
+                "title": {
+                  "ru": "Собери фразу",
+                  "pl": "Ułóż zdanie",
+                  "en": "Build the sentence"
+                },
+                "lesson_id": "en-b1-travel-plans-reading"
+              },
+              {
+                "activity_id": "en-b1-travel-plans-writing",
+                "source_id": "en-b1-travel-plans-writing",
+                "kind": "lesson",
+                "title": {
+                  "ru": "Письменный ответ",
+                  "pl": "Odpowiedź pisemna",
+                  "en": "Written response"
+                },
+                "mode": "quiz"
+              },
+              {
+                "activity_id": "en-b1-travel-plans-dialogue",
+                "source_id": "en-b1-travel-plans-dialogue",
+                "kind": "roleplay",
+                "title": {
+                  "ru": "Мини-диалог",
+                  "pl": "Mini-dialog",
+                  "en": "Mini dialogue"
+                },
+                "lesson_id": "en-b1-travel-plans-reading"
+              }
+            ],
+            "goal": {
+              "ru": "Согласовать маршрут, пересадку и бронь отеля.",
+              "pl": "Ustalić trasę, przesiadkę i rezerwację hotelu.",
+              "en": "Coordinate route, connections, and hotel booking."
+            }
           }
         ]
       },
@@ -4399,6 +4621,80 @@
               "pl": "Sformułować zasady przejrzystości i kontroli ryzyka.",
               "en": "Frame transparency rules, accountability, and risk oversight."
             }
+          },
+          {
+            "id": "en-b2-cloud-security",
+            "title": {
+              "ru": "Облачная безопасность (B2)",
+              "pl": "Bezpieczeństwo w chmurze (B2)",
+              "en": "Cloud security (B2)"
+            },
+            "activities": [
+              {
+                "activity_id": "en-b2-cloud-security-reading",
+                "source_id": "en-b2-cloud-security-reading",
+                "kind": "lesson",
+                "title": {
+                  "ru": "Ключевая фраза: Облачная безопасность (B2)",
+                  "pl": "Kluczowy zwrot: Bezpieczeństwo w chmurze (B2)",
+                  "en": "Key phrase: Cloud security (B2)"
+                },
+                "mode": "quiz"
+              },
+              {
+                "activity_id": "en-b2-cloud-security-listening",
+                "source_id": "en-b2-cloud-security-listening",
+                "kind": "listening_gap",
+                "title": {
+                  "ru": "Аудирование: впиши слово",
+                  "pl": "Słuchanie: wpisz słowo",
+                  "en": "Listening: type the word"
+                },
+                "lesson_id": "en-b2-cloud-security-reading",
+                "audio": {
+                  "normal": "polskiflow/audio/english/b2/en-b2-cloud-security-normal.mp3",
+                  "slow": "polskiflow/audio/english/b2/en-b2-cloud-security-slow.mp3"
+                }
+              },
+              {
+                "activity_id": "en-b2-cloud-security-phrase",
+                "source_id": "en-b2-cloud-security-phrase",
+                "kind": "phrase_builder",
+                "title": {
+                  "ru": "Собери фразу",
+                  "pl": "Ułóż zdanie",
+                  "en": "Build the sentence"
+                },
+                "lesson_id": "en-b2-cloud-security-reading"
+              },
+              {
+                "activity_id": "en-b2-cloud-security-writing",
+                "source_id": "en-b2-cloud-security-writing",
+                "kind": "lesson",
+                "title": {
+                  "ru": "Письменный ответ",
+                  "pl": "Odpowiedź pisemna",
+                  "en": "Written response"
+                },
+                "mode": "quiz"
+              },
+              {
+                "activity_id": "en-b2-cloud-security-dialogue",
+                "source_id": "en-b2-cloud-security-dialogue",
+                "kind": "roleplay",
+                "title": {
+                  "ru": "Мини-диалог",
+                  "pl": "Mini-dialog",
+                  "en": "Mini dialogue"
+                },
+                "lesson_id": "en-b2-cloud-security-reading"
+              }
+            ],
+            "goal": {
+              "ru": "Обсудить шифрование данных и управление доступом.",
+              "pl": "Omówić szyfrowanie danych i kontrolę dostępu.",
+              "en": "Discuss data encryption and access control."
+            }
           }
         ]
       }
@@ -5141,6 +5437,78 @@
         "ru": "«Ensure accountability» — обеспечивать подотчётность.",
         "pl": "«Ensure accountability» oznacza zapewniać rozliczalność.",
         "en": "“Ensure accountability” is formal governance phrasing."
+      }
+    },
+    "en-a1-weather-seasons-reading": {
+      "prompt": {
+        "ru": "Как спросить о погоде на улице?",
+        "pl": "Jak zapytać o pogodę na zewnątrz?",
+        "en": "How do you ask about the weather outside?"
+      },
+      "options": [
+        "What is the weather like today?",
+        "Where is the weather?",
+        "How many weather is it?"
+      ],
+      "correct_index": 0,
+      "explanation": {
+        "ru": "«What is the weather like?» — стандартный вопрос о погоде.",
+        "pl": "«What is the weather like?» to standardowe pytanie o pogodę.",
+        "en": "“What is the weather like?” is the standard question."
+      }
+    },
+    "en-a2-home-chores-reading": {
+      "prompt": {
+        "ru": "Как вежливо попросить вынести мусор?",
+        "pl": "Jak uprzejmie poprosić o wyniesienie śmieci?",
+        "en": "How do you politely ask someone to take out the rubbish?"
+      },
+      "options": [
+        "Could you take out the rubbish tonight?",
+        "Take rubbish now.",
+        "You must rubbish tonight."
+      ],
+      "correct_index": 0,
+      "explanation": {
+        "ru": "«Could you take out...» — вежливая просьба.",
+        "pl": "«Could you take out...» to uprzejma prośba.",
+        "en": "“Could you take out...” is polite."
+      }
+    },
+    "en-b1-travel-plans-reading": {
+      "prompt": {
+        "ru": "Как уточнить условия отмены брони?",
+        "pl": "Jak dopytać o warunki anulowania rezerwacji?",
+        "en": "How do you ask about cancellation terms?"
+      },
+      "options": [
+        "Does this booking include free cancellation?",
+        "Cancel hotel now please.",
+        "Where is free hotel?"
+      ],
+      "correct_index": 0,
+      "explanation": {
+        "ru": "«Does this booking include free cancellation?» — точный вопрос.",
+        "pl": "«Does this booking include free cancellation?» to precyzyjne pytanie.",
+        "en": "“Does this booking include free cancellation?” is clear and natural."
+      }
+    },
+    "en-b2-cloud-security-reading": {
+      "prompt": {
+        "ru": "Как сформулировать принцип минимальных прав доступа?",
+        "pl": "Jak sformułować zasadę najmniejszych uprawnień?",
+        "en": "How do you state the least-privilege access principle?"
+      },
+      "options": [
+        "Every service account should hold only essential permissions.",
+        "Everyone gets admin rights by default.",
+        "Passwords are never rotated."
+      ],
+      "correct_index": 0,
+      "explanation": {
+        "ru": "«Essential permissions» — точный термин для минимально необходимых прав.",
+        "pl": "«Essential permissions» oznacza niezbędne uprawnienia.",
+        "en": "“Essential permissions” expresses least-privilege cleanly."
       }
     }
   },
@@ -8011,6 +8379,166 @@
         "pl": "Na przykład: The rules must be transparent.",
         "en": "For example: The rules must be transparent."
       }
+    },
+    "en-a1-weather-seasons-listening": {
+      "prompt": {
+        "ru": "Послушай и впиши пропущенное слово.",
+        "pl": "Posłuchaj i wpisz brakujące słowo.",
+        "en": "Listen and type the missing word."
+      },
+      "gap": [
+        "Take an umbrella because it is ",
+        " today."
+      ],
+      "answers": [
+        "raining"
+      ],
+      "retry": {
+        "ru": "Попробуй медленную запись.",
+        "pl": "Spróbuj wolniejszego nagrania.",
+        "en": "Try the slower recording."
+      },
+      "explanation": {
+        "ru": "Take an umbrella because it is raining today.",
+        "pl": "Take an umbrella because it is raining today.",
+        "en": "Take an umbrella because it is raining today."
+      }
+    },
+    "en-a1-weather-seasons-writing": {
+      "prompt": {
+        "ru": "Напиши по-английски: «Сегодня солнечно и тепло».",
+        "pl": "Napisz po angielsku: «Dziś jest słonecznie i ciepło».",
+        "en": "Write in English: “It is sunny and warm today.”"
+      },
+      "answers": [
+        "It is sunny and warm today.",
+        "Today it is sunny and warm."
+      ],
+      "explanation": {
+        "ru": "Например: It is sunny and warm today.",
+        "pl": "Na przykład: It is sunny and warm today.",
+        "en": "For example: It is sunny and warm today."
+      }
+    },
+    "en-a2-home-chores-listening": {
+      "prompt": {
+        "ru": "Послушай и впиши пропущенное слово.",
+        "pl": "Posłuchaj i wpisz brakujące słowo.",
+        "en": "Listen and type the missing word."
+      },
+      "gap": [
+        "Could you empty the ",
+        " after dinner?"
+      ],
+      "answers": [
+        "dishwasher"
+      ],
+      "retry": {
+        "ru": "Попробуй медленную запись.",
+        "pl": "Spróbuj wolniejszego nagrania.",
+        "en": "Try the slower recording."
+      },
+      "explanation": {
+        "ru": "Could you empty the dishwasher after dinner?",
+        "pl": "Could you empty the dishwasher after dinner?",
+        "en": "Could you empty the dishwasher after dinner?"
+      }
+    },
+    "en-a2-home-chores-writing": {
+      "prompt": {
+        "ru": "Напиши по-английски: «Я помою посуду после ужина».",
+        "pl": "Napisz po angielsku: «Pozmywam naczynia po kolacji».",
+        "en": "Write in English: “I will wash the dishes after dinner.”"
+      },
+      "answers": [
+        "I will wash the dishes after dinner.",
+        "I'll wash the dishes after dinner."
+      ],
+      "explanation": {
+        "ru": "Например: I will wash the dishes after dinner.",
+        "pl": "Na przykład: I will wash the dishes after dinner.",
+        "en": "For example: I will wash the dishes after dinner."
+      }
+    },
+    "en-b1-travel-plans-listening": {
+      "prompt": {
+        "ru": "Послушай и впиши пропущенное слово.",
+        "pl": "Posłuchaj i wpisz brakujące słowo.",
+        "en": "Listen and type the missing word."
+      },
+      "gap": [
+        "We should leave an hour for the train ",
+        "."
+      ],
+      "answers": [
+        "connection"
+      ],
+      "retry": {
+        "ru": "Попробуй медленную запись.",
+        "pl": "Spróbuj wolniejszego nagrania.",
+        "en": "Try the slower recording."
+      },
+      "explanation": {
+        "ru": "We should leave an hour for the train connection.",
+        "pl": "We should leave an hour for the train connection.",
+        "en": "We should leave an hour for the train connection."
+      }
+    },
+    "en-b1-travel-plans-writing": {
+      "prompt": {
+        "ru": "Напиши по-английски: «Мы забронировали отель рядом с вокзалом».",
+        "pl": "Napisz po angielsku: «Zarezerwowaliśmy hotel blisko dworca».",
+        "en": "Write in English: “We booked a hotel near the station.”"
+      },
+      "answers": [
+        "We booked a hotel near the station.",
+        "We have booked a hotel near the station."
+      ],
+      "explanation": {
+        "ru": "Например: We booked a hotel near the station.",
+        "pl": "Na przykład: We booked a hotel near the station.",
+        "en": "For example: We booked a hotel near the station."
+      }
+    },
+    "en-b2-cloud-security-listening": {
+      "prompt": {
+        "ru": "Послушай и впиши пропущенное слово.",
+        "pl": "Posłuchaj i wpisz brakujące słowo.",
+        "en": "Listen and type the missing word."
+      },
+      "gap": [
+        "Sensitive backups must be ",
+        " before upload."
+      ],
+      "answers": [
+        "encrypted"
+      ],
+      "retry": {
+        "ru": "Попробуй медленную запись.",
+        "pl": "Spróbuj wolniejszego nagrania.",
+        "en": "Try the slower recording."
+      },
+      "explanation": {
+        "ru": "Sensitive backups must be encrypted before upload.",
+        "pl": "Sensitive backups must be encrypted before upload.",
+        "en": "Sensitive backups must be encrypted before upload."
+      }
+    },
+    "en-b2-cloud-security-writing": {
+      "prompt": {
+        "ru": "Напиши по-английски: «Двухфакторная аутентификация обязательна».",
+        "pl": "Napisz po angielsku: «Uwierzytelnianie dwuskładnikowe jest obowiązkowe».",
+        "en": "Write in English: “Two-factor authentication is mandatory.”"
+      },
+      "answers": [
+        "Two-factor authentication is mandatory.",
+        "Two-factor authentication is required."
+      ],
+      "explanation": {
+        "ru": "Например: Two-factor authentication is mandatory.",
+        "pl": "Na przykład: Two-factor authentication is mandatory.",
+        "en": "For example: Two-factor authentication is mandatory."
+      }
     }
   },
   "web_order": {
@@ -9629,6 +10157,114 @@
         "ru": "Начни с: Compliance policies",
         "pl": "Zacznij od: Compliance policies",
         "en": "Start with: Compliance policies"
+      },
+      "explanation": {
+        "ru": "Верный порядок слов.",
+        "pl": "Poprawny szyk zdania.",
+        "en": "Correct word order."
+      }
+    },
+    "en-a1-weather-seasons-phrase": {
+      "prompt": {
+        "ru": "Собери фразу по порядку.",
+        "pl": "Ułóż zdanie po kolei.",
+        "en": "Put the sentence in order."
+      },
+      "parts": [
+        "very cold",
+        "It is",
+        "in winter."
+      ],
+      "order": [
+        1,
+        0,
+        2
+      ],
+      "retry": {
+        "ru": "Начни с: It is",
+        "pl": "Zacznij od: It is",
+        "en": "Start with: It is"
+      },
+      "explanation": {
+        "ru": "Верный порядок слов.",
+        "pl": "Poprawny szyk zdania.",
+        "en": "Correct word order."
+      }
+    },
+    "en-a2-home-chores-phrase": {
+      "prompt": {
+        "ru": "Собери фразу по порядку.",
+        "pl": "Ułóż zdanie po kolei.",
+        "en": "Put the sentence in order."
+      },
+      "parts": [
+        "the kitchen floor",
+        "I will vacuum",
+        "this evening."
+      ],
+      "order": [
+        1,
+        0,
+        2
+      ],
+      "retry": {
+        "ru": "Начни с: I will vacuum",
+        "pl": "Zacznij od: I will vacuum",
+        "en": "Start with: I will vacuum"
+      },
+      "explanation": {
+        "ru": "Верный порядок слов.",
+        "pl": "Poprawny szyk zdania.",
+        "en": "Correct word order."
+      }
+    },
+    "en-b1-travel-plans-phrase": {
+      "prompt": {
+        "ru": "Собери фразу по порядку.",
+        "pl": "Ułóż zdanie po kolei.",
+        "en": "Put the sentence in order."
+      },
+      "parts": [
+        "before Friday",
+        "Let’s confirm",
+        "our return tickets."
+      ],
+      "order": [
+        1,
+        2,
+        0
+      ],
+      "retry": {
+        "ru": "Начни с: Let’s confirm",
+        "pl": "Zacznij od: Let’s confirm",
+        "en": "Start with: Let’s confirm"
+      },
+      "explanation": {
+        "ru": "Верный порядок слов.",
+        "pl": "Poprawny szyk zdania.",
+        "en": "Correct word order."
+      }
+    },
+    "en-b2-cloud-security-phrase": {
+      "prompt": {
+        "ru": "Собери фразу по порядку.",
+        "pl": "Ułóż zdanie po kolei.",
+        "en": "Put the sentence in order."
+      },
+      "parts": [
+        "must be",
+        "Access keys",
+        "rotated regularly."
+      ],
+      "order": [
+        1,
+        0,
+        2
+      ],
+      "retry": {
+        "ru": "Начни с: Access keys",
+        "pl": "Zacznij od: Access keys",
+        "en": "Start with: Access keys"
       },
       "explanation": {
         "ru": "Верный порядок слов.",
@@ -12822,6 +13458,234 @@
           "ru": "Попробуй: Clear oversight mechanisms ensure accountability across departments. -> Compliance policies must be reviewed annually.",
           "pl": "Spróbuj: Clear oversight mechanisms ensure accountability across departments. -> Compliance policies must be reviewed annually.",
           "en": "Try: Clear oversight mechanisms ensure accountability across departments. -> Compliance policies must be reviewed annually."
+        },
+        "success": {
+          "ru": "Отличный диалог!",
+          "pl": "Świetny dialog!",
+          "en": "Great dialogue!"
+        }
+      }
+    },
+    "en-a1-weather-seasons-dialogue": {
+      "prompt": {
+        "ru": "Выбери подходящие реплики в диалоге.",
+        "pl": "Wybierz odpowiednie odpowiedzi w dialogu.",
+        "en": "Choose the right replies in the dialogue."
+      },
+      "nodes": {
+        "start": {
+          "line": "Are we walking to the station?",
+          "choices": [
+            {
+              "label": "What is the weather like today?",
+              "target": "followup"
+            },
+            {
+              "label": "No, thanks.",
+              "target": "miss"
+            }
+          ]
+        },
+        "followup": {
+          "line": "It is chilly and windy outside.",
+          "choices": [
+            {
+              "label": "It is very cold in winter.",
+              "target": "done"
+            },
+            {
+              "label": "Goodbye.",
+              "target": "miss"
+            }
+          ]
+        },
+        "miss": {
+          "line": "Could you repeat that?",
+          "choices": [],
+          "result": "miss"
+        },
+        "done": {
+          "line": "Good idea, let’s wear warm coats!",
+          "choices": [],
+          "result": "success"
+        }
+      },
+      "results": {
+        "miss": {
+          "ru": "Попробуй: What is the weather like today? -> It is very cold in winter.",
+          "pl": "Spróbuj: What is the weather like today? -> It is very cold in winter.",
+          "en": "Try: What is the weather like today? -> It is very cold in winter."
+        },
+        "success": {
+          "ru": "Отличный диалог!",
+          "pl": "Świetny dialog!",
+          "en": "Great dialogue!"
+        }
+      }
+    },
+    "en-a2-home-chores-dialogue": {
+      "prompt": {
+        "ru": "Выбери подходящие реплики в диалоге.",
+        "pl": "Wybierz odpowiednie odpowiedzi w dialogu.",
+        "en": "Choose the right replies in the dialogue."
+      },
+      "nodes": {
+        "start": {
+          "line": "Let’s tidy up before guests arrive.",
+          "choices": [
+            {
+              "label": "Could you take out the rubbish tonight?",
+              "target": "followup"
+            },
+            {
+              "label": "No, thanks.",
+              "target": "miss"
+            }
+          ]
+        },
+        "followup": {
+          "line": "Sure! What else needs doing?",
+          "choices": [
+            {
+              "label": "I will vacuum the kitchen floor this evening.",
+              "target": "done"
+            },
+            {
+              "label": "Goodbye.",
+              "target": "miss"
+            }
+          ]
+        },
+        "miss": {
+          "line": "Could you repeat that?",
+          "choices": [],
+          "result": "miss"
+        },
+        "done": {
+          "line": "Great, we’ll be ready in twenty minutes.",
+          "choices": [],
+          "result": "success"
+        }
+      },
+      "results": {
+        "miss": {
+          "ru": "Попробуй: Could you take out the rubbish tonight? -> I will vacuum the kitchen floor this evening.",
+          "pl": "Spróbuj: Could you take out the rubbish tonight? -> I will vacuum the kitchen floor this evening.",
+          "en": "Try: Could you take out the rubbish tonight? -> I will vacuum the kitchen floor this evening."
+        },
+        "success": {
+          "ru": "Отличный диалог!",
+          "pl": "Świetny dialog!",
+          "en": "Great dialogue!"
+        }
+      }
+    },
+    "en-b1-travel-plans-dialogue": {
+      "prompt": {
+        "ru": "Выбери подходящие реплики в диалоге.",
+        "pl": "Wybierz odpowiednie odpowiedzi w dialogu.",
+        "en": "Choose the right replies in the dialogue."
+      },
+      "nodes": {
+        "start": {
+          "line": "Should I reserve the flexible room rate?",
+          "choices": [
+            {
+              "label": "Does this booking include free cancellation?",
+              "target": "followup"
+            },
+            {
+              "label": "No, thanks.",
+              "target": "miss"
+            }
+          ]
+        },
+        "followup": {
+          "line": "Yes, up to 24 hours before arrival.",
+          "choices": [
+            {
+              "label": "Let’s confirm our return tickets before Friday.",
+              "target": "done"
+            },
+            {
+              "label": "Goodbye.",
+              "target": "miss"
+            }
+          ]
+        },
+        "miss": {
+          "line": "Could you repeat that?",
+          "choices": [],
+          "result": "miss"
+        },
+        "done": {
+          "line": "Perfect, I’ll book both tonight.",
+          "choices": [],
+          "result": "success"
+        }
+      },
+      "results": {
+        "miss": {
+          "ru": "Попробуй: Does this booking include free cancellation? -> Let’s confirm our return tickets before Friday.",
+          "pl": "Spróbuj: Does this booking include free cancellation? -> Let’s confirm our return tickets before Friday.",
+          "en": "Try: Does this booking include free cancellation? -> Let’s confirm our return tickets before Friday."
+        },
+        "success": {
+          "ru": "Отличный диалог!",
+          "pl": "Świetny dialog!",
+          "en": "Great dialogue!"
+        }
+      }
+    },
+    "en-b2-cloud-security-dialogue": {
+      "prompt": {
+        "ru": "Выбери подходящие реплики в диалоге.",
+        "pl": "Wybierz odpowiednie odpowiedzi w dialogu.",
+        "en": "Choose the right replies in the dialogue."
+      },
+      "nodes": {
+        "start": {
+          "line": "How should we tighten cloud IAM rules?",
+          "choices": [
+            {
+              "label": "Every service account should hold only essential permissions.",
+              "target": "followup"
+            },
+            {
+              "label": "No, thanks.",
+              "target": "miss"
+            }
+          ]
+        },
+        "followup": {
+          "line": "What about API tokens?",
+          "choices": [
+            {
+              "label": "Access keys must be rotated regularly.",
+              "target": "done"
+            },
+            {
+              "label": "Goodbye.",
+              "target": "miss"
+            }
+          ]
+        },
+        "miss": {
+          "line": "Could you repeat that?",
+          "choices": [],
+          "result": "miss"
+        },
+        "done": {
+          "line": "Agreed, let’s enforce that today.",
+          "choices": [],
+          "result": "success"
+        }
+      },
+      "results": {
+        "miss": {
+          "ru": "Попробуй: Every service account should hold only essential permissions. -> Access keys must be rotated regularly.",
+          "pl": "Spróbuj: Every service account should hold only essential permissions. -> Access keys must be rotated regularly.",
+          "en": "Try: Every service account should hold only essential permissions. -> Access keys must be rotated regularly."
         },
         "success": {
           "ru": "Отличный диалог!",
