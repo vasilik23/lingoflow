@@ -1263,6 +1263,20 @@
                   "en": "Mini dialogue"
                 },
                 "lesson_id": "en-a1-clothes-colors-reading"
+              },
+              {
+                "activity_id": "en-a1-clothes-colors-text-reading",
+                "source_id": "en-a1-clothes-colors-text-reading",
+                "kind": "reading",
+                "title": {
+                  "ru": "Выбор куртки в магазине",
+                  "pl": "Wybór kurtki w sklepie",
+                  "en": "Choosing a jacket"
+                },
+                "audio": {
+                  "normal": "polskiflow/audio/english/reading/en-a1-clothes-colors-text-reading-normal.mp3",
+                  "slow": "polskiflow/audio/english/reading/en-a1-clothes-colors-text-reading-slow.mp3"
+                }
               }
             ],
             "goal": {
@@ -2522,6 +2536,20 @@
                   "en": "Mini dialogue"
                 },
                 "lesson_id": "en-a2-public-library-reading"
+              },
+              {
+                "activity_id": "en-a2-public-library-text-reading",
+                "source_id": "en-a2-public-library-text-reading",
+                "kind": "reading",
+                "title": {
+                  "ru": "Тихий зал библиотеки",
+                  "pl": "Cicha sala biblioteki",
+                  "en": "Quiet reading room"
+                },
+                "audio": {
+                  "normal": "polskiflow/audio/english/reading/en-a2-public-library-text-reading-normal.mp3",
+                  "slow": "polskiflow/audio/english/reading/en-a2-public-library-text-reading-slow.mp3"
+                }
               }
             ],
             "goal": {
@@ -3781,6 +3809,20 @@
                   "en": "Mini dialogue"
                 },
                 "lesson_id": "en-b1-negotiating-rent-reading"
+              },
+              {
+                "activity_id": "en-b1-negotiating-rent-text-reading",
+                "source_id": "en-b1-negotiating-rent-text-reading",
+                "kind": "reading",
+                "title": {
+                  "ru": "Проверка договора аренды",
+                  "pl": "Sprawdzanie umowy najmu",
+                  "en": "Checking a lease agreement"
+                },
+                "audio": {
+                  "normal": "polskiflow/audio/english/reading/en-b1-negotiating-rent-text-reading-normal.mp3",
+                  "slow": "polskiflow/audio/english/reading/en-b1-negotiating-rent-text-reading-slow.mp3"
+                }
               }
             ],
             "goal": {
@@ -5040,6 +5082,20 @@
                   "en": "Mini dialogue"
                 },
                 "lesson_id": "en-b2-product-roadmap-reading"
+              },
+              {
+                "activity_id": "en-b2-product-roadmap-text-reading",
+                "source_id": "en-b2-product-roadmap-text-reading",
+                "kind": "reading",
+                "title": {
+                  "ru": "Фокус квартального релиза",
+                  "pl": "Fokus wydania kwartalnego",
+                  "en": "Focusing a quarterly release"
+                },
+                "audio": {
+                  "normal": "polskiflow/audio/english/reading/en-b2-product-roadmap-text-reading-normal.mp3",
+                  "slow": "polskiflow/audio/english/reading/en-b2-product-roadmap-text-reading-slow.mp3"
+                }
               }
             ],
             "goal": {
@@ -9205,6 +9261,88 @@
         "ru": "Например: We need to align on priorities for the quarter.",
         "pl": "Na przykład: We need to align on priorities for the quarter.",
         "en": "For example: We need to align on priorities for the quarter."
+      }
+    },
+    "en-a1-clothes-colors-text-reading": {
+      "paragraphs": [
+        "Leo wants a warm blue jacket for autumn walks, so he checks the size label first.",
+        "The medium jacket fits well, and he pays at the counter by card."
+      ],
+      "prompt": {
+        "ru": "Какой размер куртки подошёл Лео?",
+        "pl": "Jaki rozmiar kurtki pasował Leo?",
+        "en": "Which jacket size fits Leo?"
+      },
+      "answers": [
+        "medium",
+        "the medium",
+        "m"
+      ],
+      "explanation": {
+        "ru": "Средний размер: «medium».",
+        "pl": "Rozmiar średni: «medium».",
+        "en": "Medium."
+      }
+    },
+    "en-a2-public-library-text-reading": {
+      "paragraphs": [
+        "Every Tuesday after work, Sara visits the neighbourhood library to borrow two novels and read in the quiet hall.",
+        "If she has not finished a book after three weeks, she renews it online in less than a minute."
+      ],
+      "prompt": {
+        "ru": "Как Сара продлевает книгу, если не успела дочитать?",
+        "pl": "Jak Sara przedłuża książkę, gdy nie zdąży jej przeczytać?",
+        "en": "How does Sara renew a book if she has not finished it?"
+      },
+      "answers": [
+        "online",
+        "she renews it online"
+      ],
+      "explanation": {
+        "ru": "Онлайн: «online».",
+        "pl": "Przez internet: «online».",
+        "en": "Online."
+      }
+    },
+    "en-b1-negotiating-rent-text-reading": {
+      "paragraphs": [
+        "Before signing an apartment lease, it helps to check which utility bills are included in the monthly rent and how the deposit is protected.",
+        "Asking for written confirmation of the notice period avoids misunderstandings when moving out."
+      ],
+      "prompt": {
+        "ru": "Что помогает избежать недопонимания при выезде?",
+        "pl": "Co pomaga uniknąć nieporozumień przy wyprowadzce?",
+        "en": "What helps avoid misunderstandings when moving out?"
+      },
+      "answers": [
+        "written confirmation",
+        "written confirmation of the notice period"
+      ],
+      "explanation": {
+        "ru": "Письменное подтверждение: «written confirmation».",
+        "pl": "Pisemne potwierdzenie: «written confirmation».",
+        "en": "Written confirmation of the notice period."
+      }
+    },
+    "en-b2-product-roadmap-text-reading": {
+      "paragraphs": [
+        "Trying to ship ten unrelated features in a single quarter often stretches testing thin and delays core reliability improvements.",
+        "High-performing product teams agree on one measurable goal per milestone and defer secondary requests until the baseline is stable."
+      ],
+      "prompt": {
+        "ru": "Сколько измеримых целей выбирают сильные команды на этап?",
+        "pl": "Ile mierzalnych celów wybierają dobre zespoły na etap?",
+        "en": "How many measurable goals do strong teams pick per milestone?"
+      },
+      "answers": [
+        "one",
+        "one measurable goal",
+        "1"
+      ],
+      "explanation": {
+        "ru": "Одну измеримую цель: «one measurable goal».",
+        "pl": "Jeden mierzalny cel: «one measurable goal».",
+        "en": "One measurable goal."
       }
     }
   },
