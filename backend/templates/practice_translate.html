@@ -6,6 +6,7 @@
 <div class="lesson-shell" data-translate-drill data-course-id="{{ study_lang }}">
   {% translate "Перевод" as translate_title %}
   {% include "partials/practice_screen_header.html" with title=translate_title eyebrow=level level="" icon="write" back_url=practice_url back_label=copy.back %}
+  {% if fallback_notice %}<p class="muted" data-drill-fallback>{{ fallback_notice }}</p>{% endif %}
 
   {% if results %}
     <section class="card lesson-workspace" data-translate-results aria-labelledby="translate-score-title">

@@ -6,6 +6,7 @@
 <div class="lesson-shell" data-error-drill data-course-id="{{ study_lang }}">
   {% translate "Найди ошибку" as error_title %}
   {% include "partials/practice_screen_header.html" with title=error_title eyebrow=level level="" icon="checklist" back_url=practice_url back_label=copy.back %}
+  {% if fallback_notice %}<p class="muted" data-drill-fallback>{{ fallback_notice }}</p>{% endif %}
 
   {% if results %}
     <section class="card lesson-workspace" data-error-results aria-labelledby="error-score-title">

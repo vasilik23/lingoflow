@@ -470,7 +470,13 @@ def package_surface(request, course, surface, *, pilot=False, selected=False):
                       "phrase_due_count": sum(due <= today for due, _ in scheduled)}
         if surface in {"today", "progress"}:
             # First completions are stable receipts; latest-review dates are not a day journal.
-            streak = italian_activity_streak((rows[key].completed_on for key in done), today)
+            completion_dates = [
+                rows[key].completed_on for key in done
+            ] + [
+                row.completed_on for key, row in rows.items()
+                if row.completed_on and key.startswith(("drill-", "word-"))
+            ]
+            streak = italian_activity_streak(completion_dates, today)
     level_groups = []
     if not pilot and surface in {"learn", "practice", "reading"} and len(course.web_levels) > 1:
         from polskiflow.package_level import package_course_level
@@ -509,15 +515,21 @@ def package_surface(request, course, surface, *, pilot=False, selected=False):
     level_total = len(level_items)
     level_percent = round(level_completed * 100 / level_total) if level_total else 0
     today_date = timezone.localdate()
+    extra_completion_dates = [
+        row.completed_on for key, row in (rows or {}).items()
+        if row.completed_on and key.startswith(("drill-", "word-"))
+    ]
     weekly_dates = {
         item["completed_on"] for item in all_state
         if item["completed_on"] and (today_date - item["completed_on"]).days < 7
+    } | {
+        d for d in extra_completion_dates if (today_date - d).days < 7
     }
     weekly_active_days = len(weekly_dates)
     weekly_completed = sum(
         1 for item in all_state
         if item["completed_on"] and (today_date - item["completed_on"]).days < 7
-    )
+    ) + sum(1 for d in extra_completion_dates if (today_date - d).days < 7)
     monthly = monthly_activity_insights(
         ((item["completed_on"], course.activities[item["id"]]["kind"]) for item in all_state if item["completed_on"]),
         today_date,

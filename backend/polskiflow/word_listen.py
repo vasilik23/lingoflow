@@ -14,7 +14,7 @@ from django.views.decorators.cache import never_cache
 from django.views.decorators.http import require_http_methods
 
 from polskiflow.auth_views import require_browser_user
-from polskiflow.word_deck_data import COURSE_COLUMNS, DECKS
+from polskiflow.word_deck_data import COURSE_COLUMNS, DECKS, word_audio_data_uri
 from polskiflow.word_deck_views import _context, _gloss_column, _scope_note, _url
 from polskiflow.word_translation import matches_translation, normalise_translation
 
@@ -131,14 +131,7 @@ def daily_word_training(course, preferred_level=""):
 
 
 def _audio(course, level, topic, pos):
-    # The short MP3 for this question is part of the private HTML response.
-    # No system voices, client scripts, or extra media endpoint are required.
-    try:
-        with ZipFile(_AUDIO_DIR / f"{course}.zip") as bank:
-            mp3 = bank.read(f"{level}/{topic}/{pos}.mp3")
-    except (OSError, KeyError, BadZipFile):
-        return ""
-    return "data:audio/mpeg;base64," + b64encode(mp3).decode("ascii")
+    return word_audio_data_uri(course, level, topic, pos)
 
 
 def _choice_rank(deck_key, context, candidate):
@@ -211,6 +204,9 @@ def word_listen(request, course_id, level, topic):
         from_today=from_today, batch=batch, round_token=round_token,
         daily_scope=_DAILY_SCOPE[locale] if batch else "",
     )
+    if pos > total:
+        from polskiflow.practice_drills import record_drill_completion
+        record_drill_completion(request, course, f"word-listen-{level.lower()}-{topic}")
     if round_token and pos > total:
         missed = [item for item, result in zip(item_numbers, round_results, strict=True) if result is False]
         score_label, retry_label = _ROUND_COPY[locale]

@@ -20,10 +20,16 @@
       {% if finished %}
         <h3 data-word-deck-complete>{{ labels.complete }}</h3>
         <p class="muted">{{ total }} {{ labels.words }}</p>
-        <a class="primary-button" href="{{ deck_url }}">{{ labels.restart }}</a>
+        <div class="word-deck-actions">
+          <a class="primary-button" href="{{ deck_url }}">{{ labels.restart }}</a>
+          <a class="compact-button secondary" href="{{ catalog_url }}">{{ labels.catalog }}</a>
+        </div>
       {% else %}
         <p class="muted word-deck-position">{{ labels.card }} {{ position }} / {{ total }}</p>
         <p class="word-deck-front" lang="{{ word_language }}">{{ front }}</p>
+        {% if audio_url %}
+          <audio class="word-listen-player" controls preload="metadata" aria-label="{{ labels.title }}" src="{{ audio_url }}"></audio>
+        {% endif %}
         <details class="word-deck-reveal">
           <summary>{{ labels.reveal }}</summary>
           <p>{{ back }}</p>
