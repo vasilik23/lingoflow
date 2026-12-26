@@ -426,6 +426,26 @@ _TOPIC_GOALS = {
         "Omówić tereny zielone i ograniczanie ruchu w mieście.",
         "Discuss green spaces and urban traffic reduction.",
     ),
+    "a2-clothes-sizes": (
+        "Попросить другой размер и узнать о возврате.",
+        "Poprosić o inny rozmiar i zapytać o zwrot.",
+        "Ask for another size and check return terms.",
+    ),
+    "a2-car-rental": (
+        "Проверить страховку, топливо и время возврата авто.",
+        "Sprawdzić ubezpieczenie, paliwo i godzinę zwrotu auta.",
+        "Check insurance, fuel policy, and return time.",
+    ),
+    "b1-quarterly-review": (
+        "Подвести итоги квартала и наметить цели на следующий.",
+        "Podsumować kwartał i ustalić cele na kolejny.",
+        "Summarise quarterly results and set next goals.",
+    ),
+    "b2-energy-efficiency": (
+        "Оценить модернизацию зданий и снижение расхода энергии.",
+        "Ocenić modernizację budynków i redukcję zużycia energii.",
+        "Assess building upgrades and energy savings.",
+    ),
 }
 
 
