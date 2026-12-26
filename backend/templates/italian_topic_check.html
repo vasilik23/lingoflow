@@ -27,7 +27,7 @@
       {% else %}
         <p>{{ labels.success }}</p>
       {% endif %}
-      <div class="study-phrase-parts package-course-actions">
+      <div class="study-actions">
         {% if mistakes %}<a class="primary-button" href="{% url 'italian-topic-check' %}">{{ labels.retry }}</a>
         {% else %}
           <a class="primary-button" href="{% url 'learn-hub' %}">{{ labels.continue_course }}</a>

@@ -35,7 +35,10 @@
     <noscript><p class="muted">{{ copy.needs_js }}</p></noscript>
     <div class="pairs-complete" data-pairs-complete hidden role="status">
       <p class="save-success">{{ copy.pairs_done }}</p>
-      <a class="compact-button" href="?level={{ level }}" data-pairs-next>{{ copy.pairs_next }} {% include 'components/icon.html' with name='arrow' %}</a>
+      <div class="study-actions">
+        <a class="primary-button" href="?level={{ level }}" data-pairs-next>{{ copy.pairs_next }} {% include 'components/icon.html' with name='arrow' %}</a>
+        <a class="compact-button secondary" href="{{ practice_url }}">{{ copy.back }}</a>
+      </div>
     </div>
     {% else %}<p class="muted">{{ copy.empty }}</p>{% endif %}
   </section>
