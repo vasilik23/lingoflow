@@ -37,7 +37,7 @@
     {% else %}
       <div class="card empty-state materials-empty"><span class="complete-icon" aria-hidden="true">{% include "components/icon.html" with name="search" %}</span><h2>{% translate "Ничего не найдено" %}</h2><p class="muted">{% translate "Попробуй более короткое слово или посмотри полный каталог курса." %}</p><a class="compact-button" href="{% if search_scope %}{% url 'learn-hub' %}{% else %}{% url 'course' %}{% endif %}">{% translate "Открыть курс" %}</a></div>
     {% endif %}
-  {% elif not search_scope %}
+  {% else %}
     {% translate "Путешествия" as travel_query %}{% translate "Работа" as work_query %}{% translate "Погода" as weather_query %}{% translate "Культура" as culture_query %}
     <section class="search-suggestions" aria-labelledby="search-suggestions-title"><h2 id="search-suggestions-title">{% translate "Можно начать с этого" %}</h2><div><a href="?q={{ travel_query|urlencode }}">{% translate "Путешествия" %}</a><a href="?q={{ work_query|urlencode }}">{% translate "Работа" %}</a><a href="?q={{ weather_query|urlencode }}">{% translate "Погода" %}</a><a href="?q={{ culture_query|urlencode }}">{% translate "Культура" %}</a></div></section>
   {% endif %}

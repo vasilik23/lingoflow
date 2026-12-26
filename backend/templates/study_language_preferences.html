@@ -8,7 +8,6 @@
   {% if study_mode %}
     <section class="card study-active-course-banner" aria-label="{{ study_mode.copy.heading }}">
       <strong>{{ study_mode.selected.name }}{% if selected_level %} · {{ selected_level }}{% endif %}</strong>
-      <p class="muted">{{ study_choice.copy.hint }}</p>
     </section>
   {% endif %}
   <form method="post" class="card onboarding-form study-preference-form" aria-describedby="study-language-hint">
@@ -28,7 +27,7 @@
       </select>
     </label>
     {% if study_choice.italian_available %}
-      <p class="muted" id="italian-selection-scope">{{ study_choice.copy.italian_browser_hint }}</p>
+      <p class="muted" id="italian-selection-scope" hidden>{{ study_choice.copy.italian_browser_hint }}</p>
     {% endif %}
     <button type="submit">{% if italian_first_start %}{% translate "Начать занятия" %}{% else %}{{ study_choice.copy.save }}{% endif %}</button>
   </form>
@@ -37,9 +36,13 @@
   (function () {
     const langSelect = document.querySelector('select[name="study_language"]');
     const levelSelect = document.querySelector('#profile-course-level');
+    const italianNote = document.querySelector('#italian-selection-scope');
     if (!langSelect || !levelSelect) return;
     function sync() {
       const isPolish = langSelect.value === "pl";
+      if (italianNote) {
+        italianNote.hidden = langSelect.value !== "it-pilot";
+      }
       levelSelect.querySelectorAll('option[data-polish-only]').forEach(function (opt) {
         opt.hidden = !isPolish;
         opt.disabled = !isPolish;
