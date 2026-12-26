@@ -34,72 +34,58 @@
         </div>
       {% endif %}
     </section>
-  {% else %}
+  {% elif selected_training %}
+    <header class="lesson-header"><a class="back-button" href="{% url 'word-decks' %}" aria-label="{{ labels.catalog }}">{% include 'components/icon.html' with name='back' %}</a></header>
     <section class="word-decks-section" aria-labelledby="word-topics-title">
       <div class="word-decks-section-head">
-        <h2 id="word-topics-title">{{ labels.topic_label }}</h2>
+        <p class="eyebrow">{{ course_name }} · {{ selected_level }}</p>
+        <h2 id="word-topics-title">{{ selected_training_label }} · {{ labels.topic_label }}</h2>
         {% if scope_note %}<p class="muted" data-word-scope>{{ scope_note }}</p>{% endif %}
       </div>
-      <nav class="word-topic-chips" aria-label="{{ labels.topic_label }}">
+      <nav class="word-topic-chips" aria-label="{{ labels.topic_label }}" data-word-topic-picker="{{ selected_training }}">
         {% for topic in topics %}
-          <a class="word-topic-chip{% if topic.active %} active{% endif %}" href="{{ topic.href }}"{% if topic.active %} aria-current="page"{% endif %}>
+          <a class="word-topic-chip" href="{{ topic.href }}">
             <span>{{ topic.title }}</span>
             <span class="word-topic-count">{{ topic.count }}</span>
           </a>
         {% endfor %}
       </nav>
     </section>
+  {% else %}
     <section class="word-decks-section" aria-labelledby="word-trainings-title">
       <div class="word-decks-section-head">
-        <h2 id="word-trainings-title">{{ labels.trainings_heading }}{% if selected_trainings %} · {{ selected_trainings.topic_title }}{% endif %}</h2>
+        <h2 id="word-trainings-title">{{ labels.trainings_heading }}</h2>
+        {% if scope_note %}<p class="muted" data-word-scope>{{ scope_note }}</p>{% endif %}
       </div>
-      {% if selected_trainings %}
-        <div class="practice-quick-links word-deck-list">
-          <a class="practice-tile" href="{{ selected_trainings.deck_url }}">
-            <span class="practice-tile-icon" aria-hidden="true">{% include 'components/icon.html' with name='words' %}</span>
-            <strong>{{ labels.flashcards }}</strong>
-            <span class="practice-tile-direction" aria-hidden="true">{% include 'components/icon.html' with name='chevron' %}</span>
-          </a>
-          <a class="practice-tile" href="{{ selected_trainings.listen_url }}">
-            <span class="practice-tile-icon" aria-hidden="true">{% include 'components/icon.html' with name='audio' %}</span>
-            <strong>{{ labels.listening }}</strong>
-            <span class="practice-tile-direction" aria-hidden="true">{% include 'components/icon.html' with name='chevron' %}</span>
-          </a>
-          <a class="practice-tile" href="{{ selected_trainings.write_url }}">
-            <span class="practice-tile-icon" aria-hidden="true">{% include 'components/icon.html' with name='write' %}</span>
-            <strong>{{ labels.type }}</strong>
-            <span class="practice-tile-direction" aria-hidden="true">{% include 'components/icon.html' with name='chevron' %}</span>
-          </a>
-          {% if show_word_drills %}
-            <a class="practice-tile" href="{% url 'practice-pairs' %}" data-practice-pairs-link>
-              <span class="practice-tile-icon" aria-hidden="true">{% include 'components/icon.html' with name='words' %}</span>
-              <strong>{{ drill_copy.pairs_title }}</strong>
-              <span class="practice-tile-direction" aria-hidden="true">{% include 'components/icon.html' with name='chevron' %}</span>
-            </a>
-            <a class="practice-tile" href="{% url 'practice-shadowing' %}" data-practice-shadowing-link>
-              <span class="practice-tile-icon" aria-hidden="true">{% include 'components/icon.html' with name='audio' %}</span>
-              <strong>{{ drill_copy.shadowing_title }}</strong>
-              <span class="practice-tile-direction" aria-hidden="true">{% include 'components/icon.html' with name='chevron' %}</span>
-            </a>
-          {% endif %}
-        </div>
-      {% else %}
-        <p class="word-topic-prompt" data-word-topic-prompt>{{ labels.choose_topic_hint }}</p>
+      <div class="practice-quick-links word-deck-list">
+        <a class="practice-tile" href="?training=flashcards" data-word-training="flashcards">
+          <span class="practice-tile-icon" aria-hidden="true">{% include 'components/icon.html' with name='words' %}</span>
+          <strong>{{ labels.flashcards }}</strong>
+          <span class="practice-tile-direction" aria-hidden="true">{% include 'components/icon.html' with name='chevron' %}</span>
+        </a>
+        <a class="practice-tile" href="?training=listen" data-word-training="listen">
+          <span class="practice-tile-icon" aria-hidden="true">{% include 'components/icon.html' with name='audio' %}</span>
+          <strong>{{ labels.listening }}</strong>
+          <span class="practice-tile-direction" aria-hidden="true">{% include 'components/icon.html' with name='chevron' %}</span>
+        </a>
+        <a class="practice-tile" href="?training=write" data-word-training="write">
+          <span class="practice-tile-icon" aria-hidden="true">{% include 'components/icon.html' with name='write' %}</span>
+          <strong>{{ labels.type }}</strong>
+          <span class="practice-tile-direction" aria-hidden="true">{% include 'components/icon.html' with name='chevron' %}</span>
+        </a>
         {% if show_word_drills %}
-          <div class="practice-quick-links word-deck-list">
-            <a class="practice-tile" href="{% url 'practice-pairs' %}" data-practice-pairs-link>
-              <span class="practice-tile-icon" aria-hidden="true">{% include 'components/icon.html' with name='words' %}</span>
-              <strong>{{ drill_copy.pairs_title }}</strong>
-              <span class="practice-tile-direction" aria-hidden="true">{% include 'components/icon.html' with name='chevron' %}</span>
-            </a>
-            <a class="practice-tile" href="{% url 'practice-shadowing' %}" data-practice-shadowing-link>
-              <span class="practice-tile-icon" aria-hidden="true">{% include 'components/icon.html' with name='audio' %}</span>
-              <strong>{{ drill_copy.shadowing_title }}</strong>
-              <span class="practice-tile-direction" aria-hidden="true">{% include 'components/icon.html' with name='chevron' %}</span>
-            </a>
-          </div>
+          <a class="practice-tile" href="{% url 'practice-pairs' %}" data-practice-pairs-link>
+            <span class="practice-tile-icon" aria-hidden="true">{% include 'components/icon.html' with name='words' %}</span>
+            <strong>{{ drill_copy.pairs_title }}</strong>
+            <span class="practice-tile-direction" aria-hidden="true">{% include 'components/icon.html' with name='chevron' %}</span>
+          </a>
+          <a class="practice-tile" href="{% url 'practice-shadowing' %}" data-practice-shadowing-link>
+            <span class="practice-tile-icon" aria-hidden="true">{% include 'components/icon.html' with name='audio' %}</span>
+            <strong>{{ drill_copy.shadowing_title }}</strong>
+            <span class="practice-tile-direction" aria-hidden="true">{% include 'components/icon.html' with name='chevron' %}</span>
+          </a>
         {% endif %}
-      {% endif %}
+      </div>
     </section>
   {% endif %}
 </div>

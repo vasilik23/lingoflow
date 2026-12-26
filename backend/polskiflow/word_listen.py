@@ -200,7 +200,7 @@ def word_listen(request, course_id, level, topic):
     context.update(
         self_check_copy=self_check_copy,
         listen=labels, deck_title=titles[index], selected_level=level.upper(),
-        catalog_url=f"{reverse('word-decks')}?level={level}", position=pos,
+        catalog_url=reverse("home") if from_today else f"{reverse('word-decks')}?training={'write' if writing else 'listen'}", position=pos,
         deck_url=_listen_url(course, level, topic, from_today=from_today, writing=writing, batch=batch),
         choose_url=_listen_url(course, level, topic, pos=pos, from_today=from_today, batch=batch,
                                round_token=round_token),
