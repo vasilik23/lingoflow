@@ -406,6 +406,26 @@ _TOPIC_GOALS = {
         "Zweryfikować źródło wiadomości i krytycznie ocenić nagłówek.",
         "Verify primary news sources and assess headlines critically.",
     ),
+    "a2-grocery-market": (
+        "Выбрать свежие продукты и попросить нарезать сыр.",
+        "Wybrać świeże produkty i poprosić o pokrojenie sera.",
+        "Pick fresh produce and ask for sliced cheese.",
+    ),
+    "a2-post-package": (
+        "Отправить посылку и уточнить номер отслеживания.",
+        "Nadać paczkę i zapytać o numer śledzenia.",
+        "Send a parcel and ask for a tracking number.",
+    ),
+    "b1-client-meeting": (
+        "Согласовать ожидания клиента и следующие шаги.",
+        "Ustalić oczekiwania klienta i kolejne kroki.",
+        "Align on client expectations and next steps.",
+    ),
+    "b2-sustainable-cities": (
+        "Обсудить зелёные зоны и сокращение трафика в мегаполисе.",
+        "Omówić tereny zielone i ograniczanie ruchu w mieście.",
+        "Discuss green spaces and urban traffic reduction.",
+    ),
 }
 
 
