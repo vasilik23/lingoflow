@@ -39,6 +39,11 @@
         <strong>{% translate "Карта навыков" %}</strong>
         <span class="practice-tile-direction" aria-hidden="true">{% include 'components/icon.html' with name='chevron' %}</span>
       </a>
+      <a class="practice-tile" href="{% url 'practice-grammar' %}" data-practice-grammar-link>
+        <span class="practice-tile-icon" aria-hidden="true">{% include 'components/icon.html' with name='book' %}</span>
+        <strong>{% translate "Грамматика" %}</strong>
+        <span class="practice-tile-direction" aria-hidden="true">{% include 'components/icon.html' with name='chevron' %}</span>
+      </a>
       <a class="practice-tile" href="{% url 'mistake-notebook' %}">
         <span class="practice-tile-icon" aria-hidden="true">{% include 'components/icon.html' with name='repeat' %}</span>
         <strong>{% translate "Работа над ошибками" %}</strong>{% if polish_mistake_count %}<span class="practice-tile-count">{{ polish_mistake_count|ui_text }}</span>{% endif %}
