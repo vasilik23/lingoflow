@@ -289,6 +289,7 @@
                         <span class="task-icon" aria-hidden="true">{% include "components/icon.html" with name="reading" %}</span>
                         <span class="task-copy"><strong>{{ activity.title }}</strong></span>
                         {% if activity.completed %}<span class="pill is-done">{{ study_mode.copy.completed }}</span>{% endif %}
+                        <span class="task-arrow" aria-hidden="true">{% include 'components/icon.html' with name='chevron' %}</span>
                       </a>
                     {% endwith %}
                   {% else %}
@@ -302,6 +303,7 @@
                           <span class="task-icon" aria-hidden="true">{{ forloop.counter }}</span>
                           <span class="task-copy"><strong>{{ activity.title }}</strong></span>
                           {% if activity.completed %}<span class="pill is-done">{{ study_mode.copy.completed }}</span>{% endif %}
+                          <span class="task-arrow" aria-hidden="true">{% include 'components/icon.html' with name='chevron' %}</span>
                         </a>
                       {% endfor %}
                     </div>
@@ -326,6 +328,7 @@
               <span class="task-icon" aria-hidden="true">{{ forloop.counter }}</span>
               <span class="task-copy"><strong>{{ activity.title }}</strong></span>
               {% if activity.completed %}<span class="pill is-done">{{ study_mode.copy.completed }}</span>{% endif %}
+              <span class="task-arrow" aria-hidden="true">{% include 'components/icon.html' with name='chevron' %}</span>
             </a>
           {% endfor %}
         </div>
@@ -346,6 +349,7 @@
                           <span class="task-icon" aria-hidden="true">{{ forloop.counter }}</span>
                           <span class="task-copy"><strong>{{ activity.title }}</strong></span>
                           {% if activity.completed %}<span class="pill is-done">{{ study_mode.copy.completed }}</span>{% endif %}
+                          <span class="task-arrow" aria-hidden="true">{% include 'components/icon.html' with name='chevron' %}</span>
                         </a>
                       {% endfor %}
                     </div>
@@ -362,13 +366,14 @@
               <span class="task-icon" aria-hidden="true">{{ forloop.counter }}</span>
               <span class="task-copy"><strong>{{ activity.title }}</strong></span>
               {% if activity.completed %}<span class="pill is-done">{{ study_mode.copy.completed }}</span>{% endif %}
+              <span class="task-arrow" aria-hidden="true">{% include 'components/icon.html' with name='chevron' %}</span>
             </a>
           {% endfor %}
         </div>
       {% endif %}
     {% endif %}
   {% endif %}
-  {% if pilot and lesson and surface != "practice" and surface != "today" and surface != "progress" %}
+  {% if pilot and lesson and not topic_back_url and not reading_return and surface != "practice" and surface != "today" and surface != "progress" %}
     <div class="study-phrase-parts">
       <a class="compact-button secondary" href="{% url 'italian-pilot-home' %}">{{ pilot.home }}</a>
     </div>
