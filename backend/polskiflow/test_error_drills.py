@@ -16,6 +16,9 @@ def _user(lang="pl"):
     SPANISH_CAFE_PILOT_OPEN_TO_LEARNERS=True,
     ITALIAN_PILOT_OPEN_TO_LEARNERS=True,
     ENGLISH_COURSE_OPEN_TO_LEARNERS=True,
+    STUDY_ACCOUNT_SYNC_ENABLED=True,
+    SUPABASE_URL="https://example.supabase.co",
+    SUPABASE_ANON_KEY="test-fixture",
 )
 class ErrorDrillsTests(TestCase):
     def _login(self, lang="pl"):
@@ -56,9 +59,13 @@ class ErrorDrillsTests(TestCase):
                 self.assertEqual(post_res.context["total"], 5)
 
     def test_practice_hub_shows_error_trainer_tile(self):
-        for lang in ("pl", "es"):
+        for lang in ("pl", "es", "it-pilot", "en"):
             with self.subTest(lang=lang), patch(
                 "polskiflow.study_review_store.load_study_rows", return_value={}
+            ), patch(
+                "polskiflow.package_course_views.load_study_rows", return_value={}
+            ), patch(
+                "polskiflow.study_mode.active_web_code", return_value=lang
             ):
                 self._login(lang)
                 res = self.client.get(reverse("practice-hub"))

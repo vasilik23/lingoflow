@@ -28,7 +28,7 @@
   {% endif %}
   {% if surface == "reading" %}
     {% translate "Чтение" as reading_title %}
-    {% include "partials/course_reading_header.html" with title=reading_title eyebrow=course.localized_title level=display_level|default:course.level %}
+    {% include "partials/course_reading_header.html" with title=reading_title eyebrow=course.localized_title|add:" · " level=display_level|default:course.level %}
   {% endif %}
   {% if surface == "learn" and next_lesson and not unavailable %}
     {% if pilot and completed_count %}{% firstof pilot.resume as resume_action %}{% elif pilot %}{% firstof pilot.start as resume_action %}{% else %}{% firstof study_mode.copy.start as resume_action %}{% endif %}
@@ -37,6 +37,40 @@
   <section class="card lesson-workspace{% if surface == "today" %} today-focus-card{% elif surface == "progress" %} compact-history-overview{% endif %}">
     <p class="eyebrow">{% if pilot %}{{ pilot.badge }}{% if lesson %} · {{ pilot.title }}{% endif %}{% else %}{{ course.localized_title }} · {% firstof lesson.level display_level course.level %}{% endif %}</p>
     {% if not lesson %}
+      {% if surface == "practice" %}
+        <div class="practice-quick-links spanish-quick-drills">
+          <a class="practice-tile" href="{% url 'practice-pairs' %}" data-practice-pairs-link>
+            <span class="practice-tile-icon" aria-hidden="true">{% include 'components/icon.html' with name='words' %}</span>
+            <strong>{% translate "Пары" %}</strong>
+            <span class="practice-tile-direction" aria-hidden="true">{% include 'components/icon.html' with name='chevron' %}</span>
+          </a>
+          <a class="practice-tile" href="{% url 'practice-shadowing' %}" data-practice-shadowing-link>
+            <span class="practice-tile-icon" aria-hidden="true">{% include 'components/icon.html' with name='audio' %}</span>
+            <strong>{% translate "Слушай и повторяй" %}</strong>
+            <span class="practice-tile-direction" aria-hidden="true">{% include 'components/icon.html' with name='chevron' %}</span>
+          </a>
+          <a class="practice-tile" href="{% url 'practice-grammar' %}" data-practice-grammar-link>
+            <span class="practice-tile-icon" aria-hidden="true">{% include 'components/icon.html' with name='book' %}</span>
+            <strong>{% translate "Грамматика" %}</strong>
+            <span class="practice-tile-direction" aria-hidden="true">{% include 'components/icon.html' with name='chevron' %}</span>
+          </a>
+          <a class="practice-tile" href="{% url 'practice-order' %}" data-practice-order-link>
+            <span class="practice-tile-icon" aria-hidden="true">{% include 'components/icon.html' with name='words' %}</span>
+            <strong>{% translate "Порядок слов" %}</strong>
+            <span class="practice-tile-direction" aria-hidden="true">{% include 'components/icon.html' with name='chevron' %}</span>
+          </a>
+          <a class="practice-tile" href="{% url 'practice-translate' %}" data-practice-translate-link>
+            <span class="practice-tile-icon" aria-hidden="true">{% include 'components/icon.html' with name='write' %}</span>
+            <strong>{% translate "Перевод" %}</strong>
+            <span class="practice-tile-direction" aria-hidden="true">{% include 'components/icon.html' with name='chevron' %}</span>
+          </a>
+          <a class="practice-tile" href="{% url 'practice-errors' %}" data-practice-errors-link>
+            <span class="practice-tile-icon" aria-hidden="true">{% include 'components/icon.html' with name='checklist' %}</span>
+            <strong>{% translate "Найди ошибку" %}</strong>
+            <span class="practice-tile-direction" aria-hidden="true">{% include 'components/icon.html' with name='chevron' %}</span>
+          </a>
+        </div>
+      {% endif %}
       {% if pilot and surface != "practice" and surface != "reading" %}
         {% if surface != "today" or study_mode.selected.code != course.id %}<h2>{{ pilot.title }}</h2>{% endif %}
         <p class="muted">{{ pilot.note }}</p>
@@ -158,40 +192,6 @@
           {% include "partials/package_activity_streak.html" %}
           <p class="muted package-streak-help">{{ streak.help_text }}</p>
         </section>
-      {% endif %}
-      {% if surface == "practice" and not lesson and not unavailable %}
-        <div class="practice-quick-links spanish-quick-drills">
-          <a class="practice-tile" href="{% url 'practice-pairs' %}" data-practice-pairs-link>
-            <span class="practice-tile-icon" aria-hidden="true">{% include 'components/icon.html' with name='words' %}</span>
-            <strong>{% translate "Пары" %}</strong>
-            <span class="practice-tile-direction" aria-hidden="true">{% include 'components/icon.html' with name='chevron' %}</span>
-          </a>
-          <a class="practice-tile" href="{% url 'practice-shadowing' %}" data-practice-shadowing-link>
-            <span class="practice-tile-icon" aria-hidden="true">{% include 'components/icon.html' with name='audio' %}</span>
-            <strong>{% translate "Слушай и повторяй" %}</strong>
-            <span class="practice-tile-direction" aria-hidden="true">{% include 'components/icon.html' with name='chevron' %}</span>
-          </a>
-          <a class="practice-tile" href="{% url 'practice-grammar' %}" data-practice-grammar-link>
-            <span class="practice-tile-icon" aria-hidden="true">{% include 'components/icon.html' with name='book' %}</span>
-            <strong>{% translate "Грамматика" %}</strong>
-            <span class="practice-tile-direction" aria-hidden="true">{% include 'components/icon.html' with name='chevron' %}</span>
-          </a>
-          <a class="practice-tile" href="{% url 'practice-order' %}" data-practice-order-link>
-            <span class="practice-tile-icon" aria-hidden="true">{% include 'components/icon.html' with name='words' %}</span>
-            <strong>{% translate "Порядок слов" %}</strong>
-            <span class="practice-tile-direction" aria-hidden="true">{% include 'components/icon.html' with name='chevron' %}</span>
-          </a>
-          <a class="practice-tile" href="{% url 'practice-translate' %}" data-practice-translate-link>
-            <span class="practice-tile-icon" aria-hidden="true">{% include 'components/icon.html' with name='write' %}</span>
-            <strong>{% translate "Перевод" %}</strong>
-            <span class="practice-tile-direction" aria-hidden="true">{% include 'components/icon.html' with name='chevron' %}</span>
-          </a>
-          <a class="practice-tile" href="{% url 'practice-errors' %}" data-practice-errors-link>
-            <span class="practice-tile-icon" aria-hidden="true">{% include 'components/icon.html' with name='checklist' %}</span>
-            <strong>{% translate "Найди ошибку" %}</strong>
-            <span class="practice-tile-direction" aria-hidden="true">{% include 'components/icon.html' with name='chevron' %}</span>
-          </a>
-        </div>
       {% endif %}
       {% if phrase_controls and surface == "practice" or phrase_due_count and surface == "today" %}
         <div class="study-phrase-parts package-course-actions">
