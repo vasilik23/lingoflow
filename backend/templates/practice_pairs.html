@@ -17,7 +17,7 @@
     <div class="pairs-grid" hidden>
       <div class="pairs-column" data-pairs-left>
         {% for card in left_cards %}
-          <button type="button" class="pair-tile" aria-pressed="false" data-pair-side="left" data-pair-id="{{ card.id }}"{% if card.audio %} data-pair-audio="{{ card.audio }}"{% endif %} lang="{{ study_lang }}">
+          <button type="button" class="pair-tile" aria-pressed="false" data-pair-side="left" data-pair-id="{{ card.id }}"{% if card.audio %} data-pair-audio="{{ card.audio }}"{% endif %} lang="{{ lang_attr|default:study_lang }}">
             <span>{{ card.text }}</span>
           </button>
         {% endfor %}

@@ -242,6 +242,32 @@ def _choose_unambiguous_pairs(pool: list[dict], limit: int = 5) -> list[dict]:
     return chosen
 
 
+def drill_fallback_notice(level: str, pool_level: str, ui_lang: str) -> str:
+    if level == pool_level:
+        return ""
+    if ui_lang == "pl":
+        return f"Ćwiczenia dla poziomu {level} są w przygotowaniu — pokazujemy zadania {pool_level}."
+    if ui_lang == "en":
+        return f"Drills for {level} are still in progress — showing {pool_level} tasks."
+    return f"Задания уровня {level} пока в разработке — показываем {pool_level}."
+
+
+def record_drill_completion(request, study_lang: str, lesson_id: str) -> bool:
+    """Persist quick-trainer or word-deck completion to study_lesson_state (best-effort)."""
+    from django.conf import settings
+    from django.utils import timezone
+    from polskiflow.study_review_store import finish_study_lesson
+
+    if not getattr(settings, "STUDY_ACCOUNT_SYNC_ENABLED", False):
+        return False
+    user = getattr(request, "supabase_user", None)
+    token = getattr(request, "supabase_access_token", None)
+    if not user or not token or not study_lang or not lesson_id:
+        return False
+    row = finish_study_lesson(token, user.id, study_lang, lesson_id, timezone.localdate())
+    return bool(row and row.completed_on)
+
+
 @never_cache
 @require_browser_user
 @require_safe
@@ -264,6 +290,7 @@ def practice_pairs_view(request):
     return render(request, "practice_pairs.html", {
         "copy": drill_copy(ui_lang),
         "study_lang": study_lang,
+        "lang_attr": "it" if study_lang == "it-pilot" else study_lang,
         "level": level,
         "levels": levels,
         "left_cards": left_cards,
@@ -293,6 +320,7 @@ def practice_shadowing_view(request):
     return render(request, "practice_shadowing.html", {
         "copy": drill_copy(ui_lang),
         "study_lang": study_lang,
+        "lang_attr": "it" if study_lang == "it-pilot" else study_lang,
         "level": level,
         "levels": levels,
         "items": chosen,

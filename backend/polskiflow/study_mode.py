@@ -259,6 +259,19 @@ class StudyModeMiddleware:
                     request, "study_mode_polish_link.html", {"inactive_study_route": True},
                     status=200 if safe_read else 409,
                 ))
+        if course_code == "es" and route == "english-reading":
+            return private(render(
+                request, "study_mode_polish_link.html", {"inactive_study_route": True},
+                status=200 if safe_read else 409,
+            ))
+        if course_code == "en" and route and (
+            route == "unit-checkpoint"
+            or (route.startswith("spanish-") and route != "spanish-guest-demo")
+        ):
+            return private(render(
+                request, "study_mode_polish_link.html", {"inactive_study_route": True},
+                status=200 if safe_read else 409,
+            ))
         package_surface_name = SURFACES.get(route) or ("progress" if route == "learning-history" else None)
         if package_surface_name and safe_read:
             from polskiflow.english_course import ENGLISH_COURSE_ID, english_course, english_course_enabled

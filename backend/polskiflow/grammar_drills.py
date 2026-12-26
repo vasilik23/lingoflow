@@ -9,7 +9,7 @@ from django.views.decorators.cache import never_cache
 from django.views.decorators.http import require_http_methods
 
 from polskiflow.auth_views import require_browser_user
-from polskiflow.practice_drills import _selected_level, drill_copy
+from polskiflow.practice_drills import _selected_level, drill_copy, drill_fallback_notice, record_drill_completion
 from polskiflow.study_mode import active_web_code
 
 
@@ -1389,6 +1389,7 @@ def practice_grammar_view(request):
                 "is_correct": ok,
                 "explanation": q.explanation.get(ui_lang, q.explanation["ru"]),
             })
+        record_drill_completion(request, study_lang, f"drill-grammar-{pool_level.lower()}")
     else:
         sample_size = min(5, len(pool))
         questions = random.sample(pool, sample_size)
@@ -1398,6 +1399,7 @@ def practice_grammar_view(request):
         "study_lang": study_lang,
         "lang_attr": "it" if study_lang == "it-pilot" else study_lang,
         "level": pool_level,
+        "fallback_notice": drill_fallback_notice(level, pool_level, ui_lang),
         "levels": levels,
         "questions": [
             {

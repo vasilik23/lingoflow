@@ -10,7 +10,7 @@ from polskiflow.auth_views import require_browser_user
 from polskiflow.practice_drills import drill_copy
 from polskiflow.progress_store import load_profile_level
 from polskiflow.study_mode import active_web_code
-from polskiflow.word_deck_data import COURSE_COLUMNS, COURSE_LOCALES, COURSE_NAMES, DECKS
+from polskiflow.word_deck_data import COURSE_COLUMNS, COURSE_LOCALES, COURSE_NAMES, DECKS, word_audio_data_uri
 
 
 _COPY = {
@@ -159,15 +159,20 @@ def word_deck(request, course_id, level, topic):
     context.update(
         deck_title=titles[index], selected_level=level.upper(), total=len(words),
         scope_note=_scope_note(course, level, locale),
+        audio_url="",
         catalog_url=f"{reverse('word-decks')}?training=flashcards", position=pos,
         deck_url=_url(course, level, topic), finished=pos > len(words),
         listen_url=reverse("word-listen", args=(course, level, topic)),
     )
+    if pos > len(words):
+        from polskiflow.practice_drills import record_drill_completion
+        record_drill_completion(request, course, f"word-deck-{level.lower()}-{topic}")
     if pos <= len(words):
         word = words[pos - 1]
         gloss = _gloss_column(course, locale)
         context.update(
             front=word[COURSE_COLUMNS[course]], back=word[gloss],
+            audio_url=word_audio_data_uri(course, level, topic, pos),
             next_url=_url(course, level, topic, pos + 1),
             previous_url=_url(course, level, topic, pos - 1) if pos > 1 else "",
         )

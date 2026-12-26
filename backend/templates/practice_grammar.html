@@ -6,6 +6,7 @@
 <div class="lesson-shell" data-grammar-drill data-course-id="{{ study_lang }}">
   {% translate "Грамматика" as grammar_title %}
   {% include "partials/practice_screen_header.html" with title=grammar_title eyebrow=level level="" icon="book" back_url=practice_url back_label=copy.back %}
+  {% if fallback_notice %}<p class="muted" data-drill-fallback>{{ fallback_notice }}</p>{% endif %}
 
   {% if results %}
     <section class="card lesson-workspace" data-grammar-results aria-labelledby="grammar-score-title">

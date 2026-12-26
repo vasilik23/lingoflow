@@ -4,6 +4,23 @@ Each row contains Polish, Spanish, Italian, Russian, English, and a Polish
 definition to use when both the study and interface language are Polish.
 """
 
+from base64 import b64encode
+from pathlib import Path
+from zipfile import BadZipFile, ZipFile
+
+_AUDIO_DIR = Path(__file__).with_name("word_audio")
+
+
+def word_audio_data_uri(course: str, level: str, topic: str, pos: int) -> str:
+    """Return an inline MP3 data URI for a word deck item, or '' if missing."""
+    try:
+        with ZipFile(_AUDIO_DIR / f"{course}.zip") as bank:
+            mp3 = bank.read(f"{level}/{topic}/{pos}.mp3")
+    except (OSError, KeyError, BadZipFile):
+        return ""
+    return "data:audio/mpeg;base64," + b64encode(mp3).decode("ascii")
+
+
 COURSE_COLUMNS = {"pl": 0, "es": 1, "it-pilot": 2, "en": 4}
 COURSE_LOCALES = {"pl": "pl", "es": "es", "it-pilot": "it", "en": "en"}
 COURSE_NAMES = {
