@@ -81,8 +81,8 @@ body { margin: 0; background: var(--bg); color: var(--text); }
 input { font: inherit; }
 a { color: var(--primary-dark); }
 h1, h2, h3, p { margin-top: 0; }
-h1 { font-size: clamp(1.6rem, 5vw, 2.15rem); line-height: 1.2; letter-spacing: -.035em; }
-h2 { font-size: var(--ui-section-title); line-height: 1.3; letter-spacing: -.035em; }
+h1 { font-size: clamp(1.6rem, 5vw, 2.15rem); line-height: 1.2; letter-spacing: -.02em; }
+h2 { font-size: var(--ui-section-title); line-height: 1.3; letter-spacing: -.015em; }
 .ui-icon { display: block; flex: 0 0 auto; }
 p { line-height: 1.65; }
 
@@ -2284,17 +2284,17 @@ section.run-review > h2, .run-review-source > h2 { font-size: 1.1rem; }
 }
 .lesson-session-meta .ui-icon { width: 1rem; height: 1rem; }
 .lesson-step-panel {
-  display: grid; gap: .45rem; padding: .62rem .72rem; margin-bottom: .85rem;
-  border: 1px solid var(--line); border-radius: .82rem; background: var(--surface-soft);
+  padding: .85rem 1rem; border-radius: var(--radius); background: var(--primary-soft);
+  display: grid; gap: .5rem; margin-bottom: .9rem;
 }
-.lesson-step-panel > .progress-label { margin: 0; font-weight: 700; overflow-wrap: anywhere; }
+.lesson-step-panel > .progress-label { margin: 0; font-weight: 750; color: var(--primary-dark); overflow-wrap: anywhere; }
 .lesson-step-meter {
-  display: block; width: 100%; height: .3rem; appearance: none;
+  display: block; width: 100%; height: .42rem; appearance: none;
   border: 0; border-radius: 999px; overflow: hidden;
   color: var(--primary); background: var(--line); accent-color: var(--primary);
 }
 .lesson-step-meter::-webkit-progress-bar { background: var(--line); }
-.lesson-step-meter::-webkit-progress-value { background: var(--primary); border-radius: inherit; }
+.lesson-step-meter::-webkit-progress-value { background: var(--primary); border-radius: inherit; transition: width .35s cubic-bezier(.22,1,.36,1); }
 .lesson-step-meter::-moz-progress-bar { background: var(--primary); border-radius: inherit; }
 .lesson-session #lesson-flow > .question-card { padding: .35rem 0 .75rem; }
 .lesson-session #lesson-flow > .lesson-card:not(.theory-card) { min-height: 12.5rem; }
@@ -2858,7 +2858,7 @@ section.run-review > h2, .run-review-source > h2 { font-size: 1.1rem; }
 
 /* Today 7-day streak strip & completion celebration */
 .today-streak-strip {
-  display: inline-flex; flex-wrap: wrap; align-items: center; gap: .55rem;
+  display: inline-flex; flex-wrap: wrap; align-items: center; gap: .55rem; width: fit-content;
   margin-top: .45rem; padding: .35rem .65rem;
   border: 1px solid var(--line); border-radius: 999px;
   background: var(--surface-soft); font-size: .82rem; color: var(--muted);
@@ -3016,8 +3016,8 @@ section.run-review > h2, .run-review-source > h2 { font-size: 1.1rem; }
   margin-top: 0.75rem;
   padding: 0.75rem 0.9rem;
   border-radius: 0.75rem;
-  border: 1px solid var(--border);
-  background: var(--surface-subtle, rgba(127, 127, 127, 0.06));
+  border: 1px solid var(--line);
+  background: var(--surface-soft);
 }
 .adaptive-plan-copy {
   display: flex;
@@ -3028,8 +3028,8 @@ section.run-review > h2, .run-review-source > h2 { font-size: 1.1rem; }
 }
 .adaptive-plan-badge {
   font-size: 0.78rem;
-  font-weight: 600;
-  color: var(--accent, currentColor);
+  font-weight: 700;
+  color: var(--primary-dark);
 }
 .adaptive-plan-reason {
   margin: 0;
@@ -3152,15 +3152,19 @@ section.run-review > h2, .run-review-source > h2 { font-size: 1.1rem; }
 .diagnostic-question legend .pill { font-size: .73rem; }
 .diagnostic-sentence { margin: .35rem 0 .55rem; font-size: .95rem; font-weight: 650; line-height: 1.4; }
 .diagnostic-options { display: grid; gap: .4rem; margin-top: .35rem; }
-.diagnostic-option {
+.diagnostic-option,
+.spanish-reading-option {
   display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center;
   gap: .55rem; min-height: 44px; margin: 0; padding: .4rem .7rem;
   border: 1px solid var(--control-border); border-radius: var(--radius-control);
   background: var(--surface-soft); cursor: pointer;
 }
-.diagnostic-option:has(input:checked) { border-color: var(--primary); background: var(--primary-soft); }
-.diagnostic-option:focus-within { outline: 2px solid var(--primary); outline-offset: 2px; }
-.diagnostic-option input { margin: 0; accent-color: var(--primary); scroll-margin-block: 4.5rem; }
+.diagnostic-option:has(input:checked),
+.spanish-reading-option:has(input:checked) { border-color: var(--primary); background: var(--primary-soft); }
+.diagnostic-option:focus-within,
+.spanish-reading-option:focus-within { outline: 2px solid var(--primary); outline-offset: 2px; }
+.diagnostic-option input,
+.spanish-reading-option input { margin: 0; accent-color: var(--primary); scroll-margin-block: 4.5rem; }
 .diagnostic-review-list { margin: .75rem 0 0; padding: .25rem .75rem .75rem 1.5rem; }
 .diagnostic-review-list li + li { border-block-start: 1px solid var(--line); padding-block-start: .65rem; }
 .diagnostic-review-list li > p { margin-block: .35rem; }
@@ -3212,15 +3216,6 @@ section.run-review > h2, .run-review-source > h2 { font-size: 1.1rem; }
 .topic-hero-card p { margin: 0; }
 .journey-steps .task-icon.is-done { background: var(--green-soft); color: var(--green); }
 .task-status-label { display: inline-flex; align-items: center; justify-self: end; }
-.lesson-step-panel {
-  padding: .95rem 1.05rem; border-radius: var(--radius); background: var(--primary-soft);
-  display: grid; gap: .5rem; margin-bottom: .9rem;
-}
-.lesson-step-panel .progress-label { margin: 0; font-weight: 750; color: var(--primary-dark); }
-.lesson-step-meter {
-  width: 100%; height: .45rem; border: 0; border-radius: 999px; overflow: hidden;
-  accent-color: var(--primary);
-}
 .lesson-result-stats {
   display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .65rem;
   margin-block: .5rem 1rem;
@@ -3241,6 +3236,12 @@ section.run-review > h2, .run-review-source > h2 { font-size: 1.1rem; }
 
 /* Wave 4 mockups: 23-Progress, 25-Saved, 28-Language */
 .saved-mode-tabs { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@media (max-width: 480px) {
+  .saved-mode-tabs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    border-radius: var(--radius);
+  }
+}
 .study-active-course-banner { display: grid; gap: .25rem; margin-bottom: .9rem; }
 .words-mode-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .compact-history-overview { padding: .85rem 1rem; margin-bottom: .75rem; }
@@ -3249,8 +3250,44 @@ section.run-review > h2, .run-review-source > h2 { font-size: 1.1rem; }
 .study-active-course-banner strong { font-size: 1.05rem; color: var(--primary-dark); }
 .study-active-course-banner p { margin: 0; font-size: .9rem; }
 
-/* HomePilot-style Auth Shell + Compact Today Streak */
-.today-streak-strip { width: fit-content; }
+/* Tactile press feedback & unified progress bars */
+.task-card, .study-row, .practice-quick-links a {
+  transition: transform .12s ease, border-color .15s ease, background-color .15s ease;
+}
+.task-card:active, .study-row:active, .practice-quick-links a:active {
+  transform: scale(.985);
+}
+.today-progress-bar, .profile-progress, .topic-progress {
+  height: .42rem; border-radius: 999px;
+}
+.today-progress-bar > span, .profile-progress > span, .topic-progress > span {
+  transition: width .35s cubic-bezier(.22,1,.36,1);
+}
+.form-sticky-submit {
+  position: sticky;
+  bottom: calc(4.75rem + env(safe-area-inset-bottom));
+  z-index: 5;
+  margin-top: .75rem;
+  padding: .65rem 0 .25rem;
+  background: var(--surface);
+  border-top: 1px solid var(--line);
+}
+.form-sticky-submit > .primary-button {
+  width: 100%;
+  margin: 0;
+}
+@media (min-width: 760px) {
+  .form-sticky-submit {
+    position: static;
+    padding: .5rem 0 0;
+    border-top: 0;
+  }
+  .form-sticky-submit > .primary-button {
+    width: auto;
+  }
+}
+
+/* HomePilot-style Auth Shell */
 .auth-entry-page .auth-shell {
   width: min(100%, 57.5rem); margin-inline: auto; padding: clamp(1rem, 3vw, 1.75rem);
   background: var(--surface); border: 1px solid var(--line);
@@ -3258,6 +3295,10 @@ section.run-review > h2, .run-review-source > h2 { font-size: 1.1rem; }
 }
 .auth-split {
   display: grid; gap: 1.5rem; align-items: center;
+}
+@media (max-width: 759px) {
+  .auth-hero { display: none; }
+  .auth-entry-page .auth-shell { padding: 1.15rem; }
 }
 @media (min-width: 760px) {
   .auth-split { grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); }

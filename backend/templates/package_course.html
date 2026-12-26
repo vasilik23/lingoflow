@@ -104,7 +104,7 @@
         </div>
         {% if lesson.question.gap %}<p class="study-phrase-selection package-listening-line" lang="{{ course.learning_language }}">{{ lesson.question.gap.0 }}<strong>____</strong>{{ lesson.question.gap.1 }}</p>{% endif %}
       {% endif %}
-      {% if invalid %}<p role="alert" id="package-answer-error" tabindex="-1" data-scroll-feedback>{{ invalid }}</p>{% endif %}
+      {% if invalid %}<p role="alert" class="data-notice" id="package-answer-error" tabindex="-1" data-scroll-feedback>{{ invalid }}</p>{% endif %}
       {% if result %}
         <p role="status" data-course-result{% if not invalid %} tabindex="-1" data-scroll-feedback{% endif %}>{% if result.completion_saved %}{% translate "Урок завершён" %}{% else %}{% translate "Попробовать снова" %}{% endif %}</p>
         {% if dialogue_feedback %}<p class="package-dialogue-line" lang="{{ course.learning_language }}">{{ dialogue_feedback.turn.line }}</p>{% endif %}
@@ -279,8 +279,8 @@
         <section class="package-course-tasks" aria-labelledby="package-course-tasks-title">
           <h3 id="package-course-tasks-title">{% if surface == "reading" %}{% translate "Чтение" %}{% elif surface == "learn" %}{% translate "Темы курса" %}{% else %}{{ pilot.tasks }}{% endif %}</h3>
           {% for category in topic_categories %}
-            <details class="exercise-support package-topic-category" data-package-category="{{ category.id }}"{% if category.open %} open{% endif %}>
-              <summary>{% include "components/icon.html" with name="folder" %}<strong>{{ category.title }}</strong>{% include "components/icon.html" with name="chevron" %}</summary>
+            <section class="package-category-group" data-package-category="{{ category.id }}">
+              <h4 class="package-category-heading">{% include "components/icon.html" with name="folder" %}<span>{{ category.title }}</span></h4>
               <div class="package-topic-category-list">
                 {% for topic in category.topics %}
                   {% if surface == "reading" and topic.activities|length == 1 %}
@@ -311,7 +311,7 @@
                   {% endif %}
                 {% endfor %}
               </div>
-            </details>
+            </section>
           {% endfor %}
         </section>
       {% elif pilot %}
@@ -336,8 +336,8 @@
       {% elif level_groups %}
         <section class="package-course-tasks" aria-label="{{ course.localized_title }}">
           {% for group in level_groups %}
-            <details class="exercise-support package-topic-category" id="package-level-{{ group.level }}" data-package-level="{{ group.level }}"{% if group.open %} open{% endif %}>
-              <summary>{% include "components/icon.html" with name="folder" %}<strong>{{ group.level }} · {{ group.done }} / {{ group.activities|length }}</strong>{% include "components/icon.html" with name="chevron" %}</summary>
+            <section class="package-category-group" id="package-level-{{ group.level }}" data-package-level="{{ group.level }}">
+              <h4 class="package-category-heading">{% include "components/icon.html" with name="folder" %}<span>{{ group.level }} · {{ group.done }} / {{ group.activities|length }}</span></h4>
               <div class="package-topic-category-list">
                 {% for topic in group.topics %}
                   <details class="exercise-support package-topic" data-package-topic="{{ topic.id }}" id="package-topic-{{ topic.id }}"{% if topic.open %} open{% endif %}>
@@ -356,7 +356,7 @@
                   </details>
                 {% endfor %}
               </div>
-            </details>
+            </section>
           {% endfor %}
         </section>
       {% else %}
