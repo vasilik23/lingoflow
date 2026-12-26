@@ -3539,6 +3539,20 @@
                   "en": "Mini dialogue"
                 },
                 "lesson_id": "a2-pet-care-reading"
+              },
+              {
+                "activity_id": "a2-pet-care-text-reading",
+                "source_id": "a2-pet-care-text-reading",
+                "kind": "reading",
+                "title": {
+                  "ru": "Осмотр у ветеринара",
+                  "pl": "Wizyta u weterynarza",
+                  "en": "At the veterinary clinic"
+                },
+                "audio": {
+                  "normal": "polskiflow/audio/italian/reading/a2-pet-care-text-reading-normal.mp3",
+                  "slow": "polskiflow/audio/italian/reading/a2-pet-care-text-reading-slow.mp3"
+                }
               }
             ],
             "goal": {
@@ -3613,6 +3627,20 @@
                   "en": "Mini dialogue"
                 },
                 "lesson_id": "a2-local-events-reading"
+              },
+              {
+                "activity_id": "a2-local-events-text-reading",
+                "source_id": "a2-local-events-text-reading",
+                "kind": "reading",
+                "title": {
+                  "ru": "Субботний концерт в парке",
+                  "pl": "Sobotni koncert w parku",
+                  "en": "Saturday concert in the park"
+                },
+                "audio": {
+                  "normal": "polskiflow/audio/italian/reading/a2-local-events-text-reading-normal.mp3",
+                  "slow": "polskiflow/audio/italian/reading/a2-local-events-text-reading-slow.mp3"
+                }
               }
             ],
             "goal": {
@@ -4876,6 +4904,20 @@
                   "en": "Mini dialogue"
                 },
                 "lesson_id": "b1-vendor-negotiation-reading"
+              },
+              {
+                "activity_id": "b1-vendor-negotiation-text-reading",
+                "source_id": "b1-vendor-negotiation-text-reading",
+                "kind": "reading",
+                "title": {
+                  "ru": "Согласование условий поставки",
+                  "pl": "Ustalanie warunków dostawy",
+                  "en": "Agreeing on delivery terms"
+                },
+                "audio": {
+                  "normal": "polskiflow/audio/italian/reading/b1-vendor-negotiation-text-reading-normal.mp3",
+                  "slow": "polskiflow/audio/italian/reading/b1-vendor-negotiation-text-reading-slow.mp3"
+                }
               }
             ],
             "goal": {
@@ -6139,6 +6181,20 @@
                   "en": "Mini dialogue"
                 },
                 "lesson_id": "b2-cloud-migration-reading"
+              },
+              {
+                "activity_id": "b2-cloud-migration-text-reading",
+                "source_id": "b2-cloud-migration-text-reading",
+                "kind": "reading",
+                "title": {
+                  "ru": "Поэтапный перенос сервисов",
+                  "pl": "Etapowa migracja usług",
+                  "en": "Phased cloud migration"
+                },
+                "audio": {
+                  "normal": "polskiflow/audio/italian/reading/b2-cloud-migration-text-reading-normal.mp3",
+                  "slow": "polskiflow/audio/italian/reading/b2-cloud-migration-text-reading-slow.mp3"
+                }
               }
             ],
             "goal": {
@@ -11699,6 +11755,89 @@
         "ru": "Например: I backup vengono verificati prima di ogni fase.",
         "pl": "Na przykład: I backup vengono verificati prima di ogni fase.",
         "en": "For example: I backup vengono verificati prima di ogni fase."
+      }
+    },
+    "a2-pet-care-text-reading": {
+      "paragraphs": [
+        "Ogni primavera Chiara porta il suo cane dal veterinario per il controllo annuale e il libretto delle vaccinazioni.",
+        "Il medico controlla il peso, consiglia crocchette leggere e ricorda di tenere sempre acqua fresca in giardino."
+      ],
+      "prompt": {
+        "ru": "Что ветеринар советует всегда оставлять в саду?",
+        "pl": "Co weterynarz radzi zawsze zostawiać w ogrodzie?",
+        "en": "What does the vet remind Chiara to always keep in the garden?"
+      },
+      "answers": [
+        "acqua fresca",
+        "l'acqua fresca"
+      ],
+      "explanation": {
+        "ru": "Свежую воду: «acqua fresca».",
+        "pl": "Świeżą wodę: «acqua fresca».",
+        "en": "Fresh water («acqua fresca»)."
+      }
+    },
+    "a2-local-events-text-reading": {
+      "paragraphs": [
+        "Sabato sera il quartiere organizza un concerto acustico all'aperto vicino alla fontana centrale.",
+        "Le porte aprono alle diciannove e trenta, quindi conviene arrivare venti minuti prima per trovare un buon posto."
+      ],
+      "prompt": {
+        "ru": "За сколько минут до начала стоит прийти, чтобы занять хорошее место?",
+        "pl": "Ile minut wcześniej warto przyjść, aby zająć dobre miejsce?",
+        "en": "How many minutes early is it worth arriving to get a good seat?"
+      },
+      "answers": [
+        "venti minuti",
+        "venti minuti prima",
+        "20 minuti"
+      ],
+      "explanation": {
+        "ru": "За двадцать минут: «venti minuti prima».",
+        "pl": "Dwadzieścia minut wcześniej: «venti minuti prima».",
+        "en": "Twenty minutes early."
+      }
+    },
+    "b1-vendor-negotiation-text-reading": {
+      "paragraphs": [
+        "Prima di firmare un contratto con un nuovo fornitore, conviene verificare non solo il prezzo unitario ma anche i tempi di consegna e la garanzia scritta.",
+        "Inserire una clausola chiara sulle penali per ritardi tutela entrambe le parti durante i mesi di picco."
+      ],
+      "prompt": {
+        "ru": "Что защищает обе стороны в месяцы высокой нагрузки?",
+        "pl": "Co chroni obie strony w miesiącach szczytu?",
+        "en": "What protects both parties during peak months?"
+      },
+      "answers": [
+        "una clausola chiara",
+        "clausola chiara",
+        "una clausola chiara sulle penali"
+      ],
+      "explanation": {
+        "ru": "Чёткий пункт о штрафах за задержку: «una clausola chiara».",
+        "pl": "Jasny zapis o karach za opóźnienia: «una clausola chiara».",
+        "en": "A clear clause on late penalties."
+      }
+    },
+    "b2-cloud-migration-text-reading": {
+      "paragraphs": [
+        "Spostare un'intera piattaforma aziendale nel cloud in una sola notte aumenta drasticamente il rischio di interruzioni impreviste.",
+        "Le architetture moderne preferiscono una migrazione graduale per moduli, accompagnata da backup verificati e da un piano di ripristino rapido."
+      ],
+      "prompt": {
+        "ru": "Как современные команды предпочитают переносить платформу вместо одной ночи?",
+        "pl": "Jak nowoczesne zespoły wolą przenosić platformę zamiast jednej nocy?",
+        "en": "How do modern teams prefer migrating a platform instead of overnight?"
+      },
+      "answers": [
+        "migrazione graduale",
+        "una migrazione graduale",
+        "per moduli"
+      ],
+      "explanation": {
+        "ru": "Поэтапная миграция по модулям: «una migrazione graduale».",
+        "pl": "Stopniowa migracja modułami: «una migrazione graduale».",
+        "en": "A gradual migration by modules."
       }
     }
   },

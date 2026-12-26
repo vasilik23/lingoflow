@@ -25,15 +25,15 @@ class ErrorDrillsTests(TestCase):
         self.addCleanup(p.stop)
         return p
 
-    def test_error_bank_has_fifteen_items_per_level_across_all_courses(self):
+    def test_error_bank_has_twenty_items_per_level_across_all_courses(self):
         self.assertEqual(set(ERROR_BANK.keys()), {"pl", "es", "it-pilot", "en"})
         total = 0
         for course, levels in ERROR_BANK.items():
             self.assertEqual(set(levels.keys()), {"A1", "A2", "B1", "B2"}, course)
             for lvl, items in levels.items():
-                self.assertEqual(len(items), 15, f"{course}/{lvl}")
+                self.assertEqual(len(items), 20, f"{course}/{lvl}")
                 total += len(items)
-        self.assertEqual(total, 240)
+        self.assertEqual(total, 320)
 
     def test_error_trainer_get_and_post_across_all_courses(self):
         for lang in ("pl", "es", "it-pilot", "en"):

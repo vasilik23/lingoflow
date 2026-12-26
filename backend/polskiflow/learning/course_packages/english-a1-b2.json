@@ -1351,6 +1351,20 @@
                   "en": "Mini dialogue"
                 },
                 "lesson_id": "en-a1-hobbies-music-reading"
+              },
+              {
+                "activity_id": "en-a1-hobbies-music-text-reading",
+                "source_id": "en-a1-hobbies-music-text-reading",
+                "kind": "reading",
+                "title": {
+                  "ru": "Воскресные уроки музыки",
+                  "pl": "Niedzielne lekcje muzyki",
+                  "en": "Sunday guitar practice"
+                },
+                "audio": {
+                  "normal": "polskiflow/audio/english/reading/en-a1-hobbies-music-text-reading-normal.mp3",
+                  "slow": "polskiflow/audio/english/reading/en-a1-hobbies-music-text-reading-slow.mp3"
+                }
               }
             ],
             "goal": {
@@ -2698,6 +2712,20 @@
                   "en": "Mini dialogue"
                 },
                 "lesson_id": "en-a2-bank-card-reading"
+              },
+              {
+                "activity_id": "en-a2-bank-card-text-reading",
+                "source_id": "en-a2-bank-card-text-reading",
+                "kind": "reading",
+                "title": {
+                  "ru": "Безопасность банковской карты",
+                  "pl": "Bezpieczeństwo karty bankowej",
+                  "en": "Keeping bank cards safe"
+                },
+                "audio": {
+                  "normal": "polskiflow/audio/english/reading/en-a2-bank-card-text-reading-normal.mp3",
+                  "slow": "polskiflow/audio/english/reading/en-a2-bank-card-text-reading-slow.mp3"
+                }
               }
             ],
             "goal": {
@@ -4045,6 +4073,20 @@
                   "en": "Mini dialogue"
                 },
                 "lesson_id": "en-b1-team-onboarding-reading"
+              },
+              {
+                "activity_id": "en-b1-team-onboarding-text-reading",
+                "source_id": "en-b1-team-onboarding-text-reading",
+                "kind": "reading",
+                "title": {
+                  "ru": "Первая неделя в новой команде",
+                  "pl": "Pierwszy tydzień w nowym zespole",
+                  "en": "First week on a new team"
+                },
+                "audio": {
+                  "normal": "polskiflow/audio/english/reading/en-b1-team-onboarding-text-reading-normal.mp3",
+                  "slow": "polskiflow/audio/english/reading/en-b1-team-onboarding-text-reading-slow.mp3"
+                }
               }
             ],
             "goal": {
@@ -5392,6 +5434,20 @@
                   "en": "Mini dialogue"
                 },
                 "lesson_id": "en-b2-user-research-reading"
+              },
+              {
+                "activity_id": "en-b2-user-research-text-reading",
+                "source_id": "en-b2-user-research-text-reading",
+                "kind": "reading",
+                "title": {
+                  "ru": "Как проводить интервью без подсказок",
+                  "pl": "Jak prowadzić wywiady bez sugerowania",
+                  "en": "Running unbiased user interviews"
+                },
+                "audio": {
+                  "normal": "polskiflow/audio/english/reading/en-b2-user-research-text-reading-normal.mp3",
+                  "slow": "polskiflow/audio/english/reading/en-b2-user-research-text-reading-slow.mp3"
+                }
               }
             ],
             "goal": {
@@ -9871,6 +9927,91 @@
         "ru": "Например: Observing real usage revealed a barrier.",
         "pl": "Na przykład: Observing real usage revealed a barrier.",
         "en": "For example: Observing real usage revealed a barrier."
+      }
+    },
+    "en-a1-hobbies-music-text-reading": {
+      "paragraphs": [
+        "Every Sunday afternoon, Daniel practises acoustic guitar in his living room for thirty minutes.",
+        "He keeps a small notebook of easy chords so he can play two new songs each month."
+      ],
+      "prompt": {
+        "ru": "Сколько минут Дэниел занимается на гитаре по воскресеньям?",
+        "pl": "Ile minut Daniel ćwiczy grę na gitarze w niedziele?",
+        "en": "How many minutes does Daniel practise guitar on Sundays?"
+      },
+      "answers": [
+        "thirty minutes",
+        "thirty",
+        "30",
+        "30 minutes"
+      ],
+      "explanation": {
+        "ru": "Тридцать минут: «thirty minutes».",
+        "pl": "Trzydzieści minut: «thirty minutes».",
+        "en": "Thirty minutes."
+      }
+    },
+    "en-a2-bank-card-text-reading": {
+      "paragraphs": [
+        "If you notice your debit card is missing after paying at a café, open your banking app right away and freeze it temporarily.",
+        "Most banks let you unfreeze the card in seconds if it turns up in your coat pocket, or order a replacement in one tap."
+      ],
+      "prompt": {
+        "ru": "Где нужно временно заблокировать карту, если она пропала?",
+        "pl": "Gdzie należy tymczasowo zablokować kartę, jeśli zniknęła?",
+        "en": "Where should you temporarily freeze a missing card?"
+      },
+      "answers": [
+        "your banking app",
+        "the banking app",
+        "banking app",
+        "app"
+      ],
+      "explanation": {
+        "ru": "В банковском приложении: «banking app».",
+        "pl": "W aplikacji bankowej: «banking app».",
+        "en": "In your banking app."
+      }
+    },
+    "en-b1-team-onboarding-text-reading": {
+      "paragraphs": [
+        "A clear onboarding checklist saves new engineers hours of guessing which repositories, staging links, and Slack channels they need.",
+        "Pairing each newcomer with a buddy during the first fortnight helps questions get answered before small blockers turn into delays."
+      ],
+      "prompt": {
+        "ru": "Как долго новичку помогает наставник (buddy)?",
+        "pl": "Jak długo nowej osobie pomaga opiekun (buddy)?",
+        "en": "How long is a newcomer paired with a buddy?"
+      },
+      "answers": [
+        "first fortnight",
+        "the first fortnight",
+        "two weeks",
+        "a fortnight"
+      ],
+      "explanation": {
+        "ru": "Первые две недели: «the first fortnight».",
+        "pl": "Przez pierwsze dwa tygodnie: «the first fortnight».",
+        "en": "During the first fortnight (two weeks)."
+      }
+    },
+    "en-b2-user-research-text-reading": {
+      "paragraphs": [
+        "When researchers ask whether users like a proposed feature, politeness often produces misleading praise rather than honest evidence.",
+        "Instead, asking participants to walk through the last time they solved the problem on their own uncovers real workarounds and hidden friction."
+      ],
+      "prompt": {
+        "ru": "Что часто искажает ответы, когда людей прямо спрашивают, нравится ли им идея?",
+        "pl": "Co często zniekształca odpowiedzi, gdy pytamy wprost o opinię?",
+        "en": "What often produces misleading praise when asking directly if users like a feature?"
+      },
+      "answers": [
+        "politeness"
+      ],
+      "explanation": {
+        "ru": "Вежливость: «politeness».",
+        "pl": "Uprzejmość: «politeness».",
+        "en": "Politeness."
       }
     }
   },
