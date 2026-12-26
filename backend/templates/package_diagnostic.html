@@ -38,7 +38,7 @@
       </details>
     </section>
   {% else %}
-    <form method="post" class="card spanish-diagnostic-form" data-package-diagnostic-form aria-labelledby="package-diagnostic-title">
+    <form method="post" class="card spanish-diagnostic-form" data-package-diagnostic-form data-question-stepper aria-labelledby="package-diagnostic-title">
       <p class="muted spanish-diagnostic-lead">{{ copy.lead }}</p>
       <p class="muted spanish-diagnostic-note">{{ copy.disclaimer }}</p>
       {% if first_missing %}
@@ -66,4 +66,8 @@
     </form>
   {% endif %}
 </div>
+{% endblock %}
+{% block scripts %}
+{{ block.super }}
+<script src="{% static 'polskiflow/question-stepper.js' %}?shell={{ pwa_shell_version }}" defer></script>
 {% endblock %}

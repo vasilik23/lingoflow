@@ -1,5 +1,5 @@
 {% extends "server_translated_base.html" %}
-{% load i18n %}
+{% load i18n static %}
 {% block title %}{% translate "Грамматика" %} · LingoFlow{% endblock %}
 {% block body_class %}exercise-screen{% if study_lang == "es" %} exercise-screen-es{% endif %}{% endblock %}
 {% block content %}
@@ -28,7 +28,7 @@
       </ol>
     </section>
   {% else %}
-    <form method="post" class="card lesson-workspace" data-grammar-form>
+    <form method="post" class="card lesson-workspace" data-grammar-form data-question-stepper>
       {% csrf_token %}
       {% for q in questions %}
         <input type="hidden" name="question_ids" value="{{ q.id }}">
@@ -49,4 +49,8 @@
     </form>
   {% endif %}
 </div>
+{% endblock %}
+{% block scripts %}
+{{ block.super }}
+<script src="{% static 'polskiflow/question-stepper.js' %}?shell={{ pwa_shell_version }}" defer></script>
 {% endblock %}

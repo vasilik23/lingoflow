@@ -93,6 +93,7 @@
           <a class="compact-button secondary" href="{{ adaptive_recommendation.url }}">{{ adaptive_recommendation.cta }}</a>
         </aside>
       {% endif %}
+    </section>
       <section class="daily-tasks-panel" id="daily-tasks" aria-labelledby="daily-tasks-title">
         <h3 class="visually-hidden" id="daily-tasks-title">{% translate "Задания на сегодня" %}</h3>
         {% if tasks %}
@@ -113,7 +114,6 @@
           </div>
         {% endif %}
       </section>
-    </section>
   </div>
   {% include 'partials/b2_listening_followup.html' %}
   {% if b1_exam_prep and polish_exam_goal %}

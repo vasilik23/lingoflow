@@ -1,0 +1,73 @@
+{% load i18n static %}
+<p class="eyebrow">{% if pilot %}{{ pilot.badge }} · {{ pilot.title }}{% else %}{{ course.localized_title }} · {% firstof lesson.level display_level course.level %}{% endif %}</p>
+<h2>{{ lesson.title }}</h2>
+{% if lesson.question.paragraphs %}
+  <div class="spanish-reading-body" lang="{{ course.learning_language }}">
+    {% for paragraph in lesson.question.paragraphs %}<p>{{ paragraph }}</p>{% endfor %}
+  </div>
+{% endif %}
+{% if lesson.question.audio %}
+  <div class="package-drill-audio" data-package-audio>
+    <div><span id="package-audio-normal">{{ audio_normal_label }}</span>
+      <audio controls preload="none" aria-labelledby="package-audio-normal" src="{% static lesson.question.audio.normal %}"></audio>
+    </div>
+    {% if lesson.question.audio.slow %}
+    <div><span id="package-audio-slow">{{ audio_slow_label }}</span>
+      <audio controls preload="none" aria-labelledby="package-audio-slow" src="{% static lesson.question.audio.slow %}"></audio>
+    </div>
+    {% endif %}
+  </div>
+  {% if lesson.question.gap %}<p class="study-phrase-selection package-listening-line" lang="{{ course.learning_language }}">{{ lesson.question.gap.0 }}<strong>____</strong>{{ lesson.question.gap.1 }}</p>{% endif %}
+{% endif %}
+{% if invalid %}<p role="alert" class="data-notice" id="package-answer-error" tabindex="-1" data-scroll-feedback>{{ invalid }}</p>{% endif %}
+{% if result %}
+  <p role="status" data-course-result{% if not invalid %} tabindex="-1" data-scroll-feedback{% endif %}>{% if result.completion_saved %}{% translate "Урок завершён" %}{% else %}{% translate "Попробовать снова" %}{% endif %}</p>
+  {% if dialogue_feedback %}<p class="package-dialogue-line" lang="{{ course.learning_language }}">{{ dialogue_feedback.turn.line }}</p>{% endif %}
+  <p>{{ result.explanation }}</p>
+{% endif %}
+{% if result.completion_saved %}
+  {% if reading_return %}<a class="primary-button" href="{{ reading_return }}">{% translate "Чтение" %}</a>
+  {% elif next_url %}<a class="primary-button" data-next-course-lesson href="{{ next_url }}">{{ study_mode.copy.next_lesson }}</a>
+  {% elif practice_return %}<a class="primary-button" href="{{ practice_return }}">{{ topic_copy.back }}</a>
+  {% elif pilot %}<a class="primary-button" href="{% url 'italian-pilot-home' %}">{{ pilot.home }}</a>
+  {% else %}<a class="primary-button" href="{% url 'learn-hub' %}">{{ study_mode.copy.back_to_lessons }}</a>{% endif %}
+{% else %}
+  <form method="post">
+    {% csrf_token %}
+    {% if lesson.question.dialogue %}
+      {% include "partials/package_dialogue.html" %}
+    {% elif lesson.question.parts %}
+      {% include "partials/package_phrase_builder.html" %}
+    {% elif lesson.question.typed %}
+      <label class="typed-answer" for="package-text-answer">
+        <span>{{ lesson.question.prompt }}</span>
+        <input id="package-text-answer" type="text" name="answer" lang="{{ course.learning_language }}" value="{{ submitted_answer }}" maxlength="{{ lesson.question.max_length }}" autocomplete="off" autocapitalize="none" spellcheck="false" required{% if invalid %} aria-invalid="true" aria-describedby="package-answer-error"{% endif %}>
+      </label>
+    {% else %}
+    <fieldset class="spanish-reading-question">
+      <legend>{{ lesson.question.prompt }}</legend>
+      {% for option in lesson.question.options %}
+        <label class="spanish-reading-option">
+          <input type="radio" name="selected_index" value="{{ forloop.counter0 }}" required{% if selected == forloop.counter0 %} checked{% endif %}>
+          <span lang="{{ course.learning_language }}">{{ option }}</span>
+        </label>
+      {% endfor %}
+    </fieldset>
+    {% endif %}
+    <button type="submit" class="primary-button">{% if lesson.question.dialogue %}{{ dialogue_reply }}{% else %}{% translate "Проверить" %}{% endif %}</button>
+  </form>
+{% endif %}
+{% if phrase_activity and not unavailable and not invalid %}
+  {% if result.completion_saved or lesson.completed %}
+    <div class="study-phrase-parts package-course-actions">
+      {% if phrase_is_saved %}
+        <a class="compact-button secondary" href="{% url 'italian-phrase-review' %}">{{ phrase_controls.saved }}</a>
+      {% else %}
+        <form method="post" action="{% url 'italian-phrase-save' phrase_activity %}">
+          {% csrf_token %}
+          <button class="compact-button secondary" type="submit">{{ phrase_controls.save }}</button>
+        </form>
+      {% endif %}
+    </div>
+  {% endif %}
+{% endif %}
