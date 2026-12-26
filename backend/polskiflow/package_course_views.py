@@ -517,7 +517,9 @@ def package_surface(request, course, surface, *, pilot=False, selected=False):
         if item["completed_on"] and (today_date - item["completed_on"]).days < 7
     )
     monthly = monthly_activity_insights(
-        (item["completed_on"] for item in all_state if item["completed_on"]), today_date
+        ((item["completed_on"], course.activities[item["id"]]["kind"]) for item in all_state if item["completed_on"]),
+        today_date,
+        locale=locale,
     ) if surface == "progress" else None
     return render(request, "package_course.html", {
         "course": course, "surface": surface, "unavailable": rows is None,

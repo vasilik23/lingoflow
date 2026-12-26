@@ -14,5 +14,19 @@
         </div>
       </article>
     </section>
+    {% if monthly.breakdown %}
+    <section class="skill-breakdown" aria-labelledby="skill-breakdown-title">
+      <div class="section-heading"><div><h2 id="skill-breakdown-title">{% translate "По типам практики" %} · {% translate "Последние 30 дней" %}</h2></div></div>
+      <div class="skill-breakdown-list">
+        {% for item in monthly.breakdown %}
+          <article class="card skill-breakdown-item">
+            <div><strong>{{ item.label }}</strong><small>{{ item.count }} {% translate "уроков" %}</small></div>
+            <div class="skill-meter" role="progressbar" aria-label="{{ item.label }}: {{ item.share }}%" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ item.share }}"><span style="--value: {{ item.share }}%"></span></div>
+            <strong>{{ item.share }}%</strong>
+          </article>
+        {% endfor %}
+      </div>
+    </section>
+    {% endif %}
   </div>
 </details>

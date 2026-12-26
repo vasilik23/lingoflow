@@ -32,7 +32,7 @@ def navigation_section(route):
         "lesson", "reading-library", "reader", "news-library", "global-search",
         "learning-space", "saved-learning", "lesson-notes", "collections", "collection-action",
         "italian-pilot-home", "italian-pilot-reading", "italian-pilot-activity",
-        "english-reading",
+        "english-reading", "italian-diagnostic", "english-diagnostic",
     }:
         return "learn"
     if isinstance(route, str) and (

@@ -229,8 +229,10 @@ class PackageCourse:
             "prompt": _localized(item["prompt"]), "typed": True,
             "paragraphs": tuple(item.get("paragraphs", ())), "max_length": WEB_ANSWER_LIMIT,
         }
+        if activity.get("audio"):
+            question["audio"] = dict(activity["audio"])
         if activity["kind"] == "listening_gap":
-            question.update(audio=dict(activity["audio"]), gap=tuple(item["gap"]))
+            question["gap"] = tuple(item["gap"])
         return question
 
     def evaluate_web(self, activity_id, payload):

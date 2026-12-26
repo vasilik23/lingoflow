@@ -95,7 +95,7 @@
           </div>
           {% endif %}
         </div>
-        <p class="study-phrase-selection package-listening-line" lang="{{ course.learning_language }}">{{ lesson.question.gap.0 }}<strong>____</strong>{{ lesson.question.gap.1 }}</p>
+        {% if lesson.question.gap %}<p class="study-phrase-selection package-listening-line" lang="{{ course.learning_language }}">{{ lesson.question.gap.0 }}<strong>____</strong>{{ lesson.question.gap.1 }}</p>{% endif %}
       {% endif %}
       {% if invalid %}<p role="alert" id="package-answer-error" tabindex="-1" data-scroll-feedback>{{ invalid }}</p>{% endif %}
       {% if result %}

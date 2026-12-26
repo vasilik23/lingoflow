@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% load i18n static course_nav %}
+{% block title %}{{ copy.title }} · LingoFlow{% endblock %}
+{% block toolbar_title %}<span>LingoFlow</span>{% endblock %}
+{% block page_styles %}<link rel="stylesheet" href="{% static 'polskiflow/spanish-learn.css' %}?shell={{ pwa_shell_version }}"><link rel="stylesheet" href="{% static 'polskiflow/spanish-diagnostic.css' %}?shell={{ pwa_shell_version }}">{% endblock %}
+{% block content %}
+<div class="learning-shell spanish-diagnostic-shell">
+  {% course_learn_tabs course_id 'diagnostic' %}
+  {% include "partials/practice_screen_header.html" with title=copy.title title_id="package-diagnostic-title" eyebrow=copy.eyebrow icon="target" back_url=back_url back_label=copy.back %}
+
+  {% if result %}
+    <section class="card spanish-diagnostic-result" data-package-diagnostic-result data-recommended-level="{{ result.recommended_level }}" aria-labelledby="package-diagnostic-result-title">
+      <h2 id="package-diagnostic-result-title" tabindex="-1" data-scroll-feedback>{{ result.title }}</h2>
+      <p>{{ result.score_line }}</p>
+      <div class="study-actions spanish-diagnostic-actions">
+        <form method="post" action="{% url 'study-language-preferences' %}">
+          {% csrf_token %}
+          <input type="hidden" name="study_language" value="{{ course_id }}">
+          <input type="hidden" name="level" value="{{ result.recommended_level }}">
+          <button class="primary-button" type="submit">{{ result.apply_level_label }} {% include 'components/icon.html' with name='arrow' %}</button>
+        </form>
+        <a class="compact-button secondary" href="{% url diagnostic_route %}">{{ copy.retry }}</a>
+      </div>
+      <p class="muted spanish-diagnostic-note">{{ copy.disclaimer }}</p>
+      <details class="study-answer spanish-diagnostic-review">
+        <summary>{{ copy.review_answers }}</summary>
+        <ol class="diagnostic-review-list">
+        {% for item in result.details %}
+          <li>
+            <strong>{{ item.level }} · <span lang="{{ course_lang }}">{{ item.sentence }}</span></strong>
+            <p class="{% if item.is_correct %}save-success{% else %}data-notice{% endif %}">
+              {% if item.is_correct %}{{ copy.correct_label }}{% else %}{{ copy.wrong_label }} <span lang="{{ course_lang }}">{{ item.correct_text }}</span>{% endif %}
+            </p>
+            <p class="muted">{{ item.explanation }}</p>
+          </li>
+        {% endfor %}
+        </ol>
+      </details>
+    </section>
+  {% else %}
+    <form method="post" class="card spanish-diagnostic-form" data-package-diagnostic-form aria-labelledby="package-diagnostic-title">
+      <p class="muted spanish-diagnostic-lead">{{ copy.lead }}</p>
+      <p class="muted spanish-diagnostic-note">{{ copy.disclaimer }}</p>
+      {% if first_missing %}
+        <div class="data-notice spanish-diagnostic-error">
+          <p role="alert" tabindex="-1" data-scroll-feedback>{{ copy.missing }}</p>
+          <a href="#diagnostic-{{ first_missing }}-0">{{ copy.jump_missing }}</a>
+        </div>
+      {% endif %}
+      {% csrf_token %}
+      {% for q in questions %}
+        <fieldset class="diagnostic-question" aria-describedby="diagnostic-{{ q.id }}-sentence">
+          <legend>{{ forloop.counter }}. <span class="pill">{{ q.level }}</span> {{ q.prompt }}</legend>
+          <p id="diagnostic-{{ q.id }}-sentence" class="diagnostic-sentence" lang="{{ course_lang }}">{{ q.sentence }}</p>
+          <div class="diagnostic-options">
+            {% for idx, opt in q.options %}
+              <label class="diagnostic-option">
+                <input id="diagnostic-{{ q.id }}-{{ idx }}" type="radio" name="{{ q.id }}" value="{{ idx }}"{% if q.selected == idx %} checked{% endif %} required>
+                <span lang="{{ course_lang }}">{{ opt }}</span>
+              </label>
+            {% endfor %}
+          </div>
+        </fieldset>
+      {% endfor %}
+      <button type="submit" class="primary-button">{{ copy.submit }}</button>
+    </form>
+  {% endif %}
+</div>
+{% endblock %}

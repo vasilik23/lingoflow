@@ -41,9 +41,27 @@ def italian_activity_streak(completion_dates, today):
     }
 
 
-def monthly_activity_insights(completion_dates, today):
-    """Build 28-day summary and 14-day bar chart matching Polish history insights."""
-    dates_28 = [d for d in completion_dates if d is not None and 0 <= (today - d).days < 28]
+_KIND_LABELS = {
+    "lesson": ("Уроки", "Lekcje", "Lessons"),
+    "reading": ("Чтение", "Czytanie", "Reading"),
+    "listening_gap": ("Аудирование", "Słuchanie", "Listening"),
+    "listening": ("Аудирование", "Słuchanie", "Listening"),
+    "phrase_builder": ("Сборка фразы", "Układanie zdań", "Sentence building"),
+    "ordering": ("Сборка фразы", "Układanie zdań", "Sentence building"),
+    "roleplay": ("Диалоги", "Dialogi", "Dialogues"),
+    "dialogue": ("Диалоги", "Dialogi", "Dialogues"),
+    "writing": ("Письмо", "Pisanie", "Writing"),
+}
+
+
+def monthly_activity_insights(completion_entries, today, *, locale="ru"):
+    """Build 28-day summary, 14-day bar chart, and 30-day breakdown by practice kind."""
+    items = [
+        (item if isinstance(item, tuple) else (item, ""))
+        for item in completion_entries
+    ]
+    valid = [(d, k) for d, k in items if d is not None and 0 <= (today - d).days < 30]
+    dates_28 = [d for d, _ in valid if (today - d).days < 28]
     counts_14 = {}
     for d in dates_28:
         if (today - d).days < 14:
@@ -58,8 +76,20 @@ def monthly_activity_insights(completion_dates, today):
             "count": count,
             "height": round(count * 100 / peak) if peak else 0,
         })
+    lang_idx = {"ru": 0, "pl": 1, "en": 2}.get(locale, 0)
+    by_label = {}
+    for _, kind in valid:
+        if kind and kind in _KIND_LABELS:
+            label = _KIND_LABELS[kind][lang_idx]
+            by_label[label] = by_label.get(label, 0) + 1
+    total_30 = sum(by_label.values())
+    breakdown = [
+        {"label": label, "count": count, "share": round(count * 100 / total_30) if total_30 else 0}
+        for label, count in sorted(by_label.items(), key=lambda pair: (-pair[1], pair[0]))
+    ]
     return {
         "completed_28_days": len(dates_28),
         "active_28_days": len(set(dates_28)),
         "activity": activity,
+        "breakdown": breakdown,
     }
