@@ -147,7 +147,14 @@ class EnglishCourseTests(TestCase):
 
         diag_get = self.client.get(reverse("english-diagnostic"))
         self.assertEqual(diag_get.status_code, 200)
+        self.assertContains(diag_get, "Диагностика английского")
+        self.assertNotContains(diag_get, "Диагностика испанского")
         self.assertContains(diag_get, "en_a1_1")
+        with patch("polskiflow.package_diagnostic.active_web_code", return_value="it-pilot"):
+            it_diag = self.client.get(reverse("italian-diagnostic"))
+            self.assertEqual(it_diag.status_code, 200)
+            self.assertContains(it_diag, "Диагностика итальянского")
+            self.assertNotContains(it_diag, "Диагностика испанского")
         diag_post = self.client.post(reverse("english-diagnostic"), {
             "en_a1_1": "0", "en_a1_2": "0", "en_a2_1": "0", "en_a2_2": "0",
             "en_b1_1": "0", "en_b1_2": "0", "en_b2_1": "0", "en_b2_2": "0",
