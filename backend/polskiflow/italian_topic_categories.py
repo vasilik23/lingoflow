@@ -2,11 +2,11 @@
 
 _CATEGORIES = (
     ("daily", ("Люди и повседневность", "Ludzie i codzienność", "People and daily life"),
-     ("introductions", "daily-routine", "meeting-friends", "work-message", "weekend-weather", "italian-class", "family", "hobbies-music", "a2-past-weekend", "a2-work-schedule", "b1-job-interview", "b1-remote-work", "b1-project-deadline", "b1-course-feedback", "b1-team-onboarding", "b2-budget-tradeoff", "b2-data-ethics", "b2-media-sources", "b2-async-work", "b2-public-debate")),
+     ("introductions", "daily-routine", "meeting-friends", "work-message", "weekend-weather", "italian-class", "family", "hobbies-music", "a2-past-weekend", "a2-work-schedule", "b1-job-interview", "b1-remote-work", "b1-project-deadline", "b1-course-feedback", "b1-team-onboarding", "b1-project-review", "b2-budget-tradeoff", "b2-data-ethics", "b2-media-sources", "b2-async-work", "b2-public-debate")),
     ("food", ("Еда и покупки", "Jedzenie i zakupy", "Food and shopping"),
-     ("cafe", "market", "clothes-shop", "restaurant", "supermarket", "a2-restaurant-booking", "a2-shopping-return")),
+     ("cafe", "market", "clothes-shop", "restaurant", "supermarket", "a2-restaurant-booking", "a2-shopping-return", "a2-family-dinner")),
     ("travel", ("Город и транспорт", "Miasto i transport", "City and transport"),
-     ("station", "directions", "hotel", "museum", "city-bus", "airport", "lost-found", "bike-rental", "a2-train-delay", "a2-city-directions", "a2-weekend-trip", "b1-travel-claim", "b2-urban-policy", "b2-sustainability", "b2-energy-transition", "b2-supply-chain")),
+     ("station", "directions", "hotel", "museum", "city-bus", "airport", "lost-found", "bike-rental", "a2-train-delay", "a2-city-directions", "a2-weekend-trip", "a2-museum-visit", "b1-travel-claim", "b2-urban-policy", "b2-sustainability", "b2-energy-transition", "b2-supply-chain", "b2-climate-policy")),
     ("health", ("Здоровье и уход", "Zdrowie i pielęgnacja", "Health and personal care"),
      ("doctor", "pharmacy", "appointment", "a2-doctor-follow-up", "b1-medical-visit", "b1-health-habits")),
     ("services", ("Дом и услуги", "Dom i usługi", "Home and services"),

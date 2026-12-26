@@ -1,0 +1,44 @@
+{% extends "server_translated_base.html" %}
+{% load i18n %}
+{% block title %}{% translate "Перевод" %} · LingoFlow{% endblock %}
+{% block body_class %}exercise-screen{% if study_lang == "es" %} exercise-screen-es{% endif %}{% endblock %}
+{% block content %}
+<div class="lesson-shell" data-translate-drill data-course-id="{{ study_lang }}">
+  {% translate "Перевод" as translate_title %}
+  {% include "partials/practice_screen_header.html" with title=translate_title eyebrow=level level="" icon="write" back_url=practice_url back_label=copy.back %}
+
+  {% if results %}
+    <section class="card lesson-workspace" data-translate-results aria-labelledby="translate-score-title">
+      <h2 id="translate-score-title" tabindex="-1" data-scroll-feedback>{{ score }} / {{ total }}</h2>
+      <div class="study-actions">
+        <a class="primary-button" href="?level={{ level }}" data-translate-next>{% translate "Повторить" %} {% include 'components/icon.html' with name='arrow' %}</a>
+        <a class="compact-button secondary" href="{{ practice_url }}">{{ copy.back }}</a>
+      </div>
+      <ol class="diagnostic-review-list">
+        {% for item in results %}
+          <li>
+            <strong>{{ item.tag }} · {{ item.prompt }}</strong>
+            <p class="{% if item.is_correct %}save-success{% else %}data-notice{% endif %}">
+              {% if item.is_correct %}✓ <span lang="{{ lang_attr }}">{{ item.given }}</span>{% else %}✗ <span lang="{{ lang_attr }}">{{ item.given }}</span> → <span lang="{{ lang_attr }}">{{ item.expected }}</span>{% endif %}
+            </p>
+          </li>
+        {% endfor %}
+      </ol>
+    </section>
+  {% else %}
+    <form method="post" class="card lesson-workspace" data-translate-form>
+      {% csrf_token %}
+      {% for q in questions %}
+        <input type="hidden" name="question_ids" value="{{ q.id }}">
+        <fieldset class="diagnostic-question">
+          <legend>{{ forloop.counter }}. <span class="pill">{{ q.tag }}</span> {{ q.prompt }}</legend>
+          <label class="typed-answer" for="translate-{{ q.id }}">
+            <input id="translate-{{ q.id }}" type="text" name="answer_{{ q.id }}" lang="{{ lang_attr }}" maxlength="160" autocomplete="off" autocapitalize="none" spellcheck="false" required>
+          </label>
+        </fieldset>
+      {% endfor %}
+      <button type="submit" class="primary-button">{% translate "Проверить" %}</button>
+    </form>
+  {% endif %}
+</div>
+{% endblock %}

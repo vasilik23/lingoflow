@@ -26,7 +26,7 @@ class EnglishCourseTests(TestCase):
         pkg = english_course()
         self.assertIsNotNone(pkg)
         self.assertEqual(pkg.web_levels, ("A1", "A2", "B1", "B2"))
-        self.assertEqual(len(pkg.activities), 256)
+        self.assertEqual(len(pkg.activities), 276)
         courses = {c["code"]: c for c in study_languages_context()["courses"]}
         self.assertIn("en", courses)
         self.assertEqual(courses["en"]["name"], "Английский")
@@ -178,3 +178,16 @@ class EnglishCourseTests(TestCase):
         order_post = self.client.post(reverse("practice-order"), o_payload)
         self.assertEqual(order_post.status_code, 200)
         self.assertContains(order_post, "5 / 5")
+
+        tr_get = self.client.get(reverse("practice-translate"))
+        self.assertEqual(tr_get.status_code, 200)
+        self.assertContains(tr_get, "data-translate-form")
+        from polskiflow.translate_drills import TRANSLATE_BANK
+        t_by_id = {item.id: item for item in TRANSLATE_BANK["en"]["A1"]}
+        t_qs = tr_get.context["questions"]
+        t_payload = {"question_ids": [q["id"] for q in t_qs]}
+        for q in t_qs:
+            t_payload[f"answer_{q['id']}"] = t_by_id[q["id"]].answers[0]
+        tr_post = self.client.post(reverse("practice-translate"), t_payload)
+        self.assertEqual(tr_post.status_code, 200)
+        self.assertContains(tr_post, "5 / 5")
