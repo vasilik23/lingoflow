@@ -1196,6 +1196,80 @@
               "pl": "Zapytać o pogodę i powiedzieć, co założyć.",
               "en": "Ask about the weather and say what to wear."
             }
+          },
+          {
+            "id": "en-a1-clothes-colors",
+            "title": {
+              "ru": "Одежда и цвета (A1)",
+              "pl": "Ubrania i kolory (A1)",
+              "en": "Clothes and colours (A1)"
+            },
+            "activities": [
+              {
+                "activity_id": "en-a1-clothes-colors-reading",
+                "source_id": "en-a1-clothes-colors-reading",
+                "kind": "lesson",
+                "title": {
+                  "ru": "Ключевая фраза: Одежда и цвета (A1)",
+                  "pl": "Kluczowy zwrot: Ubrania i kolory (A1)",
+                  "en": "Key phrase: Clothes and colours (A1)"
+                },
+                "mode": "quiz"
+              },
+              {
+                "activity_id": "en-a1-clothes-colors-listening",
+                "source_id": "en-a1-clothes-colors-listening",
+                "kind": "listening_gap",
+                "title": {
+                  "ru": "Аудирование: впиши слово",
+                  "pl": "Słuchanie: wpisz słowo",
+                  "en": "Listening: type the word"
+                },
+                "lesson_id": "en-a1-clothes-colors-reading",
+                "audio": {
+                  "normal": "polskiflow/audio/english/a1/en-a1-clothes-colors-normal.mp3",
+                  "slow": "polskiflow/audio/english/a1/en-a1-clothes-colors-slow.mp3"
+                }
+              },
+              {
+                "activity_id": "en-a1-clothes-colors-phrase",
+                "source_id": "en-a1-clothes-colors-phrase",
+                "kind": "phrase_builder",
+                "title": {
+                  "ru": "Собери фразу",
+                  "pl": "Ułóż zdanie",
+                  "en": "Build the sentence"
+                },
+                "lesson_id": "en-a1-clothes-colors-reading"
+              },
+              {
+                "activity_id": "en-a1-clothes-colors-writing",
+                "source_id": "en-a1-clothes-colors-writing",
+                "kind": "lesson",
+                "title": {
+                  "ru": "Письменный ответ",
+                  "pl": "Odpowiedź pisemna",
+                  "en": "Written response"
+                },
+                "mode": "quiz"
+              },
+              {
+                "activity_id": "en-a1-clothes-colors-dialogue",
+                "source_id": "en-a1-clothes-colors-dialogue",
+                "kind": "roleplay",
+                "title": {
+                  "ru": "Мини-диалог",
+                  "pl": "Mini-dialog",
+                  "en": "Mini dialogue"
+                },
+                "lesson_id": "en-a1-clothes-colors-reading"
+              }
+            ],
+            "goal": {
+              "ru": "Выбрать размер одежды и спросить другой цвет.",
+              "pl": "Wybrać rozmiar ubrania i zapytać o inny kolor.",
+              "en": "Choose clothing sizes and ask for another colour."
+            }
           }
         ]
       },
@@ -2380,6 +2454,80 @@
               "ru": "Распределить обязанности по дому на неделю.",
               "pl": "Podzielić obowiązki domowe na tydzień.",
               "en": "Share household chores for the week."
+            }
+          },
+          {
+            "id": "en-a2-public-library",
+            "title": {
+              "ru": "Городская библиотека (A2)",
+              "pl": "Biblioteka miejska (A2)",
+              "en": "Public library (A2)"
+            },
+            "activities": [
+              {
+                "activity_id": "en-a2-public-library-reading",
+                "source_id": "en-a2-public-library-reading",
+                "kind": "lesson",
+                "title": {
+                  "ru": "Ключевая фраза: Городская библиотека (A2)",
+                  "pl": "Kluczowy zwrot: Biblioteka miejska (A2)",
+                  "en": "Key phrase: Public library (A2)"
+                },
+                "mode": "quiz"
+              },
+              {
+                "activity_id": "en-a2-public-library-listening",
+                "source_id": "en-a2-public-library-listening",
+                "kind": "listening_gap",
+                "title": {
+                  "ru": "Аудирование: впиши слово",
+                  "pl": "Słuchanie: wpisz słowo",
+                  "en": "Listening: type the word"
+                },
+                "lesson_id": "en-a2-public-library-reading",
+                "audio": {
+                  "normal": "polskiflow/audio/english/a2/en-a2-public-library-normal.mp3",
+                  "slow": "polskiflow/audio/english/a2/en-a2-public-library-slow.mp3"
+                }
+              },
+              {
+                "activity_id": "en-a2-public-library-phrase",
+                "source_id": "en-a2-public-library-phrase",
+                "kind": "phrase_builder",
+                "title": {
+                  "ru": "Собери фразу",
+                  "pl": "Ułóż zdanie",
+                  "en": "Build the sentence"
+                },
+                "lesson_id": "en-a2-public-library-reading"
+              },
+              {
+                "activity_id": "en-a2-public-library-writing",
+                "source_id": "en-a2-public-library-writing",
+                "kind": "lesson",
+                "title": {
+                  "ru": "Письменный ответ",
+                  "pl": "Odpowiedź pisemna",
+                  "en": "Written response"
+                },
+                "mode": "quiz"
+              },
+              {
+                "activity_id": "en-a2-public-library-dialogue",
+                "source_id": "en-a2-public-library-dialogue",
+                "kind": "roleplay",
+                "title": {
+                  "ru": "Мини-диалог",
+                  "pl": "Mini-dialog",
+                  "en": "Mini dialogue"
+                },
+                "lesson_id": "en-a2-public-library-reading"
+              }
+            ],
+            "goal": {
+              "ru": "Оформить читательский билет и продлить книги.",
+              "pl": "Założyć kartę biblioteczną i przedłużyć książki.",
+              "en": "Get a library card and renew books."
             }
           }
         ]
@@ -3566,6 +3714,80 @@
               "pl": "Ustalić trasę, przesiadkę i rezerwację hotelu.",
               "en": "Coordinate route, connections, and hotel booking."
             }
+          },
+          {
+            "id": "en-b1-negotiating-rent",
+            "title": {
+              "ru": "Условия аренды (B1)",
+              "pl": "Warunki najmu (B1)",
+              "en": "Rental terms (B1)"
+            },
+            "activities": [
+              {
+                "activity_id": "en-b1-negotiating-rent-reading",
+                "source_id": "en-b1-negotiating-rent-reading",
+                "kind": "lesson",
+                "title": {
+                  "ru": "Ключевая фраза: Условия аренды (B1)",
+                  "pl": "Kluczowy zwrot: Warunki najmu (B1)",
+                  "en": "Key phrase: Rental terms (B1)"
+                },
+                "mode": "quiz"
+              },
+              {
+                "activity_id": "en-b1-negotiating-rent-listening",
+                "source_id": "en-b1-negotiating-rent-listening",
+                "kind": "listening_gap",
+                "title": {
+                  "ru": "Аудирование: впиши слово",
+                  "pl": "Słuchanie: wpisz słowo",
+                  "en": "Listening: type the word"
+                },
+                "lesson_id": "en-b1-negotiating-rent-reading",
+                "audio": {
+                  "normal": "polskiflow/audio/english/b1/en-b1-negotiating-rent-normal.mp3",
+                  "slow": "polskiflow/audio/english/b1/en-b1-negotiating-rent-slow.mp3"
+                }
+              },
+              {
+                "activity_id": "en-b1-negotiating-rent-phrase",
+                "source_id": "en-b1-negotiating-rent-phrase",
+                "kind": "phrase_builder",
+                "title": {
+                  "ru": "Собери фразу",
+                  "pl": "Ułóż zdanie",
+                  "en": "Build the sentence"
+                },
+                "lesson_id": "en-b1-negotiating-rent-reading"
+              },
+              {
+                "activity_id": "en-b1-negotiating-rent-writing",
+                "source_id": "en-b1-negotiating-rent-writing",
+                "kind": "lesson",
+                "title": {
+                  "ru": "Письменный ответ",
+                  "pl": "Odpowiedź pisemna",
+                  "en": "Written response"
+                },
+                "mode": "quiz"
+              },
+              {
+                "activity_id": "en-b1-negotiating-rent-dialogue",
+                "source_id": "en-b1-negotiating-rent-dialogue",
+                "kind": "roleplay",
+                "title": {
+                  "ru": "Мини-диалог",
+                  "pl": "Mini-dialog",
+                  "en": "Mini dialogue"
+                },
+                "lesson_id": "en-b1-negotiating-rent-reading"
+              }
+            ],
+            "goal": {
+              "ru": "Уточнить депозит, коммунальные платежи и срок уведомления.",
+              "pl": "Ustalić kaucję, opłaty i okres wypowiedzenia.",
+              "en": "Clarify deposit, utilities, and notice period."
+            }
           }
         ]
       },
@@ -4751,6 +4973,80 @@
               "pl": "Omówić szyfrowanie danych i kontrolę dostępu.",
               "en": "Discuss data encryption and access control."
             }
+          },
+          {
+            "id": "en-b2-product-roadmap",
+            "title": {
+              "ru": "Дорожная карта продукта (B2)",
+              "pl": "Plan rozwoju produktu (B2)",
+              "en": "Product roadmap (B2)"
+            },
+            "activities": [
+              {
+                "activity_id": "en-b2-product-roadmap-reading",
+                "source_id": "en-b2-product-roadmap-reading",
+                "kind": "lesson",
+                "title": {
+                  "ru": "Ключевая фраза: Дорожная карта продукта (B2)",
+                  "pl": "Kluczowy zwrot: Plan rozwoju produktu (B2)",
+                  "en": "Key phrase: Product roadmap (B2)"
+                },
+                "mode": "quiz"
+              },
+              {
+                "activity_id": "en-b2-product-roadmap-listening",
+                "source_id": "en-b2-product-roadmap-listening",
+                "kind": "listening_gap",
+                "title": {
+                  "ru": "Аудирование: впиши слово",
+                  "pl": "Słuchanie: wpisz słowo",
+                  "en": "Listening: type the word"
+                },
+                "lesson_id": "en-b2-product-roadmap-reading",
+                "audio": {
+                  "normal": "polskiflow/audio/english/b2/en-b2-product-roadmap-normal.mp3",
+                  "slow": "polskiflow/audio/english/b2/en-b2-product-roadmap-slow.mp3"
+                }
+              },
+              {
+                "activity_id": "en-b2-product-roadmap-phrase",
+                "source_id": "en-b2-product-roadmap-phrase",
+                "kind": "phrase_builder",
+                "title": {
+                  "ru": "Собери фразу",
+                  "pl": "Ułóż zdanie",
+                  "en": "Build the sentence"
+                },
+                "lesson_id": "en-b2-product-roadmap-reading"
+              },
+              {
+                "activity_id": "en-b2-product-roadmap-writing",
+                "source_id": "en-b2-product-roadmap-writing",
+                "kind": "lesson",
+                "title": {
+                  "ru": "Письменный ответ",
+                  "pl": "Odpowiedź pisemna",
+                  "en": "Written response"
+                },
+                "mode": "quiz"
+              },
+              {
+                "activity_id": "en-b2-product-roadmap-dialogue",
+                "source_id": "en-b2-product-roadmap-dialogue",
+                "kind": "roleplay",
+                "title": {
+                  "ru": "Мини-диалог",
+                  "pl": "Mini-dialog",
+                  "en": "Mini dialogue"
+                },
+                "lesson_id": "en-b2-product-roadmap-reading"
+              }
+            ],
+            "goal": {
+              "ru": "Приоритизировать фичи и обосновать перенос релиза.",
+              "pl": "Ustalić priorytety funkcji i uzasadnić przesunięcie wydania.",
+              "en": "Prioritise features and justify scope trade-offs."
+            }
           }
         ]
       }
@@ -5565,6 +5861,78 @@
         "ru": "«Essential permissions» — точный термин для минимально необходимых прав.",
         "pl": "«Essential permissions» oznacza niezbędne uprawnienia.",
         "en": "“Essential permissions” expresses least-privilege cleanly."
+      }
+    },
+    "en-a1-clothes-colors-reading": {
+      "prompt": {
+        "ru": "Как спросить, где примерочная?",
+        "pl": "Jak zapytać o przymierzalnię?",
+        "en": "How do you ask where the fitting room is?"
+      },
+      "options": [
+        "Excuse me, where is the fitting room?",
+        "Where is try clothes?",
+        "Give me room please."
+      ],
+      "correct_index": 0,
+      "explanation": {
+        "ru": "«Fitting room» — стандартное название примерочной.",
+        "pl": "«Fitting room» to przymierzalnia.",
+        "en": "“Fitting room” is the standard shop term."
+      }
+    },
+    "en-a2-public-library-reading": {
+      "prompt": {
+        "ru": "Как попросить продлить срок возврата книги?",
+        "pl": "Jak poprosić o przedłużenie zwrotu książki?",
+        "en": "How do you ask to renew a borrowed book?"
+      },
+      "options": [
+        "Could I renew this book for another week?",
+        "Give me more book time.",
+        "I keep this book longer."
+      ],
+      "correct_index": 0,
+      "explanation": {
+        "ru": "«Renew a book» — стандартный глагол для продления.",
+        "pl": "«Renew a book» oznacza przedłużyć wypożyczenie.",
+        "en": "“Renew” is the exact verb for library loans."
+      }
+    },
+    "en-b1-negotiating-rent-reading": {
+      "prompt": {
+        "ru": "Как спросить о сроке предупреждения при съезде?",
+        "pl": "Jak zapytać o okres wypowiedzenia najmu?",
+        "en": "How do you ask about the notice period?"
+      },
+      "options": [
+        "How much notice is required before moving out?",
+        "When I go away?",
+        "How long before leave flat?"
+      ],
+      "correct_index": 0,
+      "explanation": {
+        "ru": "«How much notice is required...» — точный вопрос про аренду.",
+        "pl": "«How much notice is required...» to poprawne pytanie.",
+        "en": "“How much notice is required” is natural legal phrasing."
+      }
+    },
+    "en-b2-product-roadmap-reading": {
+      "prompt": {
+        "ru": "Как аргументировать сокращение объёма первого релиза?",
+        "pl": "Jak uargumentować ograniczenie zakresu pierwszego wydania?",
+        "en": "How do you justify narrowing the initial release scope?"
+      },
+      "options": [
+        "Shipping a focused milestone early lowers integration risk.",
+        "Let us add everything at once.",
+        "Testing can wait until next year."
+      ],
+      "correct_index": 0,
+      "explanation": {
+        "ru": "«Focused milestone» и «lowers integration risk» — точная продуктовая лексика.",
+        "pl": "«Focused milestone» to precyzyjny zwrot produktowy.",
+        "en": "“Focused milestone” and “lowers integration risk” are clear."
       }
     }
   },
@@ -8678,6 +9046,166 @@
         "pl": "Co dziewięćdziesiąt dni: «every ninety days».",
         "en": "Every ninety days."
       }
+    },
+    "en-a1-clothes-colors-listening": {
+      "prompt": {
+        "ru": "Послушай и впиши пропущенное слово.",
+        "pl": "Posłuchaj i wpisz brakujące słowo.",
+        "en": "Listen and type the missing word."
+      },
+      "gap": [
+        "Do you have this ",
+        " jacket in medium?"
+      ],
+      "answers": [
+        "blue"
+      ],
+      "retry": {
+        "ru": "Попробуй медленную запись.",
+        "pl": "Spróbuj wolniejszego nagrania.",
+        "en": "Try the slower recording."
+      },
+      "explanation": {
+        "ru": "Do you have this blue jacket in medium?",
+        "pl": "Do you have this blue jacket in medium?",
+        "en": "Do you have this blue jacket in medium?"
+      }
+    },
+    "en-a1-clothes-colors-writing": {
+      "prompt": {
+        "ru": "Напиши по-английски: «Эта рубашка мне велика».",
+        "pl": "Napisz po angielsku: «Ta koszula jest na mnie za duża».",
+        "en": "Write in English: “This shirt is too big for me.”"
+      },
+      "answers": [
+        "This shirt is too big for me.",
+        "This shirt is too large for me."
+      ],
+      "explanation": {
+        "ru": "Например: This shirt is too big for me.",
+        "pl": "Na przykład: This shirt is too big for me.",
+        "en": "For example: This shirt is too big for me."
+      }
+    },
+    "en-a2-public-library-listening": {
+      "prompt": {
+        "ru": "Послушай и впиши пропущенное слово.",
+        "pl": "Posłuchaj i wpisz brakujące słowo.",
+        "en": "Listen and type the missing word."
+      },
+      "gap": [
+        "You can ",
+        " four books for three weeks."
+      ],
+      "answers": [
+        "borrow"
+      ],
+      "retry": {
+        "ru": "Попробуй медленную запись.",
+        "pl": "Spróbuj wolniejszego nagrania.",
+        "en": "Try the slower recording."
+      },
+      "explanation": {
+        "ru": "You can borrow four books for three weeks.",
+        "pl": "You can borrow four books for three weeks.",
+        "en": "You can borrow four books for three weeks."
+      }
+    },
+    "en-a2-public-library-writing": {
+      "prompt": {
+        "ru": "Напиши по-английски: «Я хочу вернуть эти два романа».",
+        "pl": "Napisz po angielsku: «Chcę zwrócić te dwie powieści».",
+        "en": "Write in English: “I want to return these two novels.”"
+      },
+      "answers": [
+        "I want to return these two novels.",
+        "I would like to return these two novels."
+      ],
+      "explanation": {
+        "ru": "Например: I want to return these two novels.",
+        "pl": "Na przykład: I want to return these two novels.",
+        "en": "For example: I want to return these two novels."
+      }
+    },
+    "en-b1-negotiating-rent-listening": {
+      "prompt": {
+        "ru": "Послушай и впиши пропущенное слово.",
+        "pl": "Posłuchaj i wpisz brakujące słowo.",
+        "en": "Listen and type the missing word."
+      },
+      "gap": [
+        "The security ",
+        " equals one month of rent."
+      ],
+      "answers": [
+        "deposit"
+      ],
+      "retry": {
+        "ru": "Попробуй медленную запись.",
+        "pl": "Spróbuj wolniejszego nagrania.",
+        "en": "Try the slower recording."
+      },
+      "explanation": {
+        "ru": "The security deposit equals one month of rent.",
+        "pl": "The security deposit equals one month of rent.",
+        "en": "The security deposit equals one month of rent."
+      }
+    },
+    "en-b1-negotiating-rent-writing": {
+      "prompt": {
+        "ru": "Напиши по-английски: «Я хочу прочитать договор перед подписанием».",
+        "pl": "Napisz po angielsku: «Chcę przeczytać umowę przed podpisaniem».",
+        "en": "Write in English: “I want to read the contract before signing.”"
+      },
+      "answers": [
+        "I want to read the contract before signing.",
+        "I would like to read the contract before signing."
+      ],
+      "explanation": {
+        "ru": "Например: I want to read the contract before signing.",
+        "pl": "Na przykład: I want to read the contract before signing.",
+        "en": "For example: I want to read the contract before signing."
+      }
+    },
+    "en-b2-product-roadmap-listening": {
+      "prompt": {
+        "ru": "Послушай и впиши пропущенное слово.",
+        "pl": "Posłuchaj i wpisz brakujące słowo.",
+        "en": "Listen and type the missing word."
+      },
+      "gap": [
+        "Core ",
+        " takes priority over cosmetic updates."
+      ],
+      "answers": [
+        "reliability"
+      ],
+      "retry": {
+        "ru": "Попробуй медленную запись.",
+        "pl": "Spróbuj wolniejszego nagrania.",
+        "en": "Try the slower recording."
+      },
+      "explanation": {
+        "ru": "Core reliability takes priority over cosmetic updates.",
+        "pl": "Core reliability takes priority over cosmetic updates.",
+        "en": "Core reliability takes priority over cosmetic updates."
+      }
+    },
+    "en-b2-product-roadmap-writing": {
+      "prompt": {
+        "ru": "Напиши по-английски: «Нам нужно согласовать приоритеты на квартал».",
+        "pl": "Napisz po angielsku: «Musimy uzgodnić priorytety na kwartał».",
+        "en": "Write in English: “We need to align on priorities for the quarter.”"
+      },
+      "answers": [
+        "We need to align on priorities for the quarter.",
+        "We must align on priorities for the quarter."
+      ],
+      "explanation": {
+        "ru": "Например: We need to align on priorities for the quarter.",
+        "pl": "Na przykład: We need to align on priorities for the quarter.",
+        "en": "For example: We need to align on priorities for the quarter."
+      }
     }
   },
   "web_order": {
@@ -10404,6 +10932,114 @@
         "ru": "Начни с: Access keys",
         "pl": "Zacznij od: Access keys",
         "en": "Start with: Access keys"
+      },
+      "explanation": {
+        "ru": "Верный порядок слов.",
+        "pl": "Poprawny szyk zdania.",
+        "en": "Correct word order."
+      }
+    },
+    "en-a1-clothes-colors-phrase": {
+      "prompt": {
+        "ru": "Собери фразу по порядку.",
+        "pl": "Ułóż zdanie po kolei.",
+        "en": "Put the sentence in order."
+      },
+      "parts": [
+        "this coat",
+        "Can I",
+        "try on?"
+      ],
+      "order": [
+        1,
+        2,
+        0
+      ],
+      "retry": {
+        "ru": "Начни с: Can I",
+        "pl": "Zacznij od: Can I",
+        "en": "Start with: Can I"
+      },
+      "explanation": {
+        "ru": "Верный порядок слов.",
+        "pl": "Poprawny szyk zdania.",
+        "en": "Correct word order."
+      }
+    },
+    "en-a2-public-library-phrase": {
+      "prompt": {
+        "ru": "Собери фразу по порядку.",
+        "pl": "Ułóż zdanie po kolei.",
+        "en": "Put the sentence in order."
+      },
+      "parts": [
+        "to register",
+        "I would like",
+        "for a card."
+      ],
+      "order": [
+        1,
+        0,
+        2
+      ],
+      "retry": {
+        "ru": "Начни с: I would like",
+        "pl": "Zacznij od: I would like",
+        "en": "Start with: I would like"
+      },
+      "explanation": {
+        "ru": "Верный порядок слов.",
+        "pl": "Poprawny szyk zdania.",
+        "en": "Correct word order."
+      }
+    },
+    "en-b1-negotiating-rent-phrase": {
+      "prompt": {
+        "ru": "Собери фразу по порядку.",
+        "pl": "Ułóż zdanie po kolei.",
+        "en": "Put the sentence in order."
+      },
+      "parts": [
+        "included in",
+        "Are utility bills",
+        "the monthly rent?"
+      ],
+      "order": [
+        1,
+        0,
+        2
+      ],
+      "retry": {
+        "ru": "Начни с: Are utility bills",
+        "pl": "Zacznij od: Are utility bills",
+        "en": "Start with: Are utility bills"
+      },
+      "explanation": {
+        "ru": "Верный порядок слов.",
+        "pl": "Poprawny szyk zdania.",
+        "en": "Correct word order."
+      }
+    },
+    "en-b2-product-roadmap-phrase": {
+      "prompt": {
+        "ru": "Собери фразу по порядку.",
+        "pl": "Ułóż zdanie po kolei.",
+        "en": "Put the sentence in order."
+      },
+      "parts": [
+        "the Q2 launch",
+        "We should defer",
+        "secondary features until"
+      ],
+      "order": [
+        1,
+        2,
+        0
+      ],
+      "retry": {
+        "ru": "Начни с: We should defer",
+        "pl": "Zacznij od: We should defer",
+        "en": "Start with: We should defer"
       },
       "explanation": {
         "ru": "Верный порядок слов.",
@@ -13825,6 +14461,234 @@
           "ru": "Попробуй: Every service account should hold only essential permissions. -> Access keys must be rotated regularly.",
           "pl": "Spróbuj: Every service account should hold only essential permissions. -> Access keys must be rotated regularly.",
           "en": "Try: Every service account should hold only essential permissions. -> Access keys must be rotated regularly."
+        },
+        "success": {
+          "ru": "Отличный диалог!",
+          "pl": "Świetny dialog!",
+          "en": "Great dialogue!"
+        }
+      }
+    },
+    "en-a1-clothes-colors-dialogue": {
+      "prompt": {
+        "ru": "Выбери подходящие реплики в диалоге.",
+        "pl": "Wybierz odpowiednie odpowiedzi w dialogu.",
+        "en": "Choose the right replies in the dialogue."
+      },
+      "nodes": {
+        "start": {
+          "line": "Hello! How can I help you today?",
+          "choices": [
+            {
+              "label": "Excuse me, where is the fitting room?",
+              "target": "followup"
+            },
+            {
+              "label": "No, thanks.",
+              "target": "miss"
+            }
+          ]
+        },
+        "followup": {
+          "line": "Right over there on the left.",
+          "choices": [
+            {
+              "label": "Can I try on this coat?",
+              "target": "done"
+            },
+            {
+              "label": "Goodbye.",
+              "target": "miss"
+            }
+          ]
+        },
+        "miss": {
+          "line": "Could you repeat that?",
+          "choices": [],
+          "result": "miss"
+        },
+        "done": {
+          "line": "Of course, go right ahead!",
+          "choices": [],
+          "result": "success"
+        }
+      },
+      "results": {
+        "miss": {
+          "ru": "Попробуй: Excuse me, where is the fitting room? -> Can I try on this coat?",
+          "pl": "Spróbuj: Excuse me, where is the fitting room? -> Can I try on this coat?",
+          "en": "Try: Excuse me, where is the fitting room? -> Can I try on this coat?"
+        },
+        "success": {
+          "ru": "Отличный диалог!",
+          "pl": "Świetny dialog!",
+          "en": "Great dialogue!"
+        }
+      }
+    },
+    "en-a2-public-library-dialogue": {
+      "prompt": {
+        "ru": "Выбери подходящие реплики в диалоге.",
+        "pl": "Wybierz odpowiednie odpowiedzi w dialogu.",
+        "en": "Choose the right replies in the dialogue."
+      },
+      "nodes": {
+        "start": {
+          "line": "Good morning! Do you already have a library account?",
+          "choices": [
+            {
+              "label": "I would like to register for a card.",
+              "target": "followup"
+            },
+            {
+              "label": "No, thanks.",
+              "target": "miss"
+            }
+          ]
+        },
+        "followup": {
+          "line": "Sure, just show your ID. Anything else?",
+          "choices": [
+            {
+              "label": "Could I renew this book for another week?",
+              "target": "done"
+            },
+            {
+              "label": "Goodbye.",
+              "target": "miss"
+            }
+          ]
+        },
+        "miss": {
+          "line": "Could you repeat that?",
+          "choices": [],
+          "result": "miss"
+        },
+        "done": {
+          "line": "All done, enjoy your reading!",
+          "choices": [],
+          "result": "success"
+        }
+      },
+      "results": {
+        "miss": {
+          "ru": "Попробуй: I would like to register for a card. -> Could I renew this book for another week?",
+          "pl": "Spróbuj: I would like to register for a card. -> Could I renew this book for another week?",
+          "en": "Try: I would like to register for a card. -> Could I renew this book for another week?"
+        },
+        "success": {
+          "ru": "Отличный диалог!",
+          "pl": "Świetny dialog!",
+          "en": "Great dialogue!"
+        }
+      }
+    },
+    "en-b1-negotiating-rent-dialogue": {
+      "prompt": {
+        "ru": "Выбери подходящие реплики в диалоге.",
+        "pl": "Wybierz odpowiednie odpowiedzi w dialogu.",
+        "en": "Choose the right replies in the dialogue."
+      },
+      "nodes": {
+        "start": {
+          "line": "Do you have any questions about the lease?",
+          "choices": [
+            {
+              "label": "Are utility bills included in the monthly rent?",
+              "target": "followup"
+            },
+            {
+              "label": "No, thanks.",
+              "target": "miss"
+            }
+          ]
+        },
+        "followup": {
+          "line": "Water is included; electricity is billed separately.",
+          "choices": [
+            {
+              "label": "How much notice is required before moving out?",
+              "target": "done"
+            },
+            {
+              "label": "Goodbye.",
+              "target": "miss"
+            }
+          ]
+        },
+        "miss": {
+          "line": "Could you repeat that?",
+          "choices": [],
+          "result": "miss"
+        },
+        "done": {
+          "line": "One full calendar month in writing.",
+          "choices": [],
+          "result": "success"
+        }
+      },
+      "results": {
+        "miss": {
+          "ru": "Попробуй: Are utility bills included in the monthly rent? -> How much notice is required before moving out?",
+          "pl": "Spróbuj: Are utility bills included in the monthly rent? -> How much notice is required before moving out?",
+          "en": "Try: Are utility bills included in the monthly rent? -> How much notice is required before moving out?"
+        },
+        "success": {
+          "ru": "Отличный диалог!",
+          "pl": "Świetny dialog!",
+          "en": "Great dialogue!"
+        }
+      }
+    },
+    "en-b2-product-roadmap-dialogue": {
+      "prompt": {
+        "ru": "Выбери подходящие реплики в диалоге.",
+        "pl": "Wybierz odpowiednie odpowiedzi w dialogu.",
+        "en": "Choose the right replies in the dialogue."
+      },
+      "nodes": {
+        "start": {
+          "line": "Can we fit all six requests into April?",
+          "choices": [
+            {
+              "label": "Shipping a focused milestone early lowers integration risk.",
+              "target": "followup"
+            },
+            {
+              "label": "No, thanks.",
+              "target": "miss"
+            }
+          ]
+        },
+        "followup": {
+          "line": "Which items should move out of Q1?",
+          "choices": [
+            {
+              "label": "We should defer secondary features until the Q2 launch.",
+              "target": "done"
+            },
+            {
+              "label": "Goodbye.",
+              "target": "miss"
+            }
+          ]
+        },
+        "miss": {
+          "line": "Could you repeat that?",
+          "choices": [],
+          "result": "miss"
+        },
+        "done": {
+          "line": "Makes sense, let’s update the roadmap.",
+          "choices": [],
+          "result": "success"
+        }
+      },
+      "results": {
+        "miss": {
+          "ru": "Попробуй: Shipping a focused milestone early lowers integration risk. -> We should defer secondary features until the Q2 launch.",
+          "pl": "Spróbuj: Shipping a focused milestone early lowers integration risk. -> We should defer secondary features until the Q2 launch.",
+          "en": "Try: Shipping a focused milestone early lowers integration risk. -> We should defer secondary features until the Q2 launch."
         },
         "success": {
           "ru": "Отличный диалог!",

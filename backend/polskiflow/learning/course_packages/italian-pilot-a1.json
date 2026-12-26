@@ -3296,6 +3296,154 @@
               "pl": "Nadać paczkę i zapytać o numer śledzenia.",
               "en": "Send a parcel and ask for a tracking number."
             }
+          },
+          {
+            "id": "a2-clothes-sizes",
+            "title": {
+              "ru": "Магазин одежды (A2)",
+              "pl": "Sklep odzieżowy (A2)",
+              "en": "Clothing store (A2)"
+            },
+            "activities": [
+              {
+                "activity_id": "a2-clothes-sizes-reading",
+                "source_id": "a2-clothes-sizes-reading",
+                "kind": "lesson",
+                "title": {
+                  "ru": "Ключевая фраза: Магазин одежды (A2)",
+                  "pl": "Kluczowy zwrot: Sklep odzieżowy (A2)",
+                  "en": "Key phrase: Clothing store (A2)"
+                },
+                "mode": "quiz"
+              },
+              {
+                "activity_id": "a2-clothes-sizes-listening",
+                "source_id": "a2-clothes-sizes-listening",
+                "kind": "listening_gap",
+                "title": {
+                  "ru": "Аудирование: впиши слово",
+                  "pl": "Słuchanie: wpisz słowo",
+                  "en": "Listening: type the word"
+                },
+                "lesson_id": "a2-clothes-sizes-reading",
+                "audio": {
+                  "normal": "polskiflow/audio/italian/a2/a2-clothes-sizes-normal.mp3",
+                  "slow": "polskiflow/audio/italian/a2/a2-clothes-sizes-slow.mp3"
+                }
+              },
+              {
+                "activity_id": "a2-clothes-sizes-phrase",
+                "source_id": "a2-clothes-sizes-phrase",
+                "kind": "phrase_builder",
+                "title": {
+                  "ru": "Собери фразу",
+                  "pl": "Ułóż zdanie",
+                  "en": "Build the sentence"
+                },
+                "lesson_id": "a2-clothes-sizes-reading"
+              },
+              {
+                "activity_id": "a2-clothes-sizes-writing",
+                "source_id": "a2-clothes-sizes-writing",
+                "kind": "lesson",
+                "title": {
+                  "ru": "Письменный ответ",
+                  "pl": "Odpowiedź pisemna",
+                  "en": "Written response"
+                },
+                "mode": "quiz"
+              },
+              {
+                "activity_id": "a2-clothes-sizes-dialogue",
+                "source_id": "a2-clothes-sizes-dialogue",
+                "kind": "roleplay",
+                "title": {
+                  "ru": "Мини-диалог",
+                  "pl": "Mini-dialog",
+                  "en": "Mini dialogue"
+                },
+                "lesson_id": "a2-clothes-sizes-reading"
+              }
+            ],
+            "goal": {
+              "ru": "Попросить другой размер и узнать о возврате.",
+              "pl": "Poprosić o inny rozmiar i zapytać o zwrot.",
+              "en": "Ask for another size and check return terms."
+            }
+          },
+          {
+            "id": "a2-car-rental",
+            "title": {
+              "ru": "Аренда автомобиля (A2)",
+              "pl": "Wynajem samochodu (A2)",
+              "en": "Car rental (A2)"
+            },
+            "activities": [
+              {
+                "activity_id": "a2-car-rental-reading",
+                "source_id": "a2-car-rental-reading",
+                "kind": "lesson",
+                "title": {
+                  "ru": "Ключевая фраза: Аренда автомобиля (A2)",
+                  "pl": "Kluczowy zwrot: Wynajem samochodu (A2)",
+                  "en": "Key phrase: Car rental (A2)"
+                },
+                "mode": "quiz"
+              },
+              {
+                "activity_id": "a2-car-rental-listening",
+                "source_id": "a2-car-rental-listening",
+                "kind": "listening_gap",
+                "title": {
+                  "ru": "Аудирование: впиши слово",
+                  "pl": "Słuchanie: wpisz słowo",
+                  "en": "Listening: type the word"
+                },
+                "lesson_id": "a2-car-rental-reading",
+                "audio": {
+                  "normal": "polskiflow/audio/italian/a2/a2-car-rental-normal.mp3",
+                  "slow": "polskiflow/audio/italian/a2/a2-car-rental-slow.mp3"
+                }
+              },
+              {
+                "activity_id": "a2-car-rental-phrase",
+                "source_id": "a2-car-rental-phrase",
+                "kind": "phrase_builder",
+                "title": {
+                  "ru": "Собери фразу",
+                  "pl": "Ułóż zdanie",
+                  "en": "Build the sentence"
+                },
+                "lesson_id": "a2-car-rental-reading"
+              },
+              {
+                "activity_id": "a2-car-rental-writing",
+                "source_id": "a2-car-rental-writing",
+                "kind": "lesson",
+                "title": {
+                  "ru": "Письменный ответ",
+                  "pl": "Odpowiedź pisemna",
+                  "en": "Written response"
+                },
+                "mode": "quiz"
+              },
+              {
+                "activity_id": "a2-car-rental-dialogue",
+                "source_id": "a2-car-rental-dialogue",
+                "kind": "roleplay",
+                "title": {
+                  "ru": "Мини-диалог",
+                  "pl": "Mini-dialog",
+                  "en": "Mini dialogue"
+                },
+                "lesson_id": "a2-car-rental-reading"
+              }
+            ],
+            "goal": {
+              "ru": "Проверить страховку, топливо и время возврата авто.",
+              "pl": "Sprawdzić ubezpieczenie, paliwo i godzinę zwrotu auta.",
+              "en": "Check insurance, fuel policy, and return time."
+            }
           }
         ]
       },
@@ -4396,6 +4544,80 @@
               "ru": "Согласовать ожидания клиента и следующие шаги.",
               "pl": "Ustalić oczekiwania klienta i kolejne kroki.",
               "en": "Align on client expectations and next steps."
+            }
+          },
+          {
+            "id": "b1-quarterly-review",
+            "title": {
+              "ru": "Квартальный обзор (B1)",
+              "pl": "Przegląd kwartalny (B1)",
+              "en": "Quarterly review (B1)"
+            },
+            "activities": [
+              {
+                "activity_id": "b1-quarterly-review-reading",
+                "source_id": "b1-quarterly-review-reading",
+                "kind": "lesson",
+                "title": {
+                  "ru": "Ключевая фраза: Квартальный обзор (B1)",
+                  "pl": "Kluczowy zwrot: Przegląd kwartalny (B1)",
+                  "en": "Key phrase: Quarterly review (B1)"
+                },
+                "mode": "quiz"
+              },
+              {
+                "activity_id": "b1-quarterly-review-listening",
+                "source_id": "b1-quarterly-review-listening",
+                "kind": "listening_gap",
+                "title": {
+                  "ru": "Аудирование: впиши слово",
+                  "pl": "Słuchanie: wpisz słowo",
+                  "en": "Listening: type the word"
+                },
+                "lesson_id": "b1-quarterly-review-reading",
+                "audio": {
+                  "normal": "polskiflow/audio/italian/b1/b1-quarterly-review-normal.mp3",
+                  "slow": "polskiflow/audio/italian/b1/b1-quarterly-review-slow.mp3"
+                }
+              },
+              {
+                "activity_id": "b1-quarterly-review-phrase",
+                "source_id": "b1-quarterly-review-phrase",
+                "kind": "phrase_builder",
+                "title": {
+                  "ru": "Собери фразу",
+                  "pl": "Ułóż zdanie",
+                  "en": "Build the sentence"
+                },
+                "lesson_id": "b1-quarterly-review-reading"
+              },
+              {
+                "activity_id": "b1-quarterly-review-writing",
+                "source_id": "b1-quarterly-review-writing",
+                "kind": "lesson",
+                "title": {
+                  "ru": "Письменный ответ",
+                  "pl": "Odpowiedź pisemna",
+                  "en": "Written response"
+                },
+                "mode": "quiz"
+              },
+              {
+                "activity_id": "b1-quarterly-review-dialogue",
+                "source_id": "b1-quarterly-review-dialogue",
+                "kind": "roleplay",
+                "title": {
+                  "ru": "Мини-диалог",
+                  "pl": "Mini-dialog",
+                  "en": "Mini dialogue"
+                },
+                "lesson_id": "b1-quarterly-review-reading"
+              }
+            ],
+            "goal": {
+              "ru": "Подвести итоги квартала и наметить цели на следующий.",
+              "pl": "Podsumować kwartał i ustalić cele na kolejny.",
+              "en": "Summarise quarterly results and set next goals."
             }
           }
         ]
@@ -5498,6 +5720,80 @@
               "pl": "Omówić tereny zielone i ograniczanie ruchu w mieście.",
               "en": "Discuss green spaces and urban traffic reduction."
             }
+          },
+          {
+            "id": "b2-energy-efficiency",
+            "title": {
+              "ru": "Энергоэффективность (B2)",
+              "pl": "Efektywność energetyczna (B2)",
+              "en": "Energy efficiency (B2)"
+            },
+            "activities": [
+              {
+                "activity_id": "b2-energy-efficiency-reading",
+                "source_id": "b2-energy-efficiency-reading",
+                "kind": "lesson",
+                "title": {
+                  "ru": "Ключевая фраза: Энергоэффективность (B2)",
+                  "pl": "Kluczowy zwrot: Efektywność energetyczna (B2)",
+                  "en": "Key phrase: Energy efficiency (B2)"
+                },
+                "mode": "quiz"
+              },
+              {
+                "activity_id": "b2-energy-efficiency-listening",
+                "source_id": "b2-energy-efficiency-listening",
+                "kind": "listening_gap",
+                "title": {
+                  "ru": "Аудирование: впиши слово",
+                  "pl": "Słuchanie: wpisz słowo",
+                  "en": "Listening: type the word"
+                },
+                "lesson_id": "b2-energy-efficiency-reading",
+                "audio": {
+                  "normal": "polskiflow/audio/italian/b2/b2-energy-efficiency-normal.mp3",
+                  "slow": "polskiflow/audio/italian/b2/b2-energy-efficiency-slow.mp3"
+                }
+              },
+              {
+                "activity_id": "b2-energy-efficiency-phrase",
+                "source_id": "b2-energy-efficiency-phrase",
+                "kind": "phrase_builder",
+                "title": {
+                  "ru": "Собери фразу",
+                  "pl": "Ułóż zdanie",
+                  "en": "Build the sentence"
+                },
+                "lesson_id": "b2-energy-efficiency-reading"
+              },
+              {
+                "activity_id": "b2-energy-efficiency-writing",
+                "source_id": "b2-energy-efficiency-writing",
+                "kind": "lesson",
+                "title": {
+                  "ru": "Письменный ответ",
+                  "pl": "Odpowiedź pisemna",
+                  "en": "Written response"
+                },
+                "mode": "quiz"
+              },
+              {
+                "activity_id": "b2-energy-efficiency-dialogue",
+                "source_id": "b2-energy-efficiency-dialogue",
+                "kind": "roleplay",
+                "title": {
+                  "ru": "Мини-диалог",
+                  "pl": "Mini-dialog",
+                  "en": "Mini dialogue"
+                },
+                "lesson_id": "b2-energy-efficiency-reading"
+              }
+            ],
+            "goal": {
+              "ru": "Оценить модернизацию зданий и снижение расхода энергии.",
+              "pl": "Ocenić modernizację budynków i redukcję zużycia energii.",
+              "en": "Assess building upgrades and energy savings."
+            }
           }
         ]
       }
@@ -6040,6 +6336,78 @@
         "ru": "«Migliorano la qualità dell’aria» — точная публицистическая формула.",
         "pl": "«Migliorano la qualità dell’aria» to trafny argument.",
         "en": "“Migliorano la qualità dell’aria” is clear civic phrasing."
+      }
+    },
+    "a2-clothes-sizes-reading": {
+      "prompt": {
+        "ru": "Как спросить, есть ли эта рубашка другого цвета?",
+        "pl": "Jak zapytać, czy ta koszula jest w innym kolorze?",
+        "en": "How do you ask if this shirt comes in another colour?"
+      },
+      "options": [
+        "Avete questa camicia in un altro colore?",
+        "Dove sta colore camicia?",
+        "Voglio camicia grande."
+      ],
+      "correct_index": 0,
+      "explanation": {
+        "ru": "«In un altro colore» — естественная форма в магазине.",
+        "pl": "«In un altro colore» to naturalne pytanie w sklepie.",
+        "en": "“In un altro colore” is natural Italian."
+      }
+    },
+    "a2-car-rental-reading": {
+      "prompt": {
+        "ru": "Как спросить, нужно ли возвращать машину с полным баком?",
+        "pl": "Jak zapytać o zwrot auta z pełnym bakiem?",
+        "en": "How do you ask if you must return the car with a full tank?"
+      },
+      "options": [
+        "Devo restituire l’auto con il pieno?",
+        "Dove metto benzina?",
+        "Quanto costa auto oggi?"
+      ],
+      "correct_index": 0,
+      "explanation": {
+        "ru": "«Con il pieno» — «с полным баком».",
+        "pl": "«Con il pieno» oznacza z pełnym bakiem.",
+        "en": "“Con il pieno” means with a full tank."
+      }
+    },
+    "b1-quarterly-review-reading": {
+      "prompt": {
+        "ru": "Как отметить, что показатель вырос на десять процентов?",
+        "pl": "Jak powiedzieć, że wskaźnik wzrósł o dziesięć procent?",
+        "en": "How do you say the metric grew by ten percent?"
+      },
+      "options": [
+        "Il risultato è cresciuto del dieci per cento rispetto a gennaio.",
+        "Dieci per cento molto grande.",
+        "Numeri tutti su."
+      ],
+      "correct_index": 0,
+      "explanation": {
+        "ru": "«È cresciuto del...» — точная форма для роста показателей.",
+        "pl": "«È cresciuto del...» to poprawna forma dla wzrostu.",
+        "en": "“È cresciuto del...” is accurate business Italian."
+      }
+    },
+    "b2-energy-efficiency-reading": {
+      "prompt": {
+        "ru": "Как обосновать инвестицию в теплоизоляцию здания?",
+        "pl": "Jak uzasadnić inwestycję w termomodernizację budynku?",
+        "en": "How do you justify investing in building insulation?"
+      },
+      "options": [
+        "Il risparmio in bolletta ripaga l’investimento nel medio periodo.",
+        "Costa troppo e basta.",
+        "Non serve risparmiare energia."
+      ],
+      "correct_index": 0,
+      "explanation": {
+        "ru": "«Ripaga l’investimento nel medio periodo» — точная экономическая формула.",
+        "pl": "«Ripaga l’investimento nel medio periodo» to trafny argument.",
+        "en": "“Ripaga l’investimento nel medio periodo” is precise."
       }
     }
   },
@@ -10506,6 +10874,166 @@
         "pl": "Z częstym transportem publicznym: «trasporto pubblico frequente».",
         "en": "Frequent public transport."
       }
+    },
+    "a2-clothes-sizes-listening": {
+      "prompt": {
+        "ru": "Послушай и впиши пропущенное слово.",
+        "pl": "Posłuchaj i wpisz brakujące słowo.",
+        "en": "Listen and type the missing word."
+      },
+      "gap": [
+        "Posso provare questa giacca nella ",
+        " media?"
+      ],
+      "answers": [
+        "taglia"
+      ],
+      "retry": {
+        "ru": "Попробуй медленную запись.",
+        "pl": "Spróbuj wolniejszego nagrania.",
+        "en": "Try the slower recording."
+      },
+      "explanation": {
+        "ru": "Posso provare questa giacca nella taglia media?",
+        "pl": "Posso provare questa giacca nella taglia media?",
+        "en": "Posso provare questa giacca nella taglia media?"
+      }
+    },
+    "a2-clothes-sizes-writing": {
+      "prompt": {
+        "ru": "Напиши по-итальянски: «Это пальто мне немного мало».",
+        "pl": "Napisz po włosku: «Ten płaszcz jest na mnie trochę za mały».",
+        "en": "Write in Italian: “This coat is a bit small for me.”"
+      },
+      "answers": [
+        "Questo cappotto è un po' piccolo per me.",
+        "Questo cappotto è un po’ piccolo per me."
+      ],
+      "explanation": {
+        "ru": "Например: Questo cappotto è un po’ piccolo per me.",
+        "pl": "Na przykład: Questo cappotto è un po’ piccolo per me.",
+        "en": "For example: Questo cappotto è un po’ piccolo per me."
+      }
+    },
+    "a2-car-rental-listening": {
+      "prompt": {
+        "ru": "Послушай и впиши пропущенное слово.",
+        "pl": "Posłuchaj i wpisz brakujące słowo.",
+        "en": "Listen and type the missing word."
+      },
+      "gap": [
+        "L’",
+        " completa è già inclusa nel prezzo."
+      ],
+      "answers": [
+        "assicurazione"
+      ],
+      "retry": {
+        "ru": "Попробуй медленную запись.",
+        "pl": "Spróbuj wolniejszego nagrania.",
+        "en": "Try the slower recording."
+      },
+      "explanation": {
+        "ru": "L’assicurazione completa è già inclusa nel prezzo.",
+        "pl": "L’assicurazione completa è già inclusa nel prezzo.",
+        "en": "L’assicurazione completa è già inclusa nel prezzo."
+      }
+    },
+    "a2-car-rental-writing": {
+      "prompt": {
+        "ru": "Напиши по-итальянски: «Вот мои водительские права».",
+        "pl": "Napisz po włosku: «Oto moje prawo jazdy».",
+        "en": "Write in Italian: “Here is my driving licence.”"
+      },
+      "answers": [
+        "Ecco la mia patente.",
+        "Ecco la mia patente di guida."
+      ],
+      "explanation": {
+        "ru": "Например: Ecco la mia patente.",
+        "pl": "Na przykład: Ecco la mia patente.",
+        "en": "For example: Ecco la mia patente."
+      }
+    },
+    "b1-quarterly-review-listening": {
+      "prompt": {
+        "ru": "Послушай и впиши пропущенное слово.",
+        "pl": "Posłuchaj i wpisz brakujące słowo.",
+        "en": "Listen and type the missing word."
+      },
+      "gap": [
+        "Nel primo trimestre abbiamo superato il nostro ",
+        "."
+      ],
+      "answers": [
+        "obiettivo"
+      ],
+      "retry": {
+        "ru": "Попробуй медленную запись.",
+        "pl": "Spróbuj wolniejszego nagrania.",
+        "en": "Try the slower recording."
+      },
+      "explanation": {
+        "ru": "Nel primo trimestre abbiamo superato il nostro obiettivo.",
+        "pl": "Nel primo trimestre abbiamo superato il nostro obiettivo.",
+        "en": "Nel primo trimestre abbiamo superato il nostro obiettivo."
+      }
+    },
+    "b1-quarterly-review-writing": {
+      "prompt": {
+        "ru": "Напиши по-итальянски: «Команда выполнила все задачи в срок».",
+        "pl": "Napisz po włosku: «Zespół zrealizował wszystkie zadania na czas».",
+        "en": "Write in Italian: “The team completed all tasks on time.”"
+      },
+      "answers": [
+        "Il team ha completato tutte le attività in tempo.",
+        "La squadra ha completato tutti i compiti in tempo."
+      ],
+      "explanation": {
+        "ru": "Например: Il team ha completato tutte le attività in tempo.",
+        "pl": "Na przykład: Il team ha completato tutte le attività in tempo.",
+        "en": "For example: Il team ha completato tutte le attività in tempo."
+      }
+    },
+    "b2-energy-efficiency-listening": {
+      "prompt": {
+        "ru": "Послушай и впиши пропущенное слово.",
+        "pl": "Posłuchaj i wpisz brakujące słowo.",
+        "en": "Listen and type the missing word."
+      },
+      "gap": [
+        "L’isolamento termico riduce sensibilmente i ",
+        " invernali."
+      ],
+      "answers": [
+        "consumi"
+      ],
+      "retry": {
+        "ru": "Попробуй медленную запись.",
+        "pl": "Spróbuj wolniejszego nagrania.",
+        "en": "Try the slower recording."
+      },
+      "explanation": {
+        "ru": "L’isolamento termico riduce sensibilmente i consumi invernali.",
+        "pl": "L’isolamento termico riduce sensibilmente i consumi invernali.",
+        "en": "L’isolamento termico riduce sensibilmente i consumi invernali."
+      }
+    },
+    "b2-energy-efficiency-writing": {
+      "prompt": {
+        "ru": "Напиши по-итальянски: «Умные счётчики помогают сократить потери».",
+        "pl": "Napisz po włosku: «Inteligentne liczniki pomagają ograniczyć straty».",
+        "en": "Write in Italian: “Smart meters help reduce waste.”"
+      },
+      "answers": [
+        "I contatori intelligenti aiutano a ridurre gli sprechi.",
+        "I contatori smart aiutano a ridurre gli sprechi."
+      ],
+      "explanation": {
+        "ru": "Например: I contatori intelligenti aiutano a ridurre gli sprechi.",
+        "pl": "Na przykład: I contatori intelligenti aiutano a ridurre gli sprechi.",
+        "en": "For example: I contatori intelligenti aiutano a ridurre gli sprechi."
+      }
     }
   },
   "web_order": {
@@ -12587,6 +13115,114 @@
         "ru": "Начни с: Occorre potenziare",
         "pl": "Zacznij od: Occorre potenziare",
         "en": "Start with: Occorre potenziare"
+      },
+      "explanation": {
+        "ru": "Верный порядок слов.",
+        "pl": "Poprawny szyk zdania.",
+        "en": "Correct word order."
+      }
+    },
+    "a2-clothes-sizes-phrase": {
+      "prompt": {
+        "ru": "Собери фразу по порядку.",
+        "pl": "Ułóż zdanie po kolei.",
+        "en": "Put the sentence in order."
+      },
+      "parts": [
+        "i camerini?",
+        "Mi scusi,",
+        "dove sono"
+      ],
+      "order": [
+        1,
+        2,
+        0
+      ],
+      "retry": {
+        "ru": "Начни с: Mi scusi,",
+        "pl": "Zacznij od: Mi scusi,",
+        "en": "Start with: Mi scusi,"
+      },
+      "explanation": {
+        "ru": "Верный порядок слов.",
+        "pl": "Poprawny szyk zdania.",
+        "en": "Correct word order."
+      }
+    },
+    "a2-car-rental-phrase": {
+      "prompt": {
+        "ru": "Собери фразу по порядку.",
+        "pl": "Ułóż zdanie po kolei.",
+        "en": "Put the sentence in order."
+      },
+      "parts": [
+        "entro le otto",
+        "Riconsegneremo",
+        "la macchina."
+      ],
+      "order": [
+        1,
+        2,
+        0
+      ],
+      "retry": {
+        "ru": "Начни с: Riconsegneremo",
+        "pl": "Zacznij od: Riconsegneremo",
+        "en": "Start with: Riconsegneremo"
+      },
+      "explanation": {
+        "ru": "Верный порядок слов.",
+        "pl": "Poprawny szyk zdania.",
+        "en": "Correct word order."
+      }
+    },
+    "b1-quarterly-review-phrase": {
+      "prompt": {
+        "ru": "Собери фразу по порядку.",
+        "pl": "Ułóż zdanie po kolei.",
+        "en": "Put the sentence in order."
+      },
+      "parts": [
+        "i dati aggiornati",
+        "Condivideremo",
+        "nella presentazione."
+      ],
+      "order": [
+        1,
+        0,
+        2
+      ],
+      "retry": {
+        "ru": "Начни с: Condivideremo",
+        "pl": "Zacznij od: Condivideremo",
+        "en": "Start with: Condivideremo"
+      },
+      "explanation": {
+        "ru": "Верный порядок слов.",
+        "pl": "Poprawny szyk zdania.",
+        "en": "Correct word order."
+      }
+    },
+    "b2-energy-efficiency-phrase": {
+      "prompt": {
+        "ru": "Собери фразу по порядку.",
+        "pl": "Ułóż zdanie po kolei.",
+        "en": "Put the sentence in order."
+      },
+      "parts": [
+        "i consumi",
+        "Monitoriamo",
+        "in tempo reale."
+      ],
+      "order": [
+        1,
+        0,
+        2
+      ],
+      "retry": {
+        "ru": "Начни с: Monitoriamo",
+        "pl": "Zacznij od: Monitoriamo",
+        "en": "Start with: Monitoriamo"
       },
       "explanation": {
         "ru": "Верный порядок слов.",
@@ -17250,6 +17886,234 @@
           "ru": "Попробуй: Le zone pedonali migliorano la qualità dell’aria e il commercio locale. -> Occorre potenziare il trasporto pubblico nelle periferie.",
           "pl": "Spróbuj: Le zone pedonali migliorano la qualità dell’aria e il commercio locale. -> Occorre potenziare il trasporto pubblico nelle periferie.",
           "en": "Try: Le zone pedonali migliorano la qualità dell’aria e il commercio locale. -> Occorre potenziare il trasporto pubblico nelle periferie."
+        },
+        "success": {
+          "ru": "Отличный диалог!",
+          "pl": "Świetny dialog!",
+          "en": "Great dialogue!"
+        }
+      }
+    },
+    "a2-clothes-sizes-dialogue": {
+      "prompt": {
+        "ru": "Выбери подходящие реплики в диалоге.",
+        "pl": "Wybierz odpowiednie odpowiedzi w dialogu.",
+        "en": "Choose the right replies in the dialogue."
+      },
+      "nodes": {
+        "start": {
+          "line": "Buongiorno! Posso aiutarLa?",
+          "choices": [
+            {
+              "label": "Avete questa camicia in un altro colore?",
+              "target": "followup"
+            },
+            {
+              "label": "Arrivederci.",
+              "target": "miss"
+            }
+          ]
+        },
+        "followup": {
+          "line": "Sì, anche in blu e in bianco.",
+          "choices": [
+            {
+              "label": "Mi scusi, dove sono i camerini?",
+              "target": "done"
+            },
+            {
+              "label": "Non importa.",
+              "target": "miss"
+            }
+          ]
+        },
+        "miss": {
+          "line": "Mi scusi, può ripetere?",
+          "choices": [],
+          "result": "miss"
+        },
+        "done": {
+          "line": "In fondo a destra!",
+          "choices": [],
+          "result": "success"
+        }
+      },
+      "results": {
+        "miss": {
+          "ru": "Попробуй: Avete questa camicia in un altro colore? -> Mi scusi, dove sono i camerini?",
+          "pl": "Spróbuj: Avete questa camicia in un altro colore? -> Mi scusi, dove sono i camerini?",
+          "en": "Try: Avete questa camicia in un altro colore? -> Mi scusi, dove sono i camerini?"
+        },
+        "success": {
+          "ru": "Отличный диалог!",
+          "pl": "Świetny dialog!",
+          "en": "Great dialogue!"
+        }
+      }
+    },
+    "a2-car-rental-dialogue": {
+      "prompt": {
+        "ru": "Выбери подходящие реплики в диалоге.",
+        "pl": "Wybierz odpowiednie odpowiedzi w dialogu.",
+        "en": "Choose the right replies in the dialogue."
+      },
+      "nodes": {
+        "start": {
+          "line": "Ecco le chiavi della vettura, ha domande?",
+          "choices": [
+            {
+              "label": "Devo restituire l’auto con il pieno?",
+              "target": "followup"
+            },
+            {
+              "label": "Ciao.",
+              "target": "miss"
+            }
+          ]
+        },
+        "followup": {
+          "line": "Sì, c’è una stazione di servizio proprio qui fuori.",
+          "choices": [
+            {
+              "label": "Riconsegneremo la macchina entro le otto.",
+              "target": "done"
+            },
+            {
+              "label": "Non lo so.",
+              "target": "miss"
+            }
+          ]
+        },
+        "miss": {
+          "line": "Può ripetere, per favore?",
+          "choices": [],
+          "result": "miss"
+        },
+        "done": {
+          "line": "Perfetto, buon viaggio!",
+          "choices": [],
+          "result": "success"
+        }
+      },
+      "results": {
+        "miss": {
+          "ru": "Попробуй: Devo restituire l’auto con il pieno? -> Riconsegneremo la macchina entro le otto.",
+          "pl": "Spróbuj: Devo restituire l’auto con il pieno? -> Riconsegneremo la macchina entro le otto.",
+          "en": "Try: Devo restituire l’auto con il pieno? -> Riconsegneremo la macchina entro le otto."
+        },
+        "success": {
+          "ru": "Отличный диалог!",
+          "pl": "Świetny dialog!",
+          "en": "Great dialogue!"
+        }
+      }
+    },
+    "b1-quarterly-review-dialogue": {
+      "prompt": {
+        "ru": "Выбери подходящие реплики в диалоге.",
+        "pl": "Wybierz odpowiednie odpowiedzi w dialogu.",
+        "en": "Choose the right replies in the dialogue."
+      },
+      "nodes": {
+        "start": {
+          "line": "Come è andato il trimestre rispetto alle previsioni?",
+          "choices": [
+            {
+              "label": "Il risultato è cresciuto del dieci per cento rispetto a gennaio.",
+              "target": "followup"
+            },
+            {
+              "label": "Non lo so.",
+              "target": "miss"
+            }
+          ]
+        },
+        "followup": {
+          "line": "Ottimo! Quando vedremo le cifre complete?",
+          "choices": [
+            {
+              "label": "Condivideremo i dati aggiornati nella presentazione.",
+              "target": "done"
+            },
+            {
+              "label": "Mai.",
+              "target": "miss"
+            }
+          ]
+        },
+        "miss": {
+          "line": "Può chiarire questo dato?",
+          "choices": [],
+          "result": "miss"
+        },
+        "done": {
+          "line": "Perfetto, ci aggiorniamo venerdì!",
+          "choices": [],
+          "result": "success"
+        }
+      },
+      "results": {
+        "miss": {
+          "ru": "Попробуй: Il risultato è cresciuto del dieci per cento rispetto a gennaio. -> Condivideremo i dati aggiornati nella presentazione.",
+          "pl": "Spróbuj: Il risultato è cresciuto del dieci per cento rispetto a gennaio. -> Condivideremo i dati aggiornati nella presentazione.",
+          "en": "Try: Il risultato è cresciuto del dieci per cento rispetto a gennaio. -> Condivideremo i dati aggiornati nella presentazione."
+        },
+        "success": {
+          "ru": "Отличный диалог!",
+          "pl": "Świetny dialog!",
+          "en": "Great dialogue!"
+        }
+      }
+    },
+    "b2-energy-efficiency-dialogue": {
+      "prompt": {
+        "ru": "Выбери подходящие реплики в диалоге.",
+        "pl": "Wybierz odpowiednie odpowiedzi w dialogu.",
+        "en": "Choose the right replies in the dialogue."
+      },
+      "nodes": {
+        "start": {
+          "line": "Perché conviene ristrutturare l’impianto quest’anno?",
+          "choices": [
+            {
+              "label": "Il risparmio in bolletta ripaga l’investimento nel medio periodo.",
+              "target": "followup"
+            },
+            {
+              "label": "Non conviene.",
+              "target": "miss"
+            }
+          ]
+        },
+        "followup": {
+          "line": "E come verifichiamo i risultati mensili?",
+          "choices": [
+            {
+              "label": "Monitoriamo i consumi in tempo reale.",
+              "target": "done"
+            },
+            {
+              "label": "Non lo so.",
+              "target": "miss"
+            }
+          ]
+        },
+        "miss": {
+          "line": "Può spiegare meglio il vantaggio?",
+          "choices": [],
+          "result": "miss"
+        },
+        "done": {
+          "line": "Ottimo approccio basato sui dati!",
+          "choices": [],
+          "result": "success"
+        }
+      },
+      "results": {
+        "miss": {
+          "ru": "Попробуй: Il risparmio in bolletta ripaga l’investimento nel medio periodo. -> Monitoriamo i consumi in tempo reale.",
+          "pl": "Spróbuj: Il risparmio in bolletta ripaga l’investimento nel medio periodo. -> Monitoriamo i consumi in tempo reale.",
+          "en": "Try: Il risparmio in bolletta ripaga l’investimento nel medio periodo. -> Monitoriamo i consumi in tempo reale."
         },
         "success": {
           "ru": "Отличный диалог!",
