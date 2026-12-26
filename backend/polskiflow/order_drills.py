@@ -36,6 +36,8 @@ ORDER_BANK: dict[str, dict[str, tuple[OrderItem, ...]]] = {
             _o("pl_o_a1_6", "Семья", "Moja siostra pracuje w małym biurze.", "Расскажи, где работает сестра.", "Opowiedz, gdzie pracuje siostra.", "Say where your sister works."),
             _o("pl_o_a1_7", "Время", "Spotkanie zaczyna się o dziewiątej rano.", "Назови время начала встречи.", "Podaj godzinę rozpoczęcia spotkania.", "State when the meeting starts."),
             _o("pl_o_a1_8", "Отель", "Zarezerwowałem pokój na dwie noce.", "Скажи о брони на две ночи.", "Powiedz o rezerwacji na dwie noce.", "Mention a booking for two nights."),
+            _o("pl_o_a1_9", "Погода", "Dzisiaj na dworze jest bardzo zimno.", "Скажи, что сегодня на улице очень холодно.", "Powiedz, że dziś jest bardzo zimno.", "Say it is very cold outside today."),
+            _o("pl_o_a1_10", "Еда", "Poproszę jedną szklankę wody mineralnej.", "Попроси стакан минеральной воды.", "Poproś o szklankę wody mineralnej.", "Ask for a glass of mineral water."),
         ),
         "A2": (
             _o("pl_o_a2_1", "Выходные", "Wczoraj wieczorem poszliśmy razem do kina.", "Расскажи о вчерашнем вечере.", "Opowiedz o wczorajszym wieczorze.", "Describe yesterday evening."),
@@ -46,6 +48,8 @@ ORDER_BANK: dict[str, dict[str, tuple[OrderItem, ...]]] = {
             _o("pl_o_a2_6", "Почта", "Chciałbym wysłać tę paczkę poleconym.", "Попроси отправить посылку заказным.", "Poproś o wysłanie paczki poleconym.", "Ask to send a parcel registered."),
             _o("pl_o_a2_7", "Квартира", "Szukamy cichego mieszkania blisko parku.", "Опиши поиск квартиры.", "Opisz poszukiwanie mieszkania.", "Describe flat hunting."),
             _o("pl_o_a2_8", "Ресторан", "Czy macie wolny stolik przy oknie?", "Спроси о свободном столике.", "Zapytaj o wolny stolik.", "Ask for a free table."),
+            _o("pl_o_a2_9", "Дорога", "Proszę iść prosto i skręcić w lewo.", "Объясни дорогу: прямо и налево.", "Wskaż drogę: prosto i w lewo.", "Give directions: straight and left."),
+            _o("pl_o_a2_10", "Приглашение", "Spotkajmy się o szóstej przed muzeum.", "Предложи встретиться в шесть у музея.", "Zaproponuj spotkanie przed muzeum.", "Suggest meeting at six at the museum."),
         ),
         "B1": (
             _o("pl_o_b1_1", "Условие", "Gdybym miał więcej czasu pojechałbym nad morze.", "Вырази условие с «gdybym».", "Wyraź warunek z «gdybym».", "Express a conditional with «gdybym»."),
@@ -56,6 +60,8 @@ ORDER_BANK: dict[str, dict[str, tuple[OrderItem, ...]]] = {
             _o("pl_o_b1_6", "Сервис", "Prosimy o przesłanie potwierdzenia do piątku.", "Попроси прислать подтверждение.", "Poproś o przesłanie potwierdzenia.", "Ask for confirmation by Friday."),
             _o("pl_o_b1_7", "Опыт", "Wcześniej pracowałem przez trzy lata w logistyce.", "Расскажи о прошлом опыте.", "Opowiedz o wcześniejszym doświadczeniu.", "Describe past work experience."),
             _o("pl_o_b1_8", "Совет", "Na twoim miejscu sprawdziłbym warunki umowy.", "Дай совет на тему договора.", "Udziel rady dotyczącej umowy.", "Give advice about a contract."),
+            _o("pl_o_b1_9", "Финансы", "Chciałbym zmienić obecny plan na inny.", "Скажи о желании сменить тариф.", "Powiedz o zmianie planu.", "Ask to switch your current plan."),
+            _o("pl_o_b1_10", "Встреча", "Przepraszam ale musimy przełożyć spotkanie.", "Вежливо предложи перенести встречу.", "Uprzejmie przełóż spotkanie.", "Politely reschedule the meeting."),
         ),
         "B2": (
             _o("pl_o_b2_1", "Анализ", "Czytając umowę warto dokładnie sprawdzić wszystkie terminy.", "Сформулируй совет с деепричастием.", "Użyj imiesłowu przysłówkowego «Czytając».", "Use the adverbial participle «Czytając»."),
@@ -66,6 +72,8 @@ ORDER_BANK: dict[str, dict[str, tuple[OrderItem, ...]]] = {
             _o("pl_o_b2_6", "Процессы", "Projekt jest obecnie realizowany przez dwa zespoły.", "Опиши текущий пассивный процесс.", "Opisz trwającą stronę bierną.", "Describe an ongoing passive process."),
             _o("pl_o_b2_7", "Право", "Pod warunkiem zgody stron aneks wejdzie w życie.", "Сформулируй условие вступления в силу.", "Sformułuj warunek wejścia w życie.", "State condition for taking effect."),
             _o("pl_o_b2_8", "Медиа", "Warto oddzielić sprawdzone fakty od samych opinii.", "Сформулируй тезис о фактах и мнениях.", "Oddziel fakty od opinii.", "Separate facts from opinions."),
+            _o("pl_o_b2_9", "Этика", "Nadzór człowieka pozostaje kluczowy dla zaufania.", "Скажи о роли контроля человека.", "Podkreśl rolę nadzoru człowieka.", "Stress human oversight for trust."),
+            _o("pl_o_b2_10", "Климат", "Zielone przestrzenie obniżają temperaturę w miastach.", "Скажи, что зелёные зоны снижают жару.", "Powiedz o wpływie zieleni na temperaturę.", "Say green spaces lower city heat."),
         ),
     },
     "es": {
@@ -78,6 +86,8 @@ ORDER_BANK: dict[str, dict[str, tuple[OrderItem, ...]]] = {
             _o("es_o_a1_6", "Интересы", "A mí me gusta viajar en tren.", "Скажи, что любишь ездить на поезде.", "Powiedz, że lubisz podróżować pociągiem.", "Say you like travelling by train."),
             _o("es_o_a1_7", "Работа", "Voy al trabajo en autobús cada mañana.", "Скажи, как добираешься на работу.", "Powiedz, czym jeździsz do pracy.", "Say how you commute to work."),
             _o("es_o_a1_8", "Планы", "Mañana voy a visitar el museo.", "Скажи о плане посетить музей завтра.", "Powiedz o jutrzejszej wizycie w muzeum.", "Say you will visit the museum tomorrow."),
+            _o("es_o_a1_9", "Погода", "Hoy hace sol y buen tiempo.", "Опиши солнечную погоду сегодня.", "Opisz dzisiejszą słoneczną pogodę.", "Describe sunny weather today."),
+            _o("es_o_a1_10", "Дом", "Mi apartamento es luminoso y tranquilo.", "Опиши светлую и тихую квартиру.", "Opisz jasne i ciche mieszkanie.", "Describe a bright and quiet flat."),
         ),
         "A2": (
             _o("es_o_a2_1", "Прошлое", "Ayer fuimos al museo con mis amigos.", "Расскажи о вчерашнем походе в музей.", "Opowiedz o wczorajszej wizycie w muzeum.", "Describe yesterday's museum trip."),
@@ -88,6 +98,8 @@ ORDER_BANK: dict[str, dict[str, tuple[OrderItem, ...]]] = {
             _o("es_o_a2_6", "Помощь", "Sabes dónde está la farmacia más cercana?", "Спроси, где ближайшая аптека.", "Zapytaj o najbliższą aptekę.", "Ask where the nearest pharmacy is."),
             _o("es_o_a2_7", "Жильё", "El año próximo alquilaremos un piso nuevo.", "Скажи о планах аренды в будущем году.", "Powiedz o planach wynajmu w przyszłym roku.", "State next year's rental plans."),
             _o("es_o_a2_8", "Транспорт", "El lunes tuve que esperar el tren.", "Скажи, что в понедельник пришлось ждать поезд.", "Powiedz, że w poniedziałek czekałeś na pociąg.", "Say you had to wait for the train."),
+            _o("es_o_a2_9", "Почта", "Quiero enviar este paquete a Madrid.", "Скажи о желании отправить посылку в Мадрид.", "Powiedz o wysłaniu paczki do Madrytu.", "Say you want to send a parcel to Madrid."),
+            _o("es_o_a2_10", "Ресторан", "La cuenta por favor para la mesa.", "Попроси счёт за столик.", "Poproś o rachunek do stolika.", "Ask for the bill for the table."),
         ),
         "B1": (
             _o("es_o_b1_1", "Надежда", "Espero que haga buen tiempo mañana.", "Вырази надежду на хорошую погоду.", "Wyraź nadzieję na dobrą pogodę.", "Express hope for good weather."),
@@ -98,6 +110,8 @@ ORDER_BANK: dict[str, dict[str, tuple[OrderItem, ...]]] = {
             _o("es_o_b1_6", "Процесс", "Ahora mismo estamos revisando los últimos detalles.", "Скажи, что сейчас проверяете детали.", "Powiedz, że teraz sprawdzacie szczegóły.", "Say you are reviewing details now."),
             _o("es_o_b1_7", "Новость", "El tren acaba de llegar al andén.", "Скажи, что поезд только что прибыл.", "Powiedz, że pociąg właśnie przyjechał.", "Say the train has just arrived."),
             _o("es_o_b1_8", "Уступка", "Salimos a caminar aunque llueva un poco.", "Скажи о прогулке, даже если пойдёт дождь.", "Powiedz o spacerze, nawet jeśli popada.", "Say you'll walk even if it rains."),
+            _o("es_o_b1_9", "Документы", "He enviado todos los documentos por correo.", "Скажи об отправке всех документов.", "Powiedz o wysłaniu wszystkich dokumentów.", "Say you sent all documents by email."),
+            _o("es_o_b1_10", "Финансы", "Podría cambiar mi plan este mes?", "Спроси о смене тарифа в этом месяце.", "Zapytaj o zmianę planu w tym miesiącu.", "Ask about changing your plan."),
         ),
         "B2": (
             _o("es_o_b2_1", "Условие II", "Si tuviéramos más presupuesto ampliaríamos el equipo.", "Построй условие 2-го типа о бюджете.", "Zbuduj drugi okres warunkowy o budżecie.", "Build a 2nd conditional on budget."),
@@ -108,6 +122,8 @@ ORDER_BANK: dict[str, dict[str, tuple[OrderItem, ...]]] = {
             _o("es_o_b2_6", "Поиск", "Buscamos a alguien que hable dos idiomas.", "Опиши требование к кандидату.", "Opisz wymaganie wobec kandydata.", "Describe a requirement for a candidate."),
             _o("es_o_b2_7", "Решения", "En esta empresa se toman decisiones con datos.", "Скажи, что решения опираются на данные.", "Powiedz, że decyzje opierają się na danych.", "Say decisions are data-driven."),
             _o("es_o_b2_8", "Время", "En cuanto recibamos confirmación empezaremos la fase.", "Скажи о старте сразу после подтверждения.", "Powiedz o starcie po otrzymaniu potwierdzenia.", "Say you'll start once confirmed."),
+            _o("es_o_b2_9", "Риски", "Necesitamos evaluar los riesgos antes de lanzar.", "Скажи о необходимости оценить риски.", "Powiedz o potrzebie oceny ryzyka.", "Say we must assess risks before launch."),
+            _o("es_o_b2_10", "Приватность", "Protegemos los datos personales con reglas claras.", "Скажи о защите данных ясными правилами.", "Powiedz o ochronie danych jasnymi zasadami.", "Say personal data is protected by clear rules."),
         ),
     },
     "it-pilot": {
@@ -120,6 +136,8 @@ ORDER_BANK: dict[str, dict[str, tuple[OrderItem, ...]]] = {
             _o("it_o_a1_6", "Город", "In questa piazza ci sono due farmacie.", "Скажи про две аптеки на площади.", "Powiedz o dwóch aptekach na placu.", "Mention two pharmacies on the square."),
             _o("it_o_a1_7", "Транспорт", "Vado al lavoro in autobus ogni mattina.", "Скажи, что ездишь на работу на автобусе.", "Powiedz, że jeździsz do pracy autobusem.", "Say you commute by bus."),
             _o("it_o_a1_8", "Интересы", "Mi piace molto ascoltare musica italiana.", "Скажи, что любишь итальянскую музыку.", "Powiedz, że lubisz włoską muzykę.", "Say you like Italian music."),
+            _o("it_o_a1_9", "Погода", "Oggi fa freddo ma c’è il sole.", "Скажи, что холодно, но солнечно.", "Powiedz, że jest zimno, ale słonecznie.", "Say it is cold but sunny today."),
+            _o("it_o_a1_10", "Еда", "Vorrei un bicchiere d’acqua naturale.", "Попроси стакан воды без газа.", "Poproś o szklankę wody niegazowanej.", "Ask for a glass of still water."),
         ),
         "A2": (
             _o("it_o_a2_1", "Выходные", "Sabato scorso siamo andati a Bologna insieme.", "Расскажи о поездке в Болонью.", "Opowiedz o wyjeździe do Bolonii.", "Describe a trip to Bologna."),
@@ -130,6 +148,8 @@ ORDER_BANK: dict[str, dict[str, tuple[OrderItem, ...]]] = {
             _o("it_o_a2_6", "Сравнение", "Il treno veloce costa più dell’autobus.", "Сравни стоимость поезда и автобуса.", "Porównaj cenę pociągu i autobusu.", "Compare train and bus prices."),
             _o("it_o_a2_7", "Режим", "Ogni mattina mi sveglio alle sette.", "Скажи о времени пробуждения.", "Powiedz, o której się budzisz.", "Say when you wake up."),
             _o("it_o_a2_8", "Врач", "Ieri non sono potuto uscire per febbre.", "Скажи, что не смог выйти из-за температуры.", "Powiedz, że nie mogłeś wyjść z powodu gorączki.", "Say you couldn't go out due to fever."),
+            _o("it_o_a2_9", "Музей", "Vorrei due biglietti con audioguida inclusa.", "Попроси два билета с аудиогидом.", "Poproś o dwa bilety z audioprzewodnikiem.", "Ask for two tickets with audio guide."),
+            _o("it_o_a2_10", "Ужин", "Grazie mille per l’invito a cena.", "Поблагодари за приглашение на ужин.", "Podziękuj za zaproszenie na kolację.", "Thank for the dinner invitation."),
         ),
         "B1": (
             _o("it_o_b1_1", "Совет", "Al tuo posto chiamerei subito l’assistenza.", "Дай совет обратиться в поддержку.", "Poradź kontakt ze wsparciem.", "Advise calling support right away."),
@@ -140,6 +160,8 @@ ORDER_BANK: dict[str, dict[str, tuple[OrderItem, ...]]] = {
             _o("it_o_b1_6", "Офис", "L’azienda per cui lavoro ha uffici ovunque.", "Соедини части с «per cui».", "Połącz zdania z «per cui».", "Link clauses with «per cui»."),
             _o("it_o_b1_7", "Поездки", "Vai spesso a Milano? Ci vado sempre.", "Ответь с частицей места «ci».", "Odpowiedz z zaimkiem «ci».", "Answer using adverbial «ci»."),
             _o("it_o_b1_8", "Запрос", "Signora firmi pure questo modulo qui.", "Вежливо попроси подписать форму.", "Uprzejmie poproś o podpis.", "Politely ask to sign the form."),
+            _o("it_o_b1_9", "Привычки", "Cerco di camminare almeno trenta minuti.", "Скажи, что стараешься гулять 30 минут.", "Powiedz, że starasz się spacerować.", "Say you try to walk 30 minutes."),
+            _o("it_o_b1_10", "Спринт", "Siamo pronti per la prossima fase.", "Скажи о готовности к следующему этапу.", "Powiedz o gotowości do kolejnego etapu.", "Say you're ready for the next phase."),
         ),
         "B2": (
             _o("it_o_b2_1", "Условие II", "Se avessimo più tempo approfondiremmo la ricerca.", "Построй условие 2-го типа.", "Zbuduj drugi okres warunkowy.", "Build a 2nd conditional."),
@@ -150,6 +172,8 @@ ORDER_BANK: dict[str, dict[str, tuple[OrderItem, ...]]] = {
             _o("it_o_b2_6", "Цель", "Al fine di evitare ritardi inviate oggi.", "Используй оборот «Al fine di».", "Użyj zwrotu «Al fine di».", "Use formal «Al fine di»."),
             _o("it_o_b2_7", "Этика", "La trasparenza dei criteri rafforza la fiducia.", "Скажи о связи прозрачности и доверия.", "Powiedz o wpływie przejrzystości na zaufanie.", "State transparency strengthens trust."),
             _o("it_o_b2_8", "Команда", "In questo reparto si lavora in asincrono.", "Используй безличное «si lavora».", "Użyj bezosobowego «si lavora».", "Use impersonal «si lavora»."),
+            _o("it_o_b2_9", "Климат", "Servono investimenti pubblici a lungo termine.", "Скажи о необходимости долгосрочных инвестиций.", "Powiedz o potrzebie długich inwestycji.", "Say long-term public investments are needed."),
+            _o("it_o_b2_10", "Приватность", "L’utente può revocare il consenso subito.", "Скажи, что пользователь может отозвать согласие.", "Powiedz o możliwości cofnięcia zgody.", "Say the user can revoke consent."),
         ),
     },
     "en": {
@@ -162,6 +186,8 @@ ORDER_BANK: dict[str, dict[str, tuple[OrderItem, ...]]] = {
             _o("en_o_a1_6", "Routine", "I usually wake up at seven o'clock.", "Скажи, во сколько обычно просыпаешься.", "Powiedz, o której zwykle wstajesz.", "Say when you usually wake up."),
             _o("en_o_a1_7", "Town", "There are two pharmacies on this street.", "Скажи про две аптеки на этой улице.", "Powiedz o dwóch aptekach na tej ulicy.", "Mention two pharmacies on this street."),
             _o("en_o_a1_8", "Intro", "She lives in London with her sister.", "Скажи, где и с кем она живёт.", "Powiedz, gdzie i z kim mieszka.", "Say where and with whom she lives."),
+            _o("en_o_a1_9", "Home", "Our new flat is bright and quiet.", "Опиши светлую и тихую квартиру.", "Opisz jasne i ciche mieszkanie.", "Describe a bright and quiet flat."),
+            _o("en_o_a1_10", "Weather", "Take an umbrella because it might rain.", "Предупреди взять зонт на случай дождя.", "Przypomnij o parasolu na wypadek deszczu.", "Remind to take an umbrella."),
         ),
         "A2": (
             _o("en_o_a2_1", "Weekend", "Yesterday we visited the Roman Baths museum.", "Расскажи о вчерашнем визите в музей.", "Opowiedz o wczorajszej wizycie w muzeum.", "Describe yesterday's museum visit."),
@@ -172,6 +198,8 @@ ORDER_BANK: dict[str, dict[str, tuple[OrderItem, ...]]] = {
             _o("en_o_a2_6", "Post", "How long does tracked delivery usually take?", "Спроси о сроке отслеживаемой доставки.", "Zapytaj o czas dostawy rejestrowanej.", "Ask how long tracked delivery takes."),
             _o("en_o_a2_7", "Condition", "If it rains tomorrow we will stay indoors.", "Построй реальное условие на завтра.", "Zbuduj pierwszy okres warunkowy.", "Build a 1st conditional."),
             _o("en_o_a2_8", "Advice", "You should check the platform screen first.", "Посоветуй сначала проверить табло.", "Poradź najpierw sprawdzić tablicę.", "Advise checking the platform screen."),
+            _o("en_o_a2_9", "Flights", "Boarding starts twenty minutes before departure.", "Назови время начала посадки.", "Podaj czas rozpoczęcia boardingu.", "State when boarding begins."),
+            _o("en_o_a2_10", "Pharmacy", "Take one tablet after each meal.", "Скажи принимать по таблетке после еды.", "Powiedz, aby brać tabletkę po posiłku.", "Advise taking a tablet after meals."),
         ),
         "B1": (
             _o("en_o_b1_1", "Work", "They decided to switch to hybrid work.", "Скажи о решении перейти на гибридный график.", "Powiedz o przejściu na pracę hybrydową.", "Say they switched to hybrid work."),
@@ -182,6 +210,8 @@ ORDER_BANK: dict[str, dict[str, tuple[OrderItem, ...]]] = {
             _o("en_o_b1_6", "Rental", "Could you confirm when the deposit is returned?", "Спроси о сроке возврата депозита.", "Zapytaj o termin zwrotu kaucji.", "Ask when the deposit is returned."),
             _o("en_o_b1_7", "Thanks", "Thank you for sharing the agenda early.", "Поблагодари за раннюю отправку повестки.", "Podziękuj za wczesne przesłanie agendy.", "Thank for sharing the agenda early."),
             _o("en_o_b1_8", "Rules", "You don't have to renew it manually.", "Скажи, что вручную продлевать не нужно.", "Powiedz, że nie trzeba przedłużać ręcznie.", "Say manual renewal isn't needed."),
+            _o("en_o_b1_9", "Feedback", "I liked the clear structure of your report.", "Похвали понятную структуру отчёта.", "Pochwal przejrzystą strukturę raportu.", "Praise the clear report structure."),
+            _o("en_o_b1_10", "Launch", "Clear onboarding improved weekly user retention.", "Скажи, что понятный онбординг поднял удержание.", "Powiedz, że onboarding poprawił retencję.", "Say clear onboarding improved retention."),
         ),
         "B2": (
             _o("en_o_b2_1", "Inversion", "Had we known earlier we would have adjusted.", "Используй инверсию 3-го типа («Had we...»).", "Użyj inwersji w 3. trybie warunkowym.", "Use 3rd-conditional inversion."),
@@ -192,6 +222,8 @@ ORDER_BANK: dict[str, dict[str, tuple[OrderItem, ...]]] = {
             _o("en_o_b2_6", "Mixed", "If she had accepted she would live here.", "Построй смешанное условие.", "Zbuduj mieszany okres warunkowy.", "Build a mixed conditional."),
             _o("en_o_b2_7", "Policy", "The new standard is expected to take effect.", "Используй пассивную конструкцию ожидания.", "Użyj biernej konstrukcji oczekiwania.", "Use passive reporting structure."),
             _o("en_o_b2_8", "Contrast", "Remote work saves time whereas workshops aid onboarding.", "Противопоставь две части союзом «whereas».", "Przeciwstaw dwa zdania spójnikiem «whereas».", "Contrast two clauses with «whereas»."),
+            _o("en_o_b2_9", "Privacy", "We collect only strictly necessary user data.", "Скажи о принципе минимизации данных.", "Powiedz o zasadzie minimalizacji danych.", "State data minimisation clearly."),
+            _o("en_o_b2_10", "Macro", "Diversifying revenue reduces exposure to seasonal downturns.", "Скажи, что диверсификация снижает риски.", "Powiedz, że dywersyfikacja ogranicza ryzyko.", "State diversification reduces downturn exposure."),
         ),
     },
 }
