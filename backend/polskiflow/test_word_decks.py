@@ -164,7 +164,7 @@ class WordDeckTests(TestCase):
         self.assertEqual(LEVELS, ("A1", "A2", "B1", "B2", "C1", "C2"))
         self.assertEqual(tuple(DECKS), tuple(level.lower() for level in LEVELS))
         self.assertEqual({level: len(topics) for level, topics in DECKS.items()},
-                         {"a1": 7, "a2": 7, "b1": 7, "b2": 7, "c1": 3, "c2": 3})
+                         {"a1": 8, "a2": 8, "b1": 8, "b2": 8, "c1": 3, "c2": 3})
         for column in COURSE_COLUMNS.values():
             words = [row[column].casefold() for topics in DECKS.values() for _, rows in topics.values() for row in rows]
             self.assertEqual(len(set(words)), len(words))
