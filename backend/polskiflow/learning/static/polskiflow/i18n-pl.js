@@ -2837,6 +2837,7 @@ window.PolskiFlowPolishMessages = {
   "Пора повторить аудирование B2 после разбора ошибок.": "Czas powtórzyć słuchanie B2 po analizie błędów.",
   "Пора повторить фразу": "Czas powtórzyć zwrot",
   "Порядок доводов, повтор и синтаксический параллелизм направляют внимание. Сильная композиция делает логику видимой; она не должна подменять доказательство эмоциональным эффектом.": "Kolejność argumentów, powtórzenie i paralelizm składniowy kierują uwagą. Silna kompozycja uwidacznia logikę; nie powinna zastępować dowodu efektem emocjonalnym.",
+  "Порядок слов": "Szyk zdania",
   "Порядок стоит изменить": "Warto zmienić kolejność",
   "Посетить кассу после работы": "Odwiedź kasę po pracy",
   "После 12 используется форма lat: dwanaście lat.": "Po liczbie 12 używamy formy lat: dwanaście lat.",

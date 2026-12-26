@@ -1,0 +1,84 @@
+{% extends "server_translated_base.html" %}
+{% load i18n %}
+{% block title %}{% translate "Порядок слов" %} · LingoFlow{% endblock %}
+{% block body_class %}exercise-screen{% if study_lang == "es" %} exercise-screen-es{% endif %}{% endblock %}
+{% block content %}
+<div class="lesson-shell" data-order-drill data-course-id="{{ study_lang }}">
+  {% translate "Порядок слов" as order_title %}
+  {% include "partials/practice_screen_header.html" with title=order_title eyebrow=level level="" icon="book" back_url=practice_url back_label=copy.back %}
+
+  {% if results %}
+    <section class="card lesson-workspace" data-order-results aria-labelledby="order-score-title">
+      <h2 id="order-score-title" tabindex="-1" data-scroll-feedback>{{ score }} / {{ total }}</h2>
+      <div class="study-actions">
+        <a class="primary-button" href="?level={{ level }}" data-order-next>{% translate "Повторить" %} {% include 'components/icon.html' with name='arrow' %}</a>
+        <a class="compact-button secondary" href="{{ practice_url }}">{{ copy.back }}</a>
+      </div>
+      <ol class="diagnostic-review-list">
+        {% for item in results %}
+          <li>
+            <strong>{{ item.tag }} · {{ item.hint }}</strong>
+            <p class="{% if item.is_correct %}save-success{% else %}data-notice{% endif %}">
+              {% if item.is_correct %}✓ <span lang="{{ lang_attr }}">{{ item.expected }}</span>{% else %}✗ <span lang="{{ lang_attr }}">{{ item.given }}</span> → <span lang="{{ lang_attr }}">{{ item.expected }}</span>{% endif %}
+            </p>
+          </li>
+        {% endfor %}
+      </ol>
+    </section>
+  {% else %}
+    <form method="post" class="card lesson-workspace" data-order-form>
+      {% csrf_token %}
+      {% for q in questions %}
+        <input type="hidden" name="question_ids" value="{{ q.id }}">
+        <fieldset class="diagnostic-question" data-order-item="{{ q.id }}">
+          <legend>{{ forloop.counter }}. <span class="pill">{{ q.tag }}</span> {{ q.hint }}</legend>
+          <input type="hidden" name="answer_{{ q.id }}" value="" data-order-input>
+          <p class="study-phrase-selection" data-order-preview lang="{{ lang_attr }}" aria-live="polite">—</p>
+          <div class="study-phrase-parts" data-order-tokens>
+            {% for tok in q.shuffled %}
+              <button type="button" class="compact-button secondary" data-order-token="{{ tok }}" lang="{{ lang_attr }}">{{ tok }}</button>
+            {% endfor %}
+            <button type="button" class="compact-button secondary" data-order-clear>{% translate "Сбросить" %}</button>
+          </div>
+        </fieldset>
+      {% endfor %}
+      <button type="submit" class="primary-button">{% translate "Проверить" %}</button>
+    </form>
+  {% endif %}
+</div>
+{% endblock %}
+{% block scripts %}
+{{ block.super }}
+<script>
+(function () {
+  var form = document.querySelector("[data-order-form]");
+  if (!form) return;
+  form.querySelectorAll("[data-order-item]").forEach(function (item) {
+    var input = item.querySelector("[data-order-input]");
+    var preview = item.querySelector("[data-order-preview]");
+    var tokens = Array.from(item.querySelectorAll("[data-order-token]"));
+    var clearBtn = item.querySelector("[data-order-clear]");
+    var chosen = [];
+    function render() {
+      input.value = chosen.join(" ");
+      preview.textContent = chosen.length ? input.value : "—";
+    }
+    tokens.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        if (btn.disabled) return;
+        btn.disabled = true;
+        chosen.push(btn.getAttribute("data-order-token"));
+        render();
+      });
+    });
+    if (clearBtn) {
+      clearBtn.addEventListener("click", function () {
+        chosen = [];
+        tokens.forEach(function (btn) { btn.disabled = false; });
+        render();
+      });
+    }
+  });
+}());
+</script>
+{% endblock %}

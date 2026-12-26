@@ -346,6 +346,26 @@ _TOPIC_GOALS = {
         "Kulturalnie polemizować w dyskusji i oprzeć się na faktach.",
         "Disagree politely in a debate and anchor arguments in facts.",
     ),
+    "b1-public-services": (
+        "Уточнить документы для справки и заполнить форму в учреждении.",
+        "Dopytać o dokumenty do zaświadczenia i wypełnić wniosek.",
+        "Check required documents for a certificate and fill out a form.",
+    ),
+    "b1-health-habits": (
+        "Рассказать о полезных привычках, сне и ежедневном режиме.",
+        "Opowiedzieć o zdrowych nawykach, śnie i codziennej rutynie.",
+        "Talk about healthy habits, sleep, and daily routines.",
+    ),
+    "b2-supply-chain": (
+        "Описать задержки поставок и оценить альтернативных поставщиков.",
+        "Opisać opóźnienia dostaw i ocenić alternatywnych dostawców.",
+        "Describe supply delays and evaluate alternative suppliers.",
+    ),
+    "b2-digital-privacy": (
+        "Обсудить явное согласие пользователя и защиту личных данных.",
+        "Omówić wyraźną zgodę użytkownika i ochronę danych osobowych.",
+        "Discuss explicit user consent and personal data protection.",
+    ),
 }
 
 

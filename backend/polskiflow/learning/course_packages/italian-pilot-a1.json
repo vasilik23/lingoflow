@@ -3581,6 +3581,144 @@
                 "lesson_id": "b1-team-onboarding-reading"
               }
             ]
+          },
+          {
+            "id": "b1-public-services",
+            "title": {
+              "ru": "Госуслуги и справки",
+              "pl": "Urzędy i zaświadczenia",
+              "en": "Public services"
+            },
+            "activities": [
+              {
+                "activity_id": "b1-public-services-reading",
+                "source_id": "b1-public-services-reading",
+                "kind": "lesson",
+                "title": {
+                  "ru": "Ключевая фраза: Госуслуги и справки",
+                  "pl": "Kluczowy zwrot: Urzędy i zaświadczenia",
+                  "en": "Key phrase: Public services"
+                },
+                "mode": "quiz"
+              },
+              {
+                "activity_id": "b1-public-services-listening",
+                "source_id": "b1-public-services-listening",
+                "kind": "listening_gap",
+                "title": {
+                  "ru": "Аудирование: впиши слово",
+                  "pl": "Słuchanie: wpisz słowo",
+                  "en": "Listening: type the word"
+                },
+                "lesson_id": "b1-public-services-reading",
+                "audio": {
+                  "normal": "polskiflow/audio/italian/b1/b1-public-services-normal.mp3",
+                  "slow": "polskiflow/audio/italian/b1/b1-public-services-slow.mp3"
+                }
+              },
+              {
+                "activity_id": "b1-public-services-phrase",
+                "source_id": "b1-public-services-phrase",
+                "kind": "phrase_builder",
+                "title": {
+                  "ru": "Собери фразу",
+                  "pl": "Ułóż zdanie",
+                  "en": "Build the sentence"
+                },
+                "lesson_id": "b1-public-services-reading"
+              },
+              {
+                "activity_id": "b1-public-services-writing",
+                "source_id": "b1-public-services-writing",
+                "kind": "lesson",
+                "title": {
+                  "ru": "Письменный ответ",
+                  "pl": "Odpowiedź pisemna",
+                  "en": "Written response"
+                },
+                "mode": "quiz"
+              },
+              {
+                "activity_id": "b1-public-services-dialogue",
+                "source_id": "b1-public-services-dialogue",
+                "kind": "roleplay",
+                "title": {
+                  "ru": "Мини-диалог",
+                  "pl": "Mini-dialog",
+                  "en": "Mini dialogue"
+                },
+                "lesson_id": "b1-public-services-reading"
+              }
+            ]
+          },
+          {
+            "id": "b1-health-habits",
+            "title": {
+              "ru": "Здоровые привычки",
+              "pl": "Zdrowe nawyki",
+              "en": "Healthy habits"
+            },
+            "activities": [
+              {
+                "activity_id": "b1-health-habits-reading",
+                "source_id": "b1-health-habits-reading",
+                "kind": "lesson",
+                "title": {
+                  "ru": "Ключевая фраза: Здоровые привычки",
+                  "pl": "Kluczowy zwrot: Zdrowe nawyki",
+                  "en": "Key phrase: Healthy habits"
+                },
+                "mode": "quiz"
+              },
+              {
+                "activity_id": "b1-health-habits-listening",
+                "source_id": "b1-health-habits-listening",
+                "kind": "listening_gap",
+                "title": {
+                  "ru": "Аудирование: впиши слово",
+                  "pl": "Słuchanie: wpisz słowo",
+                  "en": "Listening: type the word"
+                },
+                "lesson_id": "b1-health-habits-reading",
+                "audio": {
+                  "normal": "polskiflow/audio/italian/b1/b1-health-habits-normal.mp3",
+                  "slow": "polskiflow/audio/italian/b1/b1-health-habits-slow.mp3"
+                }
+              },
+              {
+                "activity_id": "b1-health-habits-phrase",
+                "source_id": "b1-health-habits-phrase",
+                "kind": "phrase_builder",
+                "title": {
+                  "ru": "Собери фразу",
+                  "pl": "Ułóż zdanie",
+                  "en": "Build the sentence"
+                },
+                "lesson_id": "b1-health-habits-reading"
+              },
+              {
+                "activity_id": "b1-health-habits-writing",
+                "source_id": "b1-health-habits-writing",
+                "kind": "lesson",
+                "title": {
+                  "ru": "Письменный ответ",
+                  "pl": "Odpowiedź pisemna",
+                  "en": "Written response"
+                },
+                "mode": "quiz"
+              },
+              {
+                "activity_id": "b1-health-habits-dialogue",
+                "source_id": "b1-health-habits-dialogue",
+                "kind": "roleplay",
+                "title": {
+                  "ru": "Мини-диалог",
+                  "pl": "Mini-dialog",
+                  "en": "Mini dialogue"
+                },
+                "lesson_id": "b1-health-habits-reading"
+              }
+            ]
           }
         ]
       },
@@ -4318,6 +4456,144 @@
                 "lesson_id": "b2-public-debate-reading"
               }
             ]
+          },
+          {
+            "id": "b2-supply-chain",
+            "title": {
+              "ru": "Логистика и поставки",
+              "pl": "Logistyka i dostawy",
+              "en": "Supply chain"
+            },
+            "activities": [
+              {
+                "activity_id": "b2-supply-chain-reading",
+                "source_id": "b2-supply-chain-reading",
+                "kind": "lesson",
+                "title": {
+                  "ru": "Ключевая фраза: Логистика и поставки",
+                  "pl": "Kluczowy zwrot: Logistyka i dostawy",
+                  "en": "Key phrase: Supply chain"
+                },
+                "mode": "quiz"
+              },
+              {
+                "activity_id": "b2-supply-chain-listening",
+                "source_id": "b2-supply-chain-listening",
+                "kind": "listening_gap",
+                "title": {
+                  "ru": "Аудирование: впиши слово",
+                  "pl": "Słuchanie: wpisz słowo",
+                  "en": "Listening: type the word"
+                },
+                "lesson_id": "b2-supply-chain-reading",
+                "audio": {
+                  "normal": "polskiflow/audio/italian/b2/b2-supply-chain-normal.mp3",
+                  "slow": "polskiflow/audio/italian/b2/b2-supply-chain-slow.mp3"
+                }
+              },
+              {
+                "activity_id": "b2-supply-chain-phrase",
+                "source_id": "b2-supply-chain-phrase",
+                "kind": "phrase_builder",
+                "title": {
+                  "ru": "Собери фразу",
+                  "pl": "Ułóż zdanie",
+                  "en": "Build the sentence"
+                },
+                "lesson_id": "b2-supply-chain-reading"
+              },
+              {
+                "activity_id": "b2-supply-chain-writing",
+                "source_id": "b2-supply-chain-writing",
+                "kind": "lesson",
+                "title": {
+                  "ru": "Письменный ответ",
+                  "pl": "Odpowiedź pisemna",
+                  "en": "Written response"
+                },
+                "mode": "quiz"
+              },
+              {
+                "activity_id": "b2-supply-chain-dialogue",
+                "source_id": "b2-supply-chain-dialogue",
+                "kind": "roleplay",
+                "title": {
+                  "ru": "Мини-диалог",
+                  "pl": "Mini-dialog",
+                  "en": "Mini dialogue"
+                },
+                "lesson_id": "b2-supply-chain-reading"
+              }
+            ]
+          },
+          {
+            "id": "b2-digital-privacy",
+            "title": {
+              "ru": "Цифровая приватность",
+              "pl": "Prywatność cyfrowa",
+              "en": "Digital privacy"
+            },
+            "activities": [
+              {
+                "activity_id": "b2-digital-privacy-reading",
+                "source_id": "b2-digital-privacy-reading",
+                "kind": "lesson",
+                "title": {
+                  "ru": "Ключевая фраза: Цифровая приватность",
+                  "pl": "Kluczowy zwrot: Prywatność cyfrowa",
+                  "en": "Key phrase: Digital privacy"
+                },
+                "mode": "quiz"
+              },
+              {
+                "activity_id": "b2-digital-privacy-listening",
+                "source_id": "b2-digital-privacy-listening",
+                "kind": "listening_gap",
+                "title": {
+                  "ru": "Аудирование: впиши слово",
+                  "pl": "Słuchanie: wpisz słowo",
+                  "en": "Listening: type the word"
+                },
+                "lesson_id": "b2-digital-privacy-reading",
+                "audio": {
+                  "normal": "polskiflow/audio/italian/b2/b2-digital-privacy-normal.mp3",
+                  "slow": "polskiflow/audio/italian/b2/b2-digital-privacy-slow.mp3"
+                }
+              },
+              {
+                "activity_id": "b2-digital-privacy-phrase",
+                "source_id": "b2-digital-privacy-phrase",
+                "kind": "phrase_builder",
+                "title": {
+                  "ru": "Собери фразу",
+                  "pl": "Ułóż zdanie",
+                  "en": "Build the sentence"
+                },
+                "lesson_id": "b2-digital-privacy-reading"
+              },
+              {
+                "activity_id": "b2-digital-privacy-writing",
+                "source_id": "b2-digital-privacy-writing",
+                "kind": "lesson",
+                "title": {
+                  "ru": "Письменный ответ",
+                  "pl": "Odpowiedź pisemna",
+                  "en": "Written response"
+                },
+                "mode": "quiz"
+              },
+              {
+                "activity_id": "b2-digital-privacy-dialogue",
+                "source_id": "b2-digital-privacy-dialogue",
+                "kind": "roleplay",
+                "title": {
+                  "ru": "Мини-диалог",
+                  "pl": "Mini-dialog",
+                  "en": "Mini dialogue"
+                },
+                "lesson_id": "b2-digital-privacy-reading"
+              }
+            ]
           }
         ]
       }
@@ -4572,6 +4848,78 @@
         "ru": "«Capisco il tuo punto, tuttavia...» — корректное несогласие.",
         "pl": "«Capisco il tuo punto, tuttavia...» to kulturalna polemika.",
         "en": "“Capisco il tuo punto, tuttavia...” disagrees politely."
+      }
+    },
+    "b1-public-services-reading": {
+      "prompt": {
+        "ru": "Как вежливо спросить, какие документы нужны для справки?",
+        "pl": "Jak zapytać o dokumenty potrzebne do zaświadczenia?",
+        "en": "How do you ask which documents are needed?"
+      },
+      "options": [
+        "Quali documenti servono per questo certificato?",
+        "Dove sono i fogli?",
+        "Non ho niente oggi."
+      ],
+      "correct_index": 0,
+      "explanation": {
+        "ru": "«Quali documenti servono...?» — какие документы требуются?",
+        "pl": "«Quali documenti servono...?» znaczy jakie dokumenty są potrzebne?",
+        "en": "“Quali documenti servono...?” asks what documents are required."
+      }
+    },
+    "b1-health-habits-reading": {
+      "prompt": {
+        "ru": "Как сказать «Я стараюсь гулять каждый день»?",
+        "pl": "Jak powiedzieć «Staram się spacerować codziennie»?",
+        "en": "How do you say you try to walk every day?"
+      },
+      "options": [
+        "Cerco di camminare ogni giorno.",
+        "Voglio dormire sempre.",
+        "Non esco mai."
+      ],
+      "correct_index": 0,
+      "explanation": {
+        "ru": "«Cercare di + инфинитив» — стараться делать что-то.",
+        "pl": "«Cercare di + bezokolicznik» znaczy starać się.",
+        "en": "“Cercare di + infinitive” means to try to do something."
+      }
+    },
+    "b2-supply-chain-reading": {
+      "prompt": {
+        "ru": "Как описать задержку поставки в отчёте?",
+        "pl": "Jak opisać opóźnienie dostawy w raporcie?",
+        "en": "How do you describe a supply delay in a report?"
+      },
+      "options": [
+        "Il ritardo doganale ha inciso sui tempi di consegna.",
+        "La scatola è sparita.",
+        "Nessuno sa dove sia."
+      ],
+      "correct_index": 0,
+      "explanation": {
+        "ru": "«Incidere sui tempi di consegna» — повлиять на сроки доставки.",
+        "pl": "«Incidere sui tempi» znaczy wpłynąć na terminy.",
+        "en": "“Incidere sui tempi” means affect delivery lead times."
+      }
+    },
+    "b2-digital-privacy-reading": {
+      "prompt": {
+        "ru": "Как подчеркнуть необходимость явного согласия пользователя?",
+        "pl": "Jak podkreślić wymóg wyraźnej zgody użytkownika?",
+        "en": "How do you stress explicit user consent?"
+      },
+      "options": [
+        "Il trattamento dei dati richiede un consenso esplicito.",
+        "Prendiamo tutto senza chiedere.",
+        "La privacy non conta."
+      ],
+      "correct_index": 0,
+      "explanation": {
+        "ru": "«Consenso esplicito» — явное согласие.",
+        "pl": "«Consenso esplicito» to wyraźna zgoda.",
+        "en": "“Consenso esplicito” means explicit consent."
       }
     }
   },
@@ -8316,6 +8664,166 @@
         "pl": "Spadek czasu przejazdu i większą punktualność.",
         "en": "Shorter travel times and higher punctuality on main lines."
       }
+    },
+    "b1-public-services-listening": {
+      "prompt": {
+        "ru": "Послушай и впиши пропущенное слово.",
+        "pl": "Posłuchaj i wpisz brakujące słowo.",
+        "en": "Listen and type the missing word."
+      },
+      "gap": [
+        "Deve compilare il ",
+        " allo sportello."
+      ],
+      "answers": [
+        "modulo"
+      ],
+      "retry": {
+        "ru": "Попробуй медленную запись.",
+        "pl": "Spróbuj wolniejszego nagrania.",
+        "en": "Try the slower recording."
+      },
+      "explanation": {
+        "ru": "Deve compilare il modulo allo sportello.",
+        "pl": "Deve compilare il modulo allo sportello.",
+        "en": "Deve compilare il modulo allo sportello."
+      }
+    },
+    "b1-public-services-writing": {
+      "prompt": {
+        "ru": "Напиши по-итальянски: «Где получить справку?»",
+        "pl": "Напиши по-итальянски: «Где получить справку?»",
+        "en": "Напиши по-итальянски: «Где получить справку?»"
+      },
+      "answers": [
+        "Dove posso ritirare il certificato?",
+        "Dove ritiro il certificato?"
+      ],
+      "explanation": {
+        "ru": "Например: Dove posso ritirare il certificato?",
+        "pl": "Na przykład: Dove posso ritirare il certificato?",
+        "en": "For example: Dove posso ritirare il certificato?"
+      }
+    },
+    "b1-health-habits-listening": {
+      "prompt": {
+        "ru": "Послушай и впиши пропущенное слово.",
+        "pl": "Posłuchaj i wpisz brakujące słowo.",
+        "en": "Listen and type the missing word."
+      },
+      "gap": [
+        "Dormire otto ore aiuta la ",
+        "."
+      ],
+      "answers": [
+        "concentrazione"
+      ],
+      "retry": {
+        "ru": "Попробуй медленную запись.",
+        "pl": "Spróbuj wolniejszego nagrania.",
+        "en": "Try the slower recording."
+      },
+      "explanation": {
+        "ru": "Dormire otto ore aiuta la concentrazione.",
+        "pl": "Dormire otto ore aiuta la concentrazione.",
+        "en": "Dormire otto ore aiuta la concentrazione."
+      }
+    },
+    "b1-health-habits-writing": {
+      "prompt": {
+        "ru": "Напиши по-итальянски: «Я пью больше воды».",
+        "pl": "Напиши по-итальянски: «Я пью больше воды».",
+        "en": "Напиши по-итальянски: «Я пью больше воды»."
+      },
+      "answers": [
+        "Bevo più acqua.",
+        "Sto bevendo più acqua."
+      ],
+      "explanation": {
+        "ru": "Например: Bevo più acqua.",
+        "pl": "Na przykład: Bevo più acqua.",
+        "en": "For example: Bevo più acqua."
+      }
+    },
+    "b2-supply-chain-listening": {
+      "prompt": {
+        "ru": "Послушай и впиши пропущенное слово.",
+        "pl": "Posłuchaj i wpisz brakujące słowo.",
+        "en": "Listen and type the missing word."
+      },
+      "gap": [
+        "Monitoriamo le ",
+        " in tempo reale."
+      ],
+      "answers": [
+        "scorte"
+      ],
+      "retry": {
+        "ru": "Попробуй медленную запись.",
+        "pl": "Spróbuj wolniejszego nagrania.",
+        "en": "Try the slower recording."
+      },
+      "explanation": {
+        "ru": "Monitoriamo le scorte in tempo reale.",
+        "pl": "Monitoriamo le scorte in tempo reale.",
+        "en": "Monitoriamo le scorte in tempo reale."
+      }
+    },
+    "b2-supply-chain-writing": {
+      "prompt": {
+        "ru": "Напиши по-итальянски: «Нам нужен резервный поставщик».",
+        "pl": "Напиши по-итальянски: «Нам нужен резервный поставщик».",
+        "en": "Напиши по-итальянски: «Нам нужен резервный поставщик»."
+      },
+      "answers": [
+        "Ci serve un fornitore di riserva.",
+        "Abbiamo bisogno di un fornitore alternativo."
+      ],
+      "explanation": {
+        "ru": "Например: Ci serve un fornitore di riserva.",
+        "pl": "Na przykład: Ci serve un fornitore di riserva.",
+        "en": "For example: Ci serve un fornitore di riserva."
+      }
+    },
+    "b2-digital-privacy-listening": {
+      "prompt": {
+        "ru": "Послушай и впиши пропущенное слово.",
+        "pl": "Posłuchaj i wpisz brakujące słowo.",
+        "en": "Listen and type the missing word."
+      },
+      "gap": [
+        "L’utente può revocare il ",
+        " in qualsiasi momento."
+      ],
+      "answers": [
+        "consenso"
+      ],
+      "retry": {
+        "ru": "Попробуй медленную запись.",
+        "pl": "Spróbuj wolniejszego nagrania.",
+        "en": "Try the slower recording."
+      },
+      "explanation": {
+        "ru": "L’utente può revocare il consenso in qualsiasi momento.",
+        "pl": "L’utente può revocare il consenso in qualsiasi momento.",
+        "en": "L’utente può revocare il consenso in qualsiasi momento."
+      }
+    },
+    "b2-digital-privacy-writing": {
+      "prompt": {
+        "ru": "Напиши по-итальянски: «Мы защищаем личные данные».",
+        "pl": "Напиши по-итальянски: «Мы защищаем личные данные».",
+        "en": "Напиши по-итальянски: «Мы защищаем личные данные»."
+      },
+      "answers": [
+        "Proteggiamo i dati personali.",
+        "Tuteliamo i dati personali."
+      ],
+      "explanation": {
+        "ru": "Например: Proteggiamo i dati personali.",
+        "pl": "Na przykład: Proteggiamo i dati personali.",
+        "en": "For example: Proteggiamo i dati personali."
+      }
     }
   },
   "web_order": {
@@ -9965,6 +10473,114 @@
         "ru": "Начни с: Potremmo",
         "pl": "Zacznij od: Potremmo",
         "en": "Start with: Potremmo"
+      },
+      "explanation": {
+        "ru": "Верный порядок слов.",
+        "pl": "Poprawny szyk zdania.",
+        "en": "Correct word order."
+      }
+    },
+    "b1-public-services-phrase": {
+      "prompt": {
+        "ru": "Собери фразу по порядку.",
+        "pl": "Ułóż zdanie po kolei.",
+        "en": "Put the sentence in order."
+      },
+      "parts": [
+        "una copia",
+        "Potrebbe portare",
+        "del documento?"
+      ],
+      "order": [
+        1,
+        0,
+        2
+      ],
+      "retry": {
+        "ru": "Начни с: Potrebbe portare",
+        "pl": "Zacznij od: Potrebbe portare",
+        "en": "Start with: Potrebbe portare"
+      },
+      "explanation": {
+        "ru": "Верный порядок слов.",
+        "pl": "Poprawny szyk zdania.",
+        "en": "Correct word order."
+      }
+    },
+    "b1-health-habits-phrase": {
+      "prompt": {
+        "ru": "Собери фразу по порядку.",
+        "pl": "Ułóż zdanie po kolei.",
+        "en": "Put the sentence in order."
+      },
+      "parts": [
+        "meno caffè",
+        "Dovrei bere",
+        "la sera."
+      ],
+      "order": [
+        1,
+        0,
+        2
+      ],
+      "retry": {
+        "ru": "Начни с: Dovrei bere",
+        "pl": "Zacznij od: Dovrei bere",
+        "en": "Start with: Dovrei bere"
+      },
+      "explanation": {
+        "ru": "Верный порядок слов.",
+        "pl": "Poprawny szyk zdania.",
+        "en": "Correct word order."
+      }
+    },
+    "b2-supply-chain-phrase": {
+      "prompt": {
+        "ru": "Собери фразу по порядку.",
+        "pl": "Ułóż zdanie po kolei.",
+        "en": "Put the sentence in order."
+      },
+      "parts": [
+        "alternativi.",
+        "Valutiamo",
+        "fornitori"
+      ],
+      "order": [
+        1,
+        2,
+        0
+      ],
+      "retry": {
+        "ru": "Начни с: Valutiamo",
+        "pl": "Zacznij od: Valutiamo",
+        "en": "Start with: Valutiamo"
+      },
+      "explanation": {
+        "ru": "Верный порядок слов.",
+        "pl": "Poprawny szyk zdania.",
+        "en": "Correct word order."
+      }
+    },
+    "b2-digital-privacy-phrase": {
+      "prompt": {
+        "ru": "Собери фразу по порядку.",
+        "pl": "Ułóż zdanie po kolei.",
+        "en": "Put the sentence in order."
+      },
+      "parts": [
+        "solo i dati",
+        "Raccogliamo",
+        "essenziali."
+      ],
+      "order": [
+        1,
+        0,
+        2
+      ],
+      "retry": {
+        "ru": "Начни с: Raccogliamo",
+        "pl": "Zacznij od: Raccogliamo",
+        "en": "Start with: Raccogliamo"
       },
       "explanation": {
         "ru": "Верный порядок слов.",
@@ -13721,6 +14337,234 @@
           "ru": "Отличный диалог на итальянском!",
           "pl": "Świetny dialog po włosku!",
           "en": "Great Italian dialogue!"
+        }
+      }
+    },
+    "b1-public-services-dialogue": {
+      "prompt": {
+        "ru": "Выбери подходящие реплики в диалоге.",
+        "pl": "Wybierz odpowiednie odpowiedzi w dialogu.",
+        "en": "Choose the right replies in the dialogue."
+      },
+      "nodes": {
+        "start": {
+          "line": "Buongiorno, di cosa ha bisogno?",
+          "choices": [
+            {
+              "label": "Quali documenti servono per questo certificato?",
+              "target": "followup"
+            },
+            {
+              "label": "Non importa.",
+              "target": "miss"
+            }
+          ]
+        },
+        "followup": {
+          "line": "Serve la carta d'identità.",
+          "choices": [
+            {
+              "label": "Perfetto, eccola qui.",
+              "target": "done"
+            },
+            {
+              "label": "Arrivederci.",
+              "target": "miss"
+            }
+          ]
+        },
+        "miss": {
+          "line": "Può ripetere?",
+          "choices": [],
+          "result": "miss"
+        },
+        "done": {
+          "line": "Perfetto, grazie!",
+          "choices": [],
+          "result": "success"
+        }
+      },
+      "results": {
+        "miss": {
+          "ru": "Попробуй: Quali documenti servono per questo certificato? -> Perfetto, eccola qui.",
+          "pl": "Spróbuj: Quali documenti servono per questo certificato? -> Perfetto, eccola qui.",
+          "en": "Try: Quali documenti servono per questo certificato? -> Perfetto, eccola qui."
+        },
+        "success": {
+          "ru": "Отличный диалог!",
+          "pl": "Świetny dialog!",
+          "en": "Great dialogue!"
+        }
+      }
+    },
+    "b1-health-habits-dialogue": {
+      "prompt": {
+        "ru": "Выбери подходящие реплики в диалоге.",
+        "pl": "Wybierz odpowiednie odpowiedzi w dialogu.",
+        "en": "Choose the right replies in the dialogue."
+      },
+      "nodes": {
+        "start": {
+          "line": "Come mantieni l'energia durante la settimana?",
+          "choices": [
+            {
+              "label": "Cerco di camminare ogni giorno.",
+              "target": "followup"
+            },
+            {
+              "label": "Non importa.",
+              "target": "miss"
+            }
+          ]
+        },
+        "followup": {
+          "line": "E la sera?",
+          "choices": [
+            {
+              "label": "Bevo più acqua e dormo otto ore.",
+              "target": "done"
+            },
+            {
+              "label": "Arrivederci.",
+              "target": "miss"
+            }
+          ]
+        },
+        "miss": {
+          "line": "Può ripetere?",
+          "choices": [],
+          "result": "miss"
+        },
+        "done": {
+          "line": "Perfetto, grazie!",
+          "choices": [],
+          "result": "success"
+        }
+      },
+      "results": {
+        "miss": {
+          "ru": "Попробуй: Cerco di camminare ogni giorno. -> Bevo più acqua e dormo otto ore.",
+          "pl": "Spróbuj: Cerco di camminare ogni giorno. -> Bevo più acqua e dormo otto ore.",
+          "en": "Try: Cerco di camminare ogni giorno. -> Bevo più acqua e dormo otto ore."
+        },
+        "success": {
+          "ru": "Отличный диалог!",
+          "pl": "Świetny dialog!",
+          "en": "Great dialogue!"
+        }
+      }
+    },
+    "b2-supply-chain-dialogue": {
+      "prompt": {
+        "ru": "Выбери подходящие реплики в диалоге.",
+        "pl": "Wybierz odpowiednie odpowiedzi w dialogu.",
+        "en": "Choose the right replies in the dialogue."
+      },
+      "nodes": {
+        "start": {
+          "line": "Qual è il rischio principale per il magazzino?",
+          "choices": [
+            {
+              "label": "Il ritardo doganale ha inciso sui tempi di consegna.",
+              "target": "followup"
+            },
+            {
+              "label": "Non importa.",
+              "target": "miss"
+            }
+          ]
+        },
+        "followup": {
+          "line": "Come lo riduciamo?",
+          "choices": [
+            {
+              "label": "Valutiamo fornitori alternativi.",
+              "target": "done"
+            },
+            {
+              "label": "Arrivederci.",
+              "target": "miss"
+            }
+          ]
+        },
+        "miss": {
+          "line": "Può ripetere?",
+          "choices": [],
+          "result": "miss"
+        },
+        "done": {
+          "line": "Perfetto, grazie!",
+          "choices": [],
+          "result": "success"
+        }
+      },
+      "results": {
+        "miss": {
+          "ru": "Попробуй: Il ritardo doganale ha inciso sui tempi di consegna. -> Valutiamo fornitori alternativi.",
+          "pl": "Spróbuj: Il ritardo doganale ha inciso sui tempi di consegna. -> Valutiamo fornitori alternativi.",
+          "en": "Try: Il ritardo doganale ha inciso sui tempi di consegna. -> Valutiamo fornitori alternativi."
+        },
+        "success": {
+          "ru": "Отличный диалог!",
+          "pl": "Świetny dialog!",
+          "en": "Great dialogue!"
+        }
+      }
+    },
+    "b2-digital-privacy-dialogue": {
+      "prompt": {
+        "ru": "Выбери подходящие реплики в диалоге.",
+        "pl": "Wybierz odpowiednie odpowiedzi w dialogu.",
+        "en": "Choose the right replies in the dialogue."
+      },
+      "nodes": {
+        "start": {
+          "line": "Quali principi applicate nella nuova piattaforma?",
+          "choices": [
+            {
+              "label": "Il trattamento dei dati richiede un consenso esplicito.",
+              "target": "followup"
+            },
+            {
+              "label": "Non importa.",
+              "target": "miss"
+            }
+          ]
+        },
+        "followup": {
+          "line": "E se l'utente cambia idea?",
+          "choices": [
+            {
+              "label": "L’utente può revocare il consenso in qualsiasi momento.",
+              "target": "done"
+            },
+            {
+              "label": "Arrivederci.",
+              "target": "miss"
+            }
+          ]
+        },
+        "miss": {
+          "line": "Può ripetere?",
+          "choices": [],
+          "result": "miss"
+        },
+        "done": {
+          "line": "Perfetto, grazie!",
+          "choices": [],
+          "result": "success"
+        }
+      },
+      "results": {
+        "miss": {
+          "ru": "Попробуй: Il trattamento dei dati richiede un consenso esplicito. -> L’utente può revocare il consenso in qualsiasi momento.",
+          "pl": "Spróbuj: Il trattamento dei dati richiede un consenso esplicito. -> L’utente può revocare il consenso in qualsiasi momento.",
+          "en": "Try: Il trattamento dei dati richiede un consenso esplicito. -> L’utente può revocare il consenso in qualsiasi momento."
+        },
+        "success": {
+          "ru": "Отличный диалог!",
+          "pl": "Świetny dialog!",
+          "en": "Great dialogue!"
         }
       }
     }

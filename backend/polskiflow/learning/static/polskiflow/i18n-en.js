@@ -2733,6 +2733,7 @@ window.PolskiFlowEnglishMessages = {
   "Пора повторить аудирование B2 после разбора ошибок.": "It is time to retry B2 listening after reviewing your mistakes.",
   "Пора повторить фразу": "Time to review the phrase",
   "Порядок доводов, повтор и синтаксический параллелизм направляют внимание. Сильная композиция делает логику видимой; она не должна подменять доказательство эмоциональным эффектом.": "Argument order, repetition, and syntactic parallelism direct attention. Strong composition makes logic visible; it should not replace proof with emotional effect.",
+  "Порядок слов": "Word order",
   "Порядок стоит изменить": "The order is worth changing",
   "Посетить кассу после работы": "Visit the cash register after work",
   "После 12 используется форма lat: dwanaście lat.": "After 12 the form is used. lat: dwanaście lat.",

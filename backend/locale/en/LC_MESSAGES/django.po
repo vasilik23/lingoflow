@@ -18504,3 +18504,6 @@ msgstr "Pairs"
 
 msgid "Слушай и повторяй"
 msgstr "Listen & repeat"
+
+msgid "Порядок слов"
+msgstr "Word order"
