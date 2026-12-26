@@ -13,8 +13,17 @@
       <label class="visually-hidden" for="global-search-query">{% translate "Поиск по приложению" %}</label>
       <span aria-hidden="true">{% include "components/icon.html" with name="search" %}</span>
       <input id="global-search-query" aria-describedby="search-scope" name="q" value="{{ search_result.query }}" minlength="2" maxlength="80" type="search" placeholder="{% translate "Поиск" %}" enterkeyhint="search" required dir="auto">
+      {% if search_level_filter %}<input type="hidden" name="level" value="{{ search_level_filter }}">{% endif %}
       <button type="submit">{% translate "Найти" %}</button>
     </form>
+    {% if search_performed and search_levels %}
+      <nav class="materials-jump search-level-filters" aria-label="{% translate 'Уровень курса' %}">
+        <a class="compact-button{% if not search_level_filter %} active{% else %} secondary{% endif %}" href="?q={{ search_result.query|urlencode }}">{% translate "Все" %}</a>
+        {% for lvl in search_levels %}
+          <a class="compact-button{% if search_level_filter == lvl %} active{% else %} secondary{% endif %}" href="?q={{ search_result.query|urlencode }}&amp;level={{ lvl }}">{{ lvl }}</a>
+        {% endfor %}
+      </nav>
+    {% endif %}
   </section>
 
   {% if search_performed %}
