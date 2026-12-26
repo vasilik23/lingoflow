@@ -73,8 +73,8 @@
   </div>
   <div class="topic-list" aria-label="{% translate "Темы курса" %}">
     {% for topic in course_topics %}
-      <section class="topic-card" id="topic-{{ topic.id }}" tabindex="-1" data-course-topic data-course-topic-primary="true">
-        <header class="topic-summary">
+      <details class="topic-card" id="topic-{{ topic.id }}" tabindex="-1" data-course-topic{% if topic.id == active_topic_id or catalog_filters_active %} open data-course-topic-primary="true"{% endif %}>
+        <summary class="topic-summary">
           <span class="topic-header">
             <span class="topic-emoji" aria-hidden="true">{{ topic.course_position|stringformat:"02d" }}</span>
             <span><strong>{{ topic.title|ui_text }}</strong><span>{% if topic.journey %}{{ topic.journey.goal }}{% else %}{{ topic.description|ui_text }}{% endif %}</span></span>
@@ -86,7 +86,7 @@
           <span class="topic-progress" role="progressbar" aria-label="{% translate "Прогресс темы «" %}{{ topic.title|ui_text }}»" aria-valuemin="0" aria-valuemax="{{ topic.lesson_count }}" aria-valuenow="{{ topic.completed_count }}">
             <span style="--value: {{ topic.progress_percent }}%"></span>
           </span>
-        </header>
+        </summary>
         <div class="topic-lessons">
           {% if not catalog_filters_active %}
             {% if topic.journey %}
@@ -107,7 +107,7 @@
             {% endfor %}
           </div>
         </div>
-      </section>
+      </details>
     {% empty %}
       <div class="card empty-state"><span aria-hidden="true">{% include 'components/icon.html' with name='search' %}</span><h2>{% translate "Ничего не найдено" %}</h2><p>{% translate "Попробуй изменить запрос или сбросить фильтры." %}</p><a class="compact-button" href="?level={{ selected_level }}">{% translate "Сбросить фильтры" %}</a></div>
     {% endfor %}

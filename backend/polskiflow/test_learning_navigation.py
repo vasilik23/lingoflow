@@ -104,7 +104,8 @@ class LearningNavigationTests(TestCase):
             with self.subTest(study_language=code):
                 auth.return_value = SupabaseUser('fixture', 'fixture@example.test', code)
                 response = self.client.get(reverse('learn-hub'), follow=True)
-                self.assertNotContains(response, f'href="{picker}"')
+                self.assertContains(response, f'href="{picker}"')
+                self.assertContains(response, 'class="toolbar-course-pill"')
                 self.assertNotContains(response, 'class="toolbar-course-chip"')
                 menu = response.content.decode().split('class="user-menu-popover">', 1)[1].split('</details>', 1)[0]
                 sections = ["profile", "system-settings", "privacy"]

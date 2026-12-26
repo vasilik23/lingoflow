@@ -81,12 +81,12 @@
           <span class="practice-tile-direction" aria-hidden="true">{% include 'components/icon.html' with name='chevron' %}</span>
         </a>
         {% if show_word_drills %}
-          <a class="practice-tile" href="{% url 'practice-pairs' %}" data-practice-pairs-link>
+          <a class="practice-tile" href="{% url 'practice-pairs' %}?from=words" data-practice-pairs-link>
             <span class="practice-tile-icon" aria-hidden="true">{% include 'components/icon.html' with name='words' %}</span>
             <strong>{{ drill_copy.pairs_title }}</strong>
             <span class="practice-tile-direction" aria-hidden="true">{% include 'components/icon.html' with name='chevron' %}</span>
           </a>
-          <a class="practice-tile" href="{% url 'practice-shadowing' %}" data-practice-shadowing-link>
+          <a class="practice-tile" href="{% url 'practice-shadowing' %}?from=words" data-practice-shadowing-link>
             <span class="practice-tile-icon" aria-hidden="true">{% include 'components/icon.html' with name='audio' %}</span>
             <strong>{{ drill_copy.shadowing_title }}</strong>
             <span class="practice-tile-direction" aria-hidden="true">{% include 'components/icon.html' with name='chevron' %}</span>

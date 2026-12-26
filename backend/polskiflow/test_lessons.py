@@ -328,7 +328,7 @@ class LessonViewsTests(TestCase):
         self.assertContains(hub, "Экзамен B1")
         self.assertNotContains(hub, "practice-card--exam")
         self.assertNotContains(hub, "Аналитика обучения")
-        for href in ("/reading/", "/exam/b1/", "/listening/", "/writing/", "/interaction/", "/diagnostic/", "/mistakes/"):
+        for href in ("/reading/?from=practice", "/exam/b1/", "/listening/", "/writing/", "/interaction/", "/diagnostic/", "/mistakes/"):
             self.assertContains(hub, f'href="{href}"')
         self.assertNotContains(hub, 'href="/dictionary/practice/?from=practice"')
 
@@ -339,16 +339,17 @@ class LessonViewsTests(TestCase):
         Lesson.objects.create(id="second-lesson", topic=other, title="Another lesson", kind="quiz", minutes=7)
         load.return_value = DashboardProgress("Learner", "A1", 1, frozenset(), True)
         default = self.client.get("/course/")
-        self.assertContains(default, '<section class="topic-card"', count=1)
+        self.assertContains(default, '<details class="topic-card"', count=2)
+        self.assertContains(default, 'data-course-topic-primary="true"', count=1)
         self.assertContains(default, 'id="topic-lesson-test-topic"')
+        self.assertContains(default, 'id="topic-second-topic"')
         self.assertNotContains(default, 'class="exercise-support course-topic-index"')
-        self.assertNotContains(default, 'href="/lesson/second-lesson/"')
         self.assertContains(default, "Gramatyka")
 
         selected = self.client.get("/course/?show=second-topic")
         self.assertContains(selected, 'id="topic-second-topic"')
         self.assertContains(selected, "Another lesson")
-        self.assertNotContains(selected, 'href="/lesson/grammar/"')
+        self.assertContains(selected, 'id="topic-second-topic" tabindex="-1" data-course-topic open')
         self.assertEqual(selected.context["course_resume"]["lesson"]["id"], "second-lesson")
 
         filtered = self.client.get("/course/?kind=quiz&show=second-topic")
@@ -362,7 +363,7 @@ class LessonViewsTests(TestCase):
 
         load.return_value = DashboardProgress("Learner", "A1", 1, frozenset(), True, all_completed_lesson_ids=frozenset({"words", "grammar", "review", "quiz"}))
         next_topic = self.client.get("/course/")
-        self.assertContains(next_topic, 'id="topic-second-topic"')
+        self.assertContains(next_topic, 'id="topic-second-topic" tabindex="-1" data-course-topic open')
 
     @patch("polskiflow.auth_views.load_dashboard_progress")
     def test_course_quick_resume_respects_progress_level_and_filters(self, load):
@@ -396,8 +397,10 @@ class LessonViewsTests(TestCase):
 
         course_page = self.client.get("/course/")
         self.assertContains(course_page, "Новая тема")
-        self.assertNotContains(course_page, extra.title)
+        self.assertContains(course_page, extra.title)
+        self.assertNotContains(course_page, 'id="topic-catalog-topic" tabindex="-1" data-course-topic open')
         selected = self.client.get("/course/?show=catalog-topic")
+        self.assertContains(selected, 'id="topic-catalog-topic" tabindex="-1" data-course-topic open')
         self.assertContains(selected, extra.title)
 
     def test_course_catalog_separates_topics_by_cefr_level(self):

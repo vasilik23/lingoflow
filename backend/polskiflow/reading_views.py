@@ -110,6 +110,7 @@ def reading_library(request: HttpRequest) -> HttpResponse:
             "reading_filter_count": len(preserved_filters),
             "saved_only": saved_only,
             "bookmarks_available": bookmarks is not None,
+            "navigation_section_override": "practice" if request.GET.get("from") == "practice" else "learn",
         },
     )
 

@@ -13,10 +13,10 @@
         <a class="skill-row" href="{{ item.href }}">
           <div class="skill-row-header">
             <strong>{{ item.title|ui_text }}</strong>
-            <span>{{ item.percent }}%</span>
+            <span>{% if item.attempted %}{{ item.percent }}%{% else %}{{ "Нет данных"|ui_text }}{% endif %}</span>
           </div>
           <div class="course-progress-track" aria-hidden="true">
-            <div class="course-progress-fill" style="width: {{ item.percent }}%"></div>
+            <div class="course-progress-fill" style="width: {% if item.attempted %}{{ item.percent }}{% else %}0{% endif %}%"></div>
           </div>
         </a>
       {% empty %}
@@ -27,7 +27,7 @@
   {% if weakest_skill %}
     <section class="card skills-focus-card" aria-labelledby="weakest-skill-title">
       <strong id="weakest-skill-title">{% translate "Стоит повторить" %}</strong>
-      <p>{{ weakest_skill.title|ui_text }} · ~{{ weakest_skill.minutes|ui_text }} {% translate "мин" %}</p>
+      <p>{{ weakest_skill.title|ui_text }} · ~{{ weakest_skill.minutes|ui_text }} {% translate "мин" %}{% if weakest_reason %} · {{ weakest_reason|ui_text }}{% endif %}</p>
     </section>
     <div class="skills-focus-action">
       <a class="button" href="{{ weakest_skill.href }}">{% translate "Закрепить слабый навык" %}</a>

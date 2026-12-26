@@ -1584,8 +1584,10 @@ def sources(request: HttpRequest) -> HttpResponse:
 
 def privacy(request: HttpRequest) -> HttpResponse:
     """Show a public, factual inventory of current data handling."""
+    from polskiflow.ai_writing import writing_ai_available
+
     # Language and account controls both depend on cookies, including for guests.
-    response = _no_store(render(request, "privacy.html"))
+    response = _no_store(render(request, "privacy.html", {"writing_ai_available": writing_ai_available()}))
     patch_vary_headers(response, ["Cookie"])
     return response
 
@@ -1980,7 +1982,7 @@ def course(request: HttpRequest) -> HttpResponse:
         "course.html",
         {
             "dashboard": dashboard,
-            "course_topics": [active_topic] if active_topic else [],
+            "course_topics": topics,
             "course_topic_index": course_topic_index,
             "course_checkpoints": checkpoints if not catalog_filters_active else [],
             "active_topic_id": active_topic_id,
