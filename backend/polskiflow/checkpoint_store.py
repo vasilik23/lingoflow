@@ -14,7 +14,12 @@ from polskiflow.supabase_http import supabase_urlopen
 _TABLE = "checkpoint_completions"
 _FIELDS = "user_id,course_id,level,unit_id,completed_on"
 _ID = re.compile(r"[a-z0-9][a-z0-9_-]{0,95}")
-_LEVELS = {"pl": {"A1", "A2", "B1", "B2", "C1", "C2"}, "es": {"A1", "A2", "B1", "B2"}}
+_LEVELS = {
+    "pl": {"A1", "A2", "B1", "B2", "C1", "C2"},
+    "es": {"A1", "A2", "B1", "B2"},
+    "en": {"A1", "A2", "B1", "B2"},
+    "it-pilot": {"A1", "A2", "B1", "B2"},
+}
 _LIMIT = 500
 
 

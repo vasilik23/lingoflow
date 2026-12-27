@@ -70,6 +70,14 @@ def course_units(language, level, *, topics=None):
             for start in range(0, len(level_topics), 4)
             if (group := level_topics[start:start + 4])
         ]
+    elif language in {"en", "it-pilot"}:
+        from polskiflow.italian_review_views import _active_course
+
+        course = _active_course(language)
+        ids = [
+            aid for aid, act in course.activities.items()
+            if act.get("level") == level and act.get("kind") == "lesson" and "options" in course.web_question(aid)
+        ]
     else:
         return []
     return [
@@ -109,6 +117,10 @@ def _question(row, key):
 
 def checkpoint_questions(language, unit, topics):
     result = []
+    package_course = None
+    if language in {"en", "it-pilot"}:
+        from polskiflow.italian_review_views import _active_course
+        package_course = _active_course(language)
     for key in unit.members:
         if language == "es":
             lesson = BY_ID.get(key)
@@ -117,6 +129,16 @@ def checkpoint_questions(language, unit, topics):
             result.append(_question({
                 "prompt": lesson.localized()["retry_question"], "options": lesson.choice_groups[1],
                 "correct": lesson.correct_answers[1], "subject": lesson.localized()["title"],
+            }, key))
+            continue
+        if package_course is not None:
+            q = package_course.web_question(key)
+            if not q or "options" not in q:
+                continue
+            eval_res = package_course.evaluate_web(key, {"position": 0, "selected_index": 0})
+            result.append(_question({
+                "prompt": q["prompt"], "options": list(q["options"]),
+                "correct": int(eval_res["correct_index"]), "subject": package_course.title_for(key),
             }, key))
             continue
         topic = topics[key]
@@ -154,9 +176,11 @@ def grade_checkpoint(questions, answers):
 @require_http_methods(["GET", "HEAD", "POST"])
 @require_browser_user
 def unit_checkpoint(request, language, level, unit_id):
-    if language not in {"pl", "es"}:
+    if language not in {"pl", "es", "en", "it-pilot"}:
         raise Http404
-    if active_code(request.supabase_user) != language:
+    from polskiflow.study_mode import active_web_code
+
+    if active_web_code(request) != language:
         return redirect("learn-hub")
 
     level = level.upper()
@@ -196,5 +220,5 @@ def unit_checkpoint(request, language, level, unit_id):
         "check": check, "badge": badge, "retry": retry, "back": back,
         "completion_status": completion_status, "saved_copy": saved_copy, "unconfirmed_copy": unconfirmed_copy,
         "retry_save_copy": retry_save_copy,
-        "back_url": learn_level_url(level) if language == "es" else reverse("course") + f"?level={level}",
+        "back_url": learn_level_url(level) if language == "es" else reverse("learn-hub") if language in {"en", "it-pilot"} else reverse("course") + f"?level={level}",
     })

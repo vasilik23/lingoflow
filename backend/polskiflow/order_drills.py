@@ -115,6 +115,26 @@ ORDER_BANK: dict[str, dict[str, tuple[OrderItem, ...]]] = {
             _o("pl_o_b2_19", "Обучение", "Im więcej ćwiczymy tym pewniej mówimy.", "Скажи: чем больше практикуемся, тем увереннее говорим.", "Powiedz: im więcej ćwiczymy, tym pewniej mówimy.", "Say the more we practise, the more confidently we speak."),
             _o("pl_o_b2_20", "Правила", "W żadnym wypadku nie wolno o tym zapomnieć.", "Подчеркни, что ни в коем случае нельзя забывать.", "Podkreśl, że w żadnym wypadku nie wolno zapomnieć.", "Stress that under no circumstances must we forget."),
         ),
+        "C1": (
+            _o("pl_o_c1_1", "Процедура", "Sprawdziwszy wszystkie załączniki złożył wniosek w urzędzie.", "Используй деепричастие «Sprawdziwszy».", "Użyj imiesłowu uprzedniego «Sprawdziwszy».", "Use the anterior participle «Sprawdziwszy»."),
+            _o("pl_o_c1_2", "Риски", "Decyzję podjęto w oparciu o analizę ryzyka.", "Укажи основание решения с «w oparciu o».", "Wskaż podstawę decyzji z «w oparciu o».", "State the basis using «w oparciu o»."),
+            _o("pl_o_c1_3", "Мнение", "Nie sądzę żeby ta zmiana rozwiązała wszystkie problemy.", "Вырази сомнение с «Nie sądzę żeby».", "Wyraź wątpliwość konstrukcją «Nie sądzę żeby».", "Express doubt with «Nie sądzę żeby»."),
+            _o("pl_o_c1_4", "Экспертиза", "Eksperci przestrzegają przed pochopnym wyciąganiem wniosków.", "Предупреди против поспешных выводов.", "Ostrzeż przed pochopnymi wnioskami.", "Warn against jumping to conclusions."),
+            _o("pl_o_c1_5", "Уступка", "Mimo złożoności problemu udało się wypracować kompromis.", "Скажи о компромиссе несмотря на сложность.", "Powiedz o kompromisie mimo złożoności.", "Say a compromise was reached despite complexity."),
+            _o("pl_o_c1_6", "Энергетика", "Zainteresowanie źródłami odnawialnymi stale rośnie.", "Скажи о росте интереса к ВИЭ.", "Powiedz o rosnącym zainteresowaniu OZE.", "State growing interest in renewable sources."),
+            _o("pl_o_c1_7", "Условие", "Gdyby nie zmiana przepisów projekt zakończyłby się wcześniej.", "Построй условие с «Gdyby nie».", "Zbuduj warunek z «Gdyby nie».", "Build a conditional with «Gdyby nie»."),
+            _o("pl_o_c1_8", "Безопасность", "W komunikacie przypomniano o konieczności aktualizacji haseł.", "Используй безличную форму «przypomniano».", "Użyj formy bezosobowej «przypomniano».", "Use impersonal «przypomniano»."),
+        ),
+        "C2": (
+            _o("pl_o_c2_1", "Регламент", "Wobec braku dowodów postępowanie zostało umorzone.", "Сформулируй юридический вывод с «Wobec».", "Sformułuj wniosek z przyimkiem «Wobec».", "Formulate a formal conclusion with «Wobec»."),
+            _o("pl_o_c2_2", "Дискуссия", "Rozwiązanie okazało się skuteczne aczkolwiek wymagało nakładów.", "Используй книжный союз «aczkolwiek».", "Użyj książkowego spójnika «aczkolwiek».", "Use formal concessive «aczkolwiek»."),
+            _o("pl_o_c2_3", "Полемика", "Nie twierdzę bynajmniej że obecny model jest bezbłędny.", "Усиль отрицание частицей «bynajmniej».", "Wzmocnij przeczenie partykułą «bynajmniej».", "Reinforce negation with «bynajmniej»."),
+            _o("pl_o_c2_4", "Право", "Nowa regulacja jest spójna z dyrektywą europejską.", "Скажи о согласованности с директивой.", "Powiedz o spójności z dyrektywą.", "State alignment with the European directive."),
+            _o("pl_o_c2_5", "Отчёт", "Zarówno autor jak i recenzenci przedstawili zbieżne wnioski.", "Объедини подлежащие союзом «Zarówno... jak i...».", "Połącz podmioty konstrukcją «Zarówno... jak i...».", "Combine subjects with «Zarówno... jak i...»."),
+            _o("pl_o_c2_6", "Гранты", "To kryterium którego spełnienie warunkuje przyznanie grantu.", "Используй родительный падеж «którego».", "Użyj dopełniacza zaimka «którego».", "Use genitive relative pronoun «którego»."),
+            _o("pl_o_c2_7", "Переговоры", "Propozycja spotkała się ze stanowczym sprzeciwem delegatów.", "Скажи о решительном несогласии делегатов.", "Powiedz o stanowczym sprzeciwie delegatów.", "Say the proposal met firm opposition."),
+            _o("pl_o_c2_8", "Комиссия", "Doszedłszy do wniosku że dane są niepełne odroczono głosowanie.", "Начни фразу с деепричастия «Doszedłszy».", "Rozpocznij zdanie od «Doszedłszy».", "Begin with the anterior participle «Doszedłszy»."),
+        ),
     },
     "es": {
         "A1": (
