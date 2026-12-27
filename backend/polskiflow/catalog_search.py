@@ -25,7 +25,9 @@ def _query_text(query):
     return " ".join(query.split())[:80]
 
 
-def search_learning_catalog(query: str, limit: int = 12) -> dict:
+def search_learning_catalog(
+    query: str, limit: int = 12, *, preferred_level: str = "", level_filter: str = ""
+) -> dict:
     """Search active public metadata only; no learner-owned data is queried."""
     query = _query_text(query)
     if len(query) < 2:
@@ -93,6 +95,16 @@ def search_learning_catalog(query: str, limit: int = 12) -> dict:
     ]
     lang = (get_language() or "ru").split("-", 1)[0].lower()
     words = _search_word_decks("pl", _fold(query), lang, limit)
+    if level_filter in {"A1", "A2", "B1", "B2", "C1", "C2"}:
+        topics = [item for item in topics if item["level"] == level_filter]
+        lessons = [item for item in lessons if item["level"] == level_filter]
+        readings = [item for item in readings if item["level"] == level_filter]
+        words = [item for item in words if item["level"] == level_filter]
+    elif preferred_level in {"A1", "A2", "B1", "B2", "C1", "C2"}:
+        topics.sort(key=lambda item: 0 if item["level"] == preferred_level else 1)
+        lessons.sort(key=lambda item: 0 if item["level"] == preferred_level else 1)
+        readings.sort(key=lambda item: 0 if item["level"] == preferred_level else 1)
+        words.sort(key=lambda item: 0 if item["level"] == preferred_level else 1)
     return {
         "query": query,
         "topics": topics,

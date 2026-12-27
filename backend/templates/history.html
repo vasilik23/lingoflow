@@ -96,7 +96,7 @@
       {% for item in history_rows %}
         <li class="card history-item">
           <span class="history-icon" aria-hidden="true">{% if item.source %}{% include "components/icon.html" with name="words" %}{% else %}{% include "components/icon.html" with name="book" %}{% endif %}</span>
-          <div><strong>{{ item.title|ui_text }}</strong><small>{{ item.level|ui_text }} · {{ item.plan_date|ui_text }}</small></div>
+          <div><strong>{% if item.href %}<a href="{{ item.href }}">{{ item.title|ui_text }}</a>{% else %}{{ item.title|ui_text }}{% endif %}</strong><small>{{ item.level|ui_text }} · {{ item.plan_date|ui_text }}</small></div>
           <span class="history-score">{{ item.score|ui_text }}{% if item.source %}<small>{{ item.source|ui_text }}</small>{% endif %}</span>
         </li>
       {% endfor %}

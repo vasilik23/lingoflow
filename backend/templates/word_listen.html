@@ -68,7 +68,7 @@
         {% if writing %}
         <form method="post" action="{{ write_url }}" class="word-listen-form word-listen-write">
           {% csrf_token %}
-          <label for="word-translation">{{ writing_labels.prompt }}</label>
+          <label for="word-translation">{{ writing_labels.prompt }} ({{ answer_language|upper }})</label>
           <input id="word-translation" lang="{{ answer_language }}" type="text" name="translation" maxlength="{{ write_max }}" autocomplete="off" autocapitalize="off" spellcheck="false" required value="{{ typed }}"{% if write_error %} aria-invalid="true" aria-describedby="word-translation-error"{% endif %}>
           {% if write_error %}<p id="word-translation-error" role="alert" tabindex="-1" data-scroll-feedback>{{ writing_labels.empty }}</p>{% endif %}
           <div class="word-deck-actions">

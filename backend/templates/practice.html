@@ -36,7 +36,7 @@
       </a>
       <a class="practice-tile" href="{% url 'diagnostic' %}">
         <span class="practice-tile-icon" aria-hidden="true">{% include 'components/icon.html' with name='checklist' %}</span>
-        <strong>{% translate "Карта навыков" %}</strong>
+        <strong>{{ "Диагностика уровня"|ui_text }}</strong>
         <span class="practice-tile-direction" aria-hidden="true">{% include 'components/icon.html' with name='chevron' %}</span>
       </a>
       <a class="practice-tile" href="{% url 'practice-grammar' %}" data-practice-grammar-link>

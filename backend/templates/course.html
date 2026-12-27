@@ -81,7 +81,7 @@
           </span>
           <span class="topic-progress-row">
             <span>{{ topic.completed_count|ui_text }} / {{ topic.lesson_count|ui_text }} {% translate "уроков" %}</span>
-            <span>{% if topic.completed %}{% translate "Тема завершена" %}{% else %}{{ topic.progress_percent|ui_text }}%{% endif %}</span>
+            <span>{% if topic.completed %}{{ "Освоено"|ui_text }}{% elif topic.completed_count %}{{ "В процессе"|ui_text }} · {{ topic.progress_percent|ui_text }}%{% else %}{{ "Не начато"|ui_text }}{% endif %}</span>
           </span>
           <span class="topic-progress" role="progressbar" aria-label="{% translate "Прогресс темы «" %}{{ topic.title|ui_text }}»" aria-valuemin="0" aria-valuemax="{{ topic.lesson_count }}" aria-valuenow="{{ topic.completed_count }}">
             <span style="--value: {{ topic.progress_percent }}%"></span>

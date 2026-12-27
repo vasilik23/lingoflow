@@ -36,8 +36,8 @@
       {% if tasks %}
         <div class="today-progress-banner">
           <div class="today-progress-summary">
-            <strong>{{ progress_percent|ui_text }}% {% translate "выполнено" %}</strong>
-            <span class="daily-task-count daily-time"><span>{{ completed_count|ui_text }} {% translate "из" %} {{ tasks|length|ui_text }}</span> · ~{{ completed_estimated_minutes|ui_text }} {% translate "из" %} {{ plan_estimated_minutes|ui_text }} {% translate "мин" %}</span>
+            <strong>{% if dashboard.available and completed_count == tasks|length %}{{ "План выполнен"|ui_text }} ✓{% else %}{{ progress_percent|ui_text }}% {% translate "выполнено" %}{% endif %}</strong>
+            <span class="daily-task-count daily-time"><span>{{ completed_count|ui_text }} {% translate "из" %} {{ tasks|length|ui_text }}</span> · ~{{ completed_estimated_minutes|ui_text }} {% translate "из" %} {{ plan_estimated_minutes|ui_text }} {% translate "мин" %}{% if dashboard.available and completed_count == tasks|length and plan_estimated_minutes < plan_minutes %} · {{ "Цель дня"|ui_text }}: {{ plan_minutes|ui_text }} {% translate "мин" %}{% endif %}</span>
           </div>
           <div class="today-progress-bar" role="progressbar" aria-label="{% translate "Выполнение плана по оценочной длительности" %}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ progress_percent }}"><span style="--value: {{ progress_percent }}%"></span></div>
         </div>
@@ -71,6 +71,7 @@
       <div class="daily-secondary-actions">
         {% include "partials/practical_repeat.html" with scenario=practical_repeat only %}
         {% if dashboard.available and tasks and completed_count == tasks|length and plan_estimated_minutes < plan_minutes %}
+          <a class="compact-button secondary" href="{% url 'dictionary-practice' %}?from=today">{% include 'components/icon.html' with name='repeat' %}<span>{{ "Ещё 2 мин повторения"|ui_text }}</span></a>
           <a class="compact-button secondary" href="{% url 'course' %}"><span>{% translate "Курс" %}</span> {% include 'components/icon.html' with name='arrow' %}</a>
         {% endif %}
       {% if polish_repeat_count %}
