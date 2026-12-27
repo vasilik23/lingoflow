@@ -341,16 +341,14 @@ def terms_view(request):
 
 @require_safe
 def pricing_view(request):
-    from polskiflow.billing import billing_enabled, has_pro_plan
+    from polskiflow.billing import billing_enabled, request_has_pro_plan
 
     locale = interface_language()
     copy = dict(_PRICING_COPY.get(locale, _PRICING_COPY["ru"]))
     enabled = billing_enabled()
     if enabled:
         copy["pro_price"] = settings.PRO_MONTHLY_PRICE_EUR
-    user = getattr(request, "supabase_user", None)
-    token = getattr(request, "supabase_access_token", None)
-    is_pro = has_pro_plan(token, str(user.id)) if enabled and user else False
+    is_pro = request_has_pro_plan(request)
     return _private(render(request, "pricing.html", {
         "pricing": copy,
         "billing_enabled": enabled,

@@ -79,11 +79,15 @@
       {% include "partials/spanish_practice_reviews.html" %}
     {% endif %}
   {% else %}
+    {% include "partials/browser_reminder_banner.html" %}
     {% include "partials/study_today.html" %}
   {% endif %}
 </div>
 {% endblock %}
 {% block scripts %}
+{% if surface == "today" %}
+<script defer src="{% static 'polskiflow/browser-reminders.js' %}?shell={{ pwa_shell_version }}"></script>
+{% endif %}
 {% if surface == "learn" and study_state.level_sections or surface == "practice" and interactive and practice_view == "reviews" %}
 <script src="{% static 'polskiflow/spanish-learn.js' %}?shell={{ pwa_shell_version }}" defer></script>
 {% endif %}

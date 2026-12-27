@@ -51,7 +51,7 @@ class TopicJourneyTests(TestCase):
                     response = self.client.get(f'/course/topic/{topic_id}/')
                 self.assertEqual(response.status_code, 200)
                 self.assertContains(response, 'data-journey-next', count=1)
-                self.assertContains(response, 'href="/learn/" class="nav-link active" aria-current="true"')
+                self.assertContains(response, 'href="/learn/" class="nav-link active" aria-current="page"')
                 self.assertEqual(sum(s['completed'] for s in response.context['steps']), min(count, 5))
                 if count < 5:
                     self.assertEqual(response.context['next_action']['id'], pilot['lessons'][count])

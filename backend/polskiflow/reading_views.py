@@ -108,6 +108,7 @@ def reading_library(request: HttpRequest) -> HttpResponse:
             "texts": filtered_texts,
             "selected_reading_level": selected_level,
             "selected_level": selected_level,
+            "reading_levels": READING_LEVELS,
             "reading_filters": filters,
             "reading_topic_options": topic_options,
             "reading_result_count": len(filtered_texts),
@@ -303,6 +304,7 @@ def dictionary_practice(request: HttpRequest) -> HttpResponse:
     words = load_personal_words(
         request.supabase_access_token, request.supabase_user.id
     )
+    free_practice = request.GET.get("free") == "1"
     source_text_id = request.GET.get("source", "").strip()
     if source_text_id and reading_text(source_text_id) is None:
         raise Http404
@@ -310,7 +312,7 @@ def dictionary_practice(request: HttpRequest) -> HttpResponse:
     if mode not in PRACTICE_MODES:
         mode = "lemma" if source_text_id else "translation"
     questions = _practice_questions(
-        words or [], source_text_id=source_text_id or None, mode=mode
+        words or [], source_text_id=source_text_id or None, mode=mode, free_practice=free_practice
     )
     request.session[PRACTICE_WORD_IDS_SESSION_KEY] = [
         question["id"] for question in questions
@@ -460,11 +462,6 @@ def dictionary_practice_step(request: HttpRequest) -> HttpResponse:
         request.session.pop(PRACTICE_ANSWER_SESSION_KEY, None)
         next_score = score + answer_correct
         if index + 1 >= len(questions):
-            request.session.pop(PRACTICE_WORD_IDS_SESSION_KEY, None)
-            request.session.pop(PRACTICE_MODE_SESSION_KEY, None)
-            request.session.pop(PRACTICE_SOURCE_SESSION_KEY, None)
-            request.session.pop(PRACTICE_ORIGIN_SESSION_KEY, None)
-            request.session.pop(PRACTICE_ANSWER_SESSION_KEY, None)
             saved = save_lesson_completion(
                 request.supabase_access_token,
                 request.supabase_user.id,
@@ -472,6 +469,12 @@ def dictionary_practice_step(request: HttpRequest) -> HttpResponse:
                 len(questions),
                 next_score,
             )
+            if saved:
+                request.session.pop(PRACTICE_WORD_IDS_SESSION_KEY, None)
+                request.session.pop(PRACTICE_MODE_SESSION_KEY, None)
+                request.session.pop(PRACTICE_SOURCE_SESSION_KEY, None)
+                request.session.pop(PRACTICE_ORIGIN_SESSION_KEY, None)
+                request.session.pop(PRACTICE_ANSWER_SESSION_KEY, None)
             batch_ids = {item["id"] for item in questions}
             today = timezone.localdate(now)
             more_due = any(
@@ -651,6 +654,7 @@ def _practice_questions(
     word_ids: list[str] | None = None,
     source_text_id: str | None = None,
     mode: str = "translation",
+    free_practice: bool = False,
 ) -> list[dict]:
     usable = [word for word in words if is_reviewable_word(word)]
     answer_key = "word" if mode in {"lemma", "context"} else "translation"
@@ -662,7 +666,7 @@ def _practice_questions(
             word
             for word in usable
             if (not source_text_id or word.get("source_text_id") == source_text_id)
-            and is_review_due(word.get("next_review_date"), today)
+            and (free_practice or is_review_due(word.get("next_review_date"), today))
         ]
         chosen_words.sort(key=lambda word: str(word.get("next_review_date") or ""))
     else:

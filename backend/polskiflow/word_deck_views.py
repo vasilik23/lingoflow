@@ -47,6 +47,8 @@ _FALLBACK_NOTE = {
 
 
 def _scope_note(course, level, locale):
+    if course == "en" and locale == "en":
+        return "English course flashcards currently show Russian translations while English definitions are in progress."
     if course == "it-pilot" and level in {"c1", "c2"}:
         return _ITALIAN_SUPPLEMENTAL[locale]
     if level not in DECKS:

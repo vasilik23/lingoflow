@@ -21,6 +21,13 @@
       <section class="auth-panel auth-card" aria-labelledby="auth-screen-title">
         <header class="auth-entry-heading">
           <a class="brand" href="{% url 'login' %}"><span class="brand-mark">L</span> LingoFlow</a>
+          <form method="post" action="{% url 'set-language' %}" class="auth-locale-switch" aria-label="{% translate 'Язык интерфейса' %}">
+            {% csrf_token %}
+            <input type="hidden" name="next" value="{{ request.get_full_path }}">
+            <button type="submit" name="language" value="ru" class="auth-locale-btn{% if LANGUAGE_CODE == 'ru' %} active{% endif %}"{% if LANGUAGE_CODE == 'ru' %} aria-current="true"{% endif %}>RU</button>
+            <button type="submit" name="language" value="en" class="auth-locale-btn{% if LANGUAGE_CODE == 'en' %} active{% endif %}"{% if LANGUAGE_CODE == 'en' %} aria-current="true"{% endif %}>EN</button>
+            <button type="submit" name="language" value="pl" class="auth-locale-btn{% if LANGUAGE_CODE == 'pl' %} active{% endif %}"{% if LANGUAGE_CODE == 'pl' %} aria-current="true"{% endif %}>PL</button>
+          </form>
         </header>
         <h1 id="auth-screen-title">{% if mode == "login" %}{% translate "Рады видеть!" %}{% else %}{% translate "Начнём учиться" %}{% endif %}</h1>
         {% if error %}<p class="error" role="alert">{{ error|ui_text }}</p>{% endif %}

@@ -35,6 +35,7 @@
       </div>
     {% endif %}
   {% elif surface == "today" %}
+    {% include "partials/browser_reminder_banner.html" %}
     {% include "partials/package/package_today.html" %}
   {% elif surface == "progress" %}
     {% include "partials/package/package_progress.html" %}
@@ -72,5 +73,6 @@
 {% endblock %}
 {% block scripts %}
   {{ block.super }}
+  {% if surface == "today" %}<script defer src="{% static 'polskiflow/browser-reminders.js' %}?shell={{ pwa_shell_version }}"></script>{% endif %}
   {% if lesson.question.audio or lesson.question.parts %}<script src="{% static 'polskiflow/package-drills.js' %}?shell={{ pwa_shell_version }}" defer></script>{% endif %}
 {% endblock %}

@@ -78,6 +78,7 @@
           <span class="topic-header">
             <span class="topic-emoji" aria-hidden="true">{{ topic.course_position|stringformat:"02d" }}</span>
             <span><strong>{{ topic.title|ui_text }}</strong><span>{% if topic.journey %}{{ topic.journey.goal }}{% else %}{{ topic.description|ui_text }}{% endif %}</span></span>
+            <span class="topic-chevron" aria-hidden="true">{% include 'components/icon.html' with name='chevron' %}</span>
           </span>
           <span class="topic-progress-row">
             <span>{{ topic.completed_count|ui_text }} / {{ topic.lesson_count|ui_text }} {% translate "уроков" %}</span>

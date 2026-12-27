@@ -57,6 +57,13 @@ def clear_utm_cookie(response) -> None:
     response.delete_cookie(UTM_COOKIE)
 
 
+def utm_attribution_summary(request) -> dict[str, str]:
+    """Return validated UTM attribution merged from cookie and current query."""
+    merged = read_utm_cookie(request)
+    merged.update(extract_utm(request))
+    return merged
+
+
 class UtmAttributionMiddleware:
     """Persist valid UTM parameters from landing GET requests into a signed cookie."""
 
