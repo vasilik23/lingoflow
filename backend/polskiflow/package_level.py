@@ -30,6 +30,9 @@ def package_course_level(request, course_id: str) -> str:
     user = getattr(request, "supabase_user", None)
     if not user or not course_id:
         return "A1"
+    remote_level = _cached_remote_levels(request).get(course_id, "")
+    if remote_level in PACKAGE_COURSE_LEVELS:
+        return remote_level
     for cookie_name in (_cookie_name(course_id), _COOKIE):
         try:
             raw = request.get_signed_cookie(cookie_name, salt=_SALT, max_age=_MAX_AGE, default="")
@@ -39,9 +42,6 @@ def package_course_level(request, course_id: str) -> str:
                     return level
         except (signing.BadSignature, ValueError):
             pass
-    remote_level = _cached_remote_levels(request).get(course_id, "")
-    if remote_level in PACKAGE_COURSE_LEVELS:
-        return remote_level
     return "A1"
 
 

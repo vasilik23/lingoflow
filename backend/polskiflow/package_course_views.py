@@ -455,11 +455,13 @@ def package_surface(request, course, surface, *, pilot=False, selected=False):
         for item in state:
             if pilot or course.id == ENGLISH_COURSE_ID:
                 item["url"] += reading_query(origin=ReadingOrigin("library", course.id))
-        next_lesson = next((item for item in state if not item["completed"]), None)
+        level_next = next((item for item in state if item["level"] == selected_course_level and not item["completed"]), None) if selected_course_level else None
+        next_lesson = level_next or next((item for item in state if not item["completed"]), None)
         completed_count, activity_count = sum(item["completed"] for item in state), len(state)
     elif surface == "practice":
         state = [item for item in state if course.activities[item["id"]]["kind"] in _PRACTICE_KINDS]
-        next_lesson = next((item for item in state if not item["completed"]), None)
+        level_next = next((item for item in state if item["level"] == selected_course_level and not item["completed"]), None) if selected_course_level else None
+        next_lesson = level_next or next((item for item in state if not item["completed"]), None)
         completed_count, activity_count = sum(item["completed"] for item in state), len(state)
     progress_period = "all"
     progress_page = 1

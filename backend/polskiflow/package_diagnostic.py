@@ -298,13 +298,20 @@ def _package_diagnostic(request, course_id):
                 ],
             }
 
+    import random
+
+    def _shuffled_options(q):
+        pairs = list(enumerate(q.options))
+        random.Random(f"{course_id}:{q.id}").shuffle(pairs)
+        return pairs
+
     questions = [
         {
             "id": q.id,
             "level": q.level,
             "prompt": q.prompt.get(lang, q.prompt["ru"]),
             "sentence": q.sentence,
-            "options": list(enumerate(q.options)),
+            "options": _shuffled_options(q),
             "selected": selected.get(q.id),
         }
         for q in questions_bank

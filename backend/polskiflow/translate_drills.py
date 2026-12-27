@@ -422,6 +422,7 @@ def practice_translate_view(request):
             q_ids = [item.id for item in pool[:5]]
         questions = [by_id[qid] for qid in q_ids]
         results = []
+        prompt_lang = ("en" if study_lang == "pl" else "ru") if ui_lang == study_lang else ui_lang
         for q in questions:
             raw = " ".join((request.POST.get(f"answer_{q.id}") or "").split())
             norm = _normalize(raw)
@@ -431,7 +432,7 @@ def practice_translate_view(request):
             results.append({
                 "id": q.id,
                 "tag": q.tag,
-                "prompt": q.prompt.get(ui_lang, q.prompt["ru"]),
+                "prompt": q.prompt.get(prompt_lang, q.prompt["ru"]),
                 "given": raw or "—",
                 "expected": q.answers[0],
                 "is_correct": ok,
@@ -440,6 +441,7 @@ def practice_translate_view(request):
     else:
         questions = random.sample(pool, min(5, len(pool)))
 
+    prompt_lang = ("en" if study_lang == "pl" else "ru") if ui_lang == study_lang else ui_lang
     return render(request, "practice_translate.html", {
         "copy": drill_copy(ui_lang),
         "study_lang": study_lang,
@@ -451,7 +453,7 @@ def practice_translate_view(request):
             {
                 "id": q.id,
                 "tag": q.tag,
-                "prompt": q.prompt.get(ui_lang, q.prompt["ru"]),
+                "prompt": q.prompt.get(prompt_lang, q.prompt["ru"]),
                 "hint": q.hint,
             }
             for q in questions

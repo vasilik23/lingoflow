@@ -8,8 +8,8 @@
   <header class="content-header">
     <div>
       <div class="privacy-title-row">
-        <a class="back-button" href="{% if request.supabase_user %}{% url 'home' %}{% else %}{% url 'register' %}{% endif %}" aria-label="{{ pricing.back_label }}">{% include 'components/icon.html' with name='back' %}</a>
-        <h1>{{ pricing.title }}</h1>
+        {% if not request.supabase_user %}<a class="back-button" href="{% url 'register' %}" aria-label="{{ pricing.back_label }}">{% include 'components/icon.html' with name='back' %}</a>{% endif %}
+        {% if request.supabase_user %}<h2>{{ pricing.title }}</h2>{% else %}<h1>{{ pricing.title }}</h1>{% endif %}
       </div>
       <p class="muted">{{ pricing.subtitle }}</p>
     </div>

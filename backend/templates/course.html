@@ -123,14 +123,7 @@
       const hash = window.location.hash;
       if (!hash.startsWith("#topic-")) return;
       const target = document.getElementById(hash.slice(1));
-      if (target) {
-        if (target.tagName === "DETAILS") target.open = true;
-        return;
-      }
-      const link = Array.from(document.querySelectorAll(".course-topic-index a")).find(function (entry) {
-        return entry.hash === hash;
-      });
-      if (link) window.location.replace(link.href);
+      if (target && target.tagName === "DETAILS") target.open = true;
     }());
   </script>
 {% endblock %}

@@ -228,13 +228,19 @@ def word_listen(request, course_id, level, topic):
             next_url=_listen_url(course, level, topic, pos=pos + 1, from_today=from_today, writing=writing, batch=batch),
         )
         if writing:
-            # Polish explanations suit recognition but cannot be graded by string match.
-            # Name English explicitly as the answer language when Polish is both UI and course.
-            answer_language = "en" if course == locale == "pl" else locale
+            # Name the translation language explicitly when course and UI language match.
+            if course == locale == "pl":
+                answer_language = "en"
+            elif course == locale == "en":
+                answer_language = "ru"
+            else:
+                answer_language = locale
             column = _gloss_column(course, answer_language)
             write_labels = dict(zip(_WRITING_KEYS, _WRITING[locale], strict=True))
             if course == locale == "pl":
                 write_labels["prompt"] = "Posłuchaj i wpisz angielskie tłumaczenie"
+            elif course == locale == "en":
+                write_labels["prompt"] = "Listen and type the Russian translation"
             raw = request.POST.get("translation", "")
             typed = raw.strip()[:_MAX_ANSWER]
             submitted = request.method == "POST"

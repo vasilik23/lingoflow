@@ -34,6 +34,7 @@
         <fieldset class="diagnostic-question">
           <legend>{{ forloop.counter }}. <span class="pill">{{ q.tag }}</span> {{ q.prompt }}</legend>
           <label class="typed-answer" for="translate-{{ q.id }}">
+            <span class="visually-hidden">{{ q.prompt }}</span>
             <input id="translate-{{ q.id }}" type="text" name="answer_{{ q.id }}" lang="{{ lang_attr }}" maxlength="160" autocomplete="off" autocapitalize="none" spellcheck="false" required>
           </label>
         </fieldset>

@@ -19376,3 +19376,9 @@ msgstr "Usunąć słowo ze słownika?"
 
 msgid "Время для занятия. Выбери задание из сегодняшнего плана."
 msgstr "Czas na naukę. Wybierz zadanie z dzisiejszego planu."
+
+msgid "LingoFlow — ежедневное изучение польского, испанского, английского и итальянского: план на сегодня, чтение с озвучкой, карточки слов и практика."
+msgstr "LingoFlow — codzienna nauka polskiego, hiszpańskiego, angielskiego i włoskiego: plan na dziś, czytanie z lektorem, fiszki i ćwiczenia."
+
+msgid "Ежедневное изучение польского, испанского, английского и итальянского: план на сегодня, чтение с озвучкой и интерактивная практика."
+msgstr "Codzienna nauka polskiego, hiszpańskiego, angielskiego i włoskiego: plan na dziś, czytanie z lektorem i interaktywne ćwiczenia."
