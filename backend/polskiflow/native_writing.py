@@ -2,7 +2,7 @@
 
 import re
 
-from polskiflow.auth_views import WRITING_PROMPTS
+from polskiflow.polish_practice_data import WRITING_PROMPTS
 
 
 class NativeWritingError(ValueError):
