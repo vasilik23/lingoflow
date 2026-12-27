@@ -1050,8 +1050,14 @@ class LessonViewsTests(TestCase):
         })
         self.assertEqual(response.status_code, 400)
 
+    @patch("polskiflow.lesson_views.save_lesson_completion_result")
     @patch("polskiflow.lesson_views.delete_lesson_draft")
-    def test_completed_lesson_clears_draft(self, delete):
+    def test_completed_lesson_clears_draft(self, delete, save_result):
+        save_result.return_value = type("Result", (), {"saved": False, "retryable": False, "error": "unavailable"})()
+        self.client.post("/lesson/quiz/step/", {"action": "next", "state": self.lesson_state("quiz", 4, 4, "answered"), "selected": 1})
+        delete.assert_not_called()
+
+        save_result.return_value = type("Result", (), {"saved": True, "retryable": False, "error": None})()
         self.client.post("/lesson/quiz/step/", {"action": "next", "state": self.lesson_state("quiz", 4, 4, "answered"), "selected": 1})
         delete.assert_called_once_with("access", "user-123", "quiz")
 

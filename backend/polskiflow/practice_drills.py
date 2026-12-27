@@ -288,8 +288,10 @@ def practice_pairs_view(request):
     random.shuffle(right_cards)
 
     from_words = request.GET.get("from") == "words"
+    words_back = {"ru": "Слова", "pl": "Słowa", "en": "Words"}.get(ui_lang, "Слова")
+    copy = drill_copy(ui_lang)
     return render(request, "practice_pairs.html", {
-        "copy": drill_copy(ui_lang),
+        "copy": copy,
         "study_lang": study_lang,
         "lang_attr": "it" if study_lang == "it-pilot" else study_lang,
         "level": level,
@@ -297,6 +299,8 @@ def practice_pairs_view(request):
         "left_cards": left_cards,
         "right_cards": right_cards,
         "total_pairs": len(chosen),
+        "from_words": from_words,
+        "back_label": words_back if from_words else copy["back"],
         "practice_url": reverse("word-decks") if from_words else reverse("practice-hub"),
         "navigation_section_override": "words" if from_words else "practice",
     })
@@ -319,13 +323,17 @@ def practice_shadowing_view(request):
     sample_size = min(8, len(pool))
     chosen = random.sample(pool, sample_size) if sample_size else []
     from_words = request.GET.get("from") == "words"
+    words_back = {"ru": "Слова", "pl": "Słowa", "en": "Words"}.get(ui_lang, "Слова")
+    copy = drill_copy(ui_lang)
     return render(request, "practice_shadowing.html", {
-        "copy": drill_copy(ui_lang),
+        "copy": copy,
         "study_lang": study_lang,
         "lang_attr": "it" if study_lang == "it-pilot" else study_lang,
         "level": level,
         "levels": levels,
         "items": chosen,
+        "from_words": from_words,
+        "back_label": words_back if from_words else copy["back"],
         "practice_url": reverse("word-decks") if from_words else reverse("practice-hub"),
         "navigation_section_override": "words" if from_words else "practice",
     })

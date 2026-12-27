@@ -392,7 +392,8 @@ def _complete(request: HttpRequest, lesson_id: str, score: int, total: int) -> H
         total,
         score,
     )
-    delete_lesson_draft(request.supabase_access_token, request.supabase_user.id, lesson_id)
+    if save_result.saved:
+        delete_lesson_draft(request.supabase_access_token, request.supabase_user.id, lesson_id)
     request.beta_finished = True
     request.beta_saved = save_result.saved
     observe_lesson_completion("pl", lesson_id, acknowledged=save_result.saved)
