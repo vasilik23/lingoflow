@@ -71,7 +71,7 @@ class PolishNavigationAuditTests(TestCase):
             self.assertTrue(quiz.context["questions"])
 
     def test_practice_defaults_to_profile_and_keeps_contextual_links(self):
-        with patch("polskiflow.auth_views.load_profile_level", return_value="C1") as load:
+        with patch("polskiflow.polish_practice_views.load_profile_level", return_value="C1") as load:
             writing = self.client.get("/writing/")
             self.assertEqual(writing.context["selected_writing_level"], "C1")
             self.assertNotContains(writing, "writing-levels")

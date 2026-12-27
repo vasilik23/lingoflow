@@ -106,8 +106,8 @@ class B2ListeningRouteTests(TestCase):
         return {'b2_attempt': page.context['b2_state'], 'active_section': 'b2-listening',
                 **{q['id']: q['answer'] for q in LISTENING_B2['questions']}}
 
-    @patch('polskiflow.auth_views.save_listening_result', return_value=True)
-    @patch('polskiflow.auth_views.load_listening_results')
+    @patch('polskiflow.polish_practice_views.save_listening_result', return_value=True)
+    @patch('polskiflow.polish_practice_views.load_listening_results')
     def test_save_redirect_refresh_and_foreign_result_is_not_exposed(self, load, save):
         response = self.client.post('/listening/', self.payload())
         self.assertEqual(response.status_code, 302)
@@ -123,7 +123,7 @@ class B2ListeningRouteTests(TestCase):
         self.assertTrue(self.client.get(response.url).context['b2_error'])
         self.assertEqual(load.call_args.args[1], 'owner')
 
-    @patch('polskiflow.auth_views.save_listening_result', return_value=False)
+    @patch('polskiflow.polish_practice_views.save_listening_result', return_value=False)
     def test_failed_save_keeps_same_retry_identity_and_selected_answers(self, save):
         payload = self.payload()
         for _ in range(2):
@@ -135,7 +135,7 @@ class B2ListeningRouteTests(TestCase):
             self.assertIsNone(page.context['b2_followup'])
         self.assertEqual(save.call_args_list[0].args[2], save.call_args_list[1].args[2])
 
-    @patch('polskiflow.auth_views.save_listening_result')
+    @patch('polskiflow.polish_practice_views.save_listening_result')
     def test_foreign_signed_state_and_incomplete_answers_are_rejected(self, save):
         payload = self.payload()
         payload['b2_attempt'] = attempt_state('another-owner')
