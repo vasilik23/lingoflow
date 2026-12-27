@@ -59,6 +59,7 @@
       <article class="card interaction-card interaction-task{% if scenario.id == default_task_id %} is-default-task{% endif %}" id="scenario-{{ scenario.id }}" tabindex="-1">
         <header><span>{{ scenario.level|ui_text }}</span><span>{% if scenario.mode == "Медиация" %}{% translate "Передай смысл" %}{% else %}{{ scenario.mode|ui_text }}{% endif %}</span></header>
         <h2>{{ scenario.title|ui_text }}</h2>
+        <p class="muted">{{ "Самостоятельная тренировка: выбери реплику и проверь себя по чек-листу."|ui_text }}</p>
         <p>{{ scenario.situation|ui_text }}</p>
         <form method="post" action="{% url 'interaction-practice' %}{% if requested_level_query %}?level={{ requested_level_query }}{% endif %}#scenario-{{ scenario.id }}">
           {% csrf_token %}
@@ -97,6 +98,7 @@
       <article class="card interaction-card interaction-task{% if scenario.id == default_task_id %} is-default-task{% endif %}" id="scenario-{{ scenario.id }}" tabindex="-1">
         <header><span>{{ scenario.level|ui_text }}</span><span>{{ scenario.mode|ui_text }}</span><span>{% translate "Последовательность" %}</span></header>
         <h2>{{ scenario.title|ui_text }}</h2>
+        <p class="muted">{{ "Самостоятельная тренировка: выбери реплику и проверь себя по чек-листу."|ui_text }}</p>
         <p>{{ scenario.situation|ui_text }}</p>
         <p class="muted">{% translate "Каждый блок нужен один раз. Выбери, что будет первым, вторым и третьим." %}</p>
         <form method="post" action="{% url 'interaction-practice' %}{% if requested_level_query %}?level={{ requested_level_query }}{% endif %}#scenario-{{ scenario.id }}">
@@ -145,6 +147,7 @@
       <article class="card interaction-card interaction-free-practice interaction-task{% if scenario.id == default_task_id %} is-default-task{% endif %}{% if forloop.first %} is-first-free{% endif %}" id="free-{{ scenario.id }}" tabindex="-1">
         <header><span>{{ scenario.level|ui_text }}</span><span>{{ scenario.mode|ui_text }}</span><span>{% translate "Свободный ответ" %}</span></header>
         <h2>{{ scenario.title|ui_text }}</h2>
+        <p class="muted">{{ "Самостоятельная тренировка: выбери реплику и проверь себя по чек-листу."|ui_text }}</p>
         <p>{{ scenario.situation|ui_text }}</p>
         <p class="interaction-free-task"><strong>{% translate "Задание:" %}</strong> {{ scenario.task|ui_text }}</p>
         <label for="free-draft-{{ scenario.id }}">{% translate "Твой черновик" %}</label>
