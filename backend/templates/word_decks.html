@@ -42,17 +42,18 @@
       {% endif %}
     </section>
   {% elif selected_training %}
-    <header class="lesson-header"><a class="back-button" href="{% url 'word-decks' %}" aria-label="{{ labels.catalog }}">{% include 'components/icon.html' with name='back' %}</a></header>
     <section class="word-decks-section" aria-labelledby="word-topics-title">
-      <div class="word-decks-section-head">
-        <p class="eyebrow">{{ course_name }} · {{ selected_level }}</p>
-        <h2 id="word-topics-title">{{ selected_training_label }} · {{ labels.topic_label }}</h2>
-        {% if scope_note %}<p class="muted" data-word-scope>{{ scope_note }}</p>{% endif %}
-      </div>
+      <header class="word-decks-topic-bar">
+        <a class="back-button" href="{% url 'word-decks' %}" aria-label="{{ labels.catalog }}">{% include 'components/icon.html' with name='back' %}</a>
+        <div class="word-decks-section-head">
+          <h2 id="word-topics-title">{{ selected_training_label }} · {{ labels.topic_label }}</h2>
+          {% if scope_note %}<p class="muted" data-word-scope>{{ scope_note }}</p>{% endif %}
+        </div>
+      </header>
       <nav class="word-topic-chips" aria-label="{{ labels.topic_label }}" data-word-topic-picker="{{ selected_training }}">
         {% for topic in topics %}
           <a class="word-topic-chip" href="{{ topic.href }}">
-            <span>{{ topic.title }}</span>
+            <span class="word-topic-title">{{ topic.title }}</span>
             <span class="word-topic-count">{{ topic.count }}</span>
           </a>
         {% endfor %}
