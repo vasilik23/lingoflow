@@ -33,7 +33,7 @@ class ThemePaletteTests(SimpleTestCase):
     def test_exact_agreed_light_and_dark_semantic_colors(self):
         names = ('--bg', '--surface', '--text', '--muted', '--primary', '--on-action', '--primary-soft', '--line', '--red')
         colors = (
-            ('#F2F2F7', '#FFFFFF', '#1C1C1E', '#636366', '#1C1C1E', '#FFFFFF', '#F3EEE6', '#E5E5EA', '#C81E1E'),
+            ('#F5F4F0', '#FFFFFF', '#1C1C1E', '#636366', '#1C1C1E', '#FFFFFF', '#F7EBDA', '#E6E2DA', '#C81E1E'),
             ('#000000', '#1C1C1E', '#F2F2F7', '#98989F', '#FFFFFF', '#000000', '#25211B', '#2C2C2E', '#FF6961'),
         )
         for dark, expected in enumerate(colors):

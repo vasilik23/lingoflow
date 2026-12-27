@@ -13,7 +13,7 @@
         <a class="skill-row" href="{{ item.href }}">
           <div class="skill-row-header">
             <strong>{{ item.title|ui_text }}</strong>
-            <span>{% if item.attempted %}{{ item.percent }}%{% else %}{{ "Нет данных"|ui_text }}{% endif %}</span>
+            <span{% if not item.attempted %} class="skill-no-data"{% endif %}>{% if item.attempted %}{{ item.percent }}%{% else %}{{ "Нет данных"|ui_text }}{% endif %}</span>
           </div>
           <div class="course-progress-track" aria-hidden="true">
             <div class="course-progress-fill" style="width: {% if item.attempted %}{{ item.percent }}{% else %}0{% endif %}%"></div>
