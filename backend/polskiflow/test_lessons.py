@@ -572,7 +572,8 @@ class LessonViewsTests(TestCase):
         self.assertContains(response, "2 / 4 уроков")
         self.assertContains(response, 'aria-label="Прогресс темы «Основы»"')
         self.assertContains(response, 'aria-valuenow="2"')
-        self.assertContains(response, 'href="/lesson/review/">Продолжить')
+        self.assertContains(response, 'href="/lesson/review/" data-course-resume')
+        self.assertContains(response, "<span>Продолжить</span>")
 
     @patch("polskiflow.auth_views.load_dashboard_progress")
     def test_course_topic_shows_completed_status(self, mocked_progress):

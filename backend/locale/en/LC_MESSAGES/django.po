@@ -3595,7 +3595,7 @@ msgid "Занятий"
 msgstr "Class"
 
 msgid "Записать ответ"
-msgstr "Write down the answer"
+msgstr "Record answer"
 
 msgid "Записать устный ответ"
 msgstr "Write down an oral response"
@@ -4480,10 +4480,10 @@ msgid "Короткая история"
 msgstr "A short story"
 
 msgid "Короткая проверяемая проба"
-msgstr "Short testable sample"
+msgstr "Quick check"
 
 msgid "Короткая проверяемая проба:"
-msgstr "Short testable sample:"
+msgstr "Quick check:"
 
 msgid "Короткая теория"
 msgstr "Quick explanation"
@@ -6109,7 +6109,7 @@ msgid "Ориентир · без оценки"
 msgstr "Reference point · without evaluation"
 
 msgid "Ориентир:"
-msgstr "Landmark:"
+msgstr "Target:"
 
 msgid "Ориентиры"
 msgstr "Guidelines"
@@ -6781,19 +6781,19 @@ msgid "Подборка"
 msgstr "Compilation"
 
 msgid "Подборки"
-msgstr "Selections"
+msgstr "Collections"
 
 msgid "Подборки временно недоступны"
-msgstr "Selections are temporarily unavailable"
+msgstr "Collections are temporarily unavailable"
 
 msgid "Подборки временно недоступны."
-msgstr "Selections are temporarily unavailable."
+msgstr "Collections are temporarily unavailable."
 
 msgid "Подборки и личная заметка"
 msgstr "Compilations and personal note"
 
 msgid "Подборки обновлены."
-msgstr "Selections are up to date."
+msgstr "Collections are up to date."
 
 msgid "Подборок пока нет"
 msgstr "No selections yet"
@@ -9862,7 +9862,7 @@ msgid "Укажи имя длиной до 80 символов."
 msgstr "Give a name up to 80 characters long."
 
 msgid "Укажи источники и степень уверенности: «według», «źródło podaje», «prawdopodobnie», «nie można wykluczyć»."
-msgstr "Indicate the sources and degree of confidence:według», «źródło podaje», «prawdopodobnie», «nie można wykluczyć»."
+msgstr "Indicate the sources and degree of confidence: «według», «źródło podaje», «prawdopodobnie», «nie można wykluczyć»."
 
 msgid "Укажите email"
 msgstr "Enter your email"
@@ -15901,7 +15901,7 @@ msgid "установить; определить"
 msgstr "define"
 
 msgid "устная и письменная речь"
-msgstr "speech-writing"
+msgstr "speaking and writing"
 
 msgid "устойчивое выражение"
 msgstr "steadyness"
@@ -18567,3 +18567,18 @@ msgstr "Start English · A1"
 
 msgid "Начать итальянский · A1"
 msgstr "Start Italian · A1"
+
+msgid "Ищем по названиям и описаниям тем, уроков, текстов и слов."
+msgstr "Searches across topic titles, lessons, readings, and vocabulary."
+
+msgid "Слова к повторению"
+msgstr "Words due for review"
+
+msgid "Укажите источники и степень уверенности: «według», «źródło podaje», «prawdopodobnie», «nie można wykluczyć»."
+msgstr "Indicate the sources and degree of confidence: «według», «źródło podaje», «prawdopodobnie», «nie można wykluczyć»."
+
+msgid "Ближайшая сессия B1"
+msgstr "Next B1 session"
+
+msgid "Убрать из сохранённых"
+msgstr "Remove from saved"

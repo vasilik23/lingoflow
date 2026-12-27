@@ -1,5 +1,5 @@
 {% extends "server_translated_base.html" %}
-{% load static practice_nav %}
+{% load static practice_nav ui %}
 {% block page_styles %}
   {{ block.super }}
   <link rel="stylesheet" href="{% static 'polskiflow/word-decks.css' %}?shell={{ pwa_shell_version }}">
@@ -60,6 +60,14 @@
       </nav>
     </section>
   {% else %}
+    {% if personal_due_count %}
+      <section class="card word-due-cta" data-words-due-banner aria-label="{{ 'Слова к повторению'|ui_text }}">
+        <div>
+          <strong>{{ "Слова к повторению"|ui_text }} · {{ personal_due_count }}</strong>
+        </div>
+        <a class="primary-button" href="{% url 'dictionary-practice' %}?from=words">{{ "Повторить"|ui_text }} →</a>
+      </section>
+    {% endif %}
     <section class="word-decks-section" aria-labelledby="word-trainings-title">
       <div class="word-decks-section-head">
         <h2 id="word-trainings-title">{{ labels.trainings_heading }}</h2>

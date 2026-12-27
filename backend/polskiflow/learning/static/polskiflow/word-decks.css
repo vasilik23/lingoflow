@@ -230,3 +230,11 @@
   color: var(--muted, inherit);
   font-size: .92rem;
 }
+
+.word-due-cta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+  flex-wrap: wrap;
+}

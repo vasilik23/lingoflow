@@ -124,10 +124,24 @@ def word_decks(request):
             return f"{reverse('word-listen', args=(course, deck_level, topic_slug))}?mode=write"
         return f"?topic={topic_slug}"
 
+    personal_due_count = 0
+    if course == "pl" and not selected_training:
+        user = getattr(request, "supabase_user", None)
+        token = getattr(request, "supabase_access_token", None)
+        if user and token:
+            from django.utils import timezone
+            from polskiflow.dictionary_store import load_personal_words
+            from polskiflow.domain.daily_plan import count_due_words
+
+            personal_words = load_personal_words(token, user.id)
+            if personal_words is not None:
+                personal_due_count = count_due_words(personal_words, timezone.localdate())
+
     context.update(
         selected_level=deck_level.upper(), scope_note=_scope_note(course, level, locale),
         show_word_drills=course in COURSE_COLUMNS,
         drill_copy=drill_copy(),
+        personal_due_count=personal_due_count,
         selected_training=selected_training,
         selected_training_label=selected_training_label,
         topics=[

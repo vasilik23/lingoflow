@@ -21,7 +21,7 @@
             </a>
             <form method="post" action="{% url 'toggle-lesson-bookmark' lesson.id %}">
               {% csrf_token %}<input type="hidden" name="saved" value="0"><input type="hidden" name="next" value="{% url 'saved-learning' %}">
-              <button class="compact-button secondary materials-remove" type="submit" aria-label="{% translate 'Удалить' %}: {{ lesson.plan_title|ui_text }}">{% include "components/icon.html" with name="bookmark" %}{% translate "Удалить" %}</button>
+              <button class="compact-button secondary materials-remove" type="submit" aria-label="{{ 'Убрать из сохранённых'|ui_text }}: {{ lesson.plan_title|ui_text }}">{% include "components/icon.html" with name="bookmark" %}{{ "Убрать из сохранённых"|ui_text }}</button>
             </form>
           </article>
         {% endfor %}
@@ -41,7 +41,7 @@
             </a>
             <form method="post" action="{% url 'toggle-reading-bookmark' text.id %}">
               {% csrf_token %}<input type="hidden" name="saved" value="0"><input type="hidden" name="next" value="{{ request.get_full_path }}">
-              <button class="compact-button secondary materials-remove" type="submit" aria-label="{% translate 'Удалить' %}: {{ text.title|ui_text }}">{% include "components/icon.html" with name="bookmark" %}{% translate "Удалить" %}</button>
+              <button class="compact-button secondary materials-remove" type="submit" aria-label="{{ 'Убрать из сохранённых'|ui_text }}: {{ text.title|ui_text }}">{% include "components/icon.html" with name="bookmark" %}{{ "Убрать из сохранённых"|ui_text }}</button>
             </form>
           </article>
         {% endfor %}

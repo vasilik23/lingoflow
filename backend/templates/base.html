@@ -77,7 +77,7 @@
         <div class="toolbar-brand"><a class="brand-mark" href="{% url 'home' %}" aria-label="{% translate "LingoFlow — на главную" %}">{% include "components/brand_symbol.html" %}</a>{% block toolbar_title %}<span>LingoFlow</span>{% endblock %}</div>
         <div class="toolbar-actions">
           {% if study_mode %}
-            {% firstof selected_level dashboard.level level "" as pill_level %}
+            {% firstof selected_level selected_writing_level selected_listening_level dashboard.level level text.level "" as pill_level %}
             <a class="toolbar-course-pill" href="{% url 'study-languages' %}" aria-label="{% translate 'Язык обучения' %}: {{ study_mode.selected.name }}{% if pill_level %} · {{ pill_level }}{% endif %}">
               <span>{% if study_mode.selected.code == 'it-pilot' %}IT{% else %}{{ study_mode.selected.code|upper }}{% endif %}{% if pill_level %}<span class="toolbar-course-level"> · {{ pill_level }}</span>{% endif %}</span>
             </a>

@@ -19424,3 +19424,15 @@ msgstr "Zacznij angielski · A1"
 
 msgid "Начать итальянский · A1"
 msgstr "Zacznij włoski · A1"
+
+msgid "Ищем по названиям и описаниям тем, уроков, текстов и слов."
+msgstr "Szuka w nazwach i opisach tematów, lekcji, tekstów i słów."
+
+msgid "Слова к повторению"
+msgstr "Słowa do powtórki"
+
+msgid "Ближайшая сессия B1"
+msgstr "Najbliższa sesja B1"
+
+msgid "Убрать из сохранённых"
+msgstr "Usuń z zapisanych"
