@@ -6,9 +6,9 @@ for (const template of ['base.html', 'offline.html']) {
     const context = {document: {documentElement: root, querySelector: () => ({setAttribute: (name, value) => meta[name] = value})}, window: {matchMedia: () => media}, localStorage: {getItem: key => {assert.equal(key, 'polskiflow-theme'); return stored;}}};
     vm.runInNewContext(source, context);
     assert.equal(root.dataset.theme, expected, template + ' respects saved preference');
-    assert.equal(meta.content, expected === 'dark' ? '#000000' : '#F2F2F7');
+    assert.equal(meta.content, expected === 'dark' ? '#000000' : '#F5F4F0');
     context.window.PolskiFlowTheme.applyTheme(expected === 'dark' ? 'light' : 'dark');
-    assert.equal(meta.content, expected === 'dark' ? '#F2F2F7' : '#000000', 'browser chrome follows theme switch');
+    assert.equal(meta.content, expected === 'dark' ? '#F5F4F0' : '#000000', 'browser chrome follows theme switch');
   }
   const root = {dataset: {}, style: {}};
   vm.runInNewContext(source, {document: {documentElement: root, querySelector: () => null}, window: {matchMedia: () => ({matches: true, addEventListener() {}})}, localStorage: {getItem() {throw Error('blocked');}}});
