@@ -37,16 +37,19 @@ class Scope2CssFixesTests(SimpleTestCase):
         self.assertRegex(self.css, r"\.filter-search-row\s*\{[^}]*display:\s*flex")
         self.assertRegex(self.css, r"\.mistake-queue-meta\s*\{[^}]*justify-content:\s*space-between")
 
-    def test_home_plan_grid_restores_desktop_two_columns_without_trailing_override(self):
+    def test_home_plan_grid_uses_full_width_task_cards_on_desktop(self):
         desktop_match = re.search(
-            r"@media\s*\(min-width:\s*900px\)\s*\{[^}]*\.home-plan-grid\s*\{\s*grid-template-columns:\s*minmax\(15rem,\s*\.72fr\)\s+minmax\(0,\s*1\.45fr\);",
+            r"@media\s*\(min-width:\s*900px\)\s*\{[^}]*\.home-plan-grid\s*\{\s*grid-template-columns:\s*minmax\(0,\s*1fr\);",
             self.css,
         )
         self.assertIsNotNone(desktop_match)
-        trailing_css = self.css[desktop_match.end():]
-        self.assertNotRegex(
-            trailing_css,
-            r"\.home-plan-grid\s*\{\s*grid-template-columns:\s*minmax\(0,\s*1fr\)",
+        self.assertRegex(
+            self.css,
+            r"\.home-plan-grid\s+\.task-list\s*\{\s*grid-template-columns:\s*repeat\(auto-fit,\s*minmax\(18rem,\s*1fr\)\);",
+        )
+        self.assertRegex(
+            self.css,
+            r"\.practice-section-nav\[data-course-practice-nav\]\s*\{[^}]*width:\s*100%;\s*max-width:\s*none;",
         )
 
     def test_grids_avoid_orphan_trailing_columns(self):
