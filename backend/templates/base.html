@@ -4,7 +4,7 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#F7F7F9">
+    <meta name="theme-color" content="#F2F2F7">
     <link rel="stylesheet" href="{% static 'polskiflow/app.css' %}?shell={{ pwa_shell_version }}">
     {% block page_styles %}{% endblock %}
     <script>
@@ -27,7 +27,7 @@
           root.dataset.theme = resolved;
           root.style.colorScheme = resolved;
           document.querySelector('meta[name="theme-color"]')?.setAttribute(
-            "content", resolved === "dark" ? "#151518" : "#F7F7F9"
+            "content", resolved === "dark" ? "#000000" : "#F2F2F7"
           );
         }
 
