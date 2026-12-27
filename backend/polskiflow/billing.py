@@ -69,6 +69,7 @@ def create_stripe_checkout_session(
         "success_url": success_url,
         "cancel_url": cancel_url,
         "metadata[user_id]": user_id,
+        "subscription_data[metadata][user_id]": user_id,
     }).encode("utf-8")
     req = Request(
         "https://api.stripe.com/v1/checkout/sessions",
@@ -119,6 +120,38 @@ def upsert_subscription(
             "Authorization": f"Bearer {service_key}",
             "Content-Type": "application/json",
             "Prefer": "resolution=merge-duplicates",
+        },
+    )
+    with urlopen(req, timeout=10):
+        return
+
+
+def _update_subscription_by_provider_id(
+    *,
+    provider_subscription_id: str,
+    plan: str,
+    status: str,
+    current_period_end: str | None = None,
+) -> None:
+    supabase_url = getattr(settings, "SUPABASE_URL", "").strip().rstrip("/")
+    service_key = getattr(settings, "SUPABASE_SERVICE_ROLE_KEY", "").strip()
+    if not supabase_url or not service_key or not provider_subscription_id:
+        return
+    payload = {
+        "plan": plan,
+        "status": status,
+        "current_period_end": current_period_end,
+        "updated_at": datetime.now(timezone.utc).isoformat(),
+    }
+    query = urlencode({"provider_subscription_id": f"eq.{provider_subscription_id}"})
+    req = Request(
+        f"{supabase_url}/rest/v1/user_subscriptions?{query}",
+        data=json.dumps(payload).encode("utf-8"),
+        method="PATCH",
+        headers={
+            "apikey": service_key,
+            "Authorization": f"Bearer {service_key}",
+            "Content-Type": "application/json",
         },
     )
     with urlopen(req, timeout=10):
@@ -195,17 +228,26 @@ def billing_webhook_view(request):
             provider_customer_id=str(obj.get("customer") or ""),
             provider_subscription_id=str(obj.get("subscription") or ""),
         )
-    elif event_type in {"customer.subscription.updated", "customer.subscription.deleted"} and user_id:
+    elif event_type in {"customer.subscription.updated", "customer.subscription.deleted"}:
         sub_status = str(obj.get("status") or "canceled")
         is_pro = event_type != "customer.subscription.deleted" and sub_status in {"active", "trialing"}
         period_end = obj.get("current_period_end")
         iso_end = datetime.fromtimestamp(period_end, tz=timezone.utc).isoformat() if isinstance(period_end, (int, float)) else None
-        upsert_subscription(
-            user_id=user_id,
-            plan="pro" if is_pro else "free",
-            status="canceled" if event_type == "customer.subscription.deleted" else sub_status,
-            provider_customer_id=str(obj.get("customer") or ""),
-            provider_subscription_id=str(obj.get("id") or ""),
-            current_period_end=iso_end,
-        )
+        sub_id = str(obj.get("id") or "").strip()
+        if user_id:
+            upsert_subscription(
+                user_id=user_id,
+                plan="pro" if is_pro else "free",
+                status="canceled" if event_type == "customer.subscription.deleted" else sub_status,
+                provider_customer_id=str(obj.get("customer") or ""),
+                provider_subscription_id=sub_id,
+                current_period_end=iso_end,
+            )
+        elif sub_id:
+            _update_subscription_by_provider_id(
+                provider_subscription_id=sub_id,
+                plan="pro" if is_pro else "free",
+                status="canceled" if event_type == "customer.subscription.deleted" else sub_status,
+                current_period_end=iso_end,
+            )
     return JsonResponse({"ok": True})

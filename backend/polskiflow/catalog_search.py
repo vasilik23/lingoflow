@@ -50,6 +50,13 @@ def search_learning_catalog(
         lookup |= Q(title__in=localized_matches) | Q(description__in=localized_matches)
         lesson_lookup |= Q(title__in=localized_matches) | Q(plan_title__in=localized_matches) | Q(description__in=localized_matches)
 
+    valid_levels = {"A1", "A2", "B1", "B2", "C1", "C2"}
+    active_filter = level_filter if level_filter in valid_levels else ""
+    fetch_limit = limit if active_filter else limit * 3
+
+    topic_qs = Topic.objects.filter(lookup, is_active=True, course__is_active=True).select_related("course")
+    if active_filter:
+        topic_qs = topic_qs.filter(course__level=active_filter)
     topics = [
         {
             "id": topic.id,
@@ -58,10 +65,16 @@ def search_learning_catalog(
             "emoji": topic.emoji or "◫",
             "level": topic.course.level,
         }
-        for topic in Topic.objects.filter(lookup, is_active=True, course__is_active=True)
-        .select_related("course")
-        .order_by("course__position", "position", "id")[:limit]
+        for topic in topic_qs.order_by("course__position", "position", "id")[:fetch_limit]
     ]
+    lesson_qs = Lesson.objects.filter(
+        lesson_lookup,
+        is_active=True,
+        topic__is_active=True,
+        topic__course__is_active=True,
+    ).select_related("topic__course")
+    if active_filter:
+        lesson_qs = lesson_qs.filter(topic__course__level=active_filter)
     lessons = [
         {
             "id": lesson.id,
@@ -72,15 +85,11 @@ def search_learning_catalog(
             "kind_label": LESSON_KIND_LABELS.get(lesson.kind, "Урок"),
             "minutes": lesson.minutes,
         }
-        for lesson in Lesson.objects.filter(
-            lesson_lookup,
-            is_active=True,
-            topic__is_active=True,
-            topic__course__is_active=True,
-        )
-        .select_related("topic__course")
-        .order_by("topic__course__position", "topic__position", "position", "id")[:limit]
+        for lesson in lesson_qs.order_by("topic__course__position", "topic__position", "position", "id")[:fetch_limit]
     ]
+    reading_qs = ReadingText.objects.filter(lookup, is_active=True)
+    if active_filter:
+        reading_qs = reading_qs.filter(level=active_filter)
     readings = [
         {
             "id": reading.id,
@@ -90,21 +99,19 @@ def search_learning_catalog(
             "level": reading.level,
             "minutes": reading.minutes,
         }
-        for reading in ReadingText.objects.filter(lookup, is_active=True)
-        .order_by("level", "position", "id")[:limit]
+        for reading in reading_qs.order_by("level", "position", "id")[:fetch_limit]
     ]
     lang = (get_language() or "ru").split("-", 1)[0].lower()
-    words = _search_word_decks("pl", _fold(query), lang, limit)
-    if level_filter in {"A1", "A2", "B1", "B2", "C1", "C2"}:
-        topics = [item for item in topics if item["level"] == level_filter]
-        lessons = [item for item in lessons if item["level"] == level_filter]
-        readings = [item for item in readings if item["level"] == level_filter]
-        words = [item for item in words if item["level"] == level_filter]
-    elif preferred_level in {"A1", "A2", "B1", "B2", "C1", "C2"}:
+    words = _search_word_decks("pl", _fold(query), lang, fetch_limit, level_filter=active_filter)
+    if not active_filter and preferred_level in valid_levels:
         topics.sort(key=lambda item: 0 if item["level"] == preferred_level else 1)
         lessons.sort(key=lambda item: 0 if item["level"] == preferred_level else 1)
         readings.sort(key=lambda item: 0 if item["level"] == preferred_level else 1)
         words.sort(key=lambda item: 0 if item["level"] == preferred_level else 1)
+    topics = topics[:limit]
+    lessons = lessons[:limit]
+    readings = readings[:limit]
+    words = words[:limit]
     return {
         "query": query,
         "topics": topics,
@@ -124,7 +131,7 @@ def _matches(query, *parts):
     return any(query in _fold(part) for part in parts)
 
 
-def _search_word_decks(course_code, folded_query, lang, limit):
+def _search_word_decks(course_code, folded_query, lang, limit, *, level_filter=""):
     from polskiflow.word_deck_data import COURSE_COLUMNS, DECKS
 
     study_col = COURSE_COLUMNS.get(course_code)
@@ -134,6 +141,8 @@ def _search_word_decks(course_code, folded_query, lang, limit):
     ui_col = {"ru": 3, "pl": 0, "en": 4}.get(lang, 3)
     matches = []
     for level, topics in DECKS.items():
+        if level_filter and level.upper() != level_filter:
+            continue
         for slug, (titles, entries) in topics.items():
             title = titles[title_idx]
             word_hits = [row[study_col] for row in entries if _matches(folded_query, row[study_col], row[ui_col])]

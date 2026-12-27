@@ -74,6 +74,7 @@ def learning_history(request: HttpRequest) -> HttpResponse:
         request.supabase_user.id,
         fallback_name,
     )
+    utc_today = timezone.now().date()
     response = render(request, "history.html", {
         **build_progress_overview(dashboard, lesson_tasks, load_personal_words(
             request.supabase_access_token, request.supabase_user.id,
@@ -83,8 +84,8 @@ def learning_history(request: HttpRequest) -> HttpResponse:
         "history_page": page,
         "selected_period": period,
         "history_open_panel": open_panel,
-        "insights": build_learning_insights(dashboard, lesson_tasks),
-        "weekly_review": build_weekly_review(dashboard, lesson_tasks),
+        "insights": build_learning_insights(dashboard, lesson_tasks, today=utc_today),
+        "weekly_review": build_weekly_review(dashboard, lesson_tasks, today=utc_today),
         "b2_listening_results": load_listening_results(request.supabase_access_token, request.supabase_user.id),
         "b1_writings": load_writing_attempts(request.supabase_access_token, request.supabase_user.id, days=PERIODS[period]),
         "b1_runs": load_b1_run_attempts(request.supabase_access_token, request.supabase_user.id, days=PERIODS[period]),

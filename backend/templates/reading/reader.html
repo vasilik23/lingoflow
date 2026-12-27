@@ -41,7 +41,7 @@
       <div class="reading-paper" lang="pl">
         {% if has_inline_glossary %}<p class="reading-word-hint" lang="{{ LANGUAGE_CODE }}">{% include 'components/icon.html' with name='words' %} {{ "Нажми на выделенное слово для перевода"|ui_text }}</p>{% endif %}
         {% for paragraph in paragraphs %}
-          <p>{% for token in paragraph %}{% if token.translation %}<button type="button" class="reader-word" data-word="{{ token.word }}" data-lemma="{{ token.lemma }}" data-translation="{{ token.translation|learning_text }}" data-translation-lang="{{ token.translation|learning_language:'ru' }}" data-source-translation="{{ token.translation }}" data-part-of-speech="{{ token.part_of_speech }}">{{ token.text }}</button>{% else %}{{ token.text }}{% endif %}{% endfor %}</p>
+          <p>{% for token in paragraph %}{% if token.translation %}<button type="button" class="reader-word" aria-pressed="false" data-word="{{ token.word }}" data-lemma="{{ token.lemma }}" data-translation="{{ token.translation|learning_text }}" data-translation-lang="{{ token.translation|learning_language:'ru' }}" data-source-translation="{{ token.translation }}" data-part-of-speech="{{ token.part_of_speech }}">{{ token.text }}</button>{% else %}{{ token.text }}{% endif %}{% endfor %}</p>
         {% endfor %}
       </div>
       {% if reading_self_check %}
@@ -148,8 +148,12 @@
       if (window.innerWidth >= 1000 && wordDialog?.open) wordDialog.close();
     });
     document.querySelectorAll('.reader-word').forEach((button) => button.addEventListener('click', () => {
-      document.querySelectorAll('.reader-word.selected').forEach((word) => word.classList.remove('selected'));
+      document.querySelectorAll('.reader-word.selected').forEach((word) => {
+        word.classList.remove('selected');
+        word.setAttribute('aria-pressed', 'false');
+      });
       button.classList.add('selected');
+      button.setAttribute('aria-pressed', 'true');
       selectedWordButton = button;
       document.querySelector('.word-panel-placeholder').hidden = true;
       document.querySelector('.word-panel-result').hidden = false;
