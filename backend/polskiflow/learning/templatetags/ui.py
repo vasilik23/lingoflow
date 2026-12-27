@@ -56,10 +56,8 @@ def _a2_reading_support():
     return json.loads((Path(__file__).resolve().parents[2] / "localization/reading_a2_support.json").read_text())
 
 
-@register.filter
-def ui_text(value):
-    if not isinstance(value, str) or get_language() not in {"pl", "en"}:
-        return value
+@lru_cache(maxsize=4096)
+def _translate_ui_text(value: str, lang: str) -> str:
     translated = gettext(value)
     if translated != value:
         return translated
@@ -67,7 +65,7 @@ def ui_text(value):
     translated = gettext(normalized)
     if translated != normalized:
         return translated
-    supplemental = _a2_reading_support()["messages"].get(normalized, {}).get(get_language())
+    supplemental = _a2_reading_support()["messages"].get(normalized, {}).get(lang)
     if supplemental:
         return supplemental
     counted = re.fullmatch(r"(\d+) (урок|урока|уроков|тема|темы|тем|слово|слова|слов|попытка|попытки|попыток)\b(.*)", value)
@@ -79,14 +77,22 @@ def ui_text(value):
             (("слово", "слова", "слов"), ("слово", "слов")),
             (("попытка", "попытки", "попыток"), ("попытка", "попыток")),
         ) if unit in words)
-        return f"{count} {ngettext(*forms, int(count))}{ui_text(suffix)}"
+        return f"{count} {ngettext(*forms, int(count))}{_translate_ui_text(suffix, lang)}"
     for pattern, message in _PATTERNS:
         matched = pattern.fullmatch(value)
         if matched:
             translated = gettext(message)
             if translated != message:
-                return re.sub(r"%\((v\d+)\)s", lambda part: str(ui_text(matched.group(part[1]))), translated)
+                return re.sub(r"%\((v\d+)\)s", lambda part: str(_translate_ui_text(matched.group(part[1]), lang)), translated)
     return value
+
+
+@register.filter
+def ui_text(value):
+    lang = get_language()
+    if not isinstance(value, str) or lang not in {"pl", "en"}:
+        return value
+    return _translate_ui_text(value, lang)
 
 
 @register.filter

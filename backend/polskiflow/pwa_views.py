@@ -30,8 +30,8 @@ def web_app_manifest(request):
         "start_url": "/",
         "scope": "/",
         "display": "standalone",
-        "background_color": "#F7F7F9",
-        "theme_color": "#F7F7F9",
+        "background_color": "#F2F2F7",
+        "theme_color": "#F2F2F7",
         "icons": [
             {
                 "src": icon_url,
