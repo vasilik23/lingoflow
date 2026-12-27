@@ -159,14 +159,21 @@
   margin-top: .5rem;
 }
 
+.word-decks-topic-bar {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+}
+
 .word-decks-section-head {
   display: grid;
   gap: .2rem;
+  min-inline-size: 0;
 }
 
 .word-decks-section-head h2 {
   margin: 0;
-  font-size: 1rem;
+  font-size: 1.05rem;
   font-weight: 750;
 }
 
@@ -176,35 +183,42 @@
 }
 
 .word-topic-chips {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: .5rem;
 }
 
 .word-topic-chip {
-  display: inline-flex;
+  display: flex;
   align-items: center;
-  gap: .4rem;
-  min-block-size: 44px;
-  padding: .45rem .85rem;
+  justify-content: space-between;
+  gap: .75rem;
+  min-block-size: 48px;
+  padding: .65rem 1rem;
   border: 1px solid var(--line);
-  border-radius: 999px;
+  border-radius: var(--radius-control, .95rem);
   background: var(--surface);
   color: inherit;
   text-decoration: none;
-  font-size: .92rem;
+  font-size: .95rem;
   font-weight: 600;
+}
+
+.word-topic-title {
+  min-inline-size: 0;
 }
 
 .word-topic-chip.active {
   border-color: var(--primary);
   background: var(--primary-soft);
-  color: var(--primary-ink, inherit);
+  color: var(--primary-dark, inherit);
 }
 
 .word-topic-count {
-  font-size: .8rem;
-  opacity: .75;
+  flex-shrink: 0;
+  font-size: .82rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted, inherit);
 }
 
 .word-topic-prompt {
