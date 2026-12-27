@@ -510,7 +510,11 @@ def package_surface(request, course, surface, *, pilot=False, selected=False):
     if not pilot and surface in {"learn", "practice", "reading"} and len(course.web_levels) > 1:
         preferred_level = selected_course_level or package_course_level(request, course.id)
         open_topic = request.GET.get("topic")
-        levels_to_show = [preferred_level] if preferred_level in course.web_levels else list(course.web_levels)
+        levels_to_show = (
+            [selected_course_level]
+            if selected_course_level and selected_course_level in course.web_levels
+            else list(course.web_levels)
+        )
         if open_topic:
             for topic in _web_topics(course):
                 if topic["id"] == open_topic:
