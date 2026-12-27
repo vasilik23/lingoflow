@@ -33,7 +33,7 @@ def global_search(request: HttpRequest) -> HttpResponse:
     scope = ""
     bookmarks = None
     if course_code == "pl":
-        preferred_level = select_cefr_level(request)
+        preferred_level = select_cefr_level(request, "A1")
         result = search_learning_catalog(
             raw_query, preferred_level=preferred_level, level_filter=level_filter
         )

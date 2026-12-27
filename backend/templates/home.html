@@ -37,7 +37,7 @@
         <div class="today-progress-banner">
           <div class="today-progress-summary">
             <strong>{% if dashboard.available and completed_count == tasks|length %}{{ "План выполнен"|ui_text }} ✓{% else %}{{ progress_percent|ui_text }}% {% translate "выполнено" %}{% endif %}</strong>
-            <span class="daily-task-count daily-time"><span>{{ completed_count|ui_text }} {% translate "из" %} {{ tasks|length|ui_text }}</span> · ~{{ completed_estimated_minutes|ui_text }} {% translate "из" %} {% if dashboard.available and completed_count == tasks|length and plan_estimated_minutes < plan_minutes %}{{ plan_minutes|ui_text }} {% translate "мин" %} ({{ "цель дня"|ui_text }}){% else %}{{ plan_estimated_minutes|ui_text }} {% translate "мин" %}{% endif %}</span>
+            <span class="daily-task-count daily-time"><span>{{ completed_count|ui_text }} {% translate "из" %} {{ tasks|length|ui_text }}</span> · ~{{ completed_estimated_minutes|ui_text }} {% translate "из" %} {{ plan_estimated_minutes|ui_text }} {% translate "мин" %}{% if dashboard.available and completed_count == tasks|length and plan_estimated_minutes < plan_minutes %} · {{ "Цель дня"|ui_text }}: {{ plan_minutes|ui_text }} {% translate "мин" %}{% endif %}</span>
           </div>
           <div class="today-progress-bar" role="progressbar" aria-label="{% translate "Выполнение плана по оценочной длительности" %}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ progress_percent }}"><span style="--value: {{ progress_percent }}%"></span></div>
         </div>

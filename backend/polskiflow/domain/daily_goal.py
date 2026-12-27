@@ -1,6 +1,6 @@
 """Canonical minute goals, with a bounded bridge for older clients."""
 
-DAILY_GOAL_MINUTES = (5, 10, 15, 20, 30)
+DAILY_GOAL_MINUTES = (10, 15, 30)
 
 
 def minutes_from_legacy_lessons(lessons):
