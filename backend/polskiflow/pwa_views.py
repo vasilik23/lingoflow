@@ -49,9 +49,9 @@ def web_app_manifest(request):
     }
     if settings.SPANISH_CAFE_PILOT_OPEN_TO_LEARNERS:
         manifest["description"] = {
-            "ru": "Практика польского A1–C2 и испанского A1–A2",
-            "pl": "Praktyka polskiego A1–C2 i hiszpańskiego A1–A2",
-            "en": "Polish A1–C2 and Spanish A1–A2 practice",
+            "ru": "Практика польского A1–C2, испанского, английского и итальянского A1–B2",
+            "pl": "Praktyka polskiego A1–C2, hiszpańskiego, angielskiego i włoskiego A1–B2",
+            "en": "Polish A1–C2, Spanish, English and Italian A1–B2 practice",
         }.get(language, manifest["description"])
     else:
         with override(language):

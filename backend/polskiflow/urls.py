@@ -91,6 +91,7 @@ urlpatterns = [
     path("terms/", _lazy("polskiflow.public_views", "terms_view"), name="terms"),
     path("pricing/", _lazy("polskiflow.public_views", "pricing_view"), name="pricing"),
     path("billing/checkout/", _lazy("polskiflow.billing", "billing_checkout_view"), name="billing-checkout"),
+    path("billing/portal/", _lazy("polskiflow.billing", "billing_portal_view"), name="billing-portal"),
     path("billing/webhook/stripe/", _lazy("polskiflow.billing", "billing_webhook_view", csrf_exempt=True), name="billing-webhook-stripe"),
     path("demo/", _lazy("polskiflow.public_views", "public_demo"), name="public-demo"),
     path("pilot/es/a1/cafe/", spanish_cafe_pilot, name="spanish-cafe-pilot"),
