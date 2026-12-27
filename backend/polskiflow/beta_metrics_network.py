@@ -13,7 +13,7 @@ from urllib.request import HTTPRedirectHandler, Request, build_opener
 from polskiflow.beta_metrics import service_headers
 
 
-RPC_URL = 'https://habcghygjaynknkcbirz.supabase.co/rest/v1/rpc/beta_collect_request'
+RPC_URL = f"{os.environ.get('SUPABASE_URL', 'https://habcghygjaynknkcbirz.supabase.co').rstrip('/')}/rest/v1/rpc/beta_collect_request"
 
 
 class NoRedirect(HTTPRedirectHandler):

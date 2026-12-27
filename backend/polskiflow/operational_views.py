@@ -41,6 +41,6 @@ def _database_ready():
 
 
 def _configuration_ready():
-    if not settings.VERCEL:
+    if not (settings.VERCEL or getattr(settings, "HOSTED_BROWSER_POLICY_ENABLED", False)):
         return True
     return bool(settings.SUPABASE_URL and settings.SUPABASE_ANON_KEY)

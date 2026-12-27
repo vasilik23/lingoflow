@@ -193,6 +193,72 @@ def request_has_pro_plan(request) -> bool:
     return result
 
 
+def _load_customer_id(access_token: str | None, user_id: str | None) -> str:
+    supabase_url = getattr(settings, "SUPABASE_URL", "").strip().rstrip("/")
+    anon_key = getattr(settings, "SUPABASE_ANON_KEY", "").strip()
+    if not billing_enabled() or not supabase_url or not anon_key or not access_token or not user_id:
+        return ""
+    req = Request(
+        f"{supabase_url}/rest/v1/user_subscriptions?select=provider_customer_id&user_id=eq.{user_id}&limit=1",
+        headers={
+            "apikey": anon_key,
+            "Authorization": f"Bearer {access_token}",
+        },
+    )
+    try:
+        with urlopen(req, timeout=5) as resp:
+            rows = json.loads(resp.read().decode("utf-8"))
+    except (OSError, ValueError, HTTPError, URLError):
+        return ""
+    if not rows:
+        return ""
+    return str(rows[0].get("provider_customer_id") or "").strip()
+
+
+def create_stripe_portal_session(*, customer_id: str, return_url: str) -> str:
+    secret_key = getattr(settings, "STRIPE_SECRET_KEY", "").strip()
+    if not secret_key or not customer_id:
+        raise RuntimeError("Stripe Billing Portal is not configured.")
+    body = urlencode({
+        "customer": customer_id,
+        "return_url": return_url,
+    }).encode("utf-8")
+    req = Request(
+        "https://api.stripe.com/v1/billing_portal/sessions",
+        data=body,
+        headers={
+            "Authorization": f"Bearer {secret_key}",
+            "Content-Type": "application/x-www-form-urlencoded",
+        },
+        method="POST",
+    )
+    with urlopen(req, timeout=10) as resp:
+        data = json.loads(resp.read().decode("utf-8"))
+    url = data.get("url")
+    if not url:
+        raise RuntimeError("Stripe did not return a billing portal URL.")
+    return url
+
+
+@require_browser_user
+@require_POST
+def billing_portal_view(request):
+    if not billing_enabled():
+        raise Http404
+    customer_id = _load_customer_id(request.supabase_access_token, str(request.supabase_user.id))
+    if not customer_id:
+        return redirect("pricing")
+    origin = settings.PUBLIC_APP_ORIGIN.rstrip("/")
+    try:
+        url = create_stripe_portal_session(
+            customer_id=customer_id,
+            return_url=f"{origin}{reverse('pricing')}",
+        )
+    except (OSError, ValueError, RuntimeError, HTTPError, URLError):
+        return HttpResponse(status=503)
+    return redirect(url)
+
+
 @require_browser_user
 @require_POST
 def billing_checkout_view(request):
@@ -261,5 +327,13 @@ def billing_webhook_view(request):
                 plan="pro" if is_pro else "free",
                 status="canceled" if event_type == "customer.subscription.deleted" else sub_status,
                 current_period_end=iso_end,
+            )
+    elif event_type == "invoice.payment_failed":
+        sub_id = str(obj.get("subscription") or "").strip()
+        if sub_id:
+            _update_subscription_by_provider_id(
+                provider_subscription_id=sub_id,
+                plan="pro",
+                status="past_due",
             )
     return JsonResponse({"ok": True})

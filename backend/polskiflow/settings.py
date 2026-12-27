@@ -80,15 +80,17 @@ SPANISH_CAFE_PILOT_OPEN_TO_LEARNERS = (
 SPANISH_CAFE_PILOT_ENABLED = (
     os.environ.get("SPANISH_CAFE_PILOT_ENABLED", "false").lower() == "true"
     and os.environ.get("VERCEL_ENV") != "production"
+    and os.environ.get("DJANGO_ENV") != "production"
 )
 SPANISH_CAFE_PILOT_USERS = frozenset(
     value.strip()
     for value in os.environ.get("SPANISH_CAFE_PILOT_USERS", "").split(",")
     if value.strip()
 )
+TRUST_X_FORWARDED_FOR = os.environ.get("TRUST_X_FORWARDED_FOR", "false").lower() == "true"
 BETA_METRICS_ENABLED = os.environ.get("BETA_METRICS_ENABLED", "false").lower() == "true"
 BETA_METRICS_SERVICE_KEY = os.environ.get("BETA_METRICS_SERVICE_KEY", "")
-BETA_METRICS_RELEASE = os.environ.get("VERCEL_GIT_COMMIT_SHA", "")
+BETA_METRICS_RELEASE = os.environ.get("APP_RELEASE") or os.environ.get("VERCEL_GIT_COMMIT_SHA", "")
 LEARNING_FUNNEL_ENABLED = os.environ.get("LEARNING_FUNNEL_ENABLED", "false").lower() == "true"
 LEARNING_FUNNEL_SERVICE_KEY = os.environ.get("LEARNING_FUNNEL_SERVICE_KEY", "")
 TEMPLATES = [
@@ -131,6 +133,21 @@ if database_url := os.environ.get("DATABASE_URL"):
         "CONN_MAX_AGE": int(os.environ.get("DATABASE_CONN_MAX_AGE", "0")),
         "OPTIONS": {"sslmode": "require", "prepare_threshold": None},
     }
+
+if redis_url := os.environ.get("REDIS_URL", "").strip():
+    CACHES = {
+        "default": {
+            "BACKEND": "django.core.cache.backends.redis.RedisCache",
+            "LOCATION": redis_url,
+        }
+    }
+
+try:
+    import whitenoise  # noqa: F401
+except ImportError:
+    pass
+else:
+    MIDDLEWARE.insert(1, "whitenoise.middleware.WhiteNoiseMiddleware")
 
 LANGUAGE_CODE = "ru"
 LANGUAGES = [("ru", "Русский"), ("pl", "Polski"), ("en", "English")]

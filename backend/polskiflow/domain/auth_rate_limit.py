@@ -42,7 +42,7 @@ def _allow(action: str, scope: str, value: str, limit: int, window: int) -> bool
 
 
 def _client_address(request) -> str:
-    if getattr(settings, "VERCEL", False):
+    if getattr(settings, "TRUST_X_FORWARDED_FOR", False) or getattr(settings, "VERCEL", False):
         forwarded = request.META.get("HTTP_X_FORWARDED_FOR", "")
         if forwarded:
             return forwarded.split(",", 1)[0].strip()
