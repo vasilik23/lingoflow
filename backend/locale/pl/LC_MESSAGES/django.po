@@ -19382,3 +19382,45 @@ msgstr "LingoFlow — codzienna nauka polskiego, hiszpańskiego, angielskiego i 
 
 msgid "Ежедневное изучение польского, испанского, английского и итальянского: план на сегодня, чтение с озвучкой и интерактивная практика."
 msgstr "Codzienna nauka polskiego, hiszpańskiego, angielskiego i włoskiego: plan na dziś, czytanie z lektorem i interaktywne ćwiczenia."
+
+msgid "В процессе"
+msgstr "W trakcie"
+
+msgid "Не начато"
+msgstr "Nie rozpoczęto"
+
+msgid "Нет данных"
+msgstr "Brak danych"
+
+msgid "Диагностика уровня"
+msgstr "Diagnostyka poziomu"
+
+msgid "Язык обучения"
+msgstr "Język nauki"
+
+msgid "Нажми на выделенное слово для перевода"
+msgstr "Dotknij podświetlonego słowa, aby zobaczyć tłumaczenie"
+
+msgid "Сообщить об ошибке в материале"
+msgstr "Zgłoś błąd w materiale"
+
+msgid "Условие III"
+msgstr "Tryb warunkowy III"
+
+msgid "Суммарная длительность заданий: 144 мин (плюс перерывы по 2 мин между частями). Это учебный прогон для тренировки темпа, а не официальный экзамен."
+msgstr "Łączny czas zadań: 144 min (ok. 2 godz. 32 min z czterema 2-min przerwami). To próbny trening tempa, a nie oficjalny egzamin."
+
+msgid "Освежить тему"
+msgstr "Odśwież temat"
+
+msgid "Предварительные результаты"
+msgstr "Wstępne wyniki"
+
+msgid "Вернуться к текущему курсу"
+msgstr "Wróć do obecnego kursu"
+
+msgid "Начать английский · A1"
+msgstr "Zacznij angielski · A1"
+
+msgid "Начать итальянский · A1"
+msgstr "Zacznij włoski · A1"

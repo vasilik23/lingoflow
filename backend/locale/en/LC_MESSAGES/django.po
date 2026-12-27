@@ -4897,7 +4897,7 @@ msgid "Можно пока оставить цель %(v0)s и оценить е
 msgstr "We can't leave the goal. %(v0)s And you can estimate another two weeks. A day that's missed doesn't negate overall progress."
 
 msgid "Можно продолжать заниматься"
-msgstr "We can keep doing this"
+msgstr "Minor issue (can continue)"
 
 msgid "Можно прослушать ещё раз и повторить"
 msgstr "You can listen to it again and repeat it"
@@ -6136,7 +6136,7 @@ msgid "Осталось на ответ"
 msgstr "It's all left to be answered"
 
 msgid "Остановить"
-msgstr "Stop it"
+msgstr "Stop"
 
 msgid "Остановить запись"
 msgstr "Stop recording"
@@ -8668,7 +8668,7 @@ msgid "Сильная реконструкция"
 msgstr "Strong reconstruction"
 
 msgid "Сильно мешает"
-msgstr "It's too much"
+msgstr "Blocks or disrupts study"
 
 msgid "Сильные результаты"
 msgstr "Strong results"
@@ -8767,7 +8767,7 @@ msgid "Слов: %(v0)s · ориентир %(v1)s–%(v2)s · %(v3)s"
 msgstr "Words: %(v0)s · target %(v1)s–%(v2)s · %(v3)s"
 
 msgid "Слов: 0 · ориентир"
-msgstr "Words: 0 · reference point"
+msgstr "Words: 0 · target"
 
 msgid "Слова"
 msgstr "Words"
@@ -11884,7 +11884,7 @@ msgid "задание"
 msgstr "task"
 
 msgid "заданий"
-msgstr "task"
+msgstr "tasks"
 
 msgid "задача"
 msgstr "task"
@@ -12604,7 +12604,7 @@ msgid "мини‑попытки"
 msgstr "mini-try"
 
 msgid "минут"
-msgstr "minute"
+msgstr "minutes"
 
 msgid "минут письменной части"
 msgstr "minutes of writing"
@@ -13321,7 +13321,7 @@ msgid "оставалась"
 msgstr "remained"
 
 msgid "оставаться в распоряжении"
-msgstr "stay in"
+msgstr "remain available"
 
 msgid "оставить пространство для интерпретации"
 msgstr "leave room for interpretation"
@@ -13351,7 +13351,7 @@ msgid "отбор информации"
 msgstr "selection"
 
 msgid "ответить на аргумент"
-msgstr "argue"
+msgstr "address an argument"
 
 msgid "ответить на возражение"
 msgstr "answer"
@@ -13471,7 +13471,7 @@ msgid "отсутствующей"
 msgstr "absent"
 
 msgid "отсылать к"
-msgstr "send off"
+msgstr "refer to"
 
 msgid "оттенок, звучание"
 msgstr "hue, sound"
@@ -15850,10 +15850,10 @@ msgid "упрямый"
 msgstr "stubborn"
 
 msgid "урока"
-msgstr "lesson"
+msgstr "lessons"
 
 msgid "уроков"
-msgstr "lesson"
+msgstr "lessons"
 
 msgid "уроков за"
 msgstr "lesson"
@@ -15862,7 +15862,7 @@ msgid "уроков завершено"
 msgstr "lessons completed"
 
 msgid "уроков пройдено"
-msgstr "lesson passed"
+msgstr "lessons completed"
 
 msgid "усиленная версия аргумента"
 msgstr "reinforcement"
@@ -16354,7 +16354,7 @@ msgid "← К подготовке B1"
 msgstr "← B1 exam preparation"
 
 msgid "← Новее"
-msgstr "← Novee"
+msgstr "← Newer"
 
 msgid "← Подготовка к B1"
 msgstr "← B1 exam preparation"
@@ -16369,7 +16369,7 @@ msgid "↻ Повторить"
 msgstr "Repeat"
 
 msgid "↻ Повторить фрагмент"
-msgstr " ⁇  Repeat fragment"
+msgstr "↻ Repeat segment"
 
 msgid "↻ Сначала"
 msgstr "↻ Restart"
@@ -16378,19 +16378,19 @@ msgid "■ Стоп"
 msgstr "■ Stop"
 
 msgid "▶ Весь диалог"
-msgstr "← The whole dialogue"
+msgstr "▶ Full dialogue"
 
 msgid "▶ Продолжить"
 msgstr "▶ Resume"
 
 msgid "▶ Прослушать"
-msgstr "← Listen"
+msgstr "▶ Listen"
 
 msgid "▶ Прослушать сообщение"
 msgstr "← Listen to the message"
 
 msgid "▶ Слушать"
-msgstr "← Listen"
+msgstr "▶ Listen"
 
 msgid "▶ Тренировать"
 msgstr "← Train"
@@ -16405,13 +16405,13 @@ msgid "★ Убрать"
 msgstr "★ Remove"
 
 msgid "★ Убрать из сохранённых"
-msgstr "Remove from the saved"
+msgstr "★ Remove from saved"
 
 msgid "☆ Сохранить"
-msgstr " ⁇  Save"
+msgstr "☆ Save"
 
 msgid "☆ Сохранить текст"
-msgstr " ⁇  Save the text"
+msgstr "☆ Save text"
 
 msgid "＋ Добавить в словарь"
 msgstr "+ Add to the dictionary"
@@ -18525,3 +18525,45 @@ msgstr "LingoFlow — daily Polish, Spanish, English and Italian study: today's 
 
 msgid "Ежедневное изучение польского, испанского, английского и итальянского: план на сегодня, чтение с озвучкой и интерактивная практика."
 msgstr "Daily Polish, Spanish, English and Italian study: today's plan, reading with audio and interactive practice."
+
+msgid "В процессе"
+msgstr "In progress"
+
+msgid "Не начато"
+msgstr "Not started"
+
+msgid "Нет данных"
+msgstr "No data"
+
+msgid "Диагностика уровня"
+msgstr "Level diagnostic"
+
+msgid "Язык обучения"
+msgstr "Study language"
+
+msgid "Нажми на выделенное слово для перевода"
+msgstr "Tap a highlighted word to see its translation"
+
+msgid "Сообщить об ошибке в материале"
+msgstr "Report an issue with this material"
+
+msgid "Условие III"
+msgstr "Third conditional"
+
+msgid "Суммарная длительность заданий: 144 мин (плюс перерывы по 2 мин между частями). Это учебный прогон для тренировки темпа, а не официальный экзамен."
+msgstr "Total task time: 144 min (~2 h 32 min with four 2-min breaks). This is a pacing practice run, not an official exam."
+
+msgid "Освежить тему"
+msgstr "Refresh topic"
+
+msgid "Предварительные результаты"
+msgstr "Preliminary results"
+
+msgid "Вернуться к текущему курсу"
+msgstr "Back to current course"
+
+msgid "Начать английский · A1"
+msgstr "Start English · A1"
+
+msgid "Начать итальянский · A1"
+msgstr "Start Italian · A1"

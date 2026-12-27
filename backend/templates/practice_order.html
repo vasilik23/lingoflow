@@ -1,5 +1,5 @@
 {% extends "server_translated_base.html" %}
-{% load i18n static %}
+{% load i18n static ui %}
 {% block title %}{% translate "Порядок слов" %} · LingoFlow{% endblock %}
 {% block body_class %}exercise-screen{% if study_lang == "es" %} exercise-screen-es{% endif %}{% endblock %}
 {% block content %}
@@ -18,7 +18,7 @@
       <ol class="diagnostic-review-list">
         {% for item in results %}
           <li>
-            <strong>{{ item.tag }} · {{ item.hint }}</strong>
+            <strong>{{ item.tag|ui_text }} · {{ item.hint }}</strong>
             <p class="{% if item.is_correct %}save-success{% else %}data-notice{% endif %}">
               {% if item.is_correct %}✓ <span lang="{{ lang_attr }}">{{ item.expected }}</span>{% else %}✗ <span lang="{{ lang_attr }}">{{ item.given }}</span> → <span lang="{{ lang_attr }}">{{ item.expected }}</span>{% endif %}
             </p>
@@ -32,7 +32,7 @@
       {% for q in questions %}
         <input type="hidden" name="question_ids" value="{{ q.id }}">
         <fieldset class="diagnostic-question" data-order-item="{{ q.id }}">
-          <legend>{{ forloop.counter }}. <span class="pill">{{ q.tag }}</span> {{ q.hint }}</legend>
+          <legend>{{ forloop.counter }}. <span class="pill">{{ q.tag|ui_text }}</span> {{ q.hint }}</legend>
           <input type="hidden" name="answer_{{ q.id }}" value="" data-order-input>
           <p class="study-phrase-selection" data-order-preview lang="{{ lang_attr }}" aria-live="polite">—</p>
           <div class="study-phrase-parts" data-order-tokens>

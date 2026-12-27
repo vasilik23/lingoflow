@@ -93,7 +93,7 @@ _ENGLISH_DEMO_COPY = {
 }
 
 
-def _simple_guest_demo(request, *, enabled, copy_map, choices, correct_key, course_code, course_badge, register_course, lang_attr, demo_url_name, start_url):
+def _simple_guest_demo(request, *, enabled, copy_map, choices, correct_key, course_code, course_badge, register_course, lang_attr, demo_url_name, start_url, start_label="", return_url=""):
     if not enabled:
         raise Http404
     title, prompt, correct, retry, note = copy_map[interface_language()]
@@ -103,6 +103,8 @@ def _simple_guest_demo(request, *, enabled, copy_map, choices, correct_key, cour
     return _private(render(request, "italian_guest_demo.html", {
         "title": title, "prompt": prompt, "note": note, "choices": choices,
         "finished": finished, "feedback": feedback, "selected_answer": answer, "start": start_url,
+        "start_label": start_label,
+        "return_url": return_url,
         "demo_nav": demo_nav_items(course_code),
         "course_badge": course_badge,
         "register_course": register_course,
@@ -114,7 +116,8 @@ def _simple_guest_demo(request, *, enabled, copy_map, choices, correct_key, cour
 
 @require_http_methods(["GET", "HEAD", "POST"])
 def italian_guest_demo(request):
-    start = reverse("home") if italian_web_selected(request) else reverse("study-language-preferences") + "?start=italian"
+    on_course = italian_web_selected(request)
+    start = reverse("home") if on_course else reverse("study-language-preferences") + "?start=italian"
     return _simple_guest_demo(
         request,
         enabled=italian_public_entry_enabled(),
@@ -127,11 +130,17 @@ def italian_guest_demo(request):
         lang_attr="it",
         demo_url_name="italian-guest-demo",
         start_url=start,
+        start_label="" if on_course else "Начать итальянский · A1",
+        return_url="" if on_course else reverse("home"),
     )
 
 
 @require_http_methods(["GET", "HEAD", "POST"])
 def english_guest_demo(request):
+    from polskiflow.study_mode import active_web_code
+
+    on_course = bool(request.supabase_user and active_web_code(request) == "en")
+    start = reverse("home") if on_course else reverse("study-language-preferences") + "?start=english"
     return _simple_guest_demo(
         request,
         enabled=english_course_enabled(),
@@ -147,7 +156,9 @@ def english_guest_demo(request):
         register_course="en",
         lang_attr="en",
         demo_url_name="english-guest-demo",
-        start_url=reverse("home"),
+        start_url=start,
+        start_label="" if on_course else "Начать английский · A1",
+        return_url="" if on_course else reverse("home"),
     )
 
 

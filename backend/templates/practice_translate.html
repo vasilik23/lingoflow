@@ -1,5 +1,5 @@
 {% extends "server_translated_base.html" %}
-{% load i18n static %}
+{% load i18n static ui %}
 {% block title %}{% translate "Перевод" %} · LingoFlow{% endblock %}
 {% block body_class %}exercise-screen{% if study_lang == "es" %} exercise-screen-es{% endif %}{% endblock %}
 {% block content %}
@@ -18,7 +18,7 @@
       <ol class="diagnostic-review-list">
         {% for item in results %}
           <li>
-            <strong>{{ item.tag }} · {{ item.prompt }}</strong>
+            <strong>{{ item.tag|ui_text }} · {{ item.prompt }}</strong>
             <p class="{% if item.is_correct %}save-success{% else %}data-notice{% endif %}">
               {% if item.is_correct %}✓ <span lang="{{ lang_attr }}">{{ item.given }}</span>{% else %}✗ <span lang="{{ lang_attr }}">{{ item.given }}</span> → <span lang="{{ lang_attr }}">{{ item.expected }}</span>{% endif %}
             </p>
@@ -32,10 +32,10 @@
       {% for q in questions %}
         <input type="hidden" name="question_ids" value="{{ q.id }}">
         <fieldset class="diagnostic-question">
-          <legend>{{ forloop.counter }}. <span class="pill">{{ q.tag }}</span> {{ q.prompt }}</legend>
+          <legend>{{ forloop.counter }}. <span class="pill">{{ q.tag|ui_text }}</span> {{ q.prompt }}</legend>
           <label class="typed-answer" for="translate-{{ q.id }}">
-            <span class="visually-hidden">{{ q.prompt }}</span>
-            <input id="translate-{{ q.id }}" type="text" name="answer_{{ q.id }}" lang="{{ lang_attr }}" maxlength="160" autocomplete="off" autocapitalize="none" spellcheck="false" required>
+            <span class="visually-hidden">{% translate "Перевод" %} ({{ lang_attr|upper }})</span>
+            <input id="translate-{{ q.id }}" type="text" name="answer_{{ q.id }}" lang="{{ lang_attr }}" placeholder="{{ lang_attr|upper }}" maxlength="160" autocomplete="off" autocapitalize="none" spellcheck="false" required>
           </label>
         </fieldset>
       {% endfor %}
