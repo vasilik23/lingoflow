@@ -32,17 +32,23 @@ class RuntimeCatalogTests(SimpleTestCase):
                 runtime_catalog({'Ошибка': 'error'}, [], manifest)
 
     def test_generated_runtime_matches_authoritative_catalogue_and_is_smaller(self):
+        import gettext
+
         backend = Path(settings.BASE_DIR)
         dynamic = json.loads((backend / 'polskiflow/localization/browser_messages.json').read_text())
         for language in ('pl', 'en'):
             call_command('build_ui_catalog', language=language, check=True, stdout=StringIO())
-            def read(suffix):
-                path = backend / f'polskiflow/learning/static/polskiflow/i18n-{suffix}.js'
-                return path.read_text(), json.loads(path.read_text().split(' = ', 1)[1].removesuffix(';\n'))
-            full_source, full = read(language)
-            runtime_source, actual = read('runtime-' + language)
+            with (backend / f'locale/{language}/LC_MESSAGES/django.mo').open('rb') as source:
+                messages = gettext.GNUTranslations(source)
+            full = {key: value for key, value in sorted(messages._catalog.items(), key=lambda item: str(item[0]))
+                    if isinstance(key, str) and key and isinstance(value, str)}
+            full.update({key[0]: value for key, value in messages._catalog.items()
+                         if isinstance(key, tuple) and key[1] == 0})
+            path = backend / f'polskiflow/learning/static/polskiflow/i18n-runtime-{language}.js'
+            runtime_source = path.read_text()
+            actual = json.loads(runtime_source.split(' = ', 1)[1].removesuffix(';\n'))
             self.assertEqual(actual, runtime_catalog(full, browser_sources(backend), dynamic))
-            self.assertLess(len(runtime_source.encode()), len(full_source.encode()) * .6)
+            self.assertLess(len(actual), len(full) * .6)
             self.assertTrue(set(dynamic).issubset(actual))
             self.assertTrue({key for key in full if '%(v' in key}.issubset(actual))
 
