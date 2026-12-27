@@ -54,6 +54,7 @@
     </section>
       </div>
     </details>
+    <p class="muted" style="text-align:center;margin-top:.75rem;"><a href="{% url 'feedback' %}?from={{ request.path|urlencode }}">{{ "Сообщить об ошибке в материале"|ui_text }}</a></p>
   </div>
   {% endwith %}
 {% endblock %}

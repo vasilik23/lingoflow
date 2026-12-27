@@ -48,6 +48,23 @@
 
   <section class="card reading-copy" aria-labelledby="privacy-inventory">
     <h2 id="privacy-inventory">{% translate "Что хранится на сервере" %}</h2>
+    <div style="overflow-x:auto;margin-bottom:1rem;">
+      <table style="width:100%;border-collapse:collapse;font-size:.9rem;">
+        <thead>
+          <tr>
+            <th style="text-align:left;padding:.4rem .5rem;border-bottom:1px solid var(--border);">{{ "Данные"|ui_text }}</th>
+            <th style="text-align:left;padding:.4rem .5rem;border-bottom:1px solid var(--border);">{{ "Хранение"|ui_text }}</th>
+            <th style="text-align:left;padding:.4rem .5rem;border-bottom:1px solid var(--border);">{{ "Удаление"|ui_text }}</th>
+            <th style="text-align:left;padding:.4rem .5rem;border-bottom:1px solid var(--border);">{{ "ИИ"|ui_text }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td style="padding:.4rem .5rem;border-bottom:1px solid var(--border);">{{ "Аккаунт и профиль"|ui_text }}</td><td style="padding:.4rem .5rem;border-bottom:1px solid var(--border);">Supabase</td><td style="padding:.4rem .5rem;border-bottom:1px solid var(--border);">{{ "С аккаунтом"|ui_text }}</td><td style="padding:.4rem .5rem;border-bottom:1px solid var(--border);">{{ "Нет"|ui_text }}</td></tr>
+          <tr><td style="padding:.4rem .5rem;border-bottom:1px solid var(--border);">{{ "Прогресс, словарь, ошибки"|ui_text }}</td><td style="padding:.4rem .5rem;border-bottom:1px solid var(--border);">Supabase</td><td style="padding:.4rem .5rem;border-bottom:1px solid var(--border);">{{ "Экспорт / с аккаунтом"|ui_text }}</td><td style="padding:.4rem .5rem;border-bottom:1px solid var(--border);">{{ "Нет"|ui_text }}</td></tr>
+          <tr><td style="padding:.4rem .5rem;border-bottom:1px solid var(--border);">{{ "Черновики и аудио ответа"|ui_text }}</td><td style="padding:.4rem .5rem;border-bottom:1px solid var(--border);">{{ "Браузер"|ui_text }}</td><td style="padding:.4rem .5rem;border-bottom:1px solid var(--border);">{{ "Сразу / очистка сайта"|ui_text }}</td><td style="padding:.4rem .5rem;border-bottom:1px solid var(--border);">{{ "Только по согласию"|ui_text }}</td></tr>
+        </tbody>
+      </table>
+    </div>
     <dl class="privacy-inventory">
       <div><dt>{% translate "Аккаунт" %}</dt><dd>{% translate "Email, служебные идентификаторы Supabase Auth и данные сессии — для входа и защиты аккаунта." %}</dd></div>
       <div><dt>{% translate "Профиль" %}</dt><dd>{% translate "Отображаемое имя, выбранный уровень и дневная цель — для персонализации плана." %}</dd></div>
