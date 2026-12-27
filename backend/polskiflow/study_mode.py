@@ -16,7 +16,7 @@ PREFERENCE_COPY = {
     "ru": {
         "level_error": "Не удалось сохранить уровень. Попробуй ещё раз.",
         "level_auto": "Без фиксированного уровня", "level_hint": "Уровень применяется к урокам, чтению и тренажёрам. Повторения доступны для всех уровней.",
-        "level_saved": "Уровень сохранён.", "level_invalid": "Выбери A1, A2, B1 или вариант без фиксированного уровня.",
+        "level_saved": "Уровень сохранён.", "level_invalid": "Выбери A1, A2, B1, B2 или вариант без фиксированного уровня.",
         "level_done": "Этот уровень пройден.", "level_prefix": "Уровень:",
         "heading": "Язык обучения", "save": "Сохранить выбор",
         "hint": "Смена курса не меняет язык меню и не удаляет прогресс.",
@@ -45,7 +45,7 @@ PREFERENCE_COPY = {
     "pl": {
         "level_error": "Nie udało się zapisać poziomu. Spróbuj ponownie.",
         "level_auto": "Bez stałego poziomu", "level_hint": "Poziom dotyczy lekcji, czytania i ćwiczeń. Powtórki obejmują wszystkie poziomy.",
-        "level_saved": "Poziom zapisany.", "level_invalid": "Wybierz A1, A2, B1 lub opcję bez stałego poziomu.",
+        "level_saved": "Poziom zapisany.", "level_invalid": "Wybierz A1, A2, B1, B2 lub opcję bez stałego poziomu.",
         "level_done": "Ten poziom jest ukończony.", "level_prefix": "Poziom:",
         "heading": "Język nauki", "save": "Zapisz wybór",
         "hint": "Zmiana kursu nie zmienia języka menu ani nie usuwa postępów.",
@@ -74,7 +74,7 @@ PREFERENCE_COPY = {
     "en": {
         "level_error": "Could not save your level. Try again.",
         "level_auto": "No fixed level", "level_hint": "The level applies to lessons, reading and drills. Reviews include all levels.",
-        "level_saved": "Level saved.", "level_invalid": "Choose A1, A2, B1 or no fixed level.",
+        "level_saved": "Level saved.", "level_invalid": "Choose A1, A2, B1, B2 or no fixed level.",
         "level_done": "This level is complete.", "level_prefix": "Level:",
         "heading": "Study language", "save": "Save choice",
         "hint": "Switching courses does not change the menu language or remove progress.",

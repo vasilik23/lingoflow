@@ -417,7 +417,7 @@ def practice_translate_view(request):
     score = 0
 
     if request.method == "POST":
-        q_ids = [qid for qid in request.POST.getlist("question_ids") if qid in by_id]
+        q_ids = list(dict.fromkeys(qid for qid in request.POST.getlist("question_ids") if qid in by_id))[:10]
         if not q_ids:
             q_ids = [item.id for item in pool[:5]]
         questions = [by_id[qid] for qid in q_ids]

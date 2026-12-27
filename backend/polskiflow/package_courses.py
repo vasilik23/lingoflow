@@ -101,10 +101,10 @@ class PackageCourse:
                 grade_choice(choice["correct_index"], option_count=len(options), correct_index=choice["correct_index"])
             except InvalidChoice as exc:
                 raise CatalogError("Choice has an invalid correct index") from exc
-        self._choices = deepcopy(choices)
-        self._web_text = deepcopy(web_text)
-        self._web_order = deepcopy(web_order)
-        self._web_dialogue = deepcopy(web_dialogue)
+        self._choices = choices
+        self._web_text = web_text
+        self._web_order = web_order
+        self._web_dialogue = web_dialogue
 
     @staticmethod
     def _validate_web_text(content, *, kind):

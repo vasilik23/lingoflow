@@ -1,5 +1,7 @@
 """Owner-scoped learning history UI."""
 
+from functools import partial
+
 from django.http import HttpRequest, HttpResponse
 from django.shortcuts import render
 from django.urls import reverse
@@ -12,6 +14,7 @@ from polskiflow.dictionary_store import load_personal_words
 from polskiflow.domain.progress_overview import build_progress_overview
 from polskiflow.domain.learning_insights import build_learning_insights
 from polskiflow.domain.weekly_review import build_weekly_review
+from polskiflow.parallel_reads import parallel_reads
 from polskiflow.progress_store import load_completion_history, load_dashboard_progress
 from polskiflow.b1_run_store import load_b1_run_attempts
 from polskiflow.b1_writing_store import load_writing_attempts
@@ -39,11 +42,16 @@ def learning_history(request: HttpRequest) -> HttpResponse:
     open_panel = view if view in {"journal", "exam"} else ""
     if not open_panel and ("period" in request.GET or "page" in request.GET):
         open_panel = "journal"
-    page = load_completion_history(
-        request.supabase_access_token,
-        request.supabase_user.id,
-        page=max(1, page_number),
-        days=PERIODS[period],
+    fallback_name = (request.supabase_user.email or "ученик").split("@", 1)[0]
+    token, owner = request.supabase_access_token, request.supabase_user.id
+    days = PERIODS[period]
+    page, dashboard, personal_words, b2_listening, b1_writings, b1_runs = parallel_reads(
+        partial(load_completion_history, token, owner, page=max(1, page_number), days=days),
+        partial(load_dashboard_progress, token, owner, fallback_name),
+        partial(load_personal_words, token, owner),
+        partial(load_listening_results, token, owner),
+        partial(load_writing_attempts, token, owner, days=days),
+        partial(load_b1_run_attempts, token, owner, days=days),
     )
     lesson_tasks = tasks()
     lesson_map = {lesson["id"]: lesson for lesson in lesson_tasks}
@@ -68,17 +76,9 @@ def learning_history(request: HttpRequest) -> HttpResponse:
             "source": "Самооценка карточек" if lesson.get("kind") in {"words", "review"} or completion.get("lesson_id") == "dictionary-practice" else "Проверяемые ответы" if lesson.get("kind") in {"grammar", "quiz", "reading-check"} else "",
             "score": f"{known} / {total}" if total else "завершён",
         })
-    fallback_name = (request.supabase_user.email or "ученик").split("@", 1)[0]
-    dashboard = load_dashboard_progress(
-        request.supabase_access_token,
-        request.supabase_user.id,
-        fallback_name,
-    )
     utc_today = timezone.now().date()
     response = render(request, "history.html", {
-        **build_progress_overview(dashboard, lesson_tasks, load_personal_words(
-            request.supabase_access_token, request.supabase_user.id,
-        )),
+        **build_progress_overview(dashboard, lesson_tasks, personal_words),
         "history_rows": rows,
         "history_available": page.available,
         "history_page": page,
@@ -86,9 +86,9 @@ def learning_history(request: HttpRequest) -> HttpResponse:
         "history_open_panel": open_panel,
         "insights": build_learning_insights(dashboard, lesson_tasks, today=utc_today),
         "weekly_review": build_weekly_review(dashboard, lesson_tasks, today=utc_today),
-        "b2_listening_results": load_listening_results(request.supabase_access_token, request.supabase_user.id),
-        "b1_writings": load_writing_attempts(request.supabase_access_token, request.supabase_user.id, days=PERIODS[period]),
-        "b1_runs": load_b1_run_attempts(request.supabase_access_token, request.supabase_user.id, days=PERIODS[period]),
+        "b2_listening_results": b2_listening,
+        "b1_writings": b1_writings,
+        "b1_runs": b1_runs,
     })
 
     response["Cache-Control"] = "private, no-store"
