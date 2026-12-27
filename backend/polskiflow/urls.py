@@ -253,5 +253,5 @@ urlpatterns = [
     path("api/v1/me/reading-bookmarks/", _lazy("polskiflow.api_views", "learner_reading_bookmarks_v1"), name="api-v1-reading-bookmarks"),
     path("api/v1/me/reading-bookmarks/<slug:text_id>/", _lazy("polskiflow.api_views", "learner_reading_bookmark_v1", csrf_exempt=True), name="api-v1-reading-bookmark"),
     path("api/v1/me/lesson-results/", _lazy("polskiflow.api_views", "lesson_results_v1", csrf_exempt=True), name="api-v1-lesson-results"),
-    path("api/v1/me/lesson-results/session/", _lazy("polskiflow.api_views", "lesson_results_session_v1", csrf_exempt=True), name="api-v1-lesson-results-session"),
+    path("api/v1/me/lesson-results/session/", _lazy("polskiflow.api_views", "lesson_results_session_v1"), name="api-v1-lesson-results-session"),
 ]
