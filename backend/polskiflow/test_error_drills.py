@@ -32,11 +32,13 @@ class ErrorDrillsTests(TestCase):
         self.assertEqual(set(ERROR_BANK.keys()), {"pl", "es", "it-pilot", "en"})
         total = 0
         for course, levels in ERROR_BANK.items():
-            self.assertEqual(set(levels.keys()), {"A1", "A2", "B1", "B2"}, course)
+            expected_levels = {"A1", "A2", "B1", "B2", "C1", "C2"} if course == "pl" else {"A1", "A2", "B1", "B2"}
+            self.assertEqual(set(levels.keys()), expected_levels, course)
             for lvl, items in levels.items():
-                self.assertEqual(len(items), 20, f"{course}/{lvl}")
+                expected_count = 8 if lvl in {"C1", "C2"} else 20
+                self.assertEqual(len(items), expected_count, f"{course}/{lvl}")
                 total += len(items)
-        self.assertEqual(total, 320)
+        self.assertEqual(total, 336)
 
     def test_error_trainer_get_and_post_across_all_courses(self):
         for lang in ("pl", "es", "it-pilot", "en"):

@@ -192,6 +192,12 @@ def _polish_flashcard_pool(level: str, ui_lang: str) -> list[dict]:
 def _spanish_pairs_pool(level: str, ui_lang: str) -> list[dict]:
     items: list[dict] = []
     seen: set[str] = set()
+    for deck_item in _word_deck_pool("es", level, ui_lang):
+        clean = deck_item["term"].strip()
+        if not clean or clean.lower() in seen:
+            continue
+        seen.add(clean.lower())
+        items.append(deck_item)
     for lesson in ES_LESSONS:
         if lesson.level != level:
             continue
@@ -212,10 +218,12 @@ def _spanish_pairs_pool(level: str, ui_lang: str) -> list[dict]:
 
 def _spanish_shadowing_pool(level: str, ui_lang: str) -> list[dict]:
     items: list[dict] = []
+    seen: set[str] = set()
     for lesson in ES_LESSONS:
         if lesson.level != level:
             continue
         copy = lesson.copy.get(ui_lang) or lesson.copy["ru"]
+        seen.add(lesson.phrase.strip().lower())
         items.append({
             "id": lesson.id,
             "term": lesson.phrase,
@@ -224,6 +232,12 @@ def _spanish_shadowing_pool(level: str, ui_lang: str) -> list[dict]:
             "audio_normal": audio_static_url(f"polskiflow/audio/spanish/{lesson.id}-phrase-normal.mp3"),
             "audio_slow": audio_static_url(f"polskiflow/audio/spanish/{lesson.id}-phrase-slow.mp3"),
         })
+    for deck_item in _word_deck_pool("es", level, ui_lang):
+        clean = deck_item["term"].strip()
+        if not clean or clean.lower() in seen or not deck_item.get("audio_normal"):
+            continue
+        seen.add(clean.lower())
+        items.append(deck_item)
     return items
 
 

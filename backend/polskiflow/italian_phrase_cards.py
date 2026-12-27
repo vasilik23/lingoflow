@@ -88,6 +88,60 @@ PHRASES = {
         "Czy ten autobus jedzie do centrum?",
         "Does this bus go to the centre?",
     )),
+    "a2-past-weekend-phrase": PhraseCard("Ieri sono andato al parco con gli amici.", (
+        "Вчера я ходил в парк с друзьями.", "Wczoraj poszedłem do parku z przyjaciółmi.", "Yesterday I went to the park with friends.",
+    )),
+    "a2-restaurant-booking-phrase": PhraseCard("Vorrei prenotare un tavolo per due.", (
+        "Я хотел бы забронировать столик на двоих.", "Chciałbym zarezerwować stolik dla dwóch osób.", "I would like to book a table for two.",
+    )),
+    "a2-doctor-follow-up-phrase": PhraseCard("Devo prendere questa medicina ogni giorno.", (
+        "Мне нужно принимать это лекарство каждый день.", "Muszę brać ten lek codziennie.", "I need to take this medicine every day.",
+    )),
+    "a2-work-schedule-phrase": PhraseCard("La riunione inizia alle nove e mezza.", (
+        "Встреча начинается в половине десятого.", "Spotkanie zaczyna się o dziewiątej trzydzieści.", "The meeting starts at half past nine.",
+    )),
+    "a2-apartment-hunting-phrase": PhraseCard("Posso visitare l'appartamento domani?", (
+        "Могу ли я посмотреть квартиру завтра?", "Czy mogę obejrzeć mieszkanie jutro?", "Can I view the apartment tomorrow?",
+    )),
+    "a2-train-delay-phrase": PhraseCard("Il treno ha venti minuti di ritardo.", (
+        "Поезд опаздывает на двадцать минут.", "Pociąg ma dwadzieścia minut opóźnienia.", "The train is twenty minutes delayed.",
+    )),
+    "b1-job-interview-phrase": PhraseCard("Quali progetti seguirei nel team?", (
+        "Какие проекты я бы вёл в команде?", "Jakie projekty prowadziłbym w zespole?", "Which projects would I handle in the team?",
+    )),
+    "b1-rental-contract-phrase": PhraseCard("Quando viene restituita la caparra?", (
+        "Когда возвращают залог?", "Kiedy zwracana jest kaucja?", "When is the deposit returned?",
+    )),
+    "b1-travel-claim-phrase": PhraseCard("Vorrei chiedere il rimborso del biglietto.", (
+        "Я хотел бы запросить возврат за билет.", "Chciałbym poprosić o zwrot za bilet.", "I would like to request a ticket refund.",
+    )),
+    "b1-remote-work-phrase": PhraseCard("Dovremmo concordare l'orario flessibile.", (
+        "Нам стоит согласовать гибкий график.", "Powinniśmy ustalić elastyczny grafik.", "We should agree on flexible hours.",
+    )),
+    "b1-project-deadline-phrase": PhraseCard("Consegneremo il rapporto entro venerdì.", (
+        "Мы сдадим отчёт до пятницы.", "Dostarczymy raport do piątku.", "We will deliver the report by Friday.",
+    )),
+    "b1-medical-visit-phrase": PhraseCard("Vorrei fissare una visita di controllo.", (
+        "Я хотел бы записаться на контрольный приём.", "Chciałbym umówić się na wizytę kontrolną.", "I would like to book a follow-up visit.",
+    )),
+    "b2-budget-tradeoff-phrase": PhraseCard("Dobbiamo ridurre le spese non essenziali.", (
+        "Нам нужно сократить необязательные расходы.", "Musimy ograniczyć zbędne wydatki.", "We need to reduce non-essential expenses.",
+    )),
+    "b2-data-ethics-phrase": PhraseCard("Il trattamento dei dati richiede il consenso esplicito.", (
+        "Обработка данных требует явного согласия.", "Przetwarzanie danych wymaga wyraźnej zgody.", "Data processing requires explicit consent.",
+    )),
+    "b2-urban-policy-phrase": PhraseCard("Gli spazi verdi riducono il calore urbano.", (
+        "Зелёные зоны снижают городскую жару.", "Tereny zielone obniżają temperaturę w miastach.", "Green spaces reduce urban heat.",
+    )),
+    "b2-consumer-rights-phrase": PhraseCard("La garanzia copre i difetti di fabbricazione.", (
+        "Гарантия покрывает производственные дефекты.", "Gwarancja obejmuje wady produkcyjne.", "The warranty covers manufacturing defects.",
+    )),
+    "b2-contract-terms-phrase": PhraseCard("È opportuno chiarire le clausole prima della firma.", (
+        "Стоит уточнить пункты договора до подписания.", "Warto doprecyzować klauzule przed podpisaniem.", "It is advisable to clarify the clauses before signing.",
+    )),
+    "b2-sustainability-phrase": PhraseCard("Audit indipendenti garantiscono maggiore trasparenza.", (
+        "Независимые аудиты обеспечивают большую прозрачность.", "Niezależne audyty zapewniają większą przejrzystość.", "Independent audits ensure greater transparency.",
+    )),
     "work-message-phrase": PhraseCard("Puoi mandarmi il file?", (
         "Можешь прислать мне файл?",
         "Możesz wysłać mi plik?",
@@ -204,6 +258,42 @@ ENGLISH_PHRASES = {
     )),
     "en-b2-sustainability-phrase": PhraseCard("Independent audits help prevent supply-chain greenwashing.", (
         "Независимые аудиты помогают предотвратить гринвошинг в цепочке поставок.", "Niezależne audyty pomagają zapobiegać greenwashingowi w łańcuchu dostaw.", "Independent audits help prevent supply-chain greenwashing.",
+    )),
+    "en-a2-apartment-phrase": PhraseCard("Can I view the apartment tomorrow?", (
+        "Могу ли я посмотреть квартиру завтра?", "Czy mogę obejrzeć mieszkanie jutro?", "Can I view the apartment tomorrow?",
+    )),
+    "en-a2-weather-phrase": PhraseCard("It has been raining since this morning.", (
+        "С самого утра идёт дождь.", "Od rana pada deszcz.", "It has been raining since this morning.",
+    )),
+    "en-a2-bank-phrase": PhraseCard("I need to open a savings account.", (
+        "Мне нужно открыть сберегательный счёт.", "Muszę otworzyć konto oszczędnościowe.", "I need to open a savings account.",
+    )),
+    "en-a2-hobbies-phrase": PhraseCard("I usually go cycling on Sundays.", (
+        "По воскресеньям я обычно катаюсь на велосипеде.", "W niedziele zazwyczaj jeżdżę na rowerze.", "I usually go cycling on Sundays.",
+    )),
+    "en-b1-travel-phrase": PhraseCard("Our flight was delayed by two hours.", (
+        "Наш рейс задержали на два часа.", "Nasz lot był opóźniony o dwie godziny.", "Our flight was delayed by two hours.",
+    )),
+    "en-b1-team-phrase": PhraseCard("Let's align on the main priorities first.", (
+        "Давайте сначала согласуем главные приоритеты.", "Najpierw ustalmy główne priorytety.", "Let's align on the main priorities first.",
+    )),
+    "en-b1-health-phrase": PhraseCard("Regular sleep improves focus during the day.", (
+        "Регулярный сон улучшает концентрацию днём.", "Regularny sen poprawia koncentrację w ciągu dnia.", "Regular sleep improves focus during the day.",
+    )),
+    "en-b1-tech-phrase": PhraseCard("Remember to back up your files before updating.", (
+        "Не забудь сделать резервную копию файлов перед обновлением.", "Pamiętaj o kopii zapasowej plików przed aktualizacją.", "Remember to back up your files before updating.",
+    )),
+    "en-b2-urban-policy-phrase": PhraseCard("Green corridors help cool dense neighbourhoods.", (
+        "Зелёные коридоры помогают охлаждать плотные районы.", "Zielone korytarze pomagają chłodzić gęstą zabudowę.", "Green corridors help cool dense neighbourhoods.",
+    )),
+    "en-b2-consumer-phrase": PhraseCard("Clear pricing builds long-term customer trust.", (
+        "Прозрачное ценообразование формирует долгосрочное доверие клиентов.", "Przejrzyste ceny budują długofalowe zaufanie klientów.", "Clear pricing builds long-term customer trust.",
+    )),
+    "en-b2-media-phrase": PhraseCard("Always cross-check headlines against primary sources.", (
+        "Всегда сверяй заголовки с первоисточниками.", "Zawsze weryfikuj nagłówki w źródłach pierwotnych.", "Always cross-check headlines against primary sources.",
+    )),
+    "en-b2-remote-phrase": PhraseCard("Clear written updates reduce unnecessary meetings.", (
+        "Чёткие письменные апдейты сокращают лишние созвоны.", "Jasne pisemne podsumowania ograniczają zbędne spotkania.", "Clear written updates reduce unnecessary meetings.",
     )),
 }
 

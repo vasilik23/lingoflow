@@ -127,6 +127,26 @@ TRANSLATE_BANK: dict[str, dict[str, tuple[TranslateItem, ...]]] = {
             _t("pl_t_b2_19", "Обучение", "Чем больше тренируемся, тем увереннее говорим.", "Im więcej ćwiczymy, tym pewniej mówimy.", "The more we practise, the more confidently we speak.", ("Im więcej ćwiczymy, tym pewniej mówimy.",)),
             _t("pl_t_b2_20", "Правила", "Ни в коем случае нельзя об этом забывать.", "W żadnym wypadku nie wolno o tym zapomnieć.", "Under no circumstances should we forget this.", ("W żadnym wypadku nie wolno o tym zapomnieć.",)),
         ),
+        "C1": (
+            _t("pl_t_c1_1", "Анализ", "Решение приняли на основании анализа рисков.", "Decyzję podjęto w oparciu o analizę ryzyka.", "The decision was made based on a risk analysis.", ("Decyzję podjęto w oparciu o analizę ryzyka.", "Decyzję podjęto na podstawie analizy ryzyka.")),
+            _t("pl_t_c1_2", "Мнение", "Не думаю, чтобы эта мера решила проблему.", "Nie sądzę, żeby ten środek rozwiązał problem.", "I do not think this measure would solve the problem.", ("Nie sądzę, żeby ten środek rozwiązał problem.", "Nie sądzę, aby ten środek rozwiązał problem.")),
+            _t("pl_t_c1_3", "Предупреждение", "Эксперты предостерегают от поспешных выводов.", "Eksperci przestrzegają przed pochopnymi wnioskami.", "Experts warn against hasty conclusions.", ("Eksperci przestrzegają przed pochopnymi wnioskami.", "Eksperci ostrzegają przed pochopnymi wnioskami.")),
+            _t("pl_t_c1_4", "Компромисс", "Несмотря на сложность, удалось достичь компромисса.", "Mimo złożoności udało się wypracować kompromis.", "Despite the complexity, a compromise was reached.", ("Mimo złożoności udało się wypracować kompromis.", "Pomimo złożoności udało się osiągnąć kompromis.")),
+            _t("pl_t_c1_5", "Энергетика", "Интерес к возобновляемым источникам постоянно растёт.", "Zainteresowanie źródłami odnawialnymi stale rośnie.", "Interest in renewable sources is steadily growing.", ("Zainteresowanie źródłami odnawialnymi stale rośnie.",)),
+            _t("pl_t_c1_6", "Процедура", "Проверив приложения, он подал заявку.", "Sprawdziwszy załączniki, złożył wniosek.", "Having checked the attachments, he submitted the application.", ("Sprawdziwszy załączniki, złożył wniosek.",)),
+            _t("pl_t_c1_7", "Условие", "Если бы не смена правил, мы бы успели.", "Gdyby nie zmiana przepisów, zdążylibyśmy.", "If not for the rule change, we would have made it.", ("Gdyby nie zmiana przepisów, zdążylibyśmy.",)),
+            _t("pl_t_c1_8", "Безопасность", "В сообщении напомнили об обновлении паролей.", "W komunikacie przypomniano o aktualizacji haseł.", "The notice reminded everyone to update passwords.", ("W komunikacie przypomniano o aktualizacji haseł.",)),
+        ),
+        "C2": (
+            _t("pl_t_c2_1", "Право", "Ввиду отсутствия доказательств дело прекратили.", "Wobec braku dowodów postępowanie umorzono.", "Given the lack of evidence, proceedings were discontinued.", ("Wobec braku dowodów postępowanie umorzono.", "Wobec braku dowodów sprawę umorzono.")),
+            _t("pl_t_c2_2", "Дискуссия", "Я вовсе не утверждаю, что модель безупречна.", "Nie twierdzę bynajmniej, że model jest bezbłędny.", "I am not claiming at all that the model is flawless.", ("Nie twierdzę bynajmniej, że model jest bezbłędny.", "Bynajmniej nie twierdzę, że model jest bezbłędny.")),
+            _t("pl_t_c2_3", "Регламент", "Новая норма согласуется с европейской директивой.", "Nowa regulacja jest spójna z dyrektywą europejską.", "The new regulation is consistent with the European directive.", ("Nowa regulacja jest spójna z dyrektywą europejską.", "Nowa norma jest spójna z dyrektywą europejską.")),
+            _t("pl_t_c2_4", "Полемика", "Предложение встретило решительное возражение.", "Propozycja spotkała się ze stanowczym sprzeciwem.", "The proposal met with firm opposition.", ("Propozycja spotkała się ze stanowczym sprzeciwem.",)),
+            _t("pl_t_c2_5", "Отчёт", "Решение оказалось эффективным, хотя и затратным.", "Rozwiązanie okazało się skuteczne, aczkolwiek kosztowne.", "The solution proved effective, albeit costly.", ("Rozwiązanie okazało się skuteczne, aczkolwiek kosztowne.",)),
+            _t("pl_t_c2_6", "Наука", "Как автор, так и рецензенты пришли к схожим выводам.", "Zarówno autor, jak i recenzenci doszli do zbieżnych wniosków.", "Both the author and reviewers reached converging conclusions.", ("Zarówno autor, jak i recenzenci doszli do zbieżnych wniosków.", "Zarówno autor, jak i recenzenci przedstawili zbieżne wnioski.")),
+            _t("pl_t_c2_7", "Гранты", "Это критерий, выполнение которого обязательно.", "To kryterium, którego spełnienie jest obowiązkowe.", "This is a criterion whose fulfilment is mandatory.", ("To kryterium, którego spełnienie jest obowiązkowe.", "To jest kryterium, którego spełnienie jest obowiązkowe.")),
+            _t("pl_t_c2_8", "Аналитика", "Стоит избегать чрезмерного упрощения сложных явлений.", "Warto unikać nadmiernego upraszczania złożonych zjawisk.", "It is worth avoiding oversimplification of complex phenomena.", ("Warto unikać nadmiernego upraszczania złożonych zjawisk.",)),
+        ),
     },
     "es": {
         "A1": (
