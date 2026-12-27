@@ -33,11 +33,13 @@ class MulticourseUITests(TestCase):
         self.sign_in("es")
         home = self.client.get(reverse("home"))
         self.assertNotContains(home, 'data-study-course-picker')
-        for name in ("learn-hub", "profile"):
+        profile_page = self.client.get(reverse("profile"))
+        self.assertContains(profile_page, 'class="pill study-course-badge"', count=1)
+        self.assertNotContains(profile_page, 'data-study-course-picker')
+        for name in ("learn-hub", "practice-hub"):
             page = self.client.get(reverse(name))
-            self.assertContains(page, 'class="pill study-course-badge"', count=1)
-            self.assertNotContains(page, 'data-study-course-picker')
-        self.assertNotContains(self.client.get(reverse("practice-hub")), 'class="pill study-course-badge"')
+            self.assertNotContains(page, 'class="pill study-course-badge"')
+            self.assertContains(page, 'class="toolbar-course-pill"')
         lesson = self.client.get(reverse("spanish-cafe-pilot"))
         self.assertContains(lesson, '<p class="eyebrow">Испанский A1</p>', html=True)
         self.assertNotContains(lesson, 'class="pill study-course-badge"')

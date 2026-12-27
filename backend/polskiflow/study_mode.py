@@ -38,7 +38,7 @@ PREFERENCE_COPY = {
         "polish_route_title": "Это материал польского курса",
         "polish_route_body": "Сейчас активен другой язык. Чтобы открыть материал, переключись на польский.",
         "inactive_title": "Материал другого курса",
-        "inactive_body": "Сейчас активен итальянский курс. Чтобы открыть этот материал, выбери нужный курс в настройках.",
+        "inactive_body": "Сейчас активен другой курс. Чтобы открыть этот материал, выбери нужный курс в настройках.",
         "change_course": "Выбрать курс",
         "open_polish": "Переключиться на польский", "stay": "Остаться в текущем курсе",
     },
@@ -67,7 +67,7 @@ PREFERENCE_COPY = {
         "polish_route_title": "To materiał z kursu polskiego",
         "polish_route_body": "Uczysz się teraz innego języka. Przełącz się na polski, aby otworzyć ten materiał.",
         "inactive_title": "Materiał z innego kursu",
-        "inactive_body": "Aktywny jest kurs włoskiego. Żeby otworzyć ten materiał, wybierz odpowiedni kurs w ustawieniach.",
+        "inactive_body": "Aktywny jest inny kurs. Żeby otworzyć ten materiał, wybierz odpowiedni kurs w ustawieniach.",
         "change_course": "Wybierz kurs",
         "open_polish": "Przełącz na polski", "stay": "Zostań w bieżącym kursie",
     },
@@ -96,7 +96,7 @@ PREFERENCE_COPY = {
         "polish_route_title": "This material belongs to the Polish course",
         "polish_route_body": "Another study language is active. Switch to Polish to open this material.",
         "inactive_title": "Material from another course",
-        "inactive_body": "The Italian course is active. To open this material, choose the correct course in Settings.",
+        "inactive_body": "Another course is active. To open this material, choose the right course in Settings.",
         "change_course": "Choose a course",
         "open_polish": "Switch to Polish", "stay": "Stay in your current course",
     },
@@ -104,7 +104,7 @@ PREFERENCE_COPY = {
 
 SURFACES = {"home": "today", "learn-hub": "learn", "practice-hub": "practice"}
 POLISH_BROWSER_ROUTES = frozenset({
-    "course", "topic-journey", "daily-tasks", "learning-history", "learning-space",
+    "course", "course-skills", "topic-journey", "daily-tasks", "learning-history", "learning-space",
     "lesson", "lesson-step", "lesson-note", "toggle-lesson-bookmark", "reading-library",
     "reader", "toggle-reading-bookmark", "add-dictionary-word", "news-library", "dictionary",
     "dictionary-practice", "dictionary-practice-step", "remove-dictionary-word",
@@ -117,7 +117,7 @@ POLISH_BROWSER_ROUTES = frozenset({
 })
 
 POLISH_RETURN_ROUTES = frozenset({
-    "course", "topic-journey", "daily-tasks", "learning-history", "learning-space",
+    "course", "course-skills", "topic-journey", "daily-tasks", "learning-history", "learning-space",
     "lesson", "reading-library", "reader", "news-library", "dictionary", "dictionary-practice",
     "saved-learning", "mistake-notebook", "mistake-practice", "lesson-notes",
     "collections", "collection-action", "b1-exam-prep", "b1-training-run", "b1-weekly-mock",

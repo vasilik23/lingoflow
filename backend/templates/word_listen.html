@@ -27,7 +27,7 @@
         {% if batch %}
           <a class="compact-button secondary" href="{{ full_url }}">{{ listen.full_deck }}</a>
         {% else %}
-          <a class="{% if from_today %}compact-button secondary{% else %}primary-button{% endif %}" href="{{ deck_url }}">{{ labels.restart }}</a>
+          <a class="{% if from_today or round_retry_url %}compact-button secondary{% else %}primary-button{% endif %}" href="{{ deck_url }}">{{ labels.restart }}</a>
         {% endif %}
       </div>
     {% else %}

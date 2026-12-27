@@ -68,7 +68,7 @@ def _render(request, *, course_id=ITALIAN_PILOT_ID, rows=None, today=None, saved
     context = {
         "labels": copy, "unavailable": rows is None, "navigation_section_override": "practice",
         "course_id": course_id, "course_title": course.localized_title,
-        "course_level": "A1–B2" if course_id == ENGLISH_COURSE_ID else "A1",
+        "course_level": "A1–B2",
         "lang_attr": "en" if course_id == ENGLISH_COURSE_ID else "it",
         "save_failed": save_failed, "review_failed": bool(review_failed),
     }

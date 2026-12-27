@@ -14,12 +14,12 @@
   {% if surface == 'today' %}<span hidden data-learning-event="today_open" data-learning-language="{{ course.id }}"></span>
   {% elif lesson %}<span hidden data-learning-event="lesson_open" data-learning-language="{{ course.id }}" data-learning-lesson="{{ lesson.activity.activity_id }}" data-learning-skip-audio></span>{% endif %}
 {% endif %}{% endif %}
+<div class="{% if lesson or surface == 'today' %}lesson-shell{% else %}study-overview{% endif %}{% if surface == 'progress' %} history-screen compact-history{% endif %}" data-course-id="{{ course.id }}">
 {% if surface == "practice" and not lesson %}{% practice_tabs "skills" course.id %}{% endif %}
 {% if not lesson and topic_copy or not lesson and course.id == "en" %}
   {% if surface == "reading" %}{% course_learn_tabs course.id 'reading' %}
   {% elif surface == "learn" %}{% course_learn_tabs course.id 'course' %}{% endif %}
 {% endif %}
-<div class="lesson-shell{% if surface == "progress" %} history-screen compact-history{% endif %}" data-course-id="{{ course.id }}">
   {% if lesson %}
     {% if reading_return and not result.completion_saved %}
       <header class="lesson-header"><a class="back-button" href="{{ reading_return }}" aria-label="{% translate 'Чтение' %}">{% include 'components/icon.html' with name='back' %}</a></header>
@@ -74,5 +74,6 @@
 {% block scripts %}
   {{ block.super }}
   {% if surface == "today" %}<script defer src="{% static 'polskiflow/browser-reminders.js' %}?shell={{ pwa_shell_version }}"></script>{% endif %}
+  {% if surface == "progress" %}<script defer src="{% static 'polskiflow/history-progress.js' %}?shell={{ pwa_shell_version }}"></script>{% endif %}
   {% if lesson.question.audio or lesson.question.parts %}<script src="{% static 'polskiflow/package-drills.js' %}?shell={{ pwa_shell_version }}" defer></script>{% endif %}
 {% endblock %}

@@ -18519,3 +18519,9 @@ msgstr "Remove this word from your dictionary?"
 
 msgid "Время для занятия. Выбери задание из сегодняшнего плана."
 msgstr "Time to practise. Pick an activity from today's plan."
+
+msgid "LingoFlow — ежедневное изучение польского, испанского, английского и итальянского: план на сегодня, чтение с озвучкой, карточки слов и практика."
+msgstr "LingoFlow — daily Polish, Spanish, English and Italian study: today's plan, reading with audio, word flashcards and practice."
+
+msgid "Ежедневное изучение польского, испанского, английского и итальянского: план на сегодня, чтение с озвучкой и интерактивная практика."
+msgstr "Daily Polish, Spanish, English and Italian study: today's plan, reading with audio and interactive practice."

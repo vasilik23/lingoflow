@@ -75,3 +75,7 @@
   </div>
 </div>
 {% endblock %}
+{% block scripts %}
+  {{ block.super }}
+  <script defer src="{% static 'polskiflow/history-progress.js' %}?shell={{ pwa_shell_version }}"></script>
+{% endblock %}

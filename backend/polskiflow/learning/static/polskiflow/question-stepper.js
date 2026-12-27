@@ -88,6 +88,31 @@
       }
     });
 
+    form.addEventListener("submit", function (event) {
+      var missingIdx = items.findIndex(function (item) { return !isAnswered(item); });
+      if (missingIdx !== -1) {
+        event.preventDefault();
+        index = missingIdx;
+        render();
+        noticeEl.hidden = false;
+      }
+    });
+
+    document.addEventListener("click", function (event) {
+      var link = event.target && event.target.closest ? event.target.closest('a[href^="#"]') : null;
+      if (!link) return;
+      var targetId = link.getAttribute("href").slice(1);
+      if (!targetId) return;
+      var target = document.getElementById(targetId);
+      if (!target || !form.contains(target)) return;
+      var fieldset = target.closest("fieldset.diagnostic-question, fieldset.spanish-reading-question");
+      var foundIdx = fieldset ? items.indexOf(fieldset) : -1;
+      if (foundIdx !== -1) {
+        index = foundIdx;
+        render();
+      }
+    });
+
     render();
   });
 })();

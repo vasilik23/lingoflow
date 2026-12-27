@@ -127,7 +127,7 @@
   {% if has_inline_glossary or glossary_words %}<dialog class="word-dialog" id="word-dialog" aria-labelledby="selected-word"></dialog>{% endif %}
 {% endblock %}
 {% block scripts %}
-  <script src="{% static 'polskiflow/reading-audio.js' %}" defer></script>
+  <script src="{% static 'polskiflow/reading-audio.js' %}?shell={{ pwa_shell_version }}" defer></script>
   <script>
     const wordDialog = document.querySelector('#word-dialog');
     const wordPanel = document.querySelector('#word-panel');

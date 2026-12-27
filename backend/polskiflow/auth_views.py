@@ -669,12 +669,16 @@ def study_language_preferences(request: HttpRequest) -> HttpResponse:
         requested_level = request.POST.get("level", "").strip().upper()
         destination = _polish_mode_return_to(request) if language == "pl" else _shared_surface_return_to(request)
         if language == ITALIAN_PILOT_ID and italian_pilot_allowed(request.supabase_user):
-            response = redirect(destination)
-            select_italian_web(response, request.supabase_user)
-            if requested_level in PACKAGE_COURSE_LEVELS:
-                set_package_course_level(response, request, ITALIAN_PILOT_ID, requested_level)
-            return _no_store(response)
-        if language not in (course["code"] for course in context["courses"]):
+            if requested_level and requested_level not in PACKAGE_COURSE_LEVELS:
+                context["error"] = "Выберите уровень от A1 до B2"
+                status = 400
+            else:
+                response = redirect(destination)
+                select_italian_web(response, request.supabase_user)
+                if requested_level in PACKAGE_COURSE_LEVELS:
+                    set_package_course_level(response, request, ITALIAN_PILOT_ID, requested_level)
+                return _no_store(response)
+        elif language not in (course["code"] for course in context["courses"]):
             context["error"] = context["copy"]["invalid"]
             status = 400
         elif language == "pl" and requested_level and requested_level not in PROFILE_LEVELS:
@@ -744,7 +748,8 @@ def _polish_mode_return_to(request):
         return reverse("home")
     try:
         parts = urlsplit(target)
-        if parts.scheme or parts.netloc or resolve(parts.path).url_name not in study_mode.POLISH_RETURN_ROUTES:
+        allowed = study_mode.POLISH_RETURN_ROUTES | {"home", "learn-hub", "practice-hub", "word-decks", "learning-history"}
+        if parts.scheme or parts.netloc or resolve(parts.path).url_name not in allowed:
             return reverse("home")
     except (Resolver404, ValueError):
         return reverse("home")
@@ -864,7 +869,7 @@ def profile(request: HttpRequest, section: str = "profile") -> HttpResponse:
         else package_course_level(request, web_course) if is_package
         else ""
     )
-    if web_course != "pl" and request.method == "POST":
+    if web_course != "pl" and request.method == "POST" and not security_error:
         action = request.POST.get("form_action")
         if is_spanish and action == "spanish_level":
             level = request.POST.get("spanish_level")

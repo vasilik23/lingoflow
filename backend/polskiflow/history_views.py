@@ -36,6 +36,13 @@ _DRILL_LABELS = {
 }
 
 
+def _drill_level(key: str, fallback: str) -> str:
+    for token in key.lower().split("-"):
+        if token in {"a1", "a2", "b1", "b2", "c1", "c2"}:
+            return token.upper()
+    return fallback or "—"
+
+
 def _drill_meta(key: str):
     for prefix, meta in _DRILL_LABELS.items():
         if key.startswith(prefix):
@@ -112,7 +119,7 @@ def learning_history(request: HttpRequest) -> HttpResponse:
                 "href": href,
                 "title": title,
                 "emoji": emoji,
-                "level": dashboard.level or "—",
+                "level": _drill_level(key, dashboard.level),
                 "source": "Тренажёр",
                 "score": "завершён",
             })
@@ -196,7 +203,7 @@ def _spanish_history(request, period, page):
                 if period_cutoff and day < period_cutoff:
                     continue
                 title, url, _ = _drill_meta(key)
-                entries.append({"title": title, "level": selected_level, "kind": "drill",
+                entries.append({"title": title, "level": _drill_level(key, selected_level), "kind": "drill",
                                 "completed_on": day, "url": url})
             entries.sort(key=lambda item: item["completed_on"], reverse=True)
     level_percent = round(level_completed * 100 / level_total) if level_total else 0
