@@ -181,6 +181,18 @@ def has_pro_plan(access_token: str | None, user_id: str | None) -> bool:
     return row.get("plan") == "pro" and row.get("status") in {"active", "trialing"}
 
 
+def request_has_pro_plan(request) -> bool:
+    """Return cached per-request Pro entitlement for the authenticated browser user."""
+    cached = getattr(request, "_is_pro_plan", None)
+    if cached is not None:
+        return cached
+    user = getattr(request, "supabase_user", None)
+    token = getattr(request, "supabase_access_token", None)
+    result = has_pro_plan(token, str(user.id)) if billing_enabled() and user else False
+    request._is_pro_plan = result
+    return result
+
+
 @require_browser_user
 @require_POST
 def billing_checkout_view(request):

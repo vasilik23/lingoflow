@@ -33,7 +33,7 @@ class LearningNavigationTests(TestCase):
                         self.assertContains(response, 'class="nav-link ', count=5)
                         expected_nav = 'href="/practice/words/" class="nav-link active"' if path == '/dictionary/' else 'href="/learn/" class="nav-link active"'
                         self.assertContains(response, expected_nav)
-                        self.assertContains(response, 'aria-current="true"', count=1)
+                        self.assertContains(response, 'class="nav-link active" aria-current="page"', count=1)
                         self.assertNotContains(response, 'class="back-button" href="/learn/"')
                         html = response.content.decode()
                         if path == '/course/':

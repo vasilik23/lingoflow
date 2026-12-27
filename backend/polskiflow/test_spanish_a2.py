@@ -99,7 +99,7 @@ class SpanishA2Tests(TestCase):
             screen = self.client.get(path)
             self.assertContains(screen, "Испанский A2")
             self.assertContains(screen, 'href="/learn/?level=A2#study-level-A2"')
-            self.assertContains(screen, 'aria-current="true"')
+            self.assertContains(screen, 'aria-current="page"')
             self.assertRedirects(Client().get(path), reverse("login") + "?" + urlencode({"next": path}),
                                  fetch_redirect_response=False)
         self.client.cookies[ACCESS_COOKIE] = "pl"

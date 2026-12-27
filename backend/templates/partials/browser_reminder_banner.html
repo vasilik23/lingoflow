@@ -1,0 +1,7 @@
+{% load i18n %}
+<div data-browser-reminder data-namespace="{{ browser_reminder_namespace }}" data-endpoint="{% url 'browser-reminder' %}">
+  <section class="card browser-reminder" data-reminder-panel hidden aria-label="{% translate 'Напоминание о занятии' %}">
+    <p role="status">{% translate "Время для занятия. Выбери задание из сегодняшнего плана." %}</p>
+    <button type="button" class="compact-button secondary" data-reminder-dismiss>{% translate "Понятно" %}</button>
+  </section>
+</div>

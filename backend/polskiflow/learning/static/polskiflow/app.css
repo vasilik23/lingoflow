@@ -267,7 +267,10 @@ p { line-height: 1.65; }
 .topic-card > summary { list-style: none; }
 .topic-card > summary::-webkit-details-marker { display: none; }
 .topic-summary { cursor: pointer; }
-.topic-header { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: .8rem; margin-bottom: .85rem; }
+.topic-header { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: .8rem; margin-bottom: .85rem; }
+.topic-chevron { display: inline-flex; color: var(--muted); transition: transform .18s ease; }
+details.topic-card > .topic-summary { cursor: pointer; }
+details.topic-card[open] .topic-chevron { transform: rotate(90deg); }
 .topic-emoji { display: grid; place-items: center; width: 3rem; aspect-ratio: 1; border-radius: .95rem; background: var(--surface-soft); color: var(--muted); font-size: 1rem; font-weight: 650; font-variant-numeric: tabular-nums; }
 .topic-header small, .topic-header strong, .topic-header span span { display: block; }
 .topic-header small { margin-bottom: .15rem; color: var(--primary); font-size: .68rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; }

@@ -15,7 +15,11 @@
         <div class="lesson-stat-card"><strong>{{ mastered_count|ui_text }}</strong><span>{% translate "Освоено" %}</span></div>
       </div>
       <div class="materials-actions">
-        {% if can_practice %}<a class="compact-button" href="{% url 'dictionary-practice' %}">{% include "components/icon.html" with name="repeat" %}{% translate "Тренировка слов" %} · {{ due_count|ui_text }}</a>{% endif %}
+        {% if can_practice %}
+          <a class="compact-button" href="{% url 'dictionary-practice' %}">{% include "components/icon.html" with name="repeat" %}{% translate "Тренировка слов" %} · {{ due_count|ui_text }}</a>
+        {% elif word_count %}
+          <a class="compact-button secondary" href="{% url 'dictionary-practice' %}?free=1">{% include "components/icon.html" with name="repeat" %}{% translate "Свободная тренировка" %}</a>
+        {% endif %}
       </div>
       <div class="card materials-search">
         <form class="catalog-filters dictionary-filters" method="get" action="{% url 'dictionary' %}" role="search">
@@ -41,7 +45,7 @@
       {% for word in words %}
         <article class="dictionary-word" id="word-{{ word.id }}">
           <div><strong lang="pl">{{ word.word }}</strong><span>{{ word.display_translation }}</span>{% if word.context %}<small lang="pl">“{{ word.context|truncatechars:150 }}”</small>{% endif %}</div>
-          <form method="post" action="{% url 'remove-dictionary-word' word.id %}">{% csrf_token %}<button class="word-delete" type="submit" aria-label="{% translate "Удалить" %} {{ word.word }}">{% include "components/icon.html" with name="trash" %}</button></form>
+          <form method="post" action="{% url 'remove-dictionary-word' word.id %}" data-confirm-delete="{% translate 'Удалить слово из словаря?' %}">{% csrf_token %}<button class="word-delete" type="submit" aria-label="{% translate "Удалить" %} {{ word.word }}">{% include "components/icon.html" with name="trash" %}</button></form>
         </article>
       {% empty %}
         <div class="card empty-state materials-empty"><span class="complete-icon">{% include "components/icon.html" with name="words" %}</span><h2>{% if filters_active %}{% translate "Ничего не найдено" %}{% else %}{% translate "Словарь пока пуст" %}{% endif %}</h2><p class="muted">{% if filters_active %}{% translate "Измени запрос или сбрось фильтры." %}{% else %}{% translate "Открой текст, нажми на незнакомое слово и сохрани перевод." %}{% endif %}</p>{% if filters_active %}<a class="button" href="{% url 'dictionary' %}">{% translate "Сбросить фильтры" %}</a>{% else %}<a class="button" href="{% url 'reading-library' %}">{% translate "Выбрать текст" %}</a>{% endif %}</div>
@@ -49,4 +53,13 @@
     </section>
   {% endif %}
 </div>
+{% endblock %}
+{% block scripts %}
+{{ block.super }}
+<script>
+  document.addEventListener("submit", function (event) {
+    var msg = event.target && event.target.getAttribute && event.target.getAttribute("data-confirm-delete");
+    if (msg && !window.confirm(msg)) event.preventDefault();
+  });
+</script>
 {% endblock %}

@@ -116,7 +116,7 @@
       <div class="word-panel-placeholder"><span aria-hidden="true">{% include 'components/icon.html' with name='words' %}</span><strong>{% translate "Нажми на слово" %}</strong><p>{% translate "Здесь появится перевод, и слово можно будет сохранить." %}</p></div>
       <div class="word-panel-result" hidden>
         <h2 id="selected-word" lang="pl"></h2><p class="selected-translation" id="selected-translation"></p>
-        <form method="post" action="{% url 'add-dictionary-word' text.id %}{{ reader_context }}">
+        <form method="post" action="{% url 'add-dictionary-word' text.id %}{{ reader_context }}" data-word-save-form>
           {% csrf_token %}<input type="hidden" name="word" id="word-input"><input type="hidden" name="translation" id="translation-input"><input type="hidden" name="context" id="context-input">
           <button type="submit">{% translate "＋ Добавить в словарь" %}</button>
         </form>
@@ -179,5 +179,27 @@
         }
       }
     }));
+    const wordSaveForm = document.querySelector('[data-word-save-form]');
+    wordSaveForm?.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const submitBtn = wordSaveForm.querySelector('button[type="submit"]');
+      const statusBox = document.querySelector('#dictionary-inline-status') || document.querySelector('#dictionary-status');
+      if (submitBtn) submitBtn.disabled = true;
+      try {
+        const res = await fetch(wordSaveForm.action, {
+          method: 'POST',
+          headers: { 'HX-Request': 'true' },
+          body: new FormData(wordSaveForm),
+          credentials: 'same-origin',
+        });
+        const html = await res.text();
+        if (statusBox && res.ok) statusBox.innerHTML = html;
+        else if (statusBox) statusBox.textContent = (window.PolskiFlowI18n?.t || ((s) => s))('Не удалось добавить слово. Попробуй ещё раз.');
+      } catch (_) {
+        if (statusBox) statusBox.textContent = (window.PolskiFlowI18n?.t || ((s) => s))('Не удалось добавить слово. Попробуй ещё раз.');
+      } finally {
+        if (submitBtn) submitBtn.disabled = false;
+      }
+    });
   </script>
 {% endblock %}

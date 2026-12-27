@@ -19367,3 +19367,12 @@ msgstr "Szyk zdania"
 
 msgid "Найди ошибку"
 msgstr "Znajdź błąd"
+
+msgid "Свободная тренировка"
+msgstr "Dowolny trening"
+
+msgid "Удалить слово из словаря?"
+msgstr "Usunąć słowo ze słownika?"
+
+msgid "Время для занятия. Выбери задание из сегодняшнего плана."
+msgstr "Czas na naukę. Wybierz zadanie z dzisiejszego planu."

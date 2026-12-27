@@ -76,7 +76,7 @@ class SpanishPracticeNavigationTests(TestCase):
             review_url = queue.context["study_state"]["due_lessons"][0]["review_url"]
             self.assertEqual(review_url, self.cafe + "?phase=review")
             review = self.client.get(review_url)
-            self.assertContains(review, 'href="/practice/" class="nav-link active" aria-current="true"')
+            self.assertContains(review, 'href="/practice/" class="nav-link active" aria-current="page"')
             self.assertContains(review, 'aria-label="К практике"')
             self.assertContains(review, 'href="/practice/?view=reviews"')
             self.assertContains(review, 'value="reviewed"')
@@ -136,7 +136,7 @@ class SpanishPracticeNavigationTests(TestCase):
         with patch("polskiflow.spanish_pilot.timezone.localdate", return_value=DUE):
             done_url = self.cafe + "?phase=done"
             result = self.client.get(done_url)
-            self.assertContains(result, 'href="/learn/" class="nav-link active" aria-current="true"')
+            self.assertContains(result, 'href="/learn/" class="nav-link active" aria-current="page"')
             self.assertRedirects(self.client.post(done_url, {"action": "reviewed"}), done_url)
 
     @override_settings(SPANISH_SPACED_REVIEW_ENABLED=True)

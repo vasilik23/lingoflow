@@ -18510,3 +18510,12 @@ msgstr "Word order"
 
 msgid "Найди ошибку"
 msgstr "Spot the error"
+
+msgid "Свободная тренировка"
+msgstr "Free practice"
+
+msgid "Удалить слово из словаря?"
+msgstr "Remove this word from your dictionary?"
+
+msgid "Время для занятия. Выбери задание из сегодняшнего плана."
+msgstr "Time to practise. Pick an activity from today's plan."
