@@ -146,7 +146,7 @@ p { line-height: 1.65; }
 .home-plan-grid { align-items: start; grid-template-columns: minmax(0, 1fr); }
 .home-plan-grid .daily-card { position: static; }
 .daily-action { grid-column: 1 / -1; margin-top: .15rem; }
-.daily-task-list { max-width: 52rem; }
+.daily-task-list { max-width: none; }
 .daily-tasks-panel { min-width: 0; scroll-margin-top: .5rem; }
 .daily-tasks-heading { margin: 0 0 .85rem; }
 .daily-tasks-heading .eyebrow { margin-bottom: .2rem; }
@@ -964,8 +964,8 @@ button:disabled { cursor: not-allowed; }
 }
 
 @media (min-width: 900px) {
-  .home-plan-grid { grid-template-columns: minmax(15rem, .72fr) minmax(0, 1.45fr); }
-  .home-plan-grid .task-list { grid-template-columns: minmax(0, 1fr); }
+  .home-plan-grid { grid-template-columns: minmax(0, 1fr); }
+  .home-plan-grid .task-list { grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); }
 }
 
 @media (min-width: 1000px) {
@@ -976,7 +976,7 @@ button:disabled { cursor: not-allowed; }
 }
 
 @media (min-width: 1200px) {
-  .home-plan-grid .task-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .home-plan-grid .task-list { grid-template-columns: repeat(auto-fit, minmax(19rem, 1fr)); }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -2467,11 +2467,9 @@ section.run-review > h2, .run-review-source > h2 { font-size: 1.1rem; }
 
 /* Exam preparation is a sibling of skill training within Polish Practice. */
 .practice-section-nav, .learning-section-nav, .help-section-nav {
-  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-bottom: 1rem;
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-bottom: 1rem; width: 100%; max-width: none;
 }
-.practice-section-nav { width: 100%; }
-.learning-section-nav { max-width: 40rem; }
-.help-section-nav { max-width: 37rem; margin-top: .75rem; }
+.help-section-nav { margin-top: .75rem; }
 
 @media (min-width: 560px) {
   .learning-section-nav { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
@@ -3127,7 +3125,8 @@ section.run-review > h2, .run-review-source > h2 { font-size: 1.1rem; }
 
 /* The course practice switcher wraps at narrow widths and enlarged text. */
 .practice-section-nav[data-course-practice-nav] {
-  max-width: 40rem;
+  width: 100%;
+  max-width: none;
 }
 .practice-section-nav[data-course-practice-nav] > a {
   min-height: 44px;
