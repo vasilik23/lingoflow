@@ -14,7 +14,7 @@ from polskiflow.italian_pilot import ITALIAN_PILOT_ID
 from polskiflow.supabase_http import supabase_urlopen as urlopen
 
 
-_COURSES = frozenset({"pl", "es", ITALIAN_PILOT_ID})
+_COURSES = frozenset({"pl", "es", ITALIAN_PILOT_ID, "en"})
 _LESSON_EVENTS = frozenset({"lesson_open", "audio_play", "lesson_complete"})
 _LESSON_SLUG = re.compile(r"[a-z0-9][a-z0-9-]{0,63}")
 

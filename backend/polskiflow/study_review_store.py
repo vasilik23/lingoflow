@@ -181,7 +181,6 @@ def _configured(access_token, user_id, language):
         and bool(user_id)
         and isinstance(language, str)
         and _LANGUAGE.fullmatch(language) is not None
-        and language.split("-", 1)[0] != "pl"
     )
 
 

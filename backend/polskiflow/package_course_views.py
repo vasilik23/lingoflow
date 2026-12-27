@@ -60,7 +60,7 @@ def _save_completion(request, course, activity_id):
         settings.STUDY_ACCOUNT_SYNC_ENABLED
     ) else None
     saved = row is not None and row.completed_on is not None and row.lesson_id == activity_id
-    if course.id == ITALIAN_PILOT_ID:
+    if course.id in {ITALIAN_PILOT_ID, ENGLISH_COURSE_ID}:
         from polskiflow.learning_funnel import observe_lesson_completion
 
         observe_lesson_completion(course.id, activity_id, acknowledged=saved)
@@ -431,8 +431,11 @@ def _web_topic_groups(course, state, locale, surface, open_topic):
 
 
 def package_surface(request, course, surface, *, pilot=False, selected=False):
+    from polskiflow.package_level import package_course_level
+
     rows = _rows(request, course)
     done = course.completed(rows or {}, web=True)
+    selected_course_level = package_course_level(request, course.id) if course.id in {"it-pilot", "en"} else ""
     next_id = course.next_id(done, web=True)
     state = [
         {"id": key, "title": course.title_for(key), "url": _lesson_url(course.id, key, pilot=pilot),
@@ -442,7 +445,11 @@ def package_surface(request, course, surface, *, pilot=False, selected=False):
     ]
     all_state = state
     completed_count, activity_count = len(done), len(state)
-    next_lesson = next((item for item in state if item["id"] == next_id), None)
+    level_next = (
+        next((item for item in state if item["level"] == selected_course_level and not item["completed"]), None)
+        if selected_course_level else None
+    )
+    next_lesson = level_next or next((item for item in state if item["id"] == next_id), None)
     if surface == "reading":
         state = [item for item in state if course.is_web_reading(item["id"])]
         for item in state:
@@ -527,8 +534,6 @@ def package_surface(request, course, surface, *, pilot=False, selected=False):
                 "done": sum(a["completed"] for a in level_acts),
                 "open": (level == preferred_level and not open_topic) or any(t["open"] for t in topics_in_level),
             })
-    from polskiflow.package_level import package_course_level
-    selected_course_level = package_course_level(request, course.id) if course.id in {"it-pilot", "en"} else ""
     display_level = selected_course_level or (next_lesson["level"] if next_lesson else course.level)
     level_items = [item for item in all_state if item["level"] == display_level]
     level_completed = sum(item["completed"] for item in level_items)
@@ -558,6 +563,7 @@ def package_surface(request, course, surface, *, pilot=False, selected=False):
     return render(request, "package_course.html", {
         "course": course, "surface": surface, "unavailable": rows is None,
         "display_level": display_level,
+        "selected_level": display_level,
         "level_groups": level_groups,
         **review, "streak": streak,
         "checkpoint_title": italian_checkpoint_title() if pilot and selected and surface == "practice" else "",

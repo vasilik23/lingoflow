@@ -1156,12 +1156,14 @@ def study_language_preferences(request: HttpRequest) -> HttpResponse:
     italian_start = request.GET.get("start") == "italian" and italian_pilot_allowed(request.supabase_user)
     context = study_mode.preference_context(request, web=True, selected=ITALIAN_PILOT_ID if italian_start else None)
     active_code = ITALIAN_PILOT_ID if italian_start else study_mode.active_web_code(request)
-    if active_code == "es":
-        selected_level = spanish_level_preference(request) or "A1"
-    elif active_code in {"it-pilot", "en"}:
-        selected_level = package_course_level(request, active_code)
-    else:
-        selected_level = load_profile_level(request.supabase_access_token, request.supabase_user.id) or "A1"
+    pl_level = load_profile_level(request.supabase_access_token, request.supabase_user.id) or "A1"
+    course_levels = {
+        "pl": pl_level,
+        "es": spanish_level_preference(request) or "A1",
+        "it-pilot": package_course_level(request, "it-pilot"),
+        "en": package_course_level(request, "en"),
+    }
+    selected_level = course_levels.get(active_code, "A1")
     status = 200
     if request.method == "POST":
         language = request.POST.get("study_language")
@@ -1217,6 +1219,8 @@ def study_language_preferences(request: HttpRequest) -> HttpResponse:
         "italian_first_start": italian_start,
         "profile_levels": PROFILE_LEVELS,
         "selected_course_level": selected_level,
+        "selected_level": selected_level,
+        "course_levels": course_levels,
     }, status=status))
 
 

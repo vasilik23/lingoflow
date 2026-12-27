@@ -11,10 +11,12 @@
   <header class="content-header">
     <div>
       <div class="privacy-title-row">
-        {% if not request.supabase_user %}
+        {% if request.supabase_user %}
+          <h2>{% translate "Приватность и данные" %}</h2>
+        {% else %}
           <a class="back-button" href="{% url 'register' %}" aria-label="{% translate 'Назад' %}">{% include 'components/icon.html' with name='back' %}</a>
+          <h1>{% translate "Приватность и данные" %}</h1>
         {% endif %}
-        <h1>{% translate "Приватность и данные" %}</h1>
       </div>
       <p class="muted">{% translate "Какие данные использует LingoFlow, зачем они нужны и чем ты можешь управлять." %}</p>
     </div>
@@ -48,20 +50,21 @@
 
   <section class="card reading-copy" aria-labelledby="privacy-inventory">
     <h2 id="privacy-inventory">{% translate "Что хранится на сервере" %}</h2>
-    <div style="overflow-x:auto;margin-bottom:1rem;">
-      <table style="width:100%;border-collapse:collapse;font-size:.9rem;">
+    <div class="privacy-table-wrap">
+      <table class="privacy-table">
+        <caption class="visually-hidden">{% translate "Что хранится на сервере" %}</caption>
         <thead>
           <tr>
-            <th style="text-align:left;padding:.4rem .5rem;border-bottom:1px solid var(--border);">{{ "Данные"|ui_text }}</th>
-            <th style="text-align:left;padding:.4rem .5rem;border-bottom:1px solid var(--border);">{{ "Хранение"|ui_text }}</th>
-            <th style="text-align:left;padding:.4rem .5rem;border-bottom:1px solid var(--border);">{{ "Удаление"|ui_text }}</th>
-            <th style="text-align:left;padding:.4rem .5rem;border-bottom:1px solid var(--border);">{{ "ИИ"|ui_text }}</th>
+            <th scope="col">{{ "Данные"|ui_text }}</th>
+            <th scope="col">{{ "Хранение"|ui_text }}</th>
+            <th scope="col">{{ "Удаление"|ui_text }}</th>
+            <th scope="col">{{ "ИИ"|ui_text }}</th>
           </tr>
         </thead>
         <tbody>
-          <tr><td style="padding:.4rem .5rem;border-bottom:1px solid var(--border);">{{ "Аккаунт и профиль"|ui_text }}</td><td style="padding:.4rem .5rem;border-bottom:1px solid var(--border);">Supabase</td><td style="padding:.4rem .5rem;border-bottom:1px solid var(--border);">{{ "С аккаунтом"|ui_text }}</td><td style="padding:.4rem .5rem;border-bottom:1px solid var(--border);">{{ "Нет"|ui_text }}</td></tr>
-          <tr><td style="padding:.4rem .5rem;border-bottom:1px solid var(--border);">{{ "Прогресс, словарь, ошибки"|ui_text }}</td><td style="padding:.4rem .5rem;border-bottom:1px solid var(--border);">Supabase</td><td style="padding:.4rem .5rem;border-bottom:1px solid var(--border);">{{ "Экспорт / с аккаунтом"|ui_text }}</td><td style="padding:.4rem .5rem;border-bottom:1px solid var(--border);">{{ "Нет"|ui_text }}</td></tr>
-          <tr><td style="padding:.4rem .5rem;border-bottom:1px solid var(--border);">{{ "Черновики и аудио ответа"|ui_text }}</td><td style="padding:.4rem .5rem;border-bottom:1px solid var(--border);">{{ "Браузер"|ui_text }}</td><td style="padding:.4rem .5rem;border-bottom:1px solid var(--border);">{{ "Сразу / очистка сайта"|ui_text }}</td><td style="padding:.4rem .5rem;border-bottom:1px solid var(--border);">{{ "Только по согласию"|ui_text }}</td></tr>
+          <tr><td>{{ "Аккаунт и профиль"|ui_text }}</td><td>Supabase</td><td>{{ "С аккаунтом"|ui_text }}</td><td>{{ "Нет"|ui_text }}</td></tr>
+          <tr><td>{{ "Прогресс, словарь, ошибки"|ui_text }}</td><td>Supabase</td><td>{{ "Экспорт / с аккаунтом"|ui_text }}</td><td>{{ "Нет"|ui_text }}</td></tr>
+          <tr><td>{{ "Черновики и аудио ответа"|ui_text }}</td><td>{{ "Браузер"|ui_text }}</td><td>{{ "Сразу / очистка сайта"|ui_text }}</td><td>{{ "Только по согласию"|ui_text }}</td></tr>
         </tbody>
       </table>
     </div>

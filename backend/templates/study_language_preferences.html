@@ -32,13 +32,16 @@
     <button type="submit">{% if italian_first_start %}{% translate "Начать занятия" %}{% else %}{{ study_choice.copy.save }}{% endif %}</button>
   </form>
 </div>
+{{ course_levels|json_script:"course-levels-data" }}
 <script>
   (function () {
     const langSelect = document.querySelector('select[name="study_language"]');
     const levelSelect = document.querySelector('#profile-course-level');
     const italianNote = document.querySelector('#italian-selection-scope');
+    const levelsNode = document.querySelector('#course-levels-data');
+    const courseLevels = levelsNode ? JSON.parse(levelsNode.textContent) : {};
     if (!langSelect || !levelSelect) return;
-    function sync() {
+    function sync(applySavedLevel) {
       const isPolish = langSelect.value === "pl";
       if (italianNote) {
         italianNote.hidden = langSelect.value !== "it-pilot";
@@ -47,12 +50,15 @@
         opt.hidden = !isPolish;
         opt.disabled = !isPolish;
       });
+      if (applySavedLevel && courseLevels[langSelect.value]) {
+        levelSelect.value = courseLevels[langSelect.value];
+      }
       if (!isPolish && (levelSelect.value === "C1" || levelSelect.value === "C2")) {
         levelSelect.value = "B2";
       }
     }
-    langSelect.addEventListener("change", sync);
-    sync();
+    langSelect.addEventListener("change", function () { sync(true); });
+    sync(false);
   }());
 </script>
 {% endblock %}

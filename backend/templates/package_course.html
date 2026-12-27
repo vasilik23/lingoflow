@@ -10,10 +10,10 @@
 {% block title %}{{ course.localized_title }} · LingoFlow{% endblock %}
 {% block toolbar_title %}{% if surface == 'reading' %}{{ block.super }}{% elif surface == 'progress' %}<h1>{% translate "Прогресс и история" %}</h1>{% else %}<h1>{% if surface == 'today' %}{% translate "Сегодня" %}{% elif surface == 'practice' %}{% translate "Практика" %}{% else %}{% translate "Курс" %}{% endif %}</h1>{% endif %}{% endblock %}
 {% block content %}
-{% if learning_funnel_enabled and pilot and not unavailable and request.method == 'GET' %}
+{% if learning_funnel_enabled and not unavailable and request.method == 'GET' %}{% if pilot or course.id == 'en' %}
   {% if surface == 'today' %}<span hidden data-learning-event="today_open" data-learning-language="{{ course.id }}"></span>
   {% elif lesson %}<span hidden data-learning-event="lesson_open" data-learning-language="{{ course.id }}" data-learning-lesson="{{ lesson.activity.activity_id }}" data-learning-skip-audio></span>{% endif %}
-{% endif %}
+{% endif %}{% endif %}
 {% if surface == "practice" and not lesson %}{% practice_tabs "skills" course.id %}{% endif %}
 {% if not lesson and topic_copy or not lesson and course.id == "en" %}
   {% if surface == "reading" %}{% course_learn_tabs course.id 'reading' %}
@@ -60,8 +60,8 @@
         {% if unavailable %}<p role="status" class="data-notice">{{ study_mode.copy.learn_progress_unavailable }}</p>{% endif %}
       </section>
     {% endif %}
+    {% if surface == "practice" %}{% include "partials/package/package_practice.html" %}{% endif %}
     {% if not unavailable %}
-      {% if surface == "practice" %}{% include "partials/package/package_practice.html" %}{% endif %}
       {% if surface == "reading" or surface == "learn" and not pilot %}
         <p class="muted study-progress-summary">{% if pilot %}{{ pilot.progress }}{% else %}{% translate "Готово" %}{% endif %}: {{ completed_count }} / {{ activity_count }}</p>
       {% endif %}
