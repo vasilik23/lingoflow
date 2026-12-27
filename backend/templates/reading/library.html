@@ -14,11 +14,6 @@
   </a>
   <section aria-labelledby="texts-title">
     <div class="section-heading"><div><h2 id="texts-title">{% translate "Учебные тексты" %} · {{ selected_reading_level|ui_text }}</h2></div></div>
-    <nav class="reading-level-tabs" aria-label="{% translate 'Уровень чтения' %}">
-      {% for lvl in reading_levels %}
-        <a class="reading-level-pill{% if lvl == selected_reading_level %} active{% endif %}" href="?level={{ lvl }}{% if from_practice %}&amp;from=practice{% endif %}#texts-title"{% if lvl == selected_reading_level %} aria-current="page"{% endif %}>{{ lvl }}</a>
-      {% endfor %}
-    </nav>
     <div class="reading-filter-controls">
       <details class="reading-filter-disclosure">
         <summary class="compact-button secondary">
