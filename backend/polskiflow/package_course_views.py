@@ -487,6 +487,19 @@ def package_surface(request, course, surface, *, pilot=False, selected=False):
         has_next = len(state) > start_idx + page_size
         state = state[start_idx:start_idx + page_size]
     locale = (get_language() or "ru").split("-", 1)[0].lower()
+    if pilot and selected and surface in {"learn", "reading", "practice"} and selected_course_level in course.web_levels:
+        open_topic = request.GET.get("topic")
+        it_levels = [selected_course_level]
+        if open_topic:
+            for topic in _web_topics(course):
+                if topic["id"] == open_topic:
+                    for entry in topic["activities"]:
+                        act = course.activities.get(entry["activity_id"])
+                        if act and act["level"] not in it_levels:
+                            it_levels.append(act["level"])
+                    break
+        state = [item for item in state if item["level"] in it_levels]
+        completed_count, activity_count = sum(item["completed"] for item in state), len(state)
     topic_groups = _web_topic_groups(course, state, locale, surface, request.GET.get("topic")) if (
         pilot and selected and surface in {"learn", "reading", "practice"} and rows is not None
     ) else []

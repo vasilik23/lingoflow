@@ -1,10 +1,5 @@
 {% load i18n %}
 <section class="card study-today-card today-focus-card">
-  {% if pilot %}
-    <p class="eyebrow">{{ pilot.badge }}</p>
-    {% if study_mode.selected.code != course.id %}<h2>{{ pilot.title }}</h2>{% endif %}
-    <p class="muted">{{ pilot.note }}</p>
-  {% endif %}
   {% if unavailable %}
     <p role="status" class="data-notice">{{ study_mode.copy.learn_progress_unavailable }}</p>
     {% url 'learn-hub' as destination %}

@@ -48,24 +48,13 @@
       {% if pilot and completed_count %}{% firstof pilot.resume as resume_action %}{% elif pilot %}{% firstof pilot.start as resume_action %}{% else %}{% firstof study_mode.copy.start as resume_action %}{% endif %}
       {% include "partials/course_resume_card.html" with heading_id="italian-learn-next-title" lesson_title=next_lesson.title qualifier=display_level|default:course.level action=resume_action destination=next_lesson.url only %}
     {% endif %}
-    {% if unavailable or surface == "learn" and pilot %}
+    {% if unavailable %}
       <section class="card lesson-workspace">
-        <p class="eyebrow">{% if pilot %}{{ pilot.badge }}{% else %}{{ course.localized_title }} · {{ display_level|default:course.level }}{% endif %}</p>
-        {% if pilot and surface != "practice" and surface != "reading" %}
-          <h2>{{ pilot.title }}</h2>
-          <p class="muted">{{ pilot.note }}</p>
-        {% endif %}
-        {% if not unavailable and surface != "practice" and surface != "reading" %}
-          <p>{{ pilot.progress }}: {{ completed_count }} / {{ activity_count }}</p>
-        {% endif %}
-        {% if unavailable %}<p role="status" class="data-notice">{{ study_mode.copy.learn_progress_unavailable }}</p>{% endif %}
+        <p role="status" class="data-notice">{{ study_mode.copy.learn_progress_unavailable }}</p>
       </section>
     {% endif %}
     {% if surface == "practice" %}{% include "partials/package/package_practice.html" %}{% endif %}
     {% if not unavailable %}
-      {% if surface == "reading" or surface == "learn" and not pilot %}
-        <p class="muted study-progress-summary">{% if pilot %}{{ pilot.progress }}{% else %}{% translate "Готово" %}{% endif %}: {{ completed_count }} / {{ activity_count }}</p>
-      {% endif %}
       {% include "partials/package/package_topics.html" %}
     {% endif %}
   {% endif %}
