@@ -90,11 +90,15 @@
         </summary>
         <div class="topic-lessons">
           {% if not catalog_filters_active %}
-            {% if topic.journey %}
-              <a class="topic-action" href="{% url 'topic-journey' topic.id %}">{% translate "Продолжить" %} <span aria-hidden="true">→</span></a>
-            {% elif topic.next_lesson %}
-              <a class="topic-action" href="{% url 'lesson' topic.next_lesson.id %}">{% translate "Продолжить" %} <span aria-hidden="true">→</span></a>
-            {% else %}
+            {% if not course_resume or topic.id != active_topic_id %}
+              {% if topic.journey %}
+                <a class="topic-action" href="{% url 'topic-journey' topic.id %}">{% translate "Продолжить" %} <span aria-hidden="true">→</span></a>
+              {% elif topic.next_lesson %}
+                <a class="topic-action" href="{% url 'lesson' topic.next_lesson.id %}">{% translate "Продолжить" %} <span aria-hidden="true">→</span></a>
+              {% else %}
+                <p class="topic-complete-status"><span aria-hidden="true">✓</span> {% translate "Все уроки пройдены" %}</p>
+              {% endif %}
+            {% elif not topic.journey and not topic.next_lesson %}
               <p class="topic-complete-status"><span aria-hidden="true">✓</span> {% translate "Все уроки пройдены" %}</p>
             {% endif %}
           {% endif %}

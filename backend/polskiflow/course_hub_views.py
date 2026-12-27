@@ -64,6 +64,7 @@ def b1_exam_prep(request: HttpRequest) -> HttpResponse:
         request,
         "b1_exam_prep.html",
         {
+            "selected_level": "B1",
             "exam_prep": build_b1_exam_prep(auth_views.timezone.localdate(), module_results),
             "b1_mode": request.GET.get("mode") if request.GET.get("mode") in {"today", "skill"} else "",
             "open_results": request.GET.get("results") == "1",

@@ -8,7 +8,7 @@
   {% translate "Что хочешь найти?" as page_title %}
   {% include "partials/practice_screen_header.html" with title=page_title title_id="search-title" eyebrow=search_course_name icon="search" back_url=home_url back_label=home_label only %}
   <section class="search-hero" aria-labelledby="search-title">
-    <p class="muted" id="search-scope">{% if search_scope %}{{ search_scope }}{% else %}{% translate "Ищем по названиям и описаниям тем, уроков и текстов." %}{% endif %}</p>
+    <p class="muted" id="search-scope">{% if search_scope %}{{ search_scope }}{% else %}{% translate "Ищем по названиям и описаниям тем, уроков, текстов и слов." %}{% endif %}</p>
     <form class="global-search-form" method="get" role="search">
       <label class="visually-hidden" for="global-search-query">{% translate "Поиск по приложению" %}</label>
       <span aria-hidden="true">{% include "components/icon.html" with name="search" %}</span>
