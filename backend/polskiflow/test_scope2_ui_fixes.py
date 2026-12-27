@@ -52,6 +52,17 @@ class Scope2CssFixesTests(SimpleTestCase):
             r"\.practice-section-nav\[data-course-practice-nav\]\s*\{[^}]*width:\s*100%;\s*max-width:\s*none;",
         )
 
+    def test_reader_word_selected_state_keeps_high_contrast_without_action_hover_override(self):
+        self.assertRegex(
+            self.css,
+            r"\.reader-word:hover,\s*\.reader-word\.selected,\s*\.reader-word\[aria-pressed=\"true\"\]\s*\{[^}]*background:\s*var\(--primary-soft\);\s*color:\s*var\(--text\);",
+        )
+        self.assertIn("button:not(.reader-word)", self.css)
+        for dark in (False, True):
+            tokens = palette(dark)
+            with self.subTest(dark=dark):
+                self.assertGreaterEqual(contrast(tokens["--text"], tokens["--primary-soft"]), 4.5)
+
     def test_grids_avoid_orphan_trailing_columns(self):
         self.assertRegex(
             self.css,

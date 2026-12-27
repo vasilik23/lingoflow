@@ -35,12 +35,18 @@ def course_skills(request: HttpRequest) -> HttpResponse:
             continue
         result = latest.get(grammar_lesson["id"])
         if result and result.get("cards_total"):
-            percent = round(result["cards_known"] / result["cards_total"] * 100)
+            known = int(result["cards_known"])
+            total = int(result["cards_total"])
+            percent = round(known / total * 100)
             attempted = True
         elif grammar_lesson["id"] in dashboard.all_completed_lesson_ids:
+            known = 0
+            total = 0
             percent = 100
             attempted = True
         else:
+            known = 0
+            total = 0
             percent = 0
             attempted = False
         skills.append({
@@ -48,6 +54,8 @@ def course_skills(request: HttpRequest) -> HttpResponse:
             "title": topic["title"],
             "minutes": grammar_lesson.get("minutes", 5),
             "percent": percent,
+            "known": known,
+            "total": total,
             "attempted": attempted,
             "href": reverse("lesson", args=[grammar_lesson["id"]]),
         })
@@ -60,13 +68,26 @@ def course_skills(request: HttpRequest) -> HttpResponse:
     )
     from django.utils.translation import get_language
     ui_lang = (get_language() or "ru").split("-", 1)[0].lower()
+    weakest_is_weak = bool(weakest_skill and weakest_skill["attempted"] and weakest_skill["percent"] < 70)
     weakest_reason = ""
     if weakest_skill:
         if weakest_skill["attempted"]:
-            weakest_reason = {
-                "en": f"Accuracy {weakest_skill['percent']}% at {selected_level}",
-                "pl": f"Trafność {weakest_skill['percent']}% na poziomie {selected_level}",
-            }.get(ui_lang, f"Точность {weakest_skill['percent']}% в уровне {selected_level}")
+            sample_total = weakest_skill["total"]
+            sample_known = weakest_skill["known"]
+            if sample_total:
+                prelim_suffix = {
+                    "en": " · preliminary",
+                    "pl": " · wstępnie",
+                }.get(ui_lang, " · предварительно") if sample_total < 10 else ""
+                weakest_reason = {
+                    "en": f"Accuracy {weakest_skill['percent']}% ({sample_known}/{sample_total} answers, 30d{prelim_suffix}) at {selected_level}",
+                    "pl": f"Trafność {weakest_skill['percent']}% ({sample_known}/{sample_total} odp., 30 dni{prelim_suffix}) na poziomie {selected_level}",
+                }.get(ui_lang, f"Точность {weakest_skill['percent']}% ({sample_known} из {sample_total} отв., 30 дн.{prelim_suffix}) в уровне {selected_level}")
+            else:
+                weakest_reason = {
+                    "en": f"Accuracy {weakest_skill['percent']}% at {selected_level}",
+                    "pl": f"Trafność {weakest_skill['percent']}% na poziomie {selected_level}",
+                }.get(ui_lang, f"Точность {weakest_skill['percent']}% в уровне {selected_level}")
         else:
             weakest_reason = {
                 "en": f"No data at {selected_level} yet — start with this skill",
@@ -79,6 +100,7 @@ def course_skills(request: HttpRequest) -> HttpResponse:
             "selected_level": selected_level,
             "skills": skills,
             "weakest_skill": weakest_skill,
+            "weakest_is_weak": weakest_is_weak,
             "weakest_reason": weakest_reason,
         },
     )

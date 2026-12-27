@@ -1,5 +1,5 @@
 {% extends "server_translated_base.html" %}
-{% load i18n static %}
+{% load i18n static ui %}
 {% block title %}{% translate "Грамматика" %} · LingoFlow{% endblock %}
 {% block body_class %}exercise-screen{% if study_lang == "es" %} exercise-screen-es{% endif %}{% endblock %}
 {% block content %}
@@ -18,7 +18,7 @@
       <ol class="diagnostic-review-list">
         {% for item in results %}
           <li>
-            <strong>{{ item.tag }} · <span lang="{{ lang_attr }}">{{ item.sentence }}</span></strong>
+            <strong>{{ item.tag|ui_text }} · <span lang="{{ lang_attr }}">{{ item.sentence }}</span></strong>
             <p class="{% if item.is_correct %}save-success{% else %}data-notice{% endif %}">
               {% if item.is_correct %}✓ <span lang="{{ lang_attr }}">{{ item.correct_text }}</span>{% else %}✗ <span lang="{{ lang_attr }}">{{ item.chosen_text }}</span> → <span lang="{{ lang_attr }}">{{ item.correct_text }}</span>{% endif %}
             </p>
@@ -33,7 +33,7 @@
       {% for q in questions %}
         <input type="hidden" name="question_ids" value="{{ q.id }}">
         <fieldset class="diagnostic-question" aria-describedby="grammar-{{ q.id }}-sentence">
-          <legend>{{ forloop.counter }}. <span class="pill">{{ q.tag }}</span></legend>
+          <legend>{{ forloop.counter }}. <span class="pill">{{ q.tag|ui_text }}</span></legend>
           <p id="grammar-{{ q.id }}-sentence" class="diagnostic-sentence" lang="{{ lang_attr }}">{{ q.sentence }}</p>
           <div class="diagnostic-options">
             {% for idx, opt in q.options %}

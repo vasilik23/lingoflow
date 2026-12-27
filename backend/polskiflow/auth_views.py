@@ -652,9 +652,17 @@ def study_language_preferences(request: HttpRequest) -> HttpResponse:
     from polskiflow.package_level import PACKAGE_COURSE_LEVELS, package_course_level, set_package_course_level
     from polskiflow.spanish_level import set_spanish_level_receipt, spanish_level_preference
 
-    italian_start = request.GET.get("start") == "italian" and italian_pilot_allowed(request.supabase_user)
-    context = study_mode.preference_context(request, web=True, selected=ITALIAN_PILOT_ID if italian_start else None)
-    active_code = ITALIAN_PILOT_ID if italian_start else study_mode.active_web_code(request)
+    start_param = (request.GET.get("start") or "").strip().lower()
+    requested_start = None
+    if start_param == "italian" and italian_pilot_allowed(request.supabase_user):
+        requested_start = ITALIAN_PILOT_ID
+    elif start_param == "english":
+        requested_start = "en"
+    elif start_param == "spanish":
+        requested_start = "es"
+    italian_start = requested_start == ITALIAN_PILOT_ID
+    context = study_mode.preference_context(request, web=True, selected=requested_start)
+    active_code = requested_start or study_mode.active_web_code(request)
     pl_level = load_profile_level(request.supabase_access_token, request.supabase_user.id) or "A1"
     course_levels = {
         "pl": pl_level,
