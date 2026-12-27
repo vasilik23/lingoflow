@@ -1,149 +1,98 @@
+from importlib import import_module
+
+from django.contrib import admin
 from django.http import JsonResponse
 from django.urls import path
-from polskiflow.browser_reminders import browser_reminder
-from polskiflow.course_skills_views import course_skills
-from polskiflow.topic_journey_views import topic_journey
-from django.contrib import admin
-
-from polskiflow.api_views import catalog_v1, learner_account_v1, learner_achievements_v1, learner_bootstrap_v1, learner_data_export_v1, learner_feedback_v1, learner_history_v1, learner_latest_lesson_draft_v1, learner_lesson_draft_v1, learner_profile_v1, learner_practice_preferences_v1, learner_progress_v1, learner_reading_bookmark_v1, learner_reading_bookmarks_v1, learner_reminder_preferences_v1, learner_sm2_review_v1, learner_sm2_v1, learner_today_v1, lesson_results_session_v1, lesson_results_v1, native_diagnostic_evaluate_v1, native_diagnostic_v1, native_dictionary_word_v1, native_interaction_answer_v1, native_interaction_v1, native_lesson_answer_v1, native_lesson_v1, native_listening_answer_v1, native_listening_v1, native_reading_detail_v1, native_reading_dictionary_v1, native_reading_library_v1, native_writing_check_v1, native_writing_v1, news_v1, openapi_v1
-from polskiflow.course_checkpoint_api import course_checkpoint_v1, course_checkpoints_v1
-from polskiflow.course_dialogue_api import course_dialogue_v1
-from polskiflow.course_listening_api import course_listening_v1, course_listening_answer_v1
-from polskiflow.course_history_api import course_history_v1
-from polskiflow.course_progress_api import course_progress_v1, course_spanish_review_v1
-from polskiflow.course_reading_api import course_reading_v1
-from polskiflow.word_deck_views import word_deck, word_decks
-from polskiflow.word_listen import word_listen
-from polskiflow.package_course_views import (
-    english_reading, italian_pilot_activity, italian_pilot_home, italian_pilot_reading, package_activity_api, package_lesson,
-)
-from polskiflow.package_diagnostic import english_diagnostic, italian_diagnostic
-from polskiflow.italian_checkpoint import italian_checkpoint
-from polskiflow.italian_review_views import italian_phrase_review, italian_phrase_save
-from polskiflow.lesson_continuation_api import course_lesson_continuation_v1
-from polskiflow.spanish_api_views import study_es_interactive_complete_v1, study_es_interactive_v1, study_es_lesson_action_v1, study_es_lesson_v1, study_es_overview_v1
-from polskiflow.learning_funnel import observe as observe_learning_funnel
-from polskiflow.account_views import account_delete, account_security
-from polskiflow.auth import require_supabase_user
-from polskiflow.auth_views import b1_exam_prep, course, daily_tasks, forgot_password, home, listening_practice, login_view, logout_view, onboarding, practice_hub, privacy, profile, profile_data_export, register_view, resend_confirmation, reset_password, sources, writing_practice
-from polskiflow.diagnostic_views import diagnostic
-from polskiflow.auth_views import learn_hub, study_language_preferences, study_languages
-from polskiflow.placement_views import placement_check
-from polskiflow.public_views import (
-    english_guest_demo,
-    italian_guest_demo,
-    pricing_view,
-    public_about,
-    public_demo,
-    robots_txt,
-    set_interface_language,
-    sitemap_xml,
-    terms_view,
-)
-from polskiflow.billing import billing_checkout_view, billing_webhook_view
-from polskiflow.practice_drills import practice_pairs_view, practice_shadowing_view
-from polskiflow.grammar_drills import practice_grammar_view
-from polskiflow.order_drills import practice_order_view
-from polskiflow.translate_drills import practice_translate_view
-from polskiflow.error_drills import practice_error_view
-from polskiflow.spanish_interactive import spanish_interactive_complete, spanish_interactive_practice
-from polskiflow.spanish_mistakes import spanish_mistakes_view
-from polskiflow.spanish_pilot import spanish_cafe_pilot, spanish_guest_demo, spanish_vocab_review, spanish_vocab_toggle
-from polskiflow.spanish_diagnostic import spanish_diagnostic
-from polskiflow.spanish_reading import spanish_reading_detail, spanish_reading_library
-from polskiflow.spanish_reading_vocab import review_reading_vocab, save_reading_vocab
-from polskiflow.unit_checkpoints import unit_checkpoint
-from polskiflow.feedback_views import feedback, help_center, retired_beta
-from polskiflow.ai_speaking_views import ai_speech_transcribe, ai_speech_review
-from polskiflow.ai_writing_views import ai_writing_review
-from polskiflow.b1_writing_views import exam_writing, writing_history_save
-from polskiflow.history_views import learning_history
-from polskiflow.lesson_views import lesson, lesson_note, lesson_step
-from polskiflow.interaction_views import interaction_practice
-from polskiflow.learning_space_views import learning_space
-from polskiflow.operational_views import health, readiness
-from polskiflow.pwa_views import offline_shell, service_worker, web_app_manifest
-from polskiflow.reading_views import (
-    add_dictionary_word,
-    dictionary,
-    dictionary_practice,
-    dictionary_practice_step,
-    news_library,
-    reader,
-    reading_library,
-    toggle_reading_bookmark,
-    remove_dictionary_word,
-)
-from polskiflow.search_views import global_search
-from polskiflow.saved_views import saved_learning, toggle_lesson_bookmark
-from polskiflow.mistake_views import mistake_notebook, mistake_practice
-from polskiflow.note_views import delete_lesson_note, lesson_notes
-from polskiflow.collection_views import add_material_to_collection, collection_action, collections, create_collection_view, remove_collection_item
-from polskiflow.b1_mock_views import b1_exam_simulation, b1_weekly_mock
-from polskiflow.b1_run_views import b1_training_run
 
 
-@require_supabase_user
+def _lazy(module_path: str, attr_name: str, *, csrf_exempt: bool = False):
+    """Defer importing heavy view/data modules until the route is actually requested."""
+    cached = None
+
+    def _view(request, *args, **kwargs):
+        nonlocal cached
+        if cached is None:
+            cached = getattr(import_module(module_path), attr_name)
+        return cached(request, *args, **kwargs)
+
+    _view.__name__ = attr_name
+    _view.__qualname__ = f"{module_path}.{attr_name}"
+    if csrf_exempt:
+        _view.csrf_exempt = True
+    return _view
+
+
 def current_user(request):
-    return JsonResponse(
-        {"id": request.supabase_user.id, "email": request.supabase_user.email}
-    )
+    from polskiflow.auth import require_supabase_user
 
+    @require_supabase_user
+    def _inner(req):
+        return JsonResponse(
+            {"id": req.supabase_user.id, "email": req.supabase_user.email}
+        )
+
+    return _inner(request)
+
+
+spanish_cafe_pilot = _lazy("polskiflow.spanish_pilot", "spanish_cafe_pilot")
+spanish_interactive_practice = _lazy("polskiflow.spanish_interactive", "spanish_interactive_practice")
+profile = _lazy("polskiflow.auth_views", "profile")
+native_lesson_answer_v1 = _lazy("polskiflow.api_views", "native_lesson_answer_v1", csrf_exempt=True)
 
 urlpatterns = [
-    path("learn/", learn_hub, name="learn-hub"),
-    path("learn/courses/<slug:course_id>/<slug:activity_id>/", package_lesson, name="package-course-lesson"),
-    path("learn/italian-pilot/", italian_pilot_home, name="italian-pilot-home"),
-    path("learn/it/reading/", italian_pilot_reading, name="italian-pilot-reading"),
-    path("learn/it/diagnostic/", italian_diagnostic, name="italian-diagnostic"),
-    path("learn/en/reading/", english_reading, name="english-reading"),
-    path("learn/en/diagnostic/", english_diagnostic, name="english-diagnostic"),
-    path("learn/italian-pilot/<slug:activity_id>/", italian_pilot_activity, name="italian-pilot-activity"),
-    path("learn/languages/", study_languages, name="study-languages"),
-    path("language/", set_interface_language, name="set-language"),
+    path("learn/", _lazy("polskiflow.auth_views", "learn_hub"), name="learn-hub"),
+    path("learn/courses/<slug:course_id>/<slug:activity_id>/", _lazy("polskiflow.package_course_views", "package_lesson"), name="package-course-lesson"),
+    path("learn/italian-pilot/", _lazy("polskiflow.package_course_views", "italian_pilot_home"), name="italian-pilot-home"),
+    path("learn/it/reading/", _lazy("polskiflow.package_course_views", "italian_pilot_reading"), name="italian-pilot-reading"),
+    path("learn/it/diagnostic/", _lazy("polskiflow.package_diagnostic", "italian_diagnostic"), name="italian-diagnostic"),
+    path("learn/en/reading/", _lazy("polskiflow.package_course_views", "english_reading"), name="english-reading"),
+    path("learn/en/diagnostic/", _lazy("polskiflow.package_diagnostic", "english_diagnostic"), name="english-diagnostic"),
+    path("learn/italian-pilot/<slug:activity_id>/", _lazy("polskiflow.package_course_views", "italian_pilot_activity"), name="italian-pilot-activity"),
+    path("learn/languages/", _lazy("polskiflow.auth_views", "study_languages"), name="study-languages"),
+    path("language/", _lazy("polskiflow.public_views", "set_interface_language"), name="set-language"),
     path("admin/", admin.site.urls),
-    path("manifest.webmanifest", web_app_manifest, name="web-app-manifest"),
-    path("service-worker.js", service_worker, name="service-worker"),
-    path("offline/", offline_shell, name="offline-shell"),
-    path("", home, name="home"),
-    path("tasks/", daily_tasks, name="daily-tasks"),
-    path("course/", course, name="course"),
-    path("course/skills/", course_skills, name="course-skills"),
-    path("course/topic/<slug:topic_id>/", topic_journey, name="topic-journey"),
-    path("practice/pairs/", practice_pairs_view, name="practice-pairs"),
-    path("practice/shadowing/", practice_shadowing_view, name="practice-shadowing"),
-    path("practice/grammar/", practice_grammar_view, name="practice-grammar"),
-    path("practice/order/", practice_order_view, name="practice-order"),
-    path("practice/translate/", practice_translate_view, name="practice-translate"),
-    path("practice/errors/", practice_error_view, name="practice-errors"),
-    path("practice/es/mistakes/", spanish_mistakes_view, name="spanish-mistakes"),
+    path("manifest.webmanifest", _lazy("polskiflow.pwa_views", "web_app_manifest"), name="web-app-manifest"),
+    path("service-worker.js", _lazy("polskiflow.pwa_views", "service_worker"), name="service-worker"),
+    path("offline/", _lazy("polskiflow.pwa_views", "offline_shell"), name="offline-shell"),
+    path("", _lazy("polskiflow.auth_views", "home"), name="home"),
+    path("tasks/", _lazy("polskiflow.auth_views", "daily_tasks"), name="daily-tasks"),
+    path("course/", _lazy("polskiflow.auth_views", "course"), name="course"),
+    path("course/skills/", _lazy("polskiflow.course_skills_views", "course_skills"), name="course-skills"),
+    path("course/topic/<slug:topic_id>/", _lazy("polskiflow.topic_journey_views", "topic_journey"), name="topic-journey"),
+    path("practice/pairs/", _lazy("polskiflow.practice_drills", "practice_pairs_view"), name="practice-pairs"),
+    path("practice/shadowing/", _lazy("polskiflow.practice_drills", "practice_shadowing_view"), name="practice-shadowing"),
+    path("practice/grammar/", _lazy("polskiflow.grammar_drills", "practice_grammar_view"), name="practice-grammar"),
+    path("practice/order/", _lazy("polskiflow.order_drills", "practice_order_view"), name="practice-order"),
+    path("practice/translate/", _lazy("polskiflow.translate_drills", "practice_translate_view"), name="practice-translate"),
+    path("practice/errors/", _lazy("polskiflow.error_drills", "practice_error_view"), name="practice-errors"),
+    path("practice/es/mistakes/", _lazy("polskiflow.spanish_mistakes", "spanish_mistakes_view"), name="spanish-mistakes"),
     path("practice/es/interactive/<slug:lesson_id>/", spanish_interactive_practice, name="spanish-interactive-practice"),
     path("practice/es/interactive/<slug:lesson_id>/<slug:kind>/", spanish_interactive_practice, name="spanish-interactive-practice-kind"),
-    path("practice/es/interactive/<slug:lesson_id>/<slug:kind>/complete/", spanish_interactive_complete, name="spanish-interactive-complete"),
-    path("practice/words/", word_decks, name="word-decks"),
-    path("practice/words/<slug:course_id>/<slug:level>/<slug:topic>/", word_deck, name="word-deck"),
-    path("practice/words/<slug:course_id>/<slug:level>/<slug:topic>/listen/", word_listen, name="word-listen"),
-    path("practice/it/topic-check/", italian_checkpoint, name="italian-topic-check"),
-    path("practice/it/review/", italian_phrase_review, name="italian-phrase-review"),
-    path("practice/it/review/save/<slug:activity_id>/", italian_phrase_save, name="italian-phrase-save"),
-    path("practice/es/vocab/<slug:lesson_id>/<int:index>/", spanish_vocab_review, name="spanish-vocab-review"),
-    path("practice/es/vocab/<slug:lesson_id>/<int:index>/toggle/", spanish_vocab_toggle, name="spanish-vocab-toggle"),
-    path("practice/", practice_hub, name="practice-hub"),
-    path("exam/b1/run/", b1_training_run, name="b1-training-run"),
-    path("exam/b1/", b1_exam_prep, name="b1-exam-prep"),
-    path("exam/b1/mock/", b1_weekly_mock, name="b1-weekly-mock"),
-    path("exam/b1/simulation/", b1_exam_simulation, name="b1-exam-simulation"),
-    path("my-learning/", learning_space, name="learning-space"),
-    path("welcome/", onboarding, name="onboarding"),
-    path("welcome/check/", placement_check, name="placement-check"),
-    path("start/", public_about, name="public-intro"),
-    path("robots.txt", robots_txt, name="robots-txt"),
-    path("sitemap.xml", sitemap_xml, name="sitemap-xml"),
-    path("terms/", terms_view, name="terms"),
-    path("pricing/", pricing_view, name="pricing"),
-    path("billing/checkout/", billing_checkout_view, name="billing-checkout"),
-    path("billing/webhook/stripe/", billing_webhook_view, name="billing-webhook-stripe"),
-    path("demo/", public_demo, name="public-demo"),
+    path("practice/es/interactive/<slug:lesson_id>/<slug:kind>/complete/", _lazy("polskiflow.spanish_interactive", "spanish_interactive_complete"), name="spanish-interactive-complete"),
+    path("practice/words/", _lazy("polskiflow.word_deck_views", "word_decks"), name="word-decks"),
+    path("practice/words/<slug:course_id>/<slug:level>/<slug:topic>/", _lazy("polskiflow.word_deck_views", "word_deck"), name="word-deck"),
+    path("practice/words/<slug:course_id>/<slug:level>/<slug:topic>/listen/", _lazy("polskiflow.word_listen", "word_listen"), name="word-listen"),
+    path("practice/it/topic-check/", _lazy("polskiflow.italian_checkpoint", "italian_checkpoint"), name="italian-topic-check"),
+    path("practice/it/review/", _lazy("polskiflow.italian_review_views", "italian_phrase_review"), name="italian-phrase-review"),
+    path("practice/it/review/save/<slug:activity_id>/", _lazy("polskiflow.italian_review_views", "italian_phrase_save"), name="italian-phrase-save"),
+    path("practice/es/vocab/<slug:lesson_id>/<int:index>/", _lazy("polskiflow.spanish_pilot", "spanish_vocab_review"), name="spanish-vocab-review"),
+    path("practice/es/vocab/<slug:lesson_id>/<int:index>/toggle/", _lazy("polskiflow.spanish_pilot", "spanish_vocab_toggle"), name="spanish-vocab-toggle"),
+    path("practice/", _lazy("polskiflow.auth_views", "practice_hub"), name="practice-hub"),
+    path("exam/b1/run/", _lazy("polskiflow.b1_run_views", "b1_training_run"), name="b1-training-run"),
+    path("exam/b1/", _lazy("polskiflow.auth_views", "b1_exam_prep"), name="b1-exam-prep"),
+    path("exam/b1/mock/", _lazy("polskiflow.b1_mock_views", "b1_weekly_mock"), name="b1-weekly-mock"),
+    path("exam/b1/simulation/", _lazy("polskiflow.b1_mock_views", "b1_exam_simulation"), name="b1-exam-simulation"),
+    path("my-learning/", _lazy("polskiflow.learning_space_views", "learning_space"), name="learning-space"),
+    path("welcome/", _lazy("polskiflow.auth_views", "onboarding"), name="onboarding"),
+    path("welcome/check/", _lazy("polskiflow.placement_views", "placement_check"), name="placement-check"),
+    path("start/", _lazy("polskiflow.public_views", "public_about"), name="public-intro"),
+    path("robots.txt", _lazy("polskiflow.public_views", "robots_txt"), name="robots-txt"),
+    path("sitemap.xml", _lazy("polskiflow.public_views", "sitemap_xml"), name="sitemap-xml"),
+    path("terms/", _lazy("polskiflow.public_views", "terms_view"), name="terms"),
+    path("pricing/", _lazy("polskiflow.public_views", "pricing_view"), name="pricing"),
+    path("billing/checkout/", _lazy("polskiflow.billing", "billing_checkout_view"), name="billing-checkout"),
+    path("billing/webhook/stripe/", _lazy("polskiflow.billing", "billing_webhook_view", csrf_exempt=True), name="billing-webhook-stripe"),
+    path("demo/", _lazy("polskiflow.public_views", "public_demo"), name="public-demo"),
     path("pilot/es/a1/cafe/", spanish_cafe_pilot, name="spanish-cafe-pilot"),
     path("pilot/es/a1/introductions/", spanish_cafe_pilot, {"lesson_id": "introductions"}, name="spanish-introductions-pilot"),
     path("pilot/es/a1/directions/", spanish_cafe_pilot, {"lesson_id": "directions"}, name="spanish-directions-pilot"),
@@ -187,122 +136,122 @@ urlpatterns = [
     path("learn/es/b2/urban-mobility/", spanish_cafe_pilot, {"lesson_id": "b2-urban-mobility"}, name="spanish-b2-urban-mobility"),
     path("learn/es/b2/consumer-rights/", spanish_cafe_pilot, {"lesson_id": "b2-consumer-rights"}, name="spanish-b2-consumer-rights"),
     path("learn/es/b2/career-feedback/", spanish_cafe_pilot, {"lesson_id": "b2-career-feedback"}, name="spanish-b2-career-feedback"),
-    path("learn/checkpoint/<slug:language>/<slug:level>/<slug:unit_id>/", unit_checkpoint, name="unit-checkpoint"),
-    path("learn/es/reading/", spanish_reading_library, name="spanish-reading-library"),
-    path("learn/es/reading/<slug:reading_id>/vocab/<int:index>/", save_reading_vocab, name="spanish-reading-vocab-save"),
-    path("practice/es/reading-vocab/<slug:reading_id>/<int:index>/", review_reading_vocab, name="spanish-reading-vocab-review"),
-    path("learn/es/reading/<slug:reading_id>/", spanish_reading_detail, name="spanish-reading-detail"),
-    path("learn/es/diagnostic/", spanish_diagnostic, name="spanish-diagnostic"),
-    path("demo/en/", english_guest_demo, name="english-guest-demo"),
-    path("demo/it/", italian_guest_demo, name="italian-guest-demo"),
-    path("demo/es/", spanish_guest_demo, name="spanish-guest-demo"),
-    path("search/", global_search, name="global-search"),
-    path("saved/", saved_learning, name="saved-learning"),
-    path("mistakes/", mistake_notebook, name="mistake-notebook"),
-    path("mistakes/practice/", mistake_practice, name="mistake-practice"),
-    path("notes/", lesson_notes, name="lesson-notes"),
-    path("notes/<slug:lesson_id>/delete/", delete_lesson_note, name="delete-lesson-note"),
-    path("collections/", collections, name="collections"),
-    path("collections/create/", create_collection_view, name="create-collection"),
-    path("collections/<uuid:collection_id>/", collection_action, name="collection-action"),
-    path("collections/items/<uuid:item_id>/remove/", remove_collection_item, name="remove-collection-item"),
-    path("collections/add/<str:content_type>/<slug:content_id>/", add_material_to_collection, name="add-material-to-collection"),
-    path("diagnostic/", diagnostic, name="diagnostic"),
+    path("learn/checkpoint/<slug:language>/<slug:level>/<slug:unit_id>/", _lazy("polskiflow.unit_checkpoints", "unit_checkpoint"), name="unit-checkpoint"),
+    path("learn/es/reading/", _lazy("polskiflow.spanish_reading", "spanish_reading_library"), name="spanish-reading-library"),
+    path("learn/es/reading/<slug:reading_id>/vocab/<int:index>/", _lazy("polskiflow.spanish_reading_vocab", "save_reading_vocab"), name="spanish-reading-vocab-save"),
+    path("practice/es/reading-vocab/<slug:reading_id>/<int:index>/", _lazy("polskiflow.spanish_reading_vocab", "review_reading_vocab"), name="spanish-reading-vocab-review"),
+    path("learn/es/reading/<slug:reading_id>/", _lazy("polskiflow.spanish_reading", "spanish_reading_detail"), name="spanish-reading-detail"),
+    path("learn/es/diagnostic/", _lazy("polskiflow.spanish_diagnostic", "spanish_diagnostic"), name="spanish-diagnostic"),
+    path("demo/en/", _lazy("polskiflow.public_views", "english_guest_demo"), name="english-guest-demo"),
+    path("demo/it/", _lazy("polskiflow.public_views", "italian_guest_demo"), name="italian-guest-demo"),
+    path("demo/es/", _lazy("polskiflow.spanish_pilot", "spanish_guest_demo"), name="spanish-guest-demo"),
+    path("search/", _lazy("polskiflow.search_views", "global_search"), name="global-search"),
+    path("saved/", _lazy("polskiflow.saved_views", "saved_learning"), name="saved-learning"),
+    path("mistakes/", _lazy("polskiflow.mistake_views", "mistake_notebook"), name="mistake-notebook"),
+    path("mistakes/practice/", _lazy("polskiflow.mistake_views", "mistake_practice"), name="mistake-practice"),
+    path("notes/", _lazy("polskiflow.note_views", "lesson_notes"), name="lesson-notes"),
+    path("notes/<slug:lesson_id>/delete/", _lazy("polskiflow.note_views", "delete_lesson_note"), name="delete-lesson-note"),
+    path("collections/", _lazy("polskiflow.collection_views", "collections"), name="collections"),
+    path("collections/create/", _lazy("polskiflow.collection_views", "create_collection_view"), name="create-collection"),
+    path("collections/<uuid:collection_id>/", _lazy("polskiflow.collection_views", "collection_action"), name="collection-action"),
+    path("collections/items/<uuid:item_id>/remove/", _lazy("polskiflow.collection_views", "remove_collection_item"), name="remove-collection-item"),
+    path("collections/add/<str:content_type>/<slug:content_id>/", _lazy("polskiflow.collection_views", "add_material_to_collection"), name="add-material-to-collection"),
+    path("diagnostic/", _lazy("polskiflow.diagnostic_views", "diagnostic"), name="diagnostic"),
     path("profile/", profile, name="profile"),
-    path("profile/study-language/", study_language_preferences, name="study-language-preferences"),
+    path("profile/study-language/", _lazy("polskiflow.auth_views", "study_language_preferences"), name="study-language-preferences"),
     path("settings/", profile, {"section": "settings"}, name="system-settings"),
-    path("help/", help_center, name="help-center"),
-    path("account/security/", account_security, name="account-security"),
-    path("account/delete/", account_delete, name="account-delete"),
-    path("feedback/", feedback, name="feedback"),
-    path("beta/", retired_beta, name="beta-center"),
-    path("history/", learning_history, name="learning-history"),
-    path("profile/export/", profile_data_export, name="profile-data-export"),
-    path("speaking/ai-transcribe/", ai_speech_transcribe, name="ai-speech-transcribe"),
-    path("speaking/ai-review/", ai_speech_review, name="ai-speech-review"),
-    path("writing/ai-review/", ai_writing_review, name="ai-writing-review"),
-    path("writing/exam/b1/history/", writing_history_save, name="b1-writing-history-save"),
-    path("writing/exam/b1/", exam_writing, name="b1-exam-writing"),
-    path("writing/", writing_practice, name="writing-practice"),
-    path("interaction/", interaction_practice, name="interaction-practice"),
-    path("listening/", listening_practice, name="listening-practice"),
-    path("sources/", sources, name="sources"),
-    path("privacy/", privacy, name="privacy"),
-    path("login/", login_view, name="login"),
-    path("register/", register_view, name="register"),
-    path("forgot-password/", forgot_password, name="forgot-password"),
-    path("reset-password/", reset_password, name="reset-password"),
-    path("resend-confirmation/", resend_confirmation, name="resend-confirmation"),
-    path("logout/", logout_view, name="logout"),
-    path("lesson/<slug:lesson_id>/", lesson, name="lesson"),
-    path("lesson/<slug:lesson_id>/bookmark/", toggle_lesson_bookmark, name="toggle-lesson-bookmark"),
-    path("lesson/<slug:lesson_id>/step/", lesson_step, name="lesson-step"),
-    path("lesson/<slug:lesson_id>/note/", lesson_note, name="lesson-note"),
-    path("reading/", reading_library, name="reading-library"),
-    path("news/", news_library, name="news-library"),
-    path("reading/<slug:text_id>/", reader, name="reader"),
-    path("reading/<slug:text_id>/bookmark/", toggle_reading_bookmark, name="toggle-reading-bookmark"),
-    path("reading/<slug:text_id>/save/", add_dictionary_word, name="add-dictionary-word"),
-    path("dictionary/", dictionary, name="dictionary"),
-    path("dictionary/practice/", dictionary_practice, name="dictionary-practice"),
-    path("dictionary/practice/step/", dictionary_practice_step, name="dictionary-practice-step"),
-    path("dictionary/<uuid:word_id>/delete/", remove_dictionary_word, name="remove-dictionary-word"),
-    path("health/", health, name="health"),
-    path("ready/", readiness, name="readiness"),
+    path("help/", _lazy("polskiflow.feedback_views", "help_center"), name="help-center"),
+    path("account/security/", _lazy("polskiflow.account_views", "account_security"), name="account-security"),
+    path("account/delete/", _lazy("polskiflow.account_views", "account_delete"), name="account-delete"),
+    path("feedback/", _lazy("polskiflow.feedback_views", "feedback"), name="feedback"),
+    path("beta/", _lazy("polskiflow.feedback_views", "retired_beta"), name="beta-center"),
+    path("history/", _lazy("polskiflow.history_views", "learning_history"), name="learning-history"),
+    path("profile/export/", _lazy("polskiflow.auth_views", "profile_data_export"), name="profile-data-export"),
+    path("speaking/ai-transcribe/", _lazy("polskiflow.ai_speaking_views", "ai_speech_transcribe"), name="ai-speech-transcribe"),
+    path("speaking/ai-review/", _lazy("polskiflow.ai_speaking_views", "ai_speech_review"), name="ai-speech-review"),
+    path("writing/ai-review/", _lazy("polskiflow.ai_writing_views", "ai_writing_review"), name="ai-writing-review"),
+    path("writing/exam/b1/history/", _lazy("polskiflow.b1_writing_views", "writing_history_save"), name="b1-writing-history-save"),
+    path("writing/exam/b1/", _lazy("polskiflow.b1_writing_views", "exam_writing"), name="b1-exam-writing"),
+    path("writing/", _lazy("polskiflow.auth_views", "writing_practice"), name="writing-practice"),
+    path("interaction/", _lazy("polskiflow.interaction_views", "interaction_practice"), name="interaction-practice"),
+    path("listening/", _lazy("polskiflow.auth_views", "listening_practice"), name="listening-practice"),
+    path("sources/", _lazy("polskiflow.auth_views", "sources"), name="sources"),
+    path("privacy/", _lazy("polskiflow.auth_views", "privacy"), name="privacy"),
+    path("login/", _lazy("polskiflow.auth_views", "login_view"), name="login"),
+    path("register/", _lazy("polskiflow.auth_views", "register_view"), name="register"),
+    path("forgot-password/", _lazy("polskiflow.auth_views", "forgot_password"), name="forgot-password"),
+    path("reset-password/", _lazy("polskiflow.auth_views", "reset_password"), name="reset-password"),
+    path("resend-confirmation/", _lazy("polskiflow.auth_views", "resend_confirmation"), name="resend-confirmation"),
+    path("logout/", _lazy("polskiflow.auth_views", "logout_view"), name="logout"),
+    path("lesson/<slug:lesson_id>/", _lazy("polskiflow.lesson_views", "lesson"), name="lesson"),
+    path("lesson/<slug:lesson_id>/bookmark/", _lazy("polskiflow.saved_views", "toggle_lesson_bookmark"), name="toggle-lesson-bookmark"),
+    path("lesson/<slug:lesson_id>/step/", _lazy("polskiflow.lesson_views", "lesson_step"), name="lesson-step"),
+    path("lesson/<slug:lesson_id>/note/", _lazy("polskiflow.lesson_views", "lesson_note"), name="lesson-note"),
+    path("reading/", _lazy("polskiflow.reading_views", "reading_library"), name="reading-library"),
+    path("news/", _lazy("polskiflow.reading_views", "news_library"), name="news-library"),
+    path("reading/<slug:text_id>/", _lazy("polskiflow.reading_views", "reader"), name="reader"),
+    path("reading/<slug:text_id>/bookmark/", _lazy("polskiflow.reading_views", "toggle_reading_bookmark"), name="toggle-reading-bookmark"),
+    path("reading/<slug:text_id>/save/", _lazy("polskiflow.reading_views", "add_dictionary_word"), name="add-dictionary-word"),
+    path("dictionary/", _lazy("polskiflow.reading_views", "dictionary"), name="dictionary"),
+    path("dictionary/practice/", _lazy("polskiflow.reading_views", "dictionary_practice"), name="dictionary-practice"),
+    path("dictionary/practice/step/", _lazy("polskiflow.reading_views", "dictionary_practice_step"), name="dictionary-practice-step"),
+    path("dictionary/<uuid:word_id>/delete/", _lazy("polskiflow.reading_views", "remove_dictionary_word"), name="remove-dictionary-word"),
+    path("health/", _lazy("polskiflow.operational_views", "health"), name="health"),
+    path("ready/", _lazy("polskiflow.operational_views", "readiness"), name="readiness"),
     path("api/auth/me/", current_user, name="current-user"),
-    path("metrics/learning/", observe_learning_funnel, name="learning-funnel"),
-    path("api/v1/catalog/", catalog_v1, name="api-v1-catalog"),
-    path("api/v1/news/", news_v1, name="api-v1-news"),
-    path("api/v1/lessons/<slug:lesson_id>/", native_lesson_v1, name="api-v1-native-lesson"),
+    path("metrics/learning/", _lazy("polskiflow.learning_funnel", "observe"), name="learning-funnel"),
+    path("api/v1/catalog/", _lazy("polskiflow.api_views", "catalog_v1"), name="api-v1-catalog"),
+    path("api/v1/news/", _lazy("polskiflow.api_views", "news_v1"), name="api-v1-news"),
+    path("api/v1/lessons/<slug:lesson_id>/", _lazy("polskiflow.api_views", "native_lesson_v1"), name="api-v1-native-lesson"),
     path("api/v1/lessons/<slug:lesson_id>/answer/", native_lesson_answer_v1, name="api-v1-native-lesson-answer"),
-    path("api/v1/courses/<slug:course_id>/activities/<slug:activity_id>/", package_activity_api, name="api-v1-course-activity"),
+    path("api/v1/courses/<slug:course_id>/activities/<slug:activity_id>/", _lazy("polskiflow.package_course_views", "package_activity_api"), name="api-v1-course-activity"),
     path("api/v1/courses/<slug:course_id>/activities/<slug:lesson_id>/answer/", native_lesson_answer_v1, name="api-v1-course-activity-answer"),
-    path("api/v1/courses/<slug:course_id>/activities/<slug:activity_id>/dialogue/", course_dialogue_v1, name="api-v1-course-dialogue"),
-    path("api/v1/courses/<slug:course_id>/checkpoints/", course_checkpoints_v1, name="api-v1-course-checkpoints"),
-    path("api/v1/courses/<slug:course_id>/checkpoints/<slug:level>/<slug:unit_id>/", course_checkpoint_v1, name="api-v1-course-checkpoint"),
-    path("api/v1/courses/<slug:course_id>/history/", course_history_v1, name="api-v1-course-history"),
-    path("api/v1/courses/<slug:course_id>/progress/", course_progress_v1, name="api-v1-course-progress"),
-    path("api/v1/courses/es/activities/<slug:activity_id>/review/", course_spanish_review_v1, name="api-v1-course-spanish-review"),
-    path("api/v1/courses/<slug:course_id>/listening/", course_listening_v1, name="api-v1-course-listening"),
-    path("api/v1/courses/<slug:course_id>/activities/<slug:activity_id>/listening/answer/", course_listening_answer_v1, name="api-v1-course-listening-answer"),
-    path("api/v1/courses/<slug:course_id>/activities/<slug:activity_id>/reading/", course_reading_v1, name="api-v1-course-reading"),
-    path("api/v1/courses/<slug:course_id>/activities/<slug:lesson_id>/continuation/", course_lesson_continuation_v1, name="api-v1-course-lesson-continuation"),
-    path("api/v1/listening/", native_listening_v1, name="api-v1-native-listening"),
-    path("api/v1/listening/<slug:exercise_id>/answer/", native_listening_answer_v1, name="api-v1-native-listening-answer"),
-    path("api/v1/interaction/", native_interaction_v1, name="api-v1-native-interaction"),
-    path("api/v1/interaction/<slug:scenario_id>/answer/", native_interaction_answer_v1, name="api-v1-native-interaction-answer"),
-    path("api/v1/diagnostic/", native_diagnostic_v1, name="api-v1-native-diagnostic"),
-    path("api/v1/diagnostic/evaluate/", native_diagnostic_evaluate_v1, name="api-v1-native-diagnostic-evaluate"),
-    path("api/v1/writing/", native_writing_v1, name="api-v1-native-writing"),
-    path("api/v1/writing/<slug:prompt_id>/check/", native_writing_check_v1, name="api-v1-native-writing-check"),
-    path("api/v1/reading/", native_reading_library_v1, name="api-v1-native-reading-library"),
-    path("api/v1/reading/<slug:text_id>/", native_reading_detail_v1, name="api-v1-native-reading-detail"),
-    path("api/v1/reading/<slug:text_id>/dictionary/", native_reading_dictionary_v1, name="api-v1-native-reading-dictionary"),
-    path("api/v1/study/es/", study_es_overview_v1, name="api-v1-study-es-overview"),
-    path("api/v1/study/es/lessons/<slug:lesson_id>/", study_es_lesson_v1, name="api-v1-study-es-lesson"),
-    path("api/v1/study/es/lessons/<slug:lesson_id>/action/", study_es_lesson_action_v1, name="api-v1-study-es-lesson-action"),
-    path("api/v1/study/es/interactive/", study_es_interactive_v1, name="api-v1-study-es-interactive"),
-    path("api/v1/study/es/interactive/<slug:lesson_id>/<slug:kind>/complete/", study_es_interactive_complete_v1, name="api-v1-study-es-interactive-complete"),
-    path("api/v1/openapi.json", openapi_v1, name="api-v1-openapi"),
-    path("api/v1/me/progress/", learner_progress_v1, name="api-v1-learner-progress"),
-    path("api/v1/me/practice-preferences/", learner_practice_preferences_v1, name="api-v1-learner-practice-preferences"),
-    path("api/v1/me/profile/", learner_profile_v1, name="api-v1-learner-profile"),
-    path("api/v1/me/account/", learner_account_v1, name="api-v1-learner-account"),
-    path("api/v1/me/export/", learner_data_export_v1, name="api-v1-learner-data-export"),
-    path("api/v1/me/reminder-preferences/", learner_reminder_preferences_v1, name="api-v1-learner-reminder-preferences"),
-    path("session/reminder/", browser_reminder, name="browser-reminder"),
-    path("api/v1/me/feedback/", learner_feedback_v1, name="api-v1-learner-feedback"),
-    path("api/v1/me/today/", learner_today_v1, name="api-v1-learner-today"),
-    path("api/v1/me/bootstrap/", learner_bootstrap_v1, name="api-v1-learner-bootstrap"),
-    path("api/v1/me/achievements/", learner_achievements_v1, name="api-v1-learner-achievements"),
-    path("api/v1/me/history/", learner_history_v1, name="api-v1-learner-history"),
-    path("api/v1/me/lesson-drafts/latest/", learner_latest_lesson_draft_v1, name="api-v1-latest-lesson-draft"),
-    path("api/v1/me/lesson-drafts/<slug:lesson_id>/", learner_lesson_draft_v1, name="api-v1-lesson-draft"),
-    path("api/v1/me/sm2/", learner_sm2_v1, name="api-v1-learner-sm2"),
-    path("api/v1/me/sm2/<uuid:word_id>/review/", learner_sm2_review_v1, name="api-v1-learner-sm2-review"),
-    path("api/v1/me/dictionary/<uuid:word_id>/", native_dictionary_word_v1, name="api-v1-native-dictionary-word"),
-    path("api/v1/me/reading-bookmarks/", learner_reading_bookmarks_v1, name="api-v1-reading-bookmarks"),
-    path("api/v1/me/reading-bookmarks/<slug:text_id>/", learner_reading_bookmark_v1, name="api-v1-reading-bookmark"),
-    path("api/v1/me/lesson-results/", lesson_results_v1, name="api-v1-lesson-results"),
-    path("api/v1/me/lesson-results/session/", lesson_results_session_v1, name="api-v1-lesson-results-session"),
+    path("api/v1/courses/<slug:course_id>/activities/<slug:activity_id>/dialogue/", _lazy("polskiflow.course_dialogue_api", "course_dialogue_v1", csrf_exempt=True), name="api-v1-course-dialogue"),
+    path("api/v1/courses/<slug:course_id>/checkpoints/", _lazy("polskiflow.course_checkpoint_api", "course_checkpoints_v1"), name="api-v1-course-checkpoints"),
+    path("api/v1/courses/<slug:course_id>/checkpoints/<slug:level>/<slug:unit_id>/", _lazy("polskiflow.course_checkpoint_api", "course_checkpoint_v1", csrf_exempt=True), name="api-v1-course-checkpoint"),
+    path("api/v1/courses/<slug:course_id>/history/", _lazy("polskiflow.course_history_api", "course_history_v1"), name="api-v1-course-history"),
+    path("api/v1/courses/<slug:course_id>/progress/", _lazy("polskiflow.course_progress_api", "course_progress_v1"), name="api-v1-course-progress"),
+    path("api/v1/courses/es/activities/<slug:activity_id>/review/", _lazy("polskiflow.course_progress_api", "course_spanish_review_v1", csrf_exempt=True), name="api-v1-course-spanish-review"),
+    path("api/v1/courses/<slug:course_id>/listening/", _lazy("polskiflow.course_listening_api", "course_listening_v1"), name="api-v1-course-listening"),
+    path("api/v1/courses/<slug:course_id>/activities/<slug:activity_id>/listening/answer/", _lazy("polskiflow.course_listening_api", "course_listening_answer_v1", csrf_exempt=True), name="api-v1-course-listening-answer"),
+    path("api/v1/courses/<slug:course_id>/activities/<slug:activity_id>/reading/", _lazy("polskiflow.course_reading_api", "course_reading_v1", csrf_exempt=True), name="api-v1-course-reading"),
+    path("api/v1/courses/<slug:course_id>/activities/<slug:lesson_id>/continuation/", _lazy("polskiflow.lesson_continuation_api", "course_lesson_continuation_v1"), name="api-v1-course-lesson-continuation"),
+    path("api/v1/listening/", _lazy("polskiflow.api_views", "native_listening_v1"), name="api-v1-native-listening"),
+    path("api/v1/listening/<slug:exercise_id>/answer/", _lazy("polskiflow.api_views", "native_listening_answer_v1", csrf_exempt=True), name="api-v1-native-listening-answer"),
+    path("api/v1/interaction/", _lazy("polskiflow.api_views", "native_interaction_v1"), name="api-v1-native-interaction"),
+    path("api/v1/interaction/<slug:scenario_id>/answer/", _lazy("polskiflow.api_views", "native_interaction_answer_v1", csrf_exempt=True), name="api-v1-native-interaction-answer"),
+    path("api/v1/diagnostic/", _lazy("polskiflow.api_views", "native_diagnostic_v1"), name="api-v1-native-diagnostic"),
+    path("api/v1/diagnostic/evaluate/", _lazy("polskiflow.api_views", "native_diagnostic_evaluate_v1", csrf_exempt=True), name="api-v1-native-diagnostic-evaluate"),
+    path("api/v1/writing/", _lazy("polskiflow.api_views", "native_writing_v1"), name="api-v1-native-writing"),
+    path("api/v1/writing/<slug:prompt_id>/check/", _lazy("polskiflow.api_views", "native_writing_check_v1", csrf_exempt=True), name="api-v1-native-writing-check"),
+    path("api/v1/reading/", _lazy("polskiflow.api_views", "native_reading_library_v1"), name="api-v1-native-reading-library"),
+    path("api/v1/reading/<slug:text_id>/", _lazy("polskiflow.api_views", "native_reading_detail_v1"), name="api-v1-native-reading-detail"),
+    path("api/v1/reading/<slug:text_id>/dictionary/", _lazy("polskiflow.api_views", "native_reading_dictionary_v1", csrf_exempt=True), name="api-v1-native-reading-dictionary"),
+    path("api/v1/study/es/", _lazy("polskiflow.spanish_api_views", "study_es_overview_v1"), name="api-v1-study-es-overview"),
+    path("api/v1/study/es/lessons/<slug:lesson_id>/", _lazy("polskiflow.spanish_api_views", "study_es_lesson_v1"), name="api-v1-study-es-lesson"),
+    path("api/v1/study/es/lessons/<slug:lesson_id>/action/", _lazy("polskiflow.spanish_api_views", "study_es_lesson_action_v1", csrf_exempt=True), name="api-v1-study-es-lesson-action"),
+    path("api/v1/study/es/interactive/", _lazy("polskiflow.spanish_api_views", "study_es_interactive_v1"), name="api-v1-study-es-interactive"),
+    path("api/v1/study/es/interactive/<slug:lesson_id>/<slug:kind>/complete/", _lazy("polskiflow.spanish_api_views", "study_es_interactive_complete_v1", csrf_exempt=True), name="api-v1-study-es-interactive-complete"),
+    path("api/v1/openapi.json", _lazy("polskiflow.api_views", "openapi_v1"), name="api-v1-openapi"),
+    path("api/v1/me/progress/", _lazy("polskiflow.api_views", "learner_progress_v1"), name="api-v1-learner-progress"),
+    path("api/v1/me/practice-preferences/", _lazy("polskiflow.api_views", "learner_practice_preferences_v1", csrf_exempt=True), name="api-v1-learner-practice-preferences"),
+    path("api/v1/me/profile/", _lazy("polskiflow.api_views", "learner_profile_v1", csrf_exempt=True), name="api-v1-learner-profile"),
+    path("api/v1/me/account/", _lazy("polskiflow.api_views", "learner_account_v1", csrf_exempt=True), name="api-v1-learner-account"),
+    path("api/v1/me/export/", _lazy("polskiflow.api_views", "learner_data_export_v1"), name="api-v1-learner-data-export"),
+    path("api/v1/me/reminder-preferences/", _lazy("polskiflow.api_views", "learner_reminder_preferences_v1", csrf_exempt=True), name="api-v1-learner-reminder-preferences"),
+    path("session/reminder/", _lazy("polskiflow.browser_reminders", "browser_reminder"), name="browser-reminder"),
+    path("api/v1/me/feedback/", _lazy("polskiflow.api_views", "learner_feedback_v1", csrf_exempt=True), name="api-v1-learner-feedback"),
+    path("api/v1/me/today/", _lazy("polskiflow.api_views", "learner_today_v1"), name="api-v1-learner-today"),
+    path("api/v1/me/bootstrap/", _lazy("polskiflow.api_views", "learner_bootstrap_v1"), name="api-v1-learner-bootstrap"),
+    path("api/v1/me/achievements/", _lazy("polskiflow.api_views", "learner_achievements_v1"), name="api-v1-learner-achievements"),
+    path("api/v1/me/history/", _lazy("polskiflow.api_views", "learner_history_v1"), name="api-v1-learner-history"),
+    path("api/v1/me/lesson-drafts/latest/", _lazy("polskiflow.api_views", "learner_latest_lesson_draft_v1"), name="api-v1-latest-lesson-draft"),
+    path("api/v1/me/lesson-drafts/<slug:lesson_id>/", _lazy("polskiflow.api_views", "learner_lesson_draft_v1", csrf_exempt=True), name="api-v1-lesson-draft"),
+    path("api/v1/me/sm2/", _lazy("polskiflow.api_views", "learner_sm2_v1"), name="api-v1-learner-sm2"),
+    path("api/v1/me/sm2/<uuid:word_id>/review/", _lazy("polskiflow.api_views", "learner_sm2_review_v1", csrf_exempt=True), name="api-v1-learner-sm2-review"),
+    path("api/v1/me/dictionary/<uuid:word_id>/", _lazy("polskiflow.api_views", "native_dictionary_word_v1", csrf_exempt=True), name="api-v1-native-dictionary-word"),
+    path("api/v1/me/reading-bookmarks/", _lazy("polskiflow.api_views", "learner_reading_bookmarks_v1"), name="api-v1-reading-bookmarks"),
+    path("api/v1/me/reading-bookmarks/<slug:text_id>/", _lazy("polskiflow.api_views", "learner_reading_bookmark_v1", csrf_exempt=True), name="api-v1-reading-bookmark"),
+    path("api/v1/me/lesson-results/", _lazy("polskiflow.api_views", "lesson_results_v1", csrf_exempt=True), name="api-v1-lesson-results"),
+    path("api/v1/me/lesson-results/session/", _lazy("polskiflow.api_views", "lesson_results_session_v1", csrf_exempt=True), name="api-v1-lesson-results-session"),
 ]
