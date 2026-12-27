@@ -61,11 +61,13 @@
   <section class="package-course-tasks" aria-label="{{ course.localized_title }}">
     {% for group in level_groups %}
       <section class="package-category-group" id="package-level-{{ group.level }}" data-package-level="{{ group.level }}">
-        <h4 class="package-category-heading">{% include "components/icon.html" with name="folder" %}<span>{{ group.level }} · {{ group.done }} / {{ group.activities|length }}</span></h4>
+        {% if level_groups|length > 1 %}
+          <h4 class="package-category-heading">{% include "components/icon.html" with name="folder" %}<span>{{ group.level }} · {{ group.done }} / {{ group.activities|length }}</span></h4>
+        {% endif %}
         <div class="package-topic-category-list">
           {% for topic in group.topics %}
             <details class="exercise-support package-topic" data-package-topic="{{ topic.id }}" id="package-topic-{{ topic.id }}"{% if topic.open %} open{% endif %}>
-              <summary>{{ topic.title }} · {{ topic.done }} / {{ topic.activities|length }}</summary>
+              <summary><span class="topic-emoji" aria-hidden="true">{{ forloop.counter|stringformat:"02d" }}</span><span>{{ topic.title }} · {{ topic.done }} / {{ topic.activities|length }}</span></summary>
               {% if topic.goal %}<p class="muted package-topic-goal">{{ topic.goal }}</p>{% endif %}
               <div class="study-level-cards package-course-task-list">
                 {% for activity in topic.activities %}

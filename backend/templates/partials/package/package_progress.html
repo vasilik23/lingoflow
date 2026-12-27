@@ -1,10 +1,5 @@
 {% load i18n %}
-<section class="card lesson-workspace compact-history-overview">
-  <p class="eyebrow">{% if pilot %}{{ pilot.badge }}{% else %}{{ course.localized_title }} · {{ display_level|default:course.level }}{% endif %}</p>
-  {% if pilot %}
-    <h2>{{ pilot.title }}</h2>
-    <p class="muted">{{ pilot.note }}</p>
-  {% endif %}
+<section class="card compact-history-overview">
   {% if unavailable %}
     <p role="status" class="data-notice">{{ study_mode.copy.learn_progress_unavailable }}</p>
   {% else %}
@@ -28,13 +23,6 @@
 </section>
 {% if not unavailable %}
   <div class="compact-history-panels">
-    {% if streak %}
-      <section class="package-course-tasks" aria-labelledby="package-streak-title">
-        <h3 id="package-streak-title">{{ streak.title }}</h3>
-        {% include "partials/package_activity_streak.html" %}
-        <p class="muted package-streak-help">{{ streak.help_text }}</p>
-      </section>
-    {% endif %}
     {% if has_saved_phrases %}
       <div class="study-phrase-parts package-course-actions">
         <a class="compact-button secondary" href="{% url 'italian-phrase-review' %}">{{ phrase_controls.title }}{% if phrase_due_count %} · {{ phrase_due_count }}{% endif %}</a>
@@ -47,6 +35,13 @@
           <article class="card insight-stat"><span>{% translate "Активных дней" %}</span><strong>{{ weekly_active_days }}</strong><small>{% translate "из последних 7" %}</small></article>
           <article class="card insight-stat"><span>{% translate "Завершено" %}</span><strong>{{ weekly_completed }}</strong><small>{% translate "7 дней" %}</small></article>
         </div>
+        {% if streak %}
+          <section class="package-course-tasks" aria-labelledby="package-streak-title">
+            <h3 id="package-streak-title">{{ streak.title }}</h3>
+            {% include "partials/package_activity_streak.html" %}
+            <p class="muted package-streak-help">{{ streak.help_text }}</p>
+          </section>
+        {% endif %}
       </div>
     </details>
     {% if monthly %}{% include "partials/course_monthly_insights.html" with monthly=monthly only %}{% endif %}
