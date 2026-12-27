@@ -51,19 +51,27 @@ def course_skills(request: HttpRequest) -> HttpResponse:
             "attempted": attempted,
             "href": reverse("lesson", args=[grammar_lesson["id"]]),
         })
-    attempted_skills = [item for item in skills if item["attempted"]]
+    attempted_below_perfect = [item for item in skills if item["attempted"] and item["percent"] < 100]
+    unattempted_skills = [item for item in skills if not item["attempted"]]
     weakest_skill = (
-        min(attempted_skills, key=lambda item: item["percent"])
-        if attempted_skills
-        else (skills[0] if skills else None)
+        min(attempted_below_perfect, key=lambda item: item["percent"])
+        if attempted_below_perfect
+        else (unattempted_skills[0] if unattempted_skills else (skills[0] if skills else None))
     )
+    from django.utils.translation import get_language
+    ui_lang = (get_language() or "ru").split("-", 1)[0].lower()
     weakest_reason = ""
     if weakest_skill:
-        weakest_reason = (
-            f"Точность {weakest_skill['percent']}% в уровне {selected_level}"
-            if weakest_skill["attempted"]
-            else f"Нет данных по уровню {selected_level} — начни с этого навыка"
-        )
+        if weakest_skill["attempted"]:
+            weakest_reason = {
+                "en": f"Accuracy {weakest_skill['percent']}% at {selected_level}",
+                "pl": f"Trafność {weakest_skill['percent']}% na poziomie {selected_level}",
+            }.get(ui_lang, f"Точность {weakest_skill['percent']}% в уровне {selected_level}")
+        else:
+            weakest_reason = {
+                "en": f"No data at {selected_level} yet — start with this skill",
+                "pl": f"Brak danych dla poziomu {selected_level} — zacznij od tej umiejętności",
+            }.get(ui_lang, f"Нет данных по уровню {selected_level} — начни с этого навыка")
     return render(
         request,
         "course_skills.html",

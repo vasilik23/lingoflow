@@ -93,8 +93,12 @@ def reading_library(request: HttpRequest) -> HttpResponse:
         text["saved"] = text["id"] in (bookmarks or set())
     if saved_only:
         filtered_texts = [text for text in filtered_texts if text["saved"]]
+    from_practice = request.GET.get("from") == "practice"
     preserved_filters = {key: value for key, value in filters.items() if value}
-    catalog_query = urlencode({"level": selected_level, **preserved_filters})
+    catalog_params = {"level": selected_level, **preserved_filters}
+    if from_practice:
+        catalog_params["from"] = "practice"
+    catalog_query = urlencode(catalog_params)
     for text in filtered_texts:
         text["href"] = f'{reverse("reader", args=[text["id"]])}?{catalog_query}'
     return render(
@@ -103,6 +107,7 @@ def reading_library(request: HttpRequest) -> HttpResponse:
         {
             "texts": filtered_texts,
             "selected_reading_level": selected_level,
+            "selected_level": selected_level,
             "reading_filters": filters,
             "reading_topic_options": topic_options,
             "reading_result_count": len(filtered_texts),
@@ -110,7 +115,8 @@ def reading_library(request: HttpRequest) -> HttpResponse:
             "reading_filter_count": len(preserved_filters),
             "saved_only": saved_only,
             "bookmarks_available": bookmarks is not None,
-            "navigation_section_override": "practice" if request.GET.get("from") == "practice" else "learn",
+            "from_practice": from_practice,
+            "navigation_section_override": "practice" if from_practice else "learn",
         },
     )
 

@@ -185,7 +185,7 @@
   display: inline-flex;
   align-items: center;
   gap: .4rem;
-  min-block-size: 40px;
+  min-block-size: 44px;
   padding: .45rem .85rem;
   border: 1px solid var(--line);
   border-radius: 999px;

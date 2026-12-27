@@ -4,7 +4,7 @@
 {% block body_class %}exercise-screen{% if study_lang == "es" %} exercise-screen-es{% endif %}{% endblock %}
 {% block content %}
 <div class="lesson-shell shadowing-shell">
-  {% include "partials/practice_screen_header.html" with title=copy.shadowing_title eyebrow=level level="" icon="audio" back_url=practice_url back_label=copy.back %}
+  {% include "partials/practice_screen_header.html" with title=copy.shadowing_title eyebrow=level level="" icon="audio" back_url=practice_url back_label=back_label|default:copy.back %}
 
   <section class="card shadowing-card" data-shadowing-player
            data-start-label="{{ copy.shadowing_start }}"
@@ -36,8 +36,8 @@
     <div class="pairs-complete" data-shadowing-complete hidden role="status">
       <p class="save-success">{{ copy.shadowing_done }}</p>
       <div class="study-actions">
-        <button type="button" class="primary-button" data-shadowing-restart>{{ copy.shadowing_start }}</button>
-        <a class="compact-button secondary" href="{{ practice_url }}">{{ copy.back }}</a>
+        <button type="button" class="primary-button" data-shadowing-restart>{{ copy.shadowing_restart|default:copy.shadowing_start }}</button>
+        <a class="compact-button secondary" href="{{ practice_url }}">{{ back_label|default:copy.back }}</a>
       </div>
     </div>
     <noscript><p class="muted">{{ copy.needs_js }}</p></noscript>

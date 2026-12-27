@@ -119,9 +119,13 @@
   {{ block.super }}
   <script>
     (function () {
-      // Old links can name a non-visible topic using only a fragment.
       const hash = window.location.hash;
-      if (!hash.startsWith("#topic-") || document.getElementById(hash.slice(1))) return;
+      if (!hash.startsWith("#topic-")) return;
+      const target = document.getElementById(hash.slice(1));
+      if (target) {
+        if (target.tagName === "DETAILS") target.open = true;
+        return;
+      }
       const link = Array.from(document.querySelectorAll(".course-topic-index a")).find(function (entry) {
         return entry.hash === hash;
       });

@@ -180,7 +180,8 @@
           if (!back || !document.referrer || window.history.length <= 1) return;
           try {
             const referrerUrl = new URL(document.referrer);
-            if (referrerUrl.origin === window.location.origin && referrerUrl.pathname !== window.location.pathname) {
+            const targetUrl = new URL(back.href, window.location.href);
+            if (referrerUrl.origin === window.location.origin && referrerUrl.pathname === targetUrl.pathname && referrerUrl.pathname !== window.location.pathname) {
               event.preventDefault();
               window.history.back();
             }

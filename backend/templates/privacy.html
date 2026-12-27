@@ -32,7 +32,7 @@
     <p>{% translate "Аккаунт, занятия, синхронизация и сохранение результатов нужны для предоставления запрошенного учебного сервиса — исполнение соглашения с пользователем, статья 6(1)(b) GDPR. Без email и необходимых данных аккаунта зарегистрированный режим недоступен; гостевое демо остаётся доступным." %}</p>
     <p>{% translate "Защита сервиса, диагностика ошибок, резервное копирование и обработка обращений основаны на законном интересе поддерживать безопасный и работающий сервис, статья 6(1)(f) GDPR. На такую обработку можно возразить, написав по указанному контакту." %}</p>
     {% if writing_ai_available %}
-      <p>{{ "Добровольная передача учебного текста или аудио внешнему ИИ требует отдельного согласия, статья 6(1)(a) GDPR. Сейчас ИИ-проверка письма доступна по отдельному согласию в упражнении; отказ не мешает обычным занятиям, а согласие можно отозвать в настройках."|ui_text }}</p>
+      <p>{% if LANGUAGE_CODE == "en" %}Voluntary transfer of study text or audio to external AI requires separate consent under GDPR Article 6(1)(a). AI writing review is currently available with explicit opt-in consent per exercise; declining does not affect regular lessons, and consent can be withdrawn in Settings.{% elif LANGUAGE_CODE == "pl" %}Dobrowolne przekazanie tekstu lub nagrania zewnętrznemu AI wymaga osobnej zgody na podstawie art. 6 ust. 1 lit. a RODO. Sprawdzanie pisania przez AI jest obecnie dostępne po wyrażeniu zgody w ćwiczeniu; odmowa nie przeszkadza w zwykłej nauce, a zgodę można wycofać w ustawieniach.{% else %}Добровольная передача учебного текста или аудио внешнему ИИ требует отдельного согласия, статья 6(1)(a) GDPR. Сейчас ИИ-проверка письма доступна по отдельному согласию в упражнении; отказ не мешает обычным занятиям, а согласие можно отозвать в настройках.{% endif %}</p>
     {% else %}
       <p>{% translate "Добровольная передача учебного текста или аудио внешнему ИИ требует отдельного согласия, статья 6(1)(a) GDPR. Сейчас живой ИИ-пилот выключен. Отказ не мешает обычным занятиям. Включение потребует отдельного уведомления об условиях провайдера и способе отзыва согласия." %}</p>
     {% endif %}
@@ -55,16 +55,16 @@
         <caption class="visually-hidden">{% translate "Что хранится на сервере" %}</caption>
         <thead>
           <tr>
-            <th scope="col">{{ "Данные"|ui_text }}</th>
-            <th scope="col">{{ "Хранение"|ui_text }}</th>
-            <th scope="col">{{ "Удаление"|ui_text }}</th>
-            <th scope="col">{{ "ИИ"|ui_text }}</th>
+            <th scope="col">{% if LANGUAGE_CODE == "en" %}Data{% elif LANGUAGE_CODE == "pl" %}Dane{% else %}Данные{% endif %}</th>
+            <th scope="col">{% if LANGUAGE_CODE == "en" %}Storage{% elif LANGUAGE_CODE == "pl" %}Przechowywanie{% else %}Хранение{% endif %}</th>
+            <th scope="col">{% if LANGUAGE_CODE == "en" %}Deletion{% elif LANGUAGE_CODE == "pl" %}Usuwanie{% else %}Удаление{% endif %}</th>
+            <th scope="col">{% if LANGUAGE_CODE == "en" %}AI{% elif LANGUAGE_CODE == "pl" %}AI{% else %}ИИ{% endif %}</th>
           </tr>
         </thead>
         <tbody>
-          <tr><td>{{ "Аккаунт и профиль"|ui_text }}</td><td>Supabase</td><td>{{ "С аккаунтом"|ui_text }}</td><td>{{ "Нет"|ui_text }}</td></tr>
-          <tr><td>{{ "Прогресс, словарь, ошибки"|ui_text }}</td><td>Supabase</td><td>{{ "Экспорт / с аккаунтом"|ui_text }}</td><td>{{ "Нет"|ui_text }}</td></tr>
-          <tr><td>{{ "Черновики и аудио ответа"|ui_text }}</td><td>{{ "Браузер"|ui_text }}</td><td>{{ "Сразу / очистка сайта"|ui_text }}</td><td>{{ "Только по согласию"|ui_text }}</td></tr>
+          <tr><td>{% if LANGUAGE_CODE == "en" %}Account and profile{% elif LANGUAGE_CODE == "pl" %}Konto i profil{% else %}Аккаунт и профиль{% endif %}</td><td>Supabase</td><td>{% if LANGUAGE_CODE == "en" %}With account{% elif LANGUAGE_CODE == "pl" %}Z kontem{% else %}С аккаунтом{% endif %}</td><td>{% if LANGUAGE_CODE == "en" %}No{% elif LANGUAGE_CODE == "pl" %}Nie{% else %}Нет{% endif %}</td></tr>
+          <tr><td>{% if LANGUAGE_CODE == "en" %}Progress, dictionary, mistakes{% elif LANGUAGE_CODE == "pl" %}Postęp, słownik, błędy{% else %}Прогресс, словарь, ошибки{% endif %}</td><td>Supabase</td><td>{% if LANGUAGE_CODE == "en" %}Export / with account{% elif LANGUAGE_CODE == "pl" %}Eksport / z kontem{% else %}Экспорт / с аккаунтом{% endif %}</td><td>{% if LANGUAGE_CODE == "en" %}No{% elif LANGUAGE_CODE == "pl" %}Nie{% else %}Нет{% endif %}</td></tr>
+          <tr><td>{% if LANGUAGE_CODE == "en" %}Drafts and voice recordings{% elif LANGUAGE_CODE == "pl" %}Szkice i nagrania głosu{% else %}Черновики и аудио ответа{% endif %}</td><td>{% if LANGUAGE_CODE == "en" %}Browser{% elif LANGUAGE_CODE == "pl" %}Przeglądarka{% else %}Браузер{% endif %}</td><td>{% if LANGUAGE_CODE == "en" %}Immediate / clear site data{% elif LANGUAGE_CODE == "pl" %}Od razu / wyczyść dane strony{% else %}Сразу / очистка сайта{% endif %}</td><td>{% if LANGUAGE_CODE == "en" %}Opt-in only{% elif LANGUAGE_CODE == "pl" %}Tylko za zgodą{% else %}Только по согласию{% endif %}</td></tr>
         </tbody>
       </table>
     </div>

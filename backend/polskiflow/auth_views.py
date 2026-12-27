@@ -1113,6 +1113,7 @@ def practice_hub(request: HttpRequest) -> HttpResponse:
                               'href': followup['repeat_href'] if followup['due'] else followup['href']}
     from polskiflow.practice_drills import drill_copy
     return _no_store(render(request, "practice.html", {
+        "selected_level": dashboard.level,
         "exclude_remote_work": "remote-work" in excluded_topics,
         "drill_copy": drill_copy(),
         "recommendation": recommendation,

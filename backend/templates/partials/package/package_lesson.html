@@ -20,6 +20,7 @@
   {% if lesson.question.gap %}<p class="study-phrase-selection package-listening-line" lang="{{ course.learning_language }}">{{ lesson.question.gap.0 }}<strong>____</strong>{{ lesson.question.gap.1 }}</p>{% endif %}
 {% endif %}
 {% if invalid %}<p role="alert" class="data-notice" id="package-answer-error" tabindex="-1" data-scroll-feedback>{{ invalid }}</p>{% endif %}
+{% if unavailable %}<p role="alert" class="data-notice">{{ study_mode.copy.learn_progress_unavailable }}</p>{% endif %}
 {% if result %}
   <p role="status" data-course-result{% if not invalid %} tabindex="-1" data-scroll-feedback{% endif %}>{% if result.completion_saved %}{% translate "Урок завершён" %}{% else %}{% translate "Попробовать снова" %}{% endif %}</p>
   {% if dialogue_feedback %}<p class="package-dialogue-line" lang="{{ course.learning_language }}">{{ dialogue_feedback.turn.line }}</p>{% endif %}
@@ -27,7 +28,7 @@
 {% endif %}
 {% if result.completion_saved %}
   {% if reading_return %}<a class="primary-button" href="{{ reading_return }}">{% translate "Чтение" %}</a>
-  {% elif next_url %}<a class="primary-button" data-next-course-lesson href="{{ next_url }}">{{ study_mode.copy.next_lesson }}</a>
+  {% elif next_url %}<div class="study-actions"><a class="primary-button" data-next-course-lesson href="{{ next_url }}">{{ study_mode.copy.next_lesson }}</a><a class="compact-button secondary" href="{% url 'home' %}">{{ study_mode.copy.today }}</a></div>
   {% elif practice_return %}<a class="primary-button" href="{{ practice_return }}">{{ topic_copy.back }}</a>
   {% elif pilot %}<a class="primary-button" href="{% url 'italian-pilot-home' %}">{{ pilot.home }}</a>
   {% else %}<a class="primary-button" href="{% url 'learn-hub' %}">{{ study_mode.copy.back_to_lessons }}</a>{% endif %}
