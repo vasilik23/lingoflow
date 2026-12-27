@@ -101,7 +101,7 @@ class StudyReviewStoreTests(SimpleTestCase):
 
     def test_invalid_or_unconfigured_actions_do_not_call_network(self, urlopen):
         self.assertIsNone(store.load_study_rows(None, OWNER, "es"))
-        self.assertIsNone(store.load_study_rows("token", OWNER, "pl-pl"))
+        self.assertIsNone(store.load_study_rows("token", OWNER, "PL"))
         self.assertIsNone(store.load_study_rows("token", OWNER, "es&query"))
         self.assertIsNone(store.finish_study_lesson("token", OWNER, "es", "../cafe", TODAY))
         self.assertIsNone(store.finish_study_lesson("token", OWNER, "es", "cafe", datetime(2026, 12, 3)))

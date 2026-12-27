@@ -150,10 +150,10 @@
     document.querySelectorAll('.reader-word').forEach((button) => button.addEventListener('click', () => {
       document.querySelectorAll('.reader-word.selected').forEach((word) => {
         word.classList.remove('selected');
-        word.setAttribute('aria-pressed', 'false');
+        word.setAttribute?.('aria-pressed', 'false');
       });
       button.classList.add('selected');
-      button.setAttribute('aria-pressed', 'true');
+      button.setAttribute?.('aria-pressed', 'true');
       selectedWordButton = button;
       document.querySelector('.word-panel-placeholder').hidden = true;
       document.querySelector('.word-panel-result').hidden = false;
