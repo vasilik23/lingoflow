@@ -508,11 +508,25 @@ def package_surface(request, course, surface, *, pilot=False, selected=False):
             streak = italian_activity_streak(completion_dates, today)
     level_groups = []
     if not pilot and surface in {"learn", "practice", "reading"} and len(course.web_levels) > 1:
-        from polskiflow.package_level import package_course_level
-        preferred_level = package_course_level(request, course.id)
-        by_id = {item["id"]: item for item in state}
+        preferred_level = selected_course_level or package_course_level(request, course.id)
         open_topic = request.GET.get("topic")
-        for level in course.web_levels:
+        levels_to_show = [preferred_level] if preferred_level in course.web_levels else list(course.web_levels)
+        if open_topic:
+            for topic in _web_topics(course):
+                if topic["id"] == open_topic:
+                    topic_levels = {
+                        a["level"]
+                        for e in topic["activities"]
+                        if (a := course.activities.get(e["activity_id"])) and a["level"] in course.web_levels
+                    }
+                    for lvl in topic_levels:
+                        if lvl not in levels_to_show:
+                            levels_to_show.append(lvl)
+                    break
+        state = [item for item in state if item["level"] in levels_to_show]
+        completed_count, activity_count = sum(item["completed"] for item in state), len(state)
+        by_id = {item["id"]: item for item in state}
+        for level in levels_to_show:
             topics_in_level = []
             for topic in _web_topics(course):
                 if not any((a := course.activities.get(e["activity_id"])) and a["level"] == level for e in topic["activities"]):

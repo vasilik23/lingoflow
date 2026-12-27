@@ -31,6 +31,12 @@
         {% endif %}
       </div>
     {% else %}
+      {% if writing and not finished %}
+        <nav class="practice-section-nav word-write-mode-switch" aria-label="{{ labels.type }}">
+          <a href="{{ translate_mode_url }}"{% if not dictation %} class="is-active" aria-current="page"{% endif %}>{{ dictation_copy.tab_translate }}</a>
+          <a href="{{ dictation_mode_url }}"{% if dictation %} class="is-active" aria-current="page"{% endif %}>{{ dictation_copy.tab_dictation }}</a>
+        </nav>
+      {% endif %}
       <p class="muted word-deck-position">{{ labels.card }} {{ position }} / {{ total }}</p>
       {% if audio_url %}
         <audio class="word-listen-player" controls preload="metadata" aria-label="{{ listen.audio }}" src="{{ audio_url }}"></audio>

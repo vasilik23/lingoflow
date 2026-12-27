@@ -35,10 +35,9 @@ class EnglishCourseTests(TestCase):
         with patch("polskiflow.package_course_views.load_study_rows", return_value={}):
             learn = self.client.get(reverse("learn-hub"))
         self.assertEqual(learn.status_code, 200)
-        self.assertEqual(len(learn.context["level_groups"]), 4)
+        self.assertEqual([g["level"] for g in learn.context["level_groups"]], ["A1"])
         self.assertContains(learn, "Ключевая фраза: В кафе (A1)")
-        self.assertContains(learn, "Ключевая фраза: Права потребителей (B2)")
-        self.assertContains(learn, "Ключевая фраза: Экологические инициативы (B2)")
+        self.assertNotContains(learn, "Ключевая фраза: Права потребителей (B2)")
 
         for activity_id in (
             "en-a1-cafe-reading",
@@ -128,7 +127,7 @@ class EnglishCourseTests(TestCase):
         self.assertContains(learn, "Заказать кофе, спросить счёт и уточнить детали заказа.")
         self.assertEqual(reading.status_code, 200)
         self.assertContains(reading, "Утренний заказ в кафе")
-        self.assertContains(reading, "Зелёные коридоры в городе")
+        self.assertNotContains(reading, "Зелёные коридоры в городе")
         self.assertEqual(practice.status_code, 200)
         self.assertContains(practice, "data-practice-pairs-link")
         self.assertContains(practice, "data-practice-shadowing-link")

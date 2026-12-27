@@ -25,6 +25,7 @@
     <div class="shadowing-stage">
       <p class="shadowing-term" lang="{{ lang_attr|default:study_lang }}" data-shadowing-term>{% if items %}{{ items.0.term }}{% endif %}</p>
       <p class="muted shadowing-translation" data-shadowing-translation>{% if items %}{{ items.0.translation }}{% endif %}</p>
+      <p class="muted shadowing-focus" data-shadowing-focus>{% if items and items.0.focus %}{{ items.0.focus }}{% endif %}</p>
       <p class="shadowing-status" role="status" data-shadowing-status></p>
     </div>
 
@@ -60,6 +61,7 @@
   var counterEl = root.querySelector("[data-shadowing-counter]");
   var termEl = root.querySelector("[data-shadowing-term]");
   var transEl = root.querySelector("[data-shadowing-translation]");
+  var focusEl = root.querySelector("[data-shadowing-focus]");
   var statusEl = root.querySelector("[data-shadowing-status]");
   var toggleBtn = root.querySelector("[data-shadowing-toggle]");
   var replayBtn = root.querySelector("[data-shadowing-replay]");
@@ -78,6 +80,7 @@
     counterEl.textContent = (idx + 1) + " / " + items.length;
     termEl.textContent = item.term;
     transEl.textContent = item.translation;
+    if (focusEl) focusEl.textContent = item.focus || "";
   }
 
   function stopMedia() {

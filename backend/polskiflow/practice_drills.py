@@ -342,6 +342,24 @@ def practice_shadowing_view(request):
         chosen = random.sample(lesson_items, lesson_take) + random.sample(extra_items, sample_size - lesson_take)
     else:
         chosen = random.sample(pool, sample_size) if sample_size else []
+    focus_cues = {
+        "ru": (
+            "Фокус: повтори в том же ритме и ударении",
+            "Фокус: соблюдай паузы и интонацию фразы",
+            "Фокус: чётко произноси окончания слов",
+        ),
+        "pl": (
+            "Fokus: powtórz w tym samym rytmie i z tym samym akcentem",
+            "Fokus: zachowaj pauzy i intonację zdania",
+            "Fokus: wymawiaj wyraźnie końcówki wyrazów",
+        ),
+        "en": (
+            "Focus: match the stress and rhythm",
+            "Focus: keep natural pauses and intonation",
+            "Focus: pronounce word endings clearly",
+        ),
+    }.get(ui_lang, ("Focus: match the stress and rhythm", "Focus: keep natural pauses and intonation", "Focus: pronounce word endings clearly"))
+    chosen = [{**item, "focus": focus_cues[i % len(focus_cues)]} for i, item in enumerate(chosen)]
     from_words = request.GET.get("from") == "words"
     words_back = {"ru": "Слова", "pl": "Słowa", "en": "Words"}.get(ui_lang, "Слова")
     copy = drill_copy(ui_lang)
