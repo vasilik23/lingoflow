@@ -279,7 +279,7 @@ class PostRedesignUxFlowTests(TestCase):
                 self.assertContains(bad_post, "Профиль сохранён")
 
     def test_listening_in_page_level_switcher_defaults_to_profile_and_localizes(self):
-        with patch("polskiflow.auth_views.load_profile_level", return_value="B1"):
+        with patch("polskiflow.polish_practice_views.load_profile_level", return_value="B1"):
             for lang, nav_label in (
                 ("ru", "Уровень аудирования"),
                 ("pl", "Poziom słuchania"),
@@ -346,7 +346,7 @@ class PostRedesignUxFlowTests(TestCase):
 
     def test_c1_c2_profiles_open_native_trainers_without_b2_fallback_notice(self):
         for profile_level in ("C1", "C2"):
-            with patch("polskiflow.auth_views.load_profile_level", return_value=profile_level), patch(
+            with patch("polskiflow.polish_practice_views.load_profile_level", return_value=profile_level), patch(
                 "polskiflow.interaction_views.load_profile_level", return_value=profile_level
             ):
                 for route in ("/writing/", "/listening/", "/interaction/"):

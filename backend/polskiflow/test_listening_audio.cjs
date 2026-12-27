@@ -22,7 +22,7 @@ const missing=fixture('missing');assert.equal(missing.created.length,0);assert.e
 for(const mode of ['throws','reject']){const t=fixture(mode);t.players.b2.controls.play.events.click();await new Promise(r=>setImmediate(r));assert.equal(t.players.b2.controls.status.textContent,'Не удалось воспроизвести аудио. Попробуй ещё раз.');assert.ok(t.created[0].removed);}
 console.log('Practice media: playing/end/stop/timeout, stale events, fragments, rejected play and pagehide PASS');
 for(const language of ['pl','en']){
-  const fullWindow={};vm.runInNewContext(fs.readFileSync(path.join(__dirname,`learning/static/polskiflow/i18n-${language}.js`),'utf8'),{window:fullWindow});
+  const fullWindow={};vm.runInNewContext(fs.readFileSync(path.join(__dirname,`learning/static/polskiflow/i18n-runtime-${language}.js`),'utf8'),{window:fullWindow});
   const messages=fullWindow[language==='pl'?'PolskiFlowPolishMessages':'PolskiFlowEnglishMessages'];
   const f=fixture('normal',language);
   for(const name of ['b1','b2']){

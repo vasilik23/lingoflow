@@ -16,7 +16,7 @@ function mount(createQueue, language = null) {
   };
   const window = { addEventListener(name, callback) { events[name] = callback; }, PolskiFlowResultQueue: { createQueue } };
   if (language) {
-    vm.runInNewContext(fs.readFileSync(__dirname + `/learning/static/polskiflow/i18n-${language}.js`, 'utf8'), { window });
+    vm.runInNewContext(fs.readFileSync(__dirname + `/learning/static/polskiflow/i18n-runtime-${language}.js`, 'utf8'), { window });
     const messages = language === 'pl' ? window.PolskiFlowPolishMessages : window.PolskiFlowEnglishMessages;
     window.PolskiFlowI18n = { t: (text) => messages[text] || text };
   }

@@ -20,9 +20,8 @@ from polskiflow.parallel_reads import parallel_reads
 from polskiflow.domain.mistake_review_focus import FOCUS_ID_BY_PROMPT, REVIEW_FOCUS
 from polskiflow.mistake_store import load_mistakes
 from polskiflow.mistake_catalog import reviewable_mistake_prompts
-from django.core import signing
-from polskiflow.b2_listening_store import load_listening_results, save_listening_result
-from polskiflow.domain.b2_listening_followup import attempt_state, grade as grade_b2_listening, followup as b2_listening_followup
+from polskiflow.b2_listening_store import load_listening_results
+from polskiflow.domain.b2_listening_followup import followup as b2_listening_followup
 
 from polskiflow.auth import (
     SupabaseAuthError,
@@ -47,26 +46,16 @@ from polskiflow.utm import clear_utm_cookie, extract_utm, read_utm_cookie
 from polskiflow.practice_preferences import excluded_practice_topics, persist_practice_topics, set_practice_topics
 from polskiflow.practice_preference_store import save_practice_preferences
 from polskiflow.domain.practice_recommendations import practice_recommendation
-from polskiflow.domain.topic_journeys import journey
 from polskiflow.domain.daily_goal import DAILY_GOAL_MINUTES, minutes_from_legacy_lessons, legacy_lessons_from_minutes
 from polskiflow.content import course_topics, tasks
-from polskiflow.study_languages import study_languages_context
 from polskiflow import study_mode
 from polskiflow.dictionary_store import load_personal_words
 from polskiflow.italian_pilot import ITALIAN_PILOT_ID, clear_italian_web, italian_pilot_allowed, italian_public_entry_enabled, select_italian_web
 from polskiflow.lesson_draft_store import load_latest_lesson_draft
-from polskiflow.lesson_bookmark_store import load_lesson_bookmarks
 from polskiflow.domain.auth_rate_limit import consume_auth_attempt
-from polskiflow.domain.b1_exam_prep import attach_b1_mock_trends, b1_mock_total, build_b1_exam_prep, build_b1_module_results, overlay_latest_b1_mock
+from polskiflow.domain.b1_exam_prep import b1_mock_total, build_b1_exam_prep, build_b1_module_results
 from polskiflow.domain.daily_plan import DAILY_TIME_MODES, build_daily_plan, count_due_words, daily_plan_progress
 from polskiflow.domain.password_policy import password_error
-from polskiflow.domain.writing_reinforcement import enrich_writing_prompts
-from polskiflow.domain.course_catalog import (
-    COMPLETION_FILTERS,
-    DURATION_FILTERS,
-    LESSON_KINDS,
-    filter_course_topics,
-)
 from polskiflow.progress_store import (
     load_dashboard_progress, load_profile_display_name, load_profile_level,
     save_profile_display_name, save_profile_settings,
@@ -656,22 +645,6 @@ def _combined_repeat_count(due_words, mistake_count, mistakes):
 
 
 @require_browser_user
-def learn_hub(request: HttpRequest) -> HttpResponse:
-    """Open the Polish course; the Spanish study surface is handled by middleware."""
-    return _no_store(redirect("course"))
-
-
-@require_browser_user
-def study_languages(request: HttpRequest) -> HttpResponse:
-    """List available languages, or open the active course selector."""
-    if study_mode.enabled():
-        return _no_store(redirect("study-language-preferences"))
-    return _no_store(render(request, "study_languages.html", {
-        "language_picker": study_languages_context(),
-    }))
-
-
-@require_browser_user
 @require_http_methods(["GET", "POST"])
 def study_language_preferences(request: HttpRequest) -> HttpResponse:
     if not study_mode.enabled():
@@ -776,38 +749,6 @@ def _polish_mode_return_to(request):
     except (Resolver404, ValueError):
         return reverse("home")
     return target
-
-
-@require_browser_user
-def b1_exam_prep(request: HttpRequest) -> HttpResponse:
-    """Show an honest study surface aligned with the official adult B1 format."""
-    fallback_name = (request.supabase_user.email or "ученик").split("@", 1)[0]
-    dashboard = load_dashboard_progress(
-        request.supabase_access_token, request.supabase_user.id, fallback_name
-    )
-    module_results = build_b1_module_results(
-        dashboard.recent_completion_results if dashboard.available else (), tasks()
-    )
-    mock_attempts = load_b1_mock_attempts(
-        request.supabase_access_token, request.supabase_user.id, limit=8
-    )
-    latest_mock = mock_attempts[0] if mock_attempts else None
-    module_results = overlay_latest_b1_mock(module_results, latest_mock)
-    module_results = attach_b1_mock_trends(module_results, mock_attempts or [])
-    return render(
-        request,
-        "b1_exam_prep.html",
-        {
-            "exam_prep": build_b1_exam_prep(timezone.localdate(), module_results),
-            "b1_mode": request.GET.get("mode") if request.GET.get("mode") in {"today", "skill"} else "",
-            "open_results": request.GET.get("results") == "1",
-            "module_results": module_results,
-            "results_available": dashboard.available or mock_attempts is not None,
-            "has_mock_result": latest_mock is not None,
-            "polish_exam_goal": request.supabase_user.polish_exam_goal,
-            "polish_exam_goal_error": request.GET.get("exam_goal_error") == "1",
-        },
-    )
 
 
 @require_browser_user
@@ -1143,234 +1084,6 @@ def profile_data_export(request: HttpRequest) -> HttpResponse:
     return response
 
 
-def _practice_level_resolution(request, available_levels, fallback):
-    """Return (resolved_available_level, requested_or_profile_level)."""
-    level = request.GET.get("level", "").upper()
-    if level not in PROFILE_LEVELS:
-        saved = load_profile_level(request.supabase_access_token, request.supabase_user.id)
-        level = saved.upper() if saved else fallback
-    if level not in PROFILE_LEVELS:
-        return fallback, fallback
-    resolved = next(
-        (candidate for candidate in reversed(PROFILE_LEVELS[:PROFILE_LEVELS.index(level) + 1])
-         if candidate in available_levels),
-        next(iter(available_levels)),
-    )
-    return resolved, level
-
-
-def _practice_level(request, available_levels, fallback):
-    """Keep specific older links usable while using the profile for normal entry."""
-    return _practice_level_resolution(request, available_levels, fallback)[0]
-
-
-@require_browser_user
-def writing_practice(request: HttpRequest) -> HttpResponse:
-    """Browser-local writing practice with optional, explicit AI feedback."""
-    from polskiflow.ai_writing import assignment_token, practice_assignment, writing_ai_available
-    from polskiflow.polish_practice_data import WRITING_PROMPTS
-    selected_level, source_level = _practice_level_resolution(request, WRITING_PROMPTS, "B1")
-    return _no_store(render(
-        request,
-        "writing.html",
-        {
-            "writing_prompts": tuple({**prompt, "ai_token": assignment_token(request.supabase_user.id, practice_assignment(prompt, selected_level))} for prompt in enrich_writing_prompts(WRITING_PROMPTS[selected_level])),
-            "writing_ai_available": writing_ai_available(),
-            "selected_writing_level": selected_level,
-            "c1_c2_fallback_level": source_level if source_level in {"C1", "C2"} and selected_level == "B2" else "",
-        },
-    ))
-
-
-@require_browser_user
-@require_http_methods(["GET", "POST"])
-def listening_practice(request: HttpRequest) -> HttpResponse:
-    """Listening practice with an owner-scoped B2 result and follow-up."""
-    from polskiflow.polish_practice_data import (
-        LISTENING_B1,
-        LISTENING_B2,
-        LISTENING_DIALOGUE,
-        LISTENING_ITEMS,
-    )
-    b2_state = request.POST.get('b2_attempt') or attempt_state(request.supabase_user.id)
-    b2_saved = None
-    b2_result = None
-    b2_error = False
-    if request.method == 'POST' and (request.POST.get('active_section') == 'b2-listening' or any(question['id'] in request.POST for question in LISTENING_B2['questions'])):
-        if request.POST.get('b2_attempt'):
-            try:
-                b2_result = grade_b2_listening(request.supabase_user.id, b2_state, request.POST, LISTENING_B2['questions'])
-            except (signing.BadSignature, ValueError, TypeError, KeyError):
-                return HttpResponse('Invalid listening attempt', status=400)
-            b2_saved = save_listening_result(request.supabase_access_token, request.supabase_user.id, b2_result)
-            if b2_saved:
-                return _no_store(redirect('/listening/?result=' + b2_result['attempt_id'] + '#b2-listening'))
-        b2_error = True
-    elif request.GET.get('result'):
-        rows = load_listening_results(request.supabase_access_token, request.supabase_user.id, request.GET['result'])
-        if rows:
-            b2_result, b2_saved = rows[0], True
-        else:
-            b2_error = True
-    b2_followup = b2_listening_followup(b2_result) if b2_saved else None
-    submitted = request.method == "POST"
-    answers = {item["id"]: request.POST.get(item["id"], "") for item in LISTENING_ITEMS}
-    display_items = tuple(
-        {
-            **item,
-            "selected": answers[item["id"]],
-            "is_correct": submitted and answers[item["id"]] == item["answer"],
-        }
-        for item in LISTENING_ITEMS
-    )
-    score = sum(item["is_correct"] for item in display_items) if submitted else None
-    dialogue_answers = {
-        question["id"]: request.POST.get(question["id"], "")
-        for question in LISTENING_DIALOGUE["questions"]
-    }
-    dialogue_questions = tuple(
-        {
-            **question,
-            "selected": dialogue_answers[question["id"]],
-            "is_correct": submitted
-            and dialogue_answers[question["id"]] == question["answer"],
-        }
-        for question in LISTENING_DIALOGUE["questions"]
-    )
-    dialogue_submitted = submitted and any(dialogue_answers.values())
-    dialogue_score = (
-        sum(question["is_correct"] for question in dialogue_questions)
-        if dialogue_submitted
-        else None
-    )
-    from polskiflow.audio_cdn import audio_static_url
-    from polskiflow.domain.practice_listening_media import manifest, practice_media
-
-    def media_urls(name, content):
-        paths = practice_media(name, content["lines"])
-        return {
-            part: audio_static_url(path, version=manifest()[f"{name}-{part}"]["sha256"][:12])
-            for part, path in paths.items()
-        } if paths else {}
-
-    dialogue = {**LISTENING_DIALOGUE, "questions": dialogue_questions, "media": media_urls("dialogue", LISTENING_DIALOGUE)}
-    b1_answers = {
-        question["id"]: request.POST.get(question["id"], "")
-        for question in LISTENING_B1["questions"]
-    }
-    b1_questions = tuple(
-        {
-            **question,
-            "selected": b1_answers[question["id"]],
-            "is_correct": submitted
-            and b1_answers[question["id"]] == question["answer"],
-        }
-        for question in LISTENING_B1["questions"]
-    )
-    b1_submitted = submitted and any(b1_answers.values())
-    b1_listening = {**LISTENING_B1, "questions": b1_questions, "media": media_urls("b1", LISTENING_B1)}
-    b2_answers = {
-        question["id"]: request.POST.get(question["id"], "")
-        for question in LISTENING_B2["questions"]
-    }
-    b2_questions = tuple(
-        {
-            **question,
-            "selected": b2_answers[question["id"]],
-            "is_correct": submitted
-            and b2_answers[question["id"]] == question["answer"],
-        }
-        for question in LISTENING_B2["questions"]
-    )
-    b2_submitted = (submitted and any(b2_answers.values())) or b2_saved is True
-    if b2_saved:
-        b2_questions = tuple({**question, 'is_correct': not bool(b2_result['missed_mask'] & (1 << index))}
-                             for index, question in enumerate(b2_questions))
-    b2_listening = {**LISTENING_B2, "questions": b2_questions, "media": media_urls("b2", LISTENING_B2)}
-    from polskiflow.domain.native_listening import LISTENING_C1, LISTENING_C2
-
-    c1_answers = {q["id"]: request.POST.get(q["id"], "") for q in LISTENING_C1["questions"]}
-    c1_questions = tuple(
-        {**q, "selected": c1_answers[q["id"]], "is_correct": submitted and c1_answers[q["id"]] == q["answer"]}
-        for q in LISTENING_C1["questions"]
-    )
-    c1_submitted = submitted and any(c1_answers.values())
-    c1_listening = {
-        **LISTENING_C1,
-        "questions": c1_questions,
-        "media": media_urls("c1-energy-transition-debate", LISTENING_C1),
-    }
-
-    c2_answers = {q["id"]: request.POST.get(q["id"], "") for q in LISTENING_C2["questions"]}
-    c2_questions = tuple(
-        {**q, "selected": c2_answers[q["id"]], "is_correct": submitted and c2_answers[q["id"]] == q["answer"]}
-        for q in LISTENING_C2["questions"]
-    )
-    c2_submitted = submitted and any(c2_answers.values())
-    c2_listening = {
-        **LISTENING_C2,
-        "questions": c2_questions,
-        "media": media_urls("c2-editorial-ethics-panel", LISTENING_C2),
-    }
-
-    word_submitted = submitted and any(answers.values())
-    active_section = request.POST.get("active_section", "")
-    listening_sections = {
-        "A1": "a1-a2-listening", "A2": "a1-a2-listening",
-        "B1": "b1-listening", "B2": "b2-listening",
-        "C1": "c1-listening", "C2": "c2-listening",
-    }
-    c1_c2_fallback_level = ""
-    if active_section not in {*listening_sections.values(), "listening-words"}:
-        if c2_submitted:
-            active_section = "c2-listening"
-        elif c1_submitted:
-            active_section = "c1-listening"
-        elif b2_submitted or request.GET.get("result"):
-            active_section = "b2-listening"
-        elif b1_submitted:
-            active_section = "b1-listening"
-        elif word_submitted:
-            active_section = "listening-words"
-        elif submitted:
-            active_section = "a1-a2-listening"
-        else:
-            resolved_level, _source_level = _practice_level_resolution(request, listening_sections, "A1")
-            active_section = listening_sections[resolved_level]
-    response = render(
-        request,
-        "listening.html",
-        {
-            "listening_items": display_items,
-            "score": score,
-            "submitted": word_submitted,
-            "listening_active_section": active_section,
-            "c1_c2_fallback_level": c1_c2_fallback_level,
-            "dialogue": dialogue,
-            "c1_listening": c1_listening,
-            "c1_submitted": c1_submitted,
-            "c2_listening": c2_listening,
-            "c2_submitted": c2_submitted,
-            "dialogue_submitted": dialogue_submitted,
-            "dialogue_score": dialogue_score,
-            "b1_listening": b1_listening,
-            "b1_submitted": b1_submitted,
-            "b1_score": sum(question["is_correct"] for question in b1_questions)
-            if b1_submitted
-            else None,
-            "b2_state": b2_state, "b2_saved": b2_saved, "b2_error": b2_error,
-            "b2_followup": b2_followup,
-            "b2_listening": b2_listening,
-            "b2_submitted": b2_submitted,
-            "b2_score": sum(question["is_correct"] for question in b2_questions)
-            if b2_submitted
-            else None,
-        },
-    )
-
-    return _no_store(response)
-
-
 def _build_daily_plan_result(request: HttpRequest, catalog, dashboard, personal_words):
     try:
         plan_minutes = int(request.GET.get("minutes", "15"))
@@ -1416,130 +1129,6 @@ def _auth_rate_limit_response(request, context, template, retry_after):
     response = render(request, template, context, status=429)
     response["Retry-After"] = str(retry_after)
     return _no_store(response)
-
-
-@require_browser_user
-def course(request: HttpRequest) -> HttpResponse:
-    fallback_name = (request.supabase_user.email or "ученик").split("@", 1)[0]
-    token, owner = request.supabase_access_token, request.supabase_user.id
-    dashboard, lesson_bookmarks = parallel_reads(
-        partial(load_dashboard_progress, token, owner, fallback_name),
-        partial(load_lesson_bookmarks, token, owner),
-    )
-    selected_level = select_cefr_level(request, dashboard.level)
-    all_topics = course_topics()
-
-    def count_label(count: int, forms: tuple[str, str, str]) -> str:
-        if count % 10 == 1 and count % 100 != 11:
-            suffix = forms[0]
-        elif count % 10 in (2, 3, 4) and count % 100 not in (12, 13, 14):
-            suffix = forms[1]
-        else:
-            suffix = forms[2]
-        return f"{count} {suffix}"
-    level_topics = [topic for topic in all_topics if topic["level"] == selected_level]
-    from polskiflow.unit_checkpoints import checkpoint_links, course_units
-
-    units = course_units("pl", selected_level, topics=level_topics)
-    checkpoints = checkpoint_links(request, "pl", selected_level, units)
-    for position, topic in enumerate(level_topics, 1):
-        topic["course_position"] = position
-        pilot = journey(topic['id'], get_language())
-        topic['journey'] = pilot if pilot and set(pilot['lessons']) <= {item['id'] for item in topic['lessons']} else None
-        completed_count = 0
-        next_lesson = None
-        for lesson in topic["lessons"]:
-            lesson["completed"] = lesson["id"] in dashboard.all_completed_lesson_ids
-            lesson["saved"] = lesson["id"] in (lesson_bookmarks or set())
-            if lesson["completed"]:
-                completed_count += 1
-            elif next_lesson is None:
-                next_lesson = lesson
-        lesson_count = len(topic["lessons"])
-        topic["completed_count"] = completed_count
-        topic["lesson_count"] = lesson_count
-        topic["progress_percent"] = round(completed_count / lesson_count * 100)
-        topic["next_lesson"] = next_lesson
-        topic["completed"] = completed_count == lesson_count
-    filters = {
-        "q": request.GET.get("q", "").strip()[:120],
-        "topic": request.GET.get("topic", ""),
-        "kind": request.GET.get("kind", ""),
-        "duration": request.GET.get("duration", ""),
-        "completion": request.GET.get("completion", ""),
-    }
-    valid_topic_ids = {topic["id"] for topic in level_topics}
-    if filters["topic"] not in valid_topic_ids:
-        filters["topic"] = ""
-    if filters["kind"] not in LESSON_KINDS:
-        filters["kind"] = ""
-    if filters["duration"] not in DURATION_FILTERS:
-        filters["duration"] = ""
-    if filters["completion"] not in COMPLETION_FILTERS:
-        filters["completion"] = ""
-    topics = filter_course_topics(
-        level_topics,
-        query=filters["q"],
-        topic_id=filters["topic"],
-        kind=filters["kind"],
-        duration=filters["duration"],
-        completion=filters["completion"],
-        localize=gettext,
-    )
-    default_topic = next(
-        (topic for topic in topics if not topic["completed"]),
-        topics[0] if topics else None,
-    )
-    requested_topic_id = request.GET.get("show")
-    active_topic = next(
-        (topic for topic in topics if topic["id"] == requested_topic_id),
-        default_topic,
-    )
-    active_topic_id = active_topic["id"] if active_topic else ""
-    active_filters = {key: value for key, value in filters.items() if value}
-    course_path = reverse("course")
-    course_topic_index = [
-        {
-            "id": topic["id"],
-            "title": topic["title"],
-            "href": f'{course_path}?{urlencode({**active_filters, "level": selected_level, "show": topic["id"]})}#topic-{topic["id"]}',
-        }
-        for topic in topics
-    ]
-    catalog_filter_count = len(active_filters)
-    catalog_filters_active = bool(active_filters)
-    course_resume = (
-        {"lesson": active_topic["next_lesson"], "topic": active_topic["title"]}
-        if dashboard.available and not catalog_filters_active and active_topic and active_topic["next_lesson"]
-        else None
-    )
-    result_lesson_count = sum(len(topic["lessons"]) for topic in topics)
-    return render(
-        request,
-        "course.html",
-        {
-            "dashboard": dashboard,
-            "course_topics": topics,
-            "course_topic_index": course_topic_index,
-            "course_checkpoints": checkpoints if not catalog_filters_active else [],
-            "active_topic_id": active_topic_id,
-            "course_resume": course_resume,
-            "catalog_filters_active": catalog_filters_active,
-            "catalog_filter_count": catalog_filter_count,
-            "selected_level": selected_level,
-            "diagnostic_level_applied": request.GET.get("diagnostic") == "applied",
-            "catalog_filters": filters,
-            "catalog_topic_options": level_topics,
-            "catalog_kind_options": LESSON_KINDS.items(),
-            "catalog_result_topic_label": count_label(
-                len(topics), ("тема", "темы", "тем")
-            ),
-            "catalog_result_lesson_label": count_label(
-                result_lesson_count, ("урок", "урока", "уроков")
-            ),
-            "lesson_bookmarks_available": lesson_bookmarks is not None,
-        },
-    )
 
 
 def _safe_next(request: HttpRequest) -> str:
