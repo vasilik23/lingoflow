@@ -335,7 +335,13 @@ def practice_shadowing_view(request):
         pool = [item for item in _polish_flashcard_pool(level, ui_lang) if item.get("audio_normal")]
 
     sample_size = min(8, len(pool))
-    chosen = random.sample(pool, sample_size) if sample_size else []
+    if study_lang == "es" and sample_size:
+        lesson_items = [item for item in pool if "/audio/spanish/" in (item.get("audio_normal") or "")]
+        extra_items = [item for item in pool if "/audio/spanish/" not in (item.get("audio_normal") or "")]
+        lesson_take = min(len(lesson_items), max(sample_size - len(extra_items), min(4, sample_size)))
+        chosen = random.sample(lesson_items, lesson_take) + random.sample(extra_items, sample_size - lesson_take)
+    else:
+        chosen = random.sample(pool, sample_size) if sample_size else []
     from_words = request.GET.get("from") == "words"
     words_back = {"ru": "Слова", "pl": "Słowa", "en": "Words"}.get(ui_lang, "Слова")
     copy = drill_copy(ui_lang)
