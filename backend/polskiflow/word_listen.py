@@ -68,18 +68,28 @@ _SELF_CHECK_COPY = {
 _SELF_CHECK_KEYS = ("confirm", "count", "auto", "hint")
 
 
+_DICTATION_COPY = {
+    "ru": ("Перевод", "Диктант", "Послушай и запиши слово на изучаемом языке", "Написано верно", "Сверь написание", "Правильное написание"),
+    "pl": ("Tłumaczenie", "Dyktando", "Posłuchaj i zapisz usłyszane słowo", "Poprawna pisownia", "Porównaj pisownię", "Poprawna pisownia"),
+    "en": ("Translation", "Dictation", "Listen and type what you hear", "Spelling matched", "Compare your spelling", "Correct spelling"),
+}
+_DICTATION_KEYS = ("tab_translate", "tab_dictation", "prompt", "correct", "compare", "meaning")
+
+
 def _labels(locale):
     return dict(zip(_KEYS, _LABELS.get(locale, _LABELS["en"]), strict=True))
 
 
-def _listen_url(course, level, topic, *, pos=1, from_today=False, writing=False, batch=None, round_token=""):
+def _listen_url(course, level, topic, *, pos=1, from_today=False, writing=False, dictation=False, batch=None, round_token=""):
     path = reverse("word-listen", args=(course, level, topic))
     query = [f"card={pos}"] if pos != 1 else []
     if from_today:
         query.append("from=today")
     if batch is not None:
         query.append(f"batch={batch}")
-    if writing:
+    if dictation:
+        query.append("mode=dictation")
+    elif writing:
         query.append("mode=write")
     if round_token:
         query.append(f"round={round_token}")
@@ -185,21 +195,30 @@ def word_listen(request, course_id, level, topic):
         raise Http404
     if round_token and pos != len(round_results) + 1:
         raise Http404
-    writing = request.GET.get("mode") == "write"
+    raw_mode = request.GET.get("mode", "")
+    dictation = raw_mode == "dictation"
+    writing = raw_mode == "write" or dictation
     if request.method == "POST" and (not writing or pos > total):
         return HttpResponseNotAllowed(["GET", "HEAD"])
     labels = _labels(locale)
     self_check_copy = dict(zip(_SELF_CHECK_KEYS, _SELF_CHECK_COPY[locale], strict=True))
+    dictation_copy = dict(zip(_DICTATION_KEYS, _DICTATION_COPY.get(locale, _DICTATION_COPY["en"]), strict=True))
     context.update(
         self_check_copy=self_check_copy,
+        dictation=dictation,
+        dictation_copy=dictation_copy,
         listen=labels, deck_title=titles[index], selected_level=level.upper(),
         catalog_url=reverse("home") if from_today else f"{reverse('word-decks')}?training={'write' if writing else 'listen'}", position=pos,
-        deck_url=_listen_url(course, level, topic, from_today=from_today, writing=writing, batch=batch),
+        deck_url=_listen_url(course, level, topic, from_today=from_today, writing=writing, dictation=dictation, batch=batch),
         choose_url=_listen_url(course, level, topic, pos=pos, from_today=from_today, batch=batch,
                                round_token=round_token),
-        write_url=_listen_url(course, level, topic, pos=pos, from_today=from_today, writing=True, batch=batch,
+        write_url=_listen_url(course, level, topic, pos=pos, from_today=from_today, writing=True, dictation=dictation, batch=batch,
                               round_token=round_token),
-        full_url=_listen_url(course, level, topic, writing=writing),
+        translate_mode_url=_listen_url(course, level, topic, pos=pos, from_today=from_today, writing=True, dictation=False, batch=batch,
+                                       round_token=round_token),
+        dictation_mode_url=_listen_url(course, level, topic, pos=pos, from_today=from_today, writing=True, dictation=True, batch=batch,
+                                       round_token=round_token),
+        full_url=_listen_url(course, level, topic, writing=writing, dictation=dictation),
         cards_url=_url(course, level, topic), finished=pos > total, total=total,
         from_today=from_today, batch=batch, round_token=round_token,
         daily_scope=_DAILY_SCOPE[locale] if batch else "",
@@ -219,28 +238,39 @@ def word_listen(request, course_id, level, topic):
         if missed:
             retry_token = signing.dumps([missed, []], salt=round_salt)
             context["round_retry_url"] = _listen_url(course, level, topic, from_today=True, writing=writing,
-                                                     batch=batch, round_token=retry_token)
+                                                     dictation=dictation, batch=batch, round_token=retry_token)
     if pos <= total:
         item_number = item_numbers[pos - 1]
         word = words[item_number - 1]
         context.update(
             front=word[COURSE_COLUMNS[course]], audio_url=_audio(course, level, topic, item_number),
-            next_url=_listen_url(course, level, topic, pos=pos + 1, from_today=from_today, writing=writing, batch=batch),
+            next_url=_listen_url(course, level, topic, pos=pos + 1, from_today=from_today, writing=writing, dictation=dictation, batch=batch),
         )
         if writing:
-            # Name the translation language explicitly when course and UI language match.
-            if course == locale == "pl":
-                answer_language = "en"
-            elif course == locale == "en":
-                answer_language = "ru"
-            else:
-                answer_language = locale
-            column = _gloss_column(course, answer_language)
             write_labels = dict(zip(_WRITING_KEYS, _WRITING[locale], strict=True))
-            if course == locale == "pl":
-                write_labels["prompt"] = "Posłuchaj i wpisz angielskie tłumaczenie"
-            elif course == locale == "en":
-                write_labels["prompt"] = "Listen and type the Russian translation"
+            if dictation:
+                answer_language = "it" if course == "it-pilot" else course
+                expected_value = word[COURSE_COLUMNS[course]]
+                write_labels.update(
+                    prompt=dictation_copy["prompt"],
+                    correct=dictation_copy["correct"],
+                    compare=dictation_copy["compare"],
+                    meaning=dictation_copy["meaning"],
+                )
+            else:
+                # Name the translation language explicitly when course and UI language match.
+                if course == locale == "pl":
+                    answer_language = "en"
+                elif course == locale == "en":
+                    answer_language = "ru"
+                else:
+                    answer_language = locale
+                column = _gloss_column(course, answer_language)
+                expected_value = word[column]
+                if course == locale == "pl":
+                    write_labels["prompt"] = "Posłuchaj i wpisz angielskie tłumaczenie"
+                elif course == locale == "en":
+                    write_labels["prompt"] = "Listen and type the Russian translation"
             raw = request.POST.get("translation", "")
             typed = raw.strip()[:_MAX_ANSWER]
             submitted = request.method == "POST"
@@ -249,8 +279,8 @@ def word_listen(request, course_id, level, topic):
             context.update(
                 writing_labels=write_labels, write_max=_MAX_ANSWER, typed=typed, answer_language=answer_language,
                 answered=submitted and (revealed or has_answer), write_error=submitted and not (revealed or has_answer),
-                correct=submitted and not revealed and has_answer and matches_translation(typed, word[column], answer_language),
-                revealed=revealed, meaning=word[column],
+                correct=submitted and not revealed and has_answer and matches_translation(typed, expected_value, answer_language),
+                revealed=revealed, meaning=expected_value,
             )
         else:
             column = _gloss_column(course, locale)
@@ -264,8 +294,8 @@ def word_listen(request, course_id, level, topic):
         if batch and context["answered"] and len(round_results) == pos - 1:
             next_token = signing.dumps([list(item_numbers), [*round_results, context["correct"]]], salt=round_salt)
             context["next_url"] = _listen_url(course, level, topic, pos=pos + 1, from_today=True,
-                                              writing=writing, batch=batch, round_token=next_token)
-            if writing and not context["revealed"] and not context["correct"]:
+                                              writing=writing, dictation=dictation, batch=batch, round_token=next_token)
+            if writing and not dictation and not context["revealed"] and not context["correct"]:
                 # A learner may accept a semantically equivalent answer without changing the automatic score.
                 # The signed URL contains only the result category, never the typed answer.
                 self_token = signing.dumps([list(item_numbers), [*round_results, _SELF_CHECK_CONFIRMED]], salt=round_salt)

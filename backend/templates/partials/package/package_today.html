@@ -1,7 +1,7 @@
 {% load i18n %}
-<section class="card lesson-workspace today-focus-card">
-  <p class="eyebrow">{% if pilot %}{{ pilot.badge }}{% else %}{{ course.localized_title }} · {{ display_level|default:course.level }}{% endif %}</p>
+<section class="card study-today-card today-focus-card">
   {% if pilot %}
+    <p class="eyebrow">{{ pilot.badge }}</p>
     {% if study_mode.selected.code != course.id %}<h2>{{ pilot.title }}</h2>{% endif %}
     <p class="muted">{{ pilot.note }}</p>
   {% endif %}
@@ -18,7 +18,13 @@
       <progress aria-labelledby="package-today-progress-label" max="{% if level_total %}{{ level_total }}{% else %}{{ activity_count }}{% endif %}" value="{% if level_total %}{{ level_completed }}{% else %}{{ completed_count }}{% endif %}"></progress>
     </div>
     {% if next_lesson %}
-      <h2 id="package-today-next">{{ next_lesson.title }}</h2>
+      <div class="study-feature-heading">
+        <span class="task-icon" aria-hidden="true">{% include 'components/icon.html' with name='speak' %}</span>
+        <div class="daily-copy">
+          <p class="eyebrow">{{ study_mode.copy.next_lesson }}</p>
+          <h2 id="package-today-next">{{ next_lesson.title }}</h2>
+        </div>
+      </div>
       {% if pilot and completed_count %}{% firstof pilot.resume as action_label %}{% elif pilot %}{% firstof pilot.start as action_label %}{% else %}{% firstof study_mode.copy.start as action_label %}{% endif %}
       {% include "partials/today_primary_action.html" with destination=next_lesson.url label=action_label description_id="package-today-next" show_arrow=True only %}
     {% else %}
