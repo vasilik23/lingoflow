@@ -359,11 +359,36 @@ def pricing_view(request):
     enabled = billing_enabled()
     if enabled:
         copy["pro_price"] = settings.PRO_MONTHLY_PRICE_EUR
+        copy["subtitle"] = {
+            "ru": "Базовый курс бесплатен; подписка Pro открывает расширенную ИИ-проверку.",
+            "pl": "Podstawowy kurs jest bezpłatny; plan Pro odblokowuje rozszerzone sprawdzanie AI.",
+            "en": "Core courses are free; Pro unlocks extended AI writing and speaking feedback.",
+        }.get(locale, copy["subtitle"])
+    copy["portal_cta"] = {
+        "ru": "Управлять подпиской / Отменить",
+        "pl": "Zarządzaj subskrypcją / Anuluj",
+        "en": "Manage or cancel subscription",
+    }.get(locale, "Manage or cancel subscription")
+    checkout_state = request.GET.get("checkout", "")
+    checkout_notice = ""
+    if checkout_state == "success":
+        checkout_notice = {
+            "ru": "Оплата получена. Статус Pro обновится автоматически в течение минуты.",
+            "pl": "Płatność otrzymana. Status Pro zaktualizuje się automatycznie w ciągu minuty.",
+            "en": "Payment received. Your Pro status will activate automatically within a minute.",
+        }.get(locale, "")
+    elif checkout_state == "cancel":
+        checkout_notice = {
+            "ru": "Оформление отменено. Списания не было.",
+            "pl": "Płatność anulowana. Nie pobrano opłaty.",
+            "en": "Checkout canceled. You were not charged.",
+        }.get(locale, "")
     is_pro = request_has_pro_plan(request)
     return _private(render(request, "pricing.html", {
         "pricing": copy,
         "billing_enabled": enabled,
         "is_pro": is_pro,
+        "checkout_notice": checkout_notice,
     }))
 
 

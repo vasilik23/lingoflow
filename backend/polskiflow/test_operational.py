@@ -42,3 +42,29 @@ class OperationalProbeTests(SimpleTestCase):
 
         self.assertEqual(response.status_code, 503)
         self.assertEqual(response.json()["checks"]["configuration"], "unavailable")
+
+    @override_settings(
+        HOSTED_BROWSER_POLICY_ENABLED=True,
+        SUPABASE_URL="https://example.supabase.co",
+        SUPABASE_ANON_KEY="anon-key",
+    )
+    def test_hosted_readiness_rejects_sqlite_fallback(self):
+        response = self.client.get("/ready/")
+
+        self.assertEqual(response.status_code, 503)
+        self.assertEqual(response.json()["checks"]["configuration"], "unavailable")
+
+    def test_readiness_fails_closed_when_configured_redis_is_unreachable(self):
+        with (
+            patch("polskiflow.operational_views._redis_cache_configured", return_value=True),
+            patch("polskiflow.operational_views.cache.get", side_effect=ConnectionError("redis down")),
+        ):
+            response = self.client.get("/ready/")
+
+        self.assertEqual(response.status_code, 503)
+        self.assertEqual(response.json()["checks"]["cache"], "unavailable")
+
+    @override_settings(SECURE_SSL_REDIRECT=True)
+    def test_probes_are_exempt_from_ssl_redirect(self):
+        self.assertEqual(self.client.get("/health/").status_code, 200)
+        self.assertEqual(self.client.get("/ready/").status_code, 200)

@@ -21,6 +21,14 @@ def _assignment(token, owner, stage):
     return signed["assignment"]
 
 
+def _pro_required(request):
+    from polskiflow.billing import billing_enabled, request_has_pro_plan
+
+    if billing_enabled() and not request_has_pro_plan(request):
+        return _response({"error": _("ИИ-проверка речи доступна в тарифе Pro."), "upgrade_url": "/pricing/"}, 402)
+    return None
+
+
 def _quota(request):
     if not speaking_ai_available():
         return _response({"error": _(UNAVAILABLE)}, 503)
@@ -41,6 +49,9 @@ def _quota(request):
 def ai_speech_transcribe(request):
     if request.supabase_user is None:
         return _response({"error": _("Войди снова, чтобы проверить текст с ИИ.")}, 401)
+    pro_blocked = _pro_required(request)
+    if pro_blocked is not None:
+        return pro_blocked
     try:
         if request.content_type != "multipart/form-data" or set(request.POST) != {"token", "consent"} or request.POST.get("consent") != "true" or set(request.FILES) != {"audio"}:
             raise ValueError
@@ -71,6 +82,9 @@ def ai_speech_transcribe(request):
 def ai_speech_review(request):
     if request.supabase_user is None:
         return _response({"error": _("Войди снова, чтобы проверить текст с ИИ.")}, 401)
+    pro_blocked = _pro_required(request)
+    if pro_blocked is not None:
+        return pro_blocked
     if request.content_type != "application/json":
         return _response({"error": _("Некорректный запрос проверки.")}, 415)
     if len(request.body) > 40000:

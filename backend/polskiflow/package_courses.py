@@ -329,6 +329,11 @@ def available_packages():
 
 
 def registered_package(course_id):
+    if course_id == "en":
+        from polskiflow.english_course import english_course, english_course_enabled
+
+        if english_course_enabled():
+            return english_course()
     return available_packages().get(course_id)
 
 

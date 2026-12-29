@@ -147,7 +147,15 @@ try:
 except ImportError:
     pass
 else:
-    MIDDLEWARE.insert(1, "whitenoise.middleware.WhiteNoiseMiddleware")
+    _sec_idx = MIDDLEWARE.index("django.middleware.security.SecurityMiddleware")
+    MIDDLEWARE.insert(_sec_idx + 1, "whitenoise.middleware.WhiteNoiseMiddleware")
+    if not DEBUG and os.environ.get("VERCEL", "") != "1":
+        STORAGES = {
+            "default": {"BACKEND": "django.core.files.storage.FileSystemStorage"},
+            "staticfiles": {
+                "BACKEND": "whitenoise.storage.CompressedManifestStaticFilesStorage",
+            },
+        }
 
 LANGUAGE_CODE = "ru"
 LANGUAGES = [("ru", "Русский"), ("pl", "Polski"), ("en", "English")]
@@ -216,6 +224,7 @@ CSRF_TRUSTED_ORIGINS = [
 SECURE_SSL_REDIRECT = os.environ.get(
     "DJANGO_SECURE_SSL_REDIRECT", str(not DEBUG)
 ).lower() == "true"
+SECURE_REDIRECT_EXEMPT = [r"^health/$", r"^ready/$"]
 if _hosted:
     AUTH_COOKIE_SECURE = CSRF_COOKIE_SECURE = SESSION_COOKIE_SECURE = True
     CSRF_TRUSTED_ORIGINS = list(_hosted.csrf_trusted_origins)

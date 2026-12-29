@@ -27,6 +27,10 @@ def _response(payload, status=200):
 def ai_writing_review(request):
     if request.supabase_user is None:
         return _response({"error": _("Войди снова, чтобы проверить текст с ИИ.")}, 401)
+    from polskiflow.billing import billing_enabled, request_has_pro_plan
+
+    if billing_enabled() and not request_has_pro_plan(request):
+        return _response({"error": _("ИИ-проверка письма доступна в тарифе Pro."), "upgrade_url": "/pricing/"}, 402)
     if request.content_type != "application/json":
         return _response({"error": _("Некорректный запрос проверки.")}, 415)
     if len(request.body) > 40000:

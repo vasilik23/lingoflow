@@ -251,9 +251,12 @@ class StudyModeMiddleware:
                 from polskiflow.package_course_views import italian_pilot_surface
 
                 return italian_pilot_surface(request, surface, selected=True)
-            foreign_route = route in {
-                "package-course-lesson", "unit-checkpoint",
-            } or bool(route and route.startswith("spanish-") and route != "spanish-guest-demo")
+            checkpoint_lang = request.resolver_match.kwargs.get("language")
+            foreign_route = (
+                route == "package-course-lesson"
+                or (route == "unit-checkpoint" and checkpoint_lang != ITALIAN_PILOT_ID)
+                or bool(route and route.startswith("spanish-") and route != "spanish-guest-demo")
+            )
             if foreign_route:
                 return private(render(
                     request, "study_mode_polish_link.html", {"inactive_study_route": True},
@@ -265,7 +268,7 @@ class StudyModeMiddleware:
                 status=200 if safe_read else 409,
             ))
         if course_code == "en" and route and (
-            route == "unit-checkpoint"
+            (route == "unit-checkpoint" and request.resolver_match.kwargs.get("language") != "en")
             or (route.startswith("spanish-") and route != "spanish-guest-demo")
         ):
             return private(render(

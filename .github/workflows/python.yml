@@ -27,6 +27,7 @@ concurrency:
 jobs:
   beta-metrics-database:
     runs-on: ubuntu-24.04
+    timeout-minutes: 15
     services:
       postgres:
         image: postgres:17
@@ -44,6 +45,8 @@ jobs:
       PGPASSWORD: disposable-ci-fixture
     steps:
       - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
       - name: Verify isolated diagnostics schema and integrity
         run: >-
           psql -v ON_ERROR_STOP=1
@@ -62,6 +65,20 @@ jobs:
           -f supabase/tests/checkpoint_completions.sql
           -f supabase/migrations/20261211134506_italian_learning_funnel.sql
           -f supabase/tests/italian_learning_funnel.sql
+          -f supabase/tests/rls_extra_fixture.sql
+          -f supabase/migrations/20260825122421_reading_library_dictionary.sql
+          -f supabase/migrations/20260827233000_sm2_personal_words.sql
+          -f supabase/tests/sm2_conditional_review.sql
+          -f supabase/migrations/20261009070012_b1_run_attempts.sql
+          -f supabase/tests/b1_run_attempts.sql
+          -f supabase/migrations/20261021075525_b2_listening_attempts.sql
+          -f supabase/tests/b2_listening_rls.sql
+          -f supabase/migrations/20261203153006_study_lesson_state.sql
+          -f supabase/tests/study_lesson_state.sql
+          -f supabase/migrations/20261206101905_spanish_review_spacing.sql
+          -f supabase/migrations/20261226231000_allow_polish_in_study_lesson_state.sql
+          -f supabase/migrations/20261227013000_restore_spanish_review_spacing_with_pl.sql
+          -f supabase/tests/spanish_review_spacing.sql
       - name: Verify the first-week report on a separate synthetic PostgreSQL database
         shell: bash
         run: |
@@ -72,17 +89,24 @@ jobs:
           diff -u <(printf '%s\n' "$expected") <(printf '%s\n' "$actual")
   test:
     runs-on: ubuntu-24.04
+    timeout-minutes: 20
     defaults:
       run:
         working-directory: backend
     steps:
       - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
       - uses: actions/setup-python@v6
         with:
           python-version-file: backend/.python-version
           cache: pip
           cache-dependency-path: backend/requirements.lock
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
       - run: python -m pip install --disable-pip-version-check -r requirements.lock
-      - run: python manage.py test
+      - run: python manage.py test --parallel
+      - run: node polskiflow/test_pwa_audio_worker.cjs && node polskiflow/test_listening_audio.cjs && node polskiflow/test_spanish_reader_speech.cjs
       - run: python manage.py check
       - run: python manage.py makemigrations --check --dry-run

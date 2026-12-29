@@ -49,6 +49,16 @@ OPTIONAL_DATASETS = {
         "course_id,level,unit_id,completed_on",
         "course_id.asc,level.asc,unit_id.asc",
     ),
+    "user_course_preferences": (
+        "STUDY_ACCOUNT_SYNC_ENABLED",
+        "course_id,level,updated_at",
+        "course_id.asc",
+    ),
+    "user_subscriptions": (
+        "BILLING_ENABLED",
+        "plan,status,provider,current_period_end,updated_at",
+        "updated_at.asc",
+    ),
 }
 
 _MISSING_TABLE = object()
