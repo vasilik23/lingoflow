@@ -1,33 +1,42 @@
 ---
 name: polskiflow-testing
-description: Verify LingoFlow code and releases with Django, ops, browser, mobile and deployment checks. Use for regression testing and release evidence, including Supabase verification when affected.
+description: Verify LingoFlow code, localization, database migrations, JS/mobile tests, and production deployments. Use for regression testing and release evidence.
 ---
 
-# LingoFlow testing
+# LingoFlow Testing
 
-Resolve the interpreter for `backend/manage.py` with the IDE's `get_python_environment` when available. In a shell-only session, use the checkout's configured environment or the documented `backend/.venv` setup. Reuse the resolved interpreter for checks in that checkout.
+Resolve the Python interpreter (`backend/.venv/bin/python` locally). Run checks from the repository root or `backend/` as appropriate; confirm nonzero test discovery (zero tests discovered is a FAIL).
 
-From the checkout being verified, run `node ops/release-check.mjs <configured-python>`. Add `--ops` for affected ops tools. Use its one-line JSON summary and open only the relevant section of the full temporary log if a check fails.
+## Mandatory release baseline
+Run before every PR and release (required by `AGENTS.md`, including docs-only PRs):
+```bash
+backend/.venv/bin/python backend/manage.py check
+backend/.venv/bin/python backend/manage.py makemigrations --check --dry-run
+backend/.venv/bin/python backend/manage.py test --parallel
+git diff --check HEAD --
+```
+Or run the unified release runner when Node is available:
+```bash
+node ops/release-check.mjs backend/.venv/bin/python
+```
 
-If the runner is unavailable, run the Django commands from backend/ and run `git diff --check HEAD --` from the checkout root:
+## Targeted verification by change area
+- **Localization (`django.po`, templates, `ui_text`):**
+  - Run `compilemessages -l en -l pl`, `build_ui_catalog --language en`, `build_ui_catalog --language pl`, and `test_localization`, `test_english_localization`, `test_runtime_catalog`, `test_browser_localization_coverage`.
+  - Verify `.po` ↔ `.mo` parity for **both** `pl` and `en` and check plural forms (`msgstr[0..2]` for `pl`, `msgstr[0..1]` for `en`).
+- **UI / CSS / Accessibility:**
+  - Run `test_theme_palette` (WCAG 2.2 AA contrast in light Honey Sand and dark Warm Sand OLED) and `test_scope2_ui_fixes`.
+  - Check both themes, 320/390/768/1363px widths, `:hover`/`:focus-visible`/`[aria-pressed="true"]`, 44px touch targets, and keyboard navigation.
+- **4-course parity (`pl`, `es`, `en`, `it-pilot`):**
+  - Run `test_lessons`, `test_spanish_pilot`, `test_english_course`, `test_italian_pilot`, `test_package_courses`, `test_word_decks`, `test_practice_drills`, `test_unit_checkpoints`.
+- **Billing / Auth / Security:**
+  - Run `test_billing`, `test_auth`, `test_account_security`, `test_auth_rate_limit`, `test_auth_cache`. Test webhook events (`checkout.session.completed`, `customer.subscription.updated/deleted`, `invoice.payment_failed`), `billing_portal_view`, `request_has_pro_plan`, and 503 handling.
+- **Client JS & Mobile:**
+  - Run all `backend/polskiflow/test_*.cjs` with Node (including `test_pwa_audio_worker.cjs`, `test_listening_audio.cjs`, `test_spanish_reader_speech.cjs`).
+  - For mobile changes run `npm run verify` in `mobile/`.
+- **Supabase migrations & RLS:**
+  - Verify ordered application, `revoke all ... from public, anon, authenticated`, RLS `(select auth.uid()) = user_id`, and run relevant `supabase/tests/*.sql`.
+- **AI prompts/providers:** use `$lingoflow-ai-evaluation`.
 
-~~~text
-<configured-python> manage.py test
-<configured-python> manage.py check
-<configured-python> manage.py makemigrations --check --dry-run
-~~~
-
-Confirm nonzero test discovery and a successful exit. Running discovery from the repository root previously found zero tests. Do not treat that as PASS. Before publication also run git diff --check; run node --test ops/*.test.mjs for affected ops tools. The full Django/system/drift release baseline remains required by AGENTS.md, including documentation releases.
-
-Choose additional verification by actual change:
-- UI: real browser, relevant mobile/desktop widths, affected RU/PL/EN states, keyboard, console and recovery path. Record mocks and environment. A screenshot is not persistence evidence.
-- Progress: finish a real daily-plan lesson, revisit Today, assert retained plan/checkmark plus increased count/percentage and persisted data. /tasks/ remains a compatibility redirect.
-- Shared course flows: exercise PL and ES through normal entry points. Switch courses within one account and vary the UI locale independently. Where applicable, check invalid activity IDs, old links/API shapes, and that saving or replaying a result affects only the intended learner, course and activity.
-- PWA audio: confirm public audio fetch and CORS from the app origin, wait for the service worker to cache the clip, then disable network and use the lesson player. Verify playback and cached range responses. Record browser/device and whether the lesson was already open.
-- Database: inspect prerequisites, ordered migration, counts/behavior, ownership/RLS/grants and advisors. Do not apply content previews as migrations without the verified release workflow.
-- Mobile: npm run verify in mobile/. For a release, record the EAS build profile and status, simulator launch, and physical-device acceptance as separate checks.
-- AI: use $lingoflow-ai-evaluation; HTTP 200/schema PASS does not certify grammar or scoring.
-
-After the intended exact commit is READY in Production, run a concise changed-flow smoke and deployment-scoped error/fatal log scan. Do not repeat broad production regression or the full suite without a new risk. Report failed, passed and unrun checks accurately. Physical Safari/VoiceOver/microphone/old-profile acceptance stays separate from Chromium emulation and fixtures.
-
-Save routine full logs outside Git; return counts, status and failures. Never publish credentials, browser storage or learner submissions.
+## Post-merge production smoke
+After the exact commit is `READY` in production, verify `https://lingoflow-learn.vercel.app/health/` returns `200` (and `/ready/` where configured), smoke the changed flow, and report passed, failed, and unrun checks honestly. Never publish tokens or learner data.

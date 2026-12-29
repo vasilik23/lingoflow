@@ -1,17 +1,29 @@
 ---
 name: polskiflow-git
-description: Deliver LingoFlow changes through isolated branches, GitHub CI/PRs, ordered database releases and exact-commit Vercel verification.
+description: Deliver LingoFlow changes through isolated branches, GitHub CI/PRs, ordered Supabase releases, exact-commit Vercel verification, and synchronized documentation.
 ---
 
-# LingoFlow delivery
+# LingoFlow Git & Release Delivery
 
-- Inspect status and fetch current main. Preserve the user's branch and dirty files; use a clean isolated worktree for a coherent change. Do not stage the whole root checkout. Temporary worktrees can expire: verify .git/registration before reuse, create a fresh checkout from refs when needed, and do not prune other worktrees.
-- Review staged paths/diff for secrets, browser state, local DBs and unrelated work. Use $polskiflow-testing for the required release baseline; record actual commands/results, not remembered test totals.
-- Create a focused PR with final behavior, evidence and DB impact. Use structured body arguments or --body-file. Wait for relevant GitHub CI and Vercel Preview; if checks are missing, inspect workflow path filters/events rather than claiming success. After repeated GraphQL timeouts, a GitHub REST call is a valid fallback; verify state before repeating a mutation.
-- Honor existing session publication authorization. Keep experimental AI candidates in draft and out of main until evaluated; general publish permission does not convert an unaccepted candidate into a release.
-- For database-dependent changes follow compatible migration → assertions → application release. Content preview/receipt generation alone does not authorize or prove production application.
-- After merge verify Vercel team/project/environment, exact full commit SHA, READY and canonical alias. If Git integration did not create a deployment, inspect first; deploy the intended exact SHA only within authorized scope. A previous green deployment is insufficient.
-- Smoke the affected flow and scan deployment-scoped error/fatal logs. Prefer connected Vercel/Supabase tools and return selected fields. Use Vercel's protected-deployment skill for protected URLs; preserve protection and keep temporary tokens out of logs.
-- When asked to sync the README the user sees, identify the IDE checkout and branch with `git status --short --branch` and `git worktree list`. Fast-forward a clean local `main` when authorized. Preserve divergent branches and dirty files and report the checkout that contains the verified update.
+## Branching and batching (Vercel quota discipline)
+- Check `git status --short --branch` and start from up-to-date `main` on a focused working branch (`fix/...`, `feat/...`, `docs/...`). Preserve any unrelated local changes.
+- Group related edits into release-sized batches; avoid noisy intermediate pushes to preview-enabled branches to conserve Vercel deployment quota.
+- Never commit secrets, `.env.local`, local SQLite DB changes, or browser session state. Review `git diff --stat` and `git diff --check` before committing.
 
-README is the single future-work plan. Close finished milestones in `docs/completed-work.md` and link to release evidence. Describe a PR as pending until merged and distinguish EAS artifacts from device acceptance. Keep dates, quotas and commit IDs in project records.
+## Ordered database releases
+- Treat `supabase/migrations/` as immutable ordered production migrations.
+- For DB-dependent features follow: **compatible migration → apply & verify RLS/grants → application release**.
+- Never apply unverified content previews as migrations; obtain explicit user confirmation before pushing migrations to production Supabase (`supabase db push`).
+
+## PR, CI, and production verification
+1. Run the `$polskiflow-testing` baseline locally before opening a PR.
+2. Create a concise PR (`gh pr create`) describing behavior, affected courses/surfaces, DB impact, and test evidence.
+3. Require **all** GitHub CI checks (`Python/test`, `Python/beta-metrics-database`, and `Mobile`/`Operations` when triggered) plus `Vercel` Preview for the **exact candidate commit** to be green before merging.
+4. Squash-merge (`gh pr merge <num> --squash --delete-branch`), update local `main` (`git checkout main && git pull --ff-only`), and verify the canonical production domain (`https://lingoflow-learn.vercel.app/health/` → `200` + changed-flow smoke).
+5. If Vercel rejects a build due to quota, keep the live release running and wait for capacity instead of repeatedly pushing.
+
+## Mandatory documentation sync (AGENTS.md)
+Before merging every completed feature, content, or infrastructure run:
+- Update `README.md` («Что уже работает» and «План работ») so it matches production reality.
+- Record finished work in `docs/completed-work.md` (date, scope, verification, boundaries).
+- Update `docs/human-checklist.md`, `docs/design-system.md`, or `docs/project-history.md` when affected.
