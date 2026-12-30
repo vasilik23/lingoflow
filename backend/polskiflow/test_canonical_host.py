@@ -59,7 +59,7 @@ class CanonicalHostTests(SimpleTestCase):
                 self.assertNotContains(login, 'class="migration-notice"')
                 self.assertContains(login, 'href="/forgot-password/"')
                 self.assertContains(login, 'href="/register/"')
-                self.assertNotContains(login, 'class="auth-entry-links"')
+                self.assertContains(login, 'class="auth-entry-links"')
                 register = client.get("/register/")
                 self.assertNotContains(register, 'class="migration-notice"')
                 self.assertContains(register, 'class="auth-entry-links"')
