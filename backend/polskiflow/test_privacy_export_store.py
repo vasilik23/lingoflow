@@ -156,7 +156,7 @@ class PrivacyExportStoreTests(SimpleTestCase):
     def test_absence_requires_optional_off_and_known_missing_table_error(self, fetch):
         def read(request, **_):
             table, _query = _route(request)
-            if table == "study_lesson_state":
+            if table in {"study_lesson_state", "user_course_preferences", "user_subscriptions"}:
                 raise _error(404, "PGRST205")
             if table == "checkpoint_completions":
                 raise _error(404, "42P01", 'relation "public.checkpoint_completions" does not exist')
