@@ -882,7 +882,7 @@ button:disabled { cursor: not-allowed; }
 .sentence-builder-tokens { margin-top: .75rem; }
 .sentence-token { width: auto; max-width: 100%; min-height: 2.65rem; margin: 0; padding: .55rem .8rem; overflow-wrap: anywhere; border: 1px solid var(--line); background: var(--surface); color: var(--text); }
 .sentence-token:hover:not(:disabled) { border-color: var(--primary); background: var(--primary-soft); color: var(--primary-dark); }
-.sentence-token:disabled { opacity: .35; cursor: default; }
+.sentence-token:disabled { opacity: .55; cursor: default; }
 .sentence-token.selected { border-color: var(--primary); background: var(--primary-soft); color: var(--primary-dark); }
 .sentence-builder-controls { display: grid; grid-template-columns: minmax(0, .7fr) minmax(0, 1fr); gap: .7rem; }
 .sentence-builder-result { margin-top: .8rem; padding: 1rem; border: 1px solid; border-radius: 1rem; }
@@ -1670,7 +1670,7 @@ section.run-review > h2, .run-review-source > h2 { font-size: 1.1rem; }
 .study-audio p { flex-basis: 100%; font-size: .82rem; }
 .study-feedback { margin: 0; padding: .75rem; border-radius: .75rem; }
 .study-feedback-correct { background: var(--green-soft); color: var(--green); }
-.study-feedback-retry { background: var(--amber-soft, var(--surface-soft)); color: var(--text); }
+.study-feedback-retry { background: var(--primary-soft); color: var(--text); }
 .spanish-demo { gap: .85rem; }
 .spanish-demo > :is(h1, p), .spanish-demo .study-dialogue, .spanish-demo .lesson-footer-actions { margin-block: 0; }
 .spanish-question > .study-dialogue { margin-block: .6rem .75rem; }
@@ -1852,12 +1852,12 @@ section.run-review > h2, .run-review-source > h2 { font-size: 1.1rem; }
 
 /* Quiet, opaque study surfaces; floating chrome and segmented controls share iOS-inspired tokens. */
 :root {
-  --chrome-glass: rgb(255 255 255 / .82);
-  --chrome-toolbar-glass: rgb(247 247 249 / .80);
-  --chrome-popover: rgb(255 255 255 / .93);
-  --chrome-edge: rgb(100 105 145 / .24);
-  --chrome-highlight: rgb(255 255 255 / .86);
-  --chrome-shadow: 0 8px 26px rgb(34 35 68 / .13);
+  --chrome-glass: rgb(255 255 255 / .86);
+  --chrome-toolbar-glass: rgb(245 244 240 / .84);
+  --chrome-popover: rgb(255 255 255 / .95);
+  --chrome-edge: rgb(138 119 96 / .22);
+  --chrome-highlight: rgb(255 255 255 / .88);
+  --chrome-shadow: 0 8px 26px rgb(42 35 24 / .10);
   --segment-track-bg: var(--surface-soft);
   --segment-track-border: var(--line);
   --segment-track-radius: 1rem;
@@ -1870,12 +1870,12 @@ section.run-review > h2, .run-review-source > h2 { font-size: 1.1rem; }
   --segment-active-border: color-mix(in srgb, var(--primary) 42%, var(--line));
 }
 :root[data-theme="dark"] {
-  --chrome-glass: rgb(31 31 39 / .88);
-  --chrome-toolbar-glass: rgb(21 21 24 / .82);
-  --chrome-popover: rgb(31 31 39 / .95);
-  --chrome-edge: rgb(181 187 220 / .28);
-  --chrome-highlight: rgb(236 238 255 / .10);
-  --chrome-shadow: 0 9px 28px rgb(0 0 0 / .38);
+  --chrome-glass: rgb(28 28 30 / .88);
+  --chrome-toolbar-glass: rgb(18 18 19 / .84);
+  --chrome-popover: rgb(28 28 30 / .96);
+  --chrome-edge: rgb(200 178 148 / .22);
+  --chrome-highlight: rgb(242 232 216 / .08);
+  --chrome-shadow: 0 9px 28px rgb(0 0 0 / .42);
 }
 
 /* Consolidated navigation (mobile floating capsule dock + desktop floating sidebar) and sticky translucent toolbar. */
@@ -3143,7 +3143,7 @@ section.run-review > h2, .run-review-source > h2 { font-size: 1.1rem; }
 
 .course-resume-card {
   display: grid;
-  gap: var(--ui-space-3, .75rem);
+  gap: .75rem;
   margin-block-end: 1rem;
 }
 .course-resume-copy {

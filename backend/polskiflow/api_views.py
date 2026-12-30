@@ -555,7 +555,7 @@ def learner_profile_v1(request):
         if not save_profile_settings(
             request.supabase_access_token, user.id,
             display_name.strip(), level, daily_goal,
-            **({"daily_goal_minutes": minute_goal} if "daily_goal_lessons" not in payload else {}),
+            **({"daily_goal_minutes": minute_goal} if ("daily_goal_minutes" in payload or "daily_goal_lessons" not in payload) else {}),
         ):
             return _unavailable_response("learner-profile")
     try:

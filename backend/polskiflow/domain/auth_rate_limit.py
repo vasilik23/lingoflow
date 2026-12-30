@@ -43,7 +43,15 @@ def _allow(action: str, scope: str, value: str, limit: int, window: int) -> bool
 
 def _client_address(request) -> str:
     if getattr(settings, "TRUST_X_FORWARDED_FOR", False) or getattr(settings, "VERCEL", False):
+        vercel_ip = request.META.get("HTTP_X_VERCEL_FORWARDED_FOR", "").strip()
+        if vercel_ip:
+            return vercel_ip.split(",")[-1].strip()
+        real_ip = request.META.get("HTTP_X_REAL_IP", "").strip()
+        if real_ip:
+            return real_ip
         forwarded = request.META.get("HTTP_X_FORWARDED_FOR", "")
         if forwarded:
-            return forwarded.split(",", 1)[0].strip()
+            parts = [part.strip() for part in forwarded.split(",") if part.strip()]
+            if parts:
+                return parts[-1]
     return request.META.get("REMOTE_ADDR", "unknown")

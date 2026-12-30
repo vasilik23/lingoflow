@@ -71,6 +71,7 @@ def create_stripe_checkout_session(
         "success_url": success_url,
         "cancel_url": cancel_url,
         "consent_collection[terms_of_service]": "required",
+        "allow_promotion_codes": "true",
         "metadata[user_id]": user_id,
         "subscription_data[metadata][user_id]": user_id,
     }

@@ -1,7 +1,7 @@
 (function () {
-  const ui = (typeof window !== "undefined" && window.PolskiFlowI18n?.t) || ((text, ...values) => Array.isArray(text) ? text.map((part, i) => part + (values[i] ?? "")).join("") : text);
-
   "use strict";
+
+  const ui = (typeof window !== "undefined" && window.PolskiFlowI18n?.t) || ((text, ...values) => Array.isArray(text) ? text.map((part, i) => part + (values[i] ?? "")).join("") : text);
 
   function messageFor(state) {
     if (state === "sent" || state === "synced") return ui("Результат сохранён.");
@@ -63,6 +63,10 @@
     }
 
     async function flush() {
+      if (!panel.isConnected || currentSaved || needsAttention) {
+        window.removeEventListener("online", flush);
+        return;
+      }
       if (flushing) return;
       flushing = true;
       retry.disabled = true;
@@ -71,6 +75,7 @@
       catch (error) { if (!currentSaved && !needsAttention) status.textContent = ui("Нет соединения. Результат остаётся в этом браузере."); }
       retry.disabled = false;
       flushing = false;
+      if (currentSaved || needsAttention) window.removeEventListener("online", flush);
     }
 
     retry.addEventListener("click", flush);

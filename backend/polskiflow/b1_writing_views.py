@@ -8,7 +8,7 @@ from polskiflow.auth import require_supabase_user
 from polskiflow.auth_views import require_browser_user
 from polskiflow.b1_writing_store import validate_attempt, save_writing_attempt
 from polskiflow.domain.api_rate_limit import consume_api_mutation
-from polskiflow.ai_writing import assignment_token
+from polskiflow.ai_writing import assignment_token, writing_ai_available
 
 from polskiflow.domain.b1_exam_writing import SETS, SOURCE
 
@@ -24,6 +24,7 @@ def exam_writing(request):
     response = render(request, "b1_exam_writing.html", {
         "writing_sets": SETS, "selected_set": selected, "exam_tasks": tasks,
         "writing_source": SOURCE,
+        "writing_ai_available": writing_ai_available(),
     })
     response["Cache-Control"] = "private, no-store"
     return response

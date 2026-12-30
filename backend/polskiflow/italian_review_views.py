@@ -104,7 +104,10 @@ def italian_phrase_review(request):
     scope = _scope(request)
     course_id = scope[2]
     if request.method == "POST" and (limited := _mutation_rate_limit(request, "answer")):
-        return limited
+        response = _render(request, course_id=course_id, status=429)
+        if retry_after := limited.headers.get("Retry-After"):
+            response["Retry-After"] = retry_after
+        return response
     rows = load_study_rows(*scope)
     if rows is None:
         return _render(request, course_id=course_id, status=503)

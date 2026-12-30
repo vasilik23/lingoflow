@@ -263,20 +263,20 @@ class BrowserAuthTests(SimpleTestCase):
         self.assertContains(response, 'href="/forgot-password/"')
 
     def test_auth_entry_keeps_context_without_appearance_controls(self):
-        lesson_path = "/demo/es/?phase=write"
+        lesson_path = "/pilot/es/a1/cafe/?phase=write"
         for path, alternate in (("/login/", "/register/"), ("/register/", "/login/")):
             with self.subTest(path=path):
                 response = self.client.get(path, {"next": lesson_path})
                 self.assertNotContains(response, "data-theme-select aria-label=")
                 self.assertContains(response, 'class="auth-entry-heading"')
                 self.assertContains(response, f'name="next" value="{lesson_path}"')
-                self.assertContains(response, f'href="{alternate}?next=%2Fdemo%2Fes%2F%3Fphase%3Dwrite"')
+                self.assertContains(response, f'href="{alternate}?next=%2Fpilot%2Fes%2Fa1%2Fcafe%2F%3Fphase%3Dwrite"')
                 self.assertNotContains(response, 'name="language"')
 
     @patch("polskiflow.auth_views.request_password_reset")
     def test_leaving_password_recovery_returns_to_the_original_login_context(self, recover):
-        lesson_path = "/demo/es/?phase=write"
-        query = "?next=%2Fdemo%2Fes%2F%3Fphase%3Dwrite"
+        lesson_path = "/pilot/es/a1/cafe/?phase=write"
+        query = "?next=%2Fpilot%2Fes%2Fa1%2Fcafe%2F%3Fphase%3Dwrite"
         start = self.client.get("/login/" + query)
         self.assertContains(start, f'href="/forgot-password/{query}"')
 
@@ -380,7 +380,7 @@ class BrowserAuthTests(SimpleTestCase):
     @patch("polskiflow.auth_views.request_password_reset")
     @patch("polskiflow.auth_views.update_password")
     def test_password_reset_returns_to_the_course_only_in_the_requesting_browser(self, update, recover):
-        destination = "/demo/es/?phase=write"
+        destination = "/pilot/es/a1/cafe/?phase=write"
         request = self.client.post("/forgot-password/", {
             "email": "learner@example.test", "next": destination,
         })
@@ -391,12 +391,12 @@ class BrowserAuthTests(SimpleTestCase):
         data = {"recovery_token": "fixture", "password": "SamplePassword875",
                 "password_confirmation": "SamplePassword875"}
         invalid = self.client.post("/reset-password/", {**data, "password_confirmation": "mismatch"})
-        self.assertContains(invalid, 'href="/login/?next=%2Fdemo%2Fes%2F%3Fphase%3Dwrite"')
+        self.assertContains(invalid, 'href="/login/?next=%2Fpilot%2Fes%2Fa1%2Fcafe%2F%3Fphase%3Dwrite"')
         self.assertNotIn("web_recovery_return", invalid.cookies)
         update.assert_not_called()
         completed = self.client.post("/reset-password/", {**data, "next": "https://example.test/"})
         self.assertRedirects(
-            completed, "/login/?password_reset=1&next=%2Fdemo%2Fes%2F%3Fphase%3Dwrite",
+            completed, "/login/?password_reset=1&next=%2Fpilot%2Fes%2Fa1%2Fcafe%2F%3Fphase%3Dwrite",
             fetch_redirect_response=False,
         )
         self.assertEqual(completed.cookies["web_recovery_return"]["max-age"], 0)
@@ -514,8 +514,8 @@ class BrowserAuthTests(SimpleTestCase):
     def test_first_and_resent_confirmation_return_to_the_same_place(self, login, resend, signup, rate):
         for course, start, target in (
             ("pl", "/", "/welcome/"), ("es", "/", "/"),
-            ("es", "/demo/es/?phase=write", "/demo/es/?phase=write"),
-            ("pl", "/demo/es/?phase=write", "/welcome/"),
+            ("es", "/pilot/es/a1/cafe/?phase=write", "/pilot/es/a1/cafe/?phase=write"),
+            ("pl", "/pilot/es/a1/cafe/?phase=write", "/welcome/"),
         ):
             with self.subTest(course=course, start=start):
                 client = Client()

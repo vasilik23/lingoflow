@@ -147,13 +147,15 @@ class CourseSearchTests(TestCase):
         self.assertIn("no-store", response.headers["Cache-Control"])
 
     def test_spanish_can_find_original_reading_and_does_not_change_course(self):
-        response = self.client.get(reverse("global-search"), {"q": "  mercado   del barrio ", "level": "B2"})
+        response = self.client.get(reverse("global-search"), {"q": "  mercado   del barrio ", "level": "A1"})
         url = reverse("spanish-reading-detail", args=["a1-mercado"])
         self.assertContains(response, f'href="{url}"')
         self.assertContains(response, '<h3 lang="es">En el mercado del barrio</h3>', html=True)
         self.assertEqual(self.client.get(url).status_code, 200)
         self.assertContains(response, "mercado del barrio")
         self.assertNotIn("web_italian_pilot", response.cookies)
+        filtered = self.client.get(reverse("global-search"), {"q": "mercado del barrio", "level": "B2"})
+        self.assertNotContains(filtered, f'href="{url}"')
 
     def test_italian_search_uses_owner_bound_selection_and_existing_activity_links(self):
         from polskiflow.italian_pilot import italian_pilot_course

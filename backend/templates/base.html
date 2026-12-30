@@ -77,7 +77,7 @@
         <div class="toolbar-brand"><a class="brand-mark" href="{% url 'home' %}" aria-label="{% translate "LingoFlow — на главную" %}">{% include "components/brand_symbol.html" %}</a>{% block toolbar_title %}<span>LingoFlow</span>{% endblock %}</div>
         <div class="toolbar-actions">
           {% if study_mode %}
-            {% firstof selected_level selected_writing_level selected_listening_level dashboard.level level text.level "" as pill_level %}
+            {% firstof selected_level selected_writing_level selected_listening_level dashboard.level level text.level study_mode.selected_level "" as pill_level %}
             <a class="toolbar-course-pill" href="{% url 'study-languages' %}" aria-label="{% translate 'Язык обучения' %}: {{ study_mode.selected.name }}{% if pill_level %} · {{ pill_level }}{% endif %}">
               <span>{% if study_mode.selected.code == 'it-pilot' %}IT{% else %}{{ study_mode.selected.code|upper }}{% endif %}{% if pill_level %}<span class="toolbar-course-level"> · {{ pill_level }}</span>{% endif %}</span>
             </a>
@@ -96,6 +96,8 @@
               </a>
               <a class="user-menu-link" href="{% url 'system-settings' %}"{% if account_page == 'system-settings' %} aria-current="page"{% endif %}>{% include 'components/icon.html' with name='settings' %}<span>{% translate "Настройки" %}</span></a>
               <a class="user-menu-link" href="{% url 'privacy' %}"{% if account_page == 'privacy' %} aria-current="page"{% endif %}>{% include 'components/icon.html' with name='shield' %}<span>{% translate "Приватность" %}</span></a>
+              <a class="user-menu-link" href="{% url 'pricing' %}"{% if account_page == 'pricing' %} aria-current="page"{% endif %}>{% include 'components/icon.html' with name='sparkles' %}<span>{% translate "Тарифы" %}</span></a>
+              <a class="user-menu-link" href="{% url 'terms' %}"{% if account_page == 'terms' %} aria-current="page"{% endif %}>{% include 'components/icon.html' with name='book' %}<span>{% translate "Условия" %}</span></a>
               <div class="user-menu-utilities">
                 <a class="user-menu-link user-menu-help" href="{% url 'help-center' %}?from={{ request.path|urlencode }}"{% if account_page == 'help-center' %} aria-current="page"{% endif %}>{% include 'components/icon.html' with name='help' %}<span>{% translate "Помощь" %}</span></a>
                 <form method="post" action="{% url 'logout' %}">

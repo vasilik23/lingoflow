@@ -20,7 +20,7 @@
           <h2 id="package-today-next">{{ next_lesson.title }}</h2>
         </div>
       </div>
-      {% if pilot and completed_count %}{% firstof pilot.resume as action_label %}{% elif pilot %}{% firstof pilot.start as action_label %}{% else %}{% firstof study_mode.copy.start as action_label %}{% endif %}
+      {% if pilot and completed_count %}{% firstof pilot.resume as action_label %}{% elif pilot %}{% firstof pilot.start as action_label %}{% elif completed_count %}{% translate "Продолжить" as action_label %}{% else %}{% firstof study_mode.copy.start as action_label %}{% endif %}
       {% include "partials/today_primary_action.html" with destination=next_lesson.url label=action_label description_id="package-today-next" show_arrow=True only %}
     {% else %}
       <h2 id="package-today-done">{{ study_mode.copy.all_done }}</h2>

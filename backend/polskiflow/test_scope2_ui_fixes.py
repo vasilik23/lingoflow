@@ -265,22 +265,6 @@ class Scope2TemplateAndViewFixesTests(TestCase):
                     self.assertContains(response, f"<h1>{heading}</h1>", html=True)
                     self.assertNotContains(response, "Odzyskiwanie dostępu")
 
-    @override_settings(SPANISH_CAFE_PILOT_OPEN_TO_LEARNERS=True)
-    def test_public_heading_hidden_for_signed_in_users_and_shown_for_guests(self):
-        paths = ("/demo/", "/demo/?level=B1&mission=meeting", "/demo/es/")
-        for path in paths:
-            with self.subTest(mode="guest", path=path):
-                guest = self.client.get(path)
-                self.assertContains(guest, '<header class="public-heading')
-                expected_register = "/register/?course=es" if path == "/demo/es/" else "/register/"
-                self.assertContains(guest, f'class="compact-button secondary entry-login-link" href="{expected_register}"')
-        self.sign_in()
-        for path in paths:
-            with self.subTest(mode="signed_in", path=path):
-                signed_in = self.client.get(path)
-                self.assertNotContains(signed_in, '<header class="public-heading')
-                self.assertContains(signed_in, 'class="app-toolbar"')
-
     def test_polish_training_screens_share_a_back_link_and_one_title(self):
         self.sign_in()
         for path, title in (

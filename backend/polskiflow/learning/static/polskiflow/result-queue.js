@@ -76,7 +76,7 @@
       }
       let sent = 0;
       for (const item of await list(userId)) {
-        if (item.state === "needs-attention") continue;
+        if (item.state === "needs-attention" || item.attempts >= MAX_ATTEMPTS) continue;
         let resolved = false;
         while (!resolved && item.attempts < MAX_ATTEMPTS) {
           let response = null;
@@ -116,7 +116,7 @@
       if (!csrfToken || typeof csrfToken !== "string") throw new Error("csrfToken is required");
       let sent = 0;
       for (const item of await list(userId)) {
-        if (item.state === "needs-attention") continue;
+        if (item.state === "needs-attention" || item.attempts >= MAX_ATTEMPTS) continue;
         let response = null;
         try {
           response = await fetchImpl("/api/v1/me/lesson-results/session/", {

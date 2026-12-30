@@ -320,7 +320,7 @@ def dictionary_practice(request: HttpRequest) -> HttpResponse:
     request.session[PRACTICE_MODE_SESSION_KEY] = mode
     request.session[PRACTICE_SOURCE_SESSION_KEY] = source_text_id
     origin = request.GET.get("from", "")
-    if origin not in ("today", "practice") or source_text_id:
+    if origin not in ("today", "practice", "words") or source_text_id:
         origin = ""
     request.session[PRACTICE_ORIGIN_SESSION_KEY] = origin
     request.session.pop(PRACTICE_ANSWER_SESSION_KEY, None)

@@ -75,7 +75,6 @@ class SpanishRecordingViewTests(TestCase):
             self.assertNotIn(guide, html[start:end])
 
     def test_guest_and_each_signed_in_lesson_offer_audio_before_collapsed_transcript(self):
-        self.assert_listen_first(self.client.get(reverse("spanish-guest-demo")), LESSONS[0])
         with patch("polskiflow.auth.authenticate_access_token", return_value=SupabaseUser(
             "00000000-0000-4000-8000-000000000001", "audio@example.test", "es",
         )):
@@ -87,12 +86,6 @@ class SpanishRecordingViewTests(TestCase):
                         wrong_start = "1" if lesson.correct_answers[0] == "0" else "0"
                         retry = self.client.post(reverse(lesson.route), {"action": "start", "answer": wrong_start}, follow=True)
                         self.assert_listen_first(retry, lesson)
-
-    def test_guest_transcript_follows_interface_language(self):
-        for language, label in (("pl", "Tekst dialogu"), ("en", "Dialogue transcript")):
-            with self.subTest(language=language):
-                self.client.cookies["django_language"] = language
-                self.assert_listen_first(self.client.get(reverse("spanish-guest-demo")), LESSONS[0], label)
 
     def test_phrase_audio_is_inside_the_reveal_only_after_the_phrase_is_due(self):
         day = date(2026, 12, 4)

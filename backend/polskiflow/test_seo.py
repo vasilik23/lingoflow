@@ -17,14 +17,14 @@ class SeoEndpointsAndMetaTests(TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertEqual(response["Content-Type"], "application/xml; charset=utf-8")
         origin = settings.PUBLIC_APP_ORIGIN.rstrip("/")
-        for route in ("login", "register", "public-demo", "english-guest-demo", "spanish-guest-demo", "italian-guest-demo", "privacy", "terms", "pricing", "sources"):
+        for route in ("login", "register", "privacy", "terms", "pricing", "sources"):
             self.assertContains(response, f"<loc>{origin}{reverse(route)}</loc>")
         self.assertNotContains(response, "/account/")
         self.assertNotContains(response, "/api/")
 
     def test_public_pages_include_seo_meta_and_canonical_tags(self):
         origin = settings.PUBLIC_APP_ORIGIN.rstrip("/")
-        for route in ("login", "public-demo", "terms", "pricing"):
+        for route in ("login", "terms", "pricing"):
             with self.subTest(route=route):
                 path = reverse(route)
                 response = self.client.get(path)

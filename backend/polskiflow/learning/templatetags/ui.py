@@ -87,9 +87,13 @@ def _translate_ui_text(value: str, lang: str) -> str:
     return value
 
 
+def _base_lang() -> str:
+    return (get_language() or "ru").split("-", 1)[0].lower()
+
+
 @register.filter
 def ui_text(value):
-    lang = get_language()
+    lang = _base_lang()
     if not isinstance(value, str) or lang not in {"pl", "en"}:
         return value
     return _translate_ui_text(value, lang)
@@ -103,7 +107,7 @@ def ui_items(values):
 @register.filter
 def learning_text(value):
     """Localized study support; untranslated content remains canonical."""
-    return ui_text(value) if get_language() in {"pl", "en"} else value
+    return ui_text(value) if _base_lang() in {"pl", "en"} else value
 
 
 @lru_cache(maxsize=1)
@@ -113,7 +117,7 @@ def _russian_explanations():
 
 @register.filter
 def explanation_text(value):
-    if get_language() == "ru" and isinstance(value, str):
+    if _base_lang() == "ru" and isinstance(value, str):
         return _russian_explanations().get(value, value)
     return learning_text(value)
 

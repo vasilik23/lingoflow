@@ -334,12 +334,12 @@ def _package_diagnostic(request, course_id):
 
 
 @never_cache
-@require_http_methods(["GET", "POST"])
+@require_http_methods(["GET", "HEAD", "POST"])
 def italian_diagnostic(request):
     return _package_diagnostic(request, ITALIAN_PILOT_ID)
 
 
 @never_cache
-@require_http_methods(["GET", "POST"])
+@require_http_methods(["GET", "HEAD", "POST"])
 def english_diagnostic(request):
     return _package_diagnostic(request, ENGLISH_COURSE_ID)

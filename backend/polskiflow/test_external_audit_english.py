@@ -7,8 +7,6 @@ from django.template import Context, Template
 from django.test import TestCase
 from django.utils.translation import override
 
-from polskiflow.public_demo_store import load_demo_lesson
-
 
 GRAMMAR_MESSAGES = {
     'В единственном числе форма показывает род: on pracował/był, ona pracowała/była.':
@@ -40,18 +38,3 @@ class ExternalAuditEnglishTests(TestCase):
         with override('ru'):
             for source in GRAMMAR_MESSAGES:
                 self.assertEqual(template.render(Context({'source': source})), source)
-
-    def test_real_a2_guest_intro_theory_and_wrong_answer_use_grammatical_terms(self):
-        self.client.cookies[settings.LANGUAGE_COOKIE_NAME] = 'en'
-        theory = GRAMMAR_MESSAGES['В единственном числе форма показывает род: on pracował/był, ona pracowała/była.']
-        explanation = GRAMMAR_MESSAGES['В мужском роде прошедшее время имеет окончание -ł: pracował.']
-        self.assertContains(self.client.get('/demo/', {'level': 'A2'}), theory)
-        question = load_demo_lesson('A2')['question']
-        exercise = self.client.get('/demo/', {'level': 'A2', 'step': 'exercise'})
-        answer = (question['correct'] + 1) % len(question['options'])
-        response = self.client.post('/demo/?level=A2', {
-            'state': exercise.context['state'], 'answer': str(answer),
-        }, follow=True)
-        self.assertFalse(response.context['correct'])
-        self.assertContains(response, explanation)
-        self.assertNotContains(response, 'genus')

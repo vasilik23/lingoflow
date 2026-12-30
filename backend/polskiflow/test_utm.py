@@ -9,12 +9,12 @@ from polskiflow.utm import UTM_COOKIE
 
 class UtmAttributionTests(TestCase):
     def test_landing_with_utm_persists_cookie_and_forwards_to_signup(self):
-        demo = self.client.get(
-            reverse("public-demo"),
+        landing = self.client.get(
+            reverse("login"),
             {"utm_source": "telegram", "utm_medium": "post", "utm_campaign": "dec_launch"},
         )
-        self.assertEqual(demo.status_code, 200)
-        self.assertIn(UTM_COOKIE, demo.cookies)
+        self.assertEqual(landing.status_code, 200)
+        self.assertIn(UTM_COOKIE, landing.cookies)
 
         session = SupabaseSession("acc", "ref", 3600, SupabaseUser("u-1", "utm@example.com"))
         with (

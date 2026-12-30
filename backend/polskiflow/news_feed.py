@@ -1,5 +1,6 @@
 """Small, fail-safe reader for explicitly published official Polish RSS feeds."""
 
+from concurrent.futures import ThreadPoolExecutor
 from email.utils import parsedate_to_datetime
 import ssl
 from urllib.parse import urlparse
@@ -58,8 +59,9 @@ def latest_official_news(limit: int = 12, category: str | None = None) -> list[d
     cached = cache.get(CACHE_KEY)
     if cached is None:
         items = []
-        for feed in FEEDS:
-            feed_items = _load_feed(feed)
+        with ThreadPoolExecutor(max_workers=len(FEEDS)) as executor:
+            feed_results = list(executor.map(_load_feed, FEEDS))
+        for feed_items in feed_results:
             feed_items.sort(key=lambda item: item["published_sort"], reverse=True)
             items.extend(feed_items[:ITEMS_PER_FEED])
         items.sort(key=lambda item: item["published_sort"], reverse=True)
@@ -76,6 +78,9 @@ def _load_feed(feed: dict) -> list[dict]:
         with urlopen(request, timeout=4, context=HTTPS_CONTEXT) as response:
             body = response.read(MAX_RESPONSE_BYTES + 1)
         if len(body) > MAX_RESPONSE_BYTES:
+            return []
+        upper_head = body[:4096].upper()
+        if b"<!DOCTYPE" in upper_head or b"<!ENTITY" in upper_head:
             return []
         root = ElementTree.fromstring(body)
     except (OSError, ValueError, ElementTree.ParseError):

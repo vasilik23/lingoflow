@@ -93,7 +93,6 @@ urlpatterns = [
     path("billing/checkout/", _lazy("polskiflow.billing", "billing_checkout_view"), name="billing-checkout"),
     path("billing/portal/", _lazy("polskiflow.billing", "billing_portal_view"), name="billing-portal"),
     path("billing/webhook/stripe/", _lazy("polskiflow.billing", "billing_webhook_view", csrf_exempt=True), name="billing-webhook-stripe"),
-    path("demo/", _lazy("polskiflow.public_views", "public_demo"), name="public-demo"),
     path("pilot/es/a1/cafe/", spanish_cafe_pilot, name="spanish-cafe-pilot"),
     *[
         path(route, spanish_cafe_pilot, {"lesson_id": lesson_id}, name=route_name)
@@ -148,9 +147,6 @@ urlpatterns = [
     path("practice/es/reading-vocab/<slug:reading_id>/<int:index>/", _lazy("polskiflow.spanish_reading_vocab", "review_reading_vocab"), name="spanish-reading-vocab-review"),
     path("learn/es/reading/<slug:reading_id>/", _lazy("polskiflow.spanish_reading", "spanish_reading_detail"), name="spanish-reading-detail"),
     path("learn/es/diagnostic/", _lazy("polskiflow.spanish_diagnostic", "spanish_diagnostic"), name="spanish-diagnostic"),
-    path("demo/en/", _lazy("polskiflow.public_views", "english_guest_demo"), name="english-guest-demo"),
-    path("demo/it/", _lazy("polskiflow.public_views", "italian_guest_demo"), name="italian-guest-demo"),
-    path("demo/es/", _lazy("polskiflow.spanish_pilot", "spanish_guest_demo"), name="spanish-guest-demo"),
     path("search/", _lazy("polskiflow.search_views", "global_search"), name="global-search"),
     path("saved/", _lazy("polskiflow.saved_views", "saved_learning"), name="saved-learning"),
     path("mistakes/", _lazy("polskiflow.mistake_views", "mistake_notebook"), name="mistake-notebook"),

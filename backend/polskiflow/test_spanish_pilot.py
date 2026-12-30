@@ -209,50 +209,8 @@ class SpanishCafePilotTests(TestCase):
         step(self.get("done"), 3)
 
     @override_settings(SPANISH_CAFE_PILOT_OPEN_TO_LEARNERS=True)
-    def test_guest_can_try_a_cafe_question_but_cannot_save(self):
-        url = reverse("spanish-guest-demo")
-        self.assertContains(self.client.get(url), "Что заказал посетитель?")
-        self.assertContains(self.client.post(url, {"answer": "1"}), "Послушай, что заказал посетитель, или открой текст диалога.", status_code=200)
-        result = self.client.post(url, {"answer": "0"})
-        self.assertContains(result, "Верно!")
-        self.assertContains(result, 'href="/register/?course=es"')
-        self.assertNotContains(result, "%3Fphase%3Dwrite")
-        self.assertNotContains(result, 'name="action"')
-        self.assertEqual(self.client.post(url, {"action": "save"}).status_code, 400)
-        self.assertFalse(any(key.startswith(PROGRESS_COOKIE) for key in self.client.cookies))
-
-    @override_settings(SPANISH_CAFE_PILOT_OPEN_TO_LEARNERS=True)
-    def test_guest_demo_shows_unified_steps_and_clean_result_without_phrase_builder(self):
-        url = reverse("spanish-guest-demo")
-        guest = Client(enforce_csrf_checks=True)
-        for locale, retry_label in (
-            ("ru", "Попробовать ещё раз"),
-            ("pl", "Spróbuj jeszcze raz"),
-            ("en", "Try again"),
-        ):
-            with self.subTest(locale=locale):
-                guest.cookies["django_language"] = locale
-                start = guest.get(url)
-                token = guest.cookies["csrftoken"].value
-                wrong = guest.post(url, {"answer": "1", "csrfmiddlewaretoken": token})
-                for page in (start, wrong):
-                    self.assertContains(page, "public-demo-steps")
-                    self.assertNotContains(page, "data-phrase-builder")
-                    self.assertNotContains(page, "spanish-phrase-builder.js")
-                result = guest.post(url, {"answer": "0", "csrfmiddlewaretoken": token})
-                self.assertContains(result, "public-demo-steps")
-                self.assertContains(result, "data-trial-first-week")
-                self.assertContains(result, retry_label)
-                self.assertNotContains(result, "data-phrase-builder")
-                self.assertNotContains(result, "spanish-phrase-builder.js")
-                self.assertContains(result, "cafe-normal.mp3")
-                self.assertContains(result, "cafe-slow.mp3")
-                self.assertContains(result, 'class="study-dialogue-transcript"')
-                self.assertNotContains(result, 'href="#cafe-draft"')
-                self.assertContains(result, 'href="/register/?course=es"')
-                self.assertNotContains(result, 'href="/login/?next=')
-                self.assertIn("no-store", result["Cache-Control"])
-                self.assertEqual(result["X-Robots-Tag"], "noindex, nofollow")
+    def test_spanish_guest_demo_is_removed(self):
+        self.assertEqual(self.client.get("/demo/es/").status_code, 404)
                 self.assertFalse(any(key.startswith(PROGRESS_COOKIE) for key in guest.cookies))
 
     @override_settings(SPANISH_CAFE_PILOT_OPEN_TO_LEARNERS=True)
@@ -406,12 +364,9 @@ class SpanishCafePilotTests(TestCase):
                 self.assertEqual(len(set(lesson.choice_groups[idx])), 3)
 
     @override_settings(SPANISH_CAFE_PILOT_OPEN_TO_LEARNERS=True)
-    def test_third_option_is_accepted_and_fourth_is_rejected_for_lesson_and_guest_demo(self):
+    def test_third_option_is_accepted_and_fourth_is_rejected_for_lesson(self):
         self.assert_phase(self.post("start", "2"), "retry")
         self.assertEqual(self.post("start", "3").status_code, 400)
-        url = reverse("spanish-guest-demo")
-        self.assertContains(self.client.post(url, {"answer": "2"}), "Послушай, что заказал посетитель, или открой текст диалога.", status_code=200)
-        self.assertEqual(self.client.post(url, {"answer": "3"}).status_code, 400)
 
     def test_every_spanish_lesson_renders_localized_grammar_and_vocab_reference(self):
         for locale, heading in (
