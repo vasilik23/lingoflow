@@ -65,7 +65,7 @@ jobs:
           python manage.py check_lighthouse_budget "$REPORT_DIR"/sources/*.json
       - name: Upload reports
         if: always()
-        uses: actions/upload-artifact@v6
+        uses: actions/upload-artifact@v7
         with:
           name: lighthouse-preview-${{ github.run_id }}
           path: /tmp/polskiflow-lighthouse
