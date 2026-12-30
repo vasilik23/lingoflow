@@ -12,6 +12,7 @@
         {% if request.supabase_user %}<h2>{{ pricing.title }}</h2>{% else %}<h1>{{ pricing.title }}</h1>{% endif %}
       </div>
       <p class="muted">{{ pricing.subtitle }}</p>
+      {% if checkout_notice %}<p class="save-success" role="status">{{ checkout_notice }}</p>{% endif %}
     </div>
   </header>
 
@@ -31,6 +32,10 @@
     {% if billing_enabled %}
       {% if is_pro %}
         <p><strong>{{ pricing.pro_active }}</strong></p>
+        <form method="post" action="{% url 'billing-portal' %}">
+          {% csrf_token %}
+          <button type="submit" class="compact-button secondary">{{ pricing.portal_cta }}</button>
+        </form>
       {% elif request.supabase_user %}
         <form method="post" action="{% url 'billing-checkout' %}">
           {% csrf_token %}

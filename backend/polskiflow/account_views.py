@@ -75,21 +75,31 @@ def account_delete(request: HttpRequest) -> HttpResponse:
             status = 429
             retry_after = rate[1]
         else:
-            try:
-                delete_account(
-                    request.supabase_access_token,
-                    request.supabase_user.id,
-                    password,
-                )
-            except SupabaseAuthError:
+            from polskiflow.billing import cancel_active_user_subscription
+
+            if not cancel_active_user_subscription(
+                request.supabase_access_token, str(request.supabase_user.id)
+            ):
                 context["error"] = (
-                    "Не удалось удалить аккаунт. Проверьте пароль или повторите позже."
+                    "Не удалось отменить активную подписку. Отмени её в разделе тарифов и повтори удаление."
                 )
+                status = 503
             else:
-                response = redirect(f"{reverse('login')}?account_deleted=1")
-                clear_auth_cookies(response)
-                response["Cache-Control"] = "private, no-store"
-                return response
+                try:
+                    delete_account(
+                        request.supabase_access_token,
+                        request.supabase_user.id,
+                        password,
+                    )
+                except SupabaseAuthError:
+                    context["error"] = (
+                        "Не удалось удалить аккаунт. Проверьте пароль или повторите позже."
+                    )
+                else:
+                    response = redirect(f"{reverse('login')}?account_deleted=1")
+                    clear_auth_cookies(response)
+                    response["Cache-Control"] = "private, no-store"
+                    return response
     response = render(request, "account/delete.html", context, status=status)
     response["Cache-Control"] = "private, no-store"
     if retry_after is not None:

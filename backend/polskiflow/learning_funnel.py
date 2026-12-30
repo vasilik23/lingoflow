@@ -77,10 +77,19 @@ def observe(request):
     elif language == ITALIAN_PILOT_ID:
         ok = count(event, language, lesson)
     elif event in ("lesson_open", "audio_play") and lesson:
-        from polskiflow.content import task
-        from polskiflow.spanish_lessons import BY_ID
+        if language == "en":
+            from polskiflow.english_course import english_course, english_course_enabled
 
-        if not (lesson in BY_ID if language == "es" else task(lesson)):
+            valid_lesson = english_course_enabled() and lesson in english_course().activities
+        elif language == "es":
+            from polskiflow.spanish_lessons import BY_ID
+
+            valid_lesson = lesson in BY_ID
+        else:
+            from polskiflow.content import task
+
+            valid_lesson = bool(task(lesson))
+        if not valid_lesson:
             return HttpResponse(status=400)
         ok = count(event, language, lesson)
     else:

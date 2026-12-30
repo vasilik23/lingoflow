@@ -1,0 +1,6 @@
+# Audio files (~96 MB) are served from Cloudflare R2 via AUDIO_BASE_URL in production.
+polskiflow/learning/static/polskiflow/audio/
+.venv/
+db.sqlite3
+__pycache__/
+*.pyc

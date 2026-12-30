@@ -126,38 +126,39 @@ class LocalizationCatalogTests(SimpleTestCase):
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
 
     def test_compiled_gettext_matches_reviewable_po_source(self):
-        root = Path(settings.BASE_DIR) / "locale/pl/LC_MESSAGES"
-        with (root / "django.mo").open("rb") as source:
-            compiled = std_gettext.GNUTranslations(source)
-        msgid, strings, current = None, {}, None
-        entries = []
-        for line in (root / "django.po").read_text().splitlines() + [""]:
-            if not line:
-                if msgid is not None:
-                    entries.append((msgid, strings))
-                msgid, strings, current = None, {}, None
-            elif line.startswith("msgid "):
-                msgid = ast.literal_eval(line[6:])
-                current = "id"
-            elif line.startswith("msgstr "):
-                strings[0] = ast.literal_eval(line[7:]); current = 0
-            elif line.startswith("msgstr["):
-                index = int(line[7:line.index("]")])
-                strings[index] = ast.literal_eval(line[line.index("]") + 2:]); current = index
-            elif line.startswith('"') and current is not None:
-                if current == "id":
-                    msgid += ast.literal_eval(line)
-                else:
-                    strings[current] += ast.literal_eval(line)
-        for message, translations in entries:
-            if not message:
-                continue
-            self.assertTrue(translations, message)
-            for index, translated in translations.items():
-                self.assertTrue(translated, message)
-                self.assertFalse(re.search("[А-Яа-яЁё]", translated), message)
-                key = (message, index) if len(translations) > 1 else message
-                self.assertEqual(compiled._catalog[key], translated, message)
+        for lang in ("pl", "en"):
+            root = Path(settings.BASE_DIR) / f"locale/{lang}/LC_MESSAGES"
+            with (root / "django.mo").open("rb") as source:
+                compiled = std_gettext.GNUTranslations(source)
+            msgid, strings, current = None, {}, None
+            entries = []
+            for line in (root / "django.po").read_text().splitlines() + [""]:
+                if not line:
+                    if msgid is not None:
+                        entries.append((msgid, strings))
+                    msgid, strings, current = None, {}, None
+                elif line.startswith("msgid "):
+                    msgid = ast.literal_eval(line[6:])
+                    current = "id"
+                elif line.startswith("msgstr "):
+                    strings[0] = ast.literal_eval(line[7:]); current = 0
+                elif line.startswith("msgstr["):
+                    index = int(line[7:line.index("]")])
+                    strings[index] = ast.literal_eval(line[line.index("]") + 2:]); current = index
+                elif line.startswith('"') and current is not None:
+                    if current == "id":
+                        msgid += ast.literal_eval(line)
+                    else:
+                        strings[current] += ast.literal_eval(line)
+            for message, translations in entries:
+                if not message:
+                    continue
+                self.assertTrue(translations, f"{lang}: {message}")
+                for index, translated in translations.items():
+                    self.assertTrue(translated, f"{lang}: {message}")
+                    self.assertFalse(re.search("[А-Яа-яЁё]", translated), f"{lang}: {message}")
+                    key = (message, index) if len(translations) > 1 else message
+                    self.assertEqual(compiled._catalog[key], translated, f"{lang}: {message}")
 
 
 class LocalizedLearningTests(TestCase):

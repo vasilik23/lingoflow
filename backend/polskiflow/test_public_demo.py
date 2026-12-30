@@ -68,7 +68,8 @@ class PublicDemoTests(TestCase):
         self.assertTemplateUsed(response, 'auth/form.html')
         self.assertContains(response, 'action="/login/"')
         self.assertNotContains(response, 'Как проходит обучение')
-        self.assertNotContains(response, 'auth-entry-footer')
+        self.assertContains(response, 'auth-entry-footer')
+        self.assertContains(response, 'href="/demo/"')
         self.assertContains(response, 'href="/register/"')
         self.assertEqual(response['Cache-Control'], 'private, no-store')
         draft.assert_not_called()
@@ -81,7 +82,8 @@ class PublicDemoTests(TestCase):
             with self.subTest(language=language):
                 self.client.cookies["django_language"] = language
                 login_page = self.client.get("/")
-                self.assertNotContains(login_page, 'auth-entry-footer')
+                self.assertContains(login_page, '<footer class="auth-entry-footer">', count=1)
+                self.assertContains(login_page, 'href="/demo/"')
                 register_page = self.client.get("/register/")
                 self.assertContains(register_page, '<footer class="auth-entry-footer">', count=1)
                 self.assertContains(register_page, 'href="/demo/"')

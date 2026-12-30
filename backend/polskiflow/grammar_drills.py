@@ -1474,7 +1474,7 @@ def practice_grammar_view(request):
                 "id": q.id,
                 "tag": q.tag,
                 "sentence": q.sentence,
-                "options": list(enumerate(q.options)),
+                "options": random.sample(list(enumerate(q.options)), len(q.options)),
                 "selected": submitted.get(q.id),
             }
             for q in questions

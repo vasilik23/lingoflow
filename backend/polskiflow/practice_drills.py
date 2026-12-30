@@ -138,7 +138,7 @@ def _word_deck_pool(course: str, level: str, ui_lang: str) -> list[dict]:
 
     level_decks = DECKS.get(level.lower(), {})
     term_col = COURSE_COLUMNS[course]
-    gloss_col = 3 if (course == "en" and ui_lang == "en") else {"ru": 3, "pl": 0, "en": 4}.get(ui_lang, 3)
+    gloss_col = 3 if (course == "en" and ui_lang == "en") else {"ru": 3, "pl": 5 if course == "pl" else 0, "en": 4}.get(ui_lang, 3)
     items: list[dict] = []
     seen: set[str] = set()
     for topic, (_, words) in level_decks.items():

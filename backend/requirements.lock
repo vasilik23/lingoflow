@@ -1,10 +1,14 @@
-# Runtime dependencies resolved and verified on 2026-08-17.
+# Runtime dependencies resolved and verified on 2026-12-29.
 Django==5.2.17
 asgiref==3.12.1
 certifi==2026.7.22
+gunicorn==23.0.0
+packaging==24.2
 psycopg==3.3.4
 psycopg-binary==3.3.4
+redis==5.2.1
 sentry-sdk==3.1.0
 sqlparse==0.6.0
 typing_extensions==4.16.0
 urllib3==2.8.1
+whitenoise==6.8.2
