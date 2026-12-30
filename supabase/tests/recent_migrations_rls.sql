@@ -69,8 +69,8 @@ end $$;
 
 -- 3. allow_en_in_funnel_and_checkpoints: 'en' accepted in both tables.
 set local role service_role;
-insert into private.learning_funnel_daily(day, language, event_name, event_count)
-values (current_date, 'en', 'lesson_open', 1)
+insert into private.learning_funnel_daily(day, event, language, lesson, total)
+values (current_date, 'lesson_open', 'en', 'en-a1-cafe-reading', 1)
 on conflict do nothing;
 
 insert into public.checkpoint_completions(user_id, course_id, level, unit_id, completed_on)

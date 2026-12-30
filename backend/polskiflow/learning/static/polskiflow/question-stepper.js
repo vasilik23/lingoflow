@@ -53,7 +53,7 @@
       if (radios.length) return Array.from(radios).some(function (r) { return r.checked; });
       var orderInput = item.querySelector("[data-order-input]");
       if (orderInput) {
-        var bankBtns = item.querySelectorAll("[data-order-bank] button");
+        var bankBtns = item.querySelectorAll("[data-order-tokens] button, [data-order-bank] button");
         if (bankBtns.length) return Array.from(bankBtns).every(function (b) { return b.disabled; });
         return Boolean(orderInput.value.trim());
       }

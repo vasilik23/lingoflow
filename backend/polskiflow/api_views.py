@@ -108,6 +108,10 @@ def learner_account_v1(request):
         or len(payload["password"]) > 1024
     ):
         return _error_response("validation_error", "Use exactly one non-empty password string", 400)
+    from polskiflow.billing import cancel_active_user_subscription
+
+    if not cancel_active_user_subscription(request.supabase_access_token, str(request.supabase_user.id)):
+        return _error_response("subscription_cancel_failed", "Could not cancel active subscription", 503)
     try:
         delete_account(
             request.supabase_access_token,
