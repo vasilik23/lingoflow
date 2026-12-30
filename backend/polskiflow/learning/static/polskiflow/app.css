@@ -628,13 +628,13 @@ details.topic-card[open] .topic-chevron { transform: rotate(90deg); }
 .dictionary-word strong, .dictionary-word span, .dictionary-word small { display: block; }
 .dictionary-word strong { margin-bottom: .12rem; font-size: 1rem; }
 .dictionary-word span { color: var(--primary); font-size: .88rem; font-weight: 700; }
-.dictionary-word small { margin-top: .4rem; color: var(--muted); font-family: Georgia, serif; line-height: 1.45; }
-.word-delete { width: 2.4rem; min-height: 2.4rem; margin: 0; padding: 0; border-radius: 50%; background: var(--red-soft); color: var(--red); font-size: 1.2rem; }
+.dictionary-word small { margin-top: .4rem; color: var(--muted); font-style: italic; line-height: 1.45; }
+.word-delete { width: 2.75rem; min-height: 2.75rem; margin: 0; padding: 0; border-radius: 50%; background: var(--red-soft); color: var(--red); font-size: 1.2rem; }
 .word-delete:hover { background: var(--red-soft); }
 .practice-hint { margin: 1rem 0 0; padding: .8rem 1rem; border-radius: .85rem; background: var(--surface-soft); color: var(--muted); font-size: .82rem; text-align: center; }
 .practice-card { min-height: 13rem; text-align: center; }
 .practice-card h1 { margin: .3rem 0; font-size: clamp(2.3rem, 10vw, 3.5rem); color: var(--primary-dark); }
-.practice-context { margin: .7rem auto 0; color: var(--muted); font-family: Georgia, serif; font-size: .92rem; }
+.practice-context { margin: .7rem auto 0; color: var(--muted); font-style: italic; font-size: .92rem; }
 .practice-mode-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--segment-gap); margin: 0 0 1rem; }
 .practice-mode-tabs a { min-width: 0; padding: .7rem .35rem; text-align: center; }
 .typed-answer { display: grid; gap: .45rem; color: var(--muted); font-size: .82rem; font-weight: 800; text-align: left; }

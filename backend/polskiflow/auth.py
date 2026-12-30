@@ -285,7 +285,18 @@ def authenticate_access_token(token: str) -> SupabaseUser | None:
     jwt_secret = getattr(settings, "SUPABASE_JWT_SECRET", "")
     metadata_stale = is_metadata_stale(supabase_url, token)
     if jwt_secret and not metadata_stale:
-        return _verify_hs256_jwt(token, jwt_secret, supabase_url)
+        hs_user = _verify_hs256_jwt(token, jwt_secret, supabase_url)
+        if hs_user is not None:
+            return hs_user
+        # Only short-circuit on HS256 failure if the token actually uses HS256;
+        # asymmetric tokens (ES256/RS256) fall through to JWKS verification.
+        try:
+            header_segment = token.split(".", 1)[0]
+            header = json.loads(_b64url_decode(header_segment))
+            if header.get("alg") == "HS256":
+                return None
+        except (ValueError, TypeError, KeyError):
+            return None
 
     if not metadata_stale and getattr(settings, "SUPABASE_JWKS_ENABLED", True):
         jwks_status, jwks_user = verify_jwks_jwt(
