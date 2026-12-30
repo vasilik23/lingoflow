@@ -285,7 +285,24 @@ def authenticate_access_token(token: str) -> SupabaseUser | None:
     jwt_secret = getattr(settings, "SUPABASE_JWT_SECRET", "")
     metadata_stale = is_metadata_stale(supabase_url, token)
     if jwt_secret and not metadata_stale:
-        return _verify_hs256_jwt(token, jwt_secret, supabase_url)
+        hs_user = _verify_hs256_jwt(token, jwt_secret, supabase_url)
+        if hs_user is not None:
+            return hs_user
+        # Only try JWKS for asymmetric JWTs (ES256/RS256); never fall through
+        # to /auth/v1/user HTTP when local JWT verification is configured.
+        if getattr(settings, "SUPABASE_JWKS_ENABLED", True):
+            try:
+                header_segment = token.split(".", 1)[0]
+                header = json.loads(_b64url_decode(header_segment))
+                if isinstance(header, dict) and header.get("alg") in {"ES256", "RS256"}:
+                    jwks_status, jwks_user = verify_jwks_jwt(
+                        token, supabase_url, _validate_jwt_claims
+                    )
+                    if jwks_status == "verified":
+                        return jwks_user
+            except (ValueError, TypeError, KeyError):
+                pass
+        return None
 
     if not metadata_stale and getattr(settings, "SUPABASE_JWKS_ENABLED", True):
         jwks_status, jwks_user = verify_jwks_jwt(

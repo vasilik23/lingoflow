@@ -38,7 +38,14 @@ def _cached(key: str, loader, *, cache_empty: bool = True):
 
 
 def tasks() -> list[dict]:
-    return _cached("content:tasks:v1", _load_tasks)
+    if _cache_disabled():
+        return _load_tasks()
+    key = "content:tasks:v1"
+    value = cache.get(key)
+    if value is None:
+        value = _load_tasks()
+        cache.set(key, value, CONTENT_CACHE_TTL)
+    return [dict(item) for item in value]
 
 
 def _load_tasks() -> list[dict]:

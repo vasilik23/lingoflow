@@ -126,7 +126,7 @@ def italian_phrase_review(request):
         if not (updated and updated.lesson_id == key and updated.completed_on
                 and updated.due_on and updated.due_on > today and updated.last_reviewed_on == today):
             return _render(request, course_id=course_id, rows=rows, today=today, review_failed=key, status=503)
-    return redirect("italian-phrase-review")
+    return redirect("english-phrase-review" if course_id == "en" else "italian-phrase-review")
 
 
 @never_cache
@@ -149,4 +149,5 @@ def italian_phrase_save(request, activity_id):
         updated = save_study_phrase(*scope, activity_id, today)
         if not (updated and updated.lesson_id == activity_id and updated.completed_on and updated.due_on):
             return _render(request, course_id=course_id, rows=rows, today=today, save_failed=activity_id, status=503)
-    return redirect(f'{reverse("italian-phrase-review")}?{urlencode({"saved": activity_id})}')
+    review_route = "english-phrase-review" if course_id == "en" else "italian-phrase-review"
+    return redirect(f'{reverse(review_route)}?{urlencode({"saved": activity_id})}')

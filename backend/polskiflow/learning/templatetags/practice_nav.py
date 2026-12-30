@@ -23,7 +23,9 @@ def practice_tabs(context, active, course=""):
             filters["interactive_level"] = selected
         trainers = hub + "?" + urlencode({"view": "exercises", **filters})
         reviews = hub + "?" + urlencode({"view": "reviews", **filters})
-    elif code in {"it-pilot", "en"}:
+    elif code == "en":
+        reviews = reverse("english-phrase-review")
+    elif code == "it-pilot":
         reviews = reverse("italian-phrase-review")
     else:
         reviews = hub + "?view=reviews#daily-review"

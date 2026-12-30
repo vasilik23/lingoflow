@@ -25,7 +25,7 @@ credited AS (
     SELECT e.id, s.completed_on
     FROM eligible e
     JOIN public.study_lesson_state s ON s.user_id = e.id
-    WHERE s.study_language IN ('es', 'it-pilot')
+    WHERE s.study_language IN ('pl', 'es', 'en', 'it-pilot')
       AND s.completed_on IN (e.first_day, e.first_day + 1, e.first_day + 7)
       AND s.lesson_id NOT LIKE 'es-err-%'
       AND s.lesson_id NOT LIKE 'vocab-%'

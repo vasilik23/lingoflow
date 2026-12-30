@@ -133,7 +133,7 @@ class EnglishCourseTests(TestCase):
         self.assertEqual(practice.status_code, 200)
         self.assertContains(practice, "data-practice-pairs-link")
         self.assertContains(practice, "data-practice-shadowing-link")
-        self.assertContains(practice, reverse("italian-phrase-review"))
+        self.assertContains(practice, reverse("english-phrase-review"))
         self.assertEqual(review.status_code, 200)
         self.assertContains(review, 'data-course-id="en"')
         self.assertEqual(search_words.status_code, 200)

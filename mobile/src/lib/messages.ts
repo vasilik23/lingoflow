@@ -91,6 +91,7 @@ export const messages: Readonly<Record<string, readonly [string, string]>> = {
   "Нужно повторить": ["Needs more practice","Wymaga powtórki"],
   "Ответы и результат не сохранены в профиле. Диагностика не является экзаменом, сертификатом или подтверждением уровня CEFR.": ["Answers and results are not saved to your profile. This check is not an exam, certificate or confirmation of a CEFR level.","Odpowiedzi i wynik nie są zapisywane w profilu. Diagnoza nie jest egzaminem, certyfikatem ani potwierdzeniem poziomu CEFR."],
   "Диагностика": ["Level check","Diagnoza poziomu"],
+  "Результат": ["Result","Wynik"],
   "Сначала оцените четыре навыка, затем выполните восемь коротких заданий. Выбирайте один ответ в каждом блоке.": ["Rate four skills, then complete eight short exercises. Choose one answer in each group.","Oceń cztery umiejętności, a następnie wykonaj osiem krótkich zadań. Wybierz po jednej odpowiedzi w każdej grupie."],
   "Ответы не сохраняются.": ["Answers are not saved.","Odpowiedzi nie są zapisywane."],
   "1. Самооценка": ["1. Self-assessment","1. Samoocena"],
