@@ -2,6 +2,7 @@ from unittest.mock import patch
 
 from django.test import TestCase, override_settings
 from django.urls import reverse
+from django.utils.translation import override
 
 from polskiflow.auth import ACCESS_COOKIE, SupabaseUser
 from polskiflow.english_course import english_course
@@ -27,7 +28,8 @@ class EnglishCourseTests(TestCase):
         self.assertIsNotNone(pkg)
         self.assertEqual(pkg.web_levels, ("A1", "A2", "B1", "B2"))
         self.assertEqual(len(pkg.activities), 368)
-        courses = {c["code"]: c for c in study_languages_context()["courses"]}
+        with override("ru"):
+            courses = {c["code"]: c for c in study_languages_context()["courses"]}
         self.assertIn("en", courses)
         self.assertEqual(courses["en"]["name"], "Английский")
 

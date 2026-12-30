@@ -106,7 +106,7 @@ jobs:
         with:
           node-version: "20"
       - run: python -m pip install --disable-pip-version-check -r requirements.lock
-      - run: python manage.py test --parallel
+      - run: python manage.py test
       - run: node polskiflow/test_pwa_audio_worker.cjs && node polskiflow/test_listening_audio.cjs && node polskiflow/test_spanish_reader_speech.cjs
       - run: python manage.py check
       - run: python manage.py makemigrations --check --dry-run
