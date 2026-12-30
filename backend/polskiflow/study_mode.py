@@ -171,7 +171,15 @@ def preference_context(request, *, selected=None, error="", web=False, signup=Fa
 def study_mode_context(request):
     if not enabled() or not getattr(request, "supabase_user", None):
         return {}
-    return {"study_mode": preference_context(request, web=True)}
+    ctx = preference_context(request, web=True)
+    code = ctx["selected"]["code"]
+    selected_level = ""
+    if code in {"es", "en", "it-pilot"}:
+        cookie_name = f"lingoflow_level_{code.replace('-', '_')}"
+        raw = request.COOKIES.get(cookie_name, "").strip().upper()
+        selected_level = raw if raw in {"A1", "A2", "B1", "B2"} else "A1"
+    ctx["selected_level"] = selected_level
+    return {"study_mode": ctx}
 
 
 def private(response):
@@ -255,7 +263,7 @@ class StudyModeMiddleware:
             foreign_route = (
                 route == "package-course-lesson"
                 or (route == "unit-checkpoint" and checkpoint_lang != ITALIAN_PILOT_ID)
-                or bool(route and route.startswith("spanish-") and route != "spanish-guest-demo")
+                or bool(route and route.startswith("spanish-"))
             )
             if foreign_route:
                 return private(render(
@@ -269,7 +277,7 @@ class StudyModeMiddleware:
             ))
         if course_code == "en" and route and (
             (route == "unit-checkpoint" and request.resolver_match.kwargs.get("language") != "en")
-            or (route.startswith("spanish-") and route != "spanish-guest-demo")
+            or route.startswith("spanish-")
         ):
             return private(render(
                 request, "study_mode_polish_link.html", {"inactive_study_route": True},
@@ -346,6 +354,11 @@ class StudyModeMiddleware:
                 "learn_next": learn_next,
                 "practice_view": practice_view,
             }))
+        if route in SURFACES and not safe_read:
+            return private(render(
+                request, "study_mode_polish_link.html", {"inactive_study_route": True},
+                status=409,
+            ))
         if route in POLISH_BROWSER_ROUTES:
             return_to = request.get_full_path() if safe_read and route in POLISH_RETURN_ROUTES else ""
             return private(render(request, "study_mode_polish_link.html", {

@@ -26,28 +26,24 @@ def _field(name):
     return ("input", "name", name)
 
 
-def _registration(next_path, course):
+def _registration(course):
     return (
         f"register-{course}",
-        "register/?" + urlencode({"next": next_path}),
+        "register/?" + urlencode({"course": course}),
         (_field("email"), _field("password"), ("select", "id", "study-language")),
         course,
     )
 
 
-# Use a public course path with a nested query to catch dropped or double-encoded context.
-_RECOVERY_QUERY = urlencode({"next": "/demo/es/?phase=write"})
+# Use a course path with a nested query to catch dropped or double-encoded context.
+_RECOVERY_QUERY = urlencode({"next": "/pilot/es/a1/cafe/?phase=write"})
 
 CHECKS = (
     ("landing", "", (_field("email"), _field("password"), _link("/register/")), None),
-    ("demo-pl", "demo/", (_link("/demo/?level=A1&step=exercise"),), None),
-    ("demo-en", "demo/en/", (_field("answer"),), None),
-    ("demo-es", "demo/es/", (_field("answer"),), None),
-    ("demo-it", "demo/it/", (_field("answer"),), None),
-    _registration("/", "pl"),
-    _registration("/demo/en/", "en"),
-    _registration("/demo/es/", "es"),
-    _registration("/demo/it/", "it-pilot"),
+    _registration("pl"),
+    _registration("en"),
+    _registration("es"),
+    _registration("it-pilot"),
     ("forgot-password", "forgot-password/", (_field("email"), _link("/login/")), None),
     ("login-course-recovery", f"login/?{_RECOVERY_QUERY}",
      (_link(f"/forgot-password/?{_RECOVERY_QUERY}"),), None),

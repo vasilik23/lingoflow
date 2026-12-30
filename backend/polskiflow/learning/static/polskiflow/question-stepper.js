@@ -52,7 +52,11 @@
       var radios = item.querySelectorAll("input[type='radio']");
       if (radios.length) return Array.from(radios).some(function (r) { return r.checked; });
       var orderInput = item.querySelector("[data-order-input]");
-      if (orderInput) return Boolean(orderInput.value.trim());
+      if (orderInput) {
+        var bankBtns = item.querySelectorAll("[data-order-bank] button");
+        if (bankBtns.length) return Array.from(bankBtns).every(function (b) { return b.disabled; });
+        return Boolean(orderInput.value.trim());
+      }
       var textInput = item.querySelector("input[type='text'], textarea");
       if (textInput) return Boolean(textInput.value.trim());
       return true;

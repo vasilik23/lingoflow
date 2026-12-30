@@ -588,8 +588,14 @@ def package_surface(request, course, surface, *, pilot=False, selected=False):
         1 for item in all_state
         if item["completed_on"] and (today_date - item["completed_on"]).days < 7
     ) + sum(1 for d in extra_completion_dates if (today_date - d).days < 7)
+    monthly_entries = [
+        (item["completed_on"], course.activities[item["id"]]["kind"])
+        for item in all_state if item["completed_on"]
+    ] + [
+        (d, "practice") for d in extra_completion_dates
+    ]
     monthly = monthly_activity_insights(
-        ((item["completed_on"], course.activities[item["id"]]["kind"]) for item in all_state if item["completed_on"]),
+        monthly_entries,
         today_date,
         locale=locale,
     ) if surface == "progress" else None

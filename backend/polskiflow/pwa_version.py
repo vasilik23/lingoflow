@@ -19,7 +19,11 @@ def build_shell_version(release_id: str, assets: tuple[bytes, ...] = ()) -> str:
 
 
 def current_shell_version() -> str:
-    release_id = os.environ.get("VERCEL_GIT_COMMIT_SHA") or os.environ.get("VERCEL_DEPLOYMENT_ID", "")
+    release_id = (
+        os.environ.get("APP_RELEASE")
+        or os.environ.get("VERCEL_GIT_COMMIT_SHA")
+        or os.environ.get("VERCEL_DEPLOYMENT_ID", "")
+    )
     if release_id:
         return build_shell_version(release_id)
     backend = Path(__file__).resolve().parent.parent

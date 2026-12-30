@@ -54,7 +54,7 @@ def init_sentry(
         send_default_pii=False,
         traces_sample_rate=max(0.0, min(1.0, float(traces_sample_rate))),
         environment=(environment or "production").strip(),
-        release=(release or os.environ.get("VERCEL_GIT_COMMIT_SHA", "")).strip() or None,
+        release=(release or os.environ.get("APP_RELEASE") or os.environ.get("VERCEL_GIT_COMMIT_SHA", "")).strip() or None,
         before_send=scrub_event,
     )
     return True

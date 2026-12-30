@@ -396,14 +396,6 @@ class StudyModeTests(TestCase):
                 response = self.client.post(self.selector, {"study_language": "pl", "return_to": target})
                 self.assertRedirects(response, reverse("home"), fetch_redirect_response=False)
 
-    def test_signup_has_separate_guest_demo_for_each_available_language(self):
-        response = self.client.get(reverse("register"))
-        self.assertContains(response, 'data-study-demo-polish="/demo/"')
-        self.assertContains(response, 'data-study-demo-spanish="/demo/es/"')
-        self.assertContains(self.client.get(reverse("spanish-guest-demo")), "Hola")
-        with self.settings(SPANISH_CAFE_PILOT_OPEN_TO_LEARNERS=False):
-            self.assertNotContains(self.client.get(reverse("register")), "data-study-demo-spanish")
-
     @override_settings(SPANISH_CAFE_PILOT_OPEN_TO_LEARNERS=False)
     def test_disabled_target_falls_back_to_polish_and_is_not_selectable(self):
         self.signed_in()

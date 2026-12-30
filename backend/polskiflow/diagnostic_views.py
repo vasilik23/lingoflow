@@ -59,7 +59,7 @@ def diagnostic(request: HttpRequest) -> HttpResponse:
                 request.supabase_user.id,
                 fallback_name,
             )
-            if save_profile_settings(
+            if getattr(dashboard, "available", True) and save_profile_settings(
                 request.supabase_access_token,
                 request.supabase_user.id,
                 dashboard.display_name,
@@ -67,6 +67,7 @@ def diagnostic(request: HttpRequest) -> HttpResponse:
                 dashboard.daily_goal_lessons,
             ):
                 return redirect(f"/course/?level={level}&diagnostic=applied")
+            context["recommended_level"] = level
             context["error"] = "Не удалось сохранить уровень. Попробуй ещё раз."
             status = 503
     elif request.method == "POST":

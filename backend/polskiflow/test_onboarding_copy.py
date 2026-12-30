@@ -22,16 +22,3 @@ class OnboardingCopyTests(TestCase):
                 self.client.cookies["django_language"] = locale
                 form = self.client.get(reverse("register"), {"next": start})
                 self.assertContains(form, f'<option value="it-pilot" selected>{title}</option>')
-
-    def test_english_polish_demo_names_the_next_material_clearly(self):
-        self.client.cookies["django_language"] = "en"
-        demo = reverse("public-demo")
-        exercise = self.client.get(demo, {"level": "A1", "step": "exercise"})
-        result = self.client.post(
-            f"{demo}?level=A1",
-            {"state": exercise.context["state"], "answer": "0"},
-            follow=True,
-        )
-        self.assertContains(result, '<strong lang="en">Phrases for introducing yourself</strong>')
-        self.assertNotContains(result, "Fellowship phrases")
-        self.assertContains(result, 'href="/register/?next=')

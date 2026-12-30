@@ -61,24 +61,18 @@ class ItalianPilotTests(TestCase):
     def test_italian_public_entry_is_off_for_an_owner_only_pilot(self):
         self.assertNotContains(self.client.get(reverse("home")), "/demo/it/")
         self.assertNotContains(self.client.get(reverse("register")), 'value="it-pilot"')
-        self.assertEqual(self.client.get(reverse("italian-guest-demo")).status_code, 404)
+        self.assertEqual(self.client.get("/demo/it/").status_code, 404)
 
     @override_settings(ITALIAN_PILOT_OPEN_TO_LEARNERS=True)
     def test_guest_registration_and_first_italian_completion(self):
         guest = Client(enforce_csrf_checks=True)
         guest.cookies["django_language"] = "ru"
-        demo = reverse("italian-guest-demo")
         first = reverse("italian-pilot-activity", args=["cafe"])
         second = reverse("italian-pilot-activity", args=["reading-menu"])
         start = reverse("study-language-preferences") + "?start=italian"
         signup = reverse("register")
-        self.assertContains(guest.get(reverse("public-demo")), f'href="{demo}"')
-        self.assertContains(guest.get(demo), "Un caffè, per favore.")
-        token = {"csrfmiddlewaretoken": guest.cookies["csrftoken"].value}
-        self.assertContains(guest.post(demo, {**token, "answer": "thanks"}), "Не совсем")
-        self.assertContains(guest.post(demo, {**token, "answer": "coffee"}), "Верно!")
-        self.assertEqual(self.rows, {})
         self.assertContains(guest.get(signup, {"next": start}), 'value="it-pilot" selected')
+        token = {"csrfmiddlewaretoken": guest.cookies["csrftoken"].value}
         with patch("polskiflow.auth_views.sign_up", return_value=SupabaseSession("owner", "fixture", 3600, self.owner)) as create:
             reply = guest.post(signup, {**token, "next": start, "study_language": "it-pilot",
                                        "email": "new-learner@example.test", "password": "SamplePassword875"})

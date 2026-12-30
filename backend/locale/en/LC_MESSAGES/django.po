@@ -18582,3 +18582,9 @@ msgstr "Next B1 session"
 
 msgid "Убрать из сохранённых"
 msgstr "Remove from saved"
+
+msgid "Тарифы"
+msgstr "Pricing"
+
+msgid "Условия"
+msgstr "Terms"

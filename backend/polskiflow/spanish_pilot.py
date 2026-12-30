@@ -1,4 +1,4 @@
-"""Authenticated Spanish missions, plus an account-free first-step café demo."""
+"""Authenticated Spanish missions and lessons."""
 
 import json
 import re
@@ -19,7 +19,6 @@ from django.views.decorators.cache import never_cache
 from django.views.decorators.http import require_POST, require_http_methods
 
 from polskiflow.auth_views import require_browser_user
-from polskiflow.public_trial_next import trial_next
 from polskiflow.spanish_lessons import (
     BY_ID, CAFE, LESSONS, answer_feedback, interface_language, progress_summary, ui_copy,
 )
@@ -914,32 +913,3 @@ def _render(
         "vocab_meaning": vocab_meaning,
         "vocab_recall": ui["vocab_recall"].format(meaning=vocab_meaning) if is_vocab_review else "",
     }, status=status)
-
-
-@never_cache
-@require_http_methods(["GET", "POST"])
-def spanish_guest_demo(request):
-    """Try the café dialogue and phrase builder without saving study progress."""
-    if not settings.SPANISH_CAFE_PILOT_OPEN_TO_LEARNERS:
-        raise Http404
-    choices = CAFE.choice_groups[0]
-    valid_answers = {str(i) for i in range(len(choices))}
-    answer = request.POST.get("answer") if request.method == "POST" else None
-    if request.method == "POST" and answer not in valid_answers:
-        return HttpResponseBadRequest(ui_copy()["check"])
-    correct = CAFE.correct_answers[0]
-    passed = answer == correct
-    from polskiflow.public_views import demo_nav_items
-    response = render(request, "spanish_guest_demo.html", {
-        "lesson": CAFE,
-        "labels": CAFE.localized(),
-        "choices": choices,
-        "ui": ui_copy(),
-        "result": "correct" if passed else "wrong" if answer in valid_answers else "",
-        "answer_feedback": answer_feedback(CAFE, "start") if passed else "",
-        "demo_nav": demo_nav_items("es"),
-        "trial_next": trial_next(interface_language(), "es") if passed and not request.supabase_user else None,
-        "continue_url": _url(CAFE, "write") if passed else _url(CAFE),
-    })
-    response["X-Robots-Tag"] = "noindex, nofollow"
-    return response

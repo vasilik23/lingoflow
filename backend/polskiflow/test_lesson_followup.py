@@ -74,21 +74,6 @@ class LessonFollowupTests(TestCase):
         plan = build_daily_plan(tasks(),level='A1',completed_all_time=frozenset({'quiz'}),completed_today=frozenset(),personal_words=[],today=date(2026,10,10),daily_task_limit=1,recent_completion_results=(self.row(),))
         self.assertEqual(plan[0]['id'], 'quiz')
 
-    def test_public_demo_result_recommends_one_full_material_and_preserves_guest_privacy(self):
-        from polskiflow.public_demo_store import load_demo_lesson
-        from urllib.parse import parse_qs,urlparse
-        for correct in (True,False):
-            lesson=load_demo_lesson('A2')
-            question=lesson['question']
-            exercise=self.client.get('/demo/?level=A2&step=exercise')
-            answer=question['correct'] if correct else (question['correct']+1)%len(question['options'])
-            checked=self.client.post('/demo/?level=A2',{'state':exercise.context['state'],'answer':str(answer)},follow=True)
-            review=parse_qs(urlparse(checked.redirect_chain[-1][0]).query)['review'][0]
-            result=self.client.get('/demo/',{'level':'A2','step':'result','review':review})
-            self.assertContains(result,'class="complete-next"',count=1)
-            self.assertContains(result,'Для полного урока и сохранения повторений нужен аккаунт.')
-            self.assertEqual(result.context['next_material']['id'] == lesson['id'],not correct)
-
     def test_scheduled_review_keeps_completed_task_even_with_goal_one(self):
         lessons = [dict(id='done',kind='quiz',title='Done',minutes=5,level='A1'),dict(id='quiz',kind='quiz',title='Quiz',minutes=9,level='A1')]
         plan = build_daily_plan(lessons,level='A1',completed_all_time=frozenset({'done','quiz'}),completed_today=frozenset({'done'}),personal_words=[],today=date(2026,10,10),daily_task_limit=1,recent_completion_results=(self.row(),))

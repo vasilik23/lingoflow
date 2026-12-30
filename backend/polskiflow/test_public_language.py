@@ -21,7 +21,7 @@ class PublicLanguageTests(TestCase):
                 )
 
     def test_language_choice_preserves_route_query_and_applies_to_public_pages(self):
-        for path in ('/?source=welcome', '/login/?source=welcome', '/demo/?source=welcome'):
+        for path in ('/?source=welcome', '/login/?source=welcome', '/privacy/?source=welcome'):
             for language in ('ru', 'pl', 'en'):
                 response = self.client.post('/language/', {'language': language, 'next': path})
                 self.assertRedirects(response, path, fetch_redirect_response=False)
@@ -40,10 +40,10 @@ class PublicLanguageTests(TestCase):
 
     def test_language_change_requires_csrf_and_rejects_external_redirect(self):
         client = Client(enforce_csrf_checks=True)
-        self.assertEqual(client.post('/language/', {'language': 'en', 'next': '/demo/'}).status_code, 403)
+        self.assertEqual(client.post('/language/', {'language': 'en', 'next': '/privacy/'}).status_code, 403)
         client.get('/login/')
         response = client.post('/language/', {
-            'language': 'en', 'next': '/demo/', 'csrfmiddlewaretoken': client.cookies['csrftoken'].value,
+            'language': 'en', 'next': '/privacy/', 'csrfmiddlewaretoken': client.cookies['csrftoken'].value,
         })
-        self.assertRedirects(response, '/demo/', fetch_redirect_response=False)
+        self.assertRedirects(response, '/privacy/', fetch_redirect_response=False)
         self.assertEqual(self.client.post('/language/', {'language': 'en', 'next': 'https://other.example/'}).headers['Location'], '/')

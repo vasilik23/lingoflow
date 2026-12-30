@@ -8,6 +8,7 @@
   const status = panel.querySelector('[data-transcribe-status]');
   const editor = document.getElementById('speech-transcript');
   const textPanel = panel.querySelector('[data-speech-text]');
+  if (!recorder || !consent || !confirmed || !status || !editor || !textPanel) return;
   const ui = window.PolskiFlowI18n?.t || (text => text);
   let clip = null, controller = null;
   const resetText = () => {

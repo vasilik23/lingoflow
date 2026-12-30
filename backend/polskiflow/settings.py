@@ -251,7 +251,12 @@ LOGGING = {
             "handlers": ["console"],
             "level": "WARNING",
             "propagate": False,
-        }
+        },
+        "django.request": {
+            "handlers": ["console"],
+            "level": "ERROR",
+            "propagate": False,
+        },
     },
 }
 
@@ -266,7 +271,10 @@ GROQ_SPEAKING_ENABLED = os.environ.get("GROQ_SPEAKING_ENABLED", "false").lower()
 GROQ_TRANSCRIPTION_MODEL = os.environ.get("GROQ_TRANSCRIPTION_MODEL", "whisper-large-v3-turbo")
 
 SENTRY_DSN = os.environ.get("SENTRY_DSN", "").strip()
-SENTRY_ENVIRONMENT = os.environ.get("SENTRY_ENVIRONMENT", "production" if VERCEL else "local").strip()
+SENTRY_ENVIRONMENT = os.environ.get(
+    "SENTRY_ENVIRONMENT",
+    os.environ.get("DJANGO_ENV") or ("production" if (VERCEL or _hosted) else "local"),
+).strip()
 SENTRY_TRACES_SAMPLE_RATE = float(os.environ.get("SENTRY_TRACES_SAMPLE_RATE", "0.05"))
 if SENTRY_DSN:
     from polskiflow.monitoring import init_sentry

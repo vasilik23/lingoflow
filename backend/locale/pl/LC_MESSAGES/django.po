@@ -19436,3 +19436,9 @@ msgstr "Najbliższa sesja B1"
 
 msgid "Убрать из сохранённых"
 msgstr "Usuń z zapisanych"
+
+msgid "Тарифы"
+msgstr "Cennik"
+
+msgid "Условия"
+msgstr "Regulamin"

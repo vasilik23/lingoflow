@@ -26,17 +26,6 @@ class LearnerFeedbackTests(TestCase):
         self.assertContains(answered,'Jestem — форма для «я», jesteś — для «ты»')
         self.assertIsNone(feedback_hint('grammar',0,{'options':['Changed content'],'correct':0}))
 
-    def test_b1_demo_hint_survives_refresh(self):
-        ready=self.client.get('/demo/?level=B1&step=exercise')
-        question=ready.context['lesson']['question']
-        wrong=(question['correct']+1)%len(question['options'])
-        checked=self.client.post('/demo/?level=B1',{'state':ready.context['state'],'answer':str(wrong)},follow=True)
-        self.assertContains(checked,'Ponieważ — «потому что»')
-        self.assertContains(checked,'Chociaż — «хотя»')
-        refreshed=self.client.get(checked.redirect_chain[-1][0])
-        self.assertContains(refreshed,'data-feedback-hint')
-        self.assertEqual(refreshed.context['selected_text'],checked.context['selected_text'])
-
     def test_flashcard_names_self_assessment_with_buttons(self):
         page=self.client.get('/lesson/bio-review/')
         self.assertNotContains(page,'data-self-assessment')

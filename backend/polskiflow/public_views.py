@@ -1,49 +1,19 @@
-"""Public introduction and session-free, read-only course mini-lessons."""
-from urllib.parse import urlencode
+"""Public pages, sitemap, robots, legal/pricing, and interface language switch."""
 from xml.sax.saxutils import escape
 
 from django.conf import settings
-from django.core import signing
-from django.http import Http404, HttpResponse
+from django.http import HttpResponse
 from django.shortcuts import redirect, render
 from django.urls import reverse
 from django.views.decorators.http import require_http_methods, require_safe
 from django.views.i18n import set_language
 
-from polskiflow.content import lesson_navigation
-from polskiflow.domain.lesson_feedback_hint import feedback_hint
-from polskiflow.english_course import english_course_enabled
-from polskiflow.italian_pilot import italian_public_entry_enabled, italian_web_selected
-from polskiflow.domain.public_demo import DEMO_SALT, checked_answer, demo_version
-from polskiflow.public_demo_store import DEMO_LESSONS, load_demo_lesson
-from polskiflow.public_mission import meeting_mission, meeting_mission_copy
-from polskiflow.public_trial_next import trial_next
 from polskiflow.spanish_lessons import interface_language
 
 
 def _private(response):
     response['Cache-Control'] = 'private, no-store'
     return response
-
-
-_DEMO_LANG_LABELS = {
-    "ru": {"pl": "Польский", "es": "Испанский", "it": "Итальянский", "en": "Английский"},
-    "pl": {"pl": "Polski", "es": "Hiszpański", "it": "Włoski", "en": "Angielski"},
-    "en": {"pl": "Polish", "es": "Spanish", "it": "Italian", "en": "English"},
-}
-
-
-def demo_nav_items(active_code):
-    locale = interface_language()
-    labels = _DEMO_LANG_LABELS.get(locale, _DEMO_LANG_LABELS["ru"])
-    items = [{"code": "pl", "label": labels["pl"], "url": reverse("public-demo"), "active": active_code == "pl"}]
-    if english_course_enabled():
-        items.append({"code": "en", "label": labels["en"], "url": reverse("english-guest-demo"), "active": active_code == "en"})
-    if settings.SPANISH_CAFE_PILOT_OPEN_TO_LEARNERS:
-        items.append({"code": "es", "label": labels["es"], "url": reverse("spanish-guest-demo"), "active": active_code == "es"})
-    if italian_public_entry_enabled():
-        items.append({"code": "it", "label": labels["it"], "url": reverse("italian-guest-demo"), "active": active_code == "it"})
-    return items
 
 
 def set_interface_language(request):
@@ -63,158 +33,9 @@ def public_about(request):
     return _private(redirect("login"))
 
 
-_ITALIAN_DEMO_COPY = {
-    "ru": ("В итальянском кафе", "Как вежливо заказать кофе?", "Верно! Un caffè, per favore — «Один кофе, пожалуйста».",
-           "Не совсем. Попробуй найти фразу, в которой есть и кофе, и «пожалуйста».",
-           "Короткий мини-урок без регистрации. Ответы не сохраняются в прогресс."),
-    "pl": ("We włoskiej kawiarni", "Jak uprzejmie zamówić kawę?", "Dobrze! Un caffè, per favore to „Poproszę kawę”.",
-           "Niezupełnie. Poszukaj zdania, w którym jest i kawa, i prośba.",
-           "Krótka lekcja próbna bez rejestracji. Odpowiedzi nie zapisują się w postępie."),
-    "en": ("At an Italian café", "How do you politely order a coffee?",
-           "Correct! Un caffè, per favore means “A coffee, please”.",
-           "Not quite. Look for the phrase that says both “coffee” and “please”.",
-           "Short trial lesson without signing up. Answers are not saved to progress."),
-}
-
-
-_ENGLISH_DEMO_COPY = {
-    "ru": ("В кофейне на английском", "Как вежливо заказать кофе с собой?",
-           "Верно! Could I get a flat white to go, please? — естественная вежливая просьба в кофейне.",
-           "Не совсем. Попробуй найти вежливую просьбу с «Could I get…» и «to go».",
-           "Короткий мини-урок без регистрации. Ответы не сохраняются в прогресс."),
-    "pl": ("W kawiarni po angielsku", "Jak uprzejmie zamówić kawę na wynos?",
-           "Dobrze! Could I get a flat white to go, please? to naturalne i uprzejme zamówienie.",
-           "Niezupełnie. Poszukaj uprzejmej prośby z „Could I get…” i „to go”.",
-           "Krótka lekcja próbna bez rejestracji. Odpowiedzi nie zapisują się w postępie."),
-    "en": ("At an English café", "How do you politely order a coffee to go?",
-           "Correct! “Could I get a flat white to go, please?” is natural and polite.",
-           "Not quite. Look for the polite request using “Could I get…” and “to go”.",
-           "Short trial lesson without signing up. Answers are not saved to progress."),
-}
-
-
-def _simple_guest_demo(request, *, enabled, copy_map, choices, correct_key, course_code, course_badge, register_course, lang_attr, demo_url_name, start_url, start_label="", return_url=""):
-    if not enabled:
-        raise Http404
-    title, prompt, correct, retry, note = copy_map[interface_language()]
-    answer = request.POST.get("answer", "")
-    finished = request.method == "POST" and answer == correct_key
-    feedback = correct if finished else retry if request.method == "POST" else ""
-    return _private(render(request, "italian_guest_demo.html", {
-        "title": title, "prompt": prompt, "note": note, "choices": choices,
-        "finished": finished, "feedback": feedback, "selected_answer": answer, "start": start_url,
-        "start_label": start_label,
-        "return_url": return_url,
-        "demo_nav": demo_nav_items(course_code),
-        "course_badge": course_badge,
-        "register_course": register_course,
-        "lang_attr": lang_attr,
-        "demo_url_name": demo_url_name,
-        "trial_next": trial_next(interface_language(), course_code) if finished and not request.supabase_user else None,
-    }))
-
-
-@require_http_methods(["GET", "HEAD", "POST"])
-def italian_guest_demo(request):
-    on_course = italian_web_selected(request)
-    start = reverse("home") if on_course else reverse("study-language-preferences") + "?start=italian"
-    return _simple_guest_demo(
-        request,
-        enabled=italian_public_entry_enabled(),
-        copy_map=_ITALIAN_DEMO_COPY,
-        choices=(("thanks", "Grazie, arrivederci."), ("coffee", "Un caffè, per favore."), ("location", "Dov’è la stazione?")),
-        correct_key="coffee",
-        course_code="it",
-        course_badge="IT",
-        register_course="it-pilot",
-        lang_attr="it",
-        demo_url_name="italian-guest-demo",
-        start_url=start,
-        start_label="" if on_course else "Начать итальянский · A1",
-        return_url="" if on_course else reverse("home"),
-    )
-
-
-@require_http_methods(["GET", "HEAD", "POST"])
-def english_guest_demo(request):
-    from polskiflow.study_mode import active_web_code
-
-    on_course = bool(request.supabase_user and active_web_code(request) == "en")
-    start = reverse("home") if on_course else reverse("study-language-preferences") + "?start=english"
-    return _simple_guest_demo(
-        request,
-        enabled=english_course_enabled(),
-        copy_map=_ENGLISH_DEMO_COPY,
-        choices=(
-            ("bill", "Give me coffee now."),
-            ("coffee", "Could I get a flat white to go, please?"),
-            ("direction", "Where is the nearest station?"),
-        ),
-        correct_key="coffee",
-        course_code="en",
-        course_badge="EN",
-        register_course="en",
-        lang_attr="en",
-        demo_url_name="english-guest-demo",
-        start_url=start,
-        start_label="" if on_course else "Начать английский · A1",
-        return_url="" if on_course else reverse("home"),
-    )
-
-
-@require_http_methods(['GET', 'HEAD', 'POST'])
-def public_demo(request):
-    if request.GET.get("mission") == "meeting":
-        return _private(meeting_mission(request))
-    level = request.GET.get('level', 'A1')
-    if level not in DEMO_LESSONS:
-        level = 'A1'
-    lesson = load_demo_lesson(level)
-    context = {'lesson': lesson, 'level': level, 'levels': tuple(DEMO_LESSONS),
-               'demo_nav': demo_nav_items("pl"), 'unavailable': not lesson}
-    status = 200 if lesson else 503
-    if lesson:
-        step = 'exercise' if request.GET.get('step') == 'exercise' else 'theory'
-        context['state'] = signing.dumps({'version': demo_version(lesson)}, salt=DEMO_SALT)
-        try:
-            if request.method == 'POST':
-                states, answers = request.POST.getlist('state'), request.POST.getlist('answer')
-                if len(states) != 1 or len(answers) != 1:
-                    raise ValueError('Missing or repeated fields')
-                state = signing.loads(states[0], salt=DEMO_SALT, max_age=1800)
-                if state != {'version': demo_version(lesson)} or answers[0] not in [str(i) for i in range(len(lesson['question']['options']))]:
-                    raise ValueError('Changed lesson or invalid answer')
-                review = signing.dumps({'version': demo_version(lesson), 'answer': int(answers[0])}, salt=DEMO_SALT)
-                return _private(redirect(reverse('public-demo') + '?' + urlencode({'level': level, 'review': review})))
-            reviews = request.GET.getlist('review')
-            if reviews:
-                if len(reviews) != 1:
-                    raise ValueError('Repeated review')
-                result = checked_answer(lesson, signing.loads(reviews[0], salt=DEMO_SALT, max_age=1800))
-                context.update(result, feedback_hint=feedback_hint(lesson['id'], 0, lesson['question']))
-                step = 'result'
-        except (signing.BadSignature, ValueError, TypeError):
-            context['demo_error'] = 'Не удалось проверить ответ. Попробуй ещё раз.'
-            step, status = 'exercise', 400
-        if step == 'result':
-            next_lesson = (lesson_navigation(lesson['id']) or {}).get('next_lesson') if context['correct'] else None
-            context['next_material'] = next_lesson or {**lesson, 'title': lesson['theory_title']}
-            locale = interface_language()
-            if locale == "en" and context["next_material"]["title"] == "Фразы знакомства":
-                context["next_material_title_en"] = "Phrases for introducing yourself"
-            if not request.supabase_user:
-                context["trial_next"] = trial_next(locale, level)
-        context['step'] = step
-    return _private(render(request, 'public_demo.html', context, status=status))
-
-
 _SITEMAP_ROUTE_NAMES = (
     "login",
     "register",
-    "public-demo",
-    "english-guest-demo",
-    "spanish-guest-demo",
-    "italian-guest-demo",
     "privacy",
     "terms",
     "pricing",
@@ -358,7 +179,11 @@ def pricing_view(request):
     copy = dict(_PRICING_COPY.get(locale, _PRICING_COPY["ru"]))
     enabled = billing_enabled()
     if enabled:
-        copy["pro_price"] = settings.PRO_MONTHLY_PRICE_EUR
+        raw_price = settings.PRO_MONTHLY_PRICE_EUR
+        if raw_price == "€7 / мес":
+            copy["pro_price"] = {"ru": "€7 / мес", "pl": "7 € / mies.", "en": "€7 / mo"}.get(locale, raw_price)
+        else:
+            copy["pro_price"] = raw_price
         copy["subtitle"] = {
             "ru": "Базовый курс бесплатен; подписка Pro открывает расширенную ИИ-проверку.",
             "pl": "Podstawowy kurs jest bezpłatny; plan Pro odblokowuje rozszerzone sprawdzanie AI.",

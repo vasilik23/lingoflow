@@ -122,7 +122,7 @@ def _spanish_study_destination(next_url: str) -> bool:
     from polskiflow.spanish_lessons import LESSONS
 
     path = urlsplit(next_url).path
-    return path == reverse("spanish-guest-demo") or any(path == reverse(lesson.route) for lesson in LESSONS)
+    return any(path == reverse(lesson.route) for lesson in LESSONS)
 
 
 def _italian_start_url():
@@ -130,11 +130,7 @@ def _italian_start_url():
 
 
 def _italian_study_destination(next_url):
-    return next_url == _italian_start_url() or next_url == reverse("italian-guest-demo")
-
-
-def _english_study_destination(next_url: str) -> bool:
-    return urlsplit(next_url).path == reverse("english-guest-demo")
+    return next_url == _italian_start_url()
 
 
 _RECOVERY_RETURN_COOKIE = "web_recovery_return"
@@ -167,10 +163,6 @@ def login_view(request: HttpRequest) -> HttpResponse:
     if italian_start:
         next_url = _italian_start_url()
     context = {"mode": "login", "next": next_url, "confirmation_next": next_url}
-    if italian_start:
-        context["guest_demo_url"] = reverse("italian-guest-demo")
-    if settings.SPANISH_CAFE_PILOT_OPEN_TO_LEARNERS and _spanish_study_destination(next_url):
-        context["guest_demo_url"] = reverse("spanish-guest-demo")
     if request.method == "POST":
         email = request.POST.get("email", "").strip()
         password = request.POST.get("password", "")
@@ -216,24 +208,18 @@ def register_view(request: HttpRequest) -> HttpResponse:
         suggested = (
             requested_course if requested_course in registration_codes
             else ITALIAN_PILOT_ID if italian_signup and _italian_study_destination(next_url)
-            else "en" if "en" in registration_codes and _english_study_destination(next_url)
             else "es" if _spanish_study_destination(next_url) else "pl"
         )
         language = request.POST.get("study_language", suggested) if request.method == "POST" else suggested
         if request.method != "POST" and language not in registration_codes:
             language = "pl"
         context["study_choice"] = study_mode.preference_context(request, selected=language, signup=True)
-        context["spanish_guest_available"] = "es" in available
         context["italian_guest_available"] = italian_signup
-        context["english_guest_available"] = "en" in available
         if language == ITALIAN_PILOT_ID and italian_signup:
-            context["guest_demo_url"] = reverse("italian-guest-demo")
             destination = _italian_start_url()
         elif language == "es" and "es" in available:
-            context["guest_demo_url"] = reverse("spanish-guest-demo")
             destination = next_url if suggested == "es" else reverse("home")
         elif language == "en" and "en" in available:
-            context["guest_demo_url"] = reverse("english-guest-demo")
             destination = reverse("home")
         elif suggested != "pl" or _italian_study_destination(next_url):
             destination = reverse("onboarding")
@@ -1034,7 +1020,7 @@ def profile(request: HttpRequest, section: str = "profile") -> HttpResponse:
             "email": request.supabase_user.email or "Email не указан",
             "profile_display_name": dashboard.display_name,
             "profile_email": request.supabase_user.email,
-            "profile_course_level": dashboard.level,
+            "profile_course_level": dashboard.level if web_course == "pl" else course_level_value,
             "profile_levels": PROFILE_LEVELS,
             "daily_goal_minutes_options": DAILY_GOAL_MINUTES,
             "profile_form": profile_form,

@@ -79,8 +79,6 @@ class SpanishA2Tests(TestCase):
                 self.assertContains(start, f'href="/learn/?level={lesson.level}#study-level-{lesson.level}"')
                 self.assertNotContains(start, "Сначала послушай. Если нужно, открой текст диалога.")
 
-        self.assertNotContains(Client().get(reverse("spanish-guest-demo")), "spanish-lesson-start.css")
-
     def test_learn_offers_both_levels_without_prerequisites(self):
         learn = self.client.get(reverse("learn-hub"))
         self.assertContains(learn, 'data-spanish-learn-shelf="A1">')

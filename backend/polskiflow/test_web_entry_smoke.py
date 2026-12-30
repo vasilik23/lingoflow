@@ -41,7 +41,7 @@ class WebEntrySmokeTests(TestCase):
         fetch.side_effect = self.rendered_route
         results = run_web_entry_smoke("https://example.test")
         self.assertEqual([x.name for x in results], [
-            "landing", "demo-pl", "demo-en", "demo-es", "demo-it", "register-pl",
+            "landing", "register-pl",
             "register-en", "register-es", "register-it-pilot", "forgot-password",
             "login-course-recovery", "recovery-return-to-course",
         ])
@@ -50,7 +50,7 @@ class WebEntrySmokeTests(TestCase):
     @patch("polskiflow.domain.web_entry_smoke.urlopen")
     def test_wrong_preselected_course_fails_without_exposing_html(self, fetch):
         def wrong_course(request, **kwargs):
-            if "register/?next=%2Fdemo%2Fes%2F" in request.full_url:
+            if "register/?course=es" in request.full_url:
                 response = self.rendered_route(request, **kwargs)
                 return LocalResponse(
                     response.read().replace(b'value="es" selected', b'value="pl" selected') +
@@ -71,7 +71,7 @@ class WebEntrySmokeTests(TestCase):
             if "/forgot-password/?" not in request.full_url:
                 return response
             return LocalResponse(
-                response.read().replace(b'/login/?next=%2Fdemo%2Fes%2F%3Fphase%3Dwrite', b'/login/'),
+                response.read().replace(b'/login/?next=%2Fpilot%2Fes%2Fa1%2Fcafe%2F%3Fphase%3Dwrite', b'/login/'),
                 **response.headers,
             )
 
