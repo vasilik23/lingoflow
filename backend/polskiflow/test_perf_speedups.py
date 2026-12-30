@@ -237,7 +237,7 @@ class ShellAndPartialPerfTests(SimpleTestCase):
             (h for h in rule.get("headers", []) if h.get("key") == "Cache-Control"),
             None,
         )
-        self.assertEqual(cache_header, {"key": "Cache-Control", "value": "public, max-age=31536000, immutable"})
+        self.assertEqual(cache_header, {"key": "Cache-Control", "value": "public, max-age=3600, stale-while-revalidate=86400"})
 
     def test_base_head_loads_stylesheet_before_scripts(self):
         request = RequestFactory().get("/")

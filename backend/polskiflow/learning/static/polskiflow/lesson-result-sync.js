@@ -63,7 +63,7 @@
     }
 
     async function flush() {
-      if (panel.isConnected === false || currentSaved || needsAttention) {
+      if (panel.isConnected === false) {
         window.removeEventListener("online", flush);
         return;
       }
@@ -75,7 +75,6 @@
       catch (error) { if (!currentSaved && !needsAttention) status.textContent = ui("Нет соединения. Результат остаётся в этом браузере."); }
       retry.disabled = false;
       flushing = false;
-      if (currentSaved || needsAttention) window.removeEventListener("online", flush);
     }
 
     retry.addEventListener("click", flush);
