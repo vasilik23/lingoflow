@@ -211,7 +211,6 @@ class SpanishCafePilotTests(TestCase):
     @override_settings(SPANISH_CAFE_PILOT_OPEN_TO_LEARNERS=True)
     def test_spanish_guest_demo_is_removed(self):
         self.assertEqual(self.client.get("/demo/es/").status_code, 404)
-                self.assertFalse(any(key.startswith(PROGRESS_COOKIE) for key in guest.cookies))
 
     @override_settings(SPANISH_CAFE_PILOT_OPEN_TO_LEARNERS=True)
     def test_a1_first_questions_ask_for_a_detail_in_the_dialogue(self):

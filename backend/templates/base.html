@@ -96,9 +96,9 @@
               </a>
               <a class="user-menu-link" href="{% url 'system-settings' %}"{% if account_page == 'system-settings' %} aria-current="page"{% endif %}>{% include 'components/icon.html' with name='settings' %}<span>{% translate "Настройки" %}</span></a>
               <a class="user-menu-link" href="{% url 'privacy' %}"{% if account_page == 'privacy' %} aria-current="page"{% endif %}>{% include 'components/icon.html' with name='shield' %}<span>{% translate "Приватность" %}</span></a>
-              <a class="user-menu-link" href="{% url 'pricing' %}"{% if account_page == 'pricing' %} aria-current="page"{% endif %}>{% include 'components/icon.html' with name='sparkles' %}<span>{% translate "Тарифы" %}</span></a>
-              <a class="user-menu-link" href="{% url 'terms' %}"{% if account_page == 'terms' %} aria-current="page"{% endif %}>{% include 'components/icon.html' with name='book' %}<span>{% translate "Условия" %}</span></a>
               <div class="user-menu-utilities">
+                <a class="user-menu-link user-menu-help" href="{% url 'pricing' %}"{% if account_page == 'pricing' %} aria-current="page"{% endif %}>{% include 'components/icon.html' with name='sparkles' %}<span>{% translate "Тарифы" %}</span></a>
+                <a class="user-menu-link user-menu-help" href="{% url 'terms' %}"{% if account_page == 'terms' %} aria-current="page"{% endif %}>{% include 'components/icon.html' with name='book' %}<span>{% translate "Условия" %}</span></a>
                 <a class="user-menu-link user-menu-help" href="{% url 'help-center' %}?from={{ request.path|urlencode }}"{% if account_page == 'help-center' %} aria-current="page"{% endif %}>{% include 'components/icon.html' with name='help' %}<span>{% translate "Помощь" %}</span></a>
                 <form method="post" action="{% url 'logout' %}">
                   {% csrf_token %}<button class="user-menu-action" type="submit">{% include 'components/icon.html' with name='logout' %}<span>{% translate "Выйти" %}</span></button>

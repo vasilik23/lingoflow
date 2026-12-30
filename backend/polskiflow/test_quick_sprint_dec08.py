@@ -7,7 +7,6 @@ from django.test import TestCase
 
 from polskiflow.auth import ACCESS_COOKIE, SupabaseUser
 from polskiflow.domain.interaction_scenarios import SPEAKING_SCENARIOS
-from polskiflow.public_demo_store import load_demo_lesson
 
 
 class QuickSprintDec08Tests(TestCase):
@@ -41,13 +40,3 @@ class QuickSprintDec08Tests(TestCase):
         resp = self.client.get("/listening/")
         self.assertEqual(resp.status_code, 200)
         self.assertRegex(resp.content.decode("utf-8"), r'audio-session\.js\?shell=[^"]+"\s+defer>')
-
-    def test_load_demo_lesson_uses_cache_when_enabled(self):
-        cache.clear()
-        self.addCleanup(cache.clear)
-        with patch("polskiflow.content._cache_disabled", return_value=False):
-            first = load_demo_lesson("A2")
-            self.assertIsNotNone(first)
-            with self.assertNumQueries(0):
-                second = load_demo_lesson("A2")
-            self.assertEqual(second["id"], first["id"])

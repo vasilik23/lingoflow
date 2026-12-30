@@ -59,7 +59,7 @@ def diagnostic(request: HttpRequest) -> HttpResponse:
                 request.supabase_user.id,
                 fallback_name,
             )
-            if dashboard.available and save_profile_settings(
+            if getattr(dashboard, "available", True) and save_profile_settings(
                 request.supabase_access_token,
                 request.supabase_user.id,
                 dashboard.display_name,

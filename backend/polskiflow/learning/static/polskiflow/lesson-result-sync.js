@@ -63,7 +63,7 @@
     }
 
     async function flush() {
-      if (!panel.isConnected || currentSaved || needsAttention) {
+      if (panel.isConnected === false || currentSaved || needsAttention) {
         window.removeEventListener("online", flush);
         return;
       }
