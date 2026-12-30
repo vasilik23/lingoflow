@@ -23,7 +23,7 @@ jobs:
       AUDIT_BASE_URL: ${{ inputs.base_url }}
       REPORT_DIR: /tmp/polskiflow-lighthouse
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
       - uses: actions/setup-python@v6
         with:
           python-version-file: backend/.python-version
