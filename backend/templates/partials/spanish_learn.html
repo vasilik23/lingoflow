@@ -21,8 +21,8 @@
         {% if not study_state.unavailable %}
           <div class="today-progress-banner">
             <div class="today-progress-summary">
-              <strong id="study-progress-{{ section.level }}">{{ study_mode.selected.name }} {{ section.level }}</strong>
-              <span class="daily-task-count">{{ section.completed_count }} {% translate "из" %} {{ section.lesson_count }}</span>
+              <strong>{{ study_mode.selected.name }} {{ section.level }}</strong>
+              <span class="daily-task-count" id="study-progress-{{ section.level }}">{{ section.progress_summary }}</span>
             </div>
             <div class="today-progress-bar" role="progressbar" aria-labelledby="study-progress-{{ section.level }}" aria-valuemin="0" aria-valuemax="{{ section.lesson_count }}" aria-valuenow="{{ section.completed_count }}">
               <span style="--value: {% widthratio section.completed_count section.lesson_count 100 %}%"></span>
