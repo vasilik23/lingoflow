@@ -78,16 +78,33 @@ def lesson(request: HttpRequest, lesson_id: str) -> HttpResponse:
 @require_POST
 @require_browser_user
 def lesson_note(request: HttpRequest, lesson_id: str) -> HttpResponse:
-    if task(lesson_id) is None:
+    from urllib.parse import urlsplit, urlunsplit
+    from django.utils.http import url_has_allowed_host_and_scheme
+    from polskiflow.study_mode import active_web_code
+
+    course_code = active_web_code(request)
+    if course_code == "pl" and task(lesson_id) is None:
         raise Http404
+    stored_id = (
+        lesson_id
+        if course_code == "pl" or lesson_id.startswith(f"{course_code}:")
+        else f"{course_code}:{lesson_id}"
+    )
     body = "" if request.POST.get("action") == "delete" else request.POST.get("body", "").strip()
     if len(body) > 2000:
         return HttpResponseBadRequest(gettext("Заметка не может быть длиннее 2000 символов"))
     saved = save_lesson_note(
-        request.supabase_access_token, request.supabase_user.id, lesson_id, body
+        request.supabase_access_token, request.supabase_user.id, stored_id, body
     )
     status = "saved" if saved and body else "deleted" if saved else "error"
-    return redirect(f"/lesson/{lesson_id}/?note={status}#lesson-note")
+    if course_code == "pl":
+        return redirect(f"/lesson/{lesson_id}/?note={status}#lesson-note")
+    candidate = request.POST.get("next", "").strip()
+    if not url_has_allowed_host_and_scheme(candidate, {request.get_host()}, require_https=request.is_secure()):
+        candidate = reverse("lesson-notes")
+    parts = urlsplit(candidate)
+    query = f"{parts.query}&note={status}" if parts.query else f"note={status}"
+    return redirect(urlunsplit((parts.scheme, parts.netloc, parts.path, query, "lesson-note")))
 
 
 @require_POST

@@ -30,6 +30,41 @@ def _note_preview(body: str, query: str, limit: int = 150) -> str:
     return ("…" if start else "") + body[start:end].strip() + ("…" if end < len(body) else "")
 
 
+def _resolve_multicourse_notes(course_code: str, rows: list[dict], query: str) -> tuple[list[dict], int]:
+    from polskiflow.saved_views import _resolve_multicourse_lessons
+
+    prefix = f"{course_code}:"
+    course_rows = [row for row in rows if isinstance(row, dict) and str(row.get("lesson_id", "")).startswith(prefix)]
+    if not course_rows:
+        return [], 0
+    resolved = {
+        item["id"]: item
+        for item in _resolve_multicourse_lessons(course_code, {row["lesson_id"] for row in course_rows})
+    }
+    needle = query.casefold()
+    items = []
+    total_count = 0
+    for row in course_rows:
+        meta = resolved.get(row["lesson_id"])
+        if not meta:
+            continue
+        total_count += 1
+        haystack = " ".join((row["body"], meta["title"], meta["level"])).casefold()
+        if needle and needle not in haystack:
+            continue
+        items.append({
+            "lesson": None,
+            "title": meta["title"],
+            "subtitle": meta["level"],
+            "href": meta["href"],
+            "delete_id": meta["id"],
+            "body": row["body"],
+            "preview": _note_preview(row["body"], query),
+            "updated_at": row.get("updated_at"),
+        })
+    return items, total_count
+
+
 @require_browser_user
 @require_GET
 def lesson_notes(request: HttpRequest) -> HttpResponse:
@@ -39,7 +74,8 @@ def lesson_notes(request: HttpRequest) -> HttpResponse:
     query = request.GET.get("q", "").strip()[:80]
     rows = load_lesson_notes(request.supabase_access_token, request.supabase_user.id)
     if course_code != "pl":
-        return render(request, "notes.html", {"notes": [], "notes_available": rows is not None, "query": query, "total_count": 0})
+        items, total_count = _resolve_multicourse_notes(course_code, rows or [], query)
+        return render(request, "notes.html", {"notes": items, "notes_available": rows is not None, "query": query, "total_count": total_count})
     lessons = {
         lesson.id: lesson
         for lesson in Lesson.objects.filter(

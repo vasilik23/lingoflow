@@ -223,6 +223,9 @@
       </details>
       {% endif %}
     {% endif %}
+    {% if study_mode.selected.code == "es" and phase != "review" %}
+      {% include "partials/multicourse_lesson_tools.html" with tool_lesson_id=lesson.id %}
+    {% endif %}
     {% if not compact_completion %}
     {% if not practice_review or not review_ready %}
     <div class="study-actions lesson-footer-actions">

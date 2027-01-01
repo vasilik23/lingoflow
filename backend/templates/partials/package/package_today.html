@@ -1,5 +1,8 @@
 {% load i18n %}
 <section class="card study-today-card today-focus-card">
+  <div class="today-plan-head">
+    <h2>{% translate "Твой план на сегодня" %}</h2>
+  </div>
   {% if unavailable %}
     <p role="status" class="data-notice">{{ study_mode.copy.learn_progress_unavailable }}</p>
     {% url 'learn-hub' as destination %}

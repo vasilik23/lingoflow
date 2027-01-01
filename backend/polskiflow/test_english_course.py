@@ -125,7 +125,7 @@ class EnglishCourseTests(TestCase):
         search_words = self.client.get(reverse("global-search") + "?q=coffee")
         search_reading = self.client.get(reverse("global-search") + "?q=кафе")
         self.assertEqual(learn.status_code, 200)
-        self.assertContains(learn, reverse("english-reading"))
+        self.assertContains(practice, reverse("english-reading"))
         self.assertContains(learn, "Заказать кофе, спросить счёт и уточнить детали заказа.")
         self.assertEqual(reading.status_code, 200)
         self.assertContains(reading, "Утренний заказ в кафе")

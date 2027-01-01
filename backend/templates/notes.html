@@ -26,9 +26,9 @@
             <summary>
               <span class="materials-icon" aria-hidden="true">{% include "components/icon.html" with name="write" %}</span>
               <span class="note-library-summary">
-                <strong>{{ note.lesson.plan_title|ui_text }}</strong>
+                <strong>{% if note.lesson %}{{ note.lesson.plan_title|ui_text }}{% else %}{{ note.title }}{% endif %}</strong>
                 <span class="note-library-meta">
-                  <span>{{ note.lesson.topic.course.level|ui_text }} · {{ note.lesson.topic.title|ui_text }}</span>
+                  <span>{% if note.lesson %}{{ note.lesson.topic.course.level|ui_text }} · {{ note.lesson.topic.title|ui_text }}{% else %}{{ note.subtitle }}{% endif %}</span>
                   {% if note.updated_at %}<time datetime="{{ note.updated_at }}">{{ note.updated_at|slice:":10"|ui_text }}</time>{% endif %}
                 </span>
                 <span class="note-library-preview">{{ note.preview }}</span>
@@ -38,8 +38,8 @@
             <div class="note-library-content">
               <p class="note-library-body" dir="auto">{{ note.body }}</p>
               <div class="note-library-actions">
-                <a class="compact-button secondary" href="{% url 'lesson' note.lesson.id %}?tools=1#lesson-note">{% include "components/icon.html" with name="book" %}{% translate "Открыть урок" %}</a>
-                <form method="post" action="{% url 'delete-lesson-note' note.lesson.id %}">
+                <a class="compact-button secondary" href="{% if note.lesson %}{% url 'lesson' note.lesson.id %}?tools=1#lesson-note{% else %}{{ note.href }}#lesson-note{% endif %}">{% include "components/icon.html" with name="book" %}{% translate "Открыть урок" %}</a>
+                <form method="post" action="{% if note.lesson %}{% url 'delete-lesson-note' note.lesson.id %}{% else %}{% url 'delete-lesson-note' note.delete_id %}{% endif %}">
                   {% csrf_token %}
                   {% if query %}<input type="hidden" name="q" value="{{ query }}">{% endif %}
                   <button class="compact-button secondary danger-soft" type="submit">{% include "components/icon.html" with name="trash" %}{% translate "Удалить" %}</button>
@@ -53,7 +53,7 @@
   {% elif query %}
     <section class="card empty-state materials-empty"><span class="complete-icon" aria-hidden="true">{% include "components/icon.html" with name="search" %}</span><h2>{% translate "Ничего не найдено" %}</h2><p class="muted">{% translate "Попробуй другое слово или сбрось поиск." %}</p><a class="compact-button" href="{% url 'lesson-notes' %}">{% translate "Показать все заметки" %}</a></section>
   {% else %}
-    <section class="card empty-state materials-empty"><span class="complete-icon" aria-hidden="true">{% include "components/icon.html" with name="write" %}</span><h2>{% translate "Заметок пока нет" %}</h2><p class="muted">{% translate "Открой любой урок и запиши правило, пример или вопрос — заметка появится здесь." %}</p><a class="compact-button" href="{% url 'course' %}">{% translate "Выбрать урок" %}</a></section>
+    <section class="card empty-state materials-empty"><span class="complete-icon" aria-hidden="true">{% include "components/icon.html" with name="write" %}</span><h2>{% translate "Заметок пока нет" %}</h2><p class="muted">{% translate "Открой любой урок и запиши правило, пример или вопрос — заметка появится здесь." %}</p><a class="compact-button" href="{% if study_mode and study_mode.selected.code != 'pl' %}{% url 'learn-hub' %}{% else %}{% url 'course' %}{% endif %}">{% translate "Выбрать урок" %}</a></section>
   {% endif %}
 </div>
 {% endblock %}

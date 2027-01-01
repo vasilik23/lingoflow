@@ -306,8 +306,6 @@ class SpanishReadingTests(TestCase):
         with self._login(_es_user()), patch("polskiflow.study_review_store.load_study_rows", return_value=remote_rows):
             learn_res = self.client.get("/learn/")
             self.assertEqual(learn_res.status_code, 200)
-            self.assertContains(learn_res, "data-spanish-reading-entry")
-            self.assertContains(learn_res, 'href="/learn/es/reading/"')
             self.assertEqual(learn_res.context["spanish_reading"]["completed"], 1)
             self.assertEqual(learn_res.context["study_state"]["completed_count"], 0)
 

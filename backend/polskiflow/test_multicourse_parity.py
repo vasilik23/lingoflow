@@ -105,3 +105,21 @@ class MultiCourseFunctionalParityTests(TestCase):
             for route_name in ("course-skills", "saved-learning", "lesson-notes", "collections"):
                 response = self.client.get(reverse(route_name))
                 self.assertEqual(response.status_code, 200, f"{route_name} failed for {course_code}")
+
+    @patch("polskiflow.lesson_views.save_lesson_note", return_value=True)
+    @patch("polskiflow.saved_views.set_lesson_bookmark", return_value=True)
+    def test_multicourse_lesson_bookmark_and_note_posts(self, mock_bookmark, mock_note):
+        for course_code, lesson_id in (("es", "cafe"), ("en", "cafe-order"), ("it-pilot", "cafe-takeaway")):
+            self._sign_in(course_code)
+            bm = self.client.post(
+                reverse("toggle-lesson-bookmark", args=(lesson_id,)),
+                {"saved": "1", "next": "/learn/"},
+            )
+            self.assertEqual(bm.status_code, 302)
+            note = self.client.post(
+                reverse("lesson-note", args=(lesson_id,)),
+                {"body": "Test rule", "next": "/learn/"},
+            )
+            self.assertEqual(note.status_code, 302)
+        self.assertEqual(mock_bookmark.call_count, 3)
+        self.assertEqual(mock_note.call_count, 3)

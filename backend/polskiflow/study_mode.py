@@ -102,7 +102,7 @@ PREFERENCE_COPY = {
 SURFACES = {"home": "today", "learn-hub": "learn", "practice-hub": "practice"}
 POLISH_BROWSER_ROUTES = frozenset({
     "course", "topic-journey", "daily-tasks", "learning-history", "learning-space",
-    "lesson", "lesson-step", "lesson-note", "reading-library",
+    "lesson", "lesson-step", "reading-library",
     "reader", "toggle-reading-bookmark", "news-library",
     "mistake-notebook", "mistake-practice",
     "b1-exam-prep", "b1-training-run", "b1-weekly-mock",

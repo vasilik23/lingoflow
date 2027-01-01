@@ -254,7 +254,7 @@ class StudyModeTests(TestCase):
 
         for snapshot, route, marker in (
             (ES_USER, "home", 'data-es-streak'),
-            (PL_USER, "learn-hub", 'href="/learn/es/reading/"'),
+            (PL_USER, "learn-hub", 'data-course-learn-tabs="es"'),
             (ES_USER, "practice-hub", 'id="spanish-interactive"'),
             (PL_USER, "spanish-reading-library", 'lang="es"'),
             (PL_USER, "system-settings", 'study-course-setting'),

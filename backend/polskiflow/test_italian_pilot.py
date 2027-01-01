@@ -371,7 +371,7 @@ class ItalianPilotTests(TestCase):
         catalogue = owner.get(library)
         self.assertIn("no-store", catalogue["Cache-Control"])
         self.assertEqual(catalogue["X-Robots-Tag"], "noindex, nofollow")
-        self.assertContains(catalogue, f'href="{library}" aria-current="page"')
+        self.assertContains(catalogue, 'data-course-learn-tabs="it-pilot"')
         self.assertNotContains(catalogue, reverse("italian-pilot-activity", args=["cafe-listening"]))
         self.assertEqual(len(catalogue.context["activities"]), 31)
         entry = reverse("italian-pilot-activity", args=["reading-menu"])

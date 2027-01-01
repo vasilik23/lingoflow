@@ -39,8 +39,8 @@ class SpanishDiagnosticTests(TestCase):
         user = SupabaseUser("u-es-diag", "es@example.com", study_language="es")
         self.client.cookies[ACCESS_COOKIE] = "token-es"
         with patch("polskiflow.auth.authenticate_access_token", return_value=user):
-            learn = self.client.get(reverse("learn-hub"))
-            self.assertContains(learn, 'data-spanish-diagnostic-entry')
+            practice = self.client.get(reverse("practice-hub"))
+            self.assertContains(practice, reverse("spanish-diagnostic"))
 
             for locale, heading, limitation in (
                 ("ru", "Диагностика испанского", "Устную речь, аудирование и письмо тест не проверяет."),
@@ -92,29 +92,20 @@ class SpanishDiagnosticTests(TestCase):
             "level": reverse("spanish-diagnostic"),
         }
         with patch("polskiflow.auth.authenticate_access_token", return_value=user):
-            for locale, reading_label, level_label in (
-                ("ru", "Чтение", "Уровень"),
-                ("pl", "Czytanie", "Poziom"),
-                ("en", "Reading", "Level check"),
+            for locale, skills_label, saved_label in (
+                ("ru", "Навыки", "Сохранённое"),
+                ("pl", "Umiejętności", "Zapisane"),
+                ("en", "Skills", "Saved"),
             ):
                 self.client.cookies["django_language"] = locale
-                for tab, path in paths.items():
-                    with self.subTest(locale=locale, tab=tab):
-                        query = {"level": "A2"} if tab != "level" else {}
-                        response = self.client.get(path, query)
-                        self.assertContains(response, "spanish-learn.css")
-                        nav = response.content.decode().split('class="learning-section-nav spanish-learn-tabs"', 1)[1]
-                        nav = nav.split("</nav>", 1)[0]
-                        self.assertEqual(nav.count("<a "), 5)
-                        self.assertIn('data-course-learn-tabs="es"', nav)
-                        self.assertIn('data-tab-layout="wrap"', nav)
-                        suffix = "?level=A2" if tab != "level" else ""
-                        self.assertIn(f'href="{path}{suffix}" aria-current="page"', nav)
-                        self.assertEqual(nav.count('aria-current="page"'), 1)
-                        self.assertIn(f'<span>{reading_label}</span>', nav)
-                        self.assertIn(f'<span>{level_label}</span>', nav)
-                        for entry in ("course", "reading"):
-                            self.assertIn(f'href="{paths[entry]}{suffix}"', nav)
+                response = self.client.get(reverse("learn-hub"), {"level": "A2"})
+                self.assertContains(response, "spanish-learn.css")
+                nav = response.content.decode().split('class="learning-section-nav spanish-learn-tabs"', 1)[1]
+                nav = nav.split("</nav>", 1)[0]
+                self.assertEqual(nav.count("<a "), 3)
+                self.assertIn('data-course-learn-tabs="es"', nav)
+                self.assertIn(f'<span>{skills_label}</span>', nav)
+                self.assertIn(f'<span>{saved_label}</span>', nav)
         pl_user = SupabaseUser("u-pl-nav", "pl@example.com", study_language="pl")
         with patch("polskiflow.auth.authenticate_access_token", return_value=pl_user):
             self.assertNotContains(self.client.get(reverse("learn-hub"), follow=True), "spanish-learn-tabs")
