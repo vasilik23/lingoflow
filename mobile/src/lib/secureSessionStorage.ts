@@ -1,6 +1,6 @@
 import * as SecureStore from 'expo-secure-store';
 
-const CHUNK_BYTE_LIMIT = 1800;
+const CHUNK_SIZE = 1800;
 const options: SecureStore.SecureStoreOptions = {
   keychainAccessible: SecureStore.WHEN_UNLOCKED_THIS_DEVICE_ONLY,
 };
@@ -62,7 +62,7 @@ export const secureSessionStorage = {
     const prefix = baseKey(key);
     const prevCountRaw = await SecureStore.getItemAsync(`${prefix}.chunks`, options);
     const prevCount = prevCountRaw ? Number.parseInt(prevCountRaw, 10) : 0;
-    const chunks = splitUtf8Chunks(value, CHUNK_BYTE_LIMIT);
+    const chunks = splitUtf8Chunks(value, CHUNK_SIZE);
     if (chunks.length === 1) {
       await SecureStore.setItemAsync(prefix, chunks[0], options);
       if (prevCountRaw) {

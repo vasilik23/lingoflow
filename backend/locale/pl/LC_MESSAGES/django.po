@@ -18687,8 +18687,8 @@ msgstr "Do założenia konta potrzebujesz adresu e-mail i hasła. Nie prosimy o 
 msgid "Для чего и на каком основании"
 msgstr "Cele i podstawy przetwarzania"
 
-msgid "Аккаунт, занятия, синхронизация и сохранение результатов нужны для предоставления запрошенного учебного сервиса — исполнение соглашения с пользователем, статья 6(1)(b) GDPR. Без email и необходимых данных аккаунта зарегистрированный режим недоступен; гостевое демо остаётся доступным."
-msgstr "Konto, nauka, synchronizacja i zapisywanie wyników służą świadczeniu zamówionej usługi edukacyjnej — wykonanie umowy z użytkownikiem, art. 6 ust. 1 lit. b RODO. Bez adresu e-mail i niezbędnych danych konta tryb zalogowany jest niedostępny; demo dla gości pozostaje dostępne."
+msgid "Аккаунт, занятия, синхронизация и сохранение результатов нужны для предоставления запрошенного учебного сервиса — исполнение соглашения с пользователем, статья 6(1)(b) GDPR. Без email и необходимых данных аккаунта учебный сервис недоступен."
+msgstr "Konto, nauka, synchronizacja i zapisywanie wyników służą świadczeniu zamówionej usługi edukacyjnej — wykonanie umowy z użytkownikiem, art. 6 ust. 1 lit. b RODO. Bez adresu e-mail i niezbędnych danych konta usługa edukacyjna jest niedostępna."
 
 msgid "Защита сервиса, диагностика ошибок, резервное копирование и обработка обращений основаны на законном интересе поддерживать безопасный и работающий сервис, статья 6(1)(f) GDPR. На такую обработку можно возразить, написав по указанному контакту."
 msgstr "Ochrona usługi, diagnostyka błędów, kopie zapasowe i obsługa zgłoszeń opierają się na prawnie uzasadnionym interesie zapewnienia bezpiecznej i sprawnej usługi, art. 6 ust. 1 lit. f RODO. Sprzeciw można zgłosić na podany adres kontaktowy."

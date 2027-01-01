@@ -167,7 +167,15 @@
       }
       return { sent, pending, authRequired: false };
     }
-    return { enqueue, list, remove, flush, flushSession };
+    async function resetAttempts(userId) {
+      for (const item of await list(userId)) {
+        if (item.state !== "needs-attention" && item.attempts > 0) {
+          item.attempts = 0;
+          await save(item);
+        }
+      }
+    }
+    return { enqueue, list, remove, resetAttempts, flush, flushSession };
   }
   return { createQueue, validatePayload, constants: { DATABASE, STORE, MAX_ATTEMPTS } };
 }));
