@@ -994,7 +994,7 @@ class ItalianPilotTests(TestCase):
         learn_topics = [topic for category in categories for topic in category["topics"]]
         self.assertEqual(learn.context["completed_count"], 0)
         self.assertContains(owner.get(reverse("practice-hub")), 'aria-current="page" data-practice-tab="skills"')
-        self.assertNotContains(owner.get(reverse("word-decks")), reverse("dictionary"))
+        self.assertContains(owner.get(reverse("word-decks")), reverse("dictionary"))
         with patch("polskiflow.italian_review_views.load_study_rows", side_effect=self.load):
             self.assertContains(owner.get(reverse("italian-phrase-review")), 'aria-current="page" data-practice-tab="reviews"')
         self.assertNotContains(owner.get(reverse("practice-hub")), 'data-practice-tab="exam"')

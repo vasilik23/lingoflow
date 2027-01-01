@@ -12,7 +12,7 @@ from django.shortcuts import redirect, render
 from django.urls import reverse
 from django.utils import timezone
 from django.utils.http import url_has_allowed_host_and_scheme
-from django.views.decorators.http import require_POST
+from django.views.decorators.http import require_POST, require_http_methods
 
 from polskiflow.auth_views import require_browser_user, select_cefr_level
 from polskiflow.content import reading_text, reading_texts, task
@@ -262,16 +262,62 @@ def toggle_reading_bookmark(request: HttpRequest, text_id: str) -> HttpResponse:
     return redirect("reader", text_id=text_id)
 
 
+_NON_POLISH_WORD_PREFIXES = ("es:", "en:", "it-pilot:")
+
+
+def _course_personal_words(words: list[dict] | None, course_code: str) -> list[dict]:
+    if not words:
+        return []
+    if course_code == "pl":
+        return [
+            w for w in words
+            if not str(w.get("source_text_id") or "").startswith(_NON_POLISH_WORD_PREFIXES)
+        ]
+    prefix = f"{course_code}:"
+    return [w for w in words if str(w.get("source_text_id") or "").startswith(prefix)]
+
+
+def _reading_library_url_for_course(course_code: str) -> str:
+    if course_code == "es":
+        return reverse("spanish-reading-library")
+    if course_code == "en":
+        return reverse("english-reading")
+    if course_code == "it-pilot":
+        return reverse("italian-pilot-reading")
+    return reverse("reading-library")
+
+
 @require_browser_user
+@require_http_methods(["GET", "HEAD", "POST"])
 def dictionary(request: HttpRequest) -> HttpResponse:
+    from polskiflow.study_mode import active_web_code
+
+    course_code = active_web_code(request)
+    if request.method == "POST":
+        word = request.POST.get("word", "").strip()[:120]
+        translation = request.POST.get("translation", "").strip()[:180]
+        context = request.POST.get("context", "").strip()[:500]
+        if word and translation:
+            source_id = "manual" if course_code == "pl" else f"{course_code}:manual"
+            save_personal_word(
+                request.supabase_access_token,
+                request.supabase_user.id,
+                word,
+                translation,
+                context,
+                source_id,
+            )
+        return redirect("dictionary")
+
     words = load_personal_words(
         request.supabase_access_token, request.supabase_user.id
     )
+    scoped_words = _course_personal_words(words, course_code)
     # Search the same presentation label that is rendered, while retaining the
     # canonical stored translation for export, grading and language changes.
     all_words = [
         {**word, "display_translation": learning_text(word.get("translation", ""))}
-        for word in (words or [])
+        for word in scoped_words
     ]
     query = request.GET.get("q", "").strip()[:DICTIONARY_QUERY_MAX_LENGTH]
     review_filter = request.GET.get("review", "")
@@ -295,15 +341,21 @@ def dictionary(request: HttpRequest) -> HttpResponse:
             "dictionary_query": query,
             "review_filter": review_filter,
             "filters_active": bool(query or review_filter),
+            "word_lang": "it" if course_code == "it-pilot" else course_code,
+            "reading_library_url": _reading_library_url_for_course(course_code),
         },
     )
 
 
 @require_browser_user
 def dictionary_practice(request: HttpRequest) -> HttpResponse:
+    from polskiflow.study_mode import active_web_code
+
+    course_code = active_web_code(request)
     words = load_personal_words(
         request.supabase_access_token, request.supabase_user.id
     )
+    scoped_words = _course_personal_words(words, course_code)
     free_practice = request.GET.get("free") == "1"
     source_text_id = request.GET.get("source", "").strip()
     if source_text_id and reading_text(source_text_id) is None:
@@ -312,7 +364,7 @@ def dictionary_practice(request: HttpRequest) -> HttpResponse:
     if mode not in PRACTICE_MODES:
         mode = "lemma" if source_text_id else "translation"
     questions = _practice_questions(
-        words or [], source_text_id=source_text_id or None, mode=mode, free_practice=free_practice
+        scoped_words, source_text_id=source_text_id or None, mode=mode, free_practice=free_practice
     )
     request.session[PRACTICE_WORD_IDS_SESSION_KEY] = [
         question["id"] for question in questions

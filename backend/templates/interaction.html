@@ -27,8 +27,8 @@
         <article class="card interaction-card speaking-card interaction-task{% if scenario.id == default_task_id %} is-default-task{% endif %}{% if forloop.first %} is-first-speaking{% endif %}" id="speaking-{{ scenario.id }}" tabindex="-1" data-speaking-card data-preparation-seconds="{{ scenario.preparation_seconds }}" data-response-seconds="{{ scenario.response_seconds }}">
           <header><span>{{ scenario.level|ui_text }}</span><span>{% translate "Говорение" %}</span><span>{% translate "до 3 минут" %}</span></header>
           <h2>{{ scenario.title|ui_text }}</h2>
-          <p lang="pl">{{ scenario.situation|ui_text }}</p>
-          <p class="interaction-free-task" lang="pl"><strong>Zadanie:</strong> {{ scenario.task|ui_text }}</p>
+          <p lang="{{ interaction_lang|default:'pl' }}">{{ scenario.situation|ui_text }}</p>
+          <p class="interaction-free-task" lang="{{ interaction_lang|default:'pl' }}"><strong>{% if interaction_lang == "pl" or not interaction_lang %}Zadanie:{% else %}{% translate "Задание:" %}{% endif %}</strong> {{ scenario.task|ui_text }}</p>
           {% include "partials/speaking_visual_dialogue.html" with task=scenario dialogue_id=scenario.id %}
           <div class="speaking-outline"><strong>{% translate "План ответа" %}</strong><ol>{% for item in scenario.outline %}<li>{{ item|ui_text }}</li>{% endfor %}</ol></div>
           <p class="muted">{% translate "45 секунд на план, затем запись и самостоятельная проверка." %}</p>
@@ -44,7 +44,7 @@
           <fieldset class="interaction-self-check speaking-self-check" hidden data-speaking-review>
             <legend>{% translate "Самопроверка после попытки" %}</legend>
             {% for criterion in scenario.checklist %}<label><input type="checkbox"> <span>{{ criterion|ui_text }}</span></label>{% endfor %}
-            {% if scenario.sample_answer %}<details><summary>{% translate "Показать пример ответа" %}</summary><p lang="pl">{{ scenario.sample_answer|ui_text }}</p><p class="muted">{% translate "Это один возможный ответ, а не текст для заучивания." %}</p></details>{% endif %}
+            {% if scenario.sample_answer %}<details><summary>{% translate "Показать пример ответа" %}</summary><p lang="{{ interaction_lang|default:'pl' }}">{{ scenario.sample_answer|ui_text }}</p><p class="muted">{% translate "Это один возможный ответ, а не текст для заучивания." %}</p></details>{% endif %}
           </fieldset>
         </article>
       {% endfor %}
@@ -69,7 +69,7 @@
             <legend>{{ scenario.prompt|ui_text }}</legend>
             <div class="interaction-options">
               {% for option in scenario.options %}
-                <label><input type="radio" name="option_id" value="{{ option.id }}" required> <span lang="pl">{{ option.text }}</span></label>
+                <label><input type="radio" name="option_id" value="{{ option.id }}" required> <span lang="{{ interaction_lang|default:'pl' }}">{{ option.text }}</span></label>
               {% endfor %}
             </div>
           </fieldset>
@@ -78,7 +78,7 @@
         {% if result and result.scenario.id == scenario.id %}
           <div class="interaction-result {% if result.is_correct %}correct{% else %}wrong{% endif %}" role="status" tabindex="-1">
             <strong>{% if result.is_correct %}{% translate "Подходящий ответ" %}{% else %}{% translate "Есть более подходящий ответ" %}{% endif %}</strong>
-            {% if not result.is_correct %}<p><span class="muted">{% translate "Лучший вариант:" %}</span> <span lang="pl">{{ result.correct_option.text|ui_text }}</span></p>{% endif %}
+            {% if not result.is_correct %}<p><span class="muted">{% translate "Лучший вариант:" %}</span> <span lang="{{ interaction_lang|default:'pl' }}">{{ result.correct_option.text|ui_text }}</span></p>{% endif %}
             <p>{{ scenario.explanation|ui_text }}</p>
           </div>
           <fieldset class="interaction-self-check">
@@ -112,7 +112,7 @@
                 <label><span>{{ position|ui_text }} {% translate "шаг" %}</span>
                   <select name="block_id" required>
                     <option value="">{% translate "Выбери блок" %}</option>
-                    {% for block in scenario.blocks %}<option value="{{ block.id }}" lang="pl">{{ block.text|ui_text }}</option>{% endfor %}
+                    {% for block in scenario.blocks %}<option value="{{ block.id }}" lang="{{ interaction_lang|default:'pl' }}">{{ block.text|ui_text }}</option>{% endfor %}
                   </select>
                 </label>
               {% endfor %}
@@ -125,7 +125,7 @@
             <strong>{% if result.is_correct %}{% translate "Логичная последовательность" %}{% else %}{% translate "Порядок стоит изменить" %}{% endif %}</strong>
             {% if not result.is_correct %}
               <p class="muted">{% translate "Подходящий порядок:" %}</p>
-              <ol>{% for block in result.correct_blocks %}<li lang="pl">{{ block.text|ui_text }}</li>{% endfor %}</ol>
+              <ol>{% for block in result.correct_blocks %}<li lang="{{ interaction_lang|default:'pl' }}">{{ block.text|ui_text }}</li>{% endfor %}</ol>
             {% endif %}
             <p>{{ scenario.explanation|ui_text }}</p>
           </div>

@@ -41,14 +41,27 @@
       </div>
       {% if filters_active %}<p class="reading-result-summary" aria-live="polite">{% translate "Найдено слов:" %} <strong>{{ result_count|ui_text }}</strong> {% translate "из" %} {{ word_count|ui_text }}</p>{% endif %}
     {% endif %}
+    <details class="exercise-support" data-dictionary-add>
+      <summary>{% translate "Добавить" %}</summary>
+      <form class="card" method="post" action="{% url 'dictionary' %}">
+        {% csrf_token %}
+        <label for="dict-add-word">{% translate "Слово" %}</label>
+        <input id="dict-add-word" type="text" name="word" maxlength="120" lang="{{ word_lang|default:'pl' }}" required>
+        <label for="dict-add-translation">{% translate "Перевод" %}</label>
+        <input id="dict-add-translation" type="text" name="translation" maxlength="180" required>
+        <label for="dict-add-context">{% translate "Пример" %}</label>
+        <input id="dict-add-context" type="text" name="context" maxlength="500" lang="{{ word_lang|default:'pl' }}">
+        <button class="primary-button" type="submit">{% translate "Сохранить" %}</button>
+      </form>
+    </details>
     <section class="dictionary-list" aria-live="polite">
       {% for word in words %}
         <article class="dictionary-word" id="word-{{ word.id }}">
-          <div><strong lang="pl">{{ word.word }}</strong><span>{{ word.display_translation }}</span>{% if word.context %}<small lang="pl">“{{ word.context|truncatechars:150 }}”</small>{% endif %}</div>
+          <div><strong lang="{{ word_lang|default:'pl' }}">{{ word.word }}</strong><span>{{ word.display_translation }}</span>{% if word.context %}<small lang="{{ word_lang|default:'pl' }}">“{{ word.context|truncatechars:150 }}”</small>{% endif %}</div>
           <form method="post" action="{% url 'remove-dictionary-word' word.id %}" data-confirm-delete="{% translate 'Удалить слово из словаря?' %}">{% csrf_token %}<button class="word-delete" type="submit" aria-label="{% translate "Удалить" %} {{ word.word }}">{% include "components/icon.html" with name="trash" %}</button></form>
         </article>
       {% empty %}
-        <div class="card empty-state materials-empty"><span class="complete-icon">{% include "components/icon.html" with name="words" %}</span><h2>{% if filters_active %}{% translate "Ничего не найдено" %}{% else %}{% translate "Словарь пока пуст" %}{% endif %}</h2><p class="muted">{% if filters_active %}{% translate "Измени запрос или сбрось фильтры." %}{% else %}{% translate "Открой текст, нажми на незнакомое слово и сохрани перевод." %}{% endif %}</p>{% if filters_active %}<a class="compact-button" href="{% url 'dictionary' %}">{% translate "Сбросить фильтры" %}</a>{% else %}<a class="compact-button" href="{% url 'reading-library' %}">{% translate "Выбрать текст" %}</a>{% endif %}</div>
+        <div class="card empty-state materials-empty"><span class="complete-icon">{% include "components/icon.html" with name="words" %}</span><h2>{% if filters_active %}{% translate "Ничего не найдено" %}{% else %}{% translate "Словарь пока пуст" %}{% endif %}</h2><p class="muted">{% if filters_active %}{% translate "Измени запрос или сбрось фильтры." %}{% else %}{% translate "Открой текст, нажми на незнакомое слово и сохрани перевод." %}{% endif %}</p>{% if filters_active %}<a class="compact-button" href="{% url 'dictionary' %}">{% translate "Сбросить фильтры" %}</a>{% else %}<a class="compact-button" href="{{ reading_library_url|default:'/reading/' }}">{% translate "Выбрать текст" %}</a>{% endif %}</div>
       {% endfor %}
     </section>
   {% endif %}

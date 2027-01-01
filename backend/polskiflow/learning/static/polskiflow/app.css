@@ -1946,7 +1946,8 @@ section.run-review > h2, .run-review-source > h2 { font-size: 1.1rem; }
   .app-toolbar .toolbar-course-pill { padding: 0 .25rem; }
   .app-toolbar .toolbar-course-level { display: none; }
 }
-.privacy-table-wrap { overflow-x: auto; margin-bottom: 1rem; -webkit-overflow-scrolling: touch; }
+.privacy-page main, .privacy-page .reading-copy { min-width: 0; max-width: 100%; }
+.privacy-table-wrap { overflow-x: auto; max-width: 100%; min-width: 0; margin-bottom: 1rem; -webkit-overflow-scrolling: touch; }
 .privacy-table { width: 100%; min-width: 26rem; border-collapse: collapse; font-size: .88rem; overflow-wrap: normal; word-break: normal; }
 .privacy-table th, .privacy-table td { text-align: left; padding: .45rem .55rem; border-bottom: 1px solid var(--line); }
 .privacy-table th { font-weight: 700; color: var(--text); }
