@@ -148,7 +148,7 @@
     playBtn.addEventListener('click', () => {
       cancel(ui('Воспроизведение остановлено'));
       const utterance = new window.SpeechSynthesisUtterance(lines.join(' '));
-      utterance.lang = 'pl-PL';
+      utterance.lang = player.dataset.speechLang || 'pl-PL';
       utterance.rate = Number(rate?.value || 1);
       stopBtn.disabled = false;
       if (status) status.textContent = ui('Аудио загружается…');

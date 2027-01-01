@@ -22,7 +22,7 @@
     {% for prompt in writing_prompts %}
       <div class="writing-prompt" data-writing-prompt="{{ prompt.id }}" data-min-words="{{ prompt.min_words }}" data-min-paragraphs="{{ prompt.min_paragraphs }}" data-markers="{{ prompt.markers|join:'|' }}"{% if not forloop.first %} hidden{% endif %}>
         <section class="writing-task-brief" aria-labelledby="writing-task-{{ prompt.id }}">
-        <p class="eyebrow">{% translate "Задание" %} {{ forloop.counter|ui_text }}{% if prompt.genre %} · <span lang="pl">{{ prompt.genre|ui_text }}</span>{% endif %}</p>
+        <p class="eyebrow">{% translate "Задание" %} {{ forloop.counter|ui_text }}{% if prompt.genre %} · <span lang="{{ writing_lang|default:'pl' }}">{{ prompt.genre|ui_text }}</span>{% endif %}</p>
         <h2 id="writing-task-{{ prompt.id }}"><span lang="{{ prompt.title|learning_language }}">{{ prompt.title|learning_markup }}</span></h2>
         <a class="writing-editor-jump" href="#draft-{{ prompt.id }}">{% translate "Твой черновик" %} <span aria-hidden="true">↓</span></a>
         <p><span lang="{{ prompt.task|learning_language }}">{{ prompt.task|learning_markup }}</span></p>
@@ -46,7 +46,7 @@
         </section>
         <div class="writing-editor">
         <label for="draft-{{ prompt.id }}">{% translate "Твой черновик" %}</label>
-        <textarea id="draft-{{ prompt.id }}" rows="9" data-writing-draft="{{ prompt.id }}" lang="pl" aria-describedby="draft-help-{{ prompt.id }}"></textarea>
+        <textarea id="draft-{{ prompt.id }}" rows="9" data-writing-draft="{{ prompt.id }}" lang="{{ writing_lang|default:'pl' }}" aria-describedby="draft-help-{{ prompt.id }}"></textarea>
         <div class="writing-draft-meta" id="draft-help-{{ prompt.id }}">
           <span data-word-count aria-live="polite">{% translate "0 слов" %}</span>
           <span data-save-status role="status">{% translate "Черновик сохраняется только в этом браузере" %}</span>

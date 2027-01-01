@@ -13,22 +13,39 @@ from polskiflow.domain.interaction_scenarios import (
     validate_answer,
     validate_sequence_answer,
 )
+from polskiflow.multicourse_speaking_data import (
+    course_interaction_bundle,
+    validate_course_answer,
+    validate_course_sequence_answer,
+)
 from polskiflow.progress_store import load_profile_level
+from polskiflow.study_mode import active_web_code
 
 
 INTERACTION_LEVELS = ("A1", "A2", "B1", "B2", "C1", "C2")
+MULTICOURSE_LEVELS = ("A1", "A2", "B1", "B2")
 
 
-def _resolve_interaction_level(request: HttpRequest) -> tuple[str, str, str, str]:
+def _resolve_interaction_level(request: HttpRequest, course_code: str = "pl") -> tuple[str, str, str, str]:
     """Return (active_level, course_level, requested_query, c1_c2_fallback)."""
+    allowed_levels = PROFILE_LEVELS if course_code == "pl" else MULTICOURSE_LEVELS
     requested = request.GET.get("level", "").strip().upper()
     if requested == "ALL":
         return "all", "", "all", ""
-    if requested in PROFILE_LEVELS:
+    if requested in allowed_levels:
         return requested, requested, requested, ""
-    saved = load_profile_level(request.supabase_access_token, request.supabase_user.id)
+    if course_code == "es":
+        from polskiflow.spanish_level import spanish_level_preference
+
+        saved = spanish_level_preference(request)
+    elif course_code in {"en", "it-pilot"}:
+        from polskiflow.package_level import package_course_level
+
+        saved = package_course_level(request, course_code)
+    else:
+        saved = load_profile_level(request.supabase_access_token, request.supabase_user.id)
     saved_upper = saved.upper() if isinstance(saved, str) else ""
-    if saved_upper in PROFILE_LEVELS:
+    if saved_upper in allowed_levels:
         return saved_upper, saved_upper, "", ""
     return "all", "", "", ""
 
@@ -36,6 +53,8 @@ def _resolve_interaction_level(request: HttpRequest) -> tuple[str, str, str, str
 @require_browser_user
 @require_http_methods(["GET", "POST"])
 def interaction_practice(request: HttpRequest) -> HttpResponse:
+    course_code = active_web_code(request)
+    is_polish = course_code == "pl"
     result = None
     error = ""
     status = 200
@@ -59,11 +78,19 @@ def interaction_practice(request: HttpRequest) -> HttpResponse:
                     option_id = request.POST.get("option_id", "")
                     if len(request.POST.getlist("option_id")) != 1:
                         raise ValueError("Выберите один из предложенных ответов.")
-                    scenario, is_correct = validate_answer(scenario_id, option_id)
+                    if is_polish:
+                        scenario, is_correct = validate_answer(scenario_id, option_id)
+                    else:
+                        scenario, is_correct = validate_course_answer(course_code, scenario_id, option_id)
                 elif task_type == "sequence":
-                    scenario, is_correct = validate_sequence_answer(
-                        scenario_id, tuple(request.POST.getlist("block_id"))
-                    )
+                    if is_polish:
+                        scenario, is_correct = validate_sequence_answer(
+                            scenario_id, tuple(request.POST.getlist("block_id"))
+                        )
+                    else:
+                        scenario, is_correct = validate_course_sequence_answer(
+                            course_code, scenario_id, tuple(request.POST.getlist("block_id"))
+                        )
                 else:
                     raise ValueError("Неизвестный формат задания.")
             except ValueError as exc:
@@ -91,12 +118,13 @@ def interaction_practice(request: HttpRequest) -> HttpResponse:
                     )
 
     active_level, course_level, requested_level_query, c1_c2_fallback_level = (
-        _resolve_interaction_level(request)
+        _resolve_interaction_level(request, course_code)
     )
+    levels_tuple = INTERACTION_LEVELS if is_polish else MULTICOURSE_LEVELS
     if (
         result is not None
         and active_level != "all"
-        and result["scenario"].level in INTERACTION_LEVELS
+        and result["scenario"].level in levels_tuple
         and result["scenario"].level != active_level
     ):
         active_level = result["scenario"].level
@@ -106,10 +134,23 @@ def interaction_practice(request: HttpRequest) -> HttpResponse:
             return items
         return tuple(item for item in items if item.level == active_level)
 
-    scenarios = _for_level(SCENARIOS)
-    sequence_scenarios = _for_level(SEQUENCE_SCENARIOS)
-    free_production_scenarios = _for_level(FREE_PRODUCTION_SCENARIOS)
-    speaking_scenarios = _for_level(SPEAKING_SCENARIOS)
+    if is_polish:
+        all_speaking, all_choice, all_sequence, all_free, interaction_lang = (
+            SPEAKING_SCENARIOS,
+            SCENARIOS,
+            SEQUENCE_SCENARIOS,
+            FREE_PRODUCTION_SCENARIOS,
+            "pl",
+        )
+    else:
+        all_speaking, all_choice, all_sequence, all_free, interaction_lang = (
+            course_interaction_bundle(course_code)
+        )
+
+    scenarios = _for_level(all_choice)
+    sequence_scenarios = _for_level(all_sequence)
+    free_production_scenarios = _for_level(all_free)
+    speaking_scenarios = _for_level(all_speaking)
     visible_tasks = (*speaking_scenarios, *scenarios, *sequence_scenarios, *free_production_scenarios)
     default_task = result["scenario"] if result else next(iter(visible_tasks), None)
 
@@ -122,9 +163,10 @@ def interaction_practice(request: HttpRequest) -> HttpResponse:
             "free_production_scenarios": free_production_scenarios,
             "speaking_scenarios": speaking_scenarios,
             "default_task_id": default_task.id if default_task else "",
-            "interaction_levels": INTERACTION_LEVELS,
+            "interaction_levels": levels_tuple,
             "active_interaction_level": active_level,
             "interaction_course_level": course_level,
+            "interaction_lang": interaction_lang,
             "requested_level_query": requested_level_query,
             "c1_c2_fallback_level": c1_c2_fallback_level,
             "result": result,

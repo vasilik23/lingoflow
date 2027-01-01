@@ -333,7 +333,15 @@ def _browser_lesson(request, course, activity_id, *, pilot=False):
                     )
     if parts := question.get("parts"):
         context["order_slots"] = context.pop("submitted_order", [None] * len(parts))
-    return render(request, "package_course.html", context, status=status)
+    response = render(request, "package_course.html", context, status=status)
+    if result := context.get("result"):
+        from polskiflow.package_mistakes import clear_package_mistake, record_package_mistake
+
+        if result.get("correct"):
+            clear_package_mistake(request, response, course.id, activity_id)
+        else:
+            record_package_mistake(request, response, course.id, activity_id)
+    return response
 
 
 def _browser_dialogue(request, course, activity_id, context, rows, *, locale, pilot, practice_topic):

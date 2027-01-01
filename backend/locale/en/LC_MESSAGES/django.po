@@ -18588,3 +18588,6 @@ msgstr "Pricing"
 
 msgid "Условия"
 msgstr "Terms"
+
+msgid "Пример"
+msgstr "Example"

@@ -39,21 +39,44 @@ def _practice_level(request, available_levels, fallback):
 
 @require_browser_user
 def writing_practice(request: HttpRequest) -> HttpResponse:
-    """Browser-local writing practice with optional, explicit AI feedback."""
+    """Browser-local writing practice with optional, explicit AI feedback across all 4 courses."""
     from polskiflow.ai_writing import assignment_token, practice_assignment, writing_ai_available
+    from polskiflow.multicourse_writing_data import MULTICOURSE_WRITING_PROMPTS
+    from polskiflow.package_level import package_course_level
     from polskiflow.polish_practice_data import WRITING_PROMPTS
+    from polskiflow.spanish_level import spanish_level_preference
+    from polskiflow.study_mode import active_web_code
 
-    selected_level, source_level = _practice_level_resolution(request, WRITING_PROMPTS, "B1")
+    course_code = active_web_code(request)
+    if course_code in MULTICOURSE_WRITING_PROMPTS:
+        prompts_by_level = MULTICOURSE_WRITING_PROMPTS[course_code]
+        requested = request.GET.get("level", "").upper()
+        if requested in prompts_by_level:
+            selected_level = requested
+        elif course_code == "es":
+            pref = spanish_level_preference(request)
+            selected_level = pref if pref in prompts_by_level else "A1"
+        else:
+            pref = package_course_level(request, course_code)
+            selected_level = pref if pref in prompts_by_level else "A1"
+        source_level = selected_level
+        writing_lang = "it" if course_code == "it-pilot" else course_code
+    else:
+        prompts_by_level = WRITING_PROMPTS
+        selected_level, source_level = _practice_level_resolution(request, WRITING_PROMPTS, "B1")
+        writing_lang = "pl"
+
     return _no_store(render(
         request,
         "writing.html",
         {
             "writing_prompts": tuple(
                 {**prompt, "ai_token": assignment_token(request.supabase_user.id, practice_assignment(prompt, selected_level))}
-                for prompt in enrich_writing_prompts(WRITING_PROMPTS[selected_level])
+                for prompt in enrich_writing_prompts(prompts_by_level[selected_level])
             ),
             "writing_ai_available": writing_ai_available(),
             "selected_writing_level": selected_level,
+            "writing_lang": writing_lang,
             "c1_c2_fallback_level": source_level if source_level in {"C1", "C2"} and selected_level == "B2" else "",
         },
     ))
@@ -63,6 +86,12 @@ def writing_practice(request: HttpRequest) -> HttpResponse:
 @require_http_methods(["GET", "POST"])
 def listening_practice(request: HttpRequest) -> HttpResponse:
     """Listening practice with an owner-scoped B2 result and follow-up."""
+    from polskiflow.study_mode import active_web_code
+
+    course_code = active_web_code(request)
+    if course_code != "pl":
+        return _multicourse_listening_practice(request, course_code)
+
     from polskiflow.polish_practice_data import (
         LISTENING_B1,
         LISTENING_B2,
@@ -245,6 +274,9 @@ def listening_practice(request: HttpRequest) -> HttpResponse:
             else None,
             "b2_state": b2_state, "b2_saved": b2_saved, "b2_error": b2_error,
             "b2_followup": b2_followup,
+            "is_polish_listening": True,
+            "listening_lang": "pl",
+            "listening_speech_lang": "pl-PL",
             "b2_listening": b2_listening,
             "b2_submitted": b2_submitted,
             "b2_score": sum(question["is_correct"] for question in b2_questions)
@@ -253,4 +285,84 @@ def listening_practice(request: HttpRequest) -> HttpResponse:
         },
     )
 
+    return _no_store(response)
+
+
+def _multicourse_listening_practice(request: HttpRequest, course_code: str) -> HttpResponse:
+    """Serve A1-B2 listening comprehension with browser speech synthesis for ES/EN/IT."""
+    from polskiflow.multicourse_listening_data import LISTENING_COURSES
+
+    bundle = LISTENING_COURSES.get(course_code, LISTENING_COURSES["es"])
+    submitted = request.method == "POST"
+
+    def _grade(section):
+        answers = {q["id"]: request.POST.get(q["id"], "") for q in section["questions"]}
+        questions = tuple(
+            {**q, "selected": answers[q["id"]], "is_correct": submitted and answers[q["id"]] == q["answer"]}
+            for q in section["questions"]
+        )
+        section_submitted = submitted and any(answers.values())
+        score = sum(q["is_correct"] for q in questions) if section_submitted else None
+        return {**section, "questions": questions, "media": {}}, section_submitted, score
+
+    dialogue, dialogue_submitted, dialogue_score = _grade(bundle["dialogue"])
+    b1_listening, b1_submitted, b1_score = _grade(bundle["b1"])
+    b2_listening, b2_submitted, b2_score = _grade(bundle["b2"])
+
+    listening_sections = {
+        "A1": "a1-a2-listening",
+        "A2": "a1-a2-listening",
+        "B1": "b1-listening",
+        "B2": "b2-listening",
+    }
+    active_section = request.POST.get("active_section", "")
+    if active_section not in set(listening_sections.values()):
+        if b2_submitted:
+            active_section = "b2-listening"
+        elif b1_submitted:
+            active_section = "b1-listening"
+        elif dialogue_submitted:
+            active_section = "a1-a2-listening"
+        else:
+            if course_code == "es":
+                from polskiflow.spanish_level import spanish_level_preference
+
+                saved = spanish_level_preference(request) or "A1"
+            else:
+                from polskiflow.package_level import package_course_level
+
+                saved = package_course_level(request, course_code) or "A1"
+            active_section = listening_sections.get(saved.upper(), "a1-a2-listening")
+
+    response = render(
+        request,
+        "listening.html",
+        {
+            "is_polish_listening": False,
+            "listening_lang": bundle["lang"],
+            "listening_speech_lang": bundle["speech_lang"],
+            "listening_items": (),
+            "score": None,
+            "submitted": False,
+            "listening_active_section": active_section,
+            "c1_c2_fallback_level": "",
+            "dialogue": dialogue,
+            "dialogue_submitted": dialogue_submitted,
+            "dialogue_score": dialogue_score,
+            "b1_listening": b1_listening,
+            "b1_submitted": b1_submitted,
+            "b1_score": b1_score,
+            "b2_listening": b2_listening,
+            "b2_submitted": b2_submitted,
+            "b2_score": b2_score,
+            "b2_state": "",
+            "b2_saved": None,
+            "b2_error": False,
+            "b2_followup": None,
+            "c1_listening": None,
+            "c1_submitted": False,
+            "c2_listening": None,
+            "c2_submitted": False,
+        },
+    )
     return _no_store(response)
