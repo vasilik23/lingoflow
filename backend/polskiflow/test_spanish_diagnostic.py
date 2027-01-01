@@ -105,7 +105,7 @@ class SpanishDiagnosticTests(TestCase):
                         self.assertContains(response, "spanish-learn.css")
                         nav = response.content.decode().split('class="learning-section-nav spanish-learn-tabs"', 1)[1]
                         nav = nav.split("</nav>", 1)[0]
-                        self.assertEqual(nav.count("<a "), 3)
+                        self.assertEqual(nav.count("<a "), 5)
                         self.assertIn('data-course-learn-tabs="es"', nav)
                         self.assertIn('data-tab-layout="wrap"', nav)
                         suffix = "?level=A2" if tab != "level" else ""

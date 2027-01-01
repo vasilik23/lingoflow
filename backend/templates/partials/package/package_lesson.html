@@ -5,6 +5,20 @@
   <div class="spanish-reading-body" lang="{{ course.learning_language }}">
     {% for paragraph in lesson.question.paragraphs %}<p>{{ paragraph }}</p>{% endfor %}
   </div>
+  <details class="exercise-support" data-reading-dictionary-add>
+    <summary>{% translate "Добавить" %} · {% translate "Личный словарь" %}</summary>
+    <form class="card" method="post" action="{% url 'dictionary' %}">
+      {% csrf_token %}
+      <input type="hidden" name="next" value="{{ request.get_full_path }}">
+      <label for="pkg-dict-word">{% translate "Слово" %}</label>
+      <input id="pkg-dict-word" type="text" name="word" maxlength="120" lang="{{ course.learning_language }}" required>
+      <label for="pkg-dict-translation">{% translate "Перевод" %}</label>
+      <input id="pkg-dict-translation" type="text" name="translation" maxlength="180" required>
+      <label for="pkg-dict-context">{% translate "Пример" %}</label>
+      <input id="pkg-dict-context" type="text" name="context" maxlength="500" lang="{{ course.learning_language }}">
+      <button class="primary-button" type="submit">{% translate "Сохранить" %}</button>
+    </form>
+  </details>
 {% endif %}
 {% if lesson.question.audio %}
   <div class="package-drill-audio" data-package-audio>

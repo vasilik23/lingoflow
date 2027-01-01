@@ -307,6 +307,9 @@ def dictionary(request: HttpRequest) -> HttpResponse:
                 context,
                 source_id,
             )
+        next_url = request.POST.get("next", "").strip()
+        if next_url and url_has_allowed_host_and_scheme(next_url, {request.get_host()}, require_https=request.is_secure()):
+            return redirect(next_url)
         return redirect("dictionary")
 
     words = load_personal_words(

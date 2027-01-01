@@ -7,6 +7,7 @@ from django.core import signing
 from django.http import Http404
 from django.shortcuts import render
 from django.urls import reverse
+from django.utils import timezone
 from django.utils.crypto import constant_time_compare
 from django.views.decorators.cache import never_cache
 from django.views.decorators.http import require_http_methods
@@ -19,6 +20,7 @@ from polskiflow.study_mode import active_web_code
 
 MISTAKE_SALT = "lingoflow.pkg.mistakes.v1"
 MISTAKE_COOKIE_MAX_AGE = 60 * 60 * 24 * 30
+MISTAKE_STORAGE_PREFIX = "pkg-err-"
 MAX_MISTAKES = 30
 
 COPY = {
@@ -65,23 +67,62 @@ def _cookie_name(course_id: str) -> str:
     return f"lingoflow_pkg_mistakes_{course_id.replace('-', '_')}"
 
 
-def load_package_mistakes(request, course_id: str) -> list[str]:
+def _store_key(request, course_id: str):
+    if not settings.STUDY_ACCOUNT_SYNC_ENABLED or course_id not in {ENGLISH_COURSE_ID, ITALIAN_PILOT_ID}:
+        return None
+    token = getattr(request, "supabase_access_token", None)
+    user = getattr(request, "supabase_user", None)
+    if not token or not user:
+        return None
+    return (token, user.id, course_id)
+
+
+def _storage_id(activity_id: str) -> str:
+    return f"{MISTAKE_STORAGE_PREFIX}{activity_id}"
+
+
+def load_package_mistakes(request, course_id: str, account_rows=None) -> list[str]:
     user = getattr(request, "supabase_user", None)
     if not user:
         return []
+    seen: list[str] = []
+    cleared: set[str] = set()
+
+    if account_rows is None:
+        key = _store_key(request, course_id)
+        if key:
+            from polskiflow.study_review_store import load_study_rows
+
+            account_rows = load_study_rows(*key)
+
+    if isinstance(account_rows, dict):
+        for lesson_id, row in account_rows.items():
+            if not lesson_id.startswith(MISTAKE_STORAGE_PREFIX):
+                continue
+            activity_id = lesson_id[len(MISTAKE_STORAGE_PREFIX):]
+            if not activity_id:
+                continue
+            if getattr(row, "due_on", None) is not None:
+                if activity_id not in seen:
+                    seen.append(activity_id)
+            else:
+                cleared.add(activity_id)
+
     raw = request.COOKIES.get(_cookie_name(course_id), "")
-    if not raw:
-        return []
-    try:
-        payload = signing.loads(raw, salt=MISTAKE_SALT, max_age=MISTAKE_COOKIE_MAX_AGE)
-    except signing.BadSignature:
-        return []
-    if not isinstance(payload, dict) or not constant_time_compare(str(payload.get("u", "")), str(user.id)):
-        return []
-    items = payload.get("k")
-    if not isinstance(items, list):
-        return []
-    return [str(k) for k in items if isinstance(k, str)][:MAX_MISTAKES]
+    if raw:
+        try:
+            payload = signing.loads(raw, salt=MISTAKE_SALT, max_age=MISTAKE_COOKIE_MAX_AGE)
+        except signing.BadSignature:
+            payload = None
+        if (
+            isinstance(payload, dict)
+            and constant_time_compare(str(payload.get("u", "")), str(user.id))
+            and isinstance(payload.get("k"), list)
+        ):
+            for k in payload["k"]:
+                if isinstance(k, str) and k not in seen and k not in cleared:
+                    seen.append(k)
+    return seen[:MAX_MISTAKES]
 
 
 def _save_package_mistakes(request, response, course_id: str, keys: list[str]) -> None:
@@ -101,18 +142,26 @@ def _save_package_mistakes(request, response, course_id: str, keys: list[str]) -
     )
 
 
-def record_package_mistake(request, response, course_id: str, activity_id: str) -> None:
-    keys = load_package_mistakes(request, course_id)
+def record_package_mistake(request, response, course_id: str, activity_id: str, account_rows=None) -> None:
+    keys = load_package_mistakes(request, course_id, account_rows=account_rows)
     if activity_id not in keys:
         keys.append(activity_id)
         _save_package_mistakes(request, response, course_id, keys)
+        if key := _store_key(request, course_id):
+            from polskiflow.study_review_store import save_study_phrase
+
+            save_study_phrase(*key, _storage_id(activity_id), timezone.localdate())
 
 
-def clear_package_mistake(request, response, course_id: str, activity_id: str) -> None:
-    keys = load_package_mistakes(request, course_id)
+def clear_package_mistake(request, response, course_id: str, activity_id: str, account_rows=None) -> None:
+    keys = load_package_mistakes(request, course_id, account_rows=account_rows)
     if activity_id in keys:
         keys = [k for k in keys if k != activity_id]
         _save_package_mistakes(request, response, course_id, keys)
+        if key := _store_key(request, course_id):
+            from polskiflow.study_review_store import unsave_study_phrase
+
+            unsave_study_phrase(*key, _storage_id(activity_id))
 
 
 def _course_for_id(request, course_id: str):
@@ -169,6 +218,10 @@ def _package_mistakes_view(request, course_id: str):
                 if evaluation["correct"]:
                     keys = [k for k in keys if k != activity_id]
                     updated_keys = keys
+                    if key := _store_key(request, course_id):
+                        from polskiflow.study_review_store import unsave_study_phrase
+
+                        unsave_study_phrase(*key, _storage_id(activity_id))
                     feedback = {
                         "is_correct": True,
                         "message": copy["fixed"],

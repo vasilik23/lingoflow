@@ -91,3 +91,17 @@ class MultiCourseFunctionalParityTests(TestCase):
             response = self.client.get(reverse(route_name))
             self.assertEqual(response.status_code, 200, f"{route_name} failed for {course_code}")
             self.assertContains(response, "data-es-mistakes-empty")
+
+    @patch("polskiflow.study_review_store.load_study_rows", return_value={})
+    @patch("polskiflow.saved_views.load_lesson_bookmarks", return_value=set())
+    @patch("polskiflow.saved_views.load_reading_bookmarks", return_value=set())
+    @patch("polskiflow.note_views.load_lesson_notes", return_value=[])
+    @patch("polskiflow.collection_views.load_collections", return_value=([], []))
+    @patch("polskiflow.collection_views.load_lesson_bookmarks", return_value=set())
+    @patch("polskiflow.collection_views.load_reading_bookmarks", return_value=set())
+    def test_course_skills_and_saved_unlocked_for_es_en_it(self, *_mocks):
+        for course_code in ("es", "en", "it-pilot"):
+            self._sign_in(course_code)
+            for route_name in ("course-skills", "saved-learning", "lesson-notes", "collections"):
+                response = self.client.get(reverse(route_name))
+                self.assertEqual(response.status_code, 200, f"{route_name} failed for {course_code}")
