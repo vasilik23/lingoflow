@@ -1,11 +1,11 @@
 {% extends "base.html" %}
-{% load i18n ui %}{% block title %}{% translate "Учебные подборки · LingoFlow" %}{% endblock %}{% block content %}
+{% load i18n ui %}{% block title %}{% translate "Учебные подборки · LingoFlow" %}{% endblock %}
+{% block toolbar_title %}<span>{% translate "Курс" %}</span>{% endblock %}
+{% block content %}
 <div class="materials-screen">
   {% include "partials/course_mode_tabs.html" with active="saved" %}
-  {% url 'saved-learning' as overview_url %}
-  {% translate "Сохранённое" as overview_label %}
   {% translate "Подборки" as page_title %}
-  {% include "partials/practice_screen_header.html" with title=page_title icon="folder" back_url=overview_url back_label=overview_label only %}
+  {% include "partials/practice_screen_header.html" with title=page_title icon="folder" back_url="" only %}
   {% include "partials/saved_mode_tabs.html" with active="collections" %}
   {% if request.GET.status == "error" %}<p class="form-error" role="alert">{% translate "Не удалось изменить подборку." %}</p>{% elif request.GET.status %}<p class="form-success" role="status">{% translate "Подборки обновлены." %}</p>{% endif %}
   {% if not available %}

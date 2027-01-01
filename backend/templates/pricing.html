@@ -16,6 +16,7 @@
     </div>
   </header>
 
+  <div class="study-overview">
   <section class="card reading-copy" aria-labelledby="plan-free">
     <h2 id="plan-free">{{ pricing.free_name }} · {{ pricing.free_price }}</h2>
     <ul>
@@ -47,4 +48,5 @@
     {% endif %}
     <p class="muted"><a href="{% url 'terms' %}">{{ pricing.terms_link }}</a></p>
   </section>
+  </div>
 {% endblock %}
