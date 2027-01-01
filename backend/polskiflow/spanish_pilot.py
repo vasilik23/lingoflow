@@ -426,11 +426,14 @@ def spanish_study_state(request, *, include_synced_checkpoints=False):
         for lesson_id in audio_ids for suffix in ("", "-phrase")
     ]
     from polskiflow.domain.course_progress import spanish_streak
+    from polskiflow.package_activity_streak import italian_activity_streak
     from polskiflow.spanish_interactive import _read_interactive_local
     from polskiflow.spanish_reading import _read_local as read_local_reading
 
+    streak_dates = [row.completed_on for row in (remote or {}).values() if row.completed_on]
     return {
         "audio_prefetch": audio_prefetch,
+        "streak": italian_activity_streak(streak_dates, today) if not unavailable else None,
         **spanish_streak(
             remote, today, browser_lessons=local, browser_vocabulary=vocab_local,
             browser_completions=(

@@ -10,7 +10,7 @@
 <div class="lesson-shell" data-course-id="it-pilot">
   <header class="lesson-header"><a class="back-button" href="{% url 'practice-hub' %}" aria-label="{{ labels.back }}">{% include 'components/icon.html' with name='back' %}</a></header>
   <section class="card lesson-workspace package-review-card">
-    <p class="eyebrow">{{ course_title }} · A1</p>
+    <p class="eyebrow">{{ course_title }} · {{ selected_level|default:"A1" }}</p>
     {% if graded %}
       <h2 data-it-check-score>{{ labels.score }}: {{ score }} / {{ questions|length }}</h2>
       {% if mistakes %}

@@ -7,12 +7,7 @@
   {% for url in pwa_audio_prefetch %}<span data-pwa-audio-url="{{ url }}" hidden></span>{% endfor %}
   {% if request.GET.welcome %}<p class="save-success welcome-success" role="status">{% translate "План готов. Начни с первого задания — его результат сразу появится здесь." %}</p>{% endif %}
 
-  <div data-browser-reminder data-namespace="{{ browser_reminder_namespace }}" data-endpoint="{% url 'browser-reminder' %}">
-    <section class="card browser-reminder" data-reminder-panel hidden aria-label="{% translate 'Напоминание о занятии' %}">
-      <p role="status">{% translate "Время для польского. Выбери задание из сегодняшнего плана." %}</p>
-      <button type="button" class="compact-button secondary" data-reminder-dismiss>{% translate "Понятно" %}</button>
-    </section>
-  </div>
+  {% include "partials/browser_reminder_banner.html" %}
 
   <div class="dashboard-grid home-plan-grid">
     <section class="card daily-card today-focus-card polish-daily-plan" id="daily-plan" aria-labelledby="daily-start-title"{% if dashboard.available and tasks and completed_count == tasks|length %} data-plan-complete="true"{% endif %}>
