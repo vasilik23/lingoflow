@@ -968,7 +968,7 @@ class ItalianPilotTests(TestCase):
         with patch("polskiflow.auth_views.update_study_language") as update:
             selected = self.select_course(owner, "it-pilot")
             self.assertRedirects(selected, reverse("home"), fetch_redirect_response=False)
-            update.assert_not_called()
+            update.assert_called_once_with("owner", "it-pilot")
         cookie = selected.cookies["web_italian_pilot"]
         self.assertTrue(cookie["httponly"])
         self.assertEqual(cookie["samesite"], "Lax")
@@ -1055,9 +1055,11 @@ class ItalianPilotTests(TestCase):
             self.assertNotContains(fresh_today, 'data-course-id="it-pilot"')
             self.assertNotContains(fresh_today, 'data-study-course-picker')
         chooser = fresh_browser.get(picker)
-        self.assertContains(chooser, "Выбор итальянского сохраняется в этом браузере")
-        self.assertContains(chooser, 'aria-describedby="italian-selection-scope"')
-        self.assertRedirects(self.select_course(fresh_browser, "it-pilot"), reverse("home"), fetch_redirect_response=False)
+        self.assertNotContains(chooser, "Выбор итальянского сохраняется в этом браузере")
+        self.assertNotContains(chooser, 'aria-describedby="italian-selection-scope"')
+        with patch("polskiflow.auth_views.update_study_language") as update_it:
+            self.assertRedirects(self.select_course(fresh_browser, "it-pilot"), reverse("home"), fetch_redirect_response=False)
+            update_it.assert_called_once_with("owner", "it-pilot")
         self.assertContains(fresh_browser.get(reverse("home")), f'data-study-today-primary href="{second}"')
         self.assertEqual(self.saved, ["cafe"])
 

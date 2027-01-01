@@ -25,9 +25,6 @@
         {% endfor %}
       </select>
     </label>
-    {% if study_choice.italian_available %}
-      <p class="muted" id="italian-selection-scope" hidden>{{ study_choice.copy.italian_browser_hint }}</p>
-    {% endif %}
     <button type="submit">{% if italian_first_start %}{% translate "Начать занятия" %}{% else %}{{ study_choice.copy.save }}{% endif %}</button>
   </form>
 </div>
@@ -36,15 +33,11 @@
   (function () {
     const langSelect = document.querySelector('select[name="study_language"]');
     const levelSelect = document.querySelector('#profile-course-level');
-    const italianNote = document.querySelector('#italian-selection-scope');
     const levelsNode = document.querySelector('#course-levels-data');
     const courseLevels = levelsNode ? JSON.parse(levelsNode.textContent) : {};
     if (!langSelect || !levelSelect) return;
     function sync(applySavedLevel) {
       const isPolish = langSelect.value === "pl";
-      if (italianNote) {
-        italianNote.hidden = langSelect.value !== "it-pilot";
-      }
       levelSelect.querySelectorAll('option[data-polish-only]').forEach(function (opt) {
         opt.hidden = !isPolish;
         opt.disabled = !isPolish;
