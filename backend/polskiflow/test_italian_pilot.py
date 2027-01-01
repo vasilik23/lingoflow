@@ -1104,7 +1104,6 @@ class ItalianPilotTests(TestCase):
         self.assertContains(chooser, 'value="es" selected')
         self.assertNotContains(chooser, 'value="it-pilot" selected')
         owner.cookies["web_italian_pilot"] = selected.cookies["web_italian_pilot"].value + "tampered"
-        owner.cookies["lingoflow_study_language_receipt"] = selected.cookies["lingoflow_study_language_receipt"].value + "tampered"
         self.assertContains(owner.get(reverse("study-language-preferences")), 'value="es" selected')
 
     def test_revocation_and_logout_clear_or_ignore_active_web_course(self):

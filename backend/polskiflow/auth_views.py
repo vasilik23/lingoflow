@@ -673,7 +673,6 @@ def study_language_preferences(request: HttpRequest) -> HttpResponse:
                     pass
                 response = redirect(destination)
                 select_italian_web(response, request.supabase_user)
-                set_study_language_receipt(response, request, ITALIAN_PILOT_ID)
                 if requested_level in PACKAGE_COURSE_LEVELS:
                     set_package_course_level(response, request, ITALIAN_PILOT_ID, requested_level)
                 return _no_store(response)
