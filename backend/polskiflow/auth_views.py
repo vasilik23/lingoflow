@@ -667,8 +667,13 @@ def study_language_preferences(request: HttpRequest) -> HttpResponse:
                 context["error"] = "Выберите уровень от A1 до B2"
                 status = 400
             else:
+                try:
+                    update_study_language(request.supabase_access_token, ITALIAN_PILOT_ID)
+                except SupabaseAuthError:
+                    pass
                 response = redirect(destination)
                 select_italian_web(response, request.supabase_user)
+                set_study_language_receipt(response, request, ITALIAN_PILOT_ID)
                 if requested_level in PACKAGE_COURSE_LEVELS:
                     set_package_course_level(response, request, ITALIAN_PILOT_ID, requested_level)
                 return _no_store(response)

@@ -578,9 +578,11 @@ def _apply_study_language_receipt(request) -> SupabaseUser:
     if not language or key != _study_language_session_key(user, request.supabase_access_token):
         return user
 
+    from polskiflow.italian_pilot import ITALIAN_PILOT_ID, italian_pilot_allowed
     from polskiflow.study_mode import available_codes
 
-    return replace(user, study_language=language) if language in available_codes() else user
+    allowed = language in available_codes() or (language == ITALIAN_PILOT_ID and italian_pilot_allowed(user))
+    return replace(user, study_language=language) if allowed else user
 
 
 def clear_auth_cookies(response) -> None:

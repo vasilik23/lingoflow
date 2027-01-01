@@ -518,6 +518,8 @@ def italian_web_selected(request):
     user = getattr(request, "supabase_user", None)
     if not italian_pilot_allowed(user):
         return False
+    if getattr(user, "study_language", "") == ITALIAN_PILOT_ID:
+        return True
     return request.get_signed_cookie(
         _PILOT_COOKIE, default="", salt=_PILOT_COOKIE_SALT, max_age=_PILOT_COOKIE_AGE,
     ) == user.id

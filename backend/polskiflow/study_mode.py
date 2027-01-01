@@ -21,7 +21,6 @@ PREFERENCE_COPY = {
         "heading": "Язык обучения", "save": "Сохранить выбор",
         "hint": "Смена курса не меняет язык меню и не удаляет прогресс.",
         "spanish_level_check": "Проверить уровень",
-        "italian_browser_hint": "Выбор итальянского сохраняется в этом браузере, а прогресс — в аккаунте.",
         "invalid": "Выбери доступный язык.", "error": "Не удалось сохранить выбор. Попробуй ещё раз.",
         "open_lesson": "Открыть урок", "back_to_lessons": "К урокам",
         "today": "Сегодня", "learn": "Учиться", "practice": "Практика",
@@ -50,7 +49,6 @@ PREFERENCE_COPY = {
         "heading": "Język nauki", "save": "Zapisz wybór",
         "hint": "Zmiana kursu nie zmienia języka menu ani nie usuwa postępów.",
         "spanish_level_check": "Sprawdź poziom",
-        "italian_browser_hint": "Wybór włoskiego jest zapisywany w tej przeglądarce, a postępy na koncie.",
         "invalid": "Wybierz dostępny język.", "error": "Nie udało się zapisać wyboru. Spróbuj ponownie.",
         "open_lesson": "Otwórz lekcję", "back_to_lessons": "Do lekcji",
         "today": "Dzisiaj", "learn": "Nauka", "practice": "Ćwiczenia",
@@ -79,7 +77,6 @@ PREFERENCE_COPY = {
         "heading": "Study language", "save": "Save choice",
         "hint": "Switching courses does not change the menu language or remove progress.",
         "spanish_level_check": "Check my level",
-        "italian_browser_hint": "Your Italian course selection is saved in this browser; your progress is saved to your account.",
         "invalid": "Choose an available language.", "error": "Could not save your choice. Try again.",
         "open_lesson": "Open lesson", "back_to_lessons": "Back to lessons",
         "today": "Today", "learn": "Learn", "practice": "Practice",
@@ -142,6 +139,8 @@ def available_codes():
 
 def active_code(user):
     value = getattr(user, "study_language", "pl")
+    if enabled() and value == ITALIAN_PILOT_ID and italian_pilot_allowed(user):
+        return ITALIAN_PILOT_ID
     return value if enabled() and value in available_codes() else "pl"
 
 
