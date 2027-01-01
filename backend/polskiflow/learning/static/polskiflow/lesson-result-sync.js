@@ -62,27 +62,29 @@
       return;
     }
 
-    async function flush() {
+    async function flush(force) {
       if (panel.isConnected === false) {
-        window.removeEventListener("online", flush);
+        window.removeEventListener("online", onOnline);
         return;
       }
       if (flushing) return;
       flushing = true;
       retry.disabled = true;
       if (!currentSaved && !needsAttention) status.textContent = ui("Отправляем сохранённый результат…");
-      try { await queue.flushSession(namespace, csrfToken); }
+      try { await queue.flushSession(namespace, csrfToken, { force: force === true }); }
       catch (error) { if (!currentSaved && !needsAttention) status.textContent = ui("Нет соединения. Результат остаётся в этом браузере."); }
       retry.disabled = false;
       flushing = false;
     }
 
-    retry.addEventListener("click", flush);
-    window.addEventListener("online", flush);
+    function onOnline() { flush(false); }
+
+    retry.addEventListener("click", function () { flush(true); });
+    window.addEventListener("online", onOnline);
     try {
       await queue.enqueue(namespace, payload);
       retry.hidden = false;
-      await flush();
+      await flush(false);
     } catch (error) {
       status.textContent = ui("Локальное сохранение недоступно. Вернись к уроку позже.");
     }

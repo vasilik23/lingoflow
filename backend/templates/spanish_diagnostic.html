@@ -1,12 +1,12 @@
 {% extends "base.html" %}
 {% load i18n static %}
 {% block title %}{{ copy.title }} · LingoFlow{% endblock %}
-{% block toolbar_title %}<span>LingoFlow</span>{% endblock %}
+{% block toolbar_title %}<h1>{% translate "Курс" %}</h1>{% endblock %}
 {% block page_styles %}<link rel="stylesheet" href="{% static 'polskiflow/spanish-learn.css' %}?shell={{ pwa_shell_version }}"><link rel="stylesheet" href="{% static 'polskiflow/spanish-diagnostic.css' %}?shell={{ pwa_shell_version }}">{% endblock %}
 {% block content %}
 <div class="learning-shell spanish-diagnostic-shell">
   {% include "partials/spanish_learn_navigation.html" with active="diagnostic" %}
-  {% include "partials/practice_screen_header.html" with title=copy.title title_id="spanish-diagnostic-title" eyebrow=copy.eyebrow icon="target" back_url=back_url back_label=copy.back %}
+  {% include "partials/practice_screen_header.html" with title=copy.title title_id="spanish-diagnostic-title" eyebrow=copy.eyebrow icon="target" back_url="" %}
 
   {% if result %}
     <section class="card spanish-diagnostic-result" data-spanish-diagnostic-result data-recommended-level="{{ result.recommended_level }}" aria-labelledby="spanish-diagnostic-result-title">

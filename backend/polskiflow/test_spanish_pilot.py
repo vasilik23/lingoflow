@@ -393,18 +393,19 @@ class SpanishCafePilotTests(TestCase):
         ):
             self.assert_phase(self.post("finish", phase="write"), "done")
             for locale, expected in (
-                ("ru", "Пройдено 1 из 43 уроков"),
-                ("pl", "Ukończono 1 z 43 lekcji"),
-                ("en", "1 of 43 lessons completed"),
+                ("ru", "1 из 43"),
+                ("pl", "1 z 43"),
+                ("en", "1 of 43"),
             ):
                 with self.subTest(locale=locale):
                     self.client.cookies["django_language"] = locale
                     today_page = self.client.get(reverse("home"), HTTP_AUTHORIZATION=f"Bearer {OWNER}")
                     self.assertEqual(today_page.context["study_state"]["completed_count"], 1)
                     self.assertEqual(today_page.context["study_state"]["total_lessons"], 43)
-                    self.assertContains(today_page, expected)
+                    self.assertContains(today_page, "A1–B2 · 2%")
+                    self.assertContains(today_page, expected, count=1)
                     profile_page = self.client.get(reverse("profile"), HTTP_AUTHORIZATION=f"Bearer {OWNER}")
-                    self.assertNotContains(profile_page, expected)
+                    self.assertNotContains(profile_page, "A1–B2 · 2%")
 
     @override_settings(STUDY_LANGUAGE_SWITCH_ENABLED=True, SPANISH_CAFE_PILOT_OPEN_TO_LEARNERS=True)
     def test_completed_spanish_lesson_offers_direct_next_lesson_and_polish_switch(self):

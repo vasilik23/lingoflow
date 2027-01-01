@@ -460,6 +460,22 @@ def spanish_study_state(request, *, include_synced_checkpoints=False):
         "mastered_reading_words": mastered_words,
         "mastered_reading_label": READING_VOCAB_COPY.get(lang_code, READING_VOCAB_COPY["ru"])["mastered"],
         "total_lessons": total_lessons,
+        "progress_percent": round(completed_count * 100 / total_lessons) if total_lessons else 0,
+        "level_completed": (
+            sum(row["completed"] for row in by_level[preferred_level])
+            if preferred_level in by_level
+            else completed_count
+        ),
+        "level_total": (
+            len(by_level[preferred_level])
+            if preferred_level in by_level
+            else total_lessons
+        ),
+        "level_percent": (
+            round(sum(row["completed"] for row in by_level[preferred_level]) * 100 / len(by_level[preferred_level]))
+            if preferred_level in by_level and by_level[preferred_level]
+            else (round(completed_count * 100 / total_lessons) if total_lessons else 0)
+        ),
         "progress_summary": progress_summary(completed_count, total_lessons),
         "unavailable": unavailable,
         "next_lesson": next_lesson,

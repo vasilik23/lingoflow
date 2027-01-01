@@ -66,7 +66,7 @@ def latest_official_news(limit: int = 12, category: str | None = None) -> list[d
             items.extend(feed_items[:ITEMS_PER_FEED])
         items.sort(key=lambda item: item["published_sort"], reverse=True)
         cached = items
-        cache.set(CACHE_KEY, cached, 15 * 60)
+        cache.set(CACHE_KEY, cached, 15 * 60 if cached else 60)
     if category in CATEGORY_IDS:
         cached = [item for item in cached if item["category"] == category]
     return cached[: max(1, min(limit, 12))]

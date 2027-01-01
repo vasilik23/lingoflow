@@ -8,7 +8,7 @@
   {% if lesson.question.audio or lesson.question.parts %}<link rel="stylesheet" href="{% static 'polskiflow/package-drills.css' %}?shell={{ pwa_shell_version }}">{% endif %}
 {% endblock %}
 {% block title %}{{ course.localized_title }} · LingoFlow{% endblock %}
-{% block toolbar_title %}{% if surface == 'reading' %}{{ block.super }}{% elif surface == 'progress' %}<h1>{% translate "Прогресс и история" %}</h1>{% else %}<h1>{% if surface == 'today' %}{% translate "Сегодня" %}{% elif surface == 'practice' %}{% translate "Практика" %}{% else %}{% translate "Курс" %}{% endif %}</h1>{% endif %}{% endblock %}
+{% block toolbar_title %}{% if surface == 'progress' %}<h1>{% translate "Прогресс и история" %}</h1>{% else %}<h1>{% if surface == 'today' %}{% translate "Сегодня" %}{% elif surface == 'practice' %}{% translate "Практика" %}{% else %}{% translate "Курс" %}{% endif %}</h1>{% endif %}{% endblock %}
 {% block content %}
 {% if learning_funnel_enabled and not unavailable and request.method == 'GET' %}{% if pilot or course.id == 'en' %}
   {% if surface == 'today' %}<span hidden data-learning-event="today_open" data-learning-language="{{ course.id }}"></span>

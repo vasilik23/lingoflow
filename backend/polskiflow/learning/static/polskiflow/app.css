@@ -284,6 +284,7 @@ details.topic-card[open] .topic-chevron { transform: rotate(90deg); }
 .topic-complete-status { display: flex; align-items: center; justify-content: center; gap: .45rem; min-height: 2.8rem; margin: .85rem 0 0; border-radius: .9rem; background: var(--green-soft); color: var(--green); font-size: .82rem; font-weight: 800; }
 .task-list { display: grid; gap: .8rem; }
 .task-card { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; min-width: 0; gap: 1rem; align-items: center; padding: 1.05rem; border: 1px solid transparent; border-radius: var(--radius); background: var(--surface); box-shadow: var(--shadow); color: inherit; text-decoration: none; transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease; }
+.task-card:has(> .pill) { grid-template-columns: auto minmax(0, 1fr) auto auto; }
 .task-card:not(:has(> .task-icon)) { grid-template-columns: minmax(0, 1fr) auto; }
 .task-card:hover { transform: translateY(-2px); border-color: var(--primary); box-shadow: var(--shadow-hover); }
 .task-copy .task-skill { display: block; width: fit-content; margin-top: .28rem; padding: .18rem .45rem; border-radius: 999px; background: var(--primary-soft); color: var(--primary-dark); font-size: .68rem; font-weight: 800; }
@@ -437,6 +438,10 @@ details.topic-card[open] .topic-chevron { transform: rotate(90deg); }
 .today-progress-summary .daily-time { margin: 0; color: var(--primary-dark); font-size: .85rem; }
 .today-progress-bar { overflow: hidden; height: .48rem; border-radius: 999px; background: color-mix(in srgb, var(--primary) 18%, transparent); }
 .today-progress-bar > span { display: block; width: var(--value, 0%); height: 100%; border-radius: inherit; background: var(--primary); transition: width .25s ease; }
+.today-progress-banner progress { display: block; width: 100%; height: .45rem; border: 0; border-radius: 999px; overflow: hidden; accent-color: var(--primary); background: color-mix(in srgb, var(--primary) 18%, transparent); }
+.today-progress-banner progress::-webkit-progress-bar { background: color-mix(in srgb, var(--primary) 18%, transparent); border-radius: 999px; }
+.today-progress-banner progress::-webkit-progress-value { background: var(--primary); border-radius: 999px; }
+.today-progress-banner progress::-moz-progress-bar { background: var(--primary); border-radius: 999px; }
 .today-plan-footer { display: grid; gap: .6rem; padding-top: .5rem; border-top: 1px solid var(--line); }
 .polish-daily-plan .daily-task-list { grid-template-columns: 1fr; }
 .polish-daily-plan .task-icon.is-done { background: var(--green-soft); color: var(--green); }
@@ -675,7 +680,7 @@ details.topic-card[open] .topic-chevron { transform: rotate(90deg); }
 form { margin: 0; }
 label { display: block; margin: 1rem 0 .4rem; font-size: .85rem; font-weight: 700; }
 .field-hint { margin: .45rem .15rem 0; color: var(--muted); font-size: .74rem; line-height: 1.45; }
-input:not([type="checkbox"]):not([type="radio"]) { width: 100%; padding: .9rem 1rem; border: 1px solid var(--line); border-radius: .7rem; outline: none; background: var(--surface); color: var(--text); transition: border-color .18s, box-shadow .18s; }
+input:not([type="checkbox"]):not([type="radio"]) { width: 100%; padding: .9rem 1rem; border: 1px solid var(--line); border-radius: .7rem; background: var(--surface); color: var(--text); transition: border-color .18s, box-shadow .18s; }
 input:not([type="checkbox"]):not([type="radio"]):focus { border-color: var(--primary); box-shadow: 0 0 0 4px var(--primary-soft); }
 input[type="checkbox"], input[type="radio"] { width: auto; min-width: 1.1rem; min-height: 1.1rem; padding: 0; flex: 0 0 auto; accent-color: var(--primary); cursor: pointer; vertical-align: middle; }
 :is(.mock-section, .exam-writing) label:has(> input[type="checkbox"]) { display: flex; align-items: flex-start; gap: .6rem; min-height: var(--button-height); cursor: pointer; }
@@ -733,6 +738,7 @@ button:disabled { cursor: not-allowed; }
 [data-lesson-feedback]:focus { outline: 2px solid var(--primary); outline-offset: -2px; box-shadow: none; }
 .lesson-feedback:focus { border-color: var(--primary); }
 [data-lesson-feedback], [data-scroll-feedback] { scroll-margin-block: .5rem; }
+[data-scroll-feedback][tabindex="-1"]:focus { outline: none; }
 .sentence-builder-controls { scroll-margin-block: 1rem calc(6.5rem + env(safe-area-inset-bottom)); }
 
 .feedback-layout { display: grid; gap: 1.25rem; align-items: start; }
@@ -1685,7 +1691,7 @@ section.run-review > h2, .run-review-source > h2 { font-size: 1.1rem; }
 @media (max-width: 480px) {
   .profile-header-simple { grid-template-columns: minmax(0, 1fr) auto; }
   .study-row { gap: .65rem; padding: .85rem; }
-  .study-actions > :is(.compact-button, form) { flex: 1 1 100%; }
+  .study-actions > :is(.primary-button, .compact-button, form) { flex: 1 1 100%; width: 100%; }
   .study-actions > form > .compact-button { width: 100%; }
 }
 .lesson-workspace > p[role="status"][autofocus] { margin: 0 0 .85rem; padding: .75rem; border-radius: .75rem; background: var(--surface-soft); }
@@ -2234,7 +2240,8 @@ section.run-review > h2, .run-review-source > h2 { font-size: 1.1rem; }
 .learn-level-progress { min-width: 0; display: grid; gap: .28rem; }
 .learn-level-progress p { margin: 0; }
 .learn-level-progress progress {
-  display: block; width: min(100%, 10rem); height: .3rem;
+  display: block; width: 100%; height: .38rem;
+  border: 0; border-radius: 999px; overflow: hidden;
   accent-color: var(--primary);
 }
 .study-level-heading { align-items: center; gap: .55rem 1rem; margin-block-end: .8rem; }
@@ -2908,7 +2915,7 @@ section.run-review > h2, .run-review-source > h2 { font-size: 1.1rem; }
 }
 .intro-quiz-option:hover { border-color: var(--primary); }
 .intro-quiz-option.is-correct {
-  border-color: var(--primary); background: var(--primary-soft); font-weight: 600;
+  border-color: var(--green); background: var(--green-soft); font-weight: 600;
 }
 .intro-quiz-option.is-wrong {
   border-color: var(--danger); opacity: .88;
@@ -2971,7 +2978,8 @@ section.run-review > h2, .run-review-source > h2 { font-size: 1.1rem; }
 .spanish-reading-form { display: grid; gap: .95rem; }
 .spanish-reading-question { min-width: 0; margin: 0; padding: 0; border: 0; }
 .spanish-reading-question legend { font-weight: 650; padding: 0; overflow-wrap: anywhere; }
-.spanish-reading-options { display: grid; gap: .35rem; margin-top: .4rem; }
+.spanish-reading-options { display: grid; gap: .5rem; margin-top: .55rem; }
+.spanish-reading-question > .spanish-reading-option { margin-top: .5rem; }
 .spanish-reading-option {
   display: flex; align-items: center; gap: .55rem; min-height: 44px;
   padding: .45rem .65rem; border: 1px solid var(--line); border-radius: var(--radius-control);
@@ -2987,7 +2995,7 @@ section.run-review > h2, .run-review-source > h2 { font-size: 1.1rem; }
   border-radius: var(--radius-control); background: var(--surface-soft); overflow-wrap: anywhere;
 }
 .spanish-reading-result-item p { margin: 0; }
-.spanish-reading-result-item.is-correct { border-inline-start: 3px solid var(--primary); }
+.spanish-reading-result-item.is-correct { border-inline-start: 3px solid var(--green); }
 .spanish-reading-result-item.is-wrong { border-inline-start: 3px solid var(--danger); }
 .spanish-reading-reread > .spanish-reading-article {
   border-radius: 0 0 var(--radius-control) var(--radius-control); box-shadow: none;
@@ -3190,7 +3198,8 @@ section.run-review > h2, .run-review-source > h2 { font-size: 1.1rem; }
 .diagnostic-review-list { margin: .75rem 0 0; padding: .25rem .75rem .75rem 1.5rem; }
 .diagnostic-review-list li + li { border-block-start: 1px solid var(--line); padding-block-start: .65rem; }
 .diagnostic-review-list li > p { margin-block: .35rem; }
-.lesson-workspace .typed-answer { display: block; margin-top: .45rem; }
+.lesson-workspace .typed-answer { display: grid; gap: .55rem; margin-top: .75rem; }
+.lesson-workspace .typed-answer > span { line-height: 1.4; }
 .lesson-workspace .typed-answer input { width: 100%; }
 
 /* Wave 2 mockups: 07-Course, 08-Topic, 09-Skills, 10-Lesson, 11-Lesson-Result */
@@ -3306,7 +3315,7 @@ section.run-review > h2, .run-review-source > h2 { font-size: 1.1rem; }
 .empty-state :is(h2, h3, p) { margin: 0; }
 .form-sticky-submit {
   position: sticky;
-  bottom: calc(4.75rem + env(safe-area-inset-bottom));
+  bottom: calc(var(--app-dock-height, 5rem) + env(safe-area-inset-bottom));
   z-index: 5;
   margin-top: .75rem;
   padding: .65rem 0 .25rem;
@@ -3316,6 +3325,12 @@ section.run-review > h2, .run-review-source > h2 { font-size: 1.1rem; }
 .study-actions > .primary-button {
   width: auto;
   margin-top: 0;
+}
+@media (max-width: 480px) {
+  .study-actions > .primary-button {
+    flex: 1 1 100%;
+    width: 100%;
+  }
 }
 .form-sticky-submit .primary-button {
   width: 100%;

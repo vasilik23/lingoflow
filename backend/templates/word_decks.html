@@ -10,13 +10,15 @@
 {% if not deck_title %}{% include "partials/words_mode_tabs.html" with active="decks" %}{% endif %}
 <div class="lesson-shell word-decks" data-word-language="{{ word_language }}">
   {% if deck_title %}
-    <header class="lesson-header"><a class="back-button" href="{{ catalog_url }}" aria-label="{{ labels.catalog }}">{% include 'components/icon.html' with name='back' %}</a></header>
-    <section class="card lesson-workspace word-deck-card">
-      <header class="word-deck-header">
+    <header class="word-decks-topic-bar">
+      <a class="back-button" href="{{ catalog_url }}" aria-label="{{ labels.catalog }}">{% include 'components/icon.html' with name='back' %}</a>
+      <div class="word-decks-section-head">
         <p class="eyebrow">{{ course_name }} · {{ selected_level }}</p>
         <h2>{{ deck_title }}</h2>
         {% if scope_note %}<p class="muted" data-word-scope>{{ scope_note }}</p>{% endif %}
-      </header>
+      </div>
+    </header>
+    <section class="card lesson-workspace word-deck-card">
       {% if finished %}
         <h3 data-word-deck-complete>{{ labels.complete }}</h3>
         <p class="muted">{{ total }} {{ labels.words }}</p>

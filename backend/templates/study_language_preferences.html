@@ -4,12 +4,11 @@
 {% block toolbar_title %}<h1>{{ study_choice.copy.heading }}</h1>{% endblock %}
 {% block content %}
 <div class="lesson-shell">
-  <header class="lesson-header"><a class="back-button" href="{% url 'system-settings' %}" aria-label="{% translate 'Настройки' %}">{% include 'components/icon.html' with name='back' %}</a></header>
-  {% if study_mode %}
-    <section class="card study-active-course-banner" aria-label="{{ study_mode.copy.heading }}">
-      <strong>{{ study_mode.selected.name }}{% if selected_level %} · {{ selected_level }}{% endif %}</strong>
-    </section>
-  {% endif %}
+  <header class="lesson-header">
+    <a class="back-button" href="{% url 'system-settings' %}" aria-label="{% translate 'Настройки' %}">{% include 'components/icon.html' with name='back' %}</a>
+    <span class="lesson-session-meta">{{ study_choice.selected.name }}{% if selected_level %} · {{ selected_level }}{% endif %}</span>
+    <span></span>
+  </header>
   <form method="post" class="card onboarding-form study-preference-form" aria-describedby="study-language-hint">
     {% csrf_token %}
     <div class="study-language-current">

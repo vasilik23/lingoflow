@@ -112,11 +112,21 @@
       onStatus({ state: pending ? "pending" : "synced", pending });
       return { sent, pending, authRequired: false };
     }
-    async function flushSession(userId, csrfToken) {
+    async function flushSession(userId, csrfToken, flushOptions) {
       if (!csrfToken || typeof csrfToken !== "string") throw new Error("csrfToken is required");
+      const force = Boolean(flushOptions?.force);
       let sent = 0;
+      let anyPaused = false;
       for (const item of await list(userId)) {
-        if (item.state === "needs-attention" || item.attempts >= MAX_ATTEMPTS) continue;
+        if (item.state === "needs-attention") continue;
+        if (item.attempts >= MAX_ATTEMPTS) {
+          if (!force) {
+            anyPaused = true;
+            continue;
+          }
+          item.attempts = 0;
+          await save(item);
+        }
         let response = null;
         try {
           response = await fetchImpl("/api/v1/me/lesson-results/session/", {
@@ -144,10 +154,17 @@
           continue;
         }
         item.attempts += 1; await save(item);
-        onStatus({ state: item.attempts >= MAX_ATTEMPTS ? "retry-paused" : "pending", eventId: item.payload.event_id });
+        if (item.attempts >= MAX_ATTEMPTS) {
+          anyPaused = true;
+          onStatus({ state: "retry-paused", eventId: item.payload.event_id });
+        } else {
+          onStatus({ state: "pending", eventId: item.payload.event_id });
+        }
       }
       const pending = (await list(userId)).length;
-      onStatus({ state: pending ? "pending" : "synced", pending });
+      if (!anyPaused || pending === 0) {
+        onStatus({ state: pending ? "pending" : "synced", pending });
+      }
       return { sent, pending, authRequired: false };
     }
     return { enqueue, list, remove, flush, flushSession };

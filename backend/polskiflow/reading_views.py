@@ -484,7 +484,7 @@ def dictionary_practice_step(request: HttpRequest) -> HttpResponse:
                 for word in words
             )
             mistake_review_url = ""
-            if not more_due and not source_text_id and origin in ("today", "practice"):
+            if not more_due and not source_text_id and origin in ("today", "practice", "words"):
                 mistake_rows = load_mistakes(request.supabase_access_token, request.supabase_user.id)
                 if reviewable_mistake_prompts(mistake_rows):
                     mistake_review_url = reverse("mistake-practice") + "?" + urlencode({"from": origin})
@@ -735,13 +735,16 @@ def _practice_navigation(source_text_id, mode, origin):
     elif origin == "practice":
         return_url = reverse("practice-hub") + "#daily-review"
         return_label = gettext("Практика")
+    elif origin == "words":
+        return_url = reverse("word-decks")
+        return_label = gettext("Слова")
     else:
         return_url = reverse("dictionary")
         return_label = gettext("Вернуться в словарь")
     return {
         "return_url": return_url,
         "return_label": return_label,
-        "return_to_source": bool(source_text_id or origin in ("today", "practice")),
+        "return_to_source": bool(source_text_id or origin in ("today", "practice", "words")),
         "repeat_url": _practice_url(source_text_id, mode, origin),
         "mode_urls": {
             item: _practice_url(source_text_id, item, origin)
@@ -756,7 +759,7 @@ def _practice_url(source_text_id: str, mode: str, origin: str = "") -> str:
         params["source"] = source_text_id
     if mode != "translation" or source_text_id:
         params["mode"] = mode
-    if origin in ("today", "practice") and not source_text_id:
+    if origin in ("today", "practice", "words") and not source_text_id:
         params["from"] = origin
     query = urlencode(params)
     return f"/dictionary/practice/{'?' + query if query else ''}"

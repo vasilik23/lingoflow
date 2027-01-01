@@ -25,7 +25,7 @@
   <div class="compact-history-panels">
     {% if has_saved_phrases %}
       <div class="study-phrase-parts package-course-actions">
-        <a class="compact-button secondary" href="{% url 'italian-phrase-review' %}">{{ phrase_controls.title }}{% if phrase_due_count %} · {{ phrase_due_count }}{% endif %}</a>
+        <a class="compact-button secondary" href="{% if course.id == 'en' %}{% url 'english-phrase-review' %}{% else %}{% url 'italian-phrase-review' %}{% endif %}">{{ phrase_controls.title }}{% if phrase_due_count %} · {{ phrase_due_count }}{% endif %}</a>
       </div>
     {% endif %}
     <details class="exercise-support compact-history-panel" data-history-panel="week"{% if not request.GET.period and not request.GET.page %} open{% endif %}>
