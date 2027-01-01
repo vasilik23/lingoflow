@@ -166,6 +166,36 @@ def _update_subscription_by_provider_id(
         return
 
 
+def _update_subscription_by_customer_id(
+    *,
+    provider_customer_id: str,
+    plan: str,
+    status: str,
+) -> None:
+    supabase_url = getattr(settings, "SUPABASE_URL", "").strip().rstrip("/")
+    service_key = getattr(settings, "SUPABASE_SERVICE_ROLE_KEY", "").strip()
+    if not supabase_url or not service_key or not provider_customer_id:
+        raise RuntimeError("Supabase subscription storage is not configured")
+    payload = {
+        "plan": plan,
+        "status": status,
+        "updated_at": datetime.now(timezone.utc).isoformat(),
+    }
+    query = urlencode({"provider_customer_id": f"eq.{provider_customer_id}"})
+    req = Request(
+        f"{supabase_url}/rest/v1/user_subscriptions?{query}",
+        data=json.dumps(payload).encode("utf-8"),
+        method="PATCH",
+        headers={
+            "apikey": service_key,
+            "Authorization": f"Bearer {service_key}",
+            "Content-Type": "application/json",
+        },
+    )
+    with urlopen(req, timeout=10):
+        return
+
+
 def has_pro_plan(access_token: str | None, user_id: str | None) -> bool:
     supabase_url = getattr(settings, "SUPABASE_URL", "").strip().rstrip("/")
     anon_key = getattr(settings, "SUPABASE_ANON_KEY", "").strip()
@@ -403,17 +433,24 @@ def billing_webhook_view(request):
                 )
         elif event_type in {"charge.refunded", "charge.dispute.created"}:
             sub_id = str(obj.get("subscription") or "").strip()
+            customer_id = str(obj.get("customer") or "").strip()
             if user_id:
                 upsert_subscription(
                     user_id=user_id,
                     plan="free",
                     status="canceled",
-                    provider_customer_id=str(obj.get("customer") or ""),
+                    provider_customer_id=customer_id,
                     provider_subscription_id=sub_id,
                 )
             elif sub_id:
                 _update_subscription_by_provider_id(
                     provider_subscription_id=sub_id,
+                    plan="free",
+                    status="canceled",
+                )
+            elif customer_id:
+                _update_subscription_by_customer_id(
+                    provider_customer_id=customer_id,
                     plan="free",
                     status="canceled",
                 )

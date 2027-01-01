@@ -47,12 +47,14 @@
     {% else %}
     <fieldset class="spanish-reading-question">
       <legend>{{ lesson.question.prompt }}</legend>
-      {% for option in lesson.question.options %}
-        <label class="spanish-reading-option">
-          <input type="radio" name="selected_index" value="{{ forloop.counter0 }}" required{% if selected == forloop.counter0 %} checked{% endif %}>
-          <span lang="{{ course.learning_language }}">{{ option }}</span>
-        </label>
-      {% endfor %}
+      <div class="spanish-reading-options">
+        {% for option in lesson.question.options %}
+          <label class="spanish-reading-option">
+            <input type="radio" name="selected_index" value="{{ forloop.counter0 }}" required{% if selected == forloop.counter0 %} checked{% endif %}>
+            <span lang="{{ course.learning_language }}">{{ option }}</span>
+          </label>
+        {% endfor %}
+      </div>
     </fieldset>
     {% endif %}
     <button type="submit" class="primary-button">{% if lesson.question.dialogue %}{{ dialogue_reply }}{% else %}{% translate "Проверить" %}{% endif %}</button>
@@ -62,9 +64,9 @@
   {% if result.completion_saved or lesson.completed %}
     <div class="study-phrase-parts package-course-actions">
       {% if phrase_is_saved %}
-        <a class="compact-button secondary" href="{% url 'italian-phrase-review' %}">{{ phrase_controls.saved }}</a>
+        <a class="compact-button secondary" href="{% if course.id == 'en' %}{% url 'english-phrase-review' %}{% else %}{% url 'italian-phrase-review' %}{% endif %}">{{ phrase_controls.saved }}</a>
       {% else %}
-        <form method="post" action="{% url 'italian-phrase-save' phrase_activity %}">
+        <form method="post" action="{% if course.id == 'en' %}{% url 'english-phrase-save' phrase_activity %}{% else %}{% url 'italian-phrase-save' phrase_activity %}{% endif %}">
           {% csrf_token %}
           <button class="compact-button secondary" type="submit">{{ phrase_controls.save }}</button>
         </form>

@@ -11,12 +11,15 @@
   {% translate "Оцени, что обычно можешь делать на польском. Это самооценка для выбора старта, а не тест уровня, экзамен или сертификат." as page_description %}
   {% include "partials/practice_screen_header.html" with title=page_title icon="checklist" back_url=practice_url back_label=practice_label only %}
 
-  {% if result %}
+  {% if result or recommended_level %}
     <section class="card diagnostic-result" aria-labelledby="diagnostic-result-title" aria-live="polite">
+      {% if error %}<p class="error" role="alert">{{ error|ui_text }}</p>{% endif %}
       <p class="eyebrow">{% translate "Предварительная рекомендация" %}</p>
       <h2 id="diagnostic-result-title">{% translate "Начни с" %} {{ recommended_level|ui_text }}</h2>
-      <p>{% translate "Рекомендация берёт более низкий из двух независимых ориентиров: самооценка" %} <strong>{{ result.level|ui_text }}</strong> {% translate "и короткая проверяемая проба" %} <strong>{{ checked_result.level|ui_text }}</strong>.</p>
-      <p>{% translate "Удели больше внимания режимам:" %} <strong>{{ result.focus_modes|ui_items|join:", " }}</strong>.</p>
+      {% if result %}
+        <p>{% translate "Рекомендация берёт более низкий из двух независимых ориентиров: самооценка" %} <strong>{{ result.level|ui_text }}</strong> {% translate "и короткая проверяемая проба" %} <strong>{{ checked_result.level|ui_text }}</strong>.</p>
+        <p>{% translate "Удели больше внимания режимам:" %} <strong>{{ result.focus_modes|ui_items|join:", " }}</strong>.</p>
+      {% endif %}
       <div class="header-actions">
         <form method="post" action="{% url 'diagnostic' %}">
           {% csrf_token %}
@@ -28,6 +31,7 @@
         <a class="compact-button secondary-link" href="{% url 'diagnostic' %}">{% translate "Пройти заново" %}</a>
       </div>
       <p class="diagnostic-disclaimer">{% translate "Ответы не сохраняются. Рекомендованный уровень попадёт в профиль только после твоего подтверждения и не подтверждает владение уровнем CEFR." %}</p>
+      {% if result %}
       <details class="diagnostic-result-details">
         <summary>{% translate "Твоя карта навыков" %}</summary>
         <p class="muted">{{ result.calculation|ui_text }}</p>
@@ -56,6 +60,7 @@
           </ol>
         </div>
       </details>
+      {% endif %}
     </section>
   {% else %}
     <form class="diagnostic-form" method="post" action="{% url 'diagnostic' %}" data-diagnostic-form>

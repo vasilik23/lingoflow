@@ -13,7 +13,7 @@
     <p class="eyebrow">{{ course_title }} · {{ course_level|default:"A1" }}</p>
     {% if save_failed %}
       <p role="alert">{{ labels.save_error }}</p>
-      <form method="post" action="{% url 'italian-phrase-save' save_failed %}">
+      <form method="post" action="{% if course_id == 'en' %}{% url 'english-phrase-save' save_failed %}{% else %}{% url 'italian-phrase-save' save_failed %}{% endif %}">
         {% csrf_token %}
         <button class="primary-button" type="submit">{{ labels.retry }}</button>
       </form>
@@ -24,7 +24,7 @@
       <p lang="{{ lang_attr|default:'it' }}">{{ saved_card.phrase }}</p>
       <p class="muted">{{ labels.next }}: {{ saved_due|date:"j E" }}</p>
       <a class="primary-button" href="{{ continue_url }}">{{ labels.continue_course }}</a>
-      {% if card %}<a class="compact-button secondary" href="{% url 'italian-phrase-review' %}">{{ labels.title }} · {{ due_count }}</a>{% endif %}
+      {% if card %}<a class="compact-button secondary" href="{% if course_id == 'en' %}{% url 'english-phrase-review' %}{% else %}{% url 'italian-phrase-review' %}{% endif %}">{{ labels.title }} · {{ due_count }}</a>{% endif %}
     {% elif card %}
       <h2>{{ card.prompt }}</h2>
       <p class="muted">{{ labels.recall }} <span class="pill">{{ due_count }}</span></p>

@@ -9,8 +9,10 @@ test('secureSessionStorage implements >2048 byte chunking and cleanup', () => {
     'utf8',
   );
   assert.match(source, /CHUNK_SIZE\s*=\s*1800/);
+  assert.match(source, /splitUtf8Chunks/);
+  assert.match(source, /utf8ByteLength/);
   assert.match(source, /\.chunks`/);
   assert.match(source, /\.chunk\.\$\{i\}`/);
-  assert.match(source, /secureSessionStorage\.removeItem\(key\)/);
+  assert.match(source, /prevCount/);
   assert.match(source, /deleteItemAsync/);
 });

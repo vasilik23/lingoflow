@@ -116,12 +116,16 @@ class PracticeDrillsTests(TestCase):
                 self.assertContains(res, shadow_label)
 
             with self._login("es"), patch("polskiflow.study_review_store.load_study_rows", return_value={}):
-                res = self.client.get(reverse("practice-hub"))
+                res = self.client.get(reverse("word-decks"))
                 self.assertEqual(res.status_code, 200)
                 self.assertContains(res, "data-practice-pairs-link")
                 self.assertContains(res, "data-practice-shadowing-link")
                 self.assertContains(res, pairs_label)
                 self.assertContains(res, shadow_label)
+                practice = self.client.get(reverse("practice-hub"))
+                self.assertEqual(practice.status_code, 200)
+                self.assertNotContains(practice, "data-practice-pairs-link")
+                self.assertNotContains(practice, "data-practice-shadowing-link")
 
     def test_polish_b2_c1_c2_pairs_and_shadowing_work_with_audio(self):
         for level in ("B2", "C1", "C2"):

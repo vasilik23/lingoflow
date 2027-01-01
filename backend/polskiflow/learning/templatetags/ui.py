@@ -124,12 +124,12 @@ def explanation_text(value):
 
 @register.filter
 def explanation_markup(value):
-    return learning_markup(explanation_text(value) if get_language() == "ru" else value)
+    return learning_markup(explanation_text(value) if _base_lang() == "ru" else value)
 
 
 @register.filter
 def explanation_language(value):
-    if get_language() == "ru" and isinstance(value, str) and value in _russian_explanations():
+    if _base_lang() == "ru" and isinstance(value, str) and value in _russian_explanations():
         return "ru"
     return learning_language(value, "pl")
 
@@ -171,7 +171,7 @@ def _english_readings():
 @register.filter
 def english_reading(paragraphs):
     """Only show a complete study translation beside the Polish original."""
-    if get_language() != "en" or not isinstance(paragraphs, list):
+    if _base_lang() != "en" or not isinstance(paragraphs, list):
         return []
     translations = _english_readings()
     if not all(isinstance(paragraph, str) and translations.get(paragraph) for paragraph in paragraphs):
@@ -189,8 +189,9 @@ def learning_language(value, source_language="pl"):
     localized = learning_text(value)
     if isinstance(localized, str) and re.search(r"[А-Яа-яЁё]", localized):
         return "ru"
+    lang = _base_lang()
     if localized != value:
-        return get_language() if get_language() in {"ru", "pl", "en"} else "ru"
+        return lang if lang in {"ru", "pl", "en"} else "ru"
     return source_language if source_language in {"ru", "pl", "en"} else "ru"
 
 

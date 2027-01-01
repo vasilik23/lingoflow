@@ -20,7 +20,11 @@
           <h2 id="package-today-next">{{ next_lesson.title }}</h2>
         </div>
       </div>
-      {% if pilot and completed_count %}{% firstof pilot.resume as action_label %}{% elif pilot %}{% firstof pilot.start as action_label %}{% elif completed_count %}{% translate "Продолжить" as action_label %}{% else %}{% firstof study_mode.copy.start as action_label %}{% endif %}
+      {% if level_total %}
+        {% if pilot and level_completed %}{% firstof pilot.resume as action_label %}{% elif pilot %}{% firstof pilot.start as action_label %}{% elif level_completed %}{% translate "Продолжить" as action_label %}{% else %}{% firstof study_mode.copy.start as action_label %}{% endif %}
+      {% else %}
+        {% if pilot and completed_count %}{% firstof pilot.resume as action_label %}{% elif pilot %}{% firstof pilot.start as action_label %}{% elif completed_count %}{% translate "Продолжить" as action_label %}{% else %}{% firstof study_mode.copy.start as action_label %}{% endif %}
+      {% endif %}
       {% include "partials/today_primary_action.html" with destination=next_lesson.url label=action_label description_id="package-today-next" show_arrow=True only %}
     {% else %}
       <h2 id="package-today-done">{{ study_mode.copy.all_done }}</h2>
@@ -38,7 +42,7 @@
   {% include "partials/daily_word_training.html" with course=course.id preferred_level=display_level|default:course.level as_today_row=True only %}
 {% endif %}
 {% if not unavailable and phrase_due_count %}
-  <a class="study-today-secondary" href="{% url 'italian-phrase-review' %}">
+  <a class="study-today-secondary" href="{% if course.id == 'en' %}{% url 'english-phrase-review' %}{% else %}{% url 'italian-phrase-review' %}{% endif %}">
     <span class="task-icon" aria-hidden="true">{% include 'components/icon.html' with name='repeat' %}</span>
     <span><strong>{{ phrase_controls.title }} · {{ phrase_due_count }}</strong></span>
     {% include 'components/icon.html' with name='chevron' %}

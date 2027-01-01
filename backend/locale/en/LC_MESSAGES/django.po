@@ -17830,8 +17830,8 @@ msgstr "You need an email address and a password to create an account. We do not
 msgid "Для чего и на каком основании"
 msgstr "Purposes and legal bases"
 
-msgid "Аккаунт, занятия, синхронизация и сохранение результатов нужны для предоставления запрошенного учебного сервиса — исполнение соглашения с пользователем, статья 6(1)(b) GDPR. Без email и необходимых данных аккаунта зарегистрированный режим недоступен; гостевое демо остаётся доступным."
-msgstr "Accounts, lessons, synchronisation and saved results provide the learning service you request — performance of the agreement with the user, GDPR Article 6(1)(b). Without an email address and necessary account data, the signed-in service is unavailable; the guest demo remains available."
+msgid "Аккаунт, занятия, синхронизация и сохранение результатов нужны для предоставления запрошенного учебного сервиса — исполнение соглашения с пользователем, статья 6(1)(b) GDPR. Без email и необходимых данных аккаунта учебный сервис недоступен."
+msgstr "Accounts, lessons, synchronisation and saved results provide the learning service you request — performance of the agreement with the user, GDPR Article 6(1)(b). Without an email address and necessary account data, the learning service is unavailable."
 
 msgid "Защита сервиса, диагностика ошибок, резервное копирование и обработка обращений основаны на законном интересе поддерживать безопасный и работающий сервис, статья 6(1)(f) GDPR. На такую обработку можно возразить, написав по указанному контакту."
 msgstr "Service security, error diagnostics, backups and support requests rely on the legitimate interest in maintaining a safe, working service, GDPR Article 6(1)(f). You may object to this processing using the contact above."

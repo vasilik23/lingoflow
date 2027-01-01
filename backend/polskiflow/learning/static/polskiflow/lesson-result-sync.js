@@ -62,7 +62,7 @@
       return;
     }
 
-    async function flush() {
+    async function flush(event) {
       if (panel.isConnected === false) {
         window.removeEventListener("online", flush);
         return;
@@ -71,7 +71,12 @@
       flushing = true;
       retry.disabled = true;
       if (!currentSaved && !needsAttention) status.textContent = ui("Отправляем сохранённый результат…");
-      try { await queue.flushSession(namespace, csrfToken); }
+      try {
+        if (event?.type === "click" && typeof queue.resetAttempts === "function") {
+          await queue.resetAttempts(namespace);
+        }
+        await queue.flushSession(namespace, csrfToken);
+      }
       catch (error) { if (!currentSaved && !needsAttention) status.textContent = ui("Нет соединения. Результат остаётся в этом браузере."); }
       retry.disabled = false;
       flushing = false;

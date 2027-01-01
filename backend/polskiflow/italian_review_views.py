@@ -138,7 +138,10 @@ def italian_phrase_save(request, activity_id):
     if activity_id not in phrases_for(course_id):
         raise Http404
     if limited := _mutation_rate_limit(request, "answer"):
-        return limited
+        response = _render(request, course_id=course_id, save_failed=activity_id, status=429)
+        if retry_after := limited.headers.get("Retry-After"):
+            response["Retry-After"] = retry_after
+        return response
     rows = load_study_rows(*scope)
     if rows is None:
         return _render(request, course_id=course_id, save_failed=activity_id, status=503)

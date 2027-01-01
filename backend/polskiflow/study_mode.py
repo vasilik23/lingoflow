@@ -21,7 +21,7 @@ PREFERENCE_COPY = {
         "heading": "Язык обучения", "save": "Сохранить выбор",
         "hint": "Смена курса не меняет язык меню и не удаляет прогресс.",
         "spanish_level_check": "Проверить уровень",
-        "italian_browser_hint": "Выбор итальянского сохраняется в этом браузере, а прогресс — в аккаунте. На другом устройстве нажми на название курса на экране «Сегодня» и снова выбери итальянский.",
+        "italian_browser_hint": "Выбор итальянского сохраняется в этом браузере, а прогресс — в аккаунте.",
         "invalid": "Выбери доступный язык.", "error": "Не удалось сохранить выбор. Попробуй ещё раз.",
         "open_lesson": "Открыть урок", "back_to_lessons": "К урокам",
         "today": "Сегодня", "learn": "Учиться", "practice": "Практика",
@@ -50,7 +50,7 @@ PREFERENCE_COPY = {
         "heading": "Język nauki", "save": "Zapisz wybór",
         "hint": "Zmiana kursu nie zmienia języka menu ani nie usuwa postępów.",
         "spanish_level_check": "Sprawdź poziom",
-        "italian_browser_hint": "Wybór włoskiego jest zapisywany w tej przeglądarce, a postępy na koncie. Na innym urządzeniu wybierz nazwę kursu na ekranie Dzisiaj, a następnie ponownie wybierz włoski.",
+        "italian_browser_hint": "Wybór włoskiego jest zapisywany w tej przeglądarce, a postępy na koncie.",
         "invalid": "Wybierz dostępny język.", "error": "Nie udało się zapisać wyboru. Spróbuj ponownie.",
         "open_lesson": "Otwórz lekcję", "back_to_lessons": "Do lekcji",
         "today": "Dzisiaj", "learn": "Nauka", "practice": "Ćwiczenia",
@@ -79,7 +79,7 @@ PREFERENCE_COPY = {
         "heading": "Study language", "save": "Save choice",
         "hint": "Switching courses does not change the menu language or remove progress.",
         "spanish_level_check": "Check my level",
-        "italian_browser_hint": "Your Italian course selection is saved in this browser; your progress is saved to your account. On another device, select the course name on Today and choose Italian again.",
+        "italian_browser_hint": "Your Italian course selection is saved in this browser; your progress is saved to your account.",
         "invalid": "Choose an available language.", "error": "Could not save your choice. Try again.",
         "open_lesson": "Open lesson", "back_to_lessons": "Back to lessons",
         "today": "Today", "learn": "Learn", "practice": "Practice",
@@ -174,10 +174,14 @@ def study_mode_context(request):
     ctx = preference_context(request, web=True)
     code = ctx["selected"]["code"]
     selected_level = ""
-    if code in {"es", "en", "it-pilot"}:
-        cookie_name = f"lingoflow_level_{code.replace('-', '_')}"
-        raw = request.COOKIES.get(cookie_name, "").strip().upper()
-        selected_level = raw if raw in {"A1", "A2", "B1", "B2"} else "A1"
+    if code == "es":
+        from polskiflow.spanish_level import spanish_level_preference
+
+        selected_level = spanish_level_preference(request) or "A1"
+    elif code in {"en", "it-pilot"}:
+        from polskiflow.package_level import package_course_level
+
+        selected_level = package_course_level(request, code) or "A1"
     ctx["selected_level"] = selected_level
     return {"study_mode": ctx}
 
