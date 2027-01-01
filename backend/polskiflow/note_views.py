@@ -33,8 +33,13 @@ def _note_preview(body: str, query: str, limit: int = 150) -> str:
 @require_browser_user
 @require_GET
 def lesson_notes(request: HttpRequest) -> HttpResponse:
+    from polskiflow.study_mode import active_web_code
+
+    course_code = active_web_code(request)
     query = request.GET.get("q", "").strip()[:80]
     rows = load_lesson_notes(request.supabase_access_token, request.supabase_user.id)
+    if course_code != "pl":
+        return render(request, "notes.html", {"notes": [], "notes_available": rows is not None, "query": query, "total_count": 0})
     lessons = {
         lesson.id: lesson
         for lesson in Lesson.objects.filter(

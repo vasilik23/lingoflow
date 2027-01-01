@@ -32,6 +32,8 @@ class CourseTabs:
 
 READING = {"ru": "Чтение", "pl": "Czytanie", "en": "Reading"}
 DIAGNOSTIC = {"ru": "Уровень", "pl": "Poziom", "en": "Level check"}
+SKILLS = {"ru": "Навыки", "pl": "Umiejętności", "en": "Skills"}
+SAVED = {"ru": "Сохранённое", "pl": "Zapisane", "en": "Saved"}
 
 COURSE_TABS = {
     "pl": CourseTabs((
@@ -44,17 +46,23 @@ COURSE_TABS = {
         Tab("course", "learn-hub", "book", _("Курс")),
         Tab("reading", "italian-pilot-reading", "reading", READING),
         Tab("diagnostic", "italian-diagnostic", "target", DIAGNOSTIC),
+        Tab("skills", "course-skills", "checklist", SKILLS),
+        Tab("saved", "saved-learning", "bookmark", SAVED),
     )),
     "en": CourseTabs((
         Tab("course", "learn-hub", "book", _("Курс")),
         Tab("reading", "english-reading", "reading", READING),
         Tab("diagnostic", "english-diagnostic", "target", DIAGNOSTIC),
+        Tab("skills", "course-skills", "checklist", SKILLS),
+        Tab("saved", "saved-learning", "bookmark", SAVED),
     )),
     "es": CourseTabs(
         (
             Tab("course", "learn-hub", "book", _("Курс"), keep_level=True),
             Tab("reading", "spanish-reading-library", "reading", READING, keep_level=True, legacy_marker="reading"),
             Tab("diagnostic", "spanish-diagnostic", "target", DIAGNOSTIC, legacy_marker="diagnostic"),
+            Tab("skills", "course-skills", "checklist", SKILLS),
+            Tab("saved", "saved-learning", "bookmark", SAVED),
         ),
         levels=SPANISH_LEVELS, legacy_class="spanish-learn-tabs",
     ),

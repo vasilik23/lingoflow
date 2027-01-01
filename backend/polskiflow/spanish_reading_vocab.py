@@ -84,6 +84,20 @@ def save_reading_vocab(request, reading_id, index):
     level = reading.level if request.POST.get("level") == reading.level else ""
     origin, _ = linked_reading_origin(request.GET, reading)
     suffix = reading_query(level=level, vocab="1", origin=origin)
+    if request.POST.get("action") != "remove":
+        from polskiflow.dictionary_store import save_personal_word
+
+        locale = interface_language()
+        column = {"pl": 2, "en": 3}.get(locale, 1)
+        entry = reading.glossary[index]
+        save_personal_word(
+            request.supabase_access_token,
+            request.supabase_user.id,
+            word=entry[0],
+            translation=entry[column],
+            context=reading.titles.get(locale, reading.title_es),
+            source_text_id=f"es:{reading.id}",
+        )
     return save_vocab_selection(
         request, reading_vocab_key(reading_id, index), reading_id, index,
         f"{url}{suffix}#spanish-reading-text",

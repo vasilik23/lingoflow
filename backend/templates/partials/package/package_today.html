@@ -46,3 +46,10 @@
     {% include 'components/icon.html' with name='chevron' %}
   </a>
 {% endif %}
+{% if not unavailable and package_mistake_count %}
+  <a class="study-today-secondary" data-package-mistakes href="{% if course.id == 'en' %}{% url 'english-mistakes' %}{% else %}{% url 'italian-mistakes' %}{% endif %}">
+    <span class="task-icon" aria-hidden="true">{% include 'components/icon.html' with name='target' %}</span>
+    <span><strong>{% translate "Работа над ошибками" %} · {{ package_mistake_count }}</strong></span>
+    {% include 'components/icon.html' with name='chevron' %}
+  </a>
+{% endif %}

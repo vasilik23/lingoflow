@@ -15,10 +15,20 @@ from polskiflow.progress_store import load_dashboard_progress
 @require_browser_user
 @require_GET
 def collections(request: HttpRequest) -> HttpResponse:
+    from polskiflow.study_mode import active_web_code
+
+    course_code = active_web_code(request)
     loaded = load_collections(request.supabase_access_token, request.supabase_user.id)
     lesson_ids = load_lesson_bookmarks(request.supabase_access_token, request.supabase_user.id)
     reading_ids = load_reading_bookmarks(request.supabase_access_token, request.supabase_user.id)
     available = loaded is not None and lesson_ids is not None and reading_ids is not None
+    if course_code != "pl":
+        rows, _item_rows = loaded or ([], [])
+        grouped = [
+            {**row, "items": [], "lesson_count": 0, "completed_count": 0, "progress_percent": 0, "next_item": None, "all_lessons_completed": False}
+            for row in rows
+        ]
+        return render(request, "collections.html", {"collections": grouped, "available": available, "saved_lessons": [], "saved_readings": []})
     progress = load_dashboard_progress(request.supabase_access_token, request.supabase_user.id, request.supabase_user.email)
     rows, item_rows = loaded or ([], [])
     lessons = {x.id: x for x in Lesson.objects.filter(id__in={i["content_id"] for i in item_rows if i.get("content_type") == "lesson"}).select_related("topic__course")}

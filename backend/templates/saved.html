@@ -28,6 +28,26 @@
       </div>
     </section>
   {% endif %}
+  {% if saved_course_lessons %}
+    <section class="saved-section" aria-labelledby="saved-course-lessons-title">
+      <div class="section-heading"><h2 id="saved-course-lessons-title" tabindex="-1">{% translate "Уроки" %} <span class="materials-count">{{ saved_course_lessons|length|ui_text }}</span></h2></div>
+      <div class="saved-grid">
+        {% for item in saved_course_lessons %}
+          <article class="card materials-card">
+            <a class="materials-row" href="{{ item.href }}">
+              <span class="materials-icon">{% include "components/icon.html" with name="book" %}</span>
+              <span><small>{{ item.level|ui_text }} · {{ item.minutes|ui_text }} {% translate "мин" %}</small><strong>{{ item.title }}</strong></span>
+              {% include "components/icon.html" with name="chevron" %}
+            </a>
+            <form method="post" action="{% url 'toggle-lesson-bookmark' item.id %}">
+              {% csrf_token %}<input type="hidden" name="saved" value="0"><input type="hidden" name="next" value="{% url 'saved-learning' %}">
+              <button class="compact-button secondary materials-remove" type="submit" aria-label="{{ 'Убрать из сохранённых'|ui_text }}: {{ item.title }}">{% include "components/icon.html" with name="bookmark" %}{{ "Убрать из сохранённых"|ui_text }}</button>
+            </form>
+          </article>
+        {% endfor %}
+      </div>
+    </section>
+  {% endif %}
   {% if saved_readings %}
     <section class="saved-section" aria-labelledby="saved-readings-title">
       <div class="section-heading"><h2 id="saved-readings-title" tabindex="-1">{% translate "Тексты" %} <span class="materials-count">{{ saved_readings|length|ui_text }}</span></h2></div>
@@ -48,12 +68,12 @@
       </div>
     </section>
   {% endif %}
-  {% if saved_available and not saved_lessons and not saved_readings %}
+  {% if saved_available and not saved_lessons and not saved_course_lessons and not saved_readings %}
     <section class="card empty-state materials-empty">
       <span class="complete-icon">{% include "components/icon.html" with name="bookmark" %}</span>
       <h2>{% translate "Сохранённых записей пока нет." %}</h2>
       <p>{% translate "Уроки и тексты, к которым хочется вернуться. Подборка синхронизируется между устройствами." %}</p>
-      <div class="materials-actions"><a class="compact-button" href="{% url 'course' %}">{% translate "Открыть курс" %}</a></div>
+      <div class="materials-actions"><a class="compact-button" href="{% if study_mode and study_mode.selected.code != 'pl' %}{% url 'learn-hub' %}{% else %}{% url 'course' %}{% endif %}">{% translate "Открыть курс" %}</a></div>
     </section>
   {% endif %}
 </div>

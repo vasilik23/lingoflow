@@ -338,9 +338,9 @@ def _browser_lesson(request, course, activity_id, *, pilot=False):
         from polskiflow.package_mistakes import clear_package_mistake, record_package_mistake
 
         if result.get("correct"):
-            clear_package_mistake(request, response, course.id, activity_id)
+            clear_package_mistake(request, response, course.id, activity_id, account_rows=rows)
         else:
-            record_package_mistake(request, response, course.id, activity_id)
+            record_package_mistake(request, response, course.id, activity_id, account_rows=rows)
     return response
 
 
@@ -621,11 +621,15 @@ def package_surface(request, course, surface, *, pilot=False, selected=False):
         today_date,
         locale=locale,
     ) if surface == "progress" else None
+    from polskiflow.package_mistakes import load_package_mistakes
+
+    package_mistake_count = len(load_package_mistakes(request, course.id, account_rows=rows)) if surface in {"today", "practice"} else 0
     return render(request, "package_course.html", {
         "course": course, "surface": surface, "unavailable": rows is None,
         "display_level": display_level,
         "selected_level": display_level,
         "level_groups": level_groups,
+        "package_mistake_count": package_mistake_count,
         **review, "streak": streak,
         "checkpoint_title": italian_checkpoint_title() if pilot and selected and surface == "practice" else "",
         "activities": state, "next_lesson": next_lesson,

@@ -47,7 +47,7 @@
     </a>
     <a class="practice-tile" href="{% if course.id == 'en' %}{% url 'english-mistakes' %}{% else %}{% url 'italian-mistakes' %}{% endif %}">
       <span class="practice-tile-icon" aria-hidden="true">{% include 'components/icon.html' with name='repeat' %}</span>
-      <strong>{% translate "Работа над ошибками" %}</strong>
+      <strong>{% translate "Работа над ошибками" %}</strong>{% if package_mistake_count %}<span class="practice-tile-count">{{ package_mistake_count }}</span>{% endif %}
       <span class="practice-tile-direction" aria-hidden="true">{% include 'components/icon.html' with name='chevron' %}</span>
     </a>
   </div>
