@@ -187,7 +187,7 @@ def _spanish_history(request, period, page):
         )
         period_days = PERIODS[period]
         completions, has_next = spanish_history_page(rows, today, days=period_days,
-                                                     page=page, page_size=50)
+                                                     page=page, page_size=20)
         for _, kind, material, day in completions:
             if kind == "lesson":
                 url = reverse(material.route)

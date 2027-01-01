@@ -86,3 +86,51 @@ class MulticourseUITests(TestCase):
         self.assertContains(self.client.get(reverse("system-settings")), "study-course-setting")
         self.assertContains(self.client.get(reverse("profile")), f'href="{reverse("learning-history")}"')
         self.assertContains(self.client.get(reverse("system-settings")), 'name="daily_reminder_enabled"')
+
+    def test_study_mode_context_resolves_real_active_level(self):
+        from django.test import RequestFactory
+        from polskiflow.study_mode import study_mode_context
+
+        rf = RequestFactory()
+        req = rf.get("/")
+        req.supabase_user = SupabaseUser("u-es", "es@example.test", "es", spanish_level="B2")
+        req.supabase_access_token = "tok"
+        ctx = study_mode_context(req)
+        self.assertEqual(ctx["study_mode"]["selected_level"], "B2")
+
+    def test_complete_study_review_supports_en_it_progressive_ratings_with_fallback(self):
+        from datetime import date
+        from polskiflow.study_review_store import StudyRow, complete_study_review
+
+        today = date(2027, 1, 1)
+        expected = StudyRow("en-a1-cafe-reading", today, date(2027, 1, 4), today)
+        with patch("polskiflow.study_review_store._action", return_value=expected) as mock_action:
+            res = complete_study_review("tok", "u1", "en", "en-a1-cafe-reading", today, rating="recalled")
+            self.assertEqual(res, expected)
+            mock_action.assert_called_once_with("tok", "u1", "en", "en-a1-cafe-reading", "review_recalled", today)
+
+        fallback_row = StudyRow("cafe-takeaway", today, date(2027, 1, 2), today)
+        with patch("polskiflow.study_review_store._action", side_effect=[None, fallback_row]) as mock_action:
+            res = complete_study_review("tok", "u1", "it-pilot", "cafe-takeaway", today, rating="recalled")
+            self.assertEqual(res, fallback_row)
+            self.assertEqual(mock_action.call_count, 2)
+            self.assertEqual(mock_action.call_args_list[1].args[4], "review")
+
+    @override_settings(STUDY_ACCOUNT_SYNC_ENABLED=True)
+    def test_english_progress_journal_includes_drills_and_defaults_to_30_days(self):
+        from datetime import date
+        from polskiflow.study_review_store import StudyRow
+
+        self.sign_in("en")
+        today = date.today()
+        rows = {
+            "drill-grammar-a1": StudyRow("drill-grammar-a1", completed_on=today),
+            "word-deck-food": StudyRow("word-deck-food", completed_on=today),
+        }
+        with patch("polskiflow.package_course_views.load_study_rows", return_value=rows):
+            res = self.client.get(reverse("learning-history"))
+        self.assertEqual(res.status_code, 200)
+        self.assertEqual(res.context["period"], "30")
+        activity_ids = [item["id"] for item in res.context["activities"]]
+        self.assertIn("drill-grammar-a1", activity_ids)
+        self.assertIn("word-deck-food", activity_ids)

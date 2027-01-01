@@ -22,7 +22,14 @@
 {% if invalid %}<p role="alert" class="data-notice" id="package-answer-error" tabindex="-1" data-scroll-feedback>{{ invalid }}</p>{% endif %}
 {% if unavailable %}<p role="alert" class="data-notice">{{ study_mode.copy.learn_progress_unavailable }}</p>{% endif %}
 {% if result %}
-  <p role="status" data-course-result{% if not invalid %} tabindex="-1" data-scroll-feedback{% endif %}>{% if result.completion_saved %}{% translate "Урок завершён" %}{% else %}{% translate "Попробовать снова" %}{% endif %}</p>
+  {% if result.completion_saved %}
+    <div class="lesson-result-heading">
+      <span class="task-icon" aria-hidden="true">{% include 'components/icon.html' with name='check' %}</span>
+      <h2 role="status" data-course-result{% if not invalid %} tabindex="-1" data-scroll-feedback{% endif %}>{% translate "Урок завершён" %}</h2>
+    </div>
+  {% else %}
+    <p role="status" data-course-result{% if not invalid %} tabindex="-1" data-scroll-feedback{% endif %}>{% translate "Попробовать снова" %}</p>
+  {% endif %}
   {% if dialogue_feedback %}<p class="package-dialogue-line" lang="{{ course.learning_language }}">{{ dialogue_feedback.turn.line }}</p>{% endif %}
   <p>{{ result.explanation }}</p>
 {% endif %}

@@ -21,24 +21,24 @@ from polskiflow.study_review_store import complete_study_review, load_study_rows
 _COPY = {
     "ru": (
         "Повторение фраз", "Сохраняй фразы после пройденных заданий, чтобы повторять их здесь.",
-        "Вспомни фразу по-итальянски.", "Показать ответ", "Повторил", "На сегодня всё.",
+        "Вспомни фразу по-итальянски.", "Показать ответ", "Вспомнил", "Сложно · завтра", "На сегодня всё.",
         "Следующее повторение", "Фраза сохранена", "Не удалось загрузить повторение. Обнови страницу.",
         "Не удалось сохранить. Попробуй ещё раз.", "Попробовать ещё раз", "К практике", "Продолжить курс",
     ),
     "pl": (
         "Powtórka zwrotów", "Zapisuj zwroty po ukończeniu zadań, aby je tu powtarzać.",
-        "Przypomnij sobie zwrot po włosku.", "Pokaż odpowiedź", "Gotowe", "Na dziś to wszystko.",
+        "Przypomnij sobie zwrot po włosku.", "Pokaż odpowiedź", "Pamiętam", "Trudne · jutro", "Na dziś to wszystko.",
         "Następna powtórka", "Zwrot zapisany", "Nie udało się wczytać powtórki. Odśwież stronę.",
         "Nie udało się zapisać. Spróbuj ponownie.", "Spróbuj ponownie", "Wróć do ćwiczeń", "Kontynuuj kurs",
     ),
     "en": (
         "Phrase review", "Save phrases after completing activities to review them here.",
-        "Recall the phrase in Italian.", "Show answer", "Reviewed", "You’re done for today.",
+        "Recall the phrase in Italian.", "Show answer", "Recalled", "Hard · tomorrow", "You’re done for today.",
         "Next review", "Phrase saved", "Couldn’t load your review. Refresh the page.",
         "Couldn’t save. Try again.", "Try again", "Back to practice", "Continue course",
     ),
 }
-_COPY_KEYS = ("title", "empty", "recall", "reveal", "reviewed", "done", "next", "saved",
+_COPY_KEYS = ("title", "empty", "recall", "reveal", "reviewed", "hard", "done", "next", "saved",
               "load_error", "save_error", "retry", "back", "continue_course")
 
 
@@ -64,11 +64,15 @@ def _render(request, *, course_id=ITALIAN_PILOT_ID, rows=None, today=None, saved
             "pl": "Przypomnij sobie zwrot po angielsku.",
             "en": "Recall the phrase in English.",
         }.get(locale, "Recall the phrase in English.")
+    from polskiflow.package_level import package_course_level
+
     course = _active_course(course_id)
+    selected_level = package_course_level(request, course_id) or "A1"
     context = {
         "labels": copy, "unavailable": rows is None, "navigation_section_override": "practice",
         "course_id": course_id, "course_title": course.localized_title,
-        "course_level": "A1–B2",
+        "course_level": selected_level,
+        "selected_level": selected_level,
         "lang_attr": "en" if course_id == ENGLISH_COURSE_ID else "it",
         "save_failed": save_failed, "review_failed": bool(review_failed),
     }
@@ -122,7 +126,9 @@ def italian_phrase_review(request):
     if not (row := rows.get(key)) or not row.completed_on or not row.due_on:
         raise Http404
     if row.due_on <= today:
-        updated = complete_study_review(*scope, key, today)
+        raw_rating = request.POST.get("rating", "").strip()
+        rating = raw_rating if raw_rating in {"hard", "recalled"} else None
+        updated = complete_study_review(*scope, key, today, rating=rating) if rating else complete_study_review(*scope, key, today)
         if not (updated and updated.lesson_id == key and updated.completed_on
                 and updated.due_on and updated.due_on > today and updated.last_reviewed_on == today):
             return _render(request, course_id=course_id, rows=rows, today=today, review_failed=key, status=503)

@@ -463,14 +463,28 @@ def package_surface(request, course, surface, *, pilot=False, selected=False):
         level_next = next((item for item in state if item["level"] == selected_course_level and not item["completed"]), None) if selected_course_level else None
         next_lesson = level_next or next((item for item in state if not item["completed"]), None)
         completed_count, activity_count = sum(item["completed"] for item in state), len(state)
-    progress_period = "all"
+    progress_period = "30"
     progress_page = 1
     has_previous = False
     has_next = False
     if surface == "progress":
-        state = sorted((item for item in state if item["completed"]),
-                       key=lambda item: item["completed_on"], reverse=True)
-        raw_period = request.GET.get("period", "all")
+        from polskiflow.history_views import _drill_level, _drill_meta
+
+        completed_items = [item for item in state if item["completed"]]
+        if rows:
+            for key, row in rows.items():
+                if row.completed_on and key.startswith(("drill-", "word-")):
+                    title, url, _ = _drill_meta(key)
+                    completed_items.append({
+                        "id": key,
+                        "title": title,
+                        "url": url,
+                        "level": _drill_level(key, selected_course_level or "A1"),
+                        "completed": True,
+                        "completed_on": row.completed_on,
+                    })
+        state = sorted(completed_items, key=lambda item: item["completed_on"], reverse=True)
+        raw_period = request.GET.get("period", "30")
         if raw_period in {"7", "30", "90", "all"}:
             progress_period = raw_period
         if progress_period != "all":

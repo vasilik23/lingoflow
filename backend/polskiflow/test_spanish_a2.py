@@ -106,7 +106,7 @@ class SpanishA2Tests(TestCase):
     def test_explicit_level_shows_only_its_shelf_and_recommendation(self):
         for level, other in (("A1", "A2"), ("A2", "A1")):
             learn = self.client.get(reverse("learn-hub"), {"level": level})
-            self.assertContains(learn, f'data-spanish-learn-shelf="{level}" open>')
+            self.assertContains(learn, f'data-spanish-learn-shelf="{level}">')
             self.assertNotContains(learn, f'data-spanish-learn-shelf="{other}"')
             self.assertEqual(learn.context["learn_next"]["level"], level)
             self.assertEqual(learn.context["study_state"]["next_lesson"]["id"], "cafe")
@@ -195,10 +195,10 @@ class SpanishA2Tests(TestCase):
                     self.client.cookies["django_language"] = locale
                     learn = self.client.get(reverse("learn-hub"))
                     self.assertContains(learn, a2)
-                    self.assertContains(learn, '<progress aria-labelledby="study-progress-A2" max="11" value="1"></progress>', html=True)
+                    self.assertContains(learn, 'role="progressbar" aria-labelledby="study-progress-A2" aria-valuemin="0" aria-valuemax="11" aria-valuenow="1"')
                     level_a1 = self.client.get(reverse("learn-hub"), {"level": "A1"})
                     self.assertContains(level_a1, a1)
-                    self.assertContains(level_a1, '<progress aria-labelledby="study-progress-A1" max="12" value="0"></progress>', html=True)
+                    self.assertContains(level_a1, 'role="progressbar" aria-labelledby="study-progress-A1" aria-valuemin="0" aria-valuemax="12" aria-valuenow="0"')
         with patch("polskiflow.study_review_store.load_study_rows", return_value=None):
             learn = self.client.get(reverse("learn-hub"))
             self.assertNotContains(learn, "study-progress-summary")

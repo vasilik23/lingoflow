@@ -41,10 +41,10 @@
       <summary aria-label="{% translate "Журнал" %}: {% translate "Завершённые занятия" %}">{% include "components/icon.html" with name="book" %}<strong>{% translate "Завершённые занятия" %}</strong>{% include "components/icon.html" with name="chevron" %}</summary>
       <section class="compact-history-body history-journal" id="spanish-history-title" aria-label="{% translate 'Завершённые занятия' %}">
         <nav class="history-periods" aria-label="{% translate "Период истории" %}">
-          <a href="?period=7"{% if period == "7" %} aria-current="page"{% endif %}>{% translate "7 дней" %}</a>
-          <a href="?period=30"{% if period == "30" %} aria-current="page"{% endif %}>{% translate "30 дней" %}</a>
-          <a href="?period=90"{% if period == "90" %} aria-current="page"{% endif %}>{% translate "90 дней" %}</a>
-          <a href="?period=all"{% if period == "all" %} aria-current="page"{% endif %}>{% translate "Всё время" %}</a>
+          <a href="?period=7#spanish-history-title"{% if period == "7" %} aria-current="page"{% endif %}>{% translate "7 дней" %}</a>
+          <a href="?period=30#spanish-history-title"{% if period == "30" %} aria-current="page"{% endif %}>{% translate "30 дней" %}</a>
+          <a href="?period=90#spanish-history-title"{% if period == "90" %} aria-current="page"{% endif %}>{% translate "90 дней" %}</a>
+          <a href="?period=all#spanish-history-title"{% if period == "all" %} aria-current="page"{% endif %}>{% translate "Всё время" %}</a>
         </nav>
         {% if not available %}
           <p class="data-notice" role="status">{% translate "История временно недоступна. Попробуй обновить страницу позже." %}</p>
@@ -61,13 +61,17 @@
             {% endfor %}
           </ol>
         {% else %}
-          <p class="muted">{% translate "Пока нет завершённых занятий" %}</p>
+          <div class="card empty-state">
+            <span class="task-icon" aria-hidden="true">{% include "components/icon.html" with name="book" %}</span>
+            <h3>{% translate "Пока нет завершённых занятий" %}</h3>
+            <a class="compact-button" href="{% url 'home' %}">{% translate "К плану на сегодня" %}</a>
+          </div>
         {% endif %}
         {% if has_previous or has_next %}
           <nav class="history-pagination" aria-label="{% translate "Страницы истории" %}">
-            {% if has_previous %}<a class="compact-button secondary-link" href="?period={{ period }}&amp;page={{ page|add:'-1' }}">{% translate "← Новее" %}</a>{% endif %}
+            {% if has_previous %}<a class="compact-button secondary-link" href="?period={{ period }}&amp;page={{ page|add:'-1' }}#spanish-history-title">{% translate "← Новее" %}</a>{% endif %}
             <span>{% translate "Страница" %} {{ page }}</span>
-            {% if has_next %}<a class="compact-button secondary-link" href="?period={{ period }}&amp;page={{ page|add:'1' }}">{% translate "Старее →" %}</a>{% endif %}
+            {% if has_next %}<a class="compact-button secondary-link" href="?period={{ period }}&amp;page={{ page|add:'1' }}#spanish-history-title">{% translate "Старее →" %}</a>{% endif %}
           </nav>
         {% endif %}
       </section>

@@ -1,5 +1,5 @@
 {% load i18n %}
-<section class="card compact-history-overview">
+<section class="card compact-history-overview" id="history-progress-overview" tabindex="-1" aria-labelledby="package-progress-title">
   {% if unavailable %}
     <p role="status" class="data-notice">{{ study_mode.copy.learn_progress_unavailable }}</p>
   {% else %}
@@ -49,10 +49,10 @@
       <summary>{% include "components/icon.html" with name="book" %}<strong>{% translate "Завершённые занятия" %}</strong>{% include "components/icon.html" with name="chevron" %}</summary>
       <section class="compact-history-body history-journal" id="italian-journal-title" aria-label="{% translate 'Завершённые занятия' %}">
         <nav class="history-periods" aria-label="{% translate "Период истории" %}">
-          <a href="?period=7"{% if period == "7" %} aria-current="page"{% endif %}>{% translate "7 дней" %}</a>
-          <a href="?period=30"{% if period == "30" %} aria-current="page"{% endif %}>{% translate "30 дней" %}</a>
-          <a href="?period=90"{% if period == "90" %} aria-current="page"{% endif %}>{% translate "90 дней" %}</a>
-          <a href="?period=all"{% if period == "all" %} aria-current="page"{% endif %}>{% translate "Всё время" %}</a>
+          <a href="?period=7#italian-journal-title"{% if period == "7" %} aria-current="page"{% endif %}>{% translate "7 дней" %}</a>
+          <a href="?period=30#italian-journal-title"{% if period == "30" %} aria-current="page"{% endif %}>{% translate "30 дней" %}</a>
+          <a href="?period=90#italian-journal-title"{% if period == "90" %} aria-current="page"{% endif %}>{% translate "90 дней" %}</a>
+          <a href="?period=all#italian-journal-title"{% if period == "all" %} aria-current="page"{% endif %}>{% translate "Всё время" %}</a>
         </nav>
         {% if activities %}
           <ol class="history-list">
@@ -67,13 +67,17 @@
             {% endfor %}
           </ol>
         {% else %}
-          <p class="muted">{% if pilot %}{{ pilot.progress_empty }}{% else %}{% translate "Здесь появятся пройденные задания." %}{% endif %}</p>
+          <div class="card empty-state">
+            <span class="task-icon" aria-hidden="true">{% include "components/icon.html" with name="book" %}</span>
+            <h3>{% if pilot %}{{ pilot.progress_empty }}{% else %}{% translate "Здесь появятся пройденные задания." %}{% endif %}</h3>
+            <a class="compact-button" href="{% url 'home' %}">{% translate "К плану на сегодня" %}</a>
+          </div>
         {% endif %}
         {% if has_previous or has_next %}
           <nav class="history-pagination" aria-label="{% translate "Страницы истории" %}">
-            {% if has_previous %}<a class="compact-button secondary-link" href="?period={{ period }}&amp;page={{ page|add:'-1' }}">{% translate "← Новее" %}</a>{% endif %}
+            {% if has_previous %}<a class="compact-button secondary-link" href="?period={{ period }}&amp;page={{ page|add:'-1' }}#italian-journal-title">{% translate "← Новее" %}</a>{% endif %}
             <span>{% translate "Страница" %} {{ page }}</span>
-            {% if has_next %}<a class="compact-button secondary-link" href="?period={{ period }}&amp;page={{ page|add:'1' }}">{% translate "Старее →" %}</a>{% endif %}
+            {% if has_next %}<a class="compact-button secondary-link" href="?period={{ period }}&amp;page={{ page|add:'1' }}#italian-journal-title">{% translate "Старее →" %}</a>{% endif %}
           </nav>
         {% endif %}
       </section>
