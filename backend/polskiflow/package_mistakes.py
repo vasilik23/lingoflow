@@ -68,7 +68,7 @@ def _cookie_name(course_id: str) -> str:
 
 
 def _store_key(request, course_id: str):
-    if not settings.STUDY_ACCOUNT_SYNC_ENABLED:
+    if not settings.STUDY_ACCOUNT_SYNC_ENABLED or course_id not in {ENGLISH_COURSE_ID, ITALIAN_PILOT_ID}:
         return None
     token = getattr(request, "supabase_access_token", None)
     user = getattr(request, "supabase_user", None)
