@@ -1946,8 +1946,8 @@ section.run-review > h2, .run-review-source > h2 { font-size: 1.1rem; }
   .app-toolbar .toolbar-course-pill { padding: 0 .25rem; }
   .app-toolbar .toolbar-course-level { display: none; }
 }
-.privacy-table-wrap { overflow-x: auto; margin-bottom: 1rem; }
-.privacy-table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+.privacy-table-wrap { overflow-x: auto; margin-bottom: 1rem; -webkit-overflow-scrolling: touch; }
+.privacy-table { width: 100%; min-width: 26rem; border-collapse: collapse; font-size: .88rem; overflow-wrap: normal; word-break: normal; }
 .privacy-table th, .privacy-table td { text-align: left; padding: .45rem .55rem; border-bottom: 1px solid var(--line); }
 .privacy-table th { font-weight: 700; color: var(--text); }
 .toolbar-actions::before {
@@ -3068,11 +3068,14 @@ section.run-review > h2, .run-review-source > h2 { font-size: 1.1rem; }
 .practice-intro-row { margin-bottom: .75rem; }
 .exercise-support { margin-top: .75rem; }
 .exercise-support > summary:not(:has(.ui-icon)) {
-  display: flex; align-items: center; justify-content: space-between; gap: .5rem;
-  font-weight: 600; color: var(--muted);
+  display: flex; align-items: center; justify-content: flex-start; gap: .65rem;
+  font-weight: 600; color: var(--muted); text-align: left;
+}
+.exercise-support > summary:not(:has(.ui-icon)) > span:not(.topic-emoji) {
+  flex: 1 1 auto; min-width: 0; text-align: left;
 }
 .exercise-support > summary:not(:has(.ui-icon))::after {
-  content: "›"; font-size: 1.1rem; line-height: 1; color: var(--muted); transition: transform .16s ease;
+  content: "›"; margin-inline-start: auto; flex: none; font-size: 1.1rem; line-height: 1; color: var(--muted); transition: transform .16s ease;
 }
 .exercise-support[open] > summary:not(:has(.ui-icon))::after { transform: rotate(90deg); }
 .exercise-support > p + p { border-top: 0; padding-top: 0; }
@@ -3176,7 +3179,7 @@ section.run-review > h2, .run-review-source > h2 { font-size: 1.1rem; }
 }
 
 /* Shared styling for all interactive practice drills & diagnostics. */
-.diagnostic-question { border: 0; min-width: 0; margin: 0 0 1rem; padding: 0; }
+.diagnostic-question { border: 0; min-width: 0; max-width: 100%; margin: 0 0 1rem; padding: 0; }
 .diagnostic-question + .diagnostic-question { border-block-start: 1px solid var(--line); padding-block-start: 1rem; }
 .diagnostic-question legend { max-width: 100%; padding: 0 .35rem 0 0; font-size: .95rem; font-weight: 720; line-height: 1.35; }
 .diagnostic-question legend .pill { font-size: .73rem; }
@@ -3198,9 +3201,9 @@ section.run-review > h2, .run-review-source > h2 { font-size: 1.1rem; }
 .diagnostic-review-list { margin: .75rem 0 0; padding: .25rem .75rem .75rem 1.5rem; }
 .diagnostic-review-list li + li { border-block-start: 1px solid var(--line); padding-block-start: .65rem; }
 .diagnostic-review-list li > p { margin-block: .35rem; }
-.lesson-workspace .typed-answer { display: grid; gap: .55rem; margin-top: .75rem; }
+.lesson-workspace .typed-answer { display: grid; gap: .55rem; min-width: 0; max-width: 100%; margin-top: .75rem; }
 .lesson-workspace .typed-answer > span { line-height: 1.4; }
-.lesson-workspace .typed-answer input { width: 100%; }
+.lesson-workspace .typed-answer input { width: 100%; max-width: 100%; box-sizing: border-box; }
 
 /* Wave 2 mockups: 07-Course, 08-Topic, 09-Skills, 10-Lesson, 11-Lesson-Result */
 .course-mode-tabs {

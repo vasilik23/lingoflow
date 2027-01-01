@@ -4,13 +4,13 @@
 {% block toolbar_title %}<span>{% translate "Помощь" %}</span>{% endblock %}
 {% block content %}
   {% if request.supabase_user %}{% include "partials/account_navigation.html" with active="help" %}{% endif %}
+  {% if request.supabase_user %}{% include "partials/help_navigation.html" with active="sources" %}{% endif %}
   <header class="profile-header">
     <div>
       <h1>{% translate "Источники и лицензии" %}</h1>
       <p class="muted">{% translate "Как мы создаём учебные материалы и используем внешние источники." %}</p>
     </div>
   </header>
-  {% if request.supabase_user %}{% include "partials/help_navigation.html" with active="sources" %}{% endif %}
 
   <section aria-labelledby="original-content-title">
     <div class="section-heading">
