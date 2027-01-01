@@ -1,14 +1,15 @@
 {% extends "server_translated_base.html" %}
-{% load static practice_nav %}
+{% load i18n static practice_nav %}
 {% block page_styles %}
   {{ block.super }}
   <link rel="stylesheet" href="{% static 'polskiflow/package-course.css' %}?shell={{ pwa_shell_version }}">
 {% endblock %}
 {% block title %}{{ labels.title }} · LingoFlow{% endblock %}
-{% block toolbar_title %}<h1>{{ labels.title }}</h1>{% endblock %}
+{% block toolbar_title %}<h1>{% translate "Практика" %}</h1>{% endblock %}
 {% block content %}
-{% practice_tabs "reviews" course_id|default:"it-pilot" %}
-<div class="lesson-shell" data-course-id="{{ course_id|default:'it-pilot' }}">
+<div class="study-overview practice-design" data-course-id="{{ course_id|default:'it-pilot' }}">
+  {% practice_tabs "reviews" course_id|default:"it-pilot" %}
+  <div class="lesson-shell">
   <section class="card lesson-workspace package-review-card">
     <p class="eyebrow">{{ course_title }} · {{ course_level|default:"A1" }}</p>
     {% if save_failed %}
@@ -35,7 +36,10 @@
         <form method="post">
           {% csrf_token %}
           <input type="hidden" name="card" value="{{ card_key }}">
-          <button class="primary-button" type="submit">{{ labels.reviewed }}</button>
+          <div class="study-actions">
+            <button class="primary-button" type="submit" name="rating" value="recalled">{{ labels.reviewed }}</button>
+            <button class="compact-button secondary" type="submit" name="rating" value="hard">{{ labels.hard }}</button>
+          </div>
         </form>
       </details>
     {% elif next_review %}
@@ -46,5 +50,6 @@
       <a class="primary-button" href="{% url 'learn-hub' %}">{{ labels.continue_course }}</a>
     {% endif %}
   </section>
+  </div>
 </div>
 {% endblock %}

@@ -133,9 +133,12 @@ def complete_study_review(
     *, rating: str | None = None,
 ) -> StudyRow | None:
     action = {None: "review", "hard": "review_hard", "recalled": "review_recalled"}.get(rating)
-    if action is None or (rating is not None and language != "es"):
+    if action is None or (rating is not None and language not in {"es", "en", "it-pilot"}):
         return None
-    return _action(access_token, user_id, language, lesson_id, action, today)
+    result = _action(access_token, user_id, language, lesson_id, action, today)
+    if result is None and rating is not None and language != "es":
+        return _action(access_token, user_id, language, lesson_id, "review", today)
+    return result
 
 
 def import_study_review_due(

@@ -16,19 +16,17 @@
 <section class="spanish-learn-catalog" aria-labelledby="learn-level-picker-title">
   <h2 class="visually-hidden" id="learn-level-picker-title">{% translate "Уровни курса" %}</h2>
   {% with section=learn_section %}
-    <details class="exercise-support spanish-learn-level" data-spanish-learn-shelf="{{ section.level }}"{% if learn_level == section.level %} open{% endif %}>
-      <summary>
-        <span class="task-icon" aria-hidden="true">{% include 'components/icon.html' with name='book' %}</span>
-        <span class="spanish-learn-level-copy">
-          <strong>{{ study_mode.selected.name }} {{ section.level }}</strong>
-          {% if not study_state.unavailable %}<small class="muted study-progress-summary" id="study-progress-{{ section.level }}">{{ section.progress_summary }}</small>{% endif %}
-        </span>
-        {% include 'components/icon.html' with name='chevron' %}
-      </summary>
+    <div class="spanish-learn-level" data-spanish-learn-shelf="{{ section.level }}">
       <div class="spanish-learn-level-body" id="study-level-{{ section.level }}">
         {% if not study_state.unavailable %}
-          <div class="learn-level-progress">
-            <progress aria-labelledby="study-progress-{{ section.level }}" max="{{ section.lesson_count }}" value="{{ section.completed_count }}"></progress>
+          <div class="today-progress-banner">
+            <div class="today-progress-summary">
+              <strong id="study-progress-{{ section.level }}">{{ study_mode.selected.name }} {{ section.level }}</strong>
+              <span class="daily-task-count">{{ section.completed_count }} {% translate "из" %} {{ section.lesson_count }}</span>
+            </div>
+            <div class="today-progress-bar" role="progressbar" aria-labelledby="study-progress-{{ section.level }}" aria-valuemin="0" aria-valuemax="{{ section.lesson_count }}" aria-valuenow="{{ section.completed_count }}">
+              <span style="--value: {% widthratio section.completed_count section.lesson_count 100 %}%"></span>
+            </div>
           </div>
         {% endif %}
         {% for unit in section.units %}
@@ -39,6 +37,6 @@
           </section>
         {% endfor %}
       </div>
-    </details>
+    </div>
   {% endwith %}
 </section>

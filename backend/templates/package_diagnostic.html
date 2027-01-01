@@ -19,6 +19,7 @@
           <input type="hidden" name="level" value="{{ result.recommended_level }}">
           <button class="primary-button" type="submit">{{ result.apply_level_label }} {% include 'components/icon.html' with name='arrow' %}</button>
         </form>
+        <a class="compact-button secondary" href="{% url 'learn-hub' %}">{% translate "Открыть курс" %}</a>
         <a class="compact-button secondary" href="{% url diagnostic_route %}">{{ copy.retry }}</a>
       </div>
       <p class="muted spanish-diagnostic-note">{{ copy.disclaimer }}</p>

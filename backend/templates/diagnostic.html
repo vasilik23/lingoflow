@@ -1,6 +1,7 @@
 {% extends "base.html" %}
 {% load i18n ui static %}
 {% block title %}{% translate "Предварительная диагностика · LingoFlow" %}{% endblock %}
+{% block toolbar_title %}<h1>{% translate "Практика" %}</h1>{% endblock %}
 {% block page_styles %}<link rel="stylesheet" href="{% static 'polskiflow/diagnostic-layout.css' %}?shell={{ pwa_shell_version }}">{% endblock %}
 {% block content %}
 <div class="exercise-screen diagnostic-screen">
@@ -25,9 +26,9 @@
           {% csrf_token %}
           <input type="hidden" name="action" value="apply-level">
           <input type="hidden" name="recommended_level" value="{{ recommended_level }}">
-          <button class="compact-button" type="submit">{% translate "Сохранить" %} {{ recommended_level|ui_text }} {% translate "в профиле" %}</button>
+          <button class="primary-button" type="submit">{% translate "Сохранить" %} {{ recommended_level|ui_text }} {% translate "в профиле" %}</button>
         </form>
-        <a class="compact-button" href="{% url 'course' %}?level={{ recommended_level }}">{% translate "Открыть курс" %} {{ recommended_level|ui_text }}</a>
+        <a class="compact-button secondary" href="{% url 'course' %}?level={{ recommended_level }}">{% translate "Открыть курс" %} {{ recommended_level|ui_text }}</a>
         <a class="compact-button secondary-link" href="{% url 'diagnostic' %}">{% translate "Пройти заново" %}</a>
       </div>
       <p class="diagnostic-disclaimer">{% translate "Ответы не сохраняются. Рекомендованный уровень попадёт в профиль только после твоего подтверждения и не подтверждает владение уровнем CEFR." %}</p>

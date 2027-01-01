@@ -10,7 +10,9 @@
         <strong id="package-today-progress-label">{{ display_level|default:course.level }} · {% if level_total %}{{ level_percent }}{% else %}{{ progress_percent }}{% endif %}%</strong>
         <span class="daily-task-count">{% if level_total %}{{ level_completed }} {% translate "из" %} {{ level_total }}{% else %}{{ completed_count }} {% translate "из" %} {{ activity_count }}{% endif %}</span>
       </div>
-      <progress aria-labelledby="package-today-progress-label" max="{% if level_total %}{{ level_total }}{% else %}{{ activity_count }}{% endif %}" value="{% if level_total %}{{ level_completed }}{% else %}{{ completed_count }}{% endif %}"></progress>
+      <div class="today-progress-bar" role="progressbar" aria-labelledby="package-today-progress-label" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{% if level_total %}{{ level_percent }}{% else %}{{ progress_percent }}{% endif %}">
+        <span style="--value: {% if level_total %}{{ level_percent }}{% else %}{{ progress_percent }}{% endif %}%"></span>
+      </div>
     </div>
     {% if next_lesson %}
       <div class="study-feature-heading">
@@ -28,12 +30,8 @@
       {% include "partials/today_primary_action.html" with destination=next_lesson.url label=action_label description_id="package-today-next" show_arrow=True only %}
     {% else %}
       <h2 id="package-today-done">{{ study_mode.copy.all_done }}</h2>
-      {% if pilot %}
-        {% url 'learn-hub' as destination %}
-        {% include "partials/today_primary_action.html" with destination=destination label=study_mode.copy.back_to_lessons description_id="package-today-done" show_arrow=True only %}
-      {% else %}
-        <a class="primary-button" href="{% url 'learn-hub' %}">{{ study_mode.copy.back_to_lessons }}</a>
-      {% endif %}
+      {% url 'learn-hub' as destination %}
+      {% include "partials/today_primary_action.html" with destination=destination label=study_mode.copy.back_to_lessons description_id="package-today-done" show_arrow=True only %}
     {% endif %}
     {% if streak.count %}{% include "partials/package_activity_streak.html" %}{% endif %}
   {% endif %}

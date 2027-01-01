@@ -11,7 +11,9 @@
         {% if study_state.level_total or study_state.total_lessons %}<span class="daily-task-count">{% if study_state.level_total %}{{ study_state.level_completed }} {% translate "из" %} {{ study_state.level_total }}{% else %}{{ study_state.completed_count }} {% translate "из" %} {{ study_state.total_lessons }}{% endif %}</span>{% endif %}
       </div>
       {% if study_state.level_total or study_state.total_lessons %}
-        <progress aria-labelledby="study-today-progress-label" max="{% if study_state.level_total %}{{ study_state.level_total }}{% else %}{{ study_state.total_lessons }}{% endif %}" value="{% if study_state.level_total %}{{ study_state.level_completed }}{% else %}{{ study_state.completed_count }}{% endif %}"></progress>
+        <div class="today-progress-bar" role="progressbar" aria-labelledby="study-today-progress-label" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ study_state.level_percent|default:study_state.progress_percent|default:0 }}">
+          <span style="--value: {{ study_state.level_percent|default:study_state.progress_percent|default:0 }}%"></span>
+        </div>
       {% endif %}
     </div>
   {% endif %}

@@ -341,7 +341,7 @@ class PackageCourseTests(TestCase):
             self.assertNotContains(retry, "data-next-course-lesson", status_code=503)
             self.fail_write = False
             self.assertContains(submit(order, token_order=[1, 2, 0]), 'href="/learn/"')
-            self.assertNotContains(self.browser.get("/"), "data-study-today-primary")
+            self.assertContains(self.browser.get("/"), 'href="/learn/"')
             self.assertEqual(self.bootstrap()["progress"]["completed_lesson_count"], 2)
             self.assertEqual(self.bootstrap("b")["today"]["tasks"][0]["id"], "cafe")
 

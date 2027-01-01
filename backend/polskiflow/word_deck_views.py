@@ -138,7 +138,8 @@ def word_decks(request):
                 personal_due_count = count_due_words(personal_words, timezone.localdate())
 
     context.update(
-        selected_level=deck_level.upper(), scope_note=_scope_note(course, level, locale),
+        selected_level=level.upper(), deck_level=deck_level.upper(),
+        scope_note=_scope_note(course, level, locale),
         show_word_drills=course in COURSE_COLUMNS,
         drill_copy=drill_copy(),
         personal_due_count=personal_due_count,

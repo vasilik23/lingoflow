@@ -1,6 +1,7 @@
 {% extends "base.html" %}
 {% load i18n ui %}
 {% block title %}{% translate "Работа над ошибками · LingoFlow" %}{% endblock %}
+{% block toolbar_title %}<h1>{% translate "Работа над ошибками" %}</h1>{% endblock %}
 {% block content %}<div class="review-screen">
 {% url 'practice-hub' as practice_url %}
 {% translate "К тренажёрам" as practice_label %}
@@ -11,7 +12,7 @@
 <section class="card mistakes-hero-card" aria-label="{% translate 'Очередь ошибок' %}">
   <strong>{{ mistake_count|ui_text }} {% translate "к повтору" %}</strong>
   <p class="muted">{% translate "После верного ответа — похожий вопрос через интервал." %}</p>
-  <a class="button" href="{% url 'mistake-practice' %}">{% translate "Начать тренировку ·" %} {{ mistake_count|ui_text }}</a>
+  <a class="primary-button" href="{% url 'mistake-practice' %}">{% translate "Начать тренировку ·" %} {{ mistake_count|ui_text }}</a>
 </section>
 {% if focus_groups %}
 <section class="card" aria-labelledby="mistake-focus-title">

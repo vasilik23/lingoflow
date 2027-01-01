@@ -37,5 +37,12 @@
     </div>
   </details>
   {% endif %}
+  {% if not unread_items and not completed_items %}
+  <div class="card empty-state">
+    <span class="task-icon" aria-hidden="true">{% include 'components/icon.html' with name='reading' %}</span>
+    <h2>{% translate "Ничего не найдено" %}</h2>
+    <a class="compact-button" href="{% url 'learn-hub' %}">{% translate "Открыть курс" %}</a>
+  </div>
+  {% endif %}
 </div>
 {% endblock %}
