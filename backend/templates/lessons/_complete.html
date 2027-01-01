@@ -20,7 +20,7 @@
   {% if offline_result_json %}
     <div class="lesson-sync" data-lesson-result-sync data-queue-namespace="{{ offline_queue_namespace }}" data-result-payload="{{ offline_result_json }}" data-csrf-token="{{ csrf_token }}">
       <p class="lesson-sync-status" data-sync-status role="status" aria-live="polite">{% translate "Подготавливаем результат к повторной отправке…" %}</p>
-      <button class="button button-secondary" type="button" data-sync-retry hidden>{% translate "Повторить отправку" %}</button>
+      <button class="compact-button secondary" type="button" data-sync-retry hidden>{% translate "Повторить отправку" %}</button>
     </div>
   {% endif %}
   {% if followup.kind == "repeat" %}

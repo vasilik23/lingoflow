@@ -8,13 +8,13 @@ from polskiflow.domain.progress import streak_with_weekly_freeze
 
 _COPY = {
     "ru": ("Серия занятий", "дн. подряд", "День отдыха",
-           "Засчитываются дни, когда ты завершал новые задания итальянского курса.",
+           "Засчитываются дни, когда ты завершал новые задания курса.",
            "За последние 7 дней: {count} дн. с занятиями"),
     "pl": ("Seria nauki", "dni z rzędu", "Dzień przerwy",
-           "Liczą się dni, w których kończysz nowe zadania z kursu włoskiego.",
+           "Liczą się dni, w których kończysz nowe zadania z kursu.",
            "Ostatnie 7 dni: {count} dni z nauką"),
     "en": ("Study streak", "days in a row", "Rest day",
-           "Days count when you complete new activities in the Italian course.",
+           "Days count when you complete new activities in the course.",
            "Last 7 days: {count} active days"),
 }
 

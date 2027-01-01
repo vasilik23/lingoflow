@@ -265,7 +265,7 @@ class StudyModeMiddleware:
                 return italian_pilot_surface(request, surface, selected=True)
             checkpoint_lang = request.resolver_match.kwargs.get("language")
             foreign_route = (
-                route == "package-course-lesson"
+                route in {"package-course-lesson", "english-reading", "english-diagnostic", "english-phrase-review", "english-phrase-save"}
                 or (route == "unit-checkpoint" and checkpoint_lang != ITALIAN_PILOT_ID)
                 or bool(route and route.startswith("spanish-"))
             )
@@ -274,7 +274,10 @@ class StudyModeMiddleware:
                     request, "study_mode_polish_link.html", {"inactive_study_route": True},
                     status=200 if safe_read else 409,
                 ))
-        if course_code == "es" and route == "english-reading":
+        if course_code == "es" and route and (
+            route in {"english-reading", "english-diagnostic", "english-phrase-review", "english-phrase-save"}
+            or (route == "unit-checkpoint" and request.resolver_match.kwargs.get("language") != "es")
+        ):
             return private(render(
                 request, "study_mode_polish_link.html", {"inactive_study_route": True},
                 status=200 if safe_read else 409,

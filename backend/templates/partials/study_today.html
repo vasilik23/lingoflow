@@ -62,6 +62,9 @@
     <h2>{% if study_state.preferred_level %}{{ copy.level_done }}{% else %}{{ copy.all_done }}{% endif %}</h2>
     {% include "partials/today_primary_action.html" with destination=lessons_url label=copy.back_to_lessons show_arrow=True only %}
   {% endif %}
+  {% if not study_state.unavailable and study_state.streak and study_state.streak.count %}
+    {% include "partials/package_activity_streak.html" with streak=study_state.streak only %}
+  {% endif %}
 </section>
 {% include "partials/daily_word_training.html" with course="es" preferred_level=study_state.preferred_level as_today_row=True only %}
 {% if not study_state.unavailable %}

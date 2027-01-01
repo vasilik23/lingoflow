@@ -165,11 +165,14 @@ def italian_checkpoint(request):
     else:
         questions = [{**q, "selected": answers.get(q["key"])} for q in questions]
 
+    from polskiflow.package_level import package_course_level
+
     labels = dict(zip(_COPY_KEYS, _COPY.get(_locale(), _COPY["en"]), strict=True))
     response = render(request, "italian_topic_check.html", {
         "labels": labels, "questions": questions, "graded": graded, "incomplete": incomplete,
         "score": score, "mistakes": mistakes, "navigation_section_override": "practice",
         "course_title": italian_pilot_course().localized_title,
+        "selected_level": package_course_level(request, "it-pilot") or "A1",
     }, status=400 if incomplete else 200)
     response["X-Robots-Tag"] = "noindex, nofollow"
     return response
