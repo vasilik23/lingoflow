@@ -3363,11 +3363,6 @@ section.run-review > h2, .run-review-source > h2 { font-size: 1.1rem; }
 .auth-split {
   display: grid; gap: 1.5rem; align-items: center;
 }
-@media (max-width: 759px) {
-  .auth-hero { display: none; }
-  .auth-entry-page .auth-shell { padding: 1.15rem; }
-  main.with-nav, .app-shell { padding-bottom: calc(6.5rem + env(safe-area-inset-bottom)); }
-}
 @media (min-width: 760px) {
   .auth-split { grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); }
 }
@@ -3376,6 +3371,11 @@ section.run-review > h2, .run-review-source > h2 { font-size: 1.1rem; }
   padding: 2rem 1.75rem; border-radius: 1.1rem;
   background: var(--primary); color: var(--surface);
   display: flex; flex-direction: column; justify-content: flex-start; gap: .65rem;
+}
+@media (max-width: 759px) {
+  .auth-hero { display: none; }
+  .auth-entry-page .auth-shell { padding: 1.15rem; }
+  main.with-nav, .app-shell { padding-bottom: calc(6.5rem + env(safe-area-inset-bottom)); }
 }
 .auth-hero-brand { font-size: 1rem; font-weight: 700; opacity: .94; }
 .auth-hero h2 { margin: .25rem 0 0; font-size: 1.6rem; line-height: 1.2; color: var(--surface); }
