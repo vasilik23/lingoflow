@@ -1,0 +1,22 @@
+{% load i18n %}
+<div class="study-actions package-course-actions" data-multicourse-lesson-tools>
+  <form method="post" action="{% url 'toggle-lesson-bookmark' tool_lesson_id %}">
+    {% csrf_token %}
+    <input type="hidden" name="saved" value="1">
+    <input type="hidden" name="next" value="{{ request.path }}">
+    <button class="compact-button secondary" type="submit">{% include "components/icon.html" with name="bookmark" %}{% translate "Сохранить урок" %}</button>
+  </form>
+</div>
+<details class="exercise-support" id="lesson-note"{% if request.GET.note %} open{% endif %}>
+  <summary>{% translate "Заметка к уроку" %}</summary>
+  {% if request.GET.note == "saved" %}<p class="form-success" role="status">{% translate "Заметка сохранена и доступна на других устройствах." %}</p>{% elif request.GET.note == "deleted" %}<p class="form-success" role="status">{% translate "Заметка удалена." %}</p>{% elif request.GET.note == "error" %}<p class="form-error" role="alert">{% translate "Не удалось сохранить заметку. Попробуй ещё раз." %}</p>{% endif %}
+  <form class="card lesson-note-form" method="post" action="{% url 'lesson-note' tool_lesson_id %}">
+    {% csrf_token %}
+    <input type="hidden" name="next" value="{{ request.path }}">
+    <label for="multicourse-lesson-note-body">{% translate "Запиши правило, пример или вопрос" %}</label>
+    <textarea id="multicourse-lesson-note-body" name="body" maxlength="2000" rows="4"></textarea>
+    <div class="lesson-note-actions">
+      <button class="compact-button" type="submit">{% translate "Сохранить заметку" %}</button>
+    </div>
+  </form>
+</details>

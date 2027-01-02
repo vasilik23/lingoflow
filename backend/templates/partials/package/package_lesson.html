@@ -95,3 +95,6 @@
     </div>
   {% endif %}
 {% endif %}
+{% if lesson.activity.activity_id %}
+  {% include "partials/multicourse_lesson_tools.html" with tool_lesson_id=lesson.activity.activity_id %}
+{% endif %}

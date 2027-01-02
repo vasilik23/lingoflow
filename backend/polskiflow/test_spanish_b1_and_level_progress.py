@@ -26,7 +26,7 @@ class SpanishB1AndLevelProgressTests(TestCase):
             self.assertContains(b1, 'data-spanish-learn-shelf="B1"')
             self.assertNotContains(b1, 'data-spanish-learn-shelf="A1"')
             self.assertEqual(b1.context["learn_next"]["level"], "B1")
-            self.assertContains(b1, 'href="/learn/es/reading/?level=B1"')
+            self.assertContains(b1, 'href="/learn/?level=B1"')
             for lesson_id in (
                 "b1-job-interview",
                 "b1-service-complaint",
@@ -61,7 +61,7 @@ class SpanishB1AndLevelProgressTests(TestCase):
             b2 = self.client.get(reverse("learn-hub"), {"level": "B2"})
             self.assertContains(b2, 'data-spanish-learn-shelf="B2"')
             self.assertEqual(b2.context["learn_next"]["level"], "B2")
-            self.assertContains(b2, 'href="/learn/es/reading/?level=B2"')
+            self.assertContains(b2, 'href="/learn/?level=B2"')
             for lesson_id in (
                 "b2-budget-negotiation",
                 "b2-policy-proposal",
